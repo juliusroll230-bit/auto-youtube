@@ -1,5 +1,5 @@
 {
- "videos": 17,
+ "videos": 18,
  "median": 517,
  "titel_muster": [
   {
@@ -22,9 +22,9 @@
   },
   {
    "value": "Das X, das niemand …",
-   "videos": 4,
-   "median": 434,
-   "faktor": 0.84
+   "videos": 5,
+   "median": 21,
+   "faktor": 0.04
   }
  ],
  "themenfeld": [
@@ -48,7 +48,7 @@
   },
   {
    "value": "Echte Rätsel & Geschichte",
-   "videos": 5,
+   "videos": 6,
    "median": 248,
    "faktor": 0.48
   }
@@ -56,7 +56,7 @@
  "zwischenhaken": [
   {
    "value": "ohne",
-   "videos": 13,
+   "videos": 14,
    "median": 700,
    "faktor": 1.35
   }
@@ -64,7 +64,7 @@
  "hook_art": [
   {
    "value": "Mitten in der Handlung",
-   "videos": 3,
+   "videos": 4,
    "median": 854,
    "faktor": 1.65
   },
@@ -83,16 +83,16 @@
  ],
  "viral_note": [
   {
-   "value": "gut (6,5 bis 7,9)",
-   "videos": 4,
-   "median": 836,
-   "faktor": 1.62
-  },
-  {
    "value": "stark (ab 8)",
    "videos": 10,
    "median": 782,
    "faktor": 1.51
+  },
+  {
+   "value": "gut (6,5 bis 7,9)",
+   "videos": 5,
+   "median": 434,
+   "faktor": 0.84
   }
  ],
  "gewinner": [
@@ -162,6 +162,6 @@
    "skript": "seed/0275-erklaert-extreme-kaelte-koerper.json"
   }
  ],
- "updated_at": "2026-11-28T13:41:31+00:00",
+ "updated_at": "2026-11-28T17:36:48+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
