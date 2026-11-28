@@ -6,11 +6,47 @@
  },
  "videos": [
   {
+   "id": "ZfD6cvvLUQg",
+   "title": "Wozu dienten die Steinkrüge in Laos? 🏺",
+   "text": "Echtes Rätsel: In Laos stehen über zweitausend riesige Steinkrüge. Wer sie baute und wozu, ist nicht abschließend geklärt.",
+   "niche": "Geschichte",
+   "views": 0,
+   "published": "2026-11-28T17:35:43+00:00",
+   "thumb": "thumbs/ZfD6cvvLUQg.jpg"
+  },
+  {
+   "id": "v9k-irskp4E",
+   "title": "Das Brummen, das eine ganze Stadt hörte 🔊",
+   "text": "Seit 2011 beschweren sich Menschen in Windsor in Kanada über ein tiefes Brummen. Die Quelle wurde untersucht, aber nicht endgültig bewiesen.",
+   "niche": "Wissen",
+   "views": 0,
+   "published": "2026-11-28T16:35:49+00:00",
+   "thumb": "thumbs/v9k-irskp4E.jpg"
+  },
+  {
+   "id": "L5zYt12ocRA",
+   "title": "Wer machte die Kreise im Kornfeld? 🌾",
+   "text": "In England tauchten ab den 1970er-Jahren perfekte Kreise in Getreidefeldern auf. 1991 gestanden zwei Männer, viele davon gemacht zu haben.",
+   "niche": "Wissen",
+   "views": 312,
+   "published": "2026-11-28T15:35:40+00:00",
+   "thumb": "thumbs/L5zYt12ocRA.jpg"
+  },
+  {
+   "id": "NiclwCMaCN8",
+   "title": "Acht Buchstaben, die niemand lesen kann 🔠",
+   "text": "In einem englischen Park steht seit dem 18. Jahrhundert ein Denkmal mit einer Buchstabenfolge. Bis heute hat sie niemand sicher entschlüsselt.",
+   "niche": "Wissen",
+   "views": 359,
+   "published": "2026-11-28T14:36:12+00:00",
+   "thumb": "thumbs/NiclwCMaCN8.jpg"
+  },
+  {
    "id": "lQZ3L9-jCwU",
    "title": "Warum der Bus jeden Morgen auf mich wartet 🚌",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt: Der Busfahrer wartet jeden Morgen auf mich, und ich frage ihn eines Tages, warum.",
    "niche": "Geschichte",
-   "views": 5,
+   "views": 412,
    "published": "2026-11-28T13:35:58+00:00",
    "thumb": "thumbs/lQZ3L9-jCwU.jpg"
   },
@@ -19,7 +55,7 @@
    "title": "Warum Opa die Küchenuhr jeden Abend zurückstellt ⏰",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt: Opa stellt jeden Abend die Uhr zurück, und ich dachte lange, er sei vergesslich.",
    "niche": "Geschichte",
-   "views": 494,
+   "views": 769,
    "published": "2026-11-28T12:35:50+00:00",
    "thumb": "thumbs/eAimJtYkggw.jpg"
   },
@@ -28,7 +64,7 @@
    "title": "Was passiert bei einem Sonnenbrand? ☀️",
    "text": "Wie UV-Strahlen die Zellen der Haut schädigen, warum die Haut erst Stunden später rot wird und warum sie sich schält.",
    "niche": "Wissen",
-   "views": 415,
+   "views": 721,
    "published": "2026-11-28T11:35:43+00:00",
    "thumb": "thumbs/JpH9FrzpYGQ.jpg"
   },
@@ -37,7 +73,7 @@
    "title": "Was passiert, wenn dir heiß wird? 🥵",
    "text": "Was dein Körper bei extremer Hitze tut, ab wann es gefährlich wird und warum Schwüle das Abkühlen erschwert.",
    "niche": "Wissen",
-   "views": 855,
+   "views": 945,
    "published": "2026-11-28T10:35:40+00:00",
    "thumb": "thumbs/pnsRo8OVucI.jpg"
   },
@@ -46,7 +82,7 @@
    "title": "Regentropfen auf dem Kopf: Tut das weh? 💧",
    "text": "Erklärt in der Blockwelt: Wie schnell ein Regentropfen fällt, warum er dich nicht verletzt und wie die Luft ihn bremst.",
    "niche": "Wissen",
-   "views": 800,
+   "views": 1004,
    "published": "2026-11-28T09:35:47+00:00",
    "thumb": "thumbs/34Ur5OGYWMw.jpg"
   },
@@ -55,7 +91,7 @@
    "title": "Warum schwimmt Eis oben? 🧊",
    "text": "Erklärt in der Blockwelt: Warum Wasser beim Gefrieren Platz braucht, Eis leichter ist und Seen von oben zufrieren.",
    "niche": "Wissen",
-   "views": 539,
+   "views": 672,
    "published": "2026-11-28T08:35:55+00:00",
    "thumb": "thumbs/S1NlF6pfgFM.jpg"
   },
@@ -64,7 +100,7 @@
    "title": "Handy dauernd am Ladegerät? 🔋",
    "text": "Erklärt in der Blockwelt: Was der Ladestopp bei 100 Prozent bewirkt und warum Wärme dem Akku mehr schadet als das Dauerladen.",
    "niche": "Wissen",
-   "views": 962,
+   "views": 963,
    "published": "2026-11-28T07:36:09+00:00",
    "thumb": "thumbs/VOZAebW18nY.jpg"
   },
@@ -73,7 +109,7 @@
    "title": "Bleib nie nach acht in der Bücherei 📚",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In der Bücherei auf dem Server gibt es eine einzige Regel, wenn sie schließt.",
    "niche": "Wissen",
-   "views": 548,
+   "views": 879,
    "published": "2026-11-28T06:35:49+00:00",
    "thumb": "thumbs/kCJGeaQjfRw.jpg"
   },
@@ -103,42 +139,6 @@
    "views": 0,
    "published": "2026-11-27T19:26:37+00:00",
    "thumb": "thumbs/10o7tL_0EAI.jpg"
-  },
-  {
-   "id": "DlOcp78tF34",
-   "title": "Die Himmelsscheibe von Nebra: Raub, Fund und Rätsel 🌌",
-   "text": "1999 graben Raubgräber in Sachsen-Anhalt eine grüne Scheibe aus. Wir erzählen die Geschichte der Himmelsscheibe von Nebra, vom Fund über die Hehler bis zur Frage, was sie zeigt.",
-   "niche": "Geschichte",
-   "views": 1,
-   "published": "2026-11-27T19:01:54+00:00",
-   "thumb": "thumbs/DlOcp78tF34.jpg"
-  },
-  {
-   "id": "2xXvWep6Wgg",
-   "title": "Die Schrift, die niemand mehr lesen kann 🪵",
-   "text": "Auf der Osterinsel gibt es Holztafeln mit einer Schrift namens Rongorongo. Bis heute hat niemand sie nachweislich entziffert.",
-   "niche": "Wissen",
-   "views": 0,
-   "published": "2026-11-27T18:36:03+00:00",
-   "thumb": "thumbs/2xXvWep6Wgg.jpg"
-  },
-  {
-   "id": "33OuJcB3_xk",
-   "title": "Der Tempel, den man aus einem Felsen schlug 🛕",
-   "text": "In Ellora in Indien steht ein Tempel, der von oben nach unten aus einem einzigen Felsen geschlagen wurde. Wie genau das gelang, ist bis heute offen.",
-   "niche": "Wissen",
-   "views": 2,
-   "published": "2026-11-27T17:36:12+00:00",
-   "thumb": "thumbs/33OuJcB3_xk.jpg"
-  },
-  {
-   "id": "_5FYfSliptE",
-   "title": "Jeden Abend brennt eine Kerze im Fenster 🕯️",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt: Die Nachbarin zündet jeden Abend eine Kerze an, und ich verstehe erst spät, warum.",
-   "niche": "Geschichte",
-   "views": 0,
-   "published": "2026-11-27T16:35:52+00:00",
-   "thumb": "thumbs/_5FYfSliptE.jpg"
   }
  ]
 }
