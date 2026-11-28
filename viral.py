@@ -23,7 +23,7 @@ import nische
 # --- Hook-Art des ersten Satzes (viral-hooks, deutsch) -----------------------------------------
 # Reihenfolge zählt: die erste passende Art gewinnt.
 HOOK_TYPES = [
-    ("Regel/Countdown", r"^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
+    ("Regel/Countdown", r"^in dieser stadt\b|^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
                         r"setz|leg|mach|hör|wenn)\w*\b.*\b(nie(mals)?|sofort|auf keinen fall)\b|\b\d+\s*sekunden\b"
                         r"|\bdu hast\b.*\bum\b|\b(sechzig|dreißig|zehn|fünf)\s+sekunden\b"),
     ("Warnung/Fehler", r"^(hör auf|stopp|tu das nicht|mach das nicht|vorsicht|achtung)\b|\bfalsch\b.*\bmachst\b"
@@ -85,6 +85,8 @@ def first_three(spec):
     if not words:
         return None
     head = " ".join(words[:3])
+    if re.match(r"^in dieser stadt\b", first, re.I):   # Format „In dieser Stadt …“ (Trend, seit 28.11.2026): die Regel ist der Haken
+        return True
     return not WEAK_START.match(first) and bool(PULL.search(head))
 
 
