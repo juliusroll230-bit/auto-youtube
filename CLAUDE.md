@@ -6,29 +6,33 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
-## Wieder 15 Shorts am Tag (seit 25.11.2026, Julius' Entscheidung)
+## 8 Shorts am Tag (seit 28.11.2026, Julius' Entscheidung)
 
-Julius will wieder **15 Shorts am Tag plus das lange Video** auf dem Hauptkanal: **10 Strichmännchen und 5 Blockwelt**
-(`block_per_day` 5, `max_shorts_day` 15, Sendezeiten jede volle Stunde 8 bis 22 Uhr, `hours_v10`). Das ersetzt die 8-Skripte-Regel vom 23.11.
-Zur Einordnung (ehrlich): Die Auswertung vom 20. bis 22.11. zeigte, dass Uploads ab dem 11. am Tag kaum Aufrufe bekamen (0 bis 3).
-Die Zentrale vergleicht das weiter („Was am besten funktioniert“); Ende Dezember mit Julius die Zahlen ansehen.
+Julius hat am 28.11. zugestimmt: **8 Shorts am Tag plus das lange Video** auf dem Hauptkanal, **5 Strichmännchen und 3 Blockwelt**
+(`block_per_day` 3, `max_shorts_day` 8, werktags 12, 14 bis 20 Uhr, Sa/So 10, 11, 13, 15 bis 19 Uhr, `hours_v11`).
+Grund: Die Shorts hängen bei ca. 3.000 Aufrufen, und Uploads ab dem 11. am Tag bekamen kaum Testpublikum (Auswertung 20. bis 22.11.).
+Weniger, dafür stärkere Videos. Das ersetzt die 15-Skripte-Regel vom 25.11. **Wo weiter unten „von 15“ steht, gilt die Zahl hier.**
+Ca. 10.12. mit Julius vergleichen: Ø Aufrufe je Short vorher (15 am Tag) gegen nachher (8 am Tag).
 
-Jeden Tag genau **15 Cartoon-Skripte** in `seed/`:
+Jeden Tag genau **8 Cartoon-Skripte** in `seed/`:
 
 | Typ | Strichmännchen | Blockwelt | zusammen |
 |---|---|---|---|
-| Körper/Alltag-Erklärvideos („Was passiert, wenn du …?“ / „Warum …?“, Du-Perspektive, inkl. Aktuell-Skript) | 4 | 2 | 6 |
-| Erzählte Geschichten (`"niche": "Erzählung"`, warm, siehe unten) | 2 | 1 | 3 |
-| Mystery | 2 | 1 | 3 |
-| Horror | 1 | 1 | 2 |
+| Körper/Alltag-Erklärvideos („Was passiert, wenn du …?“ / „Warum …?“, Du-Perspektive, inkl. Aktuell-Skript) | 2 | 1 | 3 |
+| Erzählte Geschichten (`"niche": "Erzählung"`, warm, siehe unten) | 1 | 1 | 2 |
+| Mystery | 1 | 0 | 1 |
+| Horror | 0 | 1 | 1 |
 | Vielfalt (Technik, Natur, Geschichte) | 1 | 0 | 1 |
-| **Summe** | **10** | **5** | **15** |
+| **Summe** | **5** | **3** | **8** |
 
-Seit 26.11.2026 (Julius: „wäre besser, davon mehr zu probieren“, weil der meistgesehene Short eine erzählte Geschichte ist,
-„Warum Mama mir zwei Brote einpackt“, 2.800 Aufrufe): **jeden Tag 3 erzählte Geschichten** (2 Strichmännchen + 1 Blockwelt),
-dafür 1 Erklärvideo weniger (das Aktuell-Skript zählt zu den 4 Strichmännchen-Erklärvideos).
+Umrechnung der Regeln weiter unten auf 8 am Tag:
+- Loop-Ende: **3 der 8** (1 Erklärvideo 2D, 1 Mystery 2D, 1 Horror 3D).
+- Gewinner-Nachbau: **2** (1 der beiden Geschichten, 1 Erklärvideo). Vorbild-Ideen: **1**. Aktuell-Skript: 1 (zählt zu den Erklärvideos).
+- Nachbarthemen der Gewinner: 2 der 3 Erklärvideos. Hook-Art: **höchstens 3 von 8** gleich. Zwischen-Haken: ca. 4 der 8.
+- Erklärvideos dürfen mit einer Frage anfangen, Mystery, Horror und Vielfalt fangen anders an (Regel, Zahl, mitten in der Handlung).
+- Liegen in `seed/` schon mehr als 16 Skripte, die noch nicht in `docs/videos.json` stehen, den Tag auslassen (sonst staut es sich).
 
-Loop-Ende (siehe unten) bekommen 5 der 15 (2 Erklärvideos, 1 Warum, 1 Mystery, 1 Horror).
+Seit 26.11.2026 laufen erzählte Geschichten täglich (der meistgesehene Short ist die Geschichte „Warum Mama mir zwei Brote einpackt“, 2.800 Aufrufe).
 
 ### Aktuell-Skript (seit 23.11.2026, Julius' Wunsch nach dem Video „20 NEW Faceless YouTube Niches“)
 
@@ -290,7 +294,7 @@ Erlebnisse erfinden müssten („Ich habe 47 getestet“, Geständnis, „von Pr
 
 - **Hook-Art des ersten Satzes** (`viral.hook_type`): Frage an dich, Zahl/Rekord, Regel/Countdown, Mythos/Irrtum,
   Warnung/Fehler, Mitmachen/Wahl, Neugier-Lücke, Mitten in der Handlung, Ich-Moment, Aussage.
-  In der Tagesladung **höchstens 6 von 15 mit derselben Hook-Art** (`hookcheck.py` meldet „Ladung · …“). Stand 28.11.: 8 von 15
+  In der Tagesladung **höchstens 3 von 8 mit derselben Hook-Art** (`hookcheck.py` meldet „Ladung · …“). Stand 28.11.: 8 von 15
   fingen mit „Warum …?“ an. Erklärvideos dürfen Fragen bleiben, aber Mystery, Horror und Vielfalt bewusst anders anfangen.
 - **3-Wörter-Test:** Schon die ersten 3 Wörter müssen ziehen (Zahl, Frage, du/ich, Verbot, Spannungswort).
   Kein Anlauf wie „Es gibt …“, „Das ist …“, „Am Lagerfeuer sitzt …“. Das stärkste Wort zuerst.

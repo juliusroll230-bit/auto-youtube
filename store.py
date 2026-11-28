@@ -42,11 +42,13 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # 25.11.: Julius will wieder 15 Shorts am Tag (10 Strichmännchen, 5 Blockwelt), jede volle Stunde 8 bis 22 Uhr,
                   # dazu das lange Video. (Am 23.11. waren es wegen des Aufrufe-Einbruchs 7; die Zahlen vom 20. bis 22.11. zeigten,
                   # dass Uploads ab dem 11. am Tag kaum Aufrufe bekamen. Julius' Entscheidung gilt, die Zentrale zeigt es weiter an.)
-                  "post_hours": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
-                  "post_hours_weekend": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
-                  "max_shorts_day": 15,
+                  # 28.11.: Julius stimmt 8 Shorts am Tag zu (5 Strichmännchen, 3 Blockwelt): die Shorts hängen bei ca. 3.000
+                  # Aufrufen, späte Uploads des Tages bekommen kaum Testpublikum. Zeiten in der Hauptzeit der Zuschauer.
+                  "post_hours": [12, 14, 15, 16, 17, 18, 19, 20],
+                  "post_hours_weekend": [10, 11, 13, 15, 16, 17, 18, 19],
+                  "max_shorts_day": 8,
                   # davon so viele Blockwelt (3D), der Rest Strichmännchen. 0 = Lernmodus wählt frei.
-                  "block_per_day": 5,
+                  "block_per_day": 3,
                   "privacy": "public", "expired": False,
                   # zweiter Zugang nur für Zuschauer-Daten (siehe yt.py, Abschnitt YouTube Analytics)
                   "analytics_client_id": "", "analytics_client_secret": "", "analytics_token": "",
@@ -160,6 +162,11 @@ def init():
             for key in ("post_hours", "post_hours_weekend", "max_shorts_day", "block_per_day"):
                 cfg[key] = DEFAULT_CONFIG[key] if not isinstance(DEFAULT_CONFIG[key], list) else list(DEFAULT_CONFIG[key])
             cfg["hours_v10"] = True
+        # 28.11.: 8 Shorts am Tag (5 + 3 Blockwelt), einmalig für alle umstellen. Danach bleiben eigene Werte stehen.
+        if not cfg.get("hours_v11"):
+            for key in ("post_hours", "post_hours_weekend", "max_shorts_day", "block_per_day"):
+                cfg[key] = DEFAULT_CONFIG[key] if not isinstance(DEFAULT_CONFIG[key], list) else list(DEFAULT_CONFIG[key])
+            cfg["hours_v11"] = True
         if not cfg.get("webhook_token"):
             import secrets
             cfg["webhook_token"] = secrets.token_urlsafe(18)
