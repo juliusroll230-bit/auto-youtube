@@ -48,7 +48,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "post_hours_weekend": [10, 11, 13, 15, 16, 17, 18, 19],
                   "max_shorts_day": 8,
                   # davon so viele Blockwelt (3D), der Rest Strichmännchen. 0 = Lernmodus wählt frei.
-                  "block_per_day": 3,
+                  "block_per_day": 8,
                   "privacy": "public", "expired": False,
                   # zweiter Zugang nur für Zuschauer-Daten (siehe yt.py, Abschnitt YouTube Analytics)
                   "analytics_client_id": "", "analytics_client_secret": "", "analytics_token": "",
@@ -167,6 +167,10 @@ def init():
             for key in ("post_hours", "post_hours_weekend", "max_shorts_day", "block_per_day"):
                 cfg[key] = DEFAULT_CONFIG[key] if not isinstance(DEFAULT_CONFIG[key], list) else list(DEFAULT_CONFIG[key])
             cfg["hours_v11"] = True
+        # 28.11. abends: Test „nur 3D“ (Julius): alle 8 Shorts am Tag in der Blockwelt, einmalig. Zurück: block_per_day auf 3 setzen.
+        if not cfg.get("hours_v12"):
+            cfg["block_per_day"] = DEFAULT_CONFIG["block_per_day"]
+            cfg["hours_v12"] = True
         if not cfg.get("webhook_token"):
             import secrets
             cfg["webhook_token"] = secrets.token_urlsafe(18)

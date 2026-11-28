@@ -14,6 +14,16 @@ Grund: Die Shorts hängen bei ca. 3.000 Aufrufen, und Uploads ab dem 11. am Tag 
 Weniger, dafür stärkere Videos. Das ersetzt die 15-Skripte-Regel vom 25.11. **Wo weiter unten „von 15“ steht, gilt die Zahl hier.**
 Ca. 10.12. mit Julius vergleichen: Ø Aufrufe je Short vorher (15 am Tag) gegen nachher (8 am Tag).
 
+### Test „nur 3D“ (seit 28.11.2026 abends, Julius: „nur 3D-Blockvideos, nur zum Ausprobieren“)
+
+**Bis ca. 12.12.2026 sind alle 8 Skripte am Tag Blockwelt** (`"welt": "block"`, Beschreibung mit „Blockwelt“; `block_per_day` 8, `hours_v12`).
+Die Tabelle unten gilt weiter für die Themen-Verteilung, nur die Spalte „Strichmännchen“ wird auch Blockwelt. Alte 2D-Skripte in `seed/`
+bleiben liegen und laufen nur, wenn keine Blockwelt-Skripte mehr da sind. Nur Szenen schreiben, die in 3D gehen
+(`figur`, `zwei`, `gruppe`, `horror`, `monster`, `objekt`, `raetsel`; höchstens eine 2D-Szene wie `vergleich` oder `akte` je Skript),
+`tanzt` und `schlaegt` gehen nur hier. Kein Spiel-Chat bei „In dieser Stadt“-Skripten. Ein Short rendert ca. 1 Stunde, die App
+rendert vor (`ready/`), also genug Skripte liegen lassen. Ca. 12.12. Ø Aufrufe 3D-Woche gegen die Wochen davor (2D + 3D gemischt, „Look 2D/3D“
+unter „Was am besten funktioniert“) ansehen und Julius sagen, ob wir bei 3D bleiben.
+
 Jeden Tag genau **8 Cartoon-Skripte** in `seed/`:
 
 | Typ | Strichmännchen | Blockwelt | zusammen |
@@ -44,7 +54,7 @@ Blockwelt-Aktionen `tanzt` und `schlaegt` (nur mit `"welt": "block"`).
 - **Kein Spiel:** kein `"chat"`, kein „Server“, „Spieler“, „Level“, „Respawn“. Es ist eine echte Stadt, „ich“ ist ein Mensch,
   Leute **verschwinden** oder es passiert etwas Schlimmes (gruselig, nichts Blutiges, keine echten Personen).
 - **Jeden Tag 2 Skripte** im Format, kein Extra: der Blockwelt-Horror-Platz (`"welt": "block"`, ohne Chat) und der Mystery-Platz
-  der Strichmännchen (2D, ohne `welt`). Beide `"format": "stadt"`, `"niche": "Horror"`, `"stimmung": "gruselig"`.
+  der Strichmännchen (2D, ohne `welt`; während des Tests „nur 3D“ oben auch mit `"welt": "block"`). Beide `"format": "stadt"`, `"niche": "Horror"`, `"stimmung": "gruselig"`.
 - Erster Satz beginnt mit **„In dieser Stadt …“** und nennt eine seltsame Regel (höchstens 12 Wörter). Dann: was mit Leuten passiert,
   die sie brechen (verschwunden), „ich“ breche sie (neu in der Stadt), Zwischen-Haken („Aber dann …“), **Auflösung im vorletzten
   Satz erklärt, warum es die Regel gibt**, letzter Satz mit bösem Nachklang.
