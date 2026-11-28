@@ -6,11 +6,83 @@
  },
  "videos": [
   {
+   "id": "lQZ3L9-jCwU",
+   "title": "Warum der Bus jeden Morgen auf mich wartet 🚌",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt: Der Busfahrer wartet jeden Morgen auf mich, und ich frage ihn eines Tages, warum.",
+   "niche": "Geschichte",
+   "views": 5,
+   "published": "2026-11-28T13:35:58+00:00",
+   "thumb": "thumbs/lQZ3L9-jCwU.jpg"
+  },
+  {
+   "id": "eAimJtYkggw",
+   "title": "Warum Opa die Küchenuhr jeden Abend zurückstellt ⏰",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt: Opa stellt jeden Abend die Uhr zurück, und ich dachte lange, er sei vergesslich.",
+   "niche": "Geschichte",
+   "views": 494,
+   "published": "2026-11-28T12:35:50+00:00",
+   "thumb": "thumbs/eAimJtYkggw.jpg"
+  },
+  {
+   "id": "JpH9FrzpYGQ",
+   "title": "Was passiert bei einem Sonnenbrand? ☀️",
+   "text": "Wie UV-Strahlen die Zellen der Haut schädigen, warum die Haut erst Stunden später rot wird und warum sie sich schält.",
+   "niche": "Wissen",
+   "views": 415,
+   "published": "2026-11-28T11:35:43+00:00",
+   "thumb": "thumbs/JpH9FrzpYGQ.jpg"
+  },
+  {
+   "id": "pnsRo8OVucI",
+   "title": "Was passiert, wenn dir heiß wird? 🥵",
+   "text": "Was dein Körper bei extremer Hitze tut, ab wann es gefährlich wird und warum Schwüle das Abkühlen erschwert.",
+   "niche": "Wissen",
+   "views": 855,
+   "published": "2026-11-28T10:35:40+00:00",
+   "thumb": "thumbs/pnsRo8OVucI.jpg"
+  },
+  {
+   "id": "34Ur5OGYWMw",
+   "title": "Regentropfen auf dem Kopf: Tut das weh? 💧",
+   "text": "Erklärt in der Blockwelt: Wie schnell ein Regentropfen fällt, warum er dich nicht verletzt und wie die Luft ihn bremst.",
+   "niche": "Wissen",
+   "views": 800,
+   "published": "2026-11-28T09:35:47+00:00",
+   "thumb": "thumbs/34Ur5OGYWMw.jpg"
+  },
+  {
+   "id": "S1NlF6pfgFM",
+   "title": "Warum schwimmt Eis oben? 🧊",
+   "text": "Erklärt in der Blockwelt: Warum Wasser beim Gefrieren Platz braucht, Eis leichter ist und Seen von oben zufrieren.",
+   "niche": "Wissen",
+   "views": 539,
+   "published": "2026-11-28T08:35:55+00:00",
+   "thumb": "thumbs/S1NlF6pfgFM.jpg"
+  },
+  {
+   "id": "VOZAebW18nY",
+   "title": "Handy dauernd am Ladegerät? 🔋",
+   "text": "Erklärt in der Blockwelt: Was der Ladestopp bei 100 Prozent bewirkt und warum Wärme dem Akku mehr schadet als das Dauerladen.",
+   "niche": "Wissen",
+   "views": 962,
+   "published": "2026-11-28T07:36:09+00:00",
+   "thumb": "thumbs/VOZAebW18nY.jpg"
+  },
+  {
+   "id": "kCJGeaQjfRw",
+   "title": "Bleib nie nach acht in der Bücherei 📚",
+   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In der Bücherei auf dem Server gibt es eine einzige Regel, wenn sie schließt.",
+   "niche": "Wissen",
+   "views": 548,
+   "published": "2026-11-28T06:35:49+00:00",
+   "thumb": "thumbs/kCJGeaQjfRw.jpg"
+  },
+  {
    "id": "iN-7QUTUmO0",
    "title": "Das Meer, das nachts milchig leuchtet 🌊",
    "text": "Blockwelt: Seeleute berichten seit Jahrhunderten von Meeren, die nachts weiß leuchten. Was dahinter steckt, ist nur teilweise geklärt.",
    "niche": "Wissen",
-   "views": 0,
+   "views": 1,
    "published": "2026-11-27T20:35:46+00:00",
    "thumb": "thumbs/iN-7QUTUmO0.jpg"
   },
@@ -55,7 +127,7 @@
    "title": "Der Tempel, den man aus einem Felsen schlug 🛕",
    "text": "In Ellora in Indien steht ein Tempel, der von oben nach unten aus einem einzigen Felsen geschlagen wurde. Wie genau das gelang, ist bis heute offen.",
    "niche": "Wissen",
-   "views": 0,
+   "views": 2,
    "published": "2026-11-27T17:36:12+00:00",
    "thumb": "thumbs/33OuJcB3_xk.jpg"
   },
@@ -67,78 +139,6 @@
    "views": 0,
    "published": "2026-11-27T16:35:52+00:00",
    "thumb": "thumbs/_5FYfSliptE.jpg"
-  },
-  {
-   "id": "ZiQ9uaEt-js",
-   "title": "Die Fahrkarte in Opas Mantel 🎫",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt: Im alten Mantel von Opa finde ich eine Fahrkarte mit meinem Namen.",
-   "niche": "Geschichte",
-   "views": 553,
-   "published": "2026-11-27T15:36:02+00:00",
-   "thumb": "thumbs/ZiQ9uaEt-js.jpg"
-  },
-  {
-   "id": "ECivkfDCmuI",
-   "title": "Warum ist der Himmel abends rot? 🌅",
-   "text": "Warum der Himmel abends rot leuchtet: Das Licht nimmt einen längeren Weg, und das Blau geht dabei verloren.",
-   "niche": "Wissen",
-   "views": 619,
-   "published": "2026-11-27T14:35:38+00:00",
-   "thumb": "thumbs/ECivkfDCmuI.jpg"
-  },
-  {
-   "id": "75b6fOclXE8",
-   "title": "Warum juckt ein Mückenstich? 🦟",
-   "text": "Was die Mücke beim Stechen in die Haut gibt, warum dein Körper mit Histamin antwortet und was gegen den Juckreiz hilft.",
-   "niche": "Wissen",
-   "views": 551,
-   "published": "2026-11-27T13:35:55+00:00",
-   "thumb": "thumbs/75b6fOclXE8.jpg"
-  },
-  {
-   "id": "mknnta714pI",
-   "title": "Der Chor singt eine Stimme zu viel 🎶",
-   "text": "Eine ausgedachte Gruselgeschichte: Im Schulchor sind zwölf Kinder, aber es singen dreizehn Stimmen.",
-   "niche": "Wissen",
-   "views": 1154,
-   "published": "2026-11-27T12:35:54+00:00",
-   "thumb": "thumbs/mknnta714pI.jpg"
-  },
-  {
-   "id": "nbngog8g_6Q",
-   "title": "Zu viel Wasser trinken: Was passiert? 💧",
-   "text": "Warum man sich auch an Wasser überfordern kann, was dabei im Blut passiert und wie viel die Nieren pro Stunde schaffen.",
-   "niche": "Wissen",
-   "views": 998,
-   "published": "2026-11-27T11:35:54+00:00",
-   "thumb": "thumbs/nbngog8g_6Q.jpg"
-  },
-  {
-   "id": "sM2EM2j4zOA",
-   "title": "Mein Hund wartet nachts auf der Treppe 🐕",
-   "text": "Eine ausgedachte Gruselgeschichte: Mein Hund wedelt jede Nacht vor der Treppe, auf der niemand steht.",
-   "niche": "Wissen",
-   "views": 963,
-   "published": "2026-11-27T10:35:55+00:00",
-   "thumb": "thumbs/sM2EM2j4zOA.jpg"
-  },
-  {
-   "id": "PI9AiGessH8",
-   "title": "Nase zuhalten beim Niesen? 🤧",
-   "text": "Erklärt in der Blockwelt: Warum Niesen so viel Druck macht und warum es keine gute Idee ist, dabei die Nase zuzuhalten.",
-   "niche": "Wissen",
-   "views": 195,
-   "published": "2026-11-27T09:35:40+00:00",
-   "thumb": "thumbs/PI9AiGessH8.jpg"
-  },
-  {
-   "id": "XJalI_6VcyI",
-   "title": "Wenn das Licht ausgeht, bleib stehen 🔦",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: Im Schulflur gibt es eine einzige Regel, wenn das Licht ausgeht.",
-   "niche": "Wissen",
-   "views": 140,
-   "published": "2026-11-27T08:35:43+00:00",
-   "thumb": "thumbs/XJalI_6VcyI.jpg"
   }
  ]
 }
