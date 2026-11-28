@@ -12,6 +12,9 @@ Emojis nur als Bild und nicht als Deko. Das gilt auch für Titel, Beschreibung u
     python3 hookcheck.py seed/0193-*.json          # Note und was fehlt
     python3 hookcheck.py --fix seed/0193-*.json    # zusätzlich Floskeln/Gedankenstriche entfernen
 
+Seit 28.11.2026 zusätzlich die Viral-Note aus dem Paket „contentskills“ (viral.py): Note bis 10, Einstieg zählt 50 %,
+3-Wörter-Test, Hook-Art, Füllwörter, Szenen-Abwechslung und gleiche Szenenfolgen. Zeile „Viral …“ unter der Note.
+
 Die App nutzt dasselbe: neue Skripte werden beim Einlesen bereinigt (clean), die Zentrale
 zeigt die Note (check) und der Lernmodus vergleicht starke und schwache Hooks.
 """
@@ -22,6 +25,7 @@ import re
 import sys
 
 import nische
+import viral
 
 # --- Humanizer ---------------------------------------------------------------------
 
@@ -345,6 +349,7 @@ def main(args):
         return 1
     worst = 8
     recent = _recent_seeds(files)
+    specs = []
     for name in files:
         with open(name, encoding="utf-8") as f:
             spec = json.load(f)
@@ -361,6 +366,18 @@ def main(args):
             print("      - " + tip)
         for tip in r["text_tips"] + nische.sameness(spec, recent):
             print("      · " + tip)
+        g = viral.grade(spec)
+        if g:
+            print(f"      Viral {g['note']:.1f}/10 · Hook-Art „{g['hook_art']}“ · 3-Wörter-Test "
+                  f"{viral.three_label(spec)}")
+            for tip in g["fixes"]:
+                if tip not in r["tips"]:
+                    print("      · " + tip)
+            for tip in viral.template_tips(spec, recent):
+                print("      · " + tip)
+        specs.append(spec)
+    for tip in viral.batch_tips(specs):
+        print("Ladung · " + tip)
     return 0 if worst >= 6 else 2
 
 

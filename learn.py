@@ -260,6 +260,9 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
+                 # contentskills (seit 28.11.2026, viral.py): aus dem Skript berechnet, gilt auch für alte Videos
+                 "hook_art": "Hook-Art (erster Satz)", "viral_note": "Viral-Note", "drei_woerter": "3-Wörter-Test",
+                 "abwechslung": "Szenen-Abwechslung",
                  # lange Videos (seit 26.11.2026): Sonntags-Zusammenschnitt der besten Shorts gegen eigene lange Videos
                  "zusammenschnitt": "Zusammenschnitt (lange Videos)",
                  "ganze": "Ganze Geschichte (lange Videos)"}
@@ -480,7 +483,21 @@ def features(spec, look):
         "zwischenhaken": nische.rehook(spec),
         # Gewinner nachbauen (seit 26.11.2026): Skript mit dem Aufbau eines meistgesehenen Shorts (Feld "nachbau")
         "nachbau": __import__("binge").nachbau(spec),
+        # contentskills (seit 28.11.2026): Hook-Art des ersten Satzes, Viral-Note, 3-Wörter-Test, Szenen-Abwechslung
+        **_viral_features(spec),
     }
+
+
+def _viral_features(spec):
+    """Merkmale aus viral.py; ein seltsames altes Skript soll das Lernen nicht stoppen."""
+    try:
+        import viral
+        if spec.get("format") == "firma":
+            return {}
+        return {"hook_art": viral.hook_type(spec), "viral_note": viral.note_label(spec),
+                "drei_woerter": viral.three_label(spec), "abwechslung": viral.variety(spec)}
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def feature_scores(posted, now):

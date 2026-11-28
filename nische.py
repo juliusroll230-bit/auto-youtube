@@ -154,7 +154,8 @@ def sameness(spec, recent):
 
 # --- Kompass für die Zentrale und die tägliche Skript-Aufgabe --------------------------------
 COMPASS_KEYS = (("themenfeld", "Themenfeld"), ("titel_muster", "Titel-Muster"), ("typ", "Video-Typ"),
-                ("welt_typ", "Look je Video-Typ"), ("zwischenhaken", "Zwischen-Haken"), ("platz", "Upload des Tages"))
+                ("welt_typ", "Look je Video-Typ"), ("zwischenhaken", "Zwischen-Haken"), ("platz", "Upload des Tages"),
+                ("hook_art", "Hook-Art (erster Satz)"), ("viral_note", "Viral-Note"))
 MIN_N = 4          # so viele bewertete Videos braucht ein Wert, bevor der Kompass ihn nennt
 CLEAR = 1.25       # ab diesem Faktor zum Schnitt gilt ein Wert als „klar vorn“
 
@@ -181,6 +182,18 @@ def compass(rows):
             ohne = next((v for v in vals if v["value"] == "ohne"), None)
             if mit and ohne and mit["rel"] >= ohne["rel"] * 1.15:
                 advice.append("Zwischen-Haken wirkt: Shorts mit einem „Aber dann …“-Satz in der Mitte laufen besser.")
+        if key == "hook_art" and best["rel"] >= CLEAR:
+            advice.append(f"Einstieg: Hook-Art „{best['value']}“ läuft {best['rel']:.1f}× so gut wie üblich. "
+                          f"Öfter so anfangen, „{worst['value']}“ ({worst['rel']:.1f}×) seltener.")
+        if key == "viral_note":
+            hi = next((v for v in vals if v["value"].startswith("stark")), None)
+            lo = next((v for v in vals if v["value"].startswith("schwach")), None)
+            if hi and lo and hi["rel"] >= lo["rel"] * 1.15:
+                advice.append(f"Die Viral-Note trifft: starke Skripte laufen {hi['rel']:.1f}×, schwache {lo['rel']:.1f}×. "
+                              "Skripte unter 6,5 vor dem Hochladen umschreiben.")
+            elif hi and lo and hi["rel"] < lo["rel"]:
+                advice.append("Die Viral-Note trifft bei uns (noch) nicht: schwach benotete Skripte laufen sogar besser. "
+                              "Note nicht als Regel nehmen, nur als Hinweis.")
         if key == "platz":
             first = next((v for v in vals if v["value"].startswith("1.")), None)
             late = next((v for v in vals if v["value"].startswith("11.")), None)
@@ -202,7 +215,8 @@ def public_stats(videos, specs=None):
         return xs[len(xs) // 2] if xs else 0
     rated = [v for v in videos if v.get("views")]
     base = med([v["views"] for v in rated]) or 1
-    groups = {"titel_muster": {}, "themenfeld": {}, "zwischenhaken": {}}
+    import viral
+    groups = {"titel_muster": {}, "themenfeld": {}, "zwischenhaken": {}, "hook_art": {}, "viral_note": {}}
     for v in rated:
         spec = specs.get(plain_title(v.get("title")).lower()) or {"title": v.get("title"), "segments": []}
         groups["titel_muster"].setdefault(title_pattern(spec.get("title"), spec.get("niche", "")), []).append(v["views"])
@@ -210,6 +224,12 @@ def public_stats(videos, specs=None):
         hook = rehook(spec)
         if hook:
             groups["zwischenhaken"].setdefault(hook, []).append(v["views"])
+        if spec.get("segments"):   # nur mit Skript: Hook-Art und Viral-Note brauchen den Text
+            kind, note = viral.hook_type(spec), viral.note_label(spec)
+            if kind:
+                groups["hook_art"].setdefault(kind, []).append(v["views"])
+            if note:
+                groups["viral_note"].setdefault(note, []).append(v["views"])
     out = {"videos": len(rated), "median": base}
     for key, g in groups.items():
         out[key] = sorted(({"value": k, "videos": len(xs), "median": med(xs), "faktor": round(med(xs) / base, 2)}

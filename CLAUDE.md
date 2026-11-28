@@ -279,6 +279,40 @@ Nicht übernommen: agent-reach/reel-analyzer (laden fremde Videos), alles zu DMs
   („Was passiert, wenn du …?“) sind das Format und zählen nicht. Grund: YouTubes Regel gegen Massenware (07.2026).
 - Neue Muster oder Felder nur in `nische.PATTERNS` / `nische.FIELDS` eintragen. Test: `tests/nische_test.py`.
 
+### Viral-Note, Hook-Arten und Video-Prüfung (seit 28.11.2026, Julius' Paket „contentskills“)
+
+Aus dem Paket (blotato, AGPL-3.0) nur Wissen übernommen, kein Code (`viral.py`, `videocheck.py`):
+**viral-hooks** (Hook-Arten, 3-Wörter-Test, Abwechslung in der Ladung), **post-grader** (Note bis 10, Einstieg 50 %),
+**make-video** (Bildplan: Abwechslung der Szenen) und **quality-check** (fertiges Video prüfen).
+Nicht übernommen: Bezahl-Videos (`generate`, Seedance/Kling), Blotato-Posten, Gesicht-Schnitt, Instagram-DM-Aufrufe
+(„Kommentiere X“), LinkedIn/X, fremde Effekt-Clips und Themes (Lizenz, Marken wie „gta6“) und Hook-Arten, für die wir
+Erlebnisse erfinden müssten („Ich habe 47 getestet“, Geständnis, „von Promi geklaut“).
+
+- **Hook-Art des ersten Satzes** (`viral.hook_type`): Frage an dich, Zahl/Rekord, Regel/Countdown, Mythos/Irrtum,
+  Warnung/Fehler, Mitmachen/Wahl, Neugier-Lücke, Mitten in der Handlung, Ich-Moment, Aussage.
+  In der Tagesladung **höchstens 6 von 15 mit derselben Hook-Art** (`hookcheck.py` meldet „Ladung · …“). Stand 28.11.: 8 von 15
+  fingen mit „Warum …?“ an. Erklärvideos dürfen Fragen bleiben, aber Mystery, Horror und Vielfalt bewusst anders anfangen.
+- **3-Wörter-Test:** Schon die ersten 3 Wörter müssen ziehen (Zahl, Frage, du/ich, Verbot, Spannungswort).
+  Kein Anlauf wie „Es gibt …“, „Das ist …“, „Am Lagerfeuer sitzt …“. Das stärkste Wort zuerst.
+- **Viral-Note** (`viral.grade`, bis 10, eine Stelle): Einstieg 50 % (8 Hook-Punkte, 3-Wörter-Test), Neugier & Genauigkeit 10 %
+  (echte Zahl/Größe, offene Frage, 2 bis 4 Schlüsselwörter), Gefühl 10 %, Kommentieren & Teilen 10 % (Feld `frage`, Loop),
+  Bezug 10 % (du / Ich-Geschichte), Reibung 5 %, Passung 5 %. Je Regelverstoß 0,5 Abzug (Füllwörter wie „wirklich, einfach,
+  eigentlich, sehr“, Gedankenstrich, KI-Floskeln, gleichförmige Szenen). **Jedes Skript soll mindestens 7 haben**, unter 6,5 umschreiben.
+  Die Zentrale zeigt Note und die 3 wichtigsten Verbesserungen unter Zuschauer > Hook-Prüfung.
+- **Feld `frage` nie vergessen:** am 28.11. fehlte es in allen 15 Skripten (kostet Kommentare und Viral-Note).
+- **Szenen:** nie dreimal dieselbe Szene hintereinander, mindestens 3 Arten. Nicht jedes Erklärvideo mit
+  figur → objekt → raetsel → zwei → gruppe beginnen (`hookcheck.py` meldet gleiche Anfänge mit „·“), Abwechslung mit
+  `vergleich`, `karte`, `zahl`, `liste`, `akte`. Neue Szenen nur aus dem Wortschatz in `cartoon.py`.
+- Lern-Merkmale unter „Was am besten funktioniert“: **„Hook-Art (erster Satz)“**, **„Viral-Note“**, **„3-Wörter-Test“**,
+  **„Szenen-Abwechslung“**. Aus dem Skript berechnet, gelten also sofort für alle alten Shorts. Nischen-Kompass und
+  `docs/nische.json` nennen auch Hook-Art und Viral-Note. Liegt eine Hook-Art mit mindestens 5 Videos klar vorn (Faktor ≥ 1,3),
+  bei den freien Plätzen öfter so anfangen. Trifft die Viral-Note nicht (schwach läuft besser als stark), nur als Hinweis nehmen.
+- **Video-Prüfung** (`videocheck.py`, nach jedem Rendern eines Shorts): Format 1080x1920, Ton da, Lautheit nahe -14 LUFS,
+  keine Stille vor dem ersten Wort, keine Pause über 1,5 s, kein schwarzes oder 2 s stehendes Bild. Hochgeladen wird trotzdem
+  (sonst fällt ein Platz aus), Ergebnis am Upload (`look.pruefung`), im Log, Push bei Fehlern, Zeile in der Karte Hook-Prüfung.
+- **Untertitel im sicheren Bereich:** Cartoon-Untertitel höchstens 800 px breit und über den unteren 450 px, damit YouTubes
+  Titelzeile und die Knöpfe rechts nichts verdecken. Test: `tests/viral_test.py`, `tests/videocheck_test.py`.
+
 ### Gewinner nachbauen, Frage-Kommentar, Geschichten-Playlist (seit 26.11.2026, Julius' Wunsch)
 
 Der meistgesehene Short ist die erzählte Geschichte „Warum Mama mir zwei Brote einpackt“ (`seed/0234`, 2.800 Aufrufe),

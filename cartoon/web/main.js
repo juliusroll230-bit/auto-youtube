@@ -51,10 +51,10 @@ const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, WIDE ? H - 130 : FAST ? 1470 : 1345); ctx.scale(sc, sc);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, WIDE ? H - 130 : FAST ? 1400 : 1345); ctx.scale(sc, sc);   // Shorts: über YouTubes Textbereich (unten 450 px), max. 800 breit, rechts frei für die Knöpfe
   const key = FAST && c.words.some(w => w.k);   // Schlüsselwort gelb wie in den schnellen Reels
   if (FAST) ctx.rotate(Math.sin(c.s * 13) * .05 * (1 - k));
-  const str = capText(c.text); const FS = WIDE ? 66 : FAST ? 112 : 78, MW = WIDE ? 1500 : 900; ctx.font = `700 ${FS}px Poppins`; const wd = ctx.measureText(str).width; const fs = wd > MW ? FS * MW / wd : FS;
+  const str = capText(c.text); const FS = WIDE ? 66 : FAST ? 112 : 78, MW = WIDE ? 1500 : 800; ctx.font = `700 ${FS}px Poppins`; const wd = ctx.measureText(str).width; const fs = wd > MW ? FS * MW / wd : FS;
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
   const col = key ? '#ffd23a' : '#fff';
   text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', FAST ? 18 : 14, 'Poppins', 700);

@@ -627,7 +627,22 @@ def card(spec):
         "emoji": spec["segments"][0].get("emoji", ""), "hook": spec["segments"][0]["text"].replace("*", ""),
         "seconds": round(words / 2.5 + 0.3 * len(spec["segments"])),
         "hook_check": _safe(lambda: _hook_check(spec), None),
+        "viral": _safe(lambda: _viral(spec), None),   # Viral-Note aus contentskills (seit 28.11.2026)
     }
+
+
+_VIRAL_MEMO = {}
+
+
+def _viral(spec):
+    """viral.grade mit Merkzettel (wie _hook_check)."""
+    import viral
+    key = json.dumps(spec, sort_keys=True, ensure_ascii=False)
+    if key not in _VIRAL_MEMO:
+        if len(_VIRAL_MEMO) > 3000:
+            _VIRAL_MEMO.clear()
+        _VIRAL_MEMO[key] = viral.grade(spec)
+    return copy.deepcopy(_VIRAL_MEMO[key])
 
 
 _HOOK_MEMO = {}

@@ -34,6 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import abgabe
 import agents
 import push
+import videocheck
 import vorschlaege
 import binge
 import clips
@@ -267,6 +268,18 @@ def render_short(spec):
                                             store.path("out"), voice, stock_key=key, info=info)
     if getattr(voice, "error", None):
         store.log("warn", f"{voice.error}. Dieses Video spricht die eingebaute Stimme.", agent="sprecher")
+    if total and total <= videocheck.MAX_SECONDS and spec.get("laenge") != "lang":
+        # Video-Prüfung (seit 28.11.2026, Idee aus contentskills): Format, Lautheit, Stille, schwarze/stehende Bilder.
+        # Hochgeladen wird trotzdem, das Ergebnis steht am Upload (look["pruefung"]) und in der Zentrale.
+        qa = store._safe(lambda: videocheck.check(video, short=True), None)
+        if qa:
+            look["pruefung"] = {"status": qa["status"], "issues": [i["msg"] for i in qa["issues"]][:4], "lufs": qa.get("lufs")}
+            if qa["status"] != "ok":
+                store.log("warn" if qa["status"] == "hinweis" else "error",
+                          f"{videocheck.summary(qa)} ({spec.get('title', '')})", agent="studio")
+            if qa["status"] == "fehler":
+                store._safe(lambda: push.alert("qa:" + str(spec.get("slug")), f"Video-Prüfung: Fehler bei „{spec.get('title', '')}“. "
+                                         + "; ".join(i["msg"] for i in qa["issues"][:2])), None)
     if look.get("hintergrund") == "clips" and not info.get("stock"):
         look["hintergrund"] = "animation"  # kein Clip gefunden, das Video ist animiert
     if info.get("stock"):  # Pixabay und Pexels bitten um einen Hinweis auf die Quelle
