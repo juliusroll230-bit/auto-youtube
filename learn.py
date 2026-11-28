@@ -251,7 +251,7 @@ VOICES_FOR_MOOD = {"gruselig": ("unheimlich", "erzaehler"), "mysterioes": ("erza
 FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "Untertitel", "transition": "Übergang", "kopfzeile": "Kopfzeile", "laenge": "Länge",
                  "einstieg": "Erster Satz", "grafik": "Grafik", "hintergrund": "Hintergrund",
                  "stil": "Video-Art", "stimmung": "Stimmung", "stimme": "Stimme", "serie": "Serie",
-                 "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“ (Blockwelt)",
+                 "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“",
                  "welt_typ": "Look je Video-Typ", "ende": "Ende (Loop)",
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
@@ -467,7 +467,7 @@ def features(spec, look):
         "welt": world(spec),
         "welt_typ": world_by_type(spec),
         # Test „In dieser Stadt …“ (seit 28.11.2026, Julius' Trend-Reel): Regel-Storytime in der Blockwelt gegen die übrigen Blockwelt-Shorts
-        "stadt": ("In dieser Stadt" if spec.get("format") == "stadt" else "andere Blockwelt") if world(spec) == "Blockwelt 3D" else None,
+        "stadt": "In dieser Stadt" if spec.get("format") == "stadt" else "anderes Format",
         "ende": ending(spec),
         "effekte": look.get("effekte") if spec.get("stil") == "cartoon" else None,
         "aufbau": look.get("aufbau") if spec.get("stil") == "cartoon" else None,

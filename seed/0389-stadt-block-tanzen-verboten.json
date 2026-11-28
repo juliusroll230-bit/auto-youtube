@@ -3,29 +3,29 @@
   "stil": "cartoon",
   "welt": "block",
   "format": "stadt",
-  "niche": "Erzählung",
+  "niche": "Horror",
   "colors": [
-    "#24324a",
-    "#ffb347"
+    "#0e1220",
+    "#5a6a8a"
   ],
-  "accent": "#ffd23a",
-  "title": "In dieser Stadt ist Tanzen verboten 🕺",
-  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: In einer Stadt darf niemand tanzen, bis ein neuer Spieler die Regel nicht liest.\n\n#storytime #blockwelt #geschichte #tanzen #shorts",
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt darf niemand tanzen 💃",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt ist Tanzen verboten, und jeder weiß warum, nur ich nicht.\n\n#horror #gruselig #blockwelt #regeln #shorts",
   "tags": [
-    "storytime",
+    "horror",
+    "gruselig",
     "blockwelt",
-    "geschichte",
-    "tanzen",
+    "regeln",
     "shorts"
   ],
   "figur": {
     "farbe": "blau"
   },
-  "stimmung": "warm",
-  "frage": "Welche Regel würdest du in deiner Stadt abschaffen?",
+  "stimmung": "gruselig",
+  "frage": "Hättest du getanzt?",
   "thumb_text": [
     "Tanzen | verboten",
-    "Wer hat das erfunden?"
+    "Die Musik holt dich"
   ],
   "segments": [
     {
@@ -33,14 +33,13 @@
       "szene": {
         "typ": "figur",
         "ort": "stadt",
-        "gefuehl": "staunen",
+        "gefuehl": "angst",
         "aktion": "zeigt",
-        "objekt": "🚫",
-        "chat": "Server: Regel 1: Nicht tanzen"
+        "objekt": "🚫"
       }
     },
     {
-      "text": "Wer es doch tut, ist am nächsten Morgen vom Server verschwunden.",
+      "text": "Wer es doch tut, ist am nächsten Morgen verschwunden.",
       "szene": {
         "typ": "gruppe",
         "ort": "stadt",
@@ -50,7 +49,7 @@
       }
     },
     {
-      "text": "Ich war neu und hatte die Regel nicht gelesen.",
+      "text": "Ich war neu und kannte die Regel nicht.",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -60,63 +59,51 @@
       }
     },
     {
-      "text": "Am ersten Abend lief Musik, und meine Beine machten einfach mit.",
+      "text": "Am ersten Abend spielte Musik, und meine Beine machten mit.",
       "szene": {
         "typ": "figur",
         "ort": "stadt",
         "gefuehl": "freude",
         "aktion": "tanzt",
-        "objekt": "🎵",
-        "chat": "???: STOPP"
+        "objekt": "🎵"
       }
     },
     {
-      "text": "Plötzlich standen alle Spieler der Stadt um mich herum.",
+      "text": "Da blieb die ganze Straße stehen und starrte auf meine Füße.",
       "szene": {
         "typ": "gruppe",
         "ort": "stadt",
         "anzahl": 5,
-        "gefuehl": "wut",
+        "gefuehl": "angst",
         "aktion": "zeigt"
       }
     },
     {
-      "text": "Doch keiner meldete mich, einer nach dem anderen *tanzte* mit.",
+      "text": "Aber dann hörte die Musik auf, und niemand atmete mehr.",
       "szene": {
-        "typ": "gruppe",
-        "ort": "stadt",
-        "anzahl": 5,
-        "gefuehl": "freude",
-        "aktion": "tanzt"
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "versteckt",
+        "kamera": "nah"
       }
     },
     {
-      "text": "Die Regel hatte der *Bürgermeister* erfunden, weil er selbst nicht tanzen kann.",
+      "text": "Die Regel gilt, weil die *Musik* nur kommt, um sich jemanden zu holen.",
       "szene": {
-        "typ": "zwei",
-        "ort": "stadt",
-        "gefuehl": "staunen",
-        "aktion": "zeigt",
-        "zweite": {
-          "farbe": "gelb",
-          "gefuehl": "traurig",
-          "aktion": "haende"
-        },
-        "chat": "Bürgermeister: sorry"
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "🎵",
+        "text": "Sie holt dich"
       }
     },
     {
-      "text": "Jetzt tanzt er jeden Abend mit, ganz schief, aber glücklich.",
+      "text": "Seit der Nacht stehen meine Schuhe vor der Tür, und die Musik spielt wieder.",
       "szene": {
-        "typ": "zwei",
-        "ort": "stadt",
-        "gefuehl": "freude",
-        "aktion": "tanzt",
-        "zweite": {
-          "farbe": "gelb",
-          "gefuehl": "freude",
-          "aktion": "tanzt"
-        }
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "rennt"
       }
     }
   ]

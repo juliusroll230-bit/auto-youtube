@@ -34,23 +34,24 @@ Umrechnung der Regeln weiter unten auf 8 am Tag:
 
 Seit 26.11.2026 laufen erzählte Geschichten täglich (der meistgesehene Short ist die Geschichte „Warum Mama mir zwei Brote einpackt“, 2.800 Aufrufe).
 
-### Test: Blockwelt-Format „In dieser Stadt …“ (seit 28.11.2026, Julius: „mit dem Trend gehen, Roblox-Videos, zum Probieren“)
+### Test: Format „In dieser Stadt …“ als echte Gruselgeschichte (seit 28.11.2026, Julius: „nicht als Spiel, sondern dass man verschwindet oder was Schlimmes passiert, als wäre es in echt“)
 
-Vorbild ist ein Trend-Reel mit Blockfiguren („In this town …“, ca. 2:20 min, Stimme verstellt). Nur das **Format** übernommen,
-keine Figuren, Texte, Marken oder Spielnamen (kein „Roblox“ in Titel, Tags oder Text, unsere Figuren sind eigene Blockfiguren).
-Julius' Pakete `animate-roblox-characters` und `roblox-ai-skills` bauen Roblox-Spiele in Blender und Roblox Studio und passen nicht
-zu unserem Server; übernommen sind nur die gemessenen Bewegungs-Zeiten als zwei neue Blockwelt-Aktionen `tanzt` (Emote-Tanz)
-und `schlaegt` (Schlag mit Ausholen, Treffer, Nachschwingen). Beide gibt es nur mit `"welt": "block"`.
+Vorbild ist ein Trend-Reel mit Blockfiguren („In this town …“, ca. 2:20 min). Nur das **Format** übernommen,
+keine Figuren, Texte, Marken oder Spielnamen (kein „Roblox“ in Titel, Tags oder Text). Julius' Pakete `animate-roblox-characters`
+und `roblox-ai-skills` bauen Roblox-Spiele und passen nicht zu unserem Server; übernommen sind nur Bewegungs-Zeiten als
+Blockwelt-Aktionen `tanzt` und `schlaegt` (nur mit `"welt": "block"`).
 
-- **Jeden Tag 1 Skript** im Format: abwechselnd der Blockwelt-Geschichte-Platz (warm, lustige oder rührende Wendung)
-  und der Blockwelt-Horror-Platz (Regel-Grusel). Kein Extra-Skript, der Mix oben bleibt.
-- Im Skript `"format": "stadt"` und `"welt": "block"`. Erster Satz beginnt mit **„In dieser Stadt …“** und nennt eine seltsame Regel
-  (höchstens 12 Wörter), dazu `"chat": "Server: Regel N: …"` in der ersten Szene. Dann: was mit Leuten passiert, die die Regel brechen,
-  „ich“ breche sie (neu in der Stadt, aus Versehen …), Zwischen-Haken, **Auflösung im vorletzten Satz erklärt, warum es die Regel gibt**.
-- 60 bis 85 Wörter (Loop 45 bis 65), 2 bis 3 `"chat"`-Zeilen, gern `tanzt` oder `rennt` in der Mitte. Feld `frage` wie immer.
-- Vorbilder `seed/0389` (Geschichte) und `seed/0390` (Horror). Jede Stadt-Regel nur einmal, vorher `seed/` nach „In dieser Stadt“ durchsuchen.
-- Lernmerkmal **„Format „In dieser Stadt“ (Blockwelt)“** (`learn.features` → `stadt`) vergleicht mit den übrigen Blockwelt-Shorts.
-  Liegt es ca. 10.12. bei mind. 5 Videos je Seite klar vorn, Julius vorschlagen, 2 am Tag zu machen.
+- **Kein Spiel:** kein `"chat"`, kein „Server“, „Spieler“, „Level“, „Respawn“. Es ist eine echte Stadt, „ich“ ist ein Mensch,
+  Leute **verschwinden** oder es passiert etwas Schlimmes (gruselig, nichts Blutiges, keine echten Personen).
+- **Jeden Tag 2 Skripte** im Format, kein Extra: der Blockwelt-Horror-Platz (`"welt": "block"`, ohne Chat) und der Mystery-Platz
+  der Strichmännchen (2D, ohne `welt`). Beide `"format": "stadt"`, `"niche": "Horror"`, `"stimmung": "gruselig"`.
+- Erster Satz beginnt mit **„In dieser Stadt …“** und nennt eine seltsame Regel (höchstens 12 Wörter). Dann: was mit Leuten passiert,
+  die sie brechen (verschwunden), „ich“ breche sie (neu in der Stadt), Zwischen-Haken („Aber dann …“), **Auflösung im vorletzten
+  Satz erklärt, warum es die Regel gibt**, letzter Satz mit bösem Nachklang.
+- 60 bis 85 Wörter (Loop 45 bis 65). Feld `frage` wie immer. Jede Stadt-Regel nur einmal, vorher `seed/` nach „In dieser Stadt“ durchsuchen.
+- Vorbilder `seed/0389` (Tanzen, Block), `seed/0390` (nicht nach oben, Block, Loop), `seed/0391` (nachts kein Licht, 2D).
+- Lernmerkmal **„Format „In dieser Stadt““** (`learn.features` → `stadt`) vergleicht mit allen übrigen Shorts.
+  Liegt es ca. 10.12. bei mind. 5 Videos je Seite klar vorn, Julius vorschlagen, mehr davon zu machen.
 
 ### Aktuell-Skript (seit 23.11.2026, Julius' Wunsch nach dem Video „20 NEW Faceless YouTube Niches“)
 
