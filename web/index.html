@@ -2016,9 +2016,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       </div>
 
       <div class="card" style="margin-top:22px">
-        <div class="card-h"><div><h2>Hook-Prüfung</h2><div class="sub">Jeder Short wird vor dem Upload nach 8 Punkten für die ersten 3 Sekunden geprüft: sofort starten, kurzer erster Satz, Bewegung im Bild, Spannung, keine KI-Floskeln. Gedankenstriche und Begrüßungen entfernt die App selbst.</div></div><span class="pill" id="hookAvg"></span></div>
+        <div class="card-h"><div><h2>Hook-Prüfung</h2><div class="sub">Jeder Short wird vor dem Upload nach 8 Punkten für die ersten 3 Sekunden geprüft und bekommt eine Viral-Note bis 10 (der Einstieg zählt die Hälfte). Nach dem Rendern prüft die App das Video selbst: Ton, Stille, schwarzes oder stehendes Bild.</div></div><span class="pill" id="hookAvg"></span></div>
+        <p class="label" id="qaLine" style="margin:6px 0 0" hidden></p>
         <div class="scroll" style="margin-top:8px"><table>
-          <thead><tr><th>Als Nächstes</th><th class="r">Note</th><th class="hide-sm">Was fehlt</th></tr></thead>
+          <thead><tr><th>Als Nächstes</th><th class="r">Note</th><th class="r">Viral</th><th class="hide-sm">Was am meisten bringt</th></tr></thead>
           <tbody id="hookBody"></tbody>
         </table></div>
       </div>
@@ -3278,19 +3279,42 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     return h("span", { cls: cls, title: c.tips.length ? c.tips.join("\n") : "Alle Punkte erfüllt", text: "Hook " + c.score + "/" + c.max });
   }
 
+  function viralPill(v) {   // Viral-Note bis 10 (contentskills, seit 28.11.2026): 8 stark, 6,5 gut, darunter schwach
+    var g = v && v.viral;
+    if (!g) return null;
+    var cls = g.note >= 8 ? "hk" : g.note >= 6.5 ? "hk mid" : "hk low";
+    var tip = g.parts.map(function (p) { return p.label + " (" + p.weight + " %): " + nf1.format(p.score); }).join("\n");
+    return h("span", { cls: cls, title: (g.hook_art ? "Hook-Art: " + g.hook_art + "\n" : "") + tip, text: nf1.format(g.note) });
+  }
+
   function renderHooks(d) {
     var body = clear($("hookBody")), list = (d.queue || []).filter(function (v) { return v.hook_check; }).slice(0, 12);
     var sum = list.reduce(function (a, v) { return a + v.hook_check.score; }, 0);
-    $("hookAvg").textContent = list.length ? "Ø " + nf1.format(sum / list.length) + " von 8" : "Keine Skripte";
+    var vl = list.filter(function (v) { return v.viral; });
+    var vs = vl.reduce(function (a, v) { return a + v.viral.note; }, 0);
+    $("hookAvg").textContent = list.length ? "Ø " + nf1.format(sum / list.length) + " von 8" + (vl.length ? " · Viral " + nf1.format(vs / vl.length) : "") : "Keine Skripte";
     list.forEach(function (v) {
-      var tips = v.hook_check.tips;
+      var tips = (v.viral && v.viral.fixes && v.viral.fixes.length) ? v.viral.fixes : v.hook_check.tips;
       body.appendChild(h("tr", null, [
         h("td", null, [vidCell(v, v.hook)]),
         h("td", { cls: "r" }, [hookPill(v)]),
+        h("td", { cls: "r" }, [viralPill(v)]),
         h("td", { cls: "hide-sm" }, [tips.length ? h("ul", { cls: "hk-tips" }, tips.map(function (t) { return h("li", { text: t }); })) : h("span", { cls: "label", text: "Alles erfüllt" })])
       ]));
     });
-    if (!list.length) body.appendChild(h("tr", null, [h("td", { colspan: "3" }, [h("div", { cls: "empty" }, [h("b", { text: "Nichts in der Warteschlange" }), "Neue Skripte kommen jeden Morgen."])])]));
+    if (!list.length) body.appendChild(h("tr", null, [h("td", { colspan: "4" }, [h("div", { cls: "empty" }, [h("b", { text: "Nichts in der Warteschlange" }), "Neue Skripte kommen jeden Morgen."])])]));
+    // Video-Prüfung der letzten 15 Shorts (look.pruefung, seit 28.11.2026)
+    var qa = (d.posted || []).filter(function (v) { return v.look && v.look.pruefung; }).slice(-15);
+    var line = $("qaLine");
+    if (line) {
+      line.hidden = !qa.length;
+      if (qa.length) {
+        var bad = qa.filter(function (v) { return v.look.pruefung.status !== "ok"; });
+        var last = bad[bad.length - 1];
+        line.textContent = "Video-Prüfung der letzten " + qa.length + " Shorts: " + (qa.length - bad.length) + " ohne Befund" +
+          (bad.length ? ", " + bad.length + " mit Hinweis. Zuletzt: " + (last.look.pruefung.issues || []).join("; ") : ".");
+      }
+    }
   }
 
   function renderLooks(d) {
@@ -7138,6 +7162,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     [/Access Token|Token\b/, "Ein Zugangscode, der deine Anmeldung bei einem Dienst speichert."],
     [/Client-ID|Clientschlüssel|Client Key|Client Secret/, "Zugangsdaten deiner eigenen kleinen Google- oder TikTok-App. Brauchst du nur einmal beim Einrichten."],
     [/Lernmodus/, "Die App probiert Varianten aus und nimmt danach öfter, was mehr Aufrufe bringt."],
+    [/Viral-Note/, "Note bis 10 für ein Skript: Einstieg zählt die Hälfte, dazu Neugier, Gefühl, Kommentare und Länge. 7 ist gut, 8 stark."],
     [/Hook-Note|Hook-Prüfung|Hook\b/, "Der Einstieg: die ersten 3 Sekunden, die entscheiden, ob jemand weiterschaut."],
     [/Loop/, "Das Ende geht nahtlos in den Anfang über. So schauen viele ein zweites Mal."],
     [/Teaser(?:-Shorts?)?/, "Kurzer Short, der neugierig auf das lange Video macht."],
@@ -7314,7 +7339,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#vorbilder", what: "Was große Kanäle in deinen Nischen gerade machen. Die App liest das alle 12 Stunden selbst.",
       st: function (d) { var V = d.vorbilder || {}, c = V.channels || [], ok = c.filter(function (x) { return x.ok; }).length; return [ok ? "ok" : "warn", ok ? "Läuft automatisch" : "Wartet", ok + " von " + c.length + " Kanälen gelesen"]; } },
     { q: "v-zuschauer@Hook-Prüfung", what: "Jeder Short wird vor dem Upload geprüft: Ist der Einstieg stark genug?",
-      st: function (d) { var l = (d.queue || []).filter(function (v) { return v.hook_check; }), weak = l.filter(function (v) { return v.hook_check.score < 7; }).length; return [l.length ? "ok" : "warn", l.length ? "Läuft automatisch" : "Wartet", stNum(l.length, "Skript geprüft", "Skripte geprüft"), weak ? weak + " unter 7 von 8" : null]; } },
+      st: function (d) { var l = (d.queue || []).filter(function (v) { return v.hook_check; }), weak = l.filter(function (v) { return v.hook_check.score < 7; }).length; return [l.length ? "ok" : "warn", l.length ? "Läuft automatisch" : "Wartet", stNum(l.length, "Skript geprüft", "Skripte geprüft"), weak ? weak + " unter 7 von 8" : (l.filter(function (v) { return v.viral && v.viral.note < 6.5; }).length ? l.filter(function (v) { return v.viral && v.viral.note < 6.5; }).length + " Viral unter 6,5" : null)]; } },
     { q: "v-zuschauer@Thumbnails", what: "Die App baut für jedes Video zwei Vorschaubilder und setzt das, das besser läuft.",
       st: function (d) { var T = d.thumbs || {}, st = T.status; if (st && !st.ok) return ["err", "Fehler", st.reason === "verify" ? "Kanal noch nicht bestätigt" : "YouTube hat abgelehnt", T.missing ? T.missing + " fehlen" : null];
         return [st ? "ok" : "warn", st ? "Läuft automatisch" : "Wartet", T.missing ? T.missing + " fehlen noch" : st ? "alle gesetzt" : "noch keins gesetzt"]; } },
