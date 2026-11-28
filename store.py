@@ -1010,18 +1010,6 @@ def next_tempo(posted=None):
     return learn.choose_tempo(n, fs)
 
 
-def next_zeichenstil(posted=None):
-    """"strich" oder "kreide" (Kreidetafel) für den nächsten 2D-Short. Eigener Zähler, zählt nur 2D-Shorts."""
-    posted = learnable(posted if posted is not None else posted_items())
-    fs = learn.feature_scores(posted, now())
-    with LOCK:
-        st = state()
-        n = st.get("stil_n", 0)
-        st["stil_n"] = n + 1
-        write("state.json", st)
-    return learn.choose_style(n, fs)
-
-
 def next_abo(spec, posted=None):
     """Abo-Aufruf für den nächsten Cartoon-Short: (Variante, Satz). Eigene Zähler, zählt jeden Short mit (auch vorgerenderte),
     damit die Varianten reihum drankommen und der Satz nie zweimal hintereinander gleich ist."""

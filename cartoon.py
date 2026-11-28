@@ -84,8 +84,6 @@ def validate(spec):
         errs.append(f"Aufbau {spec['aufbau']}, erlaubt: {', '.join(learn.LAYOUTS)}")
     if spec.get("abo") and spec["abo"] not in learn.ABO_MODES:
         errs.append(f"Abo-Aufruf {spec['abo']}, erlaubt: {', '.join(learn.ABO_MODES)}")
-    if spec.get("zeichenstil") and spec["zeichenstil"] not in learn.ZEICHENSTILE:
-        errs.append(f"Zeichenstil {spec['zeichenstil']}, erlaubt: {', '.join(learn.ZEICHENSTILE)}")
     if spec.get("tempo") and spec["tempo"] not in learn.TEMPOS:
         errs.append(f"Tempo {spec['tempo']}, erlaubt: {', '.join(learn.TEMPOS)}")
     if spec.get("musik") and spec["musik"] not in {m for ms in learn.MUSIC_FOR_MOOD.values() for m in ms}:
@@ -209,8 +207,6 @@ def plan(spec, timings, total, cta_at=None):
         sc.setdefault("figur", spec.get("figur") or {"farbe": "rot"})
     return {"scenes": scenes, "words": word_times(segs, timings, spec.get("language") or "de"), "dur": round(total, 3), "stimmung": mood(spec),
             "welt": spec.get("welt") or "strich", "figur": spec.get("figur") or {},  # "block": 3D-Blockwelt
-            # Test Zeichenstil (seit 28.11.2026): "kreide" = dieselben 2D-Szenen als Kreidezeichnung auf der Tafel
-            "zeichenstil": zeichenstil(spec),
             "wide": is_long(spec),  # lange Videos: Querformat 1920x1080
             # Soundeffekte "stark": Bild-Stoß mit kurzem Aufblitzen auf der Auflösung
             "punch": make_short.accent_time(timings) if fx else None,
@@ -232,13 +228,6 @@ def plan(spec, timings, total, cta_at=None):
             "halten": spec.get("halten") if spec.get("halten") in learn.HOLDS and not is_long(spec) else "ohne",
             "frage": question(spec) if not is_long(spec) else None,
             "aufloesung": make_short.accent_time(timings) or (round(timings[-1][0], 3) if timings else None)}
-
-
-def zeichenstil(spec):
-    """Zeichenstil der 2D-Shorts: "strich" (bisher) oder "kreide" (Kreidetafel). Blockwelt und lange Videos bleiben wie sie sind."""
-    if spec.get("welt") == "block" or is_long(spec):
-        return "strich"
-    return spec.get("zeichenstil") if spec.get("zeichenstil") in learn.ZEICHENSTILE else "strich"
 
 
 def question(spec):

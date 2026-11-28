@@ -247,9 +247,6 @@ def render_short(spec):
                 ex = store.next_extras(spec)
                 for k in ("musik", "uebergang", "halten"):
                     look[k] = spec.get(k) or ex[k]
-                # Test Zeichenstil: 2 von 8 2D-Shorts als Kreidetafel (seit 28.11.2026)
-                if spec.get("welt") != "block":
-                    look["zeichenstil"] = spec["zeichenstil"] if spec.get("zeichenstil") in learn.ZEICHENSTILE else store.next_zeichenstil()
                 if look["tempo"] == "schnell":
                     look["uebergang"] = None   # schnell hat eigene harte Schnitte, der Übergang zählt dort nicht
             if learn.abo_ok(spec):  # Test Abo-Aufruf am Ende (gesprochen / nur eingeblendet / ohne)

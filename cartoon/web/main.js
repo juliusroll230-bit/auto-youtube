@@ -6,7 +6,7 @@ const buf = document.createElement('canvas'); buf.width = W; buf.height = H; con
 const DUR = PLAN.dur;
 const DARK = PLAN.stimmung === 'gruselig' || PLAN.stimmung === 'mysterioes'; // dunklerer Look mit Nebel
 // Heller Look (Messwerte aus dem MIT-Paket claude-animated-shorts): Schwarz leicht angehoben und warm, kräftigere Farben, dezenter Rand.
-const GRADE = !DARK && PLAN.zeichenstil !== 'kreide';
+const GRADE = !DARK;
 const gbuf = document.createElement('canvas'); gbuf.width = W; gbuf.height = H; const gctx = gbuf.getContext('2d');
 function grade(c) {
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
@@ -60,47 +60,6 @@ function drawCaption(ctx, t) {
   text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', FAST ? 18 : 14, 'Poppins', 700);
   ctx.shadowColor = 'transparent'; text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', 0, 'Poppins', 700);
   ctx.restore();
-}
-// Test Zeichenstil „Kreidetafel“ (seit 28.11.2026, Julius: „ein anderer Animationsstil wäre interessant“): dieselben 2D-Szenen,
-// aber als Kreidezeichnung auf einer dunkelgrünen Tafel. Umrisse und Tinte werden zu Kreidestrichen, die Farben bleiben als
-// zarter Kreidestaub. Bild läuft „auf Zweiern“ (12 Bilder pro Sekunde) mit leichtem Wackeln wie gezeichnet. Alles selbst erzeugt.
-const KREIDE = PLAN.zeichenstil === 'kreide' && PLAN.welt !== 'block' && !WIDE;
-const kc = KREIDE ? [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }) : [];
-const BOARD = KREIDE ? (() => {   // Tafel einmal zeichnen: Grün mit Wischspuren, dunklem Rand und Holzrahmen-Schatten
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), R = rng(77);
-  g.fillStyle = '#21423a'; g.fillRect(0, 0, W, H);
-  for (let k = 0; k < 26; k++) {   // alte, weggewischte Kreide
-    g.save(); g.globalAlpha = .035 + R() * .04; g.translate(R() * W, R() * H); g.rotate((R() - .5) * .6);
-    const e = g.createRadialGradient(0, 0, 10, 0, 0, 260 + R() * 300); e.addColorStop(0, '#d9e6dc'); e.addColorStop(1, 'rgba(217,230,220,0)');
-    g.fillStyle = e; g.scale(1.9, .55); circle(g, 0, 0, 560); g.fill(); g.restore();
-  }
-  const v = g.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
-  g.fillStyle = v; g.fillRect(0, 0, W, H);
-  return c;
-})() : null;
-const DUST = KREIDE ? (() => {   // Körnung der Kreide: helle Fasern, damit Striche nicht wie gedruckt aussehen
-  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), R = rng(5), id = g.createImageData(512, 512);
-  for (let i = 0; i < id.data.length; i += 4) { const v = 150 + R() * 105; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
-  g.putImageData(id, 0, 0); return c;
-})() : null;
-function chalkify(src, f, texty) {
-  const [a, b, e, m] = kc.map(c => c.getContext('2d'));
-  const pad = (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'copy'; c.filter = 'none'; };
-  // 1) Kanten: Graubild minus weichgezeichnetes Graubild, dann hart gemacht -> helle Linien auf Schwarz
-  pad(a); a.filter = 'grayscale(1)'; a.drawImage(src, 0, 0);
-  pad(b); b.filter = 'grayscale(1) blur(3px)'; b.drawImage(src, 0, 0);
-  a.filter = 'none'; a.globalCompositeOperation = 'difference'; a.drawImage(kc[1], 0, 0);
-  pad(e); e.filter = 'brightness(6) contrast(2.2) grayscale(1)'; e.drawImage(kc[0], 0, 0);
-  // 2) Tinte (die dunklen Umrisse der Figuren) direkt als Kreide: nur sehr dunkle Stellen werden weiß
-  pad(b); b.filter = 'grayscale(1) invert(1) brightness(.58) contrast(10)'; b.drawImage(src, 0, 0);
-  e.filter = 'none'; e.globalCompositeOperation = 'lighten'; e.drawImage(kc[1], 0, 0);
-  // 3) Körnung in die Striche
-  e.globalCompositeOperation = 'multiply'; e.fillStyle = e.createPattern(DUST, 'repeat'); e.save(); e.translate((f * 53) % 512, (f * 29) % 512); e.fillRect(-512, -512, W + 1024, H + 1024); e.restore();
-  // 4) Tafel + Farbe als Kreidestaub + Striche
-  pad(m); m.drawImage(BOARD, 0, 0);
-  m.globalCompositeOperation = 'screen'; m.globalAlpha = texty ? .45 : .2; m.filter = 'saturate(2) contrast(1.3)'; m.drawImage(src, 0, 0);   // Schrift-Szenen mehr Farbe, sonst unlesbar
-  m.filter = 'none'; m.globalAlpha = .96; m.drawImage(kc[2], 0, 0);
-  pad(src.getContext('2d')); src.getContext('2d').drawImage(kc[3], 0, 0);
 }
 function renderShot(ctx, i, t) {
   const s = SHOTS[i];
@@ -258,13 +217,7 @@ function renderFrame(f) {
   if (s.tr === 'whip' && i < SHOTS.length - 1 && t > s.end - WT) { const p = easeIn((t - (s.end - WT)) / WT); dx = -p * 420; blur = p * 260; }
   const prev = SHOTS[i - 1];
   if (prev && prev.tr === 'whip' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT); dx = p * 420; blur = p * 260; }
-  if (KREIDE) {   // „auf Zweiern“: nur jedes zweite Bild neu zeichnen, mit kleinem Wackeln wie von Hand
-    const tf = Math.floor(f / 2) * 2 / FPS, j = Math.floor(f / 2);
-    renderShot(bctx, i, Math.min(Math.max(tf, s.start), s.end - 1e-3));
-    chalkify(buf, j, TEXTY.has(PLAN.scenes[i] && PLAN.scenes[i].typ));
-    const R = rng(j * 7 + 3), jx = (R() - .5) * 5, jy = (R() - .5) * 5;
-    if (jx || jy) { gctx.globalCompositeOperation = 'copy'; gctx.drawImage(buf, 0, 0); bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.drawImage(gbuf, jx, jy); }
-  } else renderShot(bctx, i, t);
+  renderShot(bctx, i, t);
   const pt = PLAN.punch != null ? t - PLAN.punch : -1;
   ZOOM = pt >= 0 && pt < 1.2 ? 1 + .12 * Math.exp(-pt * 4) * (1 - Math.exp(-pt * 40)) : 1;
   if (PLAN.fx === 'voll') {   // langsamer Kamera-Zug in jeder Einstellung + kurzer Zoom auf jedem Schlüsselwort

@@ -232,15 +232,6 @@ lesen selbst Titel und Aufrufe ihrer neuesten Videos. Für die tägliche Skript-
   („Geh nachts nie zum Eiswagen“, „Du hast 60 Sekunden, um …“) an vertrauten Orten (Schule, Bus, Supermarkt);
   ab und zu ein Mitmach-Hook („Teste dich: …“) oder eine Wahl-Frage („Welche Tür würdest du nehmen?“).
 
-### Test: Zeichenstil „Kreidetafel“ (seit 28.11.2026, Julius: „ein anderer Animationsstil wäre auch interessant“)
-
-Dritter Look neben Strichmännchen (2D) und Blockwelt (3D): dieselben 2D-Szenen als **Kreidezeichnung auf einer grünen Tafel**
-(`cartoon/web/main.js` `chalkify`, Bild „auf Zweiern“ mit leichtem Wackeln, Farbe nur als Kreidestaub). Die App wählt selbst
-**2 von 8 2D-Shorts** (`learn.choose_style`, `store.next_zeichenstil`, `look.zeichenstil`, Merkmal „Zeichenstil (Kreide/Strich)“).
-Liegt „kreide“ nach mind. 5 Videos je Seite 30 % vorn, bekommt es 2 Plätze mehr; dann Julius fragen, ob mehr davon.
-Die tägliche Skript-Aufgabe ändert sich nicht. Zum Ausprobieren im Skript `"zeichenstil": "kreide"`. Kleine Schrift auf Karten
-(`akte`) ist in Kreide schwerer lesbar, darum dort wichtige Wörter auch in den gesprochenen Text. Test: `tests/zeichenstil_test.py`.
-
 ### Vorbild-Taktiken und besseres Lernsystem (seit 25.11.2026, Julius' Wunsch)
 
 Julius: „Taktiken der anderen Kanäle übernehmen, Musik und Stimme anpassen, coolere Übergänge, mehr was die Leute dranhält,
