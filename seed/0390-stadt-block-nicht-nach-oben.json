@@ -36,8 +36,7 @@
         "ort": "stadt",
         "gefuehl": "angst",
         "aktion": "zittert",
-        "objekt": "⬆️",
-        "chat": "Server: Regel 3: Nie nach oben schauen"
+        "objekt": "⬆️"
       }
     },
     {
@@ -61,8 +60,7 @@
           "farbe": "lila",
           "gefuehl": "angst",
           "aktion": "schlurft"
-        },
-        "chat": "Ich: warum?"
+        }
       }
     },
     {
@@ -100,8 +98,7 @@
         "typ": "figur",
         "ort": "strasse",
         "gefuehl": "angst",
-        "aktion": "zittert",
-        "chat": "Server: 1 Spieler entdeckt"
+        "aktion": "zittert"
       }
     },
     {

@@ -1,0 +1,106 @@
+{
+  "slug": "stadt-nachts-kein-licht",
+  "stil": "cartoon",
+  "format": "stadt",
+  "niche": "Horror",
+  "colors": [
+    "#0b0d16",
+    "#3a4660"
+  ],
+  "accent": "#ffd23a",
+  "title": "In dieser Stadt macht nachts niemand Licht an 💡",
+  "description": "Eine ausgedachte Gruselgeschichte: In dieser Stadt bleibt es nachts dunkel. Ich wollte wissen, warum.\n\n#horror #gruselig #regeln #storytime #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "regeln",
+    "storytime",
+    "shorts"
+  ],
+  "stimmung": "gruselig",
+  "frage": "Hättest du das Licht angemacht?",
+  "thumb_text": [
+    "Licht an | verboten",
+    "Sie stehen draußen"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt macht nachts niemand *Licht* an.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Wer es doch tut, ist am Morgen nicht mehr da.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "zittert"
+      }
+    },
+    {
+      "text": "Ich zog neu ein und hatte keine Kerze.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "denkt",
+        "objekt": "🕯️"
+      }
+    },
+    {
+      "text": "In der ersten Nacht tastete ich nach dem Schalter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Aber dann klopfte es leise an jedem Fenster der Straße.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strasse",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "schlurft"
+      }
+    },
+    {
+      "text": "Draußen standen Leute, die alle zu meinem Haus sahen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strasse",
+        "anzahl": 5,
+        "gefuehl": "wut",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Die Regel gibt es, damit *sie* nicht merken, welches Haus bewohnt ist.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏠",
+        "text": "Wer wohnt hier?"
+      }
+    },
+    {
+      "text": "Jetzt sitze ich im Dunkeln und höre sie noch immer atmen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "versteckt"
+      }
+    }
+  ]
+}
