@@ -9,12 +9,12 @@
   ],
   "accent": "#ffd23a",
   "title": "In dieser Stadt macht nachts niemand Licht an 💡",
-  "description": "Eine ausgedachte Gruselgeschichte: In dieser Stadt bleibt es nachts dunkel. Ich wollte wissen, warum.\n\n#horror #gruselig #regeln #storytime #shorts",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt es nachts dunkel. Ich wollte wissen, warum.\n\n#horror #gruselig #regeln #blockwelt #shorts",
   "tags": [
     "horror",
     "gruselig",
+    "blockwelt",
     "regeln",
-    "storytime",
     "shorts"
   ],
   "stimmung": "gruselig",
@@ -102,5 +102,9 @@
         "aktion": "versteckt"
       }
     }
-  ]
+  ],
+  "welt": "block",
+  "figur": {
+    "farbe": "lila"
+  }
 }
