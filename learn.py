@@ -254,7 +254,7 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D",
                  "welt_typ": "Look je Video-Typ", "ende": "Ende (Loop)",
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
-                 "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
+                 "tempo": "Tempo (schnell)", "zeichenstil": "Zeichenstil (Kreide/Strich)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
                  "aktuell": "Aktuelles Thema", "musik": "Musik", "uebergang": "Übergang (Cartoon)",
                  "halten": "Dranbleiben (Frage oben/Balken)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
@@ -283,6 +283,14 @@ LAYOUT_LEAD = 1.3                     # ... und mindestens 30 % vorne
 TEMPOS = ("normal", "schnell")
 TEMPO_SLOTS = {3: "schnell", 11: "schnell"}   # Plätze im 15er-Kreis (Spannung liegt auf 7)
 TEMPO_BONUS = (0, 5, 9, 13)                   # läuft "schnell" klar besser, bekommt es diese Plätze dazu
+
+
+# Zeichenstil (Test seit 28.11.2026, Julius: „ein anderer Animationsstil wäre auch interessant“): 2D-Shorts als
+# Kreidezeichnung auf einer Tafel statt bunter Strichmännchen. 2 von 8 2D-Shorts, läuft "kreide" klar besser, 2 Plätze mehr.
+ZEICHENSTILE = ("strich", "kreide")
+STYLE_CYCLE = 8
+STYLE_SLOTS = {2: "kreide", 6: "kreide"}
+STYLE_BONUS = (0, 4)
 
 
 # Vorbild-Taktiken (Test seit 25.11.2026, Julius: „was auf mehreren Kanälen am besten läuft, bei uns auch machen“).
@@ -470,6 +478,8 @@ def features(spec, look):
         "effekte": look.get("effekte") if spec.get("stil") == "cartoon" else None,
         "aufbau": look.get("aufbau") if spec.get("stil") == "cartoon" else None,
         "tempo": look.get("tempo") if spec.get("stil") == "cartoon" else None,
+        # Zeichenstil (seit 28.11.2026): nur 2D-Shorts mit Wert, alte Shorts und Blockwelt zählen nicht mit
+        "zeichenstil": look.get("zeichenstil") if world(spec) == "Strichmännchen 2D" else None,
         "aktuell": ("aktuell" if spec.get("aktuell") else "zeitlos") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "abo": look.get("abo") if abo_ok(spec) else None,   # nur neue Shorts haben den Wert, alte zählen nicht mit
         "abo_text": look.get("abo_text") if abo_ok(spec) and look.get("abo") in ("gesprochen", "eingeblendet") else None,
@@ -574,6 +584,19 @@ def choose_tempo(n, fscores):
         return TEMPO_SLOTS[pos]
     win = layout_winner(fscores, "tempo")
     return win if win and pos in TEMPO_BONUS else "normal"
+
+
+def choose_style(n, fscores):
+    """Für den n-ten 2D-Short: fest 2 "kreide" pro 8 (Test), sonst "strich". Läuft "kreide" klar besser, 2 Plätze mehr."""
+    pos = n % STYLE_CYCLE
+    if pos in STYLE_SLOTS:
+        return STYLE_SLOTS[pos]
+    vals = fscores.get("zeichenstil", {})
+    base = vals.get("strich")
+    if pos in STYLE_BONUS and layout_winner({"zeichenstil": {"normal": base, **{k: v for k, v in vals.items() if k != "strich"}}}
+                                            if base else {}, "zeichenstil") == "kreide":
+        return "kreide"
+    return "strich"
 
 
 def choose_thumb(fscores, step):
