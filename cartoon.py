@@ -35,7 +35,8 @@ PLACES = {"strand", "meer", "stadt", "wald", "feld", "nacht", "haus", "kinderzim
           "dunkelwald"}
 MOODS = {"freude", "angst", "staunen", "wut", "traurig", "denken", "cool", "neutral", "k_o"}
 ACTIONS = {"steht", "zeigt", "winkt", "jubelt", "rennt", "zittert", "denkt", "faellt", "schockiert", "haende",
-           "schlurft", "versteckt"}
+           "schlurft", "versteckt", "tanzt", "schlaegt"}
+BLOCK_ACTIONS = {"tanzt", "schlaegt"}   # nur in der Blockwelt (3D), seit 28.11.2026
 WEATHER = {"regen", "nebel", "blitz", "schnee"}
 MONSTERS = {"zombie", "geist", "schatten"}
 COLORS = {"rot", "blau", "gelb", "gruen", "lila", "navy"}
@@ -110,6 +111,8 @@ def validate(spec):
             errs.append(f"Segment {i}: Gefühl {sc['gefuehl']}")
         if sc.get("aktion") and sc["aktion"] not in ACTIONS:
             errs.append(f"Segment {i}: Aktion {sc['aktion']}")
+        if sc.get("aktion") in BLOCK_ACTIONS and spec.get("welt") != "block":
+            errs.append(f"Segment {i}: Aktion {sc['aktion']} gibt es nur in der Blockwelt")
         if sc.get("wetter") and sc["wetter"] not in WEATHER:
             errs.append(f"Segment {i}: Wetter {sc['wetter']}")
         m = sc.get("monster")

@@ -1,0 +1,117 @@
+{
+  "slug": "stadt-block-nicht-nach-oben",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt schaut niemand nach oben 👀",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt laufen alle mit gesenktem Kopf. Niemand sagt, warum.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "gruselig",
+  "ende": "loop",
+  "frage": "Hättest du nach oben geschaut?",
+  "thumb_text": [
+    "Kopf runter | warum?",
+    "Es schaut zurück"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt schaut niemand nach *oben*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⬆️",
+        "chat": "Server: Regel 3: Nie nach oben schauen"
+      }
+    },
+    {
+      "text": "Alle laufen mit gesenktem Kopf, sogar mittags.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "traurig",
+        "aktion": "schlurft"
+      }
+    },
+    {
+      "text": "Doch als ich fragte, warum, sah mich niemand an.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "angst",
+          "aktion": "schlurft"
+        },
+        "chat": "Ich: warum?"
+      }
+    },
+    {
+      "text": "In der dritten Nacht klopfte es über meinem Kopf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "versteckt",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich hielt es nicht aus und schaute hoch.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Über der ganzen Stadt hing ein riesiges *Auge* aus Blöcken.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "👁️",
+        "text": "Es schaut zurück"
+      }
+    },
+    {
+      "text": "Die Regel war nicht für uns da, sondern damit *es* uns nicht bemerkt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "chat": "Server: 1 Spieler entdeckt"
+      }
+    },
+    {
+      "text": "Jetzt weiß es, wo ich wohne, also merk dir gut",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    }
+  ]
+}

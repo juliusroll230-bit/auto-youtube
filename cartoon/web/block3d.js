@@ -91,6 +91,20 @@ const B3 = (() => {
       case 'denkt': set(0, -2.3, 0, 0, 0, -.6); u.head.rotation.z = .12; break;
       case 'haende': set(-2.3, -2.3, 0, 0, .5, -.5); break;
       case 'versteckt': set(-2.4, -2.4, -1.3, -1.3, .4, -.4); y = -1.1; break;
+      // Neue Bewegungen (28.11.2026), Zeiten nach den gemessenen Pose-Rezepten aus Julius' Paket roblox-ai-skills (Wissen, kein Code):
+      // Schlag ca. 0,5 s: Deckung, Ausholen bei ca. 16 %, Treffer bei ca. 56 %, Nachschwingen, zurück in die Deckung.
+      case 'schlaegt': {
+        const q = (lt % .6) / .6, k = q < .16 ? q / .16 : q < .56 ? 1 - (q - .16) / .4 : q < .72 ? 0 : (q - .72) / .28;
+        const hit = q >= .16 && q < .72 ? Math.sin(Math.min(1, (q - .16) / .4) * Math.PI / 2) * (q < .56 ? 1 : 1 - (q - .56) / .16 * .3) : 0;
+        set(-1.25, -1.1 + .35 * (q < .16 ? k : 0) - .5 * hit, .25, -.2, -.2, .2); u.head.rotation.y = -.1 * hit;
+        break;
+      }
+      // Tanz wie ein Emote: Arme wechseln oben/unten im Takt, Hüfte schwingt, kleiner Hüpfer auf jedem Schlag.
+      case 'tanzt': {
+        const b = Math.sin(lt * Math.PI * 4 + seed), b2 = Math.sin(lt * Math.PI * 2 + seed);
+        set(-2.6 + 1.2 * (b > 0 ? b : 0), -2.6 + 1.2 * (b < 0 ? -b : 0), .35 * b2, -.35 * b2, -.4, .4);
+        y = Math.abs(b) * .25; fig.rotation.z = .08 * b2; u.head.rotation.z = -.12 * b2; break;
+      }
       case 'faellt': set(-2.6, -2.2, .4, -.3); fig.rotation.z = -Math.min(1.45, lt * 2.2); break;
       default: set(Math.sin(lt * 2 + seed) * .05, -Math.sin(lt * 2 + seed) * .05, 0, 0); u.head.rotation.y = Math.sin(lt * .9 + seed) * .25;
     }
