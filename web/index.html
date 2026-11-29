@@ -2362,6 +2362,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                   <option value="private">Privat</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="firmaOn">Firmen-Spiel (Abo Motors, Burger, Rakete, Games, täglich 20 Uhr)</label>
+                <select id="firmaOn">
+                  <option value="0">Pausiert</option>
+                  <option value="1">An</option>
+                </select>
+              </div>
               <div class="row"><button class="btn primary" type="submit" id="planSave">Speichern</button><span class="msg" id="planMsg"></span></div>
             </form>
           </div>
@@ -6206,6 +6213,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       })(i);
     });
     $("privacy").value = d.privacy || "public";
+    if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
   }
 
   function render() {
@@ -6841,7 +6849,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {

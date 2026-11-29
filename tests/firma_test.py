@@ -71,6 +71,9 @@ import store  # noqa: E402
 store.write("channel.json", {"id": "own", "subscribers": 41})
 server.yt.recent_comments = lambda cfg, cid: comments
 server.yt.public_subscribers = lambda cfg: subs
+assert store.firma_hour({"firma_hour": 20}) is None, "Firmen-Spiel ist pausiert (Standard aus)"
+assert store.firma_hour({**store.DEFAULT_CONFIG}) is None and store.DEFAULT_CONFIG["firma_on"] is False
+assert store.firma_hour({"firma_hour": 20, "firma_on": True}) == 20
 assert store.due_firma(None) is None and store.due_firma(20, store.now().replace(hour=19)) is None
 key = store.due_firma(20, store.now().replace(hour=21))
 assert key
