@@ -1,0 +1,113 @@
+{
+  "slug": "erklaert-block-hoehe-luft-duenn",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn dir die Luft dünn wird? 🏔️",
+  "description": "Erklärt in der Blockwelt: Was dein Körper in großer Höhe macht, wenn weniger Sauerstoff ankommt.\n\n#wissen #körper #berge #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "berge",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Berg | Luft wird dünn",
+    "Der Körper passt sich an"
+  ],
+  "segments": [
+    {
+      "text": "Du steigst auf einen hohen Berg, und plötzlich fehlt dir die Luft.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🏔️"
+      }
+    },
+    {
+      "text": "Oben ist der Luftdruck viel niedriger als unten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌬️",
+        "text": "Weniger Druck"
+      }
+    },
+    {
+      "text": "Mit jedem Atemzug kommt *weniger* Sauerstoff an.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🫁",
+        "text": "Weniger Sauerstoff"
+      }
+    },
+    {
+      "text": "Dein Herz schlägt schneller, und du atmest hastiger.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Viele bekommen Kopfschmerzen und Schwindel.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "text": "Höhenkrankheit"
+      }
+    },
+    {
+      "text": "Ab achttausend Metern nennen Bergsteiger es *Todeszone*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⛰️",
+        "text": "Todeszone"
+      }
+    },
+    {
+      "text": "Dein Körper kann sich anpassen, aber nur mit *Zeit*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Dann bildet er mehr rote Blutkörperchen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🩸",
+        "text": "Mehr Blutkörperchen"
+      }
+    }
+  ],
+  "frage": "Was war dein höchster Berg?",
+  "nachbau": "erklaert-extreme-kaelte-koerper"
+}

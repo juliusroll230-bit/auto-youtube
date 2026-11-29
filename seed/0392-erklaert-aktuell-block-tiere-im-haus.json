@@ -1,0 +1,114 @@
+{
+  "slug": "erklaert-aktuell-block-tiere-im-haus",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Wie viele Tiere wohnen heimlich bei dir? 🪲",
+  "description": "Aktuell in der Blockwelt: Eine neue Studie in der Fachzeitschrift Ecology hat über zweitausend wilde Tierarten in Häusern in den USA und Kanada gezählt (Meldungen vom 24. bis 27.11.2026).\n\n#wissen #aktuell #tiere #haus #shorts",
+  "tags": [
+    "wissen",
+    "aktuell",
+    "tiere",
+    "haus",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Dein Haus | über 2.000 Arten",
+    "Du bist nie allein"
+  ],
+  "segments": [
+    {
+      "text": "Wie viele wilde Tiere wohnen gerade bei dir im Haus?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🪲",
+        "chat": "Spieler: keins!"
+      }
+    },
+    {
+      "text": "Forscher zählten über *zweitausend* Arten in Häusern.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏠",
+        "text": "Über 2.000 Arten"
+      }
+    },
+    {
+      "text": "Dreitausend Freiwillige schickten Fotos aus ihren Zimmern.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "📸",
+        "text": "Fotos von Freiwilligen"
+      }
+    },
+    {
+      "text": "Fast alle waren *Insekten*, Spinnen und ihre Verwandten.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Jemand meldete sogar einen Alligator in der Garage.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "text": "Ein Alligator"
+      }
+    },
+    {
+      "text": "Am häufigsten war ein asiatischer Marienkäfer.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐞",
+        "text": "Platz eins"
+      }
+    },
+    {
+      "text": "Du wohnst also *nie allein*, nicht mal ohne Familie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Lass die Spinnen ruhig dort, sie jagen Insekten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🕷️",
+        "text": "Hausgäste"
+      }
+    }
+  ],
+  "aktuell": true,
+  "frage": "Welches Tier hast du schon mal in deinem Zimmer gefunden?"
+}

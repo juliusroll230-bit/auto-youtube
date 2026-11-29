@@ -1,0 +1,701 @@
+{
+  "slug": "mystery-nazca-linien-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#2a1c14",
+    "#e0a458"
+  ],
+  "accent": "#ffd166",
+  "title": "Nazca-Linien: Wozu zeichnete man Bilder für den Himmel? 🦅",
+  "description": "In der Wüste von Peru liegen riesige Figuren, die man nur von oben erkennt. Wir erzählen die Geschichte der Nazca-Linien: Entdeckung, Technik, Theorien und was Forscher heute wissen.\n\n#mystery #rätsel #geschichte #peru #nazca",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "geschichte",
+    "peru",
+    "nazca"
+  ],
+  "figur": {
+    "farbe": "gelb",
+    "hut": "zylinder",
+    "name": "Forscher"
+  },
+  "thumb_text": [
+    "Nazca | Bilder für den Himmel",
+    "Wozu waren sie da"
+  ],
+  "frage": "Wozu haben die Menschen die Linien gezeichnet?",
+  "segments": [
+    {
+      "text": "Mitten in der Wüste von Peru liegen Bilder, die so groß sind, dass man sie vom Boden aus gar nicht erkennt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🦅"
+      }
+    },
+    {
+      "text": "Ein Affe, ein Vogel, eine Spinne, jeweils viele Meter lang, in den Sand gezeichnet. Wer hat das gemacht, und warum?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "🐒",
+        "text": "Bilder im Sand"
+      }
+    },
+    {
+      "text": "Das ist die Geschichte der Nazca-Linien, eines der berühmtesten Rätsel der Welt, und die Antwort ist spannender, als viele denken.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🦅",
+        "text": "Nazca-Linien"
+      }
+    },
+    {
+      "text": "Wir schauen auf den Ort, auf die Entdeckung, auf die Technik, auf die großen Theorien und am Ende darauf, was Forscher heute wissen.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Der Plan"
+      }
+    },
+    {
+      "text": "Beginnen wir in Südperu, nahe der Stadt Nazca, in einer Landschaft aus Sand, Steinen und fast ohne Regen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🏜️"
+      }
+    },
+    {
+      "text": "Die Ebene liegt zwischen den Tälern mehrerer kleiner Flüsse, und sie ist eine der trockensten Gegenden der Erde.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Wüste in Peru"
+      }
+    },
+    {
+      "text": "Auf einer Fläche von etwa fünfhundert Quadratkilometern liegen dort Linien, Dreiecke und Figuren.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 500,
+        "einheit": "Quadratkilometer",
+        "objekt": "📐",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Manche Linien sind schnurgerade und bis zu zwanzig Kilometer lang, so als hätte jemand mit einem riesigen Lineal gearbeitet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "📏",
+        "text": "Bis zu 20 km lang"
+      }
+    },
+    {
+      "text": "Daneben gibt es Figuren, die zehn bis mehrere hundert Meter groß sind, zum Beispiel Affen, Vögel, Menschen und Wale.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐒"
+      }
+    },
+    {
+      "text": "Zu den bekanntesten Figuren zählen ein Affe, ein Kolibri und eine Spinne, jede viele Meter groß.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🕷️",
+        "text": "Affe, Kolibri, Spinne"
+      }
+    },
+    {
+      "text": "Insgesamt sind es über fünfzehnhundert solcher Scharrbilder, und jedes Jahr werden es mehr, die man neu entdeckt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "🔍",
+        "text": "Über 1.500 Bilder"
+      }
+    },
+    {
+      "text": "Das Seltsame ist: Wer mitten in dieser Ebene steht, sieht fast nichts, nur Steine, Staub und ein paar flache Rillen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Erst von einem Hügel oder aus der Luft fügt sich alles zu klaren, riesigen Formen zusammen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "⛰️",
+        "text": "Nur von oben"
+      }
+    },
+    {
+      "text": "Wie wurden sie entdeckt? Schon im sechzehnten Jahrhundert berichteten spanische Reisende von merkwürdigen Linien im Boden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📜"
+      }
+    },
+    {
+      "text": "Sie hielten sie für alte Wege oder Markierungen, denn aus der Nähe sah man nur lange Streifen im Sand.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🛤️",
+        "text": "Alte Wege?"
+      }
+    },
+    {
+      "text": "Erst in den Zwanzigerjahren des letzten Jahrhunderts, als die ersten Flugzeuge über die Wüste flogen, erkannte man das große Bild.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1926",
+        "text": "Linien von oben",
+        "objekt": "✈️"
+      }
+    },
+    {
+      "text": "Ein peruanischer Archäologe entdeckte damals bei Wanderungen gerade Linien, Zickzack und Trapeze, und beschrieb sie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧭"
+      }
+    },
+    {
+      "text": "Im Jahr neunzehnhundertvierzig kam ein amerikanischer Forscher namens Paul Kosok in die Gegend und erkannte, dass es auch Tierbilder gibt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🐦",
+        "text": "Ein Vogelbild"
+      }
+    },
+    {
+      "text": "Dann stieß eine junge Deutsche dazu, die Lehrerin Maria Reiche, und für sie wurden die Linien zur Lebensaufgabe.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "👩‍🏫"
+      }
+    },
+    {
+      "text": "Sie war überzeugt, dass die Linien mit dem Himmel zusammenhängen, und nannte sie eine Art riesigen Kalender.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "weltall",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Sie vermaß viele Linien, legte verdeckte Figuren frei und setzte sich ihr Leben lang dafür ein, die Bilder zu schützen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🧹",
+        "text": "Linien freigelegt"
+      }
+    },
+    {
+      "text": "Aber wie malt man etwas, das man nur von oben sieht? Die Antwort ist überraschend einfach und genial zugleich.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "❓",
+        "text": "Wie malt man das?"
+      }
+    },
+    {
+      "text": "Der Boden besteht aus dunklen, rostroten Steinen, die von einer dünnen Schicht überzogen sind, dem Wüstenlack.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪨"
+      }
+    },
+    {
+      "text": "Wer diese Steine zur Seite räumt, legt darunter helleren, gelblichen Sand frei, und dieser Kontrast bildet eine Linie.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🧱",
+        "text": "Dunkel gegen hell"
+      }
+    },
+    {
+      "text": "So entsteht aus dunklem Boden und hellem Untergrund eine Zeichnung, ohne dass man etwas aufmalen müsste.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🪨",
+          "text": "Dunkle Steine"
+        },
+        "rechts": {
+          "objekt": "🟨",
+          "text": "Heller Sand"
+        }
+      }
+    },
+    {
+      "text": "Der Vorteil dieser Methode ist, dass man Fehler früh sieht und eine Linie Stück für Stück verbessern kann.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🔧",
+        "text": "Fehler korrigieren"
+      }
+    },
+    {
+      "text": "Teilweise haben die Menschen auch Steine zu kleinen Wällen aufgehäuft, aber meist haben sie einfach den Boden freigelegt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "haende",
+        "objekt": "🧑‍🌾"
+      }
+    },
+    {
+      "text": "Weil in der Gegend fast kein Regen fällt und kaum Wind weht, bleiben die Spuren Jahrhunderte, ja Jahrtausende sichtbar.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🌵",
+        "text": "Fast kein Regen"
+      }
+    },
+    {
+      "text": "Doch wie konnten die Menschen so gerade Linien und so riesige Figuren zeichnen, ohne sie von oben zu sehen?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "📐",
+        "text": "Ohne Blick von oben"
+      }
+    },
+    {
+      "text": "Dazu braucht man vermutlich keine Hubschrauber, sondern ein Seil, einige Pfähle und einen kleinen Entwurf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪢"
+      }
+    },
+    {
+      "text": "Man zeichnet ein Bild klein und überträgt es, so die Vermutung, mit Pfählen und Schnüren Stück für Stück auf den Boden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "📝",
+        "text": "Kleiner Plan"
+      }
+    },
+    {
+      "text": "Eine Gruppe Menschen, einige Pfähle und viel Geduld, und so kann auch eine Figur von mehreren Dutzend Metern entstehen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "wueste",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "text": "Teamarbeit"
+      }
+    },
+    {
+      "text": "Wer waren die Künstler? Die Linien stammen von den Völkern der Paracas- und der Nazca-Kultur.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🏺"
+      }
+    },
+    {
+      "text": "Die Nazca-Kultur ist außerdem für ihre bunt bemalten Tongefäße bekannt, auf denen man ähnliche Tiere sieht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🏺",
+        "text": "Bunte Tongefäße"
+      }
+    },
+    {
+      "text": "Sie entstanden in einem sehr langen Zeitraum, etwa zwischen achthundert vor Christus und sechshundert nach Christus.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "800 v. Chr.",
+        "text": "Start der Linien",
+        "objekt": "🏺"
+      }
+    },
+    {
+      "text": "Über tausend Jahre lang haben also viele Generationen immer neue Bilder in den Boden gelegt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "⏳",
+        "text": "Über 1.000 Jahre"
+      }
+    },
+    {
+      "text": "Wozu? Genau das ist die große Frage, und seit hundert Jahren gibt es dazu viele Theorien.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    },
+    {
+      "text": "Hier sind die wichtigsten Ideen, die Forscher bisher vorgeschlagen haben.",
+      "szene": {
+        "typ": "liste",
+        "text": "Die Theorien",
+        "punkte": [
+          "Himmelskalender",
+          "Wasser und Regen",
+          "Rituale und Wege"
+        ]
+      }
+    },
+    {
+      "text": "Die erste Idee stammt von Paul Kosok und Maria Reiche: Die Linien seien ein riesiger Kalender, der auf Sonne und Sterne zeigt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "☀️"
+      }
+    },
+    {
+      "text": "Einige Linien zeigen tatsächlich in die Richtung, wo die Sonne zur Sonnenwende untergeht, und das wirkt wie ein Beweis.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "weltall",
+        "objekt": "🌅",
+        "text": "Zur Sonnenwende"
+      }
+    },
+    {
+      "text": "Doch bei so vielen Linien weisen einfach zufällig auch viele in diese Richtungen, und deshalb ist die Idee umstritten.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "📊",
+        "text": "Zufall oder Plan?"
+      }
+    },
+    {
+      "text": "Die zweite Idee dreht sich um Wasser, denn in einer so trockenen Gegend war Wasser überlebenswichtig.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Manche Linien führen zu Quellen und zu unterirdischen Wasserkanälen, die die Menschen dort angelegt hatten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🚰",
+        "text": "Wege zum Wasser"
+      }
+    },
+    {
+      "text": "Die dritte Idee sieht in den Linien Wege, auf denen man zu Zeremonien ging, zu Fuß und im Gleichschritt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🚶"
+      }
+    },
+    {
+      "text": "Priester, Tänzer und Pilger schritten die Linien entlang, vielleicht um die Götter um Regen zu bitten.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "wueste",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "text": "Prozession"
+      }
+    },
+    {
+      "text": "Diese Idee passt zu dem, was Forscher heute meist annehmen, nämlich eine heilige Landschaft für Rituale.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🏺",
+        "text": "Heilige Landschaft"
+      }
+    },
+    {
+      "text": "Und dann gab es noch die wildeste Idee: Die Linien seien Landebahnen für Raumschiffe von Außerirdischen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "👽"
+      }
+    },
+    {
+      "text": "Das war in den Sechzigerjahren ein berühmtes Buch, und es machte die Linien in der ganzen Welt bekannt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "📖",
+        "text": "Das Raumschiff-Buch"
+      }
+    },
+    {
+      "text": "Aber die Antwort der Fachleute ist deutlich: Der Boden ist weich, die Linien sind flach, und kein Schiff könnte dort landen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "🚫",
+        "text": "Kein Landeplatz"
+      }
+    },
+    {
+      "text": "Außerdem passen die Figuren zu den Tieren und Pflanzen dieser Gegend, und man kennt dieselben Bilder von Töpfen und Stoffen der Nazca-Kultur.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏺"
+      }
+    },
+    {
+      "text": "Wenn Außerirdische die Linien gemacht hätten, wären sie also schlau genug gewesen, die Bilder der Menschen nachzumalen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🛸",
+        "text": "Ein seltsamer Zufall"
+      }
+    },
+    {
+      "text": "Heute sieht die Forschung die Linien meist als Teil einer Rituallandschaft, die mit Wasser und Fruchtbarkeit zu tun hatte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🌱"
+      }
+    },
+    {
+      "text": "Zwischen zweitausendvier und zweitausendneun haben Forscher dazu die Umgebung untersucht, vermessen und gegraben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "⛏️",
+        "text": "Grabungen bis 2009"
+      }
+    },
+    {
+      "text": "Ihr Ergebnis war, dass die Linien wohl bei Zeremonien für Fruchtbarkeit entstanden, in Zeiten von Klimaschwankungen.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Auch das Klima spielt eine Rolle, denn die Linien entstanden wohl in Zeiten, in denen sich das Wetter immer wieder stark veränderte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🌦️",
+        "text": "Klima als Auslöser"
+      }
+    },
+    {
+      "text": "Das klingt plausibel, aber ganz sicher kann man es nicht sagen, denn die Erbauer haben nichts Schriftliches hinterlassen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📜"
+      }
+    },
+    {
+      "text": "Die Nazca-Kultur kannte keine Schrift, und deshalb können wir ihre Gründe nur aus Funden und Spuren erschließen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🔇",
+        "text": "Keine Schrift"
+      }
+    },
+    {
+      "text": "Im Jahr neunzehnhundertvierundneunzig erklärte die UNESCO die Linien und Bodenzeichnungen zum Weltkulturerbe.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🏛️"
+      }
+    },
+    {
+      "text": "Seitdem gibt es Regeln: Man darf die Wüste nicht einfach betreten, und das Fliegen darüber ist nur mit Genehmigung erlaubt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🚫",
+        "text": "Betreten verboten"
+      }
+    },
+    {
+      "text": "Trotzdem gibt es Gefahren, denn nicht alle gehen sorgsam mit dem Erbe um.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Fahrspuren eines Lastwagens und Fußabdrücke von Besuchern haben schon Linien beschädigt, und solche Spuren halten für Jahrhunderte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🚚",
+        "text": "Spuren bleiben"
+      }
+    },
+    {
+      "text": "Auch das Wetter ist eine Gefahr, denn starke Regenfälle, etwa bei El Niño, können die Figuren verwischen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🌧️"
+      }
+    },
+    {
+      "text": "Gleichzeitig hilft moderne Technik: Mit Drohnen und Satellitenbildern entdecken Forscher heute noch immer neue Figuren.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "weltall",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "text": "Drohnen und Satelliten"
+      }
+    },
+    {
+      "text": "Im Jahr zweitausendvierundzwanzig half sogar künstliche Intelligenz mit, und japanische Forscher fanden mehrere hundert weitere Geoglyphen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "💻",
+        "text": "KI findet Neues"
+      }
+    },
+    {
+      "text": "Das heißt, die Wüste verbirgt immer noch Bilder, die seit Jahrtausenden niemand gesehen hat. Was wird als Nächstes gefunden?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wueste",
+        "objekt": "🔍",
+        "text": "Noch mehr Bilder?"
+      }
+    },
+    {
+      "text": "Vielleicht ist das die schönste Pointe: Ein Rätsel, das schon so lange besteht, wächst noch immer weiter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🌅",
+        "text": "Das Rätsel wächst"
+      }
+    },
+    {
+      "text": "Bleibt am Ende die Frage, warum Menschen so viel Mühe in Bilder steckten, die kaum jemand sehen konnte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    },
+    {
+      "text": "Vielleicht sahen die Götter sie, oder vielleicht ging es nur um den Weg, den man dabei zurücklegte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wueste",
+        "objekt": "🚶",
+        "text": "Der Weg zählt"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Was glaubst du, wozu die Nazca-Linien gedient haben? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "figur",
+        "ort": "wueste",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "💬"
+      }
+    }
+  ]
+}

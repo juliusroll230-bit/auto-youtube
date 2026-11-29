@@ -1,0 +1,121 @@
+{
+  "slug": "stadt-block-nachbarn-zaehlen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt zählt man morgens die Nachbarn 🔢",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt zählt jeder jeden Morgen die Nachbarn, und wer fehlt, wird nie erwähnt.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Nachbarn | zählen",
+    "Dreizehn Fenster"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt zählt man morgens die *Nachbarn*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🔢"
+      }
+    },
+    {
+      "text": "Alle klopfen an Türen, bis jeder geöffnet hat.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "text": "Alle da?"
+      }
+    },
+    {
+      "text": "Wer fehlt, wird am nächsten Tag nie erwähnt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "🚪"
+      }
+    },
+    {
+      "text": "Am dritten Morgen zählte ich *dreizehn* Fenster.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "🪟",
+        "text": "Dreizehn Fenster"
+      }
+    },
+    {
+      "text": "Aber in dieser Straße stehen nur zwölf Häuser.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "strasse",
+        "objekt": "🏚️",
+        "text": "Nur zwölf Häuser"
+      }
+    },
+    {
+      "text": "Hinter dem dreizehnten Fenster saß ein Schatten.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "versteckt"
+      }
+    },
+    {
+      "text": "Er winkte mir zu.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Die Stadt lässt keinen Platz leer, also holt sie *Ersatz*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "🔢",
+        "text": "Zähl richtig"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du morgens bei deinen Nachbarn klopfen?"
+}

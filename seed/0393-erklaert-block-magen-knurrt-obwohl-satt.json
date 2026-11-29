@@ -1,0 +1,110 @@
+{
+  "slug": "erklaert-block-magen-knurrt-obwohl-satt",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
+  "description": "Erklärt in der Blockwelt: Warum der Magen auch ohne Hunger knurrt und was dabei wirklich passiert.\n\n#wissen #körper #magen #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "magen",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Magen | knurrt grundlos",
+    "Er putzt, nicht hungert"
+  ],
+  "segments": [
+    {
+      "text": "Warum knurrt dein Magen, obwohl du gar nicht hungrig bist?",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "haende",
+        "objekt": "🍽️",
+        "chat": "Spieler: war das ich?"
+      }
+    },
+    {
+      "text": "Wenn nichts im Magen liegt, hallt es *lauter*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "schule",
+        "objekt": "🔊",
+        "text": "Hallt im Leeren"
+      }
+    },
+    {
+      "text": "Etwa alle ein bis zwei Stunden startet eine *Putzwelle*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Voller Magen dämpft, leerer Magen hallt.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🍔",
+          "text": "Voll"
+        },
+        "rechts": {
+          "objekt": "🥣",
+          "text": "Leer"
+        }
+      }
+    },
+    {
+      "text": "Darum knurrt er ausgerechnet in der Stille.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 3,
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "text": "Alle hören es"
+      }
+    },
+    {
+      "text": "Dein Magen knurrt nicht nur aus Hunger, er *putzt* auch.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Und wenn er jetzt wieder knurrt, frag dich noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🤔",
+        "text": "Noch mal"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Wann knurrt dein Magen am lautesten?"
+}

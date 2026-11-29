@@ -1,0 +1,113 @@
+{
+  "slug": "stadt-block-niemand-pfeift",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt pfeift niemand nach Sonnenuntergang 🎵",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt pfeift nach Sonnenuntergang niemand, und ich war zu neu, um zu fragen warum.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Pfeifen | verboten",
+    "Es pfeift zurück"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt pfeift niemand nach *Sonnenuntergang*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🚫"
+      }
+    },
+    {
+      "text": "Alle pressen die Lippen zusammen und gehen schneller.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "schlurft",
+        "text": "Lippen zu"
+      }
+    },
+    {
+      "text": "Ich war neu und pfiff aus Gewohnheit ein Lied.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🎵"
+      }
+    },
+    {
+      "text": "Aber dann pfiff jemand aus dem Nebel dieselbe Melodie zurück.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Ich verstummte, doch der Pfiff kam *näher*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🌫️"
+      }
+    },
+    {
+      "text": "Am Ende der Gasse stand ein Schatten und spitzte die Lippen.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "schlurft"
+      }
+    },
+    {
+      "text": "Er lernt jede Melodie, um dich später zu *rufen*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "🎵",
+        "text": "Er lernt dich"
+      }
+    },
+    {
+      "text": "Und deshalb vergiss nie:",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🎵"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du zurückpfeifen?"
+}

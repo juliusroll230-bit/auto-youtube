@@ -1,0 +1,123 @@
+{
+  "slug": "geschichte-block-tante-ruth-zwei-kuchen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Tante Ruth immer zwei Kuchenstücke kauft 🍰",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Tante Ruth kauft jeden Samstag zwei Stück Kuchen, und ich verstehe erst spät, für wen.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Zwei Stück Kuchen | für wen",
+    "Ihr Samstag"
+  ],
+  "segments": [
+    {
+      "text": "*Zwei* Stück Kuchen kauft Tante Ruth jeden Samstag, doch isst nur eins.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍰"
+      }
+    },
+    {
+      "text": "Das zweite Stück ist auf dem Heimweg immer weg.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🍰",
+        "text": "Wo ist es?"
+      }
+    },
+    {
+      "text": "Ich folge ihr und sehe, wie sie die Straße kreuzt.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "versteckt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Aber dann bleibt sie vor einer *Bank* stehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "⛲"
+      }
+    },
+    {
+      "text": "Dort sitzt ein alter Mann, der jeden Samstag allein wartet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "👴",
+        "text": "Allein auf der Bank"
+      }
+    },
+    {
+      "text": "Sie reicht ihm den Kuchen und setzt sich zu ihm.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 2,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "text": "Kuchen zu zweit"
+      }
+    },
+    {
+      "text": "Er war früher ihr Lehrer und hat sonst niemanden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📚",
+        "text": "Ihr alter Lehrer"
+      }
+    },
+    {
+      "text": "Tante Ruth kauft keinen Kuchen für ihn, sondern einen *Samstag*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Nächste Woche gehe ich mit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍰",
+        "text": "Ich gehe mit"
+      }
+    }
+  ],
+  "frage": "Wem würdest du das zweite Stück bringen?",
+  "nachbau": "geschichte-zwei-brote"
+}
