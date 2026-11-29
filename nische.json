@@ -1,62 +1,74 @@
 {
- "videos": 21,
- "median": 700,
+ "videos": 26,
+ "median": 434,
  "titel_muster": [
   {
    "value": "Ich-Geschichte",
    "videos": 4,
    "median": 854,
-   "faktor": 1.22
+   "faktor": 1.97
   },
   {
    "value": "Was passiert, wenn …?",
    "videos": 5,
    "median": 828,
-   "faktor": 1.18
+   "faktor": 1.91
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 1.12
+   "faktor": 1.8
   },
   {
    "value": "Das X, das niemand …",
    "videos": 5,
    "median": 21,
-   "faktor": 0.03
+   "faktor": 0.05
+  },
+  {
+   "value": "Aussage/Fakt",
+   "videos": 4,
+   "median": 17,
+   "faktor": 0.04
+  },
+  {
+   "value": "Frage",
+   "videos": 4,
+   "median": 4,
+   "faktor": 0.01
   }
  ],
  "themenfeld": [
   {
-   "value": "Körper & Sinne",
-   "videos": 4,
-   "median": 890,
-   "faktor": 1.27
-  },
-  {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 4,
    "median": 854,
-   "faktor": 1.22
+   "faktor": 1.97
   },
   {
    "value": "Natur & Erde",
    "videos": 3,
    "median": 828,
-   "faktor": 1.18
+   "faktor": 1.91
   },
   {
    "value": "Grusel (ausgedacht)",
-   "videos": 3,
-   "median": 782,
-   "faktor": 1.12
+   "videos": 5,
+   "median": 700,
+   "faktor": 1.61
+  },
+  {
+   "value": "Körper & Sinne",
+   "videos": 5,
+   "median": 517,
+   "faktor": 1.19
   },
   {
    "value": "Echte Rätsel & Geschichte",
-   "videos": 6,
-   "median": 248,
-   "faktor": 0.35
+   "videos": 8,
+   "median": 21,
+   "faktor": 0.05
   }
  ],
  "zwischenhaken": [
@@ -64,13 +76,13 @@
    "value": "mit",
    "videos": 3,
    "median": 890,
-   "faktor": 1.27
+   "faktor": 2.05
   },
   {
    "value": "ohne",
-   "videos": 16,
-   "median": 722,
-   "faktor": 1.03
+   "videos": 20,
+   "median": 517,
+   "faktor": 1.19
   }
  ],
  "hook_art": [
@@ -78,33 +90,33 @@
    "value": "Mitten in der Handlung",
    "videos": 4,
    "median": 854,
-   "faktor": 1.22
-  },
-  {
-   "value": "Frage an dich",
-   "videos": 8,
-   "median": 828,
-   "faktor": 1.18
+   "faktor": 1.97
   },
   {
    "value": "Regel/Countdown",
-   "videos": 3,
+   "videos": 4,
    "median": 782,
-   "faktor": 1.12
+   "faktor": 1.8
+  },
+  {
+   "value": "Frage an dich",
+   "videos": 9,
+   "median": 722,
+   "faktor": 1.66
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 12,
-   "median": 828,
-   "faktor": 1.18
+   "videos": 14,
+   "median": 782,
+   "faktor": 1.8
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 6,
-   "median": 722,
-   "faktor": 1.03
+   "videos": 7,
+   "median": 434,
+   "faktor": 1.0
   }
  ],
  "gewinner": [
@@ -174,6 +186,6 @@
    "skript": "seed/0317-erklaert-block-regentropfen-kopf.json"
   }
  ],
- "updated_at": "2026-11-29T07:35:27+00:00",
+ "updated_at": "2026-11-29T17:55:28+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
