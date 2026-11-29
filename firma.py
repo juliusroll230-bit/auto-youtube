@@ -3,6 +3,7 @@
 Vier ganz verschiedene Firmen wechseln sich ab (Autofirma, Burgerladen, Raketenfirma, Spielestudio, siehe THEMES),
 damit man sieht, welche am besten ankommt.
 
+Seit 29.11.2026 pausiert (config firma_on false, Schalter in Kanäle > Erweitert > Sendezeiten). Wenn an:
 Einmal am Tag zusätzlich zu den normalen Shorts (ab firma_hour, Standard 20 Uhr) baut die Zentrale einen Cartoon-Short:
 - Mitarbeiter = echte Abozahl des Kanals (aus channel.json, alle 20 Minuten aktualisiert)
 - jeder Mitarbeiter bringt 100 € am Tag, das Spielgeld landet auf dem Firmenkonto (firma.json)

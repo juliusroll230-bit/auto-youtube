@@ -623,3 +623,10 @@ Lange Videos (Julius 28.11.2026: alle 1- und 3-Stunden-Videos „Verarbeitung ab
 darf nur 15 Minuten hochladen. `server.relax_long_cap` fragt vor jedem Bau `yt.long_uploads_status` (channels.list `longUploadsStatus`) und begrenzt auf 15 Minuten,
 solange der Kanal nicht „allowed“ ist (Hinweis mit Link im Reiter Quiet Corner, `verify`). Danach hebt es die Grenze selbst auf.
 `relax_check_uploads` prüft alle Uploads ohne Haken (nicht nur 3 Tage), löscht abgelehnte Videos samt Teaser vom Kanal und gibt den Platz zurück. Test: `tests/verify_test.py`.
+
+## Firmen-Spiel pausiert (seit 29.11.2026, Julius' Entscheidung)
+
+Die Firmen-Folgen (Abo Motors, Burger, Rakete, Games, täglich 20 Uhr) bekamen in der zweiten Woche fast alle 0 bis 8 Aufrufe.
+Darum `firma_on` (Standard `false`): `store.firma_hour(cfg)` gibt dann `None`, nichts wird geplant, gerendert oder hochgeladen,
+und der Vorrat der normalen Shorts rendert auch um 20 Uhr weiter. Code, Spielstand (`firma.json`) und alte Videos bleiben.
+Wieder an: Kanäle > Erweitert > Sendezeiten und Sichtbarkeit > „Firmen-Spiel“ auf „An“. Die 8 Shorts + langes Video bleiben gleich.

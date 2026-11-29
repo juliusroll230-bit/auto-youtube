@@ -72,6 +72,8 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus
                   "firma_hour": 20,
+                  # 29.11.: Firmen-Spiel pausiert (Julius: Folgen bekamen 0 bis 8 Aufrufe). Schalter in Kanäle > Erweitert.
+                  "firma_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
@@ -495,7 +497,7 @@ def clipi_room(cfg, st, at=None):
     ups = [u for u in st.get("uploads", []) if (u.get("posted_at") or "")[:10] == today]
     clip_done = sum(1 for u in ups if u.get("channel") == "clips")
     main_done = len(ups) - clip_done
-    main_total = len(hours_for(cfg, at) or []) + 2  # + langes Video + Firmen-Folge
+    main_total = len(hours_for(cfg, at) or []) + 1 + (firma_hour(cfg) is not None)  # + langes Video (+ Firmen-Folge)
     main_left = max(0, main_total - main_done)
     return max(0, PROJECT_DAILY - main_done - main_left - clip_done)
 
@@ -740,6 +742,11 @@ def due_long(per_week, hour=19, at=None):
         return None
     key = at.strftime("%Y-%m-%d")
     return None if key in state().get("long_slots", []) else key
+
+
+def firma_hour(cfg):
+    """Sendezeit des Firmen-Spiels oder None, wenn es pausiert ist (Schalter firma_on, seit 29.11. aus)."""
+    return cfg.get("firma_hour") if cfg.get("firma_on") else None
 
 
 def due_firma(hour, at=None):
@@ -1107,6 +1114,7 @@ def dashboard(extra=None, working=None, repo=True):
         "slots": hours_for(cfg, now()),  # heutige Zeiten
         "slots_weekday": cfg["post_hours"], "slots_weekend": cfg.get("post_hours_weekend") or cfg["post_hours"],
         "privacy": cfg["privacy"],
+        "firma_on": bool(cfg.get("firma_on")),
         "has_client": bool(cfg["client_id"] and cfg["client_secret"]),
         "has_stock": bool(cfg.get("stock_key")),
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
@@ -1140,7 +1148,7 @@ def dashboard(extra=None, working=None, repo=True):
         "money": _safe(lambda: __import__("money").load(), {"payouts": []}),
         "community": _safe(lambda: __import__("community").overview(
             sys.modules[__name__], posted, [sp for _, sp in planned], read("channel.json", None) or {},
-            cfg["post_hours"], firma=cfg.get("firma_hour") is not None), {"posts": []}),
+            cfg["post_hours"], firma=firma_hour(cfg) is not None), {"posts": []}),
         "watermark_at": st.get("watermark_at"),
         "clip_totals": camp["totals"],
         "clips_running": camp["running"],
