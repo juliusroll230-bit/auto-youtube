@@ -71,7 +71,9 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus
-                  "firma_hour": 20,
+                  # Pausiert seit 29.11.2026 (Julius): Folgen bekamen in Woche 2 fast keine Aufrufe mehr. Spielstand bleibt in firma.json.
+                  # Zum Wiederanschalten "firma_pause": False in config.json setzen.
+                  "firma_hour": 20, "firma_pause": True,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
@@ -188,6 +190,12 @@ def init():
 
 def config():
     return {**DEFAULT_CONFIG, **read("config.json", {})}
+
+
+def firma_hour(cfg=None):
+    """Uhrzeit der täglichen Firmen-Folge oder None, wenn aus bzw. pausiert."""
+    cfg = cfg if cfg is not None else config()
+    return None if cfg.get("firma_pause") else cfg.get("firma_hour")
 
 
 def save_config(**changes):
@@ -1140,7 +1148,7 @@ def dashboard(extra=None, working=None, repo=True):
         "money": _safe(lambda: __import__("money").load(), {"payouts": []}),
         "community": _safe(lambda: __import__("community").overview(
             sys.modules[__name__], posted, [sp for _, sp in planned], read("channel.json", None) or {},
-            cfg["post_hours"], firma=cfg.get("firma_hour") is not None), {"posts": []}),
+            cfg["post_hours"], firma=firma_hour(cfg) is not None), {"posts": []}),
         "watermark_at": st.get("watermark_at"),
         "clip_totals": camp["totals"],
         "clips_running": camp["running"],

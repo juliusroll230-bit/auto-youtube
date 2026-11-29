@@ -92,6 +92,8 @@ Mit `"laenge": "lang"` oben im Skript wird aus dem Cartoon ein langes Erklärvid
 
 ## Firmen-Spiel: vier Firmen (`firma.py`, Szene `firma`)
 
+**Pausiert seit 29.11.2026** (Julius' Entscheidung): In Woche 2 bekamen die Folgen fast keine Aufrufe mehr. Der Spielstand bleibt in `firma.json`. Zum Wiederanschalten `"firma_pause": false` in `config.json` setzen.
+
 „Für jeden Abonnenten stelle ich einen Mitarbeiter in meiner Firma ein.“ Einmal am Tag zusätzlich zu den normalen
 Shorts (ab `firma_hour`, Standard 20 Uhr, `null` = aus; Stand in state `firma_slots`) baut die Zentrale die Folge selbst, die tägliche Aufgabe muss dafür nichts schreiben:
 

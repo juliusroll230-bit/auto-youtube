@@ -84,3 +84,12 @@ assert server.firma_episode() is None, "nur eine Folge pro Tag"
 store.mark_slot(key, "firma_slots")
 assert store.due_firma(20, store.now().replace(hour=21)) is None
 print("ok")
+
+
+# Pause (29.11.2026): Standard ist pausiert, firma_hour liefert dann None
+import store as _st
+assert _st.firma_hour({"firma_hour": 20, "firma_pause": True}) is None
+assert _st.firma_hour({"firma_hour": 20, "firma_pause": False}) == 20
+assert _st.firma_hour({"firma_hour": 20}) == 20
+assert _st.DEFAULT_CONFIG["firma_pause"] is True
+print("pause ok")

@@ -401,7 +401,7 @@ def prerender():
     ag = agents.settings(cfg)
     if not cfg["refresh_token"] or not ag["publisher"]["on"] or status["busy"]:
         return
-    if store.due_long(ag["publisher"].get("long_per_week", 0)) or store.due_firma(cfg.get("firma_hour")):
+    if store.due_long(ag["publisher"].get("long_per_week", 0)) or store.due_firma(store.firma_hour(cfg)):
         return
     if en.wants_render(cfg):   # englischer Kanal hat keinen fertigen Short: der kommt zuerst dran
         return
@@ -1866,7 +1866,7 @@ def community_posts():
     posted = store.posted_items()
     planned = [sp for _, sp in store.planned_queue(posted)]
     return community.overview(store, posted, planned, store.read("channel.json", None) or {}, cfg["post_hours"],
-                              firma=cfg.get("firma_hour") is not None)["posts"]
+                              firma=store.firma_hour(cfg) is not None)["posts"]
 
 
 def watermark_file():
@@ -1954,7 +1954,7 @@ def scheduler():
                 elif slot and not status["busy"]:
                     post_next(slot)
                 # Firmen-Folge und langes Video rendern im Hintergrund, damit Sendeplätze weiterlaufen
-                fslot = store.due_firma(cfg.get("firma_hour")) if ag["publisher"]["on"] else None
+                fslot = store.due_firma(store.firma_hour(cfg)) if ag["publisher"]["on"] else None
                 if fslot and not status["busy"] and not work_lock.locked():
                     background(post_next, fslot, False, False, True)  # Firmen-Spiel: zusätzlich zu den normalen
                 lslot = store.due_long(ag["publisher"].get("long_per_week", 0)) if ag["publisher"]["on"] else None

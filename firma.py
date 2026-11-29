@@ -3,7 +3,7 @@
 Vier ganz verschiedene Firmen wechseln sich ab (Autofirma, Burgerladen, Raketenfirma, Spielestudio, siehe THEMES),
 damit man sieht, welche am besten ankommt.
 
-Einmal am Tag zusätzlich zu den normalen Shorts (ab firma_hour, Standard 20 Uhr) baut die Zentrale einen Cartoon-Short:
+Einmal am Tag zusätzlich zu den normalen Shorts (ab firma_hour, Standard 20 Uhr; seit 29.11.2026 pausiert, firma_pause) baut die Zentrale einen Cartoon-Short:
 - Mitarbeiter = echte Abozahl des Kanals (aus channel.json, alle 20 Minuten aktualisiert)
 - jeder Mitarbeiter bringt 100 € am Tag, das Spielgeld landet auf dem Firmenkonto (firma.json)
 - Zuschauer schreiben ihren Wunschjob in die Kommentare ("Ich will Zeichner sein"), die Firma stellt
