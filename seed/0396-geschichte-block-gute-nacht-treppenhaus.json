@@ -1,0 +1,122 @@
+{
+  "slug": "geschichte-block-gute-nacht-treppenhaus",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Wer sagt abends gute Nacht im Treppenhaus? 🌙",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Im dunklen Treppenhaus sagt jeden Abend eine Stimme gute Nacht, und ich finde heraus, wem sie gehört.\n\n#geschichte #erzählung #nachbarn #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "nachbarn",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Treppenhaus | gute Nacht",
+    "Wer spricht dort"
+  ],
+  "segments": [
+    {
+      "text": "Jeden Abend sagt im dunklen Treppenhaus eine *Stimme* gute Nacht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🌙"
+      }
+    },
+    {
+      "text": "Ich sehe niemanden, nur eine Tür einen Spalt offen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🚪",
+        "text": "Tür einen Spalt auf"
+      }
+    },
+    {
+      "text": "Eines Abends sage ich einfach gute Nacht zurück.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Die Tür geht auf, und Herr Brandt lächelt mich an.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "😊"
+      }
+    },
+    {
+      "text": "Er sieht kaum noch und erkennt uns an den *Schritten*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "👣",
+        "text": "Er hört uns"
+      }
+    },
+    {
+      "text": "Jeder im Haus hat für ihn einen eigenen Gang.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "text": "Jeder Schritt anders"
+      }
+    },
+    {
+      "text": "Seit seine Frau fort ist, wartet er abends auf uns.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🕯️",
+        "text": "Er wartet"
+      }
+    },
+    {
+      "text": "Er sagt nicht gute Nacht, sondern: Ich *höre* euch.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ab heute klopfe ich zweimal an seine Tür.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🚪",
+        "text": "Zweimal klopfen"
+      }
+    }
+  ],
+  "frage": "Wem sagst du abends gute Nacht?"
+}

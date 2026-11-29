@@ -1,0 +1,113 @@
+{
+  "slug": "erklaert-block-handy-kaelte-aus",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum geht dein Handy in der Kälte aus? 🥶",
+  "description": "Erklärt in der Blockwelt: Warum sich ein Handy bei Kälte abschalten kann, obwohl der Akku noch nicht leer ist.\n\n#wissen #technik #handy #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "technik",
+    "handy",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Handy | geht aus",
+    "Akku friert mit"
+  ],
+  "segments": [
+    {
+      "text": "Dein Handy hat noch *dreißig* Prozent und schaltet sich trotzdem aus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "objekt": "📱",
+        "chat": "Handy: 30 %"
+      }
+    },
+    {
+      "text": "Draußen ist es eiskalt, und der Akku friert mit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🥶",
+        "text": "Akku in der Kälte"
+      }
+    },
+    {
+      "text": "In der Kälte läuft die Chemie im Akku *langsamer*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🔋",
+        "text": "Langsamere Chemie"
+      }
+    },
+    {
+      "text": "Dann bricht die Spannung ein, obwohl noch Ladung da ist.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Das Handy denkt, der Akku sei leer, und stoppt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "text": "Zu früh gestoppt"
+      }
+    },
+    {
+      "text": "Steck es in die warme Jackentasche, dann läuft es oft weiter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧥",
+        "text": "Warm halten"
+      }
+    },
+    {
+      "text": "Die Ladung war nie weg, sie kam nur nicht *heraus*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Wärm es auf, und der Rest ist wieder da.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📱",
+        "text": "Wieder da"
+      }
+    }
+  ],
+  "frage": "Wie viel Akku hatte dein Handy zuletzt in der Kälte?"
+}

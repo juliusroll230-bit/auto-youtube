@@ -1,0 +1,106 @@
+{
+  "slug": "en-extreme-cold-body",
+  "quelle": "erklaert-extreme-kaelte-koerper",
+  "stil": "cartoon",
+  "niche": "Erklären",
+  "colors": [
+    "#0a1a2a",
+    "#6ab0e0"
+  ],
+  "accent": "#ffe14d",
+  "title": "What happens when you get freezing cold? 🥶",
+  "description": "What your body does in extreme cold, when hypothermia begins, and why wet clothes make it worse.\n\n#science #cold #body #explained #shorts",
+  "tags": [
+    "science",
+    "cold",
+    "body",
+    "explained",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "thumb_text": [
+    "COLD | body fights back",
+    "Wet clothes"
+  ],
+  "segments": [
+    {
+      "text": "What happens when you get really, really cold?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🥶"
+      }
+    },
+    {
+      "text": "First, your body pulls blood back from your hands and feet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🩸",
+        "text": "Blood moves in"
+      }
+    },
+    {
+      "text": "Then your muscles *shiver* to make heat.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "💪",
+        "text": "Muscle heater"
+      }
+    },
+    {
+      "text": "Below thirty-five degrees body temperature, it is called hypothermia.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 35,
+        "einheit": "degrees",
+        "objekt": "🌡️",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Then you slow down, get sleepy and confused.",
+      "szene": {
+        "typ": "liste",
+        "text": "Hypothermia",
+        "punkte": [
+          "Tired",
+          "Confused",
+          "Slow"
+        ]
+      }
+    },
+    {
+      "text": "Wet clothes cool you faster than *dry* ones.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🧥",
+          "text": "Dry: warm"
+        },
+        "rechts": {
+          "objekt": "💧",
+          "text": "Wet: cold"
+        }
+      }
+    },
+    {
+      "text": "So next time you shiver, ask yourself again",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    }
+  ],
+  "frage": "When were you last really cold?"
+}
