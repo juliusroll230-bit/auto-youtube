@@ -67,8 +67,8 @@
   {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 5,
-   "median": 596,
-   "faktor": 1.15
+   "median": 640,
+   "faktor": 1.24
   },
   {
    "value": "Echte Rätsel & Geschichte",
@@ -199,6 +199,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-11-30T13:51:18+00:00",
+ "updated_at": "2026-11-30T18:16:51+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
