@@ -1,0 +1,119 @@
+{
+  "slug": "erklaert-aktuell-block-erde-zwei-grad",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum war die Erde zwei Grad zu warm? 🌡️",
+  "description": "Aktuell in der Blockwelt: Der Klimadienst Copernicus der EU meldete Ende November 2026 mehrere Tage, an denen die Erde mehr als zwei Grad wärmer war als in der Zeit von 1850 bis 1900 (Meldungen vom 23. bis 27.11.2026).\n\n#wissen #aktuell #klima #wetter #shorts",
+  "tags": [
+    "wissen",
+    "aktuell",
+    "klima",
+    "wetter",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Klima | Rekordtage",
+    "Wetter ist nicht Klima"
+  ],
+  "segments": [
+    {
+      "text": "Hast du es gehört? Die Erde war *zwei Grad* zu warm.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌡️",
+        "chat": "Spieler: so heiß?"
+      }
+    },
+    {
+      "text": "Das meldete Copernicus, der Klimadienst der EU.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛰️",
+        "text": "Klimadienst Copernicus"
+      }
+    },
+    {
+      "text": "Verglichen wurde mit der Zeit um 1850.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "📅",
+          "text": "Um 1850"
+        },
+        "rechts": {
+          "objekt": "🌍",
+          "text": "Heute"
+        }
+      }
+    },
+    {
+      "text": "Dazu kommt El Niño, warmes Wasser im Pazifik.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Aber ein paar heiße Tage brechen noch kein Klimaziel.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "text": "Nur ein paar Tage"
+      }
+    },
+    {
+      "text": "Das Pariser Ziel zählt über viele Jahre.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "📈",
+        "text": "Viele Jahre zählen"
+      }
+    },
+    {
+      "text": "Der *Trend* bleibt, auch wenn El Niño wieder geht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Schau also aufs Jahr, nicht nur aufs Wetter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🗓️",
+        "text": "Jahr statt Tag"
+      }
+    }
+  ],
+  "aktuell": true,
+  "frage": "Wie warm war dein November bei dir?"
+}

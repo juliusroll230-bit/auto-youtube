@@ -1,0 +1,690 @@
+{
+  "slug": "mystery-somerton-mann-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#10182b",
+    "#7aa2c9"
+  ],
+  "accent": "#ffd166",
+  "title": "Der Somerton-Mann: Wer war der Tote am Strand? 🏖️",
+  "description": "Am 1. Dezember 1948 wird in Adelaide ein unbekannter Mann tot am Strand gefunden. Wir erzählen den Fall des Somerton-Manns: der Fund, der Koffer, der Zettel mit „Tamám Shud“, der Code und was Forscher 2022 über seine Identität berichteten.\n\n#mystery #rätsel #geschichte #australien #somerton",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "geschichte",
+    "australien",
+    "somerton"
+  ],
+  "figur": {
+    "farbe": "blau",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Somerton-Mann | Wer war er",
+    "Zwei Wörter im Anzug"
+  ],
+  "frage": "Was glaubst du, wie der Mann am Strand gestorben ist?",
+  "segments": [
+    {
+      "text": "Am Morgen des ersten Dezember 1948 liegt ein Mann am Strand von Somerton Park bei Adelaide, und niemand weiß, wer er ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🏖️"
+      }
+    },
+    {
+      "text": "Er trägt einen Anzug, hat keine Papiere dabei und wird nie wieder jemandem gehören. Dieser Fall wird zu einem der größten Rätsel Australiens.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "strand",
+        "objekt": "❓",
+        "text": "Wer war er?"
+      }
+    },
+    {
+      "text": "Hier ist die Geschichte vom Somerton-Mann, von einem Zettel mit zwei Wörtern und von einem Code, den bis heute niemand knackt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🔍",
+        "text": "Der Somerton-Mann"
+      }
+    },
+    {
+      "text": "Wir schauen auf den Fund am Strand, auf den Koffer, auf das Buch mit dem Zettel und zuletzt auf das, was Forscher heute sagen.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Der Plan"
+      }
+    },
+    {
+      "text": "Gegen halb sieben am Morgen ruft ein Paar die Polizei, denn es hat einen Mann am Strand gefunden, der sich an die Ufermauer lehnt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🌅"
+      }
+    },
+    {
+      "text": "Er liegt auf dem Rücken, den Kopf an der Mauer, die Beine ausgestreckt und die Füße übereinandergelegt, als würde er schlafen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "😴",
+        "text": "Wie im Schlaf"
+      }
+    },
+    {
+      "text": "Auf seinem Mantelkragen liegt eine halb gerauchte Zigarette. Es sieht aus, als sei er mitten im Moment eingeschlafen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "strand",
+        "objekt": "🚬",
+        "text": "Halb geraucht"
+      }
+    },
+    {
+      "text": "Die Polizisten durchsuchen seine Taschen und finden eine unbenutzte Bahnkarte nach Henley Beach, eine Busfahrkarte und einen Kamm.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🎫"
+      }
+    },
+    {
+      "text": "Dazu kommen Kaugummi und eine Zigarettenpackung. Mehr hat er nicht dabei.",
+      "szene": {
+        "typ": "liste",
+        "text": "In seinen Taschen",
+        "punkte": [
+          "Bahnkarte",
+          "Busfahrkarte",
+          "Kamm aus den USA",
+          "Kaugummi"
+        ]
+      }
+    },
+    {
+      "text": "Es gibt keine Brieftasche und keinen Ausweis, und von der Kleidung hat jemand alle Schilder abgetrennt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏷️",
+        "text": "Alle Schilder ab"
+      }
+    },
+    {
+      "text": "Nur auf einer Krawatte steht der Name Keane, und auch auf einer Wäschetasche. Doch in ganz Australien wird kein Mann dieses Namens vermisst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🧵"
+      }
+    },
+    {
+      "text": "Die Polizei veröffentlicht Fotos, denn irgendwer muss ihn doch kennen.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 1948,
+        "einheit": "Jahr des Fundes",
+        "objekt": "📰",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Doch kein Hinweis führt zu einem festen Namen, und so bleibt der Mann ein Unbekannter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "❔"
+      }
+    },
+    {
+      "text": "Bei der Untersuchung sagt der Pathologe, der Tod sei kein natürlicher gewesen. Er vermutet ein Gift.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧪",
+        "text": "Verdacht auf Gift"
+      }
+    },
+    {
+      "text": "Doch im Körper findet man keine fremde Substanz, und deshalb bleibt die Todesursache bis heute offen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "❓",
+        "text": "Ursache offen"
+      }
+    },
+    {
+      "text": "Sein letztes Essen war ein Fleischpastetchen, das er drei bis vier Stunden vor dem Tod gegessen hatte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🥧",
+        "text": "Letztes Essen: Pastete"
+      }
+    },
+    {
+      "text": "Er wurde am zehnten Dezember einbalsamiert, und die Polizei ließ eine Gipsbüste von seinem Kopf anfertigen, um ihn später zu erkennen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🗿"
+      }
+    },
+    {
+      "text": "Am Abend vor dem Fund hatten Spaziergänger einen Mann am selben Platz liegen sehen und dachten, er schlafe nur.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Ob es derselbe Mann war, konnte aber niemand sicher sagen, denn niemand hatte sein Gesicht gesehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "👀",
+        "text": "Kein Gesicht gesehen"
+      }
+    },
+    {
+      "text": "Dann kommt der nächste Hinweis, denn Mitte Januar findet man im Bahnhof von Adelaide einen braunen Koffer, der dem Toten gehören könnte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧳"
+      }
+    },
+    {
+      "text": "Der Koffer war am Tag vor dem Fund in der Gepäckaufbewahrung abgegeben worden.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1949",
+        "text": "Der Koffer taucht auf",
+        "objekt": "🧳"
+      }
+    },
+    {
+      "text": "Darin liegen Kleidung, Rasierzeug, ein Schraubenzieher, eine Schere mit scharf geschliffenen Spitzen und ein Pinsel, wie ihn Seeleute zum Beschriften von Fracht nutzen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧰",
+        "text": "Schere und Pinsel"
+      }
+    },
+    {
+      "text": "Dazu kommt eine Spule mit orangefarbenem Garn, das in Australien kaum zu bekommen war. Mit genau diesem Garn war auch die Hosentasche des Toten geflickt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🧵"
+      }
+    },
+    {
+      "text": "Alle Etiketten in der Kleidung sind entfernt, nur der Name Keane steht wieder auf einigen Stücken.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏷️",
+        "text": "Wieder: Keane"
+      }
+    },
+    {
+      "text": "Wollte jemand, dass man den Mann nicht findet, oder wollte er selbst nicht gefunden werden?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🕵️",
+        "text": "Wer löschte die Spur?"
+      }
+    },
+    {
+      "text": "Ein Mantel im Koffer wurde in den USA gefertigt. Der Mann war also vermutlich in Amerika, oder er kaufte den Mantel dort.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🗽"
+      }
+    },
+    {
+      "text": "Nun beginnt der Teil, der den Fall berühmt macht, und es geht um einen winzigen Zettel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📜",
+        "text": "Der Zettel"
+      }
+    },
+    {
+      "text": "Bei einer erneuten Untersuchung entdeckt man in einer versteckten kleinen Hosentasche ein zusammengerolltes Stück Papier.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📜"
+      }
+    },
+    {
+      "text": "Darauf stehen zwei Wörter, und Bibliothekare übersetzen sie. Es sind persische Wörter, und sie bedeuten: Es ist vorbei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📖",
+        "text": "Tamám Shud"
+      }
+    },
+    {
+      "text": "Tamám Shud heißt Es ist vorbei. Ein Zettel mit diesem Satz in der Tasche eines Toten, mehr kann man sich kaum ausdenken.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "❓",
+        "text": "Es ist vorbei"
+      }
+    },
+    {
+      "text": "Der Zettel stammt von der letzten Seite eines Gedichtbandes, den Rubaijat von Omar Chayyam, einem berühmten persischen Dichter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📖"
+      }
+    },
+    {
+      "text": "Die Polizei macht ein Foto vom Zettel und bittet die Öffentlichkeit, nach genau diesem Buch zu suchen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📰",
+        "text": "Suche nach dem Buch"
+      }
+    },
+    {
+      "text": "Tatsächlich meldet sich ein Mann, der ein Exemplar besitzt, und bei dem Exemplar fehlt genau diese Seite.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📖"
+      }
+    },
+    {
+      "text": "Er hatte das Buch nach eigenen Angaben hinten in seinem Auto gefunden, und er wusste nicht, wie es dorthin kam.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚗",
+        "text": "Im Auto gefunden"
+      }
+    },
+    {
+      "text": "Die Ermittler untersuchen das Buch genau, und auf der letzten Seite entdecken sie schwache Abdrücke von einer Handschrift.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Im Papier sind Eindrücke einer Handschrift zu erkennen.",
+      "szene": {
+        "typ": "liste",
+        "text": "Im Buch standen",
+        "punkte": [
+          "Eine Telefonnummer",
+          "Eine zweite Nummer",
+          "Zeilen aus Buchstaben"
+        ]
+      }
+    },
+    {
+      "text": "Die Buchstaben ergeben keinen Sinn, und sie sehen aus wie eine Geheimschrift, wie ein Code.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔠",
+        "text": "Ein Code?"
+      }
+    },
+    {
+      "text": "Viele Experten versuchen sich daran, auch Fachleute für Geheimschriften, und bis heute hat niemand die Zeilen zufriedenstellend entschlüsselt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🧠"
+      }
+    },
+    {
+      "text": "Manche sagen, es sei nur ein Gedicht aus den Anfangsbuchstaben der Wörter, andere sagen, es sei völlig zufällig.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔡",
+        "text": "Nur Anfangsbuchstaben?"
+      }
+    },
+    {
+      "text": "Wichtiger für die Polizei ist die Telefonnummer, denn sie gehört einer Krankenschwester, die nur wenige Straßen vom Strand wohnt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📞"
+      }
+    },
+    {
+      "text": "Ihren Namen hält die Polizei geheim und gibt ihr in Berichten ein Pseudonym, denn sie wollte nicht in den Fall hineingezogen werden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🔒",
+        "text": "Name geheim"
+      }
+    },
+    {
+      "text": "Als man ihr die Gipsbüste des Toten zeigt, ist sie nach den Berichten der Beamten so erschrocken, dass sie beinahe ohnmächtig wird.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🗿"
+      }
+    },
+    {
+      "text": "Doch sie sagt, sie erkenne den Mann nicht. Der Techniker der Büste erzählt später, sie habe nicht mehr hingeschaut.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🙈",
+        "text": "Wegsehen"
+      }
+    },
+    {
+      "text": "Was wusste sie? Sie sagte, sie habe den Mann nicht gekannt, und die Polizei konnte ihr das Gegenteil nie beweisen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🤐",
+        "text": "Was wusste sie?"
+      }
+    },
+    {
+      "text": "So entstehen Gerüchte, denn die Welt befindet sich nach dem Krieg im Kalten Krieg, und viele denken sofort an Spione.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🕵️"
+      }
+    },
+    {
+      "text": "Ein Spion hätte Papiere und Etiketten entfernt, ein Gift verwendet, das man nicht findet, und einen Code im Buch hinterlassen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🕶️",
+        "text": "Spionagetheorie"
+      }
+    },
+    {
+      "text": "Doch Beweise für diese Theorie fehlen, und es gibt bis heute keine Akte, die einen Spion bestätigt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🗂️",
+        "text": "Kein Beweis"
+      }
+    },
+    {
+      "text": "Andere Ideen sind einfacher, und jede hat ihre Schwächen.",
+      "szene": {
+        "typ": "liste",
+        "text": "Weitere Theorien",
+        "punkte": [
+          "Selbstmord",
+          "Liebesgeschichte",
+          "Vergiftung",
+          "Krankheit"
+        ]
+      }
+    },
+    {
+      "text": "Viele Menschen denken an eine verlorene Liebe, denn die Zeile Es ist vorbei klingt wie ein Abschied.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "💔"
+      }
+    },
+    {
+      "text": "Doch warum sollte ein Mann wegen eines Abschieds alle Etiketten aus seiner Kleidung entfernen?",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏷️",
+        "text": "Warum die Etiketten?"
+      }
+    },
+    {
+      "text": "Der Untersuchungsrichter stellt später fest, dass die Schuhe des Toten auffällig sauber und frisch geputzt wirkten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "👞"
+      }
+    },
+    {
+      "text": "Er hält es deshalb für möglich, dass der Mann an einem anderen Ort starb und erst später zum Strand gebracht wurde.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🚶",
+        "text": "Anderer Ort?"
+      }
+    },
+    {
+      "text": "Doch alle Zeugen sagen, es sei derselbe Mann in derselben Haltung gewesen, und der Richter spricht von reiner Vermutung.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Nur eine Vermutung"
+      }
+    },
+    {
+      "text": "Am Ende erklärt das Gericht, es könne weder den Namen noch die Todesursache feststellen. Der Fall bleibt offen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "⚖️"
+      }
+    },
+    {
+      "text": "Der Tote wird in Adelaide auf dem Friedhof West Terrace beigesetzt, und sein Name bleibt unbekannt.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1949",
+        "text": "Beigesetzt",
+        "objekt": "🪦"
+      }
+    },
+    {
+      "text": "Jahrzehntelang bleibt der Somerton-Mann unbekannt, und der Fall wird in Büchern, Filmen und Fernsehsendungen immer wieder erzählt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📚"
+      }
+    },
+    {
+      "text": "Forscher der Universität Adelaide untersuchen sein Gesicht, seine Zähne und seine Ohren und suchen nach Verwandten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧬",
+        "text": "Suche nach Verwandten"
+      }
+    },
+    {
+      "text": "Im Jahr 2022 meldet sich dann ein Forscher, der Professor Derek Abbott, gemeinsam mit einer Spezialistin für Ahnenforschung.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧬"
+      }
+    },
+    {
+      "text": "Sie hatten DNA aus den Haaren gewonnen, die an der Gipsbüste hängen geblieben waren, und sie mit Datenbanken von Familien verglichen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧬",
+        "text": "DNA aus Haaren"
+      }
+    },
+    {
+      "text": "Das Ergebnis lautete: Der Tote sei Carl Webb, ein Elektroingenieur und Gerätebauer aus Melbourne, geboren im Jahr 1905.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "📛",
+        "text": "Carl Webb?"
+      }
+    },
+    {
+      "text": "Die Polizei erklärte damals, sie wolle dieses Ergebnis selbst prüfen, und hoffe, es bestätigen zu können.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔍",
+        "text": "Polizei prüft"
+      }
+    },
+    {
+      "text": "Doch selbst wenn der Name stimmt, bleiben die wichtigsten Fragen offen: Wie starb er, und was bedeutet der Code?",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    },
+    {
+      "text": "Hier bleiben wir ehrlich: Wir wissen vieles nicht, und manche Berichte im Netz sind nur Vermutungen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "⚠️",
+        "text": "Vieles bleibt offen"
+      }
+    },
+    {
+      "text": "Wer die letzten Berichte nachlesen möchte, sollte aktuelle Meldungen prüfen, denn solche Fälle entwickeln sich oft weiter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📰",
+        "text": "Aktuelle Meldungen"
+      }
+    },
+    {
+      "text": "Dass ein Rätsel über siebzig Jahre überlebt, liegt auch an uns, denn jedes neue Werkzeug gibt dem Fall eine neue Chance.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "strand",
+        "objekt": "🔬",
+        "text": "Neue Werkzeuge"
+      }
+    },
+    {
+      "text": "Bleibt am Ende ein Mann, der still am Strand saß, ein Zettel mit zwei Wörtern und ein Code, der bis heute schweigt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🌅"
+      }
+    },
+    {
+      "text": "Vielleicht gibt es dafür eine einfache Antwort, oder vielleicht ist es genau das, was der Zettel sagt: Es ist vorbei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "📜",
+        "text": "Es ist vorbei"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Was glaubst du, wie der Mann am Strand gestorben ist? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "💬"
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "geschichte-block-postbote-frau-albers",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum der Postbote bei Frau Albers klingelt 📮",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Der Postbote klingelt jeden Tag bei Frau Albers, obwohl er nie Post für sie hat.\n\n#geschichte #erzählung #nachbarn #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "nachbarn",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Postbote | nie Post",
+    "Jeden Tag um neun"
+  ],
+  "segments": [
+    {
+      "text": "Er hat nie *Post* für Frau Albers und klingelt trotzdem täglich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📮"
+      }
+    },
+    {
+      "text": "Sie öffnet immer, lächelt und sagt: Heute nichts, danke.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📭",
+        "text": "Heute nichts"
+      }
+    },
+    {
+      "text": "Ich sehe es jeden Morgen um neun vom Fenster aus.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Doch eines Tages öffnet sie nicht, und er klingelt *lauter*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Er ruft ihren Namen und holt den Hausmeister.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🔑",
+        "text": "Der Zweitschlüssel"
+      }
+    },
+    {
+      "text": "Zu dritt finden sie Frau Albers im Flur, wach, aber gestürzt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "text": "Gestürzt im Flur"
+      }
+    },
+    {
+      "text": "Der Krankenwagen kommt nach fünf Minuten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚑",
+        "text": "Hilfe kommt"
+      }
+    },
+    {
+      "text": "Der Postbote bringt keine Briefe, er schaut nach *ihr*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seit dem Tag klingle ich auch jeden Morgen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔔",
+        "text": "Ich klingle auch"
+      }
+    }
+  ],
+  "frage": "Wem würdest du jeden Tag Hallo sagen?"
+}

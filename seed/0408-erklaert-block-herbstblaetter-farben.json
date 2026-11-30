@@ -1,0 +1,117 @@
+{
+  "slug": "erklaert-block-herbstblaetter-farben",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Woher kommen die bunten Farben im Herbst? 🍂",
+  "description": "Erklärt in der Blockwelt: Warum Blätter im Herbst gelb, orange und rot werden und woher die Farben kommen.\n\n#wissen #natur #herbst #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "natur",
+    "herbst",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Herbstlaub | Farben",
+    "Schon im Blatt"
+  ],
+  "segments": [
+    {
+      "text": "Du siehst Grün, doch das Blatt hat *mehr* Farben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍂"
+      }
+    },
+    {
+      "text": "Im Sommer überdeckt das Blattgrün alles andere.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌿",
+        "text": "Grün deckt alles zu"
+      }
+    },
+    {
+      "text": "Im Herbst baut der Baum das Grün *ab*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🍃",
+        "text": "Das Grün geht"
+      }
+    },
+    {
+      "text": "Dann tauchen Gelb und Orange auf.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Gelb war schon da, Rot wird erst gebaut.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🟡",
+          "text": "Gelb: schon da"
+        },
+        "rechts": {
+          "objekt": "🔴",
+          "text": "Rot: neu gebaut"
+        }
+      }
+    },
+    {
+      "text": "Kürzere Tage und Kälte geben das Signal.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "text": "Das Startsignal"
+      }
+    },
+    {
+      "text": "Der Herbst *enthüllt* Farben, die im Blatt steckten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Dann fällt das Blatt, und der Baum ruht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🍂",
+        "text": "Der Baum ruht"
+      }
+    }
+  ],
+  "frage": "Welche Farbe magst du im Herbst am liebsten?"
+}

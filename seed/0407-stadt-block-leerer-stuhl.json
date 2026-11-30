@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-leerer-stuhl",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt bleibt an jedem Tisch ein Stuhl leer 🪑",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt an jedem Tisch ein Stuhl frei, und ich war zu müde, um mich daran zu halten.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Leerer Stuhl | nie setzen",
+    "Er gehört jemandem"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt bleibt an jedem Tisch ein *Stuhl* leer.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🪑"
+      }
+    },
+    {
+      "text": "Selbst im vollen Café rücken alle zusammen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "text": "Alle rücken zusammen"
+      }
+    },
+    {
+      "text": "Wer sich dort setzte, kam abends nicht heim.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪑",
+        "text": "Abends nicht heim"
+      }
+    },
+    {
+      "text": "Ich war müde und setzte mich auf den freien Stuhl.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "☕"
+      }
+    },
+    {
+      "text": "Das Café verstummte, alle starrten mich an.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Neben mir stand jemand und wollte seinen Platz.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Der Stuhl gehört den Verschwundenen, wer dort sitzt, *tauscht*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und deshalb gilt in dieser Stadt:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "🪑",
+        "text": "Nie hinsetzen"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du dich auf den leeren Stuhl setzen?"
+}
