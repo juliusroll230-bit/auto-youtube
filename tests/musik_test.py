@@ -42,7 +42,7 @@ for key, st in musik.STYLES.items():
     x = pcm(wav)
     assert 5.8 < len(x) / 48000 < 6.2 and np.abs(x).max() > 0.05, (key, len(x))
 assert musik.bed("ohne", 6, "x", os.path.join(tmp, "o.wav")) is None
-assert "bibliothek" not in musik.options()  # ohne lizenzierte Tracks wird die Bibliothek nicht getestet
+assert musik.options() == [] and clips.pick_music(0) == "ohne"  # ohne Uploads: Clipi ohne Musik
 
 # 2. Bibliothek: nur Tracks mit Quelle und erlaubter Lizenz, Namensnennung kommt in die Beschreibung
 lib = musik.library_dir()
@@ -66,9 +66,10 @@ assert not L["tracks"][0]["credit"] and "Night Drive" in L["tracks"][1]["credit"
 assert {s["file"]: s["why"] for s in L["skipped"]} == {"nc.wav": "Lizenz fehlt oder ist nicht erlaubt",
                                                         "ohne.wav": "Quelle fehlt", "fehlt.mp3": "Datei fehlt",
                                                         "../etc.wav": "Datei fehlt"}, L["skipped"]
-assert "bibliothek" in musik.options()
-meta = musik.bed("bibliothek", 7, "abc", os.path.join(tmp, "lib.wav"))  # Track ist 3 s lang: wird wiederholt
-assert meta["style"] == "bibliothek" and meta["source"] and 6.8 < len(pcm(os.path.join(tmp, "lib.wav"))) / 48000 < 7.2
+assert musik.options() == ["yt.wav", "ccby.wav"] and musik.labels()["ccby.wav"] == "Night Drive"
+assert musik.bed("nc.wav", 7, "abc", os.path.join(tmp, "nc.wav")) is None  # verbotene Lizenz nie
+meta = musik.bed("ccby.wav", 7, "abc", os.path.join(tmp, "lib.wav"))  # Track ist 3 s lang: wird wiederholt
+assert meta["style"] == "ccby.wav" and meta["track"] == "Night Drive" and meta["credit"] and meta["source"] and 6.8 < len(pcm(os.path.join(tmp, "lib.wav"))) / 48000 < 7.2
 assert len(musik.tracklist()["tracks"]) == len(musik.STYLES) + 2
 
 # 3. Lautstärke: unter der Sprache duckt sich die Musik (mind. 14 dB leiser als die Sprache), in Pausen ist sie hörbar
@@ -99,7 +100,7 @@ c = clips.add_stream(io.BytesIO(data), len(data), "fertig.mp4", "clipi", True, r
 assert c.get("music") and c["ready"]
 c = clips.process(c["id"], agents.settings({})["clipper"])
 clip = c["clips"][0]
-assert c["status"] == "fertig" and clip["music"]["style"] in musik.OPTIONS and clip["variant"]["musik"] != "ohne", clip
+assert c["status"] == "fertig" and clip["music"]["style"] in musik.options() and clip["variant"]["musik"] == clip["music"]["style"], clip
 assert clip["music"]["license"]
 # „ganz, wie es ist“ bleibt ohne Musik
 c2 = clips.add_stream(io.BytesIO(data), len(data), "pur.mp4", "clipi", True, ready=True)
@@ -119,19 +120,18 @@ c3 = clips.add_stream(io.BytesIO(data), len(data), "lang.mp4", "clipi", True, qu
 c3 = clips.process(c3["id"], agents.settings({})["clipper"])
 assert c3["status"] == "fertig" and c3["clips"], c3.get("error")
 used = [x["variant"]["musik"] for x in c3["clips"]]
-assert all(u in musik.OPTIONS for u in used), used
+assert used and all(u in musik.options() for u in used), used
 for x in c3["clips"]:
-    if x["variant"]["musik"] != "ohne":
-        assert x["music"]["style"] == x["variant"]["musik"]
+    assert x["music"]["style"] == x["variant"]["musik"]
 cc = {"credit": "", "keywords": ""}
 spec = clips.upload_spec(cc, {"title": "T", "text": "x", "music": {"credit": "Musik: Night Drive von Jemand (CC BY 4.0)"}})
 assert "Night Drive" in spec["description"]
 assert "Night Drive" in clips.caption(cc, {"title": "T", "music": {"credit": "Musik: Night Drive von Jemand (CC BY 4.0)"}})
 row = next(r for r in clips.learn_summary() if r["key"] == "musik")
 assert row["label"] == "Musik"
-# Bibliothek leer → „bibliothek“ wird nicht mehr gewählt
+# Bibliothek leer → keine Musik mehr
 os.remove(os.path.join(lib, "musik.json"))
-assert all(clips.learn_choice("musik", k) != "bibliothek" for k in range(12))
+assert clips.pick_music(3) == "ohne"
 print("Musik unter Clipi ok")
 
 # 6. Upload über die Zentrale: Video mit Musik → nur der Ton landet als MP3 in der Bibliothek
@@ -152,9 +152,8 @@ assert t["file"] == "mein-lied.mp3" and t2["file"] == "mein-lied-2.mp3", (t, t2)
 L = musik.library()
 assert [x["title"] for x in L["tracks"]] == ["Mein Lied", "Mein Lied"] and not L["tracks"][0]["credit"] and L["tracks"][1]["credit"]
 assert pcm(os.path.join(musik.library_dir(), t["file"])).size > 48000
-# Eigene Musik kommt 3 von 4 Mal dran
-picks = [clips.pick_music(k) for k in range(8)]
-assert picks.count("bibliothek") == 6, picks
+# Clipi nimmt nur hochgeladene Tracks
+assert {clips.pick_music(k) for k in range(8)} <= {"mein-lied.mp3", "mein-lied-2.mp3"}
 musik.remove(t2["file"])
 assert not os.path.exists(os.path.join(musik.library_dir(), t2["file"])) and len(musik.library()["tracks"]) == 1
 print("Musik-Upload ok")

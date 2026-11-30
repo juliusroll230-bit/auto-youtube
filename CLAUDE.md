@@ -626,14 +626,15 @@ solange der Kanal nicht „allowed“ ist (Hinweis mit Link im Reiter Quiet Corn
 
 ## Musik unter Clipi-Clips (seit 30.11.2026, Julius' Wunsch)
 
-`musik.py`: Clipi legt unter Schnellschnitt-Clips und unter Videos mit Modus „Ganz posten, mit Musik darunter“ Musik,
-die sich unter die Sprache duckt (Sidechain, Sprache ca. 17 dB über der Musik, Test `tests/musik_test.py`).
-**Nur YouTube-sichere Musik:** eigene Stile aus `audio.py` (Phonk, Beat, Lo-Fi, Spannung; Quelle und Lizenz in `musik.STYLES`)
-und Julius' eigene Uploads (Zentrale > Clipi > „Deine Musik für Clipi“, Ordner `<DATA>/musik/`, Liste `musik.json`
-mit `source` und `license`). Erlaubt: YouTube Audio Library, CC0, CC BY/BY-SA (Namensnennung schreibt die App in die Beschreibung),
-selbst gemacht. Nie NC, ND, Charts-Songs oder Musik ohne Lizenz. Eigene Uploads kommen 3 von 4 Mal dran (`clips.pick_music`),
-der Rest testet Stile und „ohne“. Lernmerkmal „Musik“ unter „Was Clipi lernt“ (`clips.LEARN_OPTIONS["musik"]`).
-„Ganz posten, wie es ist“ bleibt unverändert. Kampagnen-Clips (Content Rewards) bekommen keine Clipi-Musik.
+`musik.py`: Clipi legt unter Schnellschnitt-Clips und unter Videos mit Modus „Ganz posten, mit Musik darunter“ **nur Julius'
+hochgeladene Musik** (Zentrale > Clipi > „Deine Musik für Clipi“: Videos oder Musik-Dateien, nur der Ton wird genommen,
+Ordner `<DATA>/musik/`, Liste `musik.json` mit `source` und `license`). Ohne Uploads laufen die Clips ohne Musik.
+Die Musik duckt sich unter die Sprache (Sidechain, Sprache ca. 17 dB über der Musik, Test `tests/musik_test.py`).
+Erlaubte Lizenzen: YouTube Audio Library, CC0, CC BY/BY-SA (Namensnennung schreibt die App in die Beschreibung), selbst gemacht.
+Nie NC, ND oder Charts-Songs ohne Lizenz (Content ID). Clipi lernt, welcher Track am besten läuft (Merkmal „Musik“, `clips.pick_music`).
+Die selbst erzeugten Stile (`musik.STYLES`, `audio.phonk_music`/`lofi_music`) laufen **nicht** auf Clipi; Julius: „wenn dann für
+60 Sekunden Wissen“. Der Hauptkanal hat schon eigene Musik-Stile (`learn.MUSIC_FOR_MOOD`); Phonk/Lo-Fi dort erst nach der
+Auswertung am 5.12. als Test vorschlagen. „Ganz posten, wie es ist“ bleibt unverändert, Kampagnen-Clips bekommen keine Clipi-Musik.
 
 ## Firmen-Spiel pausiert (seit 29.11.2026, Julius' Entscheidung)
 

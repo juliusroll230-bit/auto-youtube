@@ -962,7 +962,7 @@ def render(c, clip, info, words, settings):
     if rules.get("music"):  # eigene, selbst erzeugte Hintergrundmusik (audio.py), leise unter dem Originalton
         music = write_music(os.path.join(folder, name + ".music.wav"), dur, seed=c["id"] + name)
         args += ["-i", music]
-    elif settings.get("musik") and settings["musik"] != "ohne":  # Clipi: YouTube-sichere Musik (musik.py), duckt sich
+    elif settings.get("musik") and settings["musik"] != "ohne":  # Clipi: Julius' Musik (musik.py), duckt sich
         wav = os.path.join(folder, name + ".music.wav")
         meta = musik.bed(settings["musik"], dur, c["id"] + name, wav)
         if meta:
@@ -1103,7 +1103,7 @@ def process_ready(cid, task=lambda text: None):
             "duration": round(info["duration"], 2), "ready": True}
     os.makedirs(folder, exist_ok=True)
     if c.get("music") and src != out:  # „Ganz posten, mit Musik“: Bild bleibt, Ton bekommt Musik darunter
-        mus = pick_music(learn_step(), allow_none=False)
+        mus = pick_music(learn_step())
         try:
             meta = musik.add_to_file(src, out, mus, c["id"], info["duration"], info["audio"])
         except Exception as e:  # noqa: BLE001  (lieber ohne Musik posten als gar nicht)
@@ -1151,13 +1151,13 @@ LEARN_OPTIONS = {
     "hook": ["satz", "kurz", "frage", "ohne"],
     "laenge": ["mittel", "kurz", "lang"],
     "untertitel": ["pop", "kasten", "unterstrich"],
-    "musik": list(musik.OPTIONS),  # seit 30.11.2026: welcher (YouTube-sichere) Musik-Stil unter dem Clip
+    "musik": [],  # seit 30.11.2026: welcher von Julius' hochgeladenen Tracks (musik.options(), wechselt)
 }
 LEARN_LABELS = {
     "hook": ("Hook oben", {"satz": "Starker Satz", "kurz": "Kurz mit „…“", "frage": "Frage", "ohne": "Ohne Hook"}),
     "laenge": ("Länge", {"kurz": "12–18 s", "mittel": "16–25 s", "lang": "25–35 s"}),
     "untertitel": ("Untertitel", {"pop": "Pop", "kasten": "Kasten", "unterstrich": "Unterstrich"}),
-    "musik": ("Musik", musik.LABELS),
+    "musik": ("Musik", {}),  # Namen kommen aus musik.labels()
 }
 
 
@@ -1210,16 +1210,11 @@ def learn_choice(name, step, scores=None, options=None):
     return pool[step % len(pool)]
 
 
-def pick_music(step, allow_none=True):
-    """Musik-Stil für einen Clip. Hat Julius eigene Musik hochgeladen (Zentrale > Clipi), kommt sie 3 von 4 Mal dran
-    (sein Wunsch), jeder 4. Clip testet weiter die anderen Stile und „ohne“, damit der Vergleich stimmt."""
-    import learn
+def pick_music(step):
+    """Track für einen Clip: nur Julius' hochgeladene Musik (Zentrale > Clipi > „Deine Musik für Clipi“).
+    Clipi lernt, welcher Track die meisten Aufrufe bringt. Ohne hochgeladene Musik: „ohne“."""
     opts = musik.options()
-    if not allow_none:
-        opts = [o for o in opts if o != "ohne"]
-    if "bibliothek" in opts and step % learn.EXPLORE_EVERY != learn.EXPLORE_EVERY - 1:
-        return "bibliothek"
-    return learn_choice("musik", step, options=opts)
+    return learn_choice("musik", step, options=opts) if opts else "ohne"
 
 
 def learn_summary():
@@ -1228,6 +1223,8 @@ def learn_summary():
     scores = learn_scores()
     rows = []
     for name, (label, names) in LEARN_LABELS.items():
+        if name == "musik":
+            names = musik.labels()
         vals = scores.get(name, {})
         ranked = sorted(vals.items(), key=lambda kv: kv[1]["score"], reverse=True)
         rows.append({"key": name, "label": label,
