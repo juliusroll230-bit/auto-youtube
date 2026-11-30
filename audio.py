@@ -641,7 +641,7 @@ def mix(voice, rate, cuts, seed, pops=(), mood=None, accent=None, keys=(), stick
     beats: Herzschläge (Variante "Spannung"), dann ist die Musik leiser.
     snaps: Zwischenschnitte (Tempo "schnell"): kurzer Snap, Musik leiser, damit die Stimme klar bleibt.
     bell: Zeitpunkt (s), an dem der Abo-Knopf erscheint: leiser Klick und Glockenton.
-    style: Musik-Stil (learn.MUSIC_FOR_MOOD): "beat", "spannung", "leicht", "drop", "dunkel", "warm". None = nach Stimmung.
+    style: Musik-Stil (learn.MUSIC_FOR_MOOD): "beat", "spannung", "leicht", "drop", "phonk", "lofi", "dunkel", "warm". None = nach Stimmung.
     drop: Zeitpunkt (s) der Auflösung, auf dem bei "drop" der Beat einsetzt.
     """
     n = len(voice)
@@ -654,6 +654,10 @@ def mix(voice, rate, cuts, seed, pops=(), mood=None, accent=None, keys=(), stick
         bed = light_music(secs, rate, seed)
     elif style == "drop" and not dark and not warm:
         bed = drop_music(secs, rate, seed, drop)
+    elif style == "phonk" and not dark and not warm:
+        bed = phonk_music(secs, rate, seed)
+    elif style == "lofi" and not dark and not warm:
+        bed = lofi_music(secs, rate, seed)
     else:
         bed = (dark_music if dark else warm_music if warm else music)(secs, rate, seed)
     bed = bed[:n]

@@ -291,7 +291,9 @@ TEMPO_BONUS = (0, 5, 9, 13)                   # läuft "schnell" klar besser, be
 # Musik: "beat" (bisher), "spannung" (pulsierende Spannungsmusik mit Ticken wie bei den 3D-Erklärkanälen),
 # "leicht" (verspieltes Zupfen, wie bei den Was-wäre-wenn-Kanälen), "drop" (bis zur Auflösung nur leises Ticken,
 # auf dem Aha-Moment setzt der Beat ein). Grusel bleibt dunkel, Geschichten bleiben warm.
-MUSIC_FOR_MOOD = {"neugierig": ("beat", "spannung", "leicht", "drop"), "mysterioes": ("dunkel", "spannung"),
+# Seit 30.11.2026 (Julius: „virale Musik bei 60 Sekunden Wissen als Test bis 5. Dezember“): "phonk" (Drift-Phonk mit
+# Kuhglocke und 808) und "lofi" (ruhiger Lo-Fi-Beat), beide selbst erzeugt (audio.phonk_music/lofi_music). Am 5.12. auswerten.
+MUSIC_FOR_MOOD = {"neugierig": ("beat", "spannung", "leicht", "drop", "phonk", "lofi"), "mysterioes": ("dunkel", "spannung"),
                   "gruselig": ("dunkel",), "warm": ("warm",)}
 # Übergänge zwischen den Szenen der Cartoons (vorher immer Wisch mit Unschärfe): "whip" (bisher), "zoom" (Zoom durchs Bild),
 # "wisch" (flüssiger Farb-Wisch), "kreis" (Kreis öffnet die nächste Szene), "blitz" (weißer Blitz mit Stoß).
