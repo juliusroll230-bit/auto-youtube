@@ -29,8 +29,8 @@
   {
    "value": "Aussage/Fakt",
    "videos": 4,
-   "median": 17,
-   "faktor": 0.04
+   "median": 22,
+   "faktor": 0.05
   },
   {
    "value": "Frage",
@@ -186,6 +186,6 @@
    "skript": "seed/0317-erklaert-block-regentropfen-kopf.json"
   }
  ],
- "updated_at": "2026-11-29T17:55:28+00:00",
+ "updated_at": "2026-11-30T00:22:55+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
