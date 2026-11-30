@@ -79,8 +79,10 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 |---|---|---|
 | Videos auswählen, „Ich darf diese Videos posten“ | A | bleibt |
 | Warteschlange ansehen | A | bleibt (aufklappbar) |
-| Schnitt-Art kurz/ganz, Clips pro Tag (Regler), „Nächsten Clip jetzt posten“ | B | Bereich „Einstellungen“ der Karte |
+| Schnitt-Art kurz/ganz/ganz mit Musik, Clips pro Tag (Regler), „Nächsten Clip jetzt posten“ | B | Bereich „Einstellungen“ der Karte |
 | Sendezeiten, Pause bei YouTube-Limit | C | nur Anzeige |
+| „Deine Musik für Clipi“: Datei, Name, Lizenz, Quelle, „Musik hochladen“, „Raus“ (seit 30.11.2026) | B | aufklappbar „Deine Musik für Clipi“ |
+| Musik-Stil je Clip | C | macht der Lernmodus, Anzeige unter „Was Clipi lernt“ |
 
 ## Quiet Corner
 

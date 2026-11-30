@@ -336,6 +336,109 @@ def drop_music(seconds, rate, seed, drop):
     return (calm[:n] * 0.55 * (1 - x) + beat_track[:n] * x).astype(np.float32)
 
 
+def phonk_music(seconds, rate, seed):
+    """Drift-Phonk-Stil, wie er unter vielen Shorts läuft (Clipi, seit 30.11.2026), komplett selbst erzeugt:
+    tiefe 808-Bässe mit Glide, Kuhglocken-Melodie in Moll, schnelle Hi-Hats, Snare auf der 3 (Halbzeit-Gefühl)."""
+    rng = np.random.default_rng(seed)
+    bpm = float(rng.choice([128, 132, 136, 140]))
+    root = int(rng.choice([-5, -3, -2, 0, 1]))
+    beat = 60 / bpm
+    n = int(seconds * rate)
+    out = np.zeros(n, dtype=np.float64)
+    # 808: Sinus mit Pitch-Fall und leichter Sättigung
+    def b808(semi, length):
+        m = int(length * rate)
+        t = np.arange(m) / rate
+        f = _note_hz(semi - 12) * (1 + 0.9 * np.exp(-t * 40))
+        x = np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(f) / rate)) * np.exp(-t * 1.6)
+        return x * np.minimum(1, t / 0.003)
+    # Kuhglocke: zwei Rechteck-artige Töne (Verhältnis wie beim Drumcomputer), kurz und hell
+    def bell(semi):
+        m = int(0.22 * rate)
+        t = np.arange(m) / rate
+        f = _note_hz(semi + 24)
+        x = np.sign(np.sin(2 * np.pi * f * t)) + 0.8 * np.sign(np.sin(2 * np.pi * f * 1.48 * t))
+        return 0.5 * x * _env(m, rate, 0.001, 0.07)
+    hat_n = rng.standard_normal(int(0.04 * rate))
+    hat = np.diff(hat_n, prepend=0) * _env(len(hat_n), rate, 0.0005, 0.012)
+    sn_n = rng.standard_normal(int(0.25 * rate))
+    st = np.arange(len(sn_n)) / rate
+    snare = (0.7 * np.diff(sn_n, prepend=0) + 0.6 * np.sin(2 * np.pi * 190 * st)) * _env(len(sn_n), rate, 0.001, 0.07)
+    kt = np.arange(int(0.25 * rate)) / rate
+    kick = np.sin(2 * np.pi * np.cumsum(50 + 110 * np.exp(-kt * 35)) / rate) * np.exp(-kt * 12)
+    prog = [0, 0, -4, -2] if rng.random() < .5 else [0, -2, -4, -5]
+    riff = [[0, None, 3, None, 7, 5, 3, None], [0, None, 0, 3, None, 5, 7, 5],
+            [7, None, 5, None, 3, None, 0, None]][int(rng.integers(3))]
+    bar = 4 * beat
+    for k in range(int(seconds / bar) + 1):
+        semi = root + prog[k % len(prog)]
+        start = k * bar * rate
+        _add(out, start, 0.55 * b808(semi, bar * 0.62))
+        _add(out, start + 2.5 * beat * rate, 0.4 * b808(semi + (3 if k % 2 else 0), bar * 0.35))
+        _add(out, start, 0.6 * kick)
+        _add(out, start + 2.5 * beat * rate, 0.45 * kick)
+        _add(out, start + 2 * beat * rate, 0.42 * snare)
+        for j in range(16):   # Sechzehntel-Hats, ab und zu eine schnelle Doppel-Hat
+            at = start + j * beat / 4 * rate
+            _add(out, at, (0.12 if j % 4 == 0 else 0.07) * hat)
+            if j in (11, 15) and rng.random() < .5:
+                _add(out, at + beat / 8 * rate, 0.05 * hat)
+        for j, iv in enumerate(riff):
+            if iv is not None:
+                _add(out, start + j * beat / 2 * rate, 0.11 * bell(semi + iv))
+    out /= max(1e-6, np.abs(out).max())
+    fade = int(0.6 * rate)
+    out[-fade:] *= np.linspace(1, 0, fade)
+    return out.astype(np.float32)
+
+
+def lofi_music(seconds, rate, seed):
+    """Lo-Fi-Stil (Clipi, seit 30.11.2026), komplett selbst erzeugt: langsamer, leicht verschleppter Beat,
+    weiche Septakkorde wie ein E-Piano, Knistern wie von einer Schallplatte. Ruhig, damit Sprache vorne bleibt."""
+    rng = np.random.default_rng(seed)
+    bpm = float(rng.choice([72, 76, 80, 84]))
+    root = int(rng.choice([0, 2, 3, 5, -2]))
+    beat = 60 / bpm
+    swing = 0.12 * beat
+    n = int(seconds * rate)
+    out = np.zeros(n, dtype=np.float64)
+    kt = np.arange(int(0.3 * rate)) / rate
+    kick = np.sin(2 * np.pi * np.cumsum(48 + 60 * np.exp(-kt * 25)) / rate) * np.exp(-kt * 10)
+    sn_n = rng.standard_normal(int(0.2 * rate))
+    snare = np.convolve(sn_n, np.ones(6) / 6, mode="same") * _env(len(sn_n), rate, 0.002, 0.05)
+    hat_n = rng.standard_normal(int(0.05 * rate))
+    hat = np.diff(hat_n, prepend=0) * _env(len(hat_n), rate, 0.001, 0.015)
+    chords = [(0, 3, 7, 10), (5, 8, 12, 15), (-2, 2, 5, 9), (3, 7, 10, 14)] if rng.random() < .5 else \
+             [(0, 4, 7, 11), (-3, 0, 4, 7), (2, 5, 9, 12), (-5, -1, 2, 5)]
+    bar = 4 * beat
+    for k in range(int(seconds / bar) + 1):
+        start = k * bar * rate
+        chord = chords[k % len(chords)]
+        _add(out, start, 0.7 * kick)
+        _add(out, start + (2.5 * beat + swing) * rate, 0.45 * kick)
+        _add(out, start + beat * rate, 0.3 * snare)
+        _add(out, start + 3 * beat * rate, 0.3 * snare)
+        for j in range(8):
+            _add(out, start + (j * beat / 2 + (swing if j % 2 else 0)) * rate, (0.06 if j % 2 else 0.04) * hat)
+        m = int(bar * rate)
+        t = np.arange(m) / rate
+        trem = 1 + 0.15 * np.sin(2 * np.pi * 4.5 * t)
+        keys = sum(np.sin(2 * np.pi * _note_hz(root + 12 + iv) * t) * np.exp(-t * 0.9) for iv in chord)
+        _add(out, start, 0.09 * keys * trem * np.minimum(1, t / 0.02))
+        bm = int(beat * 1.8 * rate)
+        bt = np.arange(bm) / rate
+        _add(out, start, 0.25 * np.sin(2 * np.pi * _note_hz(root - 12 + chord[0]) * bt) * _env(bm, rate, 0.01, 0.6))
+    crackle = np.zeros(n)
+    pos = rng.integers(0, max(1, n), int(seconds * 9))
+    crackle[pos] = rng.uniform(-1, 1, len(pos))
+    out += 0.05 * np.convolve(crackle, np.ones(8) / 8, mode="same")
+    out = np.convolve(out, np.ones(4) / 4, mode="same")   # etwas dumpfer, wie Kassette
+    out /= max(1e-6, np.abs(out).max())
+    fade = int(0.8 * rate)
+    out[-fade:] *= np.linspace(1, 0, fade)
+    return out.astype(np.float32)
+
+
 def boom(rate):
     """Tiefer, dumpfer Schlag für den Einstieg bei Grusel-Videos."""
     n = int(0.9 * rate)

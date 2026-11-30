@@ -1684,14 +1684,24 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
             <span class="muted" id="cqDropS">oder tippen und gleich mehrere auswählen</span>
           </label>
           <div class="cq-mode" role="radiogroup" aria-label="Was soll mit den Videos passieren?">
-            <label><input type="radio" name="cqMode" value="kurz" checked><span><b>Kurz und viral schneiden</b><span class="muted">Der Clipper sucht die stärksten Stellen und macht daraus Clips mit ca. 20 Sekunden, Hook oben und Untertiteln. Aus 5 Minuten werden etwa 10 Clips.</span></span></label>
+            <label><input type="radio" name="cqMode" value="kurz" checked><span><b>Kurz und viral schneiden</b><span class="muted">Der Clipper sucht die stärksten Stellen und macht daraus Clips mit ca. 20 Sekunden, Hook oben, Untertiteln und YouTube-sicherer Musik. Aus 5 Minuten werden etwa 10 Clips.</span></span></label>
+            <label><input type="radio" name="cqMode" value="musik"><span><b>Ganz posten, mit Musik darunter</b><span class="muted">Bild bleibt wie es ist. Clipi legt YouTube-sichere Musik leise unter die Sprache und lernt, welcher Stil am besten läuft.</span></span></label>
             <label><input type="radio" name="cqMode" value="ganz"><span><b>Ganz posten, wie es ist</b><span class="muted">Für Videos, die schon fertig sind. Nichts wird verändert.</span></span></label>
           </div>
           <label class="check"><input type="checkbox" id="cqRights"><span><b>Ich darf diese Videos posten.</b> <span class="muted">Eigene Videos oder mit Erlaubnis. Fremde Videos ohne Erlaubnis bringen Strikes und können den Kanal kosten.</span></span></label>
           <div class="field cq-per"><label for="cqPer">Videos pro Tag auf Clipi: <b id="cqPerV">10</b></label><input type="range" id="cqPer" min="1" max="100" step="1" value="10"><span class="label" id="cqTimes"></span></div>
           <div class="row"><button class="btn primary" type="submit" id="cqGo" disabled>Videos auswählen</button><span class="msg" id="cqMsg"></span></div>
           <div class="cq-list" id="cqList"></div>
-          <div class="cq-learn"><b>Was Clipi lernt</b><span class="label">Clipi testet bei geschnittenen Clips verschiedene Hooks, Längen und Untertitel. Nach ein paar Tagen nimmt er 3 von 4 Mal das, was die meisten Aufrufe bringt, und testet weiter.</span><div id="cqLearn"></div></div>
+          <div class="cq-learn"><b>Was Clipi lernt</b><span class="label">Clipi testet bei geschnittenen Clips verschiedene Hooks, Längen, Untertitel und Musik-Stile (Phonk, Beat, Lo-Fi, Spannung, ohne). Alle Musik ist selbst erzeugt oder lizenziert, also ohne Copyright-Sperren. Nach ein paar Tagen nimmt er 3 von 4 Mal das, was die meisten Aufrufe bringt, und testet weiter.</span><div id="cqLearn"></div></div>
+          <details class="cq-q" id="muBox"><summary id="muSum">Deine Musik für Clipi</summary>
+            <p class="label">Lade Musik hoch, die Clipi unter die Clips legen soll: eine Musik-Datei oder ein Video, in dem die Musik läuft (Clipi nimmt nur den Ton). Deine Tracks kommen 3 von 4 Mal dran. <b>Nur Musik mit Erlaubnis:</b> YouTube Audio Library (in YouTube Studio links „Audio-Mediathek“), CC0, CC BY oder selbst gemacht. Charts-Songs ohne Lizenz bringen Copyright-Ansprüche, dann bekommst du kein Geld oder das Video wird gesperrt.</p>
+            <div class="field"><label for="muFile">Datei</label><input type="file" id="muFile" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov"></div>
+            <div class="field"><label for="muTitle">Name des Tracks</label><input type="text" id="muTitle" maxlength="80" placeholder="z. B. Night Drive"></div>
+            <div class="field"><label for="muLic">Woher ist die Musik?</label><select id="muLic"><option value="youtube">YouTube Audio Library (ohne Namensnennung)</option><option value="youtube-by">YouTube Audio Library (mit Namensnennung)</option><option value="cc0">CC0 / gemeinfrei</option><option value="ccby">CC BY (Namensnennung)</option><option value="eigen">Selbst gemacht</option></select></div>
+            <div class="field"><label for="muSrc">Quelle (Link oder „YouTube Audio Library“)</label><input type="text" id="muSrc" maxlength="300" placeholder="YouTube Audio Library"></div>
+            <div class="row"><button class="btn" type="button" id="muGo">Musik hochladen</button><span class="msg" id="muMsg"></span></div>
+            <div class="cq-list" id="muList"></div>
+          </details>
           <details class="cq-q" id="cqQ"><summary id="cqQSum">Warteschlange ansehen</summary><div class="cq-list" id="cqQueue"></div></details>
           <p class="label">Warum nicht unbegrenzt? YouTube erlaubt pro Kanal nur eine bestimmte Zahl Uploads am Tag. Wird es zu viel, stuft YouTube den Kanal als Spam ein und zeigt die Videos kaum noch. 10 bis 15 am Tag ist ein guter Wert. Der Regler geht bis 100, aber so viel lässt YouTube einem neuen Kanal meist nicht zu. Sagt YouTube „Limit erreicht“, wartet Clipi einfach bis zum nächsten Morgen. Clips aus Content-Rewards-Kampagnen postet Clipi nie von selbst.</p>
         </form>
@@ -6019,6 +6029,39 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     api("api/clipi/now", {}).then(function () { toast("Clipi lädt den nächsten Clip hoch. Das dauert etwa eine Minute."); },
       function (er) { toast(er.message); b.disabled = false; });
   });
+  $("muGo").addEventListener("click", function () {
+    var f = $("muFile").files && $("muFile").files[0];
+    if (!f) { flash("muMsg", "err", "Bitte zuerst eine Datei wählen."); return; }
+    var lic = $("muLic").value, src = $("muSrc").value.trim() || (lic.indexOf("youtube") === 0 ? "YouTube Audio Library" : "");
+    var q = "filename=" + encodeURIComponent(f.name) + "&title=" + encodeURIComponent($("muTitle").value) +
+      "&license=" + encodeURIComponent(lic) + "&source=" + encodeURIComponent(src);
+    var b = $("muGo"); b.disabled = true; b.textContent = "Lädt hoch …";
+    var x = new XMLHttpRequest();
+    x.addEventListener("loadend", function () {
+      var j = {};
+      try { j = JSON.parse(x.responseText); } catch (er) { /* keine JSON-Antwort */ }
+      b.disabled = false; b.textContent = "Musik hochladen";
+      if (x.status >= 200 && x.status < 300) { flash("muMsg", "ok", "„" + j.title + "“ ist drin. Clipi nimmt ihn ab dem nächsten Clip."); $("muFile").value = ""; $("muTitle").value = ""; load(); }
+      else flash("muMsg", "err", j.error || "Hat nicht geklappt");
+    });
+    x.open("POST", "api/musik/upload?" + q);
+    x.send(f);
+  });
+  function renderMusik(m) {
+    var own = ((m && m.tracks) || []).filter(function (t) { return t.key === "bibliothek"; });
+    $("muSum").textContent = "Deine Musik für Clipi (" + own.length + ")";
+    var box = clear($("muList"));
+    if (!own.length) box.appendChild(h("span", { cls: "label", text: "Noch keine eigene Musik. Bis dahin nimmt Clipi selbst gemachte Stile (Phonk, Beat, Lo-Fi, Spannung)." }));
+    own.forEach(function (t) {
+      var del = h("button", { type: "button", text: "Raus", "aria-label": t.name + " löschen" });
+      del.addEventListener("click", function () {
+        if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = "Sicher?"; return; }
+        api("api/musik/delete", { file: t.file }).then(function () { toast("Track gelöscht."); }, function (er) { toast(er.message); });
+      });
+      box.appendChild(h("div", { cls: "cq-row" }, [h("span", { cls: "t", text: t.name + " · " + t.license }), del]));
+    });
+    ((m && m.skipped) || []).forEach(function (sk) { box.appendChild(h("span", { cls: "label", text: sk.file + ": " + sk.why })); });
+  }
   function renderClipi(d) {
     var q = d.clipi || {}, CC = d.clip_channel || {}, pub = (agentById("publisher") || {}).settings || {};
     var per = q.per_day || 10;
@@ -6038,6 +6081,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (document.activeElement !== $("cqPer")) { $("cqPer").value = per; $("cqPerV").textContent = per; }
     $("cqTimes").textContent = "Sendezeiten: " + (q.times || []).join(", ") + " Uhr";
     $("cqQSum").textContent = "Warteschlange ansehen (" + nf.format(q.waiting || 0) + ")";
+    renderMusik(q.musik);
     var lb = clear($("cqLearn"));
     (q.learn || []).forEach(function (r) {
       var card = h("div", { cls: "cq-lr" }, [h("div", { cls: "k", text: r.label })]);
