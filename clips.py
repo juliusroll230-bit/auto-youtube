@@ -30,6 +30,7 @@ import urllib.parse
 
 import numpy as np
 
+import musik
 import store
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -129,7 +130,7 @@ def _clean_text(value, limit):
     return " ".join(str(value or "").split())[:limit]
 
 
-def create(name, origin, rights=False, credit="", ext=".mp4", ready=False, quick=False):
+def create(name, origin, rights=False, credit="", ext=".mp4", ready=False, quick=False, music=False):
     """Legt eine leere Kampagne an. Danach die Quelldatei nach camp_dir(id, file) schreiben und attach() aufrufen.
 
     ready=True: fertiges Video für den Clip-Kanal (Clipi). Es wird nicht geschnitten, sondern so wie es ist
@@ -143,6 +144,8 @@ def create(name, origin, rights=False, credit="", ext=".mp4", ready=False, quick
          "status": "laedt", "progress": 0, "error": None, "duration": None, "clips": []}
     if ready:
         c["ready"] = True
+        if music:  # Clipi „ganz, mit Musik“: Bild unverändert, YouTube-sichere Musik darunter (musik.py)
+            c["music"] = True
     elif quick:
         c["quick"] = True
     save(c)
@@ -164,14 +167,15 @@ def add_file(path, origin, rights=False, credit="", name=None, move=True):
     return attach(c["id"])
 
 
-def add_stream(rfile, length, filename, origin, rights=False, credit="", name=None, ready=False, quick=False):
+def add_stream(rfile, length, filename, origin, rights=False, credit="", name=None, ready=False, quick=False,
+               music=False):
     """Speichert einen Upload direkt in eine neue Kampagne, Stück für Stück (auch mehrere GB)."""
     if not 0 < length <= MAX_UPLOAD:
         raise ValueError("Die Datei ist leer oder größer als 16 GB.")
     ext = os.path.splitext(filename or "")[1].lower()
     if ext not in VIDEO_EXT:
         raise ValueError("Bitte ein Video hochladen (mp4, mov, mkv, webm).")
-    c = create(name or _nice_name(filename), origin, rights, credit, ext, ready=ready, quick=quick)
+    c = create(name or _nice_name(filename), origin, rights, credit, ext, ready=ready, quick=quick, music=music)
     target, left = source_path(c), length
     try:
         with open(target + ".part", "wb") as f:
@@ -360,6 +364,8 @@ def caption(c, clip):
     out = clip.get("title", "")
     if c.get("credit"):
         out += f"\n\nOriginal: {c['credit']}"
+    if (clip.get("music") or {}).get("credit"):
+        out += "\n" + clip["music"]["credit"]
     return out + "\n\n" + " ".join(tags + ["#fyp", "#clips"])
 
 
@@ -444,6 +450,8 @@ def upload_spec(c, clip):
         desc = desc[:277].rsplit(" ", 1)[0] + " …"
     if c.get("credit"):
         desc += f"\n\nOriginal: {c['credit']}"
+    if (clip.get("music") or {}).get("credit"):  # Namensnennung, wenn die Lizenz des Tracks sie verlangt
+        desc += "\n" + clip["music"]["credit"]
     return {"title": clip["title"], "description": desc + "\n\n#shorts", "tags": tags, "language": lang}
 
 
@@ -950,11 +958,21 @@ def render(c, clip, info, words, settings):
         graph = f"{base},fps=30,subtitles={name}.ass:fontsdir='{FONTS}'[v]"
     args = ["-ss", f"{start:.2f}", "-i", source_path(c)] + (["-i", logo] if logo else [])
     music = None
+    ducked = False
     if rules.get("music"):  # eigene, selbst erzeugte Hintergrundmusik (audio.py), leise unter dem Originalton
         music = write_music(os.path.join(folder, name + ".music.wav"), dur, seed=c["id"] + name)
         args += ["-i", music]
+    elif settings.get("musik") and settings["musik"] != "ohne":  # Clipi: YouTube-sichere Musik (musik.py), duckt sich
+        wav = os.path.join(folder, name + ".music.wav")
+        meta = musik.bed(settings["musik"], dur, c["id"] + name, wav)
+        if meta:
+            clip["music"] = meta
+            music, ducked = wav, True
+            args += ["-i", music]
     args += ["-t", f"{dur:.2f}"]
-    if info["audio"] and music:
+    if ducked:
+        graph += ";" + musik.graph("0:a", f"{2 if logo else 1}:a", has_speech=info["audio"])
+    elif info["audio"] and music:
         mi = 2 if logo else 1
         graph += (f";[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[sp];[{mi}:a]volume=0.16,aresample=48000[mu];"
                   f"[sp][mu]amix=inputs=2:duration=first:normalize=0[a]")
@@ -1038,8 +1056,9 @@ def process(cid, settings, task=lambda text: None):
             if variant_step is not None:  # Clipi-Schnellschnitt: Hook-Art und Untertitel testen und lernen
                 hook, used = quick_hook(part, learn_choice("hook", variant_step + n))
                 sub = learn_choice("untertitel", variant_step + n + 1)
-                clip_settings = {**settings, "untertitel": sub}
-                variant = {"hook": used, "untertitel": sub, "laenge": settings.get("_laenge")}
+                mus = pick_music(variant_step + n + 2)
+                clip_settings = {**settings, "untertitel": sub, "musik": mus}
+                variant = {"hook": used, "untertitel": sub, "laenge": settings.get("_laenge"), "musik": mus}
             text = " ".join(s["text"] for s in part)
             clip = {"n": n, "start": round(ch["start"], 2), "end": round(ch["end"], 2), "hook": hook,
                     "title": (title_text(part[0]["text"]) if part else "") or f"{c['name']} (Teil {n})",
@@ -1049,6 +1068,8 @@ def process(cid, settings, task=lambda text: None):
             if variant:
                 clip["variant"] = variant
             clip["duration"] = render(c, clip, info, tr["words"], clip_settings)
+            if variant and "musik" in variant:  # tatsächlich genutzt (leere Bibliothek → ohne)
+                variant["musik"] = (clip.get("music") or {}).get("style") or "ohne"
             t0 = max(0.0, clip["start"] - 0.15)
             clip["marks"] = [round(max(0.0, s["s"] - t0) / clip["duration"], 4) for s in part] or None
             clips.append(clip)
@@ -1081,7 +1102,16 @@ def process_ready(cid, task=lambda text: None):
             "text": "", "score": None, "status": "freigegeben", "sentences": [], "marks": None,
             "duration": round(info["duration"], 2), "ready": True}
     os.makedirs(folder, exist_ok=True)
-    if src != out:
+    if c.get("music") and src != out:  # „Ganz posten, mit Musik“: Bild bleibt, Ton bekommt Musik darunter
+        mus = pick_music(learn_step(), allow_none=False)
+        try:
+            meta = musik.add_to_file(src, out, mus, c["id"], info["duration"], info["audio"])
+        except Exception as e:  # noqa: BLE001  (lieber ohne Musik posten als gar nicht)
+            store.log("warn", f"Musik ging nicht, Video läuft ohne: {str(e)[:120]}", agent="clipper", kind="input")
+            meta = None
+        if meta:
+            clip.update(music=meta, variant={"musik": meta["style"]})
+    if src != out and not clip.get("music"):
         try:  # nur umverpacken (MP4, Metadaten weg aus Datenschutzgründen)
             _ffmpeg(["-i", src, "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", "-map_metadata", "-1",
                      "-movflags", "+faststart", out], timeout=900)
@@ -1121,11 +1151,13 @@ LEARN_OPTIONS = {
     "hook": ["satz", "kurz", "frage", "ohne"],
     "laenge": ["mittel", "kurz", "lang"],
     "untertitel": ["pop", "kasten", "unterstrich"],
+    "musik": list(musik.OPTIONS),  # seit 30.11.2026: welcher (YouTube-sichere) Musik-Stil unter dem Clip
 }
 LEARN_LABELS = {
     "hook": ("Hook oben", {"satz": "Starker Satz", "kurz": "Kurz mit „…“", "frage": "Frage", "ohne": "Ohne Hook"}),
     "laenge": ("Länge", {"kurz": "12–18 s", "mittel": "16–25 s", "lang": "25–35 s"}),
     "untertitel": ("Untertitel", {"pop": "Pop", "kasten": "Kasten", "unterstrich": "Unterstrich"}),
+    "musik": ("Musik", musik.LABELS),
 }
 
 
@@ -1163,17 +1195,31 @@ def learn_scores(now=None):
     return learn.feature_scores(posted, now)
 
 
-def learn_choice(name, step, scores=None):
-    """Bester Wert (3 von 4 Mal), sobald alle Werte bewertet sind; sonst reihum testen (am wenigsten Bewertete zuerst)."""
+def learn_choice(name, step, scores=None, options=None):
+    """Bester Wert (3 von 4 Mal), sobald alle Werte bewertet sind; sonst reihum testen (am wenigsten Bewertete zuerst).
+    options: nur aus diesen Werten wählen (Musik: „bibliothek“ nur mit lizenzierten Tracks, „ohne“ nicht bei „mit Musik“)."""
     import learn
     scores = (learn_scores() if scores is None else scores).get(name, {})
-    options = LEARN_OPTIONS[name]
+    if options is None:
+        options = musik.options() if name == "musik" else LEARN_OPTIONS[name]
     rated = {o: scores[o]["score"] for o in options if o in scores and scores[o]["videos"] >= learn.MIN_VIDEOS}
     if len(rated) == len(options) and step % learn.EXPLORE_EVERY != learn.EXPLORE_EVERY - 1:
         return max(rated, key=rated.get)
     fewest = min(scores.get(o, {}).get("videos", 0) for o in options)
     pool = [o for o in options if scores.get(o, {}).get("videos", 0) == fewest]
     return pool[step % len(pool)]
+
+
+def pick_music(step, allow_none=True):
+    """Musik-Stil für einen Clip. Hat Julius eigene Musik hochgeladen (Zentrale > Clipi), kommt sie 3 von 4 Mal dran
+    (sein Wunsch), jeder 4. Clip testet weiter die anderen Stile und „ohne“, damit der Vergleich stimmt."""
+    import learn
+    opts = musik.options()
+    if not allow_none:
+        opts = [o for o in opts if o != "ohne"]
+    if "bibliothek" in opts and step % learn.EXPLORE_EVERY != learn.EXPLORE_EVERY - 1:
+        return "bibliothek"
+    return learn_choice("musik", step, options=opts)
 
 
 def learn_summary():

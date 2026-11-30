@@ -624,6 +624,17 @@ darf nur 15 Minuten hochladen. `server.relax_long_cap` fragt vor jedem Bau `yt.l
 solange der Kanal nicht „allowed“ ist (Hinweis mit Link im Reiter Quiet Corner, `verify`). Danach hebt es die Grenze selbst auf.
 `relax_check_uploads` prüft alle Uploads ohne Haken (nicht nur 3 Tage), löscht abgelehnte Videos samt Teaser vom Kanal und gibt den Platz zurück. Test: `tests/verify_test.py`.
 
+## Musik unter Clipi-Clips (seit 30.11.2026, Julius' Wunsch)
+
+`musik.py`: Clipi legt unter Schnellschnitt-Clips und unter Videos mit Modus „Ganz posten, mit Musik darunter“ Musik,
+die sich unter die Sprache duckt (Sidechain, Sprache ca. 17 dB über der Musik, Test `tests/musik_test.py`).
+**Nur YouTube-sichere Musik:** eigene Stile aus `audio.py` (Phonk, Beat, Lo-Fi, Spannung; Quelle und Lizenz in `musik.STYLES`)
+und Julius' eigene Uploads (Zentrale > Clipi > „Deine Musik für Clipi“, Ordner `<DATA>/musik/`, Liste `musik.json`
+mit `source` und `license`). Erlaubt: YouTube Audio Library, CC0, CC BY/BY-SA (Namensnennung schreibt die App in die Beschreibung),
+selbst gemacht. Nie NC, ND, Charts-Songs oder Musik ohne Lizenz. Eigene Uploads kommen 3 von 4 Mal dran (`clips.pick_music`),
+der Rest testet Stile und „ohne“. Lernmerkmal „Musik“ unter „Was Clipi lernt“ (`clips.LEARN_OPTIONS["musik"]`).
+„Ganz posten, wie es ist“ bleibt unverändert. Kampagnen-Clips (Content Rewards) bekommen keine Clipi-Musik.
+
 ## Firmen-Spiel pausiert (seit 29.11.2026, Julius' Entscheidung)
 
 Die Firmen-Folgen (Abo Motors, Burger, Rakete, Games, täglich 20 Uhr) bekamen in der zweiten Woche fast alle 0 bis 8 Aufrufe.

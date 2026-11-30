@@ -526,6 +526,7 @@ def clipi_overview(cfg, st):
     return {**info, "per_day": per, "why": why, "times": ["%02d:%02d" % (m // 60, m % 60) for m in clipi_times(per)],
             "next": next_clipi(per) if cfg["clip_token"] else None, "pause": st.get("clipi_pause"),
             "learn": clips.learn_summary(),
+            "musik": _safe(lambda: __import__("musik").tracklist(), {}),
             "today": done}
 
 

@@ -2360,6 +2360,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/campaign/upload":
             return self.campaign_upload()
+        if path == "/api/musik/upload":
+            return self.musik_upload()
         if path == "/api/whop/logo":
             return self.whop_logo()
         p, data = self.path, self.body()
@@ -2891,6 +2893,13 @@ class Handler(BaseHTTPRequestHandler):
             store.log("info", f"Video für „{item['title']}“ wird geladen", agent="clipper", kind="input")
             background(_download, url, True, item.get("brand") or "", item["title"][:80], "whop", item["id"])
             return self.send(200, {"ok": True, "text": "Das Video wird geladen und für diese Kampagne geschnitten."})
+        if p == "/api/musik/delete":
+            import musik
+            try:
+                musik.remove(str(data.get("file", "")))
+            except ValueError as e:
+                return self.send(400, {"error": str(e)})
+            return self.send(200, {"ok": True})
         if p in ("/api/campaign/confirm", "/api/campaign/retry", "/api/campaign/delete"):
             cid = str(data.get("id", ""))
             try:
@@ -2962,6 +2971,19 @@ class Handler(BaseHTTPRequestHandler):
         store.log("info", "Logo der Whop-Kampagne gespeichert", agent="clipper", kind="input")
         return self.send(200, {"ok": True})
 
+    def musik_upload(self):
+        """Eigene Musik für Clipi (Datei-Body, ?filename=…&title=…&source=…&license=…)."""
+        import musik
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+        one = lambda k: q.get(k, [""])[0]
+        try:
+            t = musik.add_upload(self.rfile, int(self.headers.get("Content-Length") or 0), one("filename"), one("title"),
+                                 one("source"), one("license"), one("credit"))
+        except ValueError as e:
+            return self.send(400, {"error": str(e)})
+        store.log("info", f"Musik für Clipi hochgeladen: {t['title']}", agent="clipper", kind="input")
+        return self.send(200, {"ok": True, **t})
+
     def campaign_upload(self):
         """Upload eines Videos von der Website, als Datei-Body (?name=…&credit=…&rights=1&filename=…)."""
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
@@ -2972,10 +2994,12 @@ class Handler(BaseHTTPRequestHandler):
         if one("program") and not item:
             return self.send(400, {"error": "Unbekannte Kampagne."})
         try:
-            mode = "" if item else one("clipi")  # Clipi-Warteschlange: "ganz" (so posten) oder "kurz" (~20-s-Clips)
+            # Clipi-Warteschlange: "ganz" (so posten), "musik" (ganz, mit Musik darunter) oder "kurz" (~20-s-Clips)
+            mode = "" if item else one("clipi")
             c = clips.add_stream(self.rfile, int(self.headers.get("Content-Length") or 0), one("filename"),
                                  "clipi" if mode else "upload", True, one("credit") or (item or {}).get("brand", ""),
-                                 one("name") or None, ready=mode == "ganz", quick=mode == "kurz")
+                                 one("name") or None, ready=mode in ("ganz", "musik"), quick=mode == "kurz",
+                                 music=mode == "musik")
         except ValueError as e:
             return self.send(400, {"error": str(e)})
         if item:
