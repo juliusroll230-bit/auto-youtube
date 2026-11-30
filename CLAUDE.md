@@ -635,8 +635,8 @@ Nie NC, ND oder Charts-Songs ohne Lizenz (Content ID). Clipi lernt, welcher Trac
 Die selbst erzeugten Stile (`musik.STYLES`, `audio.phonk_music`/`lofi_music`) laufen **nicht** auf Clipi; Julius: „wenn dann für
 60 Sekunden Wissen“. Der Hauptkanal hat schon eigene Musik-Stile (`learn.MUSIC_FOR_MOOD`); Phonk/Lo-Fi dort erst nach der
 Auswertung am 5.12. als Test vorschlagen.
-**Update 30.11.2026 abends (Julius: „als Test bis 5. Dezember“):** Nur Phonk läuft als Test auf dem Hauptkanal
-(`learn.MUSIC_FOR_MOOD["neugierig"]`, Erklärvideos; Lo-Fi auf Julius' Wahl wieder raus). Am 5.12. unter „Was am besten funktioniert“ > Musik ansehen und Julius sagen,
+**Update 30.11.2026 abends (Julius: „als Test bis 5. Dezember“):** Erklärvideos auf dem Hauptkanal vergleichen bis 5.12.
+nur **Beat gegen Phonk** (`learn.MUSIC_FOR_MOOD["neugierig"]`; Spannung, Leicht, Drop und Lo-Fi pausieren dort, Julius' Wahl). Am 5.12. unter „Was am besten funktioniert“ > Musik ansehen und Julius sagen,
 ob sie bleiben oder wieder raus. „Ganz posten, wie es ist“ bleibt unverändert, Kampagnen-Clips bekommen keine Clipi-Musik.
 
 ## Firmen-Spiel pausiert (seit 29.11.2026, Julius' Entscheidung)
