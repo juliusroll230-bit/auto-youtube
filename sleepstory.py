@@ -27,6 +27,14 @@ LEAD_S = 12           # Sekunden Szene allein, bevor die Stimme beginnt
 TAIL_S = 600          # mindestens so lange läuft die Szene nach der Geschichte weiter
 BG_VOL = 0.22         # Lautstärke der Szene unter der Stimme (die Szene selbst ist schon auf 0,5 gemischt)
 DISCLOSURE = "Narrated with a synthetic voice. The story is invented."
+# Deutsche Erzählstimme für „Doku zum Einschlafen“ (doku.py, seit 30.11.2026): Thorsten (Piper, CC0), etwas langsamer.
+DE_MODEL_DIR = os.environ.get("TTS_MODEL_DIR", os.path.join(HERE, "models", "vits-piper-de_DE-thorsten-high"))
+DE_MODEL = "de_DE-thorsten-high.onnx"
+LENGTH_DE = 1.22
+
+
+def _model(lang="en"):
+    return os.path.join(DE_MODEL_DIR, DE_MODEL) if lang == "de" else os.path.join(MODEL_DIR, MODEL)
 
 
 def stories():
@@ -54,15 +62,15 @@ def _sentences(par):
     return [p for p in parts if p]
 
 
-def available():
-    return os.path.exists(os.path.join(MODEL_DIR, MODEL))
+def available(lang="en"):
+    return os.path.exists(_model(lang))
 
 
-def narrate(text, wav_path, rate_out=48000):
-    """Sprechspur als wav (mono, rate_out). Gibt die Länge in Sekunden zurück."""
+def narrate(text, wav_path, rate_out=48000, lang="en"):
+    """Sprechspur als wav (mono, rate_out). Gibt die Länge in Sekunden zurück. lang="de": deutsche Stimme (Doku zum Einschlafen)."""
     from piper import PiperVoice, SynthesisConfig
-    voice = PiperVoice.load(os.path.join(MODEL_DIR, MODEL))
-    cfg = SynthesisConfig(length_scale=LENGTH, noise_scale=0.4, noise_w_scale=0.5)
+    voice = PiperVoice.load(_model(lang))
+    cfg = SynthesisConfig(length_scale=LENGTH_DE if lang == "de" else LENGTH, noise_scale=0.4, noise_w_scale=0.5)
     chunks, rate = [], 22050
     for par in [p for p in text.split("\n") if p.strip()]:
         for sent in _sentences(par):

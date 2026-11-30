@@ -1427,15 +1427,21 @@ def relax_apply_branding(variant=None):
     variant = variant or cfg.get("relax_banner", "A")
     try:
         files = relax_brand_files()
+        de = cfg.get("relax_mode", "doku") == "doku"   # seit 30.11.2026: Doku zum Einschlafen auf Deutsch
+        if de:
+            import doku
+            desc, keys, lang = doku.CHANNEL_DESCRIPTION, doku.CHANNEL_KEYWORDS, "de"
+        else:
+            desc, keys, lang = entspannung.CHANNEL_DESCRIPTION, entspannung.CHANNEL_KEYWORDS, "en"
         yt.set_branding({**cfg, "refresh_token": cfg["relax_token"]}, files[f"quiet-corner-banner-{variant}.jpg"],
-                        entspannung.CHANNEL_DESCRIPTION, entspannung.CHANNEL_KEYWORDS, language="en", country="DE")
+                        desc, keys, language=lang, country="DE")
         try:
             yt.set_watermark({**cfg, "refresh_token": cfg["relax_token"]}, files["quiet-corner-wasserzeichen.png"])
             store.log("ok", "Quiet Corner: Wasserzeichen gesetzt.")
         except Exception as e:
             store.log("warn", f"Quiet Corner: Wasserzeichen nicht gesetzt: {e}")
         info = store.read("relax.json", {}) or {}
-        info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds")}
+        info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds"), "lang": lang}
         store.write("relax.json", info)
         store.log("ok", f"Quiet Corner: Banner {variant} und Kanalbeschreibung gesetzt.")
         return True
@@ -1453,8 +1459,153 @@ def relax_phase(text):
         store.write("state.json", st)
 
 
+RELAX_DOKU_WAIT = ("Quiet Corner macht jetzt „Doku zum Einschlafen“ (ca. 1 Stunde). YouTube erlaubt dem Kanal aber nur 15 Minuten, "
+                   "bis du ihn per Telefon bestätigst: youtube.com/verify (ca. 2 Minuten, kostenlos). Bis dahin lädt Quiet Corner nichts hoch, "
+                   "damit keine abgelehnten Videos entstehen. Danach startet es von selbst.")
+
+
 def post_relax(manual=False):
-    """Quiet Corner: wählt die nächste Idee (Lernmodus), baut das lange Video plus Teaser-Short und lädt beides hoch.
+    """Quiet Corner: seit 30.11.2026 Standard „Doku zum Einschlafen“ (doku.py, relax_mode doku), sonst die alte Mischung."""
+    if store.config().get("relax_mode", "doku") == "doku":
+        return post_relax_doku(manual)
+    return post_relax_mixed(manual)
+
+
+def _relax_tried(note=None):
+    with store.LOCK:
+        st = store.state()
+        st["relax_tried"] = store.now().isoformat(timespec="seconds")
+        store.write("state.json", st)
+    if note is not None:
+        info = store.read("relax.json", {}) or {}
+        info["notice"] = note
+        store.write("relax.json", info)
+
+
+def post_relax_doku(manual=False):
+    """Doku zum Einschlafen (Deutsch): nächstes ungesendetes Skript aus doku/ bauen (Szene passend zum Skript),
+    hochladen, Teaser-Short mit Stimme dazu. Ohne bestätigten Kanal (nur 15 Minuten erlaubt) oder ohne neues Skript
+    wird nichts gebaut, die Zentrale zeigt den Grund."""
+    import shutil
+    import doku
+    import entspannung
+    import sleepstory
+    if not relax_lock.acquire(blocking=False):
+        return False
+    folder = store.path("relax")
+    try:
+        cfg = store.config()
+        if not cfg["relax_token"]:
+            return False
+        try:
+            relax_check_uploads(cfg)
+        except Exception:
+            traceback.print_exc()
+        if relax_long_cap(cfg):   # Kanal nicht bestätigt: eine Doku wäre zu lang, also gar nicht erst bauen
+            _relax_tried(RELAX_DOKU_WAIT)
+            relax_phase("Wartet auf die Bestätigung des Kanals (youtube.com/verify)")
+            try:
+                import push
+                push.alert("relax:verify", "Quiet Corner wartet: Kanal auf youtube.com/verify bestätigen, dann kommen die Dokus.")
+            except Exception:
+                pass
+            return False
+        ups = (store.read("relax.json", {}) or {}).get("uploads") or []
+        script = doku.pick([u.get("doku") for u in ups if u.get("doku")])
+        if not script:
+            _relax_tried("Keine neue Doku zum Einschlafen da. Die tägliche Skript-Aufgabe legt jeden Tag eine in doku/ an.")
+            relax_phase("")
+            return False
+        if not sleepstory.available("de"):
+            raise RuntimeError("Die deutsche Stimme (Thorsten) fehlt auf dem Server.")
+        idea = next((i["id"] for i in entspannung.IDEAS if i["scene"] == script.get("scene")), entspannung.IDEAS[0]["id"])
+        relax_phase("Wartet, bis der Server frei ist (ein laufender Short wird noch fertig)")
+        relax_waiting.set()
+        try:
+            got = work_lock.acquire(timeout=4 * 3600 if not manual else 30 * 60)
+        finally:
+            relax_waiting.clear()
+        if not got:
+            raise RuntimeError("Der Server rendert gerade einen anderen Short, später noch einmal.")
+        st = store.state()
+        n = int(st.get("relax_n", 0))
+        try:
+            relax_phase("Spricht und baut die Doku (ca. 20 bis 60 Minuten)")
+            shutil.rmtree(folder, ignore_errors=True)
+            status["busy"] = f"Baut Quiet-Corner-Doku: {script['title']}"
+            with working("studio", task="Baut eine Doku zum Einschlafen"):
+                r = entspannung.build(idea, 60, folder, seed=n + 1, teaser=True, doku=script)
+            minutes = r.get("minutes", 60)
+        finally:
+            status["busy"] = ""
+            work_lock.release()
+        with open(r["info"], encoding="utf-8") as f:
+            meta = json.load(f)
+        rcfg = {**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}
+        spec = {**meta, "laenge": "lang", "footer": "", "chunksize": 64 * 1024 * 1024}
+        relax_phase("Lädt die Doku hoch")
+        with working("publisher", task="Lädt eine Doku zum Einschlafen hoch"):
+            video_id = yt.upload(rcfg, r["video"], spec)
+        thumb = False
+        try:
+            yt.set_thumbnail(rcfg, video_id, r["thumb"])
+            thumb = True
+        except Exception as e:
+            store.log("warn", f"Thumbnail für die Doku nicht gesetzt: {e}")
+        teaser_id, teaser_pending = None, False
+        if r.get("teaser"):
+            tm = doku.teaser_meta(script, minutes, video_id)
+            for attempt in range(3):
+                try:
+                    teaser_id = yt.upload(rcfg, r["teaser"], {**tm, "footer": ""})
+                    break
+                except Exception as e:
+                    store.log("warn", f"Quiet Corner: Doku-Teaser nicht hochgeladen (Versuch {attempt + 1} von 3): {e}")
+                    time.sleep(30 * (attempt + 1))
+            if not teaser_id:
+                try:
+                    keep = store.path("relax-teasers")
+                    os.makedirs(keep, exist_ok=True)
+                    shutil.copy(r["teaser"], os.path.join(keep, video_id + ".mp4"))
+                    teaser_pending = True
+                except Exception:
+                    traceback.print_exc()
+        day = store.now().date().isoformat()
+        with store.LOCK:
+            st = store.state()
+            st["relax_today_n"] = (int(st.get("relax_today_n", 1)) + 1) if st.get("relax_last") == day else 1
+            st["relax_last"], st["relax_n"] = day, int(st.get("relax_n", 0)) + 1
+            store.write("state.json", st)
+        info = store.read("relax.json", {}) or {}
+        info["error"], info["notice"] = None, ""
+        info["uploads"] = (info.get("uploads") or [])[-200:] + [{
+            "video_id": video_id, "title": meta["title"], "idea": idea, "scene": entspannung.IDEA[idea]["scene"],
+            "minutes": minutes, "at": day, "hour": store.now().hour, "thumb": thumb, "teaser_id": teaser_id,
+            "teaser_pending": teaser_pending, "views": 0, "doku": script["id"], "lang": "de"}]
+        store.write("relax.json", info)
+        relax_phase("")
+        store.log("ok", f"Quiet Corner: Doku hochgeladen: {meta['title']}" + (" (plus Teaser-Short)" if teaser_id else ""))
+        if (info.get("branded") or {}).get("lang") != "de":
+            relax_apply_branding()   # Kanalbeschreibung auf Deutsch umstellen
+        return True
+    except Exception as e:
+        traceback.print_exc()
+        relax_phase("")
+        info = store.read("relax.json", {}) or {}
+        info["error"] = str(e)[:300]
+        store.write("relax.json", info)
+        _relax_tried()
+        if yt.is_expired(e):
+            relax_connection_expired()
+        store.log("error", f"Doku zum Einschlafen fehlgeschlagen: {e}", kind="error")
+        return False
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+        relax_lock.release()
+
+
+def post_relax_mixed(manual=False):
+    """Quiet Corner (alte Mischung, relax_mode „alt“): wählt die nächste Idee (Lernmodus), baut das lange Video plus Teaser-Short und lädt beides hoch.
 
     Rendert nur eine Minute Bild (plus 30 s Teaser), der Rest ist ffmpeg-Kopie. Braucht kurz den Renderer (work_lock),
     damit nicht gleichzeitig ein Short rendert. Dateien werden nach dem Upload gelöscht.
@@ -1494,8 +1645,11 @@ def post_relax(manual=False):
             shutil.rmtree(folder, ignore_errors=True)
             styles = entspannung.choose_style(ups, store.now().date(), n)
             story = history = None
+            # Geschichten und Sleep History sind mindestens 1 Stunde lang: bei Längen-Grenze (Kanal nicht bestätigt) nur die Szene,
+            # sonst lehnt YouTube jedes Video ab (Fehler bis 30.11.2026)
+            short_only = bool(caps) and min(caps) < 60
             # Sleep History seit 26.11.2026 (Phase I): ca. 2 pro Woche, Häufigkeit lernt sleephistory.gap_days
-            if cfg.get("relax_history", True):
+            if cfg.get("relax_history", True) and not short_only:
                 import sleephistory
                 import sleepstory
                 if sleepstory.available() and sleephistory.due(ups, store.now().date()):
@@ -1504,7 +1658,7 @@ def post_relax(manual=False):
                         idea = next((i["id"] for i in entspannung.IDEAS if i["scene"] == history["scene"]), idea)
             # Einschlaf-Geschichten seit 24.11.2026; ohne neue Geschichte läuft nur die Szene. Laufen reine Szenen sicher besser,
             # kommt die Geschichte nur noch in jedem 2. Video (Lernmodus, entspannung.use_story)
-            if not history and cfg.get("relax_stories", True) and entspannung.use_story(ups, store.now().date(), n):
+            if not history and not short_only and cfg.get("relax_stories", True) and entspannung.use_story(ups, store.now().date(), n):
                 import sleepstory
                 if sleepstory.available():
                     story = sleepstory.pick([u.get("story") for u in ups if u.get("story")])
@@ -1604,8 +1758,14 @@ def relax_retry_teasers(cfg):
             u["teaser_pending"] = False
             continue
         try:
-            tm = entspannung.teaser_meta(u.get("idea") or entspannung.IDEAS[0]["id"], u.get("minutes") or 60, u["video_id"])
-            u["teaser_id"] = yt.upload(rcfg, f, {**tm, "footer": "", "category": "22", "language": "en"})
+            if u.get("doku"):
+                import doku
+                h = next((x for x in doku.scripts() if x["id"] == u["doku"]), {"title": u["title"], "teaser": ""})
+                tm = {**doku.teaser_meta(h, u.get("minutes") or 60, u["video_id"]), "footer": ""}
+            else:
+                tm = {**entspannung.teaser_meta(u.get("idea") or entspannung.IDEAS[0]["id"], u.get("minutes") or 60, u["video_id"]),
+                      "footer": "", "category": "22", "language": "en"}
+            u["teaser_id"] = yt.upload(rcfg, f, tm)
             u["teaser_pending"] = False
             os.remove(f)
             store.log("ok", f"Quiet Corner: Teaser-Short nachgeholt für {u['title']}")
@@ -2510,6 +2670,14 @@ class Handler(BaseHTTPRequestHandler):
                 ch["relax_per_day"] = int(data["per_day"])
             if "shorts" in data:
                 ch["relax_shorts"] = bool(data["shorts"])
+            if "mode" in data:   # „doku“ (Doku zum Einschlafen, Standard seit 30.11.2026) oder „alt“ (alte Mischung)
+                if data["mode"] not in entspannung.MODES:
+                    return self.send(400, {"error": "Modus doku oder alt."})
+                ch["relax_mode"] = data["mode"]
+            if "doku_hour" in data:
+                if int(data["doku_hour"]) not in entspannung.HOURS:
+                    return self.send(400, {"error": "Uhrzeit von 0 bis 23."})
+                ch["relax_doku_hour"] = int(data["doku_hour"])
             if "banner" in data:
                 if data["banner"] not in entspannung.BRAND_VARIANTS:
                     return self.send(400, {"error": "Banner A, B oder C."})

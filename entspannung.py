@@ -121,6 +121,10 @@ IDEAS = [
      "layers": "crackling campfire, wind in the trees"},
 ]
 IDEA = {i["id"]: i for i in IDEAS}
+# Was man bei der Doku zum Einschlafen im Hintergrund hört (doku.meta, Deutsch)
+KLANG_DE = {"regenzimmer": "leisen Regen am Fenster", "kamin": "ein knisterndes Kaminfeuer", "cafe": "Regen vor einem stillen Café",
+            "bibliothek": "die Stille einer alten Bibliothek", "lagerfeuer": "ein Lagerfeuer im Wald"}
+MODES = {"doku": "Doku zum Einschlafen (Deutsch, 1 am Tag)", "alt": "Alte Mischung (Klang-Videos und englische Geschichten)"}
 USES = ["for Sleeping, Studying & Relaxing", "for Deep Sleep & Relaxation", "for Reading, Studying & Focus", "for Sleep & Stress Relief"]
 
 CHANNEL_DESCRIPTION = (
@@ -167,7 +171,10 @@ window.READY = true;
 
 # ---------- Planung ----------
 def slots(cfg):
-    """Uhrzeiten der langen Videos: so viele wie relax_per_day (1 bis 3), die erste ab relax_hour."""
+    """Uhrzeiten der langen Videos: so viele wie relax_per_day (1 bis 3), die erste ab relax_hour.
+    Doku zum Einschlafen (Standard seit 30.11.2026): genau 1 am Tag ab relax_doku_hour (18 Uhr, vor dem Schlafengehen)."""
+    if cfg.get("relax_mode", "doku") == "doku":
+        return [int(cfg.get("relax_doku_hour", 18))]
     n = max(1, min(3, int(cfg.get("relax_per_day", len(SLOTS)))))
     first = int(cfg.get("relax_hour", 17))
     extra = {1: [], 2: [6], 3: [6, 11]}[n]
@@ -279,10 +286,10 @@ def use_story(uploads, today=None, n=0):
 def learn_rows(uploads, today=None):
     """Für den Reiter Quiet Corner: je Merkmal die Werte mit Aufrufen pro Tag, Anzahl und „x % sicher“."""
     today = today or _dt.date.today()
-    ups = [{**u, "inhalt": "History" if u.get("history") else "Geschichte" if u.get("story") else "Szene",
+    ups = [{**u, "inhalt": "Doku" if u.get("doku") else "History" if u.get("history") else "Geschichte" if u.get("story") else "Szene",
             "zeit": None if u.get("hour") is None else "morgens" if u["hour"] < 12 else "abends"} for u in uploads]
     groups = (("scene", SCENES), ("minutes", {m: dauer_text(m) for m in MINUTES}),
-              ("inhalt", {"History": "Sleep History (ganze Geschichte)", "Geschichte": "Mit Einschlaf-Geschichte",
+              ("inhalt", {"Doku": "Doku zum Einschlafen (Deutsch)", "History": "Sleep History (ganze Geschichte)", "Geschichte": "Mit Einschlaf-Geschichte",
                           "Szene": "Nur Szene und Klang"}),
               ("zeit", {"morgens": "Upload morgens", "abends": "Upload abends"}))
     groups += tuple(STYLE_KEYS.items())   # Titel-, Vorschaubild- und Klang-Stil; ältere Uploads zählen als Standard
@@ -512,7 +519,7 @@ def _opt(i):
     return {"scene": i["scene"], "weather": i["weather"]}
 
 
-def thumbnail(idea_id, minutes, loop_mp4, path, text=None, style="links"):
+def thumbnail(idea_id, minutes, loop_mp4, path, text=None, style="links", lang="en"):
     """Thumbnail 1280x720: Bild aus der Schleife, links dunkler, 2 bis 3 Wörter in ruhiger Schrift, darunter die Dauer."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     i = IDEA[idea_id]
@@ -552,7 +559,10 @@ def thumbnail(idea_id, minutes, loop_mp4, path, text=None, style="links"):
     d = ImageDraw.Draw(img)
     for k, ln in enumerate(lines):
         d.text((tx(ln, f1) - (4 if not centered else 0), y0 + k * 132), ln, font=f1, fill=(248, 240, 228))
-    pill = f"{minutes // 60} HOURS" if minutes >= 120 else "1 HOUR"
+    if lang == "de":
+        pill = "DOKU ZUM EINSCHLAFEN"
+    else:
+        pill = f"{minutes // 60} HOURS" if minutes >= 120 else "1 HOUR"
     py = y0 + len(lines) * 132 + 28
     w = d.textlength(pill, font=f2)
     px = (1280 - (w + 44)) / 2 if centered else 80
@@ -561,12 +571,13 @@ def thumbnail(idea_id, minutes, loop_mp4, path, text=None, style="links"):
     img.save(path, "JPEG", quality=90)
 
 
-def build(idea_id, minutes, out_dir, seed=1, teaser=True, story=None, styles=None, history=None):
+def build(idea_id, minutes, out_dir, seed=1, teaser=True, story=None, styles=None, history=None, doku=None):
     """Fertiges Video (mp4), Thumbnail (jpg), Teaser-Short (mp4) und Text (json). Gibt die Pfade zurück.
 
     story (aus sleepstory.stories()): Erzählstimme liest die Geschichte, die Szene läuft leise darunter und danach weiter.
     Die Länge richtet sich dann nach der Geschichte (out["minutes"]), `minutes` ist nur der Mindestwert.
-    history (aus sleephistory.scripts()): Sleep History mit Kapiteln und Kapitel-Karten (1 bis 3 Stunden), siehe sleephistory.py."""
+    history (aus sleephistory.scripts()): Sleep History mit Kapiteln und Kapitel-Karten (1 bis 3 Stunden), siehe sleephistory.py.
+    doku (aus doku.scripts()): Doku zum Einschlafen auf Deutsch, gebaut wie Sleep History, Teaser mit Stimme, siehe doku.py."""
     if idea_id not in IDEA:
         raise ValueError(f"Unbekannte Idee {idea_id}, erlaubt: {', '.join(IDEA)}")
     i = IDEA[idea_id]
@@ -582,7 +593,13 @@ def build(idea_id, minutes, out_dir, seed=1, teaser=True, story=None, styles=Non
         loop_mp4, loop_wav = os.path.join(tmp, "loop.mp4"), os.path.join(tmp, "loop.wav")
         _render(_opt(i), loop_mp4)
         _wav(loop_wav, sound)
-        if history:
+        if doku:
+            import sleephistory
+            name = f"quiet-{idea_id}-{doku['id']}"
+            mp4 = out["video"] = os.path.join(out_dir, name + ".mp4")
+            minutes, chapters = sleephistory.build_into(doku, idea_id, loop_mp4, loop_wav, tmp, mp4, RATE, lang="de")
+            out.update(minutes=minutes, doku=doku["id"], chapters=chapters)
+        elif history:
             import sleephistory
             name = f"quiet-{idea_id}-{history['id']}"
             mp4 = out["video"] = os.path.join(out_dir, name + ".mp4")
@@ -597,8 +614,9 @@ def build(idea_id, minutes, out_dir, seed=1, teaser=True, story=None, styles=Non
             name = f"quiet-{idea_id}-{story['id']}"
             mp4 = out["video"] = os.path.join(out_dir, name + ".mp4")
         out["thumb"] = os.path.join(out_dir, name + ".jpg")
-        thumbnail(idea_id, minutes, loop_mp4, out["thumb"], text=(history or story or {}).get("thumb"), style=styles["thumb_style"])
-        if history:
+        thumbnail(idea_id, minutes, loop_mp4, out["thumb"], text=(doku or history or story or {}).get("thumb"), style=styles["thumb_style"],
+                  lang="de" if doku else "en")
+        if doku or history:
             pass   # schon gemischt (sleephistory.build_into)
         elif story:
             sleepstory.mux(loop_mp4, loop_wav, narr, minutes, mp4, RATE)
@@ -609,13 +627,15 @@ def build(idea_id, minutes, out_dir, seed=1, teaser=True, story=None, styles=Non
                            check=True)
         if teaser:
             t_mp4, t_wav = os.path.join(tmp, "teaser.mp4"), os.path.join(tmp, "teaser.wav")
-            over = {"dur": TEASER_S, "title": (history or story or i)["title"],
-                    "sub": "the entire story on the channel" if history else "a sleep story on the channel" if story
+            over = {"dur": TEASER_S, "title": (doku or history or story or i)["title"],
+                    "sub": "die ganze Doku auf dem Kanal" if doku else "the entire story on the channel" if history else "a sleep story on the channel" if story
                     else f"{hours_en(minutes).lower()} on the channel"}
             _render(_opt(i), t_mp4, wide=False, over=over, start=5.0)
             n = TEASER_S * RATE
             s = np.concatenate([sound, sound])[5 * RATE:5 * RATE + n].copy()
             fade = RATE
+            if doku and doku.get("teaser"):
+                s = s * 0.45 + teaser_voice(doku["teaser"], tmp, n)   # Doku-Teaser: die Stimme liest den Einstieg
             s[:fade] *= np.linspace(0, 1, fade)
             s[-fade:] *= np.linspace(1, 0, fade)
             _wav(t_wav, s)
@@ -625,12 +645,34 @@ def build(idea_id, minutes, out_dir, seed=1, teaser=True, story=None, styles=Non
                             out["teaser"]], check=True)
     out["info"] = os.path.join(out_dir, name + ".json")
     with open(out["info"], "w", encoding="utf-8") as f:
-        if history:
+        if doku:
+            import doku as doku_mod
+            info = doku_mod.meta(doku, idea_id, minutes, out["chapters"])
+        elif history:
             import sleephistory
             info = sleephistory.meta(history, idea_id, minutes, out["chapters"])
         else:
             info = story_meta(story, idea_id, minutes, seed) if story else meta(idea_id, minutes, seed, styles["title_style"])
         json.dump(info, f, ensure_ascii=False, indent=2)
+    return out
+
+
+def teaser_voice(text, tmp, n, lead=1.2):
+    """Stimme für den Doku-Teaser (Deutsch) als Samples der Länge n (RATE). Ohne Stimme (Modell fehlt) Stille."""
+    import sleepstory
+    out = np.zeros(n)
+    if not sleepstory.available("de"):
+        return out
+    wav = os.path.join(tmp, "teaser-voice.wav")
+    try:
+        sleepstory.narrate(text, wav, RATE, lang="de")
+        with wave.open(wav) as w:
+            v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32767
+    except Exception:
+        return out
+    k = int(lead * RATE)
+    v = v[:max(0, n - k - RATE)] * 1.25
+    out[k:k + len(v)] = v
     return out
 
 
