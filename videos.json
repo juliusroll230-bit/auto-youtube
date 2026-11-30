@@ -6,11 +6,38 @@
  },
  "videos": [
   {
+   "id": "u39tqHqWDxE",
+   "title": "Das tiefste Loch der Erde 🕳️",
+   "text": "Blockwelt: Auf der Halbinsel Kola in Russland bohrten Forscher über zwanzig Jahre lang in die Tiefe. Warum sie aufhörten, hat einen überraschenden Grund.",
+   "niche": "Wissen",
+   "views": 4,
+   "published": "2026-11-30T13:35:36+00:00",
+   "thumb": "thumbs/u39tqHqWDxE.jpg"
+  },
+  {
+   "id": "yMMumY96vWo",
+   "title": "Zeus wächst heimlich auf: Griechische Götter",
+   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Zeus wächst heimlich auf“.",
+   "niche": "Geschichte",
+   "views": 44,
+   "published": "2026-11-30T12:35:52+00:00",
+   "thumb": "thumbs/yMMumY96vWo.jpg"
+  },
+  {
+   "id": "ZU5fY-t3ESI",
+   "title": "Wer sagt abends gute Nacht im Treppenhaus? 🌙",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Im dunklen Treppenhaus sagt jeden Abend eine Stimme gute Nacht, und ich finde heraus, wem sie gehört.",
+   "niche": "Geschichte",
+   "views": 244,
+   "published": "2026-11-30T10:35:40+00:00",
+   "thumb": "thumbs/ZU5fY-t3ESI.jpg"
+  },
+  {
    "id": "2J1QlEWBu48",
    "title": "Jeder Abonnent = 1 Mitarbeiter in meinem Burgerladen (Tag 5) 🍔",
    "text": "Für jeden Abonnenten stelle ich einen Mitarbeiter in meinem Burgerladen „Abo Burger“ ein. Heute: 212 Mitarbeiter und 76.300 € Spielgeld auf dem Konto (alles nur im Spiel).",
    "niche": "Wissen",
-   "views": 433,
+   "views": 436,
    "published": "2026-11-29T19:12:58+00:00",
    "thumb": "thumbs/2J1QlEWBu48.jpg"
   },
@@ -19,7 +46,7 @@
    "title": "Warum Tante Ruth immer zwei Kuchenstücke kauft 🍰",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Tante Ruth kauft jeden Samstag zwei Stück Kuchen, und ich verstehe erst spät, für wen.",
    "niche": "Geschichte",
-   "views": 568,
+   "views": 596,
    "published": "2026-11-29T17:35:54+00:00",
    "thumb": "thumbs/Raj19Ve0KDs.jpg"
   },
@@ -28,7 +55,7 @@
    "title": "Was passiert bei zu lauter Musik? 🎧",
    "text": "Wie laute Musik die Haarzellen im Ohr schädigt, warum sie nicht nachwachsen und welche Faustregel hilft.",
    "niche": "Wissen",
-   "views": 351,
+   "views": 364,
    "published": "2026-11-29T16:36:01+00:00",
    "thumb": "thumbs/i-ushmcs_8c.jpg"
   },
@@ -37,7 +64,7 @@
    "title": "Die 21 besten Shorts der Woche (KW 48)",
    "text": "Die beliebtesten Shorts vom 23.11. bis 29.11.2026 am Stück. Platz 1 kommt zum Schluss.",
    "niche": "Wissen",
-   "views": 1,
+   "views": 4,
    "published": "2026-11-29T16:03:14+00:00",
    "thumb": "thumbs/Q2mczHtrk_s.jpg"
   },
@@ -46,7 +73,7 @@
    "title": "Was passiert, wenn du dich verschluckst? 😮",
    "text": "Warum Essen manchmal in den falschen Hals gerät, wie der Hustenreflex arbeitet und wann man den Notruf wählt.",
    "niche": "Wissen",
-   "views": 897,
+   "views": 898,
    "published": "2026-11-29T15:36:01+00:00",
    "thumb": "thumbs/PtzQjs2waC0.jpg"
   },
@@ -55,7 +82,7 @@
    "title": "In dieser Stadt darf niemand tanzen 💃",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt ist Tanzen verboten, und jeder weiß warum, nur ich nicht.",
    "niche": "Wissen",
-   "views": 928,
+   "views": 929,
    "published": "2026-11-29T14:35:42+00:00",
    "thumb": "thumbs/A7JTgYtA0g8.jpg"
   },
@@ -64,7 +91,7 @@
    "title": "Was passiert, wenn du nie zum Friseur gehst? 💇",
    "text": "Erklärt in der Blockwelt: Wie schnell Haare wachsen, warum sie nicht endlos lang werden und was sie dafür tun.",
    "niche": "Wissen",
-   "views": 957,
+   "views": 987,
    "published": "2026-11-29T13:35:39+00:00",
    "thumb": "thumbs/CGNOMvNt-gk.jpg"
   },
@@ -73,7 +100,7 @@
    "title": "Uranos und die Titanen: Griechische Götter",
    "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Uranos und die Titanen“.",
    "niche": "Geschichte",
-   "views": 92,
+   "views": 93,
    "published": "2026-11-29T11:42:51+00:00",
    "thumb": "thumbs/80pLHljEIFQ.jpg"
   },
@@ -112,33 +139,6 @@
    "views": 1,
    "published": "2026-11-28T19:35:56+00:00",
    "thumb": "thumbs/7gJQuhpIH14.jpg"
-  },
-  {
-   "id": "sWkjWbC5-VE",
-   "title": "Jeder Abonnent = 1 Mitarbeiter in meiner Autofirma (Tag 5) 🚗",
-   "text": "Für jeden Abonnenten stelle ich einen Mitarbeiter in meiner Autofirma „Abo Motors“ ein. Heute: 207 Mitarbeiter und 69.300 € Spielgeld auf dem Konto (alles nur im Spiel).",
-   "niche": "Wissen",
-   "views": 1,
-   "published": "2026-11-28T19:11:28+00:00",
-   "thumb": "thumbs/sWkjWbC5-VE.jpg"
-  },
-  {
-   "id": "X4WkozM0LFk",
-   "title": "Baute jemand diese Stufen unter Wasser? 🌊",
-   "text": "Echtes Rätsel: Vor der japanischen Insel Yonaguni liegt eine Felsformation unter Wasser. Ob sie natürlich ist oder von Menschen bearbeitet wurde, ist umstritten.",
-   "niche": "Wissen",
-   "views": 2,
-   "published": "2026-11-28T18:36:07+00:00",
-   "thumb": "thumbs/X4WkozM0LFk.jpg"
-  },
-  {
-   "id": "mG1entQE4Cg",
-   "title": "Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡",
-   "text": "Vom Chaos über Uranos, Kronos und den Krieg der Titanen bis zu Zeus, den zwölf Göttern vom Olymp, Prometheus und Persephone: die griechische Göttersage an einem Stück. Das sind Sagen, keine Geschichtsbücher, so wie sie Hesiod und Homer aufgeschrieben haben.",
-   "niche": "Geschichte",
-   "views": 22,
-   "published": "2026-11-28T18:06:29+00:00",
-   "thumb": "thumbs/mG1entQE4Cg.jpg"
   }
  ]
 }
