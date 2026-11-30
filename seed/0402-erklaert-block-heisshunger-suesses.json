@@ -1,0 +1,104 @@
+{
+  "slug": "erklaert-block-heisshunger-suesses",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum hast du Heißhunger auf Süßes? 🍫",
+  "description": "Erklärt in der Blockwelt: Warum dein Kopf nach Süßem verlangt, obwohl du längst satt bist.\n\n#wissen #körper #gehirn #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "gehirn",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Süßes | Heißhunger",
+    "Kein echter Hunger"
+  ],
+  "segments": [
+    {
+      "text": "Warum hast du *Heißhunger* auf Süßes, obwohl du satt bist?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍫"
+      }
+    },
+    {
+      "text": "Dein Gehirn nutzt Zucker als Treibstoff, und Süßes liefert ihn schnell.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧠",
+        "text": "Gehirn braucht Zucker"
+      }
+    },
+    {
+      "text": "Doch danach fällt der Blutzucker wieder ab.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "📉",
+        "text": "Danach fällt er"
+      }
+    },
+    {
+      "text": "Dein Kopf will genau diesen Kick *nochmal*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Wer müde ist, hat noch mehr Lust darauf.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "text": "Müde und Lust"
+      }
+    },
+    {
+      "text": "Oft ist es kein Hunger, sondern *Gewohnheit*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Und wenn die Lust jetzt wiederkommt, frag dich noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🍫",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Auf was hast du am häufigsten Heißhunger?"
+}

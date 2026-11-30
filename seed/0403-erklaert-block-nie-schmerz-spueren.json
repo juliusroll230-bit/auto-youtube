@@ -1,0 +1,109 @@
+{
+  "slug": "erklaert-block-nie-schmerz-spueren",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du nie Schmerz spürst? 🔥",
+  "description": "Erklärt in der Blockwelt: Was mit Menschen passiert, die wegen einer sehr seltenen Veranlagung keinen Schmerz spüren.\n\n#wissen #körper #schmerz #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "schmerz",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Schmerz | nie gespürt",
+    "Der Alarm fehlt"
+  ],
+  "segments": [
+    {
+      "text": "Was passiert, wenn du nie *Schmerz* spürst?",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🔥"
+      }
+    },
+    {
+      "text": "Das gibt es wirklich, bei sehr seltenen Menschen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🧬",
+        "text": "Sehr selten"
+      }
+    },
+    {
+      "text": "Sie fassen etwas Heißes an und merken es nicht.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch es ist keine Superkraft: Verletzungen bleiben unbemerkt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 3,
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "text": "Unbemerkt verletzt"
+      }
+    },
+    {
+      "text": "Mit Alarm ziehst du die Hand weg, ohne nicht.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🔔",
+          "text": "Mit Alarm"
+        },
+        "rechts": {
+          "objekt": "🔕",
+          "text": "Ohne Alarm"
+        }
+      }
+    },
+    {
+      "text": "Schmerz nervt, aber er *rettet* dich jeden Tag.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Viele müssen sich deshalb täglich selbst kontrollieren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🔍",
+        "text": "Täglich nachsehen"
+      }
+    }
+  ],
+  "frage": "Was war dein schlimmster Schmerz, an den du dich erinnerst?",
+  "nachbau": "erklaert-extreme-hitze-koerper"
+}

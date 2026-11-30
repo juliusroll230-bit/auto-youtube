@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-fremde-gruessen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt grüßt man Fremde nie zuerst 👋",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt grüßt niemand einen Fremden zuerst, und ich war neu und wusste nicht warum.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Fremde | kennen deinen Namen",
+    "Sag nie Hallo"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt grüßt man Fremde *nie* zuerst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "👋"
+      }
+    },
+    {
+      "text": "Alle nicken nur und schauen auf ihre Schuhe.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "schlurft",
+        "text": "Nur nicken"
+      }
+    },
+    {
+      "text": "Wer zuerst grüßte, wurde nie wieder gesehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚫",
+        "text": "Nie wieder gesehen"
+      }
+    },
+    {
+      "text": "Doch ich war neu und rief am Bus Hallo.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🚌"
+      }
+    },
+    {
+      "text": "Der Fremde sah mich an und sagte meinen Namen.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Am Abend stand er unter meinem Fenster.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "schlurft"
+      }
+    },
+    {
+      "text": "Wer sie zuerst grüßt, schenkt ihnen den eigenen *Namen*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "👋",
+        "text": "Nie zuerst"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du dem Fremden Hallo sagen?"
+}

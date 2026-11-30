@@ -1,0 +1,123 @@
+{
+  "slug": "geschichte-block-oma-fuenfter-teller",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Oma immer einen Teller mehr deckt 🍽️",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma deckt jeden Abend für fünf, obwohl wir nur vier sind, und eines Abends klingelt es.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Fünf Teller | für wen",
+    "Omas Tisch"
+  ],
+  "segments": [
+    {
+      "text": "*Fünf* Teller deckt Oma jeden Abend, doch wir sind vier.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍽️"
+      }
+    },
+    {
+      "text": "Der fünfte Teller bleibt leer, doch sie deckt ihn.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🍽️",
+        "text": "Der leere Teller"
+      }
+    },
+    {
+      "text": "Ich frage, doch sie lächelt nur und rührt die Suppe.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Eines Abends klingelt es, und ein müder Fremder steht da.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Er hat sich verlaufen und fragt nach dem Weg.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🗺️",
+        "text": "Er fragt nach dem Weg"
+      }
+    },
+    {
+      "text": "Oma sagt: Dein Teller ist schon gedeckt, komm herein.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "text": "Komm herein"
+      }
+    },
+    {
+      "text": "Er isst, dankt und geht wieder in die Nacht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🌙",
+        "text": "Zurück in die Nacht"
+      }
+    },
+    {
+      "text": "Papa flüstert: Auch ich stand als Junge vor *dieser* Tür.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Heute stelle ich den fünften Teller selbst hin.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🍽️",
+        "text": "Mein Teller für ihn"
+      }
+    }
+  ],
+  "frage": "Für wen würdest du einen Teller extra decken?",
+  "nachbau": "geschichte-zwei-brote"
+}
