@@ -45,9 +45,8 @@ STYLES = {
     "spannung": {"name": "Spannung", "fn": "tension_music", "source": "audio.tension_music (selbst erzeugt)",
                  "license": SELF_LICENSE},
 }
-OPTIONS = ["phonk", "beat", "lofi", "spannung", "bibliothek", "ohne"]
-LABELS = {"phonk": "Phonk", "beat": "Beat", "lofi": "Lo-Fi", "spannung": "Spannung",
-          "bibliothek": "Bibliothek (lizenziert)", "ohne": "Ohne Musik"}
+# Clipi nimmt nur Julius' hochgeladene Musik (Julius 30.11.2026: „für Clipi ein eigenes Feld … dann wird nur die
+# Musik genommen“). Die eigenen Stile oben bleiben für den Hauptkanal bzw. Tests da, laufen aber nicht auf Clipi.
 
 ALLOWED = re.compile(r"youtube[\s-]*audio|audiomediathek|audio[\s-]*library|\bcc0\b|public\s*domain|gemeinfrei|"
                      r"\bcc[\s-]*by\b|eigen|own\s*work|selbst", re.I)
@@ -95,9 +94,15 @@ def library():
 
 
 def options():
-    """Was Clipi testen darf: „bibliothek“ nur, wenn es gültige lizenzierte Tracks gibt."""
-    has_lib = bool(library()["tracks"])
-    return [o for o in OPTIONS if o != "bibliothek" or has_lib]
+    """Was Clipi wählen darf: die Dateinamen von Julius' gültigen Tracks (leer = keine Musik)."""
+    return [os.path.basename(t["file"]) for t in library()["tracks"]]
+
+
+def labels():
+    """Dateiname → Name des Tracks (für „Was Clipi lernt“)."""
+    out = {os.path.basename(t["file"]): t["title"] for t in library()["tracks"]}
+    out["ohne"] = "Ohne Musik"
+    return out
 
 
 def _write_wav(path, data, rate):
@@ -124,20 +129,21 @@ def bed(style, seconds, seed, path):
     seconds = max(1.0, float(seconds))
     num = zlib.crc32(str(seed).encode()) % (2 ** 31)
     raw = path + ".raw.wav"
-    if style == "bibliothek":
+    if style not in STYLES:  # ein Track aus der Bibliothek (Dateiname), „bibliothek“ = irgendeiner davon
         tracks = library()["tracks"]
-        if not tracks:
+        pick = [t for t in tracks if os.path.basename(t["file"]) == style] or (tracks if style == "bibliothek" else [])
+        if not pick:
             return None
-        tr = tracks[num % len(tracks)]
+        tr = pick[num % len(pick)]
         _ffmpeg(["-stream_loop", "-1", "-i", tr["file"], "-t", f"{seconds + 0.3:.2f}", "-ac", "1", "-ar", str(RATE), raw])
-        meta = {"style": style, "track": tr["title"], "source": tr["source"], "license": tr["license"],
+        meta = {"style": os.path.basename(tr["file"]), "track": tr["title"], "source": tr["source"], "license": tr["license"],
                 "credit": tr["credit"]}
     else:
         import audio
-        st = STYLES.get(style) or STYLES["beat"]
+        st = STYLES[style]
         rate = 24000
         _write_wav(raw, getattr(audio, st["fn"])(seconds + 0.3, rate, num), rate)
-        meta = {"style": style if style in STYLES else "beat", "track": st["name"], "source": st["source"],
+        meta = {"style": style, "track": st["name"], "source": st["source"],
                 "license": st["license"], "credit": ""}
     fade = min(1.0, seconds / 4)
     _ffmpeg(["-i", raw, "-af", f"loudnorm=I={BED_LUFS}:TP=-3:LRA=11,aresample={RATE},"
