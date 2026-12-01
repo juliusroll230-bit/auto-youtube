@@ -97,7 +97,7 @@
       }
     },
     {
-      "text": "Seitdem gehe ich jeden Tag woanders hin.",
+      "text": "Und merk dir deshalb gut:",
       "szene": {
         "typ": "objekt",
         "ort": "strasse",
@@ -106,6 +106,7 @@
       }
     }
   ],
+  "ende": "loop",
   "format": "stadt",
   "frage": "Würdest du morgen einen anderen Weg gehen?"
 }
