@@ -1,0 +1,122 @@
+{
+  "slug": "geschichte-block-fensterbank-blumen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Wer gießt die Blumen auf Omas Fensterbank? 🌷",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma liegt im Krankenhaus, und trotzdem sind ihre Blumen jeden Morgen nass.\n\n#geschichte #erzählung #nachbarn #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "nachbarn",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Blumen | jeden Morgen nass",
+    "Wer war das"
+  ],
+  "segments": [
+    {
+      "text": "Seit *drei* Wochen gießt jemand Omas Blumen, doch sie liegt im Krankenhaus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌷"
+      }
+    },
+    {
+      "text": "Jeden Morgen glänzt die Erde in den Töpfen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪴",
+        "text": "Die Erde glänzt"
+      }
+    },
+    {
+      "text": "Ich habe den Schlüssel, aber ich war es nicht.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch dann stelle ich den Wecker auf fünf Uhr.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "⏰"
+      }
+    },
+    {
+      "text": "Im Morgengrauen kommt ein Junge mit einer Gießkanne.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚿",
+        "text": "Junge mit Gießkanne"
+      }
+    },
+    {
+      "text": "Er klettert aufs Vordach und gießt jeden Topf.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🌿",
+        "text": "Er gießt jeden Topf"
+      }
+    },
+    {
+      "text": "Es ist Tim, acht Jahre alt, aus dem dritten Stock.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "text": "Tim, acht Jahre"
+      }
+    },
+    {
+      "text": "Oma hat ihm mal das Fahrradfahren *beigebracht*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich gieße nun jeden Morgen mit ihm zusammen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚿",
+        "text": "Wir gießen zu zweit"
+      }
+    }
+  ],
+  "frage": "Wem hast du mal etwas beigebracht?"
+}

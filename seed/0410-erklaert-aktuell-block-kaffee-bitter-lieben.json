@@ -1,0 +1,119 @@
+{
+  "slug": "erklaert-aktuell-block-kaffee-bitter-lieben",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum schmeckt Kaffee irgendwann doch? ☕",
+  "description": "Aktuell in der Blockwelt: Forschende der Universität Kalifornien in San Francisco und aus Köln haben in der Fachzeitschrift Nature beschrieben, wie der Darm dem Gehirn beibringt, Geschmäcker zu mögen (Meldungen vom 28.11.2026).\n\n#wissen #aktuell #körper #kaffee #shorts",
+  "tags": [
+    "wissen",
+    "aktuell",
+    "körper",
+    "kaffee",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Kaffee | erst bitter",
+    "Dein Darm lernt mit"
+  ],
+  "segments": [
+    {
+      "text": "Warum schmeckt dir *Kaffee* heute, obwohl er bitter ist?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "☕",
+        "chat": "Spieler: bäh, bitter"
+      }
+    },
+    {
+      "text": "Der erste Schluck schmeckt fast allen eklig.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "☕",
+        "text": "Später jeden Tag"
+      }
+    },
+    {
+      "text": "Forschende fanden jetzt eine Spur im Darm.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🔬",
+        "text": "Spur im Darm"
+      }
+    },
+    {
+      "text": "Dort melden Sensoren dem Gehirn, was du gegessen hast.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Erst schmeckst du bitter, dann kommt der Koffein-Kick.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "😖",
+          "text": "Erst bitter"
+        },
+        "rechts": {
+          "objekt": "😊",
+          "text": "Dann Kick"
+        }
+      }
+    },
+    {
+      "text": "Doch dein Gehirn *verknüpft* beides miteinander.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "buero",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Bitter plus Kick"
+      }
+    },
+    {
+      "text": "Darum schmeckt dein Kaffee mit der Zeit immer besser.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Das zeigte die Studie vor allem an Mäusen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🐭",
+        "text": "Vor allem Mäuse"
+      }
+    }
+  ],
+  "aktuell": true,
+  "frage": "Wann hat dir Kaffee zum ersten Mal geschmeckt?"
+}
