@@ -6,11 +6,29 @@
  },
  "videos": [
   {
+   "id": "5koL1uR9NzQ",
+   "title": "Das Voynich-Manuskript: Das Buch, das niemand lesen kann 📖",
+   "text": "Seit über 600 Jahren gibt es ein Buch voller Text und Bilder, das bis heute niemand lesen kann. Wir erzählen die Geschichte des Voynich-Manuskripts: Besitzer, Fund, Altersprüfung und die Ideen zur Lösung.",
+   "niche": "Geschichte",
+   "views": 0,
+   "published": "2026-11-30T19:42:41+00:00",
+   "thumb": "thumbs/5koL1uR9NzQ.jpg"
+  },
+  {
+   "id": "Fb8n18Sk72A",
+   "title": "In dieser Stadt pfeift niemand nach Sonnenuntergang 🎵",
+   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt pfeift nach Sonnenuntergang niemand, und ich war zu neu, um zu fragen warum.",
+   "niche": "Wissen",
+   "views": 485,
+   "published": "2026-11-30T18:35:56+00:00",
+   "thumb": "thumbs/Fb8n18Sk72A.jpg"
+  },
+  {
    "id": "X0bh4ACWpME",
    "title": "In dieser Stadt zählt man morgens die Nachbarn 🔢",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt zählt jeder jeden Morgen die Nachbarn, und wer fehlt, wird nie erwähnt.",
    "niche": "Wissen",
-   "views": 240,
+   "views": 422,
    "published": "2026-11-30T17:35:55+00:00",
    "thumb": "thumbs/X0bh4ACWpME.jpg"
   },
@@ -19,7 +37,7 @@
    "title": "In dieser Stadt macht nachts niemand Licht an 💡",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt es nachts dunkel. Ich wollte wissen, warum.",
    "niche": "Wissen",
-   "views": 513,
+   "views": 951,
    "published": "2026-11-30T16:35:50+00:00",
    "thumb": "thumbs/JvqAW34Iuzw.jpg"
   },
@@ -28,7 +46,7 @@
    "title": "In dieser Stadt schaut niemand nach oben 👀",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt laufen alle mit gesenktem Kopf. Niemand sagt, warum.",
    "niche": "Wissen",
-   "views": 625,
+   "views": 869,
    "published": "2026-11-30T15:35:55+00:00",
    "thumb": "thumbs/TPEw3WPTVcg.jpg"
   },
@@ -37,7 +55,7 @@
    "title": "Warum gibt dir die Türklinke einen Schlag? ⚡",
    "text": "Erklärt in der Blockwelt: Warum es an der Türklinke funkt und was dabei mit deiner Ladung passiert.",
    "niche": "Wissen",
-   "views": 737,
+   "views": 918,
    "published": "2026-11-30T14:35:50+00:00",
    "thumb": "thumbs/pwxN3XvpU3I.jpg"
   },
@@ -46,7 +64,7 @@
    "title": "Das tiefste Loch der Erde 🕳️",
    "text": "Blockwelt: Auf der Halbinsel Kola in Russland bohrten Forscher über zwanzig Jahre lang in die Tiefe. Warum sie aufhörten, hat einen überraschenden Grund.",
    "niche": "Wissen",
-   "views": 196,
+   "views": 204,
    "published": "2026-11-30T13:35:36+00:00",
    "thumb": "thumbs/u39tqHqWDxE.jpg"
   },
@@ -55,7 +73,7 @@
    "title": "Zeus wächst heimlich auf: Griechische Götter",
    "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Zeus wächst heimlich auf“.",
    "niche": "Geschichte",
-   "views": 136,
+   "views": 161,
    "published": "2026-11-30T12:35:52+00:00",
    "thumb": "thumbs/yMMumY96vWo.jpg"
   },
@@ -64,7 +82,7 @@
    "title": "Wer sagt abends gute Nacht im Treppenhaus? 🌙",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Im dunklen Treppenhaus sagt jeden Abend eine Stimme gute Nacht, und ich finde heraus, wem sie gehört.",
    "niche": "Geschichte",
-   "views": 577,
+   "views": 715,
    "published": "2026-11-30T10:35:40+00:00",
    "thumb": "thumbs/ZU5fY-t3ESI.jpg"
   },
@@ -82,7 +100,7 @@
    "title": "Warum Tante Ruth immer zwei Kuchenstücke kauft 🍰",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Tante Ruth kauft jeden Samstag zwei Stück Kuchen, und ich verstehe erst spät, für wen.",
    "niche": "Geschichte",
-   "views": 643,
+   "views": 652,
    "published": "2026-11-29T17:35:54+00:00",
    "thumb": "thumbs/Raj19Ve0KDs.jpg"
   },
@@ -91,7 +109,7 @@
    "title": "Was passiert bei zu lauter Musik? 🎧",
    "text": "Wie laute Musik die Haarzellen im Ohr schädigt, warum sie nicht nachwachsen und welche Faustregel hilft.",
    "niche": "Wissen",
-   "views": 400,
+   "views": 410,
    "published": "2026-11-29T16:36:01+00:00",
    "thumb": "thumbs/i-ushmcs_8c.jpg"
   },
@@ -100,7 +118,7 @@
    "title": "Die 21 besten Shorts der Woche (KW 48)",
    "text": "Die beliebtesten Shorts vom 23.11. bis 29.11.2026 am Stück. Platz 1 kommt zum Schluss.",
    "niche": "Wissen",
-   "views": 5,
+   "views": 6,
    "published": "2026-11-29T16:03:14+00:00",
    "thumb": "thumbs/Q2mczHtrk_s.jpg"
   },
@@ -109,7 +127,7 @@
    "title": "Was passiert, wenn du dich verschluckst? 😮",
    "text": "Warum Essen manchmal in den falschen Hals gerät, wie der Hustenreflex arbeitet und wann man den Notruf wählt.",
    "niche": "Wissen",
-   "views": 898,
+   "views": 899,
    "published": "2026-11-29T15:36:01+00:00",
    "thumb": "thumbs/PtzQjs2waC0.jpg"
   },
@@ -121,24 +139,6 @@
    "views": 924,
    "published": "2026-11-29T14:35:42+00:00",
    "thumb": "thumbs/A7JTgYtA0g8.jpg"
-  },
-  {
-   "id": "CGNOMvNt-gk",
-   "title": "Was passiert, wenn du nie zum Friseur gehst? 💇",
-   "text": "Erklärt in der Blockwelt: Wie schnell Haare wachsen, warum sie nicht endlos lang werden und was sie dafür tun.",
-   "niche": "Wissen",
-   "views": 980,
-   "published": "2026-11-29T13:35:39+00:00",
-   "thumb": "thumbs/CGNOMvNt-gk.jpg"
-  },
-  {
-   "id": "80pLHljEIFQ",
-   "title": "Uranos und die Titanen: Griechische Götter",
-   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Uranos und die Titanen“.",
-   "niche": "Geschichte",
-   "views": 93,
-   "published": "2026-11-29T11:42:51+00:00",
-   "thumb": "thumbs/80pLHljEIFQ.jpg"
   }
  ]
 }
