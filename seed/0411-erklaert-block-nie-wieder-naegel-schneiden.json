@@ -1,0 +1,109 @@
+{
+  "slug": "erklaert-block-nie-wieder-naegel-schneiden",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du nie Nägel schneidest? 💅",
+  "description": "Erklärt in der Blockwelt: Wie schnell Fingernägel wachsen und was passiert, wenn niemand sie jemals kürzt.\n\n#wissen #körper #nägel #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "nägel",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Nägel | nie geschnitten",
+    "Sie wachsen weiter"
+  ],
+  "segments": [
+    {
+      "text": "Was passiert, wenn du deine *Nägel* nie schneidest?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "💅"
+      }
+    },
+    {
+      "text": "Sie wachsen etwa drei Millimeter im Monat.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 3,
+        "einheit": "mm im Monat",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Nach einem Jahr sind das schon dreieinhalb Zentimeter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🗓️",
+        "text": "Ein Jahr später"
+      }
+    },
+    {
+      "text": "Doch lange Nägel brechen und bleiben an allem hängen.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Kurz hält sie fest, lang bricht sie leicht.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "💪",
+          "text": "Kurz: stabil"
+        },
+        "rechts": {
+          "objekt": "💥",
+          "text": "Lang: bricht"
+        }
+      }
+    },
+    {
+      "text": "Nägel hören nie auf zu *wachsen*, du musst sie kürzen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Und beim nächsten Schneiden denk noch mal daran:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "✂️",
+        "text": "Denk noch mal daran"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Wie lang waren deine Nägel mal am längsten?",
+  "nachbau": "erklaert-block-nie-wieder-friseur"
+}

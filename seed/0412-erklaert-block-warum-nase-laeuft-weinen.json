@@ -1,0 +1,117 @@
+{
+  "slug": "erklaert-block-warum-nase-laeuft-weinen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum läuft dir beim Weinen die Nase? 😢",
+  "description": "Erklärt in der Blockwelt: Warum Tränen nicht nur über die Wangen laufen, sondern auch durch die Nase.\n\n#wissen #körper #weinen #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "weinen",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Tränen | Gang zur Nase",
+    "Dein Auge hat Rohre"
+  ],
+  "segments": [
+    {
+      "text": "Warum läuft dir beim *Weinen* die Nase?",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "😢"
+      }
+    },
+    {
+      "text": "In jedem Auge sitzt eine winzige Tränendrüse.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "👁️",
+        "text": "Tränendrüse im Auge"
+      }
+    },
+    {
+      "text": "Von dort fließen Tränen über das Auge.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "schule",
+        "objekt": "💧",
+        "text": "Der Weg der Träne"
+      }
+    },
+    {
+      "text": "Aber im inneren Augenwinkel liegt ein kleines Loch.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Es führt in einen Gang direkt zur *Nase*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Gang zur Nase"
+      }
+    },
+    {
+      "text": "Wenig Tränen versickern, viele laufen über.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "💧",
+          "text": "Wenig: versickert"
+        },
+        "rechts": {
+          "objekt": "🌊",
+          "text": "Viel: läuft über"
+        }
+      }
+    },
+    {
+      "text": "Beim Weinen sind es so viele, dass die Nase *mitläuft*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Darum brauchst du beim Heulen Taschentücher.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🤧",
+        "text": "Taschentücher bereit"
+      }
+    }
+  ],
+  "frage": "Wann hast du zuletzt vor Freude geweint?"
+}

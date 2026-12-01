@@ -1,0 +1,658 @@
+{
+  "slug": "mystery-bloop-pazifik-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#0a1a2b",
+    "#4aa3df"
+  ],
+  "accent": "#ffd166",
+  "title": "Der Bloop: Das lauteste Geräusch der Tiefsee 🌊",
+  "description": "1997 hörten Forscher im Pazifik ein Geräusch, das lauter war als jeder Wal. Wir erzählen die Geschichte vom Bloop, von den fünf weiteren ungeklärten Tönen der NOAA und davon, was Forscher später über seine Quelle herausfanden. Quellen: NOAA Ocean Service, NOAA PMEL, Gizmodo.\n\n#mystery #rätsel #ozean #wissen #bloop",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "ozean",
+    "bloop",
+    "noaa"
+  ],
+  "figur": {
+    "farbe": "blau",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Bloop | Was war das",
+    "Lauter als jeder Wal"
+  ],
+  "frage": "Hättest du den Bloop für ein Monster oder einen Gletscher gehalten?",
+  "segments": [
+    {
+      "text": "Im Sommer 1997 hören Forscher mitten im Pazifik ein Geräusch, das so laut ist, dass es kaum jemand erklären kann.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌊"
+      }
+    },
+    {
+      "text": "Es klingt wie ein Tier, doch es ist lauter als jedes Tier, das wir kennen. Seitdem heißt es der Bloop.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔊",
+        "text": "Der Bloop"
+      }
+    },
+    {
+      "text": "Er wurde zu einem der bekanntesten Rätsel der Meeresforschung, und er zeigt, wie viel wir über die Tiefsee noch nicht verstehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🌊",
+        "text": "Rätsel der Tiefsee"
+      }
+    },
+    {
+      "text": "Heute erzählen wir die Geschichte vom lautesten Geräusch aus der Tiefsee, von seinen sechs Geschwistern und von der Lösung, die ein Forscher fand.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Töne aus der Tiefsee"
+      }
+    },
+    {
+      "text": "Wir schauen auf die Mikrofone im Meer, auf die sechs Geräusche, auf die wilden Theorien und zuletzt auf das, was die Wissenschaft heute sagt.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Der Plan"
+      }
+    },
+    {
+      "text": "Alles beginnt im Kalten Krieg, als die Marine der USA riesige Mikrofone ins Meer hängt, um sowjetische U-Boote zu belauschen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "⚓"
+      }
+    },
+    {
+      "text": "Ein einziges Mikrofon sagt nur, dass etwas klingt. Erst wenn mehrere Mikrofone denselben Ton hören, kann man ausrechnen, woher er kam.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📍",
+        "text": "Mehr als eins nötig"
+      }
+    },
+    {
+      "text": "Diese Unterwassermikrofone heißen Hydrophone. Sie hören Geräusche, die für unsere Ohren viel zu tief klingen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Hydrophone"
+      }
+    },
+    {
+      "text": "Das Geheimnis ist eine Schicht im Meer, in der Schall kaum Tempo verliert und tausende Kilometer weit wandern kann.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "So hört ein Mikrofon auch ein leises Brummen, das hunderte Kilometer entfernt entsteht. Das Meer ist also nie still.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "👂"
+      }
+    },
+    {
+      "text": "Wer damals ein Mikrofon ins Meer hängt, hört deshalb oft Dinge, die gar nicht in der Nähe passieren, sondern viele Kilometer entfernt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Als der Kalte Krieg um 1990 endet, wird aus dem Spionagenetz ein Forschungswerkzeug. Wissenschaftler hören jetzt dem Ozean selbst zu.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1990",
+        "text": "Spione werden Forscher",
+        "objekt": "📻"
+      }
+    },
+    {
+      "text": "Die Behörde NOAA lässt Mikrofone vor allem im Pazifik hängen, um Seebeben und Vulkane unter Wasser zu verfolgen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🌋",
+        "text": "Vulkane unter Wasser"
+      }
+    },
+    {
+      "text": "Meistens ist leicht zu sagen, was man hört. Wale singen, Schiffe brummen, Vulkane grollen, und Eisberge knacken.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🐋"
+      }
+    },
+    {
+      "text": "Jedes Geräusch hat einen eigenen Fingerabdruck, an dem die Forscher es erkennen.",
+      "szene": {
+        "typ": "liste",
+        "text": "Bekannte Geräusche",
+        "punkte": [
+          "Walgesang",
+          "Schiffsmotoren",
+          "Vulkane",
+          "Eisberge"
+        ]
+      }
+    },
+    {
+      "text": "Die Forscher sitzen vor Bildschirmen und sehen Kurven in bunten Farben. Jede Kurve ist ein Ton, den das Meer gerade macht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🖥️"
+      }
+    },
+    {
+      "text": "Doch manchmal taucht auf den Bildschirmen etwas auf, das zu keinem Fingerabdruck passt. Genau das passiert im Jahr 1997.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Das Geräusch ist so stark, dass es mehr als dreitausend Kilometer entfernt noch gehört wird.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 3219,
+        "einheit": "km zwischen den Mikrofonen",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Es dauert nur etwas mehr als eine Minute. Danach ist es weg, und bis heute hat niemand es genauso wieder gehört.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "⏱️",
+        "text": "Gut eine Minute"
+      }
+    },
+    {
+      "text": "Die Forscher spielen es schneller ab, denn sonst liegt es zu tief für unsere Ohren. Dann klingt es wie ein langes, steigendes Muhen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🎚️",
+        "text": "Schneller abgespielt"
+      }
+    },
+    {
+      "text": "Sie wissen: So ein Ton kommt von etwas Großem oder von etwas, das extrem viel Kraft hat. Aber was ist es?",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    },
+    {
+      "text": "Der Ton kam aus dem Südpazifik, weit vor der Küste von Chile, mitten im Nirgendwo des Ozeans.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🌊",
+        "text": "Südpazifik"
+      }
+    },
+    {
+      "text": "Weil niemand das Geräusch einordnen kann, geben die Forscher ihm einen Namen. Sie nennen es den Bloop.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🏷️",
+        "text": "Er heißt Bloop"
+      }
+    },
+    {
+      "text": "Doch der Bloop ist nicht allein. Die Forscher haben schon vorher seltsame Töne gehört und sie ebenfalls getauft.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🎶"
+      }
+    },
+    {
+      "text": "Ihre Namen sind keine Fachwörter, sondern Spitznamen, die Forscher nach dem Klang der Aufnahmen vergeben haben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🏷️",
+        "text": "Spitznamen"
+      }
+    },
+    {
+      "text": "Die NOAA kennt sechs Geräusche, die lange als ungeklärt galten.",
+      "szene": {
+        "typ": "liste",
+        "text": "Sechs Geräusche",
+        "punkte": [
+          "Upsweep und Train",
+          "Slow Down",
+          "Whistle und Julia",
+          "Und der Bloop"
+        ]
+      }
+    },
+    {
+      "text": "Der Upsweep wird schon im August 1991 gehört. Er klingt wie viele aufsteigende Töne hintereinander und ist weit im Pazifik zu hören.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1991",
+        "text": "Der Upsweep",
+        "objekt": "📈"
+      }
+    },
+    {
+      "text": "Der Upsweep wird mit den Jahren leiser, ist aber noch immer zu hören. Vermutlich stammt er von Vulkanen am Meeresgrund.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🌋",
+        "text": "Wohl ein Vulkan"
+      }
+    },
+    {
+      "text": "Im März 1997 kommt der Train, benannt nach einem fernen Zug. Er wird wahrscheinlich von Strömungen um Berge am Meeresgrund erzeugt.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1997",
+        "text": "Der Train",
+        "objekt": "🚂"
+      }
+    },
+    {
+      "text": "Im Mai 1997 folgt der Slow Down. Sein Ton wird in etwa sieben Minuten langsam tiefer, und er ist seitdem mehrmals im Jahr zu hören.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Slow Down"
+      }
+    },
+    {
+      "text": "Slow Down passt zu Reibung im Eis, wenn riesige Eisberge am Boden schaben oder große Stücke abbrechen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧊",
+        "text": "Eis reibt am Boden"
+      }
+    },
+    {
+      "text": "Der Name Upsweep passt gut, denn der Ton steigt in kurzen Schritten immer weiter an, als würde jemand eine Leiter hinaufklettern.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪜"
+      }
+    },
+    {
+      "text": "Im Juli 1997 wird der Whistle aufgezeichnet, nur von einem einzigen Mikrofon. Deshalb weiß niemand genau, woher er kam.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1997",
+        "text": "Der Whistle",
+        "objekt": "🎵"
+      }
+    },
+    {
+      "text": "Und im März 1999 folgt Julia. Der Ton dauert nur fünfzehn Sekunden, wird aber von allen Mikrofonen der Anlage gehört.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Julia"
+      }
+    },
+    {
+      "text": "Der Bloop bleibt trotzdem der größte Star, denn er ist der lauteste und klingt am meisten nach einem Lebewesen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⭐"
+      }
+    },
+    {
+      "text": "Weil jeder eine Erklärung will, sammeln die Leute Ideen. Manche sind vernünftig, manche sind ziemlich wild.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "💭",
+        "text": "Viele Ideen"
+      }
+    },
+    {
+      "text": "Auch Militärübungen standen auf der Liste, doch die NOAA fragte bei der Marine nach und schloss menschliche Quellen aus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪖"
+      }
+    },
+    {
+      "text": "Die NOAA nennt selbst diese Möglichkeiten, die damals im Raum standen.",
+      "szene": {
+        "typ": "liste",
+        "text": "Mögliche Ursachen",
+        "punkte": [
+          "Militärübungen",
+          "Schiffsmotoren",
+          "Fischerwinden",
+          "Riesenkrake"
+        ]
+      }
+    },
+    {
+      "text": "Ein Blauwal wird etwa dreißig Meter lang, aber der Bloop war lauter als alles, was Wale kennen.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🐋",
+          "text": "Blauwal: 30 m"
+        },
+        "rechts": {
+          "objekt": "🔊",
+          "text": "Bloop: lauter"
+        }
+      }
+    },
+    {
+      "text": "Wäre es ein Tier, müsste es größer sein als jeder Wal. Doch dafür gibt es keinerlei Beweis, nicht mal eine Spur.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🐋"
+      }
+    },
+    {
+      "text": "Auch Kraken kommen kaum infrage, denn nach heutigem Stand haben sie keine Organe, die so laute Töne erzeugen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🦑",
+        "text": "Kraken sind zu leise"
+      }
+    },
+    {
+      "text": "Ein Tier, das dauernd Luft holen muss, kann sich außerdem kaum jahrzehntelang vor allen Schiffen verstecken.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🌬️",
+        "text": "Es müsste auftauchen"
+      }
+    },
+    {
+      "text": "Natürlich gibt es auch die Fantasie, denn der Ort liegt ungefähr in der Gegend, die ein Schriftsteller für seine erfundene Unterwasserstadt wählte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📚",
+        "text": "Eine erfundene Stadt"
+      }
+    },
+    {
+      "text": "So eine Idee klingt spannend, und sie hält sich im Netz bis heute, aber es fehlt ein einziger Beleg dafür.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Kein Beleg"
+      }
+    },
+    {
+      "text": "Das ist ein lustiger Zufall, aber mehr nicht. Die beiden Orte liegen etwa tausendfünfhundert Kilometer auseinander, und die Stadt ist reine Fiktion.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🏙️"
+      }
+    },
+    {
+      "text": "Die NOAA schreibt selbst, dass nur etwa fünf Prozent des Ozeans erkundet sind. Also kann im Meer noch viel Unbekanntes stecken.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🌍",
+        "text": "Fünf Prozent erkundet"
+      }
+    },
+    {
+      "text": "Dass der Bloop wie ein Tier klingt, liegt an der Form seiner Tonkurve. Sie steigt schnell an, genau wie bei manchen Lauten, die Tiere ausstoßen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📈"
+      }
+    },
+    {
+      "text": "Doch während alle spekulieren, hören die Forscher weiter zu und stellen ihre Mikrofone immer näher an der Antarktis auf.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Im Jahr 2005 gelingt es dann, und die Quelle steckt mitten im Eis der Antarktis.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "2005",
+        "text": "Die Lösung",
+        "objekt": "🧊"
+      }
+    },
+    {
+      "text": "Dort hören die Forscher Geräusche, die dem Bloop auffällig ähneln. Es sind Eisbeben, wenn ein Gletscher bricht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "❄️",
+        "text": "Ein Eisbeben"
+      }
+    },
+    {
+      "text": "Dazu kommt, dass ein Gletscher mit der Klimaerwärmung öfter bricht. Die NOAA schreibt, dass solche Eisbeben jedes Jahr häufiger werden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🌡️"
+      }
+    },
+    {
+      "text": "Ein riesiges Stück Eis bricht vom Gletscher ab und fällt ins Meer, und das knackt und grollt unter Wasser sehr laut.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧊",
+        "text": "Eis bricht ab"
+      }
+    },
+    {
+      "text": "Die NOAA sagt heute: Der Bloop war der Klang eines Eisbergs, der in der Antarktis von einem Gletscher abbrach.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "✅"
+      }
+    },
+    {
+      "text": "Gedacht wurde an ein Monster, doch es war ein Gletscher. Das klingt weniger gruselig, ist aber nicht weniger beeindruckend.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "👾",
+          "text": "Monster"
+        },
+        "rechts": {
+          "objekt": "🧊",
+          "text": "Gletscher"
+        }
+      }
+    },
+    {
+      "text": "Auch das gehört zur Wahrheit: Hinter dem Eisbeben steckt kein Zauber, aber viel Kraft, weil riesige Eisblöcke auf einmal brechen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🏔️",
+        "text": "Riesige Eisblöcke"
+      }
+    },
+    {
+      "text": "Und ein Gletscher, der bricht, ist laut genug, um quer durch den Pazifik gehört zu werden.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Quer durch den Pazif"
+      }
+    },
+    {
+      "text": "Hier bleiben wir ehrlich: Nicht jedes der sechs Geräusche ist so sicher erklärt, und bei manchen sind es nur sehr gute Vermutungen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Julia und der Whistle haben wenig Daten, und deshalb kann niemand ihre Ursache beweisen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "❓",
+        "text": "Wenig Daten"
+      }
+    },
+    {
+      "text": "Wer mehr wissen will, kann die Hörproben direkt bei der NOAA anhören, natürlich schneller abgespielt, sonst hört man fast nichts.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🎧",
+        "text": "Hörproben bei der NOAA"
+      }
+    },
+    {
+      "text": "Was ist die Lehre? Ein Rätsel ist oft nur eine Lücke in dem, was wir messen können, und die Natur hat selten ein Monster nötig.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Der Bloop zeigt, dass unser Planet auch ohne Fabelwesen laut, wild und überraschend sein kann, wenn wir nur gut genug hinhören.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Und er zeigt, wie Forscher arbeiten: Sie hören zu, sie vergleichen, und sie geben nicht auf, bis die Spur zum Ziel führt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Hörst du nachts ein Geräusch, das du nicht kennst, denk an den Bloop: Meist gibt es eine echte Erklärung.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌙"
+      }
+    },
+    {
+      "text": "Vielleicht hat dein Meer noch mehr Töne, die wir erst in zehn Jahren verstehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🌊",
+        "text": "Mehr Töne warten"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Hättest du den Bloop für ein Monster oder für einen Gletscher gehalten? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "💬"
+      }
+    }
+  ]
+}

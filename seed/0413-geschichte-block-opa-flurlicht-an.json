@@ -1,0 +1,123 @@
+{
+  "slug": "geschichte-block-opa-flurlicht-an",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Opa das Flurlicht nie ausmacht 💡",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa lässt jede Nacht das Flurlicht brennen, obwohl es teuer ist, und ich wollte wissen, für wen.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Flurlicht | die ganze Nacht",
+    "Opas Licht"
+  ],
+  "segments": [
+    {
+      "text": "*Jede* Nacht brennt in Opas Flur das Licht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Mama schimpft jeden Monat über die Stromrechnung.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧾",
+        "text": "Die Stromrechnung"
+      }
+    },
+    {
+      "text": "Er brummt nur und sagt: Das Licht muss an bleiben.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch eines Nachts schleiche ich ins Treppenhaus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schlurft",
+        "objekt": "🌙"
+      }
+    },
+    {
+      "text": "Unten klappert ein Schlüssel an der Haustür.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🔑",
+        "text": "Ein Schlüssel klappert"
+      }
+    },
+    {
+      "text": "Es ist Frau Kern, die Krankenschwester von nebenan.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "traurig",
+        "aktion": "schlurft",
+        "text": "Spät von der Schicht"
+      }
+    },
+    {
+      "text": "Sie lächelt und flüstert: Danke, Opa, das Licht hilft.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🌙",
+        "text": "Danke, Opa"
+      }
+    },
+    {
+      "text": "Er wartet *jede* Nacht, bis sie sicher oben ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seitdem schaue ich abends nach, ob das Licht brennt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "💡",
+        "text": "Ich passe auf es auf"
+      }
+    }
+  ],
+  "frage": "Wem würdest du nachts das Licht anlassen?",
+  "nachbau": "geschichte-zwei-brote"
+}

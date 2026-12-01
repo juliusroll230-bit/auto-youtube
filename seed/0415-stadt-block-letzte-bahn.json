@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-letzte-bahn",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt fährt niemand mit der letzten Bahn 🚋",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt steigt niemand in die letzte Bahn, und ich verpasste die davor.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Letzte Bahn | nie einsteigen",
+    "Sie fährt leer"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt fährt *niemand* mit der letzten Bahn.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🚋"
+      }
+    },
+    {
+      "text": "Um Mitternacht warten alle weit weg von der Haltestelle.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "schlurft",
+        "text": "Alle bleiben fern"
+      }
+    },
+    {
+      "text": "Wer einstieg, kam nie an der Endstation an.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚫",
+        "text": "Nie angekommen"
+      }
+    },
+    {
+      "text": "Doch ich verpasste die davor und blieb allein.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "rennt",
+        "objekt": "⏰"
+      }
+    },
+    {
+      "text": "Die Bahn hielt, alle Türen gingen langsam auf.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Auf den Sitzen saßen Leute ohne Gesichter.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Die Bahn fährt nur, wenn *genug* Fahrgäste sitzen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "🚋",
+        "text": "Nie die letzte"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du die letzte Bahn nehmen?"
+}
