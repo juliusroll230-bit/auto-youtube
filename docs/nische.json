@@ -1,41 +1,41 @@
 {
- "videos": 35,
- "median": 517,
+ "videos": 41,
+ "median": 531,
  "titel_muster": [
+  {
+   "value": "Warum …?",
+   "videos": 4,
+   "median": 915,
+   "faktor": 1.72
+  },
   {
    "value": "Was passiert, wenn …?",
    "videos": 8,
    "median": 890,
-   "faktor": 1.72
+   "faktor": 1.68
   },
   {
    "value": "Ich-Geschichte",
    "videos": 4,
    "median": 854,
-   "faktor": 1.65
+   "faktor": 1.61
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 1.51
+   "faktor": 1.47
   },
   {
-   "value": "Warum …?",
-   "videos": 3,
-   "median": 722,
-   "faktor": 1.4
+   "value": "Aussage/Fakt",
+   "videos": 12,
+   "median": 248,
+   "faktor": 0.47
   },
   {
    "value": "Das X, das niemand …",
    "videos": 5,
    "median": 21,
-   "faktor": 0.04
-  },
-  {
-   "value": "Aussage/Fakt",
-   "videos": 7,
-   "median": 22,
    "faktor": 0.04
   },
   {
@@ -50,45 +50,51 @@
    "value": "Körper & Sinne",
    "videos": 11,
    "median": 855,
-   "faktor": 1.65
+   "faktor": 1.61
   },
   {
    "value": "Natur & Erde",
    "videos": 3,
    "median": 828,
-   "faktor": 1.6
+   "faktor": 1.56
   },
   {
    "value": "Grusel (ausgedacht)",
-   "videos": 6,
+   "videos": 10,
    "median": 782,
-   "faktor": 1.51
+   "faktor": 1.47
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 5,
    "median": 652,
-   "faktor": 1.26
+   "faktor": 1.23
   },
   {
    "value": "Echte Rätsel & Geschichte",
    "videos": 8,
    "median": 21,
    "faktor": 0.04
+  },
+  {
+   "value": "Sonstiges",
+   "videos": 3,
+   "median": 6,
+   "faktor": 0.01
   }
  ],
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 6,
-   "median": 929,
-   "faktor": 1.8
+   "videos": 10,
+   "median": 919,
+   "faktor": 1.73
   },
   {
    "value": "ohne",
-   "videos": 24,
+   "videos": 25,
    "median": 700,
-   "faktor": 1.35
+   "faktor": 1.32
   }
  ],
  "hook_art": [
@@ -96,33 +102,33 @@
    "value": "Mitten in der Handlung",
    "videos": 4,
    "median": 854,
-   "faktor": 1.65
+   "faktor": 1.61
   },
   {
    "value": "Frage an dich",
-   "videos": 14,
+   "videos": 15,
    "median": 855,
-   "faktor": 1.65
+   "faktor": 1.61
   },
   {
    "value": "Regel/Countdown",
-   "videos": 5,
+   "videos": 9,
    "median": 782,
-   "faktor": 1.51
+   "faktor": 1.47
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 21,
-   "median": 828,
-   "faktor": 1.6
+   "videos": 26,
+   "median": 854,
+   "faktor": 1.61
   },
   {
    "value": "gut (6,5 bis 7,9)",
    "videos": 7,
    "median": 434,
-   "faktor": 0.84
+   "faktor": 0.82
   }
  ],
  "gewinner": [
@@ -131,6 +137,13 @@
    "views": 1103,
    "typ": "Horror",
    "skript": "seed/0305-horror-block-schule-sechzig-sekunden.json",
+   "welt": "Blockwelt"
+  },
+  {
+   "title": "In dieser Stadt schaut niemand nach oben 👀",
+   "views": 1061,
+   "typ": "Horror",
+   "skript": "seed/0390-stadt-block-nicht-nach-oben.json",
    "welt": "Blockwelt"
   },
   {
@@ -162,17 +175,10 @@
    "welt": "Strichmännchen"
   },
   {
-   "title": "In dieser Stadt darf niemand tanzen 💃",
-   "views": 929,
-   "typ": "Horror",
-   "skript": "seed/0389-stadt-block-tanzen-verboten.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum schmeckt Essen bei Schnupfen fad? 🤧",
-   "views": 915,
+   "title": "Warum gibt dir die Türklinke einen Schlag? ⚡",
+   "views": 919,
    "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0319-erklaert-block-warum-schnupfen-nichts-schmeckt.json",
+   "skript": "seed/0351-erklaert-block-tuerklinke-schlag.json",
    "welt": "Blockwelt"
   },
   {
@@ -184,6 +190,13 @@
   }
  ],
  "en_quellen": [
+  {
+   "slug": "stadt-block-nicht-nach-oben",
+   "title": "In dieser Stadt schaut niemand nach oben 👀",
+   "views": 1061,
+   "typ": "Horror",
+   "skript": "seed/0390-stadt-block-nicht-nach-oben.json"
+  },
   {
    "slug": "erklaert-block-regentropfen-kopf",
    "title": "Regentropfen auf dem Kopf: Tut das weh? 💧",
@@ -199,6 +212,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-01T05:50:29+00:00",
+ "updated_at": "2026-12-02T02:47:35+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
