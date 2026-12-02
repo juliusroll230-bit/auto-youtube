@@ -1053,7 +1053,7 @@ def next_extras(spec, posted=None):
         st["extras_n"] = n + 1
         write("state.json", st)
     return {"musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
-            "halten": learn.choose_hold(fs, n)}
+            "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, now().date())}
 
 
 def next_voice(spec, posted=None):

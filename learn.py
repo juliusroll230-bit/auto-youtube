@@ -256,7 +256,7 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
                  "aktuell": "Aktuelles Thema", "musik": "Musik", "uebergang": "Übergang (Cartoon)",
-                 "halten": "Dranbleiben (Frage oben/Balken)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
+                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
@@ -302,6 +302,13 @@ CARTOON_TRANSITIONS = ("whip", "zoom", "wisch", "kreis", "blitz")
 # Dranbleiben: "frage" (die Frage des Videos steht oben, bis sie aufgelöst ist, dann ein Haken: offene Schleife),
 # "balken" (Fortschrittsbalken oben: man sieht, es ist gleich vorbei), "beides", "ohne".
 HOLDS = ("frage", "balken", "beides", "ohne")
+# Schnitt-Rhythmus (seit 02.12.2026, Idee aus Julius' Paket „Editkin“, Schnitt-Rezepte „rhythmic_crescendo“ und
+# „reveal_ladder“, nur die Idee, kein Code): "steigernd" = bis zur Auflösung kommen die Einstellungen immer schneller
+# (erst ca. alle 3 s, zuletzt ca. alle 1 s, immer näher dran), kurz davor eine ruhige Atempause, auf der Auflösung
+# zurück auf weit und ab da ruhig stehen lassen. "gleich" = wie bisher (ein Bild je Satz). Nur bei Tempo "normal".
+# Startet erst am 06.12.2026, damit die Auswertung am 05.12. (Beat gegen Phonk, Gewinner-Nachbau) sauber bleibt.
+RHYTHMS = ("gleich", "steigernd")
+RHYTHM_START = dt.date(2026, 12, 6)
 
 
 def choose_music(fscores, step, spec):
@@ -317,6 +324,13 @@ def choose_transition(fscores, step):
 def choose_hold(fscores, step):
     """Dranbleib-Element (Frage oben, Fortschrittsbalken, beides, ohne), gelernt."""
     return choose(HOLDS, fscores.get("halten", {}), step + 7)
+
+
+def choose_rhythm(fscores, step, today=None):
+    """Schnitt-Rhythmus eines Cartoon-Shorts (gelernt), vor RHYTHM_START None: dann läuft alles wie bisher."""
+    if (today or dt.date.today()) < RHYTHM_START:
+        return None
+    return choose(RHYTHMS, fscores.get("rhythmus", {}), step + 8)
 
 
 def day_slot(n):
@@ -482,6 +496,8 @@ def features(spec, look):
         "musik": look.get("musik") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "uebergang": look.get("uebergang") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "halten": look.get("halten") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        # Schnitt-Rhythmus (seit 06.12.2026, Editkin): nur neue Shorts mit Tempo "normal" haben den Wert
+        "rhythmus": look.get("rhythmus") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         # Nischen-Kompass: nur Shorts (lange Videos laufen anders und würden den Vergleich verzerren)
         "themenfeld": nische.topic_field(spec) if spec.get("laenge") != "lang" else None,
         "titel_muster": nische.title_pattern(spec.get("title"), spec.get("niche", "")) if spec.get("laenge") != "lang" else None,

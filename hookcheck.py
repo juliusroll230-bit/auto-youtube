@@ -373,7 +373,7 @@ def main(args):
             for tip in g["fixes"]:
                 if tip not in r["tips"]:
                     print("      · " + tip)
-            for tip in viral.template_tips(spec, recent):
+            for tip in viral.template_tips(spec, recent) + viral.still_tips(spec):
                 print("      · " + tip)
         specs.append(spec)
     for tip in viral.batch_tips(specs):

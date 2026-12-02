@@ -91,6 +91,8 @@ def validate(spec):
         errs.append(f"Musik {spec['musik']}, erlaubt: beat, spannung, leicht, drop, dunkel, warm")
     if spec.get("uebergang") and spec["uebergang"] not in learn.CARTOON_TRANSITIONS:
         errs.append(f"Übergang {spec['uebergang']}, erlaubt: {', '.join(learn.CARTOON_TRANSITIONS)}")
+    if spec.get("rhythmus") and spec["rhythmus"] not in learn.RHYTHMS:
+        errs.append(f"Rhythmus {spec['rhythmus']}, erlaubt: {', '.join(learn.RHYTHMS)}")
     if spec.get("halten") and spec["halten"] not in learn.HOLDS:
         errs.append(f"Dranbleiben {spec['halten']}, erlaubt: {', '.join(learn.HOLDS)}")
     if spec.get("welt") and spec["welt"] not in WORLDS:
@@ -183,6 +185,11 @@ def fast(spec):
     return spec.get("tempo") == "schnell" and not is_long(spec)
 
 
+def rising(spec):
+    """Schnitt-Rhythmus "steigernd": nur Shorts mit Tempo "normal" (schnell hat eigene Schnitte), nie lange Videos."""
+    return spec.get("rhythmus") == "steigernd" and not fast(spec) and not is_long(spec)
+
+
 STICKERS = {"neugierig": "🤯", "gruselig": "😱", "mysterioes": "🤔", "warm": "🥹"}   # Reaktions-Sticker je Stimmung
 
 
@@ -229,6 +236,9 @@ def plan(spec, timings, total, cta_at=None):
             # Vorbild-Taktiken (Test seit 25.11.2026): Übergang zwischen den Szenen und Dranbleib-Element
             "uebergang": spec.get("uebergang") if spec.get("uebergang") in learn.CARTOON_TRANSITIONS and not is_long(spec) else "whip",
             "halten": spec.get("halten") if spec.get("halten") in learn.HOLDS and not is_long(spec) else "ohne",
+            # Schnitt-Rhythmus "steigernd" (seit 06.12.2026, Editkin): Einstellungen werden bis zur Auflösung schneller und näher
+            "rhythmus": "steigernd" if rising(spec) else "gleich",
+            "rcuts": make_short.crescendo_cuts(timings, total) if rising(spec) else [],
             "frage": question(spec) if not is_long(spec) else None,
             "aufloesung": make_short.accent_time(timings) or (round(timings[-1][0], 3) if timings else None)}
 

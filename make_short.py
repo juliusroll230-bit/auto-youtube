@@ -225,6 +225,28 @@ def fast_cuts(timings, total, every=FAST_SHOT):
     return cuts
 
 
+# Schnitt-Rhythmus "steigernd" (seit 06.12.2026, Idee aus Editkin „rhythmic_crescendo“): die Abstände der Zwischenschnitte
+# schrumpfen bis zur Auflösung von RISE_SLOW auf RISE_FAST, davor RISE_PAUSE ohne Schnitt (Atempause), danach keiner mehr.
+RISE_SLOW, RISE_FAST, RISE_GROW, RISE_PAUSE = 3.0, 1.0, 1.3, 0.7
+
+
+def crescendo_cuts(timings, total, slow=RISE_SLOW, fast=RISE_FAST, grow=RISE_GROW, pause=RISE_PAUSE):
+    """Zwischenschnitte für den Rhythmus "steigernd": von der Auflösung rückwärts, erst kurze, dann immer längere Abstände.
+    Nie in den ersten 1,2 s (der Einstieg bleibt weit), nie knapp an einem Satzanfang (der bringt selbst einen Schnitt).
+    Ohne Auflösung (kurze Videos) gibt es keine."""
+    accent = accent_time(timings)
+    if accent is None or not timings:
+        return []
+    starts = [round(s, 3) for s, _ in timings]
+    cuts, t, gap = [], accent - pause, fast
+    while t > timings[0][0] + 1.2:
+        if all(abs(t - s) >= 0.45 for s in starts):
+            cuts.append(round(t, 3))
+        t -= gap
+        gap = min(slow, gap * grow)
+    return sorted(cuts)
+
+
 BADGE_SHOW = 2.6   # Abo-Knopf ohne Satz: so viele Sekunden vor Schluss erscheint er (während des letzten Satzes)
 
 

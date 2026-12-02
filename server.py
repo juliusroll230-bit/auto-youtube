@@ -245,10 +245,11 @@ def render_short(spec):
                     look["stimme"] = cartoon.FAST_VOICE   # schnell geschnitten, aber klar gesprochen (Julius, 21.11.2026)
                 # Vorbild-Taktiken (Test seit 25.11.2026): Musik-Stil, Übergang, Dranbleiben (Frage oben / Balken), gelernt
                 ex = store.next_extras(spec)
-                for k in ("musik", "uebergang", "halten"):
-                    look[k] = spec.get(k) or ex[k]
+                for k in ("musik", "uebergang", "halten", "rhythmus"):
+                    look[k] = spec.get(k) or ex.get(k)
                 if look["tempo"] == "schnell":
                     look["uebergang"] = None   # schnell hat eigene harte Schnitte, der Übergang zählt dort nicht
+                    look["rhythmus"] = None    # ... und eigene Zwischenschnitte, der Rhythmus zählt dort nicht
             if learn.abo_ok(spec):  # Test Abo-Aufruf am Ende (gesprochen / nur eingeblendet / ohne)
                 mode, line = store.next_abo(spec)
                 if spec.get("abo") in learn.ABO_MODES:   # zum Ausprobieren fest im Skript
