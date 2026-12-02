@@ -156,6 +156,24 @@ def template_tips(spec, recent):
     return []
 
 
+# Bildwechsel (seit 02.12.2026, aus Julius' Paket „awesome-claude-video-skills“ → tiktok-video-skills „short-form-video“:
+# alle 3 bis 5 s ein neuer Reiz, sonst wischen Leute weiter). Ein Satz mit mehr als STILL_WORDS Wörtern steht ca. 6 s
+# auf derselben Szene. Nur ein Tipp, zählt nicht zur Viral-Note (sonst verschieben sich die gelernten Noten alter Videos).
+STILL_WORDS = 18
+
+
+def still_tips(spec):
+    """Tipp, wenn ein Satz so lang ist, dass das Bild zu lange gleich bleibt (nur Shorts)."""
+    if str(spec.get("laenge", "")).lower() == "lang":
+        return []
+    long_ones = [(i + 1, len(t.split())) for i, t in enumerate(_texts(spec)) if len(t.split()) > STILL_WORDS]
+    if not long_ones:
+        return []
+    i, n = long_ones[0]
+    return [f"Satz {i} hat {n} Wörter (ca. {round(n / 3)} s dieselbe Szene). In zwei Sätze mit eigener Szene teilen, "
+            "damit alle 3 bis 5 s etwas Neues kommt."]
+
+
 # --- Viral-Note (post-grader, auf Shorts umgebaut) -----------------------------------------------
 EMOTION = re.compile(r"\b(angst|gruse\w*|gänsehaut|schreck\w*|schreit|weint|tränen|lacht|lächel\w*|herz\w*|stolz|wütend"
                      r"|staun\w*|ekel\w*|schmerz\w*|weh\b|tut weh|panik|zitter\w*|allein\w*|einsam\w*|vermiss\w*|liebe\w*"

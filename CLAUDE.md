@@ -371,6 +371,26 @@ danach „Was passiert, wenn du tagelang nicht schläfst?“ (2.600). Darum baut
   meistgesehenen oben, Playlist auch als Abschnitt auf der Kanalseite. Ehrlich bleiben: kein „Teil 2“, keine Serien (siehe oben).
   Die Skripte ändern sich dafür nicht.
 
+### Schnitt-Rhythmus und Bildwechsel (seit 02.12.2026, Julius' Pakete „Editkin“, „awesome-claude-video-skills“, „codingshorts“)
+
+Aus **Editkin** (GPL-3.0, Video-Editor) nur zwei Schnitt-Ideen übernommen, kein Code: „rhythmic_crescendo“ (Einstellungen werden bis zum
+Höhepunkt kürzer, kurze Atempause, Höhepunkt stehen lassen) und „reveal_ladder“ (erst nah und Ausschnitt, auf der Auflösung weit).
+Aus **awesome-claude-video-skills** (nur eine Linkliste) die Regel aus „tiktok-video-skills/short-form-video“: alle 3 bis 5 s ein neuer Reiz.
+**codingshorts** sind .NET-Programmier-Beispiele, nichts für uns.
+
+- **Schnitt-Rhythmus** (`look.rhythmus`, `learn.RHYTHMS`, `learn.choose_rhythm`, `make_short.crescendo_cuts`, `cartoon/web/main.js` riseCam):
+  „steigernd“ setzt bei Cartoon-Shorts mit Tempo „normal“ Zwischenschnitte, erst ca. alle 3 s, zuletzt ca. alle 1 s, immer näher dran,
+  0,7 s Atempause vor der Auflösung, ab der Auflösung weit und ruhig. Szenen mit Schrift (`text`, vergleich, liste …) zoomen kaum.
+  „gleich“ = wie bisher. Nicht bei Tempo „schnell“, nie bei langen Videos, Ton bleibt gleich.
+- **Startet erst am 06.12.2026** (`learn.RHYTHM_START`), damit die Auswertung am 05.12. (Beat gegen Phonk, Gewinner-Nachbau) sauber bleibt.
+  Davor ist `look.rhythmus` leer. Lernmerkmal „Schnitt-Rhythmus“ unter „Was am besten funktioniert“, nur neue Shorts zählen.
+  Zum Ausprobieren im Skript `"rhythmus": "steigernd"`. Ca. 20.12. ansehen: Liegt eine Seite nach mind. 5 Videos klar vorn, Julius sagen.
+- **Bildwechsel-Tipp** (`viral.still_tips`, in `hookcheck.py` mit „·“): Ein Satz mit mehr als 18 Wörtern steht ca. 6 s auf derselben Szene.
+  Für die tägliche Aufgabe: solche Sätze teilen, jeder Teil mit eigener Szene. Zählt nicht zur Viral-Note.
+- Nicht übernommen: Editkin als Programm (Desktop-Editor für echtes Filmmaterial, braucht Whisper/GPU, wir erzeugen Bilder selbst),
+  Stile anderer Kanäle (z. B. stickman-video-director, nur Werbung für Bezahl-Videomodelle), alles mit Bezahl-API, Laden fremder Videos.
+  Test: `tests/rhythmus_test.py`.
+
 ## Hook-Prüfliste und Humanizer (seit 14.11.2026)
 
 Aus dem Skill-Paket „claude-content-skills“ (virality + humanizer) übernommen.

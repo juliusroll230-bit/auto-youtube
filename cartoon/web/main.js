@@ -36,6 +36,26 @@ function fastCam(t) {
   const d = t - last, kick = last > 0 && d < .5 ? .09 * Math.exp(-d * 11) : 0;   // Stoß-Zoom direkt nach dem Schnitt
   return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: last > 0 && d < .07 ? .22 * (1 - d / .07) : 0 };
 }
+// Schnitt-Rhythmus "steigernd" (seit 06.12.2026, Idee aus Editkin): bis zur Auflösung kommen die Einstellungen immer
+// schneller (PLAN.rcuts) und immer näher dran (Stufenleiter), kurz davor eine ruhige Atempause, auf der Auflösung zurück
+// auf weit (man sieht alles) und ab da ruhig. Kleiner Stoß auf jedem Schnitt, kein Blitz, kein Ton (der Ton bleibt wie er ist).
+const RISE = PLAN.rhythmus === 'steigernd' && !FAST && !WIDE && (PLAN.rcuts || []).length > 0;
+const RCUTS = RISE ? PLAN.rcuts : [];
+const RISE_END = PLAN.aufloesung || DUR;
+const RISE_X = [-60, 45, -30, 70, -45, 30];
+function riseCam(t) {
+  if (t >= RISE_END) return { z: 1, x: 0, y: .47, r: 0, flash: 0 };
+  const sc = PLAN.scenes.filter(s => t >= s.start).pop(); const si = sc ? PLAN.scenes.indexOf(sc) : 0;
+  let j = -1, last = sc ? sc.start : 0;
+  RCUTS.forEach((c, k) => { if (c <= t && (!sc || c > sc.start)) { j = k; last = c; } });
+  const prog = clamp(last / RISE_END);
+  let f = j < 0 ? { z: 1 + .1 * prog, x: 0, y: .46, r: 0 }
+    : { z: 1.08 + .34 * prog, x: RISE_X[(j + si) % RISE_X.length] * (.5 + prog), y: .45 - .06 * prog, r: ((j + si) % 2 ? .015 : -.015) * prog };
+  if (sc && (TEXTY.has(sc.typ) || sc.text)) f = { z: j < 0 ? 1 : 1.05, x: 0, y: .47, r: 0 };   // Schrift nie abschneiden
+  const mx = (f.z - 1) * W * .45; f.x = Math.max(-mx, Math.min(mx, f.x));   // nie über den Bildrand hinaus schieben
+  const d = t - last, kick = j >= 0 && d < .45 ? .05 * Math.exp(-d * 11) : 0;
+  return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: 0 };
+}
 let CAM = { z: 1, x: 0, y: .47, r: 0, flash: 0 };
 const CHUNKS = (() => {
   const ch = []; let cur = null;
@@ -97,7 +117,7 @@ let ZOOM = 1;   // Stoß auf der Auflösung (PLAN.punch), sonst 1
 function blit(src, dx, blur) {
   const n = blur > 2 ? 7 : 1;
   out.save(); out.setTransform(ZOOM, 0, 0, ZOOM, W / 2 * (1 - ZOOM), H * .47 * (1 - ZOOM));
-  if (FAST) { out.translate(W / 2, H * .47); out.rotate(CAM.r); out.scale(CAM.z, CAM.z); out.translate(-(W / 2 + CAM.x), -H * CAM.y); }
+  if (FAST || RISE) { out.translate(W / 2, H * .47); out.rotate(CAM.r); out.scale(CAM.z, CAM.z); out.translate(-(W / 2 + CAM.x), -H * CAM.y); }
   for (let k = 0; k < n; k++) { const off = n > 1 ? (k / (n - 1) - .5) * blur : 0; out.globalAlpha = 1 / (k + 1); const x = dx + off; out.drawImage(src, x, 0); if (x > 0) out.drawImage(src, x - W, 0); if (x < 0) out.drawImage(src, x + W, 0); }
   out.restore();
 }
@@ -225,6 +245,7 @@ function renderFrame(f) {
     for (const h of PLAN.hits || []) { const d = t - h; if (d >= 0 && d < .5) ZOOM *= 1 + .05 * Math.exp(-d * 9) * (1 - Math.exp(-d * 60)); }
   }
   if (FAST) CAM = fastCam(t);
+  else if (RISE) CAM = riseCam(t);
   const ph = trPhase(t, i);
   ZOOM *= trZoom(ph);
   blit(buf, dx, blur);
