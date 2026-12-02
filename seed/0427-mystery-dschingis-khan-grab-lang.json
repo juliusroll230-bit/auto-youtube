@@ -1,0 +1,700 @@
+{
+  "slug": "mystery-dschingis-khan-grab-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#1a1a2e",
+    "#c9a66b"
+  ],
+  "accent": "#ffd166",
+  "title": "Dschingis Khan: Wo liegt sein Grab? 🏔️",
+  "description": "Der Herrscher der Mongolen starb 1227, und sein Grab wurde nie sicher gefunden. Wir erzählen, was Quellen sagen, was nur Sage ist und warum die Suche bis heute weitergeht. Quellen: Royal Society for Asian Affairs (Robin Ackroyd), Amicus Mongolia, UNESCO-Welterbeliste.\n\n#mystery #rätsel #geschichte #mongolei #dschingischan",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "geschichte",
+    "mongolei",
+    "dschingis khan"
+  ],
+  "figur": {
+    "farbe": "rot",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Khan | Wo liegt er",
+    "Das verbotene Gebiet"
+  ],
+  "frage": "Würdest du das Grab öffnen, wenn du es fändest?",
+  "segments": [
+    {
+      "text": "Im August 1227 stirbt der mächtigste Herrscher der Welt, und niemand darf sagen, wo er begraben wird.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🏔️"
+      }
+    },
+    {
+      "text": "Fast achthundert Jahre später hat ihn noch immer niemand gefunden. Es geht um das Grab von Dschingis Khan.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Wo liegt er?"
+      }
+    },
+    {
+      "text": "Heute erzählen wir, was wir sicher wissen, was nur Sage ist und warum die Suche bis heute nicht endet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔍",
+        "text": "Fakten gegen Sagen"
+      }
+    },
+    {
+      "text": "Wir reisen zum Tod des Khans, zu einem heiligen Berg, zu den wildesten Legenden und zuletzt zu den Suchtrupps unserer Zeit.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Der Plan"
+      }
+    },
+    {
+      "text": "Er gilt bis heute als einer der berühmtesten Herrscher der Geschichte, und gerade sein Ende ist ein Geheimnis geblieben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "📖",
+        "text": "Berühmt und geheim"
+      }
+    },
+    {
+      "text": "Er gilt bis heute als einer der berühmtesten Herrscher der Geschichte, und gerade sein Ende ist ein Geheimnis geblieben.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Dschingis Khan eint im frühen dreizehnten Jahrhundert die Stämme der Mongolen und baut das größte zusammenhängende Reich seiner Zeit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🐎"
+      }
+    },
+    {
+      "text": "Die Mongolen nennen ihn den Herrscher, der alle Völker unter einem Himmel vereinen will. Sein Reich wächst von Jahr zu Jahr.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1206",
+        "text": "Das Reich entsteht",
+        "objekt": "👑"
+      }
+    },
+    {
+      "text": "Doch im Jahr 1227 ist er auf einem Feldzug gegen das Reich der Westlichen Xia, im Norden des heutigen China.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⚔️",
+        "text": "Feldzug im Norden"
+      }
+    },
+    {
+      "text": "Im August stirbt er. Woran, weiß bis heute niemand sicher, denn die alten Quellen nennen nur Hinweise.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "🕯️"
+      }
+    },
+    {
+      "text": "Die Geheime Geschichte der Mongolen schreibt, sein Körper sei heiß gewesen. Das passt zu einem Fieber.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🌡️",
+        "text": "Ein heißer Körper"
+      }
+    },
+    {
+      "text": "Die Mongolen entscheiden sich, ihren Herrscher nicht in der Fremde zu lassen, und halten seinen Tod zunächst geheim, damit kein Aufruhr entsteht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🤫",
+        "text": "Der Tod bleibt geheim"
+      }
+    },
+    {
+      "text": "Ein Jahr zuvor stürzte er im Winter schwer vom Pferd. Ob das mit dem Tod zu tun hat, bleibt offen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Ehrlich gesagt gibt es hier nur Vermutungen, und jede Erzählung, die mehr behauptet, geht über die Quellen hinaus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Nach dem Tod beginnt das, was dieses Rätsel so groß macht: Der Khan soll heimlich in seine Heimat gebracht werden.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Die Mongolen glauben, dass ihre Ahnen in heiligen Orten weiterleben. Darum soll er nicht in der Fremde bleiben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🏞️",
+        "text": "Heimat ist heilig"
+      }
+    },
+    {
+      "text": "Die Reise führt etwa fünfzehnhundert Kilometer nach Norden, in die Berge der Region Chentii.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Zurück in die Berge"
+      }
+    },
+    {
+      "text": "Das ist eine Strecke von etwa 1500 Kilometern, ein Weg von vielen Wochen mit dem Trauerzug.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 1500,
+        "einheit": "km Heimweg",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Dort liegt ein Berg, der den Mongolen bis heute heilig ist. Er heißt Burchan Chaldun.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⛰️"
+      }
+    },
+    {
+      "text": "Schon in der Geheimen Geschichte wird erzählt, dass dieser Berg dem jungen Temüdschin das Leben rettete, als er vor Feinden floh.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "⛰️",
+        "text": "Der Berg rettete ihn"
+      }
+    },
+    {
+      "text": "Er schwor damals, dem Berg jeden Tag zu danken, und sagte, auch seine Nachkommen sollten das tun.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🙏",
+        "text": "Jeden Tag danken"
+      }
+    },
+    {
+      "text": "Der persische Geschichtsschreiber Raschid ad-Din hält Anfang des vierzehnten Jahrhunderts fest, dass der Khan hier begraben sein wollte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📜"
+      }
+    },
+    {
+      "text": "Er bestimmte außerdem, dass niemand an der Quelle der drei Flüsse Kerulen, Onon und Tuul siedeln darf, die in diesen Bergen entspringen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🏞️",
+        "text": "Drei Flüsse, ein"
+      }
+    },
+    {
+      "text": "Er zitiert ihn mit den Worten: Hier soll unser Begräbnisplatz und der unserer Nachkommen sein.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "📜",
+        "text": "Hier soll er liegen"
+      }
+    },
+    {
+      "text": "Dieser Satz ist einer der wichtigsten Hinweise, die wir haben, auch wenn er viele Jahrzehnte nach dem Tod geschrieben wurde.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🖋️",
+        "text": "Später aufgeschrieben"
+      }
+    },
+    {
+      "text": "Rund um den Berg legen die Mongolen ein riesiges Sperrgebiet an, das den Namen Ikh Khorig trägt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🚧"
+      }
+    },
+    {
+      "text": "Das heißt in etwa das Große Verbotene Gebiet. Wer dort jagen, siedeln oder bauen wollte, durfte das nicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🚫",
+        "text": "Das Verbotene Gebiet"
+      }
+    },
+    {
+      "text": "Bewacht wird es zuerst vom Stamm der Uriankhai, der keine Steuern zahlt und dafür Wache hält.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "💂",
+        "text": "Wächter ohne Steuern"
+      }
+    },
+    {
+      "text": "Das Sperrgebiet bleibt über Jahrhunderte unberührt, und noch im zwanzigsten Jahrhundert ist der Zutritt streng verboten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "🔒"
+      }
+    },
+    {
+      "text": "Hier spielt auch die Mongolische Steppe eine Rolle, denn sie ist weit, leer und kaum bewohnt, ein Ort, an dem sich Spuren schnell verlieren.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Zur Zeit der Sowjets durfte kaum jemand aus dem Westen dorthin. So blieb die Gegend fast ohne Forscher.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛂",
+        "text": "Fast niemand durfte"
+      }
+    },
+    {
+      "text": "Hier spielt auch die Mongolische Steppe eine Rolle, denn sie ist weit, leer und kaum bewohnt, ein Ort, an dem sich Spuren schnell verlieren.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🌾"
+      }
+    },
+    {
+      "text": "Und jetzt kommen die Sagen, die diesem Grab seinen Ruf geben. Sie klingen großartig, sind aber nicht belegt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Vier Geschichten über das Grab, die du oft liest.",
+      "szene": {
+        "typ": "liste",
+        "text": "Die Sagen",
+        "punkte": [
+          "Pferde über dem Grab",
+          "Fluss umgeleitet",
+          "Wächter getötet",
+          "Schatz im Grab"
+        ]
+      }
+    },
+    {
+      "text": "Zu denen, die dort mit ihm ruhen sollen, zählen vermutlich sein jüngster Sohn Tolui und dessen Söhne, unter ihnen Möngke und Kublai Khan.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "👨‍👩‍👦"
+      }
+    },
+    {
+      "text": "Die Sage erzählt, Tausende Pferde seien über den Begräbnisplatz getrieben worden, damit niemand die Stelle erkennt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Laut einer anderen Legende wurde ein Fluss umgeleitet, der Sarg im Flussbett versenkt und der Fluss zurückgeleitet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌊",
+        "text": "Ein Fluss als Versteck"
+      }
+    },
+    {
+      "text": "Und Marco Polo schrieb Jahrzehnte später, wer den Trauerzug sah, sei getötet worden, damit das Geheimnis hält.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "⚔️",
+        "text": "Marco Polos Bericht"
+      }
+    },
+    {
+      "text": "Hier lohnt ein ehrlicher Blick, denn Marco Polo war nie am Grab und gab nur weiter, was man ihm erzählte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🧭"
+      }
+    },
+    {
+      "text": "Auch die Zahl der Wächter spricht gegen die Mordsage. Ein Stamm, der Wache hält, wird nicht getötet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛡️",
+        "text": "Wächter blieben am"
+      }
+    },
+    {
+      "text": "Sage und Geschichte vermischen sich hier, deshalb prüfen Forscher jede Erzählung und fragen, wer sie wann aufgeschrieben hat.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Die Legende klingt dramatischer, die Quellen klingen ruhiger. Beides gehört zur Geschichte.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "📖",
+          "text": "Legende: dramatisch"
+        },
+        "rechts": {
+          "objekt": "📜",
+          "text": "Quellen: nüchtern"
+        }
+      }
+    },
+    {
+      "text": "Die mongolischen Chroniken des siebzehnten Jahrhunderts schreiben von einem ewigen großen Grab, und die Rede ist von seiner Heimkehr.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📜",
+        "text": "Das ewige Grab"
+      }
+    },
+    {
+      "text": "Ein Fehler wäre es auch, das Mausoleum in der Ordos-Region für das Grab zu halten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏛️"
+      }
+    },
+    {
+      "text": "Sage und Geschichte vermischen sich hier, deshalb prüfen Forscher jede Erzählung und fragen, wer sie wann aufgeschrieben hat.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔬",
+        "text": "Wer schrieb es auf"
+      }
+    },
+    {
+      "text": "Dort stehen Zelt-Schreine, die europäische Forscher im späten neunzehnten Jahrhundert entdeckten.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Heute gilt das als beeindruckende Gedenkstätte, aber nicht als echtes Grab. Der Körper liegt dort sehr wahrscheinlich nicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Warum sucht man dann überhaupt noch? Weil moderne Technik Dinge zeigt, die früher unsichtbar waren.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🛰️"
+      }
+    },
+    {
+      "text": "Seit den neunziger Jahren suchen Teams aus Japan, den USA und der Mongolei in der Region.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🌏",
+        "text": "Teams aus vielen"
+      }
+    },
+    {
+      "text": "Sie nutzen Satellitenbilder, Radar, das in den Boden schaut, und Drohnen, die das Gelände abfliegen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🛰️",
+        "text": "Radar und Drohnen"
+      }
+    },
+    {
+      "text": "Doch niemand hat bisher ein Grab bestätigt, und die Funde bleiben Hinweise ohne Beweis.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "❔"
+      }
+    },
+    {
+      "text": "Im dreizehnten Jahrhundert wurden hohe Herrscher der Mongolen gern auf Bergen begraben, in verbotenen Zonen, nah am Himmel.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "⛰️",
+        "text": "Begraben nah am Himmel"
+      }
+    },
+    {
+      "text": "Einer Reiseseite zufolge fand ein internationales Projekt im Jahr 2020 mit Fernerkundung mehrere hundert mögliche Grabhügel in Chentii.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "⛰️",
+        "text": "Viele Hügel gefunden"
+      }
+    },
+    {
+      "text": "Möglich ist das, aber auch das ist kein Beweis, denn ein Hügel allein zeigt nicht, wer darunter liegt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔍"
+      }
+    },
+    {
+      "text": "Der Autor Robin Ackroyd ritt Hunderte Kilometer durch die Berge und hält den Gipfel von Burchan Chaldun für den wahrscheinlichsten Ort.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🐎",
+        "text": "Hunderte Kilometer"
+      }
+    },
+    {
+      "text": "Dort liegt ein langer Hügel, über dreihundert Meter lang und mehr als zwanzig Meter hoch, der von Menschen angelegt scheint.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⛰️",
+        "text": "Ein Hügel auf dem"
+      }
+    },
+    {
+      "text": "Jede neue Methode weckt Hoffnung, doch bis jetzt blieb der Berg stumm und hielt sein Geheimnis fest.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤐"
+      }
+    },
+    {
+      "text": "Das ist seine Ansicht, kein Beweis, aber es zeigt, wie ernsthaft Forscher dem Rätsel nachgehen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Im Jahr 2015 wird der Berg samt seiner heiligen Landschaft zum Welterbe erklärt.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "2015",
+        "text": "UNESCO-Welterbe",
+        "objekt": "🏛️"
+      }
+    },
+    {
+      "text": "Eine Gruppe von Forschern aus Burjatien errichtete 1998 an einem Pass einen heiligen Steinhaufen und ordnete Berge nach dem Khan.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🪨"
+      }
+    },
+    {
+      "text": "Die Mongolei nennt ihn in ihrem Antrag den wahrscheinlichen Begräbnisort des Khans, und genau das macht ihn heute geschützt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛡️",
+        "text": "Heute geschützt"
+      }
+    },
+    {
+      "text": "Jede neue Methode weckt Hoffnung, doch bis jetzt blieb der Berg stumm und hielt sein Geheimnis fest.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤐"
+      }
+    },
+    {
+      "text": "Und vielleicht ist das der eigentliche Grund, warum das Grab nie gefunden wurde: Viele Mongolen wollen es gar nicht stören.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Für sie ist der Berg heilig, und eine Grabung wäre ein Bruch mit dem Glauben ihrer Vorfahren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Auch dort gibt es eine fünfzehn Meter hohe Steinpyramide, doch niemand weiß, ob sie mit dem Grab zu tun hat.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Wissenschaft und Respekt stehen sich hier gegenüber, und beide Seiten haben gute Gründe.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Zwei gute Seiten"
+      }
+    },
+    {
+      "text": "Was bleibt am Ende? Ein Herrscher, der wollte, dass man ihn nicht findet, und bis heute Recht behält.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🌄"
+      }
+    },
+    {
+      "text": "Wir wissen, wo er wahrscheinlich liegt, aber nicht genau. Das ist ein Rätsel, das bleibt, weil man es so wollte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Wahrscheinlich, nicht"
+      }
+    },
+    {
+      "text": "Und es erinnert uns, dass nicht jedes Geheimnis ein Fehler der Geschichte ist. Manche sind Absicht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🔐",
+        "text": "Manche Rätsel sind"
+      }
+    },
+    {
+      "text": "So bleibt jede Spur eine Frage, und jede Frage führt zur nächsten Spur, und das macht das Suchen so schwer.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🔁"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Würdest du das Grab öffnen, wenn du es fändest? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    }
+  ]
+}

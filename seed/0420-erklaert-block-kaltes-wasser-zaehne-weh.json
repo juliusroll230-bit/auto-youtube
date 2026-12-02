@@ -1,0 +1,108 @@
+{
+  "slug": "erklaert-block-kaltes-wasser-zaehne-weh",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum tut kaltes Wasser an den Zähnen weh? 🦷",
+  "description": "Erklärt in der Blockwelt: Warum ein Schluck Eiswasser manchmal wie ein Blitz im Zahn zieht.\n\n#wissen #körper #zähne #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "zähne",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Zähne | Eisblitz",
+    "Kalt zieht durch"
+  ],
+  "segments": [
+    {
+      "text": "Du trinkst *Eiswasser*, und dein Zahn schreit auf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🦷"
+      }
+    },
+    {
+      "text": "Doch unter dem harten Schmelz liegt weicheres Zahnbein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🦷",
+        "text": "Zahnbein darunter"
+      }
+    },
+    {
+      "text": "Darin stecken winzige Kanäle bis zum Nerv.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🧵",
+        "text": "Kanäle zum Nerv"
+      }
+    },
+    {
+      "text": "Kälte lässt die Flüssigkeit darin *schnell* wandern.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "zittert"
+        }
+      }
+    },
+    {
+      "text": "Mit Schmelz ist alles dicht, ohne liegt es frei.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🛡️",
+          "text": "Schmelz: dicht"
+        },
+        "rechts": {
+          "objekt": "⚡",
+          "text": "Frei: Blitz"
+        }
+      }
+    },
+    {
+      "text": "Der Nerv meldet sofort *Schmerz*, obwohl nichts kaputt ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Und beim nächsten Eiswasser denk noch mal daran:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧊",
+        "text": "Denk noch mal daran"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Bei welchem Getränk zieht es dir im Zahn?",
+  "nachbau": "erklaert-block-warum-schnupfen-nichts-schmeckt"
+}
