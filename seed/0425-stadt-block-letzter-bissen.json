@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-letzter-bissen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt isst niemand den letzten Bissen 🍽️",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt auf jedem Teller ein Bissen übrig, und ich hatte Hunger.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Letzter Bissen | nie",
+    "Er gehört jemandem"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt isst niemand den *letzten* Bissen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🍽️"
+      }
+    },
+    {
+      "text": "Alle schieben ihn ganz an den Tellerrand.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "text": "Der Bissen bleibt"
+      }
+    },
+    {
+      "text": "Wer ihn aß, hatte nie wieder genug.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚫",
+        "text": "Nie wieder satt"
+      }
+    },
+    {
+      "text": "Doch ich war hungrig und aß den Rest auf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "😋"
+      }
+    },
+    {
+      "text": "Der Teller war leer, doch es raschelte unter dem Tisch.",
+      "szene": {
+        "typ": "horror",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Etwas Dünnes zog sich an meinem Stuhl hoch.",
+      "szene": {
+        "typ": "monster",
+        "ort": "haus",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Der Bissen ist *seine* Portion, und er nimmt sie sich zurück.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🍽️",
+        "text": "Immer etwas liegen"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du den letzten Bissen essen?"
+}

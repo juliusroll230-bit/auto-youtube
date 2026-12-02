@@ -1,0 +1,122 @@
+{
+  "slug": "geschichte-block-hund-wartet-schultor",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Der Hund, der mittags am Schultor wartet 🐕",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Ein Hund sitzt jeden Mittag am Schultor, und niemand weiß, auf wen er wartet.\n\n#geschichte #erzählung #schule #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "schule",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Hund | wartet am Tor",
+    "Auf wen wartet er"
+  ],
+  "segments": [
+    {
+      "text": "Jeden Mittag sitzt ein *Hund* am Schultor und wartet.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐕"
+      }
+    },
+    {
+      "text": "Er gehört niemandem aus unserer Klasse.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🏫",
+        "text": "Keiner kennt ihn"
+      }
+    },
+    {
+      "text": "Wir füttern ihn heimlich, doch er schaut nie auf die Wurst.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Er starrt immer zum grauen Haus gegenüber.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏠"
+      }
+    },
+    {
+      "text": "Doch eines Tages folge ich seinem Blick nach oben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "👀",
+        "text": "Sein Blick nach oben"
+      }
+    },
+    {
+      "text": "Im Fenster steht ein alter Mann und winkt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "schule",
+        "objekt": "🪟",
+        "text": "Ein alter Mann winkt"
+      }
+    },
+    {
+      "text": "Es ist Herr Behr, früher Hausmeister, jetzt im Heim.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 3,
+        "gefuehl": "traurig",
+        "aktion": "winkt",
+        "text": "Herr Behr, früher hier"
+      }
+    },
+    {
+      "text": "Der Hund wartet nicht auf ihn, er *besucht* ihn jeden Tag.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seitdem winken wir alle mit hoch.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "👋",
+        "text": "Wir winken hoch"
+      }
+    }
+  ],
+  "frage": "Für wen würdest du jeden Tag den gleichen Weg gehen?"
+}

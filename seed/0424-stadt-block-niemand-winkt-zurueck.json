@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-niemand-winkt-zurueck",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt winkt man nie zurück 👋",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt winkt niemand zurück, und ich war neu und wusste nicht warum.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Zurückwinken | nie",
+    "Wer winkt, ruft dich"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt winkt man *nie* zurück.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "👋"
+      }
+    },
+    {
+      "text": "Alle schauen weg, wenn jemand ihnen winkt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "schlurft",
+        "text": "Alle schauen weg"
+      }
+    },
+    {
+      "text": "Wer zurückwinkte, ging mit und kam nie wieder.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚫",
+        "text": "Mitgegangen"
+      }
+    },
+    {
+      "text": "Doch ich war neu und winkte lächelnd zurück.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "😊"
+      }
+    },
+    {
+      "text": "Die Gestalt am Ende der Straße kam näher.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Sie winkte weiter, ohne ein Gesicht.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Ein Winken ist eine *Einladung*, und du hast sie angenommen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "👋",
+        "text": "Nie zurückwinken"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du dem Winker zurückwinken?"
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "erklaert-aktuell-block-maennergrippe",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Gibt es die Männergrippe wirklich? 🤧",
+  "description": "Aktuell in der Blockwelt: Neue Berichte über Studien (Meldungen der Apotheken Umschau und der Frankfurter Rundschau, Dezember 2026) fragen, ob Männer bei Virusinfekten wirklich schwerer erkranken. Unter Forschenden ist das umstritten.\n\n#wissen #aktuell #gesundheit #grippe #shorts",
+  "tags": [
+    "wissen",
+    "aktuell",
+    "gesundheit",
+    "grippe",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Männergrippe | echt?",
+    "Mythos oder Immunsystem"
+  ],
+  "segments": [
+    {
+      "text": "Hattest du schon mal *Männergrippe*? Gibt es sie überhaupt?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🤧",
+        "chat": "Spieler: ich sterbe an Schnupfen"
+      }
+    },
+    {
+      "text": "Dieser Streit steht jetzt wieder in den Nachrichten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📰",
+        "text": "Wieder in den News"
+      }
+    },
+    {
+      "text": "Eine Studie aus Hongkong zählte Klinikfälle bei Grippe.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🏥",
+        "text": "Klinikfälle gezählt"
+      }
+    },
+    {
+      "text": "Doch andere Forschende sagen: Männer sind nicht empfindlicher.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Eine Seite sieht Unterschiede, die andere nicht.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "⚖️",
+          "text": "Immunsystem anders"
+        },
+        "rechts": {
+          "objekt": "🤷",
+          "text": "Alles Mythos"
+        }
+      }
+    },
+    {
+      "text": "Hormone könnten die Abwehr in beiden Körpern *verschieden* steuern.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "buero",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "text": "Hormone mischen mit"
+      }
+    },
+    {
+      "text": "Fest steht nur: Das Thema ist noch nicht *geklärt*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Wer krank ist, gehört ins Bett, ob Mann oder Frau.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🛏️",
+        "text": "Ausruhen hilft allen"
+      }
+    }
+  ],
+  "aktuell": true,
+  "frage": "Wer ist bei euch zu Hause am wehleidigsten?"
+}
