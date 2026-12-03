@@ -1,0 +1,118 @@
+{
+  "slug": "erklaert-aktuell-block-geminiden-sternschnuppen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Siehst du bald 150 Sternschnuppen pro Stunde? 🌠",
+  "description": "Aktuell in der Blockwelt: In der Nacht zum 14. Dezember erreichen die Geminiden ihr Maximum, laut NASA und Starwalk sind bis zu 150 Sternschnuppen pro Stunde möglich.\n\n#wissen #aktuell #weltraum #sternschnuppen #shorts",
+  "tags": [
+    "wissen",
+    "aktuell",
+    "weltraum",
+    "sternschnuppen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Geminiden | 150 pro Stunde",
+    "Nacht zum 14. Dezember"
+  ],
+  "segments": [
+    {
+      "text": "Siehst du nächste Woche bis zu *150* Sternschnuppen pro Stunde?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌠"
+      }
+    },
+    {
+      "text": "Die Geminiden erreichen am 14. Dezember ihr Maximum.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "📅",
+        "text": "Maximum: 14. Dezember"
+      }
+    },
+    {
+      "text": "Sie stammen von der Staubspur eines Asteroiden.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "☄️",
+        "text": "Spur von Phaethon"
+      }
+    },
+    {
+      "text": "Doch die Körnchen sind oft winzig wie *Sand*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Ein Fernglas verengt deinen Blick, die Augen sehen mehr.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🔭",
+          "text": "Fernglas: enger Blick"
+        },
+        "rechts": {
+          "objekt": "👀",
+          "text": "Augen: ganzer Himmel"
+        }
+      }
+    },
+    {
+      "text": "Geh nach Mitternacht raus, die Mondsichel stört kaum.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Nach Mitternacht"
+      }
+    },
+    {
+      "text": "Du brauchst nur *Geduld*, keine Technik.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Zieh dich warm an und wünsch dir was.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧣",
+        "text": "Warm anziehen"
+      }
+    }
+  ],
+  "aktuell": true,
+  "frage": "Hast du schon mal eine Sternschnuppe gesehen?"
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-niemand-oeffnet-zweites-klingeln",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt öffnet niemand beim zweiten Klingeln 🔔",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt öffnet niemand die Tür, wenn es zum zweiten Mal klingelt, und ich war neu.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Zweites Klingeln | nie",
+    "Es kommt von innen"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt öffnet niemand beim *zweiten* Klingeln.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Alle bleiben still sitzen, bis es aufhört.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "versteckt",
+        "text": "Alle bleiben still"
+      }
+    },
+    {
+      "text": "Wer öffnete, hörte nie mehr auf zu warten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🚪",
+        "text": "Tür blieb offen"
+      }
+    },
+    {
+      "text": "Doch ich war neu und machte die Tür auf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🚪"
+      }
+    },
+    {
+      "text": "Draußen war niemand, nur ein nasser Fußabdruck.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Hinter mir klingelte es im Flur.",
+      "szene": {
+        "typ": "monster",
+        "ort": "haus",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Das zweite Klingeln kommt von *innen*, und es will hinaus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🔔",
+        "text": "Nie beim zweiten"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du beim zweiten Klingeln öffnen?"
+}

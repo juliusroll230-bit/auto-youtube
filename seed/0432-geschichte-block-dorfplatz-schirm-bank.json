@@ -1,0 +1,113 @@
+{
+  "slug": "geschichte-block-dorfplatz-schirm-bank",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Der Schirm an der Bank am Dorfplatz ☂️",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Am Dorfplatz hängt bei Regen immer ein Schirm an der Bank, und niemand weiß, wer ihn aufhängt.\n\n#geschichte #erzählung #dorf #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "dorf",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Schirm | für alle",
+    "Wer hängt ihn auf"
+  ],
+  "segments": [
+    {
+      "text": "Niemand weiß, wer den *Schirm* an die Bank hängt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "☂️"
+      }
+    },
+    {
+      "text": "Er gehört niemandem, und doch ist er immer trocken.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "☂️",
+        "text": "Immer ein Schirm"
+      }
+    },
+    {
+      "text": "Wir leihen ihn aus, und abends hängt er wieder da.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Wer hängt ihn jeden Morgen wieder auf?",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Eines Morgens sehe ich Frau Holm am Fenster gegenüber.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "dorf",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "text": "Frau Holm am Fenster"
+      }
+    },
+    {
+      "text": "Sie trocknet ihn und hängt ihn mit zittrigen Händen auf.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "dorf",
+        "objekt": "🧺",
+        "text": "Mit zittrigen Händen"
+      }
+    },
+    {
+      "text": "Sie kann kaum laufen, doch *niemand* soll nass werden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seitdem bringe ich ihn immer persönlich zurück.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "☂️",
+        "text": "Persönlich zurück"
+      }
+    }
+  ],
+  "frage": "Wem hast du schon mal einen Schirm geliehen?"
+}
