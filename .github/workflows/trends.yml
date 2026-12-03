@@ -1,0 +1,44 @@
+name: Trend-Radar
+
+# Jede Woche bis zu 1.000 Kanäle in unseren Nischen ansehen (trends.py):
+# neue Kanäle über die offizielle YouTube-Suche finden (nur mit Secret YT_API_KEY),
+# alle per RSS lesen und docs/trends.json für die tägliche Skript-Aufgabe schreiben.
+on:
+  schedule:
+    - cron: "41 2 * * 0"     # sonntags ca. 3:41 Uhr deutscher Zeit
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "trends.py"
+      - "tools/trends_feed.py"
+      - ".github/workflows/trends.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: homepage
+  cancel-in-progress: false
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kanäle finden und lesen
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python tools/trends_feed.py
+      - name: Ergebnis auf main speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/trends.json docs/kanalpool.json
+          if git diff --cached --quiet; then echo "Nichts Neues"; exit 0; fi
+          git commit -m "Trend-Radar: Wochenauswertung"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
