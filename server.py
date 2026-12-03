@@ -2431,6 +2431,8 @@ class Handler(BaseHTTPRequestHandler):
                 changes["privacy"] = data["privacy"]
             if isinstance(data.get("firma_on"), bool):
                 changes["firma_on"] = data["firma_on"]  # Firmen-Spiel an/aus (Daten und Code bleiben)
+            if isinstance(data.get("horror_on"), bool):
+                changes["horror_on"] = data["horror_on"]  # Horror-Skripte senden oder liegen lassen (seit 03.12. aus)
             store.save_config(**changes)
             return self.send(200, {"ok": True})
         if p == "/api/connect":

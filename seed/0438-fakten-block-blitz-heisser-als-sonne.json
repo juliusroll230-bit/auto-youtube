@@ -1,0 +1,121 @@
+{
+  "slug": "fakten-block-blitz-heisser-als-sonne",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Fakten",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Ein Blitz ist heißer als die Sonne ⚡",
+  "description": "Fakten in der Blockwelt: Ein Blitz wird rund fünfmal heißer als die Oberfläche der Sonne. Was das mit dem Donner zu tun hat und wie du die Entfernung zählst.\n\n#fakten #wissen #blitz #gewitter #shorts",
+  "tags": [
+    "fakten",
+    "wissen",
+    "blitz",
+    "gewitter",
+    "donner",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Zählst du beim Gewitter die Sekunden?",
+  "thumb_text": [
+    "Blitz | 27.000 Grad",
+    "Darum knallt es"
+  ],
+  "segments": [
+    {
+      "text": "Fünf Mal heißer als die *Sonne*: So heiß wird ein Blitz!",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⚡",
+        "wetter": "blitz"
+      }
+    },
+    {
+      "text": "Gemeint ist die Oberfläche der Sonne, rund 5.500 Grad.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☀️",
+        "text": "5.500 °C"
+      }
+    },
+    {
+      "text": "Die Luft im Blitzkanal wird bis zu 27.000 Grad heiß.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⚡",
+        "text": "27.000 °C",
+        "wetter": "blitz"
+      }
+    },
+    {
+      "text": "Aber dann kommt der Teil, bei dem du vor Schreck zusammenzuckst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "haende",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Die heiße Luft dehnt sich so schnell aus, dass es *knallt*: der Donner.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "dorf",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "💥"
+      }
+    },
+    {
+      "text": "Licht ist viel schneller als Schall, darum kommt der Donner später.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "denkt"
+        }
+      }
+    },
+    {
+      "text": "Drei Sekunden zwischen Blitz und Donner sind etwa ein *Kilometer*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "3 s = 1 km",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Zähl beim nächsten Gewitter einfach mit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "☝️"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.weather.gov/safety/lightning-science-thunder",
+    "https://www.nbcmiami.com/weather/lightning-is-hotter-than-the-sun-but-by-how-much/3857581/"
+  ]
+}

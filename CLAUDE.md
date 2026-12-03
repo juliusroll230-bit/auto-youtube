@@ -14,6 +14,21 @@ Grund: Die Shorts hängen bei ca. 3.000 Aufrufen, und Uploads ab dem 11. am Tag 
 Weniger, dafür stärkere Videos. Das ersetzt die 15-Skripte-Regel vom 25.11. **Wo weiter unten „von 15“ steht, gilt die Zahl hier.**
 Ca. 10.12. mit Julius vergleichen: Ø Aufrufe je Short vorher (15 am Tag) gegen nachher (8 am Tag).
 
+### Kein Horror mehr (seit 03.12.2026, Julius: „bringt nichts, einfach Erklärvideos oder Fakten, aber kein Horror“)
+
+Julius will außerdem Abwechslung und lustige Trends („nicht immer das Gleiche, auch mal Trends wie Huss Huss Huss“).
+**Gilt vor allem, was weiter unten über Horror, Blockwelt-Horror, Gruseliges oder Mystery-Plätze steht.**
+
+- **Keine Horror-Skripte mehr schreiben:** kein `"niche": "Horror"`, keine `"stimmung": "gruselig"`, keine Szenen `horror` oder `monster`,
+  keine Augen im Dunkeln, keine Leute, die verschwinden. Der Horror-Platz der Tabelle wird ein **Trend-Witz**, der Mystery-Platz ein **Fakten-Short**.
+- **Die App lässt alte Horror-Skripte liegen** (`store.paused`, Schalter `horror_on`, Standard aus, Kanäle > Erweitert > Zeitplan):
+  `planned_queue` und der Vorrat (`ready_items`) überspringen `"niche": "Horror"`, gerenderte Videos bleiben liegen. Test: `tests/horror_pause_test.py`.
+- **Fakten-Short** (`"niche": "Fakten"`, `"stimmung": "neugierig"`): eine Zahl, ein Rekord oder ein Irrtum, den jeder kennt,
+  erster Satz die krasse Zahl oder Behauptung (nicht als Frage, die haben die Erklärvideos), 2 bis 3 überraschende, **geprüfte** Fakten
+  zum selben Thema, Aha im vorletzten Satz. Zahlen nur mit Quelle (Web-Suche), sonst weglassen. Vorbild `seed/0438`.
+- **Trend-Witz** (`"niche": "Witz"`): lustige Formate aus Trends, eigene Witze mit unseren Figuren, siehe „In dieser Stadt …“ unten.
+  Der Trend-Radar (`docs/trends.json`, PR #126) liefert neue Formate; daraus nur das Format, nie Ton, Figuren oder Text übernehmen.
+
 ### Test „nur 3D“ (seit 28.11.2026 abends, Julius: „nur 3D-Blockvideos, nur zum Ausprobieren“)
 
 **Bis ca. 12.12.2026 sind alle 8 Skripte am Tag Blockwelt** (`"welt": "block"`, Beschreibung mit „Blockwelt“; `block_per_day` 8, `hours_v12`).
@@ -30,38 +45,37 @@ Jeden Tag genau **8 Cartoon-Skripte** in `seed/`:
 |---|---|---|---|
 | Körper/Alltag-Erklärvideos („Was passiert, wenn du …?“ / „Warum …?“, Du-Perspektive, inkl. Aktuell-Skript) | 2 | 1 | 3 |
 | Erzählte Geschichten (`"niche": "Erzählung"`, warm, siehe unten) | 1 | 1 | 2 |
-| Mystery | 1 | 0 | 1 |
-| Horror | 0 | 1 | 1 |
+| Fakten-Short (`"niche": "Fakten"`, seit 03.12. statt Mystery) | 1 | 0 | 1 |
+| Trend-Witz „In dieser Stadt …“ (`"niche": "Witz"`, seit 03.12. statt Horror) | 0 | 1 | 1 |
 | Vielfalt (Technik, Natur, Geschichte) | 1 | 0 | 1 |
 | **Summe** | **5** | **3** | **8** |
 
 Umrechnung der Regeln weiter unten auf 8 am Tag:
-- Loop-Ende: **3 der 8** (1 Erklärvideo 2D, 1 Mystery 2D, 1 Horror 3D).
+- Loop-Ende: **3 der 8** (1 Erklärvideo 2D, 1 Erklärvideo 3D, 1 Fakten-Short 2D).
 - Gewinner-Nachbau: **2** (1 der beiden Geschichten, 1 Erklärvideo). Vorbild-Ideen: **1**. Aktuell-Skript: 1 (zählt zu den Erklärvideos).
 - Nachbarthemen der Gewinner: 2 der 3 Erklärvideos. Hook-Art: **höchstens 3 von 8** gleich. Zwischen-Haken: ca. 4 der 8.
-- Erklärvideos dürfen mit einer Frage anfangen, Mystery, Horror und Vielfalt fangen anders an (Regel, Zahl, mitten in der Handlung).
+- Erklärvideos dürfen mit einer Frage anfangen, Fakten, Trend-Witz und Vielfalt fangen anders an (Zahl, „In dieser Stadt …“, mitten in der Handlung).
 - Liegen in `seed/` schon mehr als 16 Skripte, die noch nicht in `docs/videos.json` stehen, den Tag auslassen (sonst staut es sich).
 
 Seit 26.11.2026 laufen erzählte Geschichten täglich (der meistgesehene Short ist die Geschichte „Warum Mama mir zwei Brote einpackt“, 2.800 Aufrufe).
 
-### Test: Format „In dieser Stadt …“ als echte Gruselgeschichte (seit 28.11.2026, Julius: „nicht als Spiel, sondern dass man verschwindet oder was Schlimmes passiert, als wäre es in echt“)
+### Format „In dieser Stadt …“: seit 03.12.2026 lustig wie das Original (Trend „Huss Huss Huss“)
 
-Vorbild ist ein Trend-Reel mit Blockfiguren („In this town …“, ca. 2:20 min). Nur das **Format** übernommen,
-keine Figuren, Texte, Marken oder Spielnamen (kein „Roblox“ in Titel, Tags oder Text). Julius' Pakete `animate-roblox-characters`
-und `roblox-ai-skills` bauen Roblox-Spiele und passen nicht zu unserem Server; übernommen sind nur Bewegungs-Zeiten als
-Blockwelt-Aktionen `tanzt` und `schlaegt` (nur mit `"welt": "block"`).
+Vorbild ist das Trend-Meme „In this town …“ (Animation mit Blockfiguren vom 13.11.2026, daraus die Remixe „Huss Huss Huss“):
+eine Figur erzählt, was alle in der Stadt machen, und dass sie selbst etwas Alltägliches übertrieben ernst nimmt, mit lautem Schnaufen.
+Vom 28.11. bis 03.12. lief es bei uns als Gruselgeschichte (Vorbilder `seed/0389` bis `0391`, jetzt als Horror pausiert).
+Nur das **Format** übernommen: keine fremden Töne oder Remixe (Content ID), keine fremden Figuren (auch kein Patrick aus SpongeBob),
+keine Marken oder Spielnamen (kein „Roblox“ in Titel, Tags oder Text). `tanzt` und `schlaegt` gibt es nur mit `"welt": "block"`.
 
-- **Kein Spiel:** kein `"chat"`, kein „Server“, „Spieler“, „Level“, „Respawn“. Es ist eine echte Stadt, „ich“ ist ein Mensch,
-  Leute **verschwinden** oder es passiert etwas Schlimmes (gruselig, nichts Blutiges, keine echten Personen).
-- **Jeden Tag 2 Skripte** im Format, kein Extra: der Blockwelt-Horror-Platz (`"welt": "block"`, ohne Chat) und der Mystery-Platz
-  der Strichmännchen (2D, ohne `welt`; während des Tests „nur 3D“ oben auch mit `"welt": "block"`). Beide `"format": "stadt"`, `"niche": "Horror"`, `"stimmung": "gruselig"`.
-- Erster Satz beginnt mit **„In dieser Stadt …“** und nennt eine seltsame Regel (höchstens 12 Wörter). Dann: was mit Leuten passiert,
-  die sie brechen (verschwunden), „ich“ breche sie (neu in der Stadt), Zwischen-Haken („Aber dann …“), **Auflösung im vorletzten
-  Satz erklärt, warum es die Regel gibt**, letzter Satz mit bösem Nachklang.
-- 60 bis 85 Wörter (Loop 45 bis 65). Feld `frage` wie immer. Jede Stadt-Regel nur einmal, vorher `seed/` nach „In dieser Stadt“ durchsuchen.
-- Vorbilder `seed/0389` (Tanzen, Block), `seed/0390` (nicht nach oben, Block, Loop), `seed/0391` (nachts kein Licht, 2D).
-- Lernmerkmal **„Format „In dieser Stadt““** (`learn.features` → `stadt`) vergleicht mit allen übrigen Shorts.
-  Liegt es ca. 10.12. bei mind. 5 Videos je Seite klar vorn, Julius vorschlagen, mehr davon zu machen.
+- **Jeden Tag 1 Skript** auf dem Trend-Witz-Platz: `"welt": "block"`, `"format": "stadt"`, `"niche": "Witz"`, `"stimmung": "neugierig"`.
+  Kein `"chat"`, kein „Server“, „Spieler“, „Level“. Nichts Gruseliges, niemand verschwindet, keine echten Personen, niemand wird ausgelacht.
+- Erster Satz beginnt mit **„In dieser Stadt …“** und sagt, was alle machen (höchstens 12 Wörter). Dann „Ich?“ und die übertriebene
+  Hingabe an etwas Kleines, dazu als eigener Satz **„Huss. Huss. Huss.“** (unsere Stimme, Szene mit `tanzt`, `rennt` oder `jubelt`).
+  Zwischen-Haken („Aber dann …“), im vorletzten Satz ein **echter, geprüfter Fakt** zum Thema als Pointe (so ist es auch ein Erklärvideo),
+  letzter Satz kurz und trocken. 45 bis 75 Wörter, 2 bis 4 `*Schlüsselwörter*`, Feld `frage`, Tag `husshusshuss` in `tags`.
+- Jedes Thema nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen), nie dieselbe Pointe. Vorbild `seed/0437`.
+- Lernmerkmal **„Format „In dieser Stadt““** (`learn.features` → `stadt`) und Video-Typ **„Trend-Witz“** (`learn.video_type`).
+  Liegt der Trend-Witz ca. 17.12. bei mind. 5 Videos klar vorn, Julius vorschlagen, mehr davon zu machen.
 
 ### Aktuell-Skript (seit 23.11.2026, Julius' Wunsch nach dem Video „20 NEW Faceless YouTube Niches“)
 
@@ -86,7 +100,7 @@ in freien Minuten (auch nachts) bis zu 6 Shorts vor (`ready/`, Vorrat) und lädt
 `"vorrang": true` im Skript schiebt es in der Warteschlange ganz nach vorn (nur für „heute noch rausbringen“,
 nicht in der täglichen Aufgabe benutzen).
 
-- **Blockwelt-Horror:** ausgedachte Gruselgeschichten aus einer Spielwelt (leerer Server, Spieler ohne
+- **Blockwelt-Horror (seit 03.12.2026 pausiert, siehe „Kein Horror mehr“):** ausgedachte Gruselgeschichten aus einer Spielwelt (leerer Server, Spieler ohne
   Namen, Chat-Nachrichten, Etage, die es nicht gibt …), `"chat"` in 2 bis 3 Szenen, Wendung am Ende.
   Vorbilder `seed/0199` bis `0201`.
 - **Blockwelt-Mystery:** das echte Rätsel mit Blockfiguren nachgespielt (Fakten bleiben echt, nichts

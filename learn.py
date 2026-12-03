@@ -421,6 +421,8 @@ def video_type(spec):
         return "Mystery"
     if niche == "horror":
         return "Horror"
+    if niche == "witz":   # Trend-Witz, z. B. „In dieser Stadt …“ lustig wie das Original-Meme (seit 03.12.2026)
+        return "Trend-Witz"
     if niche == "erzählung":   # nicht "Geschichte": so heißt die alte Nische für echte Geschichte (History)
         return "Erzählte Geschichte"   # ausgedachte Ich-Geschichte mit Wendung, warme Stimme (Test seit 16.11.2026)
     if spec.get("stil") == "cartoon":

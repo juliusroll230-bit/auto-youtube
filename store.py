@@ -74,6 +74,9 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "firma_hour": 20,
                   # 29.11.: Firmen-Spiel pausiert (Julius: Folgen bekamen 0 bis 8 Aufrufe). Schalter in Kanäle > Erweitert.
                   "firma_on": False,
+                  # 03.12.: Horror pausiert (Julius: „bringt nichts, lieber Erklärvideos oder Fakten“). Skripte mit
+                  # "niche": "Horror" bleiben in der Warteschlange liegen, auch schon gerenderte im Vorrat. Schalter in Kanäle > Erweitert.
+                  "horror_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
@@ -301,6 +304,12 @@ def add_scripts(files):
         st["known"] = sorted(known)
         write("state.json", st)
     return added
+
+
+def paused(spec, cfg=None):
+    """True, wenn das Skript gerade nicht gesendet wird: Horror ist seit 03.12.2026 pausiert (Schalter horror_on)."""
+    cfg = cfg if cfg is not None else config()
+    return isinstance(spec, dict) and str(spec.get("niche", "")).lower() == "horror" and not cfg.get("horror_on")
 
 
 def queue_files():
@@ -786,6 +795,8 @@ def ready_items():
                 except OSError:
                     pass
             continue
+        if paused(item.get("spec")):
+            continue   # bleibt im Vorrat liegen, kommt zurück, wenn der Schalter wieder an ist
         items.append({**item, "meta": meta})
     return items
 
@@ -859,7 +870,7 @@ def planned_queue(posted=None, ready_only=False, long=False, with_ready=True):
     posted = posted if posted is not None else posted_items()
     cfg = config()
     queue = [(f, load_spec(f)) for f in queue_files()]
-    queue = [q for q in queue if is_long(q[1]) == long]  # lange Videos haben eine eigene Warteschlange
+    queue = [q for q in queue if is_long(q[1]) == long and not paused(q[1], cfg)]  # lange Videos: eigene Warteschlange
     ready = [] if long else ready_items()
     ready_files = [r["file"] for r in ready]
     in_ready = [q for f in ready_files for q in queue if os.path.basename(q[0]) == f]
@@ -1116,6 +1127,7 @@ def dashboard(extra=None, working=None, repo=True):
         "slots_weekday": cfg["post_hours"], "slots_weekend": cfg.get("post_hours_weekend") or cfg["post_hours"],
         "privacy": cfg["privacy"],
         "firma_on": bool(cfg.get("firma_on")),
+        "horror_on": bool(cfg.get("horror_on")),
         "has_client": bool(cfg["client_id"] and cfg["client_secret"]),
         "has_stock": bool(cfg.get("stock_key")),
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
