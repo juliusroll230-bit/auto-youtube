@@ -279,6 +279,7 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
   - **5 der 8 Skripte sind Trend-Ideen** (kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
     ein Wort aus `steigend` oder die Art eines Videos aus `je_nische`/`top_videos` als Anstoß für ein **eigenes** Thema in unseren Nischen.
     Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“).
+    Trend-Ideen sind **nie Horror oder gruselig** (Julius 03.12.: kein Horror), auch wenn so ein Muster im Radar vorn liegt.
   - **3 der 8 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
   - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,
     auf 7 von 8 zu gehen; klar hinten, zurück auf 2 von 8.
