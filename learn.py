@@ -260,6 +260,8 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
+                 # Trend-Radar (seit 06.12.2026, trends.py): Skript nach einem Wochentrend aus bis zu 1.000 Kanälen gebaut
+                 "trend": "Trend-Idee (Radar)",
                  # contentskills (seit 28.11.2026, viral.py): aus dem Skript berechnet, gilt auch für alte Videos
                  "hook_art": "Hook-Art (erster Satz)", "viral_note": "Viral-Note", "drei_woerter": "3-Wörter-Test",
                  "abwechslung": "Szenen-Abwechslung",
@@ -490,6 +492,7 @@ def features(spec, look):
         "aufbau": look.get("aufbau") if spec.get("stil") == "cartoon" else None,
         "tempo": look.get("tempo") if spec.get("stil") == "cartoon" else None,
         "aktuell": ("aktuell" if spec.get("aktuell") else "zeitlos") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        "trend": ("Trend-Idee" if spec.get("trend") else "ohne") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "abo": look.get("abo") if abo_ok(spec) else None,   # nur neue Shorts haben den Wert, alte zählen nicht mit
         "abo_text": look.get("abo_text") if abo_ok(spec) and look.get("abo") in ("gesprochen", "eingeblendet") else None,
         # Vorbild-Taktiken (seit 25.11.2026): nur neue Shorts haben die Werte, alte zählen nicht mit

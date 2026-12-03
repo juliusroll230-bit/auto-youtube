@@ -261,6 +261,37 @@ lesen selbst Titel und Aufrufe ihrer neuesten Videos. Für die tägliche Skript-
   („Geh nachts nie zum Eiswagen“, „Du hast 60 Sekunden, um …“) an vertrauten Orten (Schule, Bus, Supermarkt);
   ab und zu ein Mitmach-Hook („Teste dich: …“) oder eine Wahl-Frage („Welche Tür würdest du nehmen?“).
 
+### Trend-Radar: jede Woche bis zu 1.000 Kanäle (seit 03.12.2026, Julius' Wunsch, wirkt ab 06.12.2026)
+
+Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das an, was gerade im Trend ist.“
+`trends.py` + `tools/trends_feed.py`, GitHub Action `.github/workflows/trends.yml` (sonntags nachts, höchstens 1× pro Woche):
+
+- **Kanäle finden:** offizielle YouTube-Suche (Data API v3) mit dem GitHub-Secret `YT_API_KEY`, 24 Suchbegriffe aus unseren Nischen
+  (`trends.QUERIES`, DE und EN, **kein Horror**, Julius 03.12.: lieber Erklärvideos und Fakten), Shorts der letzten 14 Tage nach Aufrufen, Kanäle ab 1.000 Abos. Pool `docs/kanalpool.json`,
+  höchstens 1.000, wächst pro Woche um einige hundert. Inaktiv (60 Tage kein Video) oder 3× Feed kaputt fliegt raus, bei vollem Pool
+  der schwächste. Die 14 Vorbilder bleiben immer. Ohne Schlüssel liest es nur die bekannten Kanäle.
+- **Lesen:** RSS jedes Kanals (kein Schlüssel, nichts heruntergeladen). **Auswerten:** Videos der letzten 7 Tage nach Aufrufen pro Tag
+  → `docs/trends.json`: `hinweise` (fertige Sätze), `muster` (Titel-Muster mit Faktor zum Schnitt), `woerter` und `steigend`
+  (Wörter in Titeln aus mind. 3 Kanälen, steigend gegen die Wochen davor), `titelbau` (Top 10 % gegen alle), `je_nische`, `top_videos`.
+- **Tägliche Skript-Aufgabe ab 06.12.2026** (`aktiv_ab`, davor nur Daten sammeln, Julius will bis zur Auswertung am 05.12. nichts Neues).
+  Julius 03.12.: „Pass die Skripte an die 1.000 Kanäle an.“ Darum steuert der Radar die Skripte stark:
+  - Vor dem Schreiben `docs/trends.json` lesen. **`hinweise` und `titelbau` gelten für alle 8 Skripte** (Titellänge, Frage, Emoji, Muster).
+  - **5 der 8 Skripte sind Trend-Ideen** (kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
+    ein Wort aus `steigend` oder die Art eines Videos aus `je_nische`/`top_videos` als Anstoß für ein **eigenes** Thema in unseren Nischen.
+    Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“).
+    **Abwechslung (Julius 03.12.: „nicht immer das Gleiche, auch mal Trends wie huss huss huss oder Patrick Patrick“):**
+    Die 5 Trend-Ideen nie alle nach demselben Muster. Steht in `memes` ein Meme-/Sound-Trend (Wiederholung oder Phrase aus mind. 3 Kanälen),
+    wird **höchstens 1 Trend-Idee am Tag** daraus: vorher per Web-Suche klären, was das Meme bedeutet und ob es harmlos ist, dann
+    das **Format** mit eigenem Text, eigener Stimme und eigenem Witz umsetzen (z. B. ein Erklärvideo oder Fakten-Short, das den Ruf
+    als Gag im Einstieg oder Loop nutzt). Nie den fremden Ton, Clip, Song oder eine echte Person übernehmen (Content ID, Rechte).
+    Trend-Ideen sind **nie Horror oder gruselig** (Julius 03.12.: kein Horror), auch wenn so ein Muster im Radar vorn liegt.
+  - **3 der 8 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
+  - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,
+    auf 7 von 8 zu gehen; klar hinten, zurück auf 2 von 8.
+  - Hat `trends.json` noch keine Muster mit genug Videos (z. B. ohne `YT_API_KEY`), wie bisher schreiben und nur `titelbau` beachten.
+- Wie bei den Vorbildern: nur Art und Muster lernen, nie Thema, Titel, Text, Bild oder Video 1:1 übernehmen, keine Marken, keine fremden Figuren,
+  Fakten selbst prüfen. Neue Suchbegriffe nur in `trends.QUERIES`. Test: `tests/trends_test.py`.
+
 ### Vorbild-Taktiken und besseres Lernsystem (seit 25.11.2026, Julius' Wunsch)
 
 Julius: „Taktiken der anderen Kanäle übernehmen, Musik und Stimme anpassen, coolere Übergänge, mehr was die Leute dranhält,
