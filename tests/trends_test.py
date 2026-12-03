@@ -109,3 +109,16 @@ def test_due_weekly():
     assert trends.due({})
     assert not trends.due({"updated": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).isoformat()})
     assert trends.due({"updated": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat()})
+
+
+def test_memes_repeated_and_shared():
+    assert "huss huss" in trends.memes_of("Huss Huss Huss 😂")
+    assert "patrick patrick" in trends.memes_of("Patrick Patrick when the teacher calls")
+    pool = fake_pool(4)
+    feeds = fake_feeds(pool)
+    for k, cid in enumerate(pool):
+        feeds[cid].append(vid(900 + k, "Huss Huss Huss in class 😂", 400000, 2))
+    res, _ = trends.analyze(pool, feeds, now=NOW)
+    m = res["memes"][0]
+    assert m["phrase"] == "huss huss" and m["wiederholung"] and m["kanaele"] == 4
+    assert any("huss huss" in h for h in trends.hints(res))

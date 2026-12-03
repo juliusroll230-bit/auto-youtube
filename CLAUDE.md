@@ -279,6 +279,11 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
   - **5 der 8 Skripte sind Trend-Ideen** (kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
     ein Wort aus `steigend` oder die Art eines Videos aus `je_nische`/`top_videos` als Anstoß für ein **eigenes** Thema in unseren Nischen.
     Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“).
+    **Abwechslung (Julius 03.12.: „nicht immer das Gleiche, auch mal Trends wie huss huss huss oder Patrick Patrick“):**
+    Die 5 Trend-Ideen nie alle nach demselben Muster. Steht in `memes` ein Meme-/Sound-Trend (Wiederholung oder Phrase aus mind. 3 Kanälen),
+    wird **höchstens 1 Trend-Idee am Tag** daraus: vorher per Web-Suche klären, was das Meme bedeutet und ob es harmlos ist, dann
+    das **Format** mit eigenem Text, eigener Stimme und eigenem Witz umsetzen (z. B. ein Erklärvideo oder Fakten-Short, das den Ruf
+    als Gag im Einstieg oder Loop nutzt). Nie den fremden Ton, Clip, Song oder eine echte Person übernehmen (Content ID, Rechte).
     Trend-Ideen sind **nie Horror oder gruselig** (Julius 03.12.: kein Horror), auch wenn so ein Muster im Radar vorn liegt.
   - **3 der 8 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
   - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,

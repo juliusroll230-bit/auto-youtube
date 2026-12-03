@@ -52,6 +52,7 @@ QUERIES = [
     ("Fakten", "de", "fakten über deinen körper"), ("Fakten", "de", "wissen in 30 sekunden"),
     ("Fakten", "en", "fun facts animated"), ("Fakten", "en", "science facts shorts"),
     ("Erzählung", "de", "storytime animiert"), ("Erzählung", "en", "storytime animation"),
+    ("Meme", "de", "trend meme erklärt"), ("Meme", "en", "meme trend animated"),
     ("Geschichte", "de", "geschichte erklärt"), ("Geschichte", "en", "history explained animated"),
 ]
 
@@ -95,6 +96,23 @@ def title_pattern(title):
         if rx.search(t):
             return name
     return "Aussage/Fakt"
+
+
+TOKEN = re.compile(r"[a-zäöüß0-9']+", re.I)
+
+
+def memes_of(title):
+    """Meme-Kandidaten: ein Wort, das im Titel mehrfach direkt hintereinander steht („huss huss huss“, „Patrick Patrick“),
+    und Zweier-Phrasen. Fremde Sounds nutzen wir nie, nur das Format mit eigener Stimme und eigenem Witz."""
+    toks = [t.lower().strip("'") for t in TOKEN.findall(vorbilder.clean_title(title).replace("’", "'"))]
+    out = set()
+    for i in range(1, len(toks)):
+        if toks[i] == toks[i - 1] and len(toks[i]) >= 2:
+            out.add(f"{toks[i]} {toks[i]}")
+        elif toks[i] not in STOP or toks[i - 1] not in STOP:
+            if len(toks[i]) >= 3 and len(toks[i - 1]) >= 3:
+                out.add(f"{toks[i - 1]} {toks[i]}")
+    return sorted(out)
 
 
 def words_of(title):
@@ -278,6 +296,24 @@ def analyze(pool, feeds, history=(), now=None):
                         "beispiel": vs[0]["title"]})
     woerter.sort(key=lambda x: (x["faktor"] or 0) * math.log(1 + x["kanaele"]), reverse=True)
 
+    # Meme-/Sound-Trends: Wiederholungen und Phrasen, die diese Woche in mind. 3 Kanälen auftauchen
+    by_phrase = {}
+    for v in week:
+        for ph in memes_of(v["title"]):
+            by_phrase.setdefault(ph, []).append(v)
+    past_ph = [h.get("phrasen", {}) for h in history][-4:]
+    memes = []
+    for ph, vs in by_phrase.items():
+        kan = len({v["cid"] for v in vs})
+        a, b = ph.split(" ", 1)
+        if kan < 3 and not (a == b and kan >= 2):
+            continue
+        before = statistics.mean([p.get(ph, 0) for p in past_ph]) if past_ph else 0
+        memes.append({"phrase": ph, "n": len(vs), "kanaele": kan, "wiederholung": a == b,
+                      "neu": len(vs) >= 2 * max(before, 1), "faktor": _ratio([_log(v["per_day"]) for v in vs], base),
+                      "beispiele": [v["title"] for v in _spread(vs, 3, 1)]})
+    memes.sort(key=lambda m: (m["wiederholung"], m["neu"], m["kanaele"], m["faktor"] or 0), reverse=True)
+
     top = week[:max(10, len(week) // 10)]
     titelbau = {"top": vorbilder.pattern([v["title"] for v in top]), "alle": vorbilder.pattern([v["title"] for v in week])}
 
@@ -292,9 +328,10 @@ def analyze(pool, feeds, history=(), now=None):
     je_nische = {k: [_slim(v) for v in _spread(vs, 5)] for k, vs in je_nische.items()}
     return {"videos": len(week), "kanaele_mit_videos": len({v["cid"] for v in week}),
             "top_videos": [_slim(v) for v in _spread(week, 25)], "je_nische": je_nische,
-            "muster": muster, "woerter": woerter[:30], "steigend": [w for w in woerter if w["steigt"]][:12],
+            "muster": muster, "woerter": woerter[:30], "steigend": [w for w in woerter if w["steigt"]][:12], "memes": memes[:12],
             "titelbau": titelbau, "vergleich": vergleich,
-            "_counts": {w: len(vs) for w, vs in by_word.items() if len(vs) >= 2}}, last_scan
+            "_counts": {w: len(vs) for w, vs in by_word.items() if len(vs) >= 2},
+            "_phrasen": {p: len(vs) for p, vs in by_phrase.items() if len(vs) >= 2}}, last_scan
 
 
 def _spread(vids, n, per_channel=2):
@@ -324,6 +361,10 @@ def hints(res):
     weak = [m for m in res.get("muster", []) if m["n"] >= 10 and (m["faktor"] or 9) <= 0.75]
     for m in weak[:1]:
         out.append(f"„{m['name']}“ läuft diese Woche schwach ({m['faktor']:.1f}×), seltener nehmen.")
+    memes = [m["phrase"] for m in res.get("memes", []) if m["neu"] or m["wiederholung"]][:4]
+    if memes:
+        out.append("Meme-/Sound-Trends dieser Woche: " + ", ".join(f"„{m}“" for m in memes)
+                   + ". Vorher nachschlagen, was es bedeutet; nur mit eigenem Text, eigener Stimme und eigenem Witz umsetzen.")
     rising = [w["wort"] for w in res.get("steigend", [])[:6]]
     if rising:
         out.append("Neu im Kommen (Wörter in Titeln): " + ", ".join(rising) + ". Nur als Anstoß für ein eigenes Thema.")
@@ -336,7 +377,7 @@ def hints(res):
             out.append(f"Top-Videos haben kürzere Titel ({top['words']:.0f} gegen {alle['words']:.0f} Wörter).")
         if top["emoji"] - alle["emoji"] >= 20:
             out.append(f"Top-Videos enden öfter mit Emoji ({top['emoji']} % gegen {alle['emoji']} %).")
-    return out[:6]
+    return out[:7]
 
 
 def due(old, now=None):
@@ -365,8 +406,10 @@ def run(pool, old=None, key=None, now=None, fetch=None, get=None):
         pool[cid]["fehler"] = 0 if vids is not None else pool[cid].get("fehler", 0) + 1
     removed = prune(pool, last_scan, now)
     counts = res.pop("_counts", {})
+    phrasen = res.pop("_phrasen", {})
     verlauf = (old.get("verlauf", []) + [{"woche": now.strftime("%G-W%V"), "videos": res.get("videos", 0),
-                                          "woerter": dict(sorted(counts.items(), key=lambda kv: -kv[1])[:300])}])
+                                          "woerter": dict(sorted(counts.items(), key=lambda kv: -kv[1])[:300]),
+                                          "phrasen": dict(sorted(phrasen.items(), key=lambda kv: -kv[1])[:200])}])
     trends = {"updated": now.isoformat(timespec="minutes"), "woche": now.strftime("%G-W%V"), "aktiv_ab": AKTIV_AB,
               "kanaele": {"pool": len(pool), "gelesen": sum(1 for v in feeds.values() if v is not None),
                           "neu_gefunden": new, "entfernt": removed, "suche": bool(key), "ziel": MAX_POOL},
