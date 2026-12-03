@@ -267,7 +267,7 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
 `trends.py` + `tools/trends_feed.py`, GitHub Action `.github/workflows/trends.yml` (sonntags nachts, höchstens 1× pro Woche):
 
 - **Kanäle finden:** offizielle YouTube-Suche (Data API v3) mit dem GitHub-Secret `YT_API_KEY`, 24 Suchbegriffe aus unseren Nischen
-  (`trends.QUERIES`, DE und EN), Shorts der letzten 14 Tage nach Aufrufen, Kanäle ab 1.000 Abos. Pool `docs/kanalpool.json`,
+  (`trends.QUERIES`, DE und EN, **kein Horror**, Julius 03.12.: lieber Erklärvideos und Fakten), Shorts der letzten 14 Tage nach Aufrufen, Kanäle ab 1.000 Abos. Pool `docs/kanalpool.json`,
   höchstens 1.000, wächst pro Woche um einige hundert. Inaktiv (60 Tage kein Video) oder 3× Feed kaputt fliegt raus, bei vollem Pool
   der schwächste. Die 14 Vorbilder bleiben immer. Ohne Schlüssel liest es nur die bekannten Kanäle.
 - **Lesen:** RSS jedes Kanals (kein Schlüssel, nichts heruntergeladen). **Auswerten:** Videos der letzten 7 Tage nach Aufrufen pro Tag

@@ -47,9 +47,10 @@ QUERIES = [
     ("Erklärvideo", "en", "why does your body"), ("Erklärvideo", "en", "what if science"),
     ("Erklärvideo", "en", "facts you didn't know animated"), ("Erklärvideo", "en", "stickman explained"),
     ("Mystery", "de", "ungelöstes rätsel"), ("Mystery", "de", "mysteriöser fall"),
-    ("Mystery", "en", "unsolved mystery"), ("Mystery", "en", "creepy unexplained"),
-    ("Horror", "de", "gruselgeschichte animiert"), ("Horror", "de", "horror geschichte"),
-    ("Horror", "en", "horror story animated"), ("Horror", "en", "scary rules story"),
+    ("Mystery", "en", "unsolved mystery explained"), ("Fakten", "de", "krasse fakten"),
+    # Kein Horror (Julius 03.12.2026: „kein Horror, lieber Erklärvideos oder Fakten“)
+    ("Fakten", "de", "fakten über deinen körper"), ("Fakten", "de", "wissen in 30 sekunden"),
+    ("Fakten", "en", "fun facts animated"), ("Fakten", "en", "science facts shorts"),
     ("Erzählung", "de", "storytime animiert"), ("Erzählung", "en", "storytime animation"),
     ("Geschichte", "de", "geschichte erklärt"), ("Geschichte", "en", "history explained animated"),
 ]
