@@ -6,11 +6,92 @@
  },
  "videos": [
   {
+   "id": "YkBK9EMuoW0",
+   "title": "Nazca-Linien: Wozu zeichnete man Bilder für den Himmel? 🦅",
+   "text": "In der Wüste von Peru liegen riesige Figuren, die man nur von oben erkennt. Wir erzählen die Geschichte der Nazca-Linien: Entdeckung, Technik, Theorien und was Forscher heute wissen.",
+   "niche": "Geschichte",
+   "views": 0,
+   "published": "2026-12-02T19:18:50+00:00",
+   "thumb": "thumbs/YkBK9EMuoW0.jpg"
+  },
+  {
+   "id": "xHMUlWcc_lg",
+   "title": "In dieser Stadt winkt man nie zurück 👋",
+   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt winkt niemand zurück, und ich war neu und wusste nicht warum.",
+   "niche": "Wissen",
+   "views": 225,
+   "published": "2026-12-02T18:35:47+00:00",
+   "thumb": "thumbs/xHMUlWcc_lg.jpg"
+  },
+  {
+   "id": "ZkbXYA8r_WA",
+   "title": "Wie schlafen Delfine, ohne zu ertrinken? 🐬",
+   "text": "Erklärt in der Blockwelt: Warum Delfine nur mit einer Gehirnhälfte schlafen und dabei ein Auge offen halten.",
+   "niche": "Wissen",
+   "views": 234,
+   "published": "2026-12-02T17:35:45+00:00",
+   "thumb": "thumbs/ZkbXYA8r_WA.jpg"
+  },
+  {
+   "id": "bBHNIaSmKgM",
+   "title": "In dieser Stadt geht man nie zweimal denselben Weg 🧭",
+   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt nimmt man jeden Tag eine andere Strecke, und ich wusste nicht warum.",
+   "niche": "Wissen",
+   "views": 863,
+   "published": "2026-12-02T16:35:52+00:00",
+   "thumb": "thumbs/bBHNIaSmKgM.jpg"
+  },
+  {
+   "id": "A0UQxG2KCxk",
+   "title": "In dieser Stadt fährt niemand mit der letzten Bahn 🚋",
+   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt steigt niemand in die letzte Bahn, und ich verpasste die davor.",
+   "niche": "Wissen",
+   "views": 563,
+   "published": "2026-12-02T15:35:40+00:00",
+   "thumb": "thumbs/A0UQxG2KCxk.jpg"
+  },
+  {
+   "id": "sD-4b6892Mk",
+   "title": "Warum tut ein Bauchplatscher so weh? 💦",
+   "text": "Erklärt in der Blockwelt: Warum Wasser hart wirken kann, wenn du flach darauf landest.",
+   "niche": "Wissen",
+   "views": 863,
+   "published": "2026-12-02T14:35:52+00:00",
+   "thumb": "thumbs/sD-4b6892Mk.jpg"
+  },
+  {
+   "id": "sV0cgUzYayM",
+   "title": "Hörst du in der Muschel wirklich das Meer? 🐚",
+   "text": "Erklärt in der Blockwelt: Was du wirklich hörst, wenn du eine Muschel ans Ohr hältst.",
+   "niche": "Wissen",
+   "views": 914,
+   "published": "2026-12-02T13:35:50+00:00",
+   "thumb": "thumbs/sV0cgUzYayM.jpg"
+  },
+  {
+   "id": "tkINBygtOqc",
+   "title": "Was wäre, wenn die Menschen nie ein Feuer bekommen hätten?",
+   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Prometheus bringt das Feuer“.",
+   "niche": "Geschichte",
+   "views": 111,
+   "published": "2026-12-02T12:35:25+00:00",
+   "thumb": "thumbs/tkINBygtOqc.jpg"
+  },
+  {
+   "id": "ZyHpjru8U8U",
+   "title": "Wer gießt die Blumen auf Omas Fensterbank? 🌷",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma liegt im Krankenhaus, und trotzdem sind ihre Blumen jeden Morgen nass.",
+   "niche": "Geschichte",
+   "views": 300,
+   "published": "2026-12-02T10:35:58+00:00",
+   "thumb": "thumbs/ZyHpjru8U8U.jpg"
+  },
+  {
    "id": "RenA5CrJlxo",
    "title": "Antikythera: Die Maschine, die es nicht geben dürfte ⚙️",
    "text": "Taucher holen im Jahr 1900 einen verklumpten Bronzefund aus einem Schiffswrack, und darin stecken Zahnräder. Wir erzählen die Geschichte des Mechanismus von Antikythera: Fund, Funktion, Forschung und die offenen Fragen.",
    "niche": "Geschichte",
-   "views": 2,
+   "views": 4,
    "published": "2026-12-01T19:00:05+00:00",
    "thumb": "thumbs/RenA5CrJlxo.jpg"
   },
@@ -19,7 +100,7 @@
    "title": "Warum Opa das Flurlicht nie ausmacht 💡",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa lässt jede Nacht das Flurlicht brennen, obwohl es teuer ist, und ich wollte wissen, für wen.",
    "niche": "Geschichte",
-   "views": 416,
+   "views": 520,
    "published": "2026-12-01T18:35:36+00:00",
    "thumb": "thumbs/ARaa65SlDI8.jpg"
   },
@@ -28,7 +109,7 @@
    "title": "Warum fällt ein Flugzeug nicht vom Himmel? ✈️",
    "text": "Erklärt in der Blockwelt: Wie ein tonnenschweres Flugzeug in der Luft bleibt, durch Flügel, Tempo und Auftrieb.",
    "niche": "Wissen",
-   "views": 716,
+   "views": 758,
    "published": "2026-12-01T17:35:38+00:00",
    "thumb": "thumbs/FLwFwX6shr4.jpg"
   },
@@ -37,7 +118,7 @@
    "title": "Warum knirscht Schnee unter deinen Schuhen? ❄️",
    "text": "Erklärt in der Blockwelt: Warum Schnee beim Draufgehen knirscht und wie das mit Eiskristallen zusammenhängt.",
    "niche": "Wissen",
-   "views": 870,
+   "views": 885,
    "published": "2026-12-01T16:35:29+00:00",
    "thumb": "thumbs/T3dbaTnBstM.jpg"
   },
@@ -46,7 +127,7 @@
    "title": "Warum der Postbote bei Frau Albers klingelt 📮",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Der Postbote klingelt jeden Tag bei Frau Albers, obwohl er nie Post für sie hat.",
    "niche": "Geschichte",
-   "views": 0,
+   "views": 1,
    "published": "2026-12-01T15:35:39+00:00",
    "thumb": "thumbs/Sgpkc-VLjv8.jpg"
   },
@@ -55,90 +136,9 @@
    "title": "Warum Oma immer einen Teller mehr deckt 🍽️",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma deckt jeden Abend für fünf, obwohl wir nur vier sind, und eines Abends klingelt es.",
    "niche": "Geschichte",
-   "views": 987,
+   "views": 1000,
    "published": "2026-12-01T14:35:51+00:00",
    "thumb": "thumbs/81jQpj0BbAw.jpg"
-  },
-  {
-   "id": "JLXChjCtm2w",
-   "title": "In dieser Stadt bleibt an jedem Tisch ein Stuhl leer 🪑",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt an jedem Tisch ein Stuhl frei, und ich war zu müde, um mich daran zu halten.",
-   "niche": "Wissen",
-   "views": 698,
-   "published": "2026-12-01T13:36:00+00:00",
-   "thumb": "thumbs/JLXChjCtm2w.jpg"
-  },
-  {
-   "id": "XmDXnj0efyA",
-   "title": "Drei Brüder teilen die Welt: Griechische Götter",
-   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Drei Brüder teilen die Welt“.",
-   "niche": "Geschichte",
-   "views": 122,
-   "published": "2026-12-01T12:35:47+00:00",
-   "thumb": "thumbs/XmDXnj0efyA.jpg"
-  },
-  {
-   "id": "UDtWJ9BIdkw",
-   "title": "In dieser Stadt grüßt man Fremde nie zuerst 👋",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt grüßt niemand einen Fremden zuerst, und ich war neu und wusste nicht warum.",
-   "niche": "Wissen",
-   "views": 241,
-   "published": "2026-12-01T10:35:32+00:00",
-   "thumb": "thumbs/UDtWJ9BIdkw.jpg"
-  },
-  {
-   "id": "5koL1uR9NzQ",
-   "title": "Das Voynich-Manuskript: Das Buch, das niemand lesen kann 📖",
-   "text": "Seit über 600 Jahren gibt es ein Buch voller Text und Bilder, das bis heute niemand lesen kann. Wir erzählen die Geschichte des Voynich-Manuskripts: Besitzer, Fund, Altersprüfung und die Ideen zur Lösung.",
-   "niche": "Geschichte",
-   "views": 1,
-   "published": "2026-11-30T19:42:41+00:00",
-   "thumb": "thumbs/5koL1uR9NzQ.jpg"
-  },
-  {
-   "id": "Fb8n18Sk72A",
-   "title": "In dieser Stadt pfeift niemand nach Sonnenuntergang 🎵",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt pfeift nach Sonnenuntergang niemand, und ich war zu neu, um zu fragen warum.",
-   "niche": "Wissen",
-   "views": 531,
-   "published": "2026-11-30T18:35:56+00:00",
-   "thumb": "thumbs/Fb8n18Sk72A.jpg"
-  },
-  {
-   "id": "X0bh4ACWpME",
-   "title": "In dieser Stadt zählt man morgens die Nachbarn 🔢",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt zählt jeder jeden Morgen die Nachbarn, und wer fehlt, wird nie erwähnt.",
-   "niche": "Wissen",
-   "views": 473,
-   "published": "2026-11-30T17:35:55+00:00",
-   "thumb": "thumbs/X0bh4ACWpME.jpg"
-  },
-  {
-   "id": "JvqAW34Iuzw",
-   "title": "In dieser Stadt macht nachts niemand Licht an 💡",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt es nachts dunkel. Ich wollte wissen, warum.",
-   "niche": "Wissen",
-   "views": 962,
-   "published": "2026-11-30T16:35:50+00:00",
-   "thumb": "thumbs/JvqAW34Iuzw.jpg"
-  },
-  {
-   "id": "TPEw3WPTVcg",
-   "title": "In dieser Stadt schaut niemand nach oben 👀",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt laufen alle mit gesenktem Kopf. Niemand sagt, warum.",
-   "niche": "Wissen",
-   "views": 1061,
-   "published": "2026-11-30T15:35:55+00:00",
-   "thumb": "thumbs/TPEw3WPTVcg.jpg"
-  },
-  {
-   "id": "pwxN3XvpU3I",
-   "title": "Warum gibt dir die Türklinke einen Schlag? ⚡",
-   "text": "Erklärt in der Blockwelt: Warum es an der Türklinke funkt und was dabei mit deiner Ladung passiert.",
-   "niche": "Wissen",
-   "views": 919,
-   "published": "2026-11-30T14:35:50+00:00",
-   "thumb": "thumbs/pwxN3XvpU3I.jpg"
   }
  ]
 }

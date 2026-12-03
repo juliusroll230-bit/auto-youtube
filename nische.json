@@ -1,13 +1,7 @@
 {
- "videos": 41,
+ "videos": 47,
  "median": 531,
  "titel_muster": [
-  {
-   "value": "Warum …?",
-   "videos": 4,
-   "median": 915,
-   "faktor": 1.72
-  },
   {
    "value": "Was passiert, wenn …?",
    "videos": 8,
@@ -27,10 +21,16 @@
    "faktor": 1.47
   },
   {
+   "value": "Warum …?",
+   "videos": 9,
+   "median": 758,
+   "faktor": 1.43
+  },
+  {
    "value": "Aussage/Fakt",
-   "videos": 12,
-   "median": 248,
-   "faktor": 0.47
+   "videos": 13,
+   "median": 93,
+   "faktor": 0.18
   },
   {
    "value": "Das X, das niemand …",
@@ -54,7 +54,7 @@
   },
   {
    "value": "Natur & Erde",
-   "videos": 3,
+   "videos": 5,
    "median": 828,
    "faktor": 1.56
   },
@@ -66,7 +66,7 @@
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 5,
+   "videos": 8,
    "median": 652,
    "faktor": 1.23
   },
@@ -86,49 +86,55 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 10,
-   "median": 919,
-   "faktor": 1.73
+   "videos": 12,
+   "median": 890,
+   "faktor": 1.68
   },
   {
    "value": "ohne",
-   "videos": 25,
-   "median": 700,
-   "faktor": 1.32
+   "videos": 28,
+   "median": 758,
+   "faktor": 1.43
   }
  ],
  "hook_art": [
   {
-   "value": "Mitten in der Handlung",
-   "videos": 4,
-   "median": 854,
+   "value": "Frage an dich",
+   "videos": 17,
+   "median": 855,
    "faktor": 1.61
   },
   {
-   "value": "Frage an dich",
-   "videos": 15,
-   "median": 855,
-   "faktor": 1.61
+   "value": "Zahl/Rekord",
+   "videos": 3,
+   "median": 836,
+   "faktor": 1.57
   },
   {
    "value": "Regel/Countdown",
    "videos": 9,
    "median": 782,
    "faktor": 1.47
+  },
+  {
+   "value": "Mitten in der Handlung",
+   "videos": 5,
+   "median": 520,
+   "faktor": 0.98
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 26,
+   "videos": 30,
    "median": 854,
    "faktor": 1.61
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 7,
-   "median": 434,
-   "faktor": 0.82
+   "videos": 8,
+   "median": 722,
+   "faktor": 1.36
   }
  ],
  "gewinner": [
@@ -151,6 +157,13 @@
    "views": 1004,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0317-erklaert-block-regentropfen-kopf.json",
+   "welt": "Blockwelt"
+  },
+  {
+   "title": "Warum Oma immer einen Teller mehr deckt 🍽️",
+   "views": 1000,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0404-geschichte-block-oma-fuenfter-teller.json",
    "welt": "Blockwelt"
   },
   {
@@ -180,13 +193,6 @@
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0351-erklaert-block-tuerklinke-schlag.json",
    "welt": "Blockwelt"
-  },
-  {
-   "title": "Wer stellt mir jeden Morgen eine Kiste hin? 📦",
-   "views": 854,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0259-geschichte-block-kiste-vor-der-tuer.json",
-   "welt": "Blockwelt"
   }
  ],
  "en_quellen": [
@@ -212,6 +218,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-02T02:47:35+00:00",
+ "updated_at": "2026-12-03T02:29:07+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
