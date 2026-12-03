@@ -1,0 +1,107 @@
+{
+  "slug": "erklaert-block-muskelkater-tag-danach",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum tun Muskeln erst am Tag danach weh? 💪",
+  "description": "Erklärt in der Blockwelt: Warum der Muskelkater erst am nächsten Tag kommt und was wirklich dahintersteckt.\n\n#wissen #körper #muskeln #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "muskeln",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Muskelkater | Irrtum",
+    "Nicht die Milchsäure"
+  ],
+  "segments": [
+    {
+      "text": "Warum tun deine *Muskeln* erst am Tag danach weh?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "schlurft",
+        "objekt": "💪"
+      }
+    },
+    {
+      "text": "Beim Sport entstehen winzige Risse in den Muskelfasern.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧵",
+        "text": "Winzige Risse"
+      }
+    },
+    {
+      "text": "Dein Körper repariert sie, und dabei entzündet es sich leicht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔧",
+        "text": "Reparatur läuft"
+      }
+    },
+    {
+      "text": "Milchsäure ist *nicht* schuld, das ist ein alter Irrtum.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Der Schmerz kommt meist erst nach ein bis zwei Tagen.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "⏱️",
+          "text": "Sport: kaum Schmerz"
+        },
+        "rechts": {
+          "objekt": "🛌",
+          "text": "Tag danach: Kater"
+        }
+      }
+    },
+    {
+      "text": "Die Reparatur macht den Muskel danach *stärker*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Training noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "💪",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Wann hattest du zuletzt richtig Muskelkater?"
+}

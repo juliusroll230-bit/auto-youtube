@@ -1,0 +1,112 @@
+{
+  "slug": "stadt-block-niemand-dreht-sich-um-namen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Horror",
+  "colors": [
+    "#0e1220",
+    "#5a6a8a"
+  ],
+  "accent": "#ff3b2f",
+  "title": "In dieser Stadt dreht sich niemand nach seinem Namen um 👂",
+  "description": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt dreht sich niemand um, wenn jemand seinen Namen ruft, und ich war neu.\n\n#horror #gruselig #blockwelt #regeln #shorts",
+  "tags": [
+    "horror",
+    "gruselig",
+    "blockwelt",
+    "regeln",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "gruselig",
+  "thumb_text": [
+    "Dein Name | nie umdrehen",
+    "Die Stimme ruft nur dich"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt dreht man sich nie nach seinem *Namen* um.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "👂"
+      }
+    },
+    {
+      "text": "Alle gehen weiter, wenn jemand ruft.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "schlurft",
+        "text": "Alle gehen weiter"
+      }
+    },
+    {
+      "text": "Wer sich umdrehte, war am nächsten Tag verschwunden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚫",
+        "text": "Umgedreht, weg"
+      }
+    },
+    {
+      "text": "Doch die Stimme klang genau wie meine Mutter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "😟"
+      }
+    },
+    {
+      "text": "Ich drehte mich um, doch die Straße war leer.",
+      "szene": {
+        "typ": "horror",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "augen": "#ff2a1f"
+      }
+    },
+    {
+      "text": "Aus dem Schatten sagte meine eigene Stimme meinen Namen.",
+      "szene": {
+        "typ": "monster",
+        "ort": "strasse",
+        "monster": "schatten",
+        "gefuehl": "angst",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Die Stimmen sind *gestohlen*, und Umdreher werden die nächsten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strasse",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und merk dir deshalb gut:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strasse",
+        "objekt": "👂",
+        "text": "Nie umdrehen"
+      }
+    }
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "frage": "Würdest du dich umdrehen?"
+}

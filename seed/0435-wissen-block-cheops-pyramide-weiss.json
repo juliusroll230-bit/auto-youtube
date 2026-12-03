@@ -1,0 +1,117 @@
+{
+  "slug": "wissen-block-cheops-pyramide-weiss",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Die Cheops-Pyramide war einst weiß 🏜️",
+  "description": "Erklärt in der Blockwelt: Die Cheops-Pyramide war früher mit glattem, weißem Kalkstein verkleidet. Was ist davon übrig?\n\n#wissen #geschichte #ägypten #pyramide #shorts",
+  "tags": [
+    "wissen",
+    "geschichte",
+    "ägypten",
+    "pyramide",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Pyramide | war weiß",
+    "Wohin ist die Hülle"
+  ],
+  "segments": [
+    {
+      "text": "Du irrst dich: Die Cheops-Pyramide war einst *weiß*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🏜️"
+      }
+    },
+    {
+      "text": "Glatter Kalkstein bedeckte sie wie eine Hülle.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧱",
+        "text": "Glatte Hülle"
+      }
+    },
+    {
+      "text": "Heute ist die Hülle fast ganz verschwunden.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Im Mittelalter holten Menschen die Steine für Kairo.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🏙️",
+        "text": "Steine für Kairo"
+      }
+    },
+    {
+      "text": "Der Kalkstein kam aus Steinbrüchen am Nil.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "text": "Steinbrüche am Nil"
+      }
+    },
+    {
+      "text": "Früher glatt und hell, heute stufig und rau.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "✨",
+          "text": "Früher: glatt, hell"
+        },
+        "rechts": {
+          "objekt": "🪨",
+          "text": "Heute: stufig, rau"
+        }
+      }
+    },
+    {
+      "text": "Du siehst heute nur noch den *Kern*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Früher blendete sie in der Sonne.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☀️",
+        "text": "Früher strahlend"
+      }
+    }
+  ],
+  "frage": "Welches Weltwunder würdest du gern sehen?"
+}

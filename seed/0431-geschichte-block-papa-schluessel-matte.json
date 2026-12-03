@@ -1,0 +1,123 @@
+{
+  "slug": "geschichte-block-papa-schluessel-matte",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Papa abends den Schlüssel unter die Matte legt 🔑",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa legt jeden Abend den Schlüssel unter die Matte, und ich wollte wissen, für wen.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Papas Geheimnis | nachts",
+    "Wer kommt zur Tür"
+  ],
+  "segments": [
+    {
+      "text": "Heimlich legt Papa jeden Abend den *Schlüssel* unter die Matte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔑"
+      }
+    },
+    {
+      "text": "Dabei sind doch alle von uns zu Hause.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏠",
+        "text": "Alle sind da"
+      }
+    },
+    {
+      "text": "Ich frage, doch er lächelt nur und löscht das Licht.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch in der Nacht höre ich leise Schritte im Flur.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "👣"
+      }
+    },
+    {
+      "text": "Die Haustür geht auf, und der Schlüssel klimpert.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🔑",
+        "text": "Der Schlüssel klimpert"
+      }
+    },
+    {
+      "text": "Am Morgen liegt Oma zugedeckt auf unserem Sofa.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🛋️",
+        "text": "Oma schläft hier"
+      }
+    },
+    {
+      "text": "Allein kann sie nachts nicht schlafen, bei uns schon.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "text": "Oma ist daheim"
+      }
+    },
+    {
+      "text": "Der Schlüssel heißt: Du bist hier immer *willkommen*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seitdem lege ich die Decke schon bereit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧣",
+        "text": "Decke bereit"
+      }
+    }
+  ],
+  "frage": "Wem würdest du immer die Tür offen lassen?",
+  "nachbau": "geschichte-zwei-brote"
+}

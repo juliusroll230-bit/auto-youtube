@@ -1,0 +1,118 @@
+{
+  "slug": "erklaert-block-nie-wieder-duschen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du nie wieder duschst? 🚿",
+  "description": "Erklärt in der Blockwelt: Was mit deiner Haut und deiner Nase passiert, wenn du dich nie wieder duschst.\n\n#wissen #körper #haut #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "haut",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Nie duschen | Folgen",
+    "Die Nase gewöhnt sich"
+  ],
+  "segments": [
+    {
+      "text": "Was passiert, wenn du nie wieder *duschst*?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🚿"
+      }
+    },
+    {
+      "text": "Schweiß selbst riecht kaum.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "💧",
+        "text": "Schweiß riecht kaum"
+      }
+    },
+    {
+      "text": "Erst Bakterien auf der Haut machen daraus Geruch.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🦠",
+        "text": "Bakterien am Werk"
+      }
+    },
+    {
+      "text": "Deine eigene Nase gewöhnt sich *schnell* daran.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "haende"
+        }
+      }
+    },
+    {
+      "text": "Zu oft duschen trocknet aus, nie duschen belastet die Haut.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🚿",
+          "text": "Zu oft: trocken"
+        },
+        "rechts": {
+          "objekt": "🦠",
+          "text": "Nie: Haut leidet"
+        }
+      }
+    },
+    {
+      "text": "Hautärzte raten: Kurz duschen, wenig *Seife*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "labor",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "text": "Kurz und wenig"
+      }
+    },
+    {
+      "text": "Dein Körper braucht Wasser, aber keine *Dauerdusche*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Heute Abend gehst du trotzdem duschen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🚿",
+        "text": "Heute trotzdem duschen"
+      }
+    }
+  ],
+  "frage": "Wie oft duschst du in der Woche?",
+  "nachbau": "erklaert-block-nie-wieder-friseur"
+}

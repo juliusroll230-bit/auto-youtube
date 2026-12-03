@@ -1,0 +1,667 @@
+{
+  "slug": "mystery-kaspar-hauser-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#1a1a2e",
+    "#c9a66b"
+  ],
+  "accent": "#ffd166",
+  "title": "Kaspar Hauser: Wer war der Junge aus Nürnberg? 🕯️",
+  "description": "Am 26. Mai 1828 taucht in Nürnberg ein Junge auf, der kaum sprechen kann. 1833 stirbt er an einer Stichwunde. Wir erzählen, was Quellen belegen, was Gerücht ist und was bis heute offen bleibt. Quellen: Wikipedia (de und en), Encyclopaedia Britannica.\n\n#mystery #rätsel #geschichte #kasparhauser #nürnberg",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "geschichte",
+    "kaspar hauser",
+    "nürnberg"
+  ],
+  "figur": {
+    "farbe": "rot",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Kaspar Hauser | Wer war er",
+    "Der Junge ohne Herkunft"
+  ],
+  "frage": "Was glaubst du, wer Kaspar Hauser war?",
+  "segments": [
+    {
+      "text": "Am Pfingstmontag 1828 steht ein Junge auf einem Platz in Nürnberg, kann kaum laufen und sagt fast nur einen einzigen Satz.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "schlurft",
+        "objekt": "🧒"
+      }
+    },
+    {
+      "text": "Niemand weiß, woher er kommt. Bis heute ist unklar, wer Kaspar Hauser wirklich war und wer ihn getötet hat.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "❓",
+        "text": "Wer war er?"
+      }
+    },
+    {
+      "text": "Heute erzählen wir, was Quellen belegen, was nur Gerücht ist und warum dieses Rätsel Deutschland nicht loslässt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔍",
+        "text": "Belege gegen Gerüchte"
+      }
+    },
+    {
+      "text": "Wir reisen nach Nürnberg, in die Zeit der Briefe, nach Ansbach in den Hofgarten und bis zu einer DNA-Probe aus unseren Jahren.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Der Plan"
+      }
+    },
+    {
+      "text": "Am 26. Mai 1828 sehen zwei Schuhmacher auf dem Unschlittplatz einen etwa sechzehnjährigen Jungen, der unsicher auf den Beinen steht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "schlurft",
+        "objekt": "👞"
+      }
+    },
+    {
+      "text": "Er ruft ein paar Worte und sagt, wenn man ihn fragt, immer wieder den Namen einer Straße: Neue Torstraße.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🛣️",
+        "text": "Neue Torstraße"
+      }
+    },
+    {
+      "text": "In der Hand hält er einen Brief an einen Rittmeister der Stadt. Die Männer bringen ihn dorthin.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "✉️"
+      }
+    },
+    {
+      "text": "Dort sagt der Junge einen Satz, den man sich später immer wieder erzählt: Ein solcher Reiter will ich werden, wie mein Vater einer war.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🐎",
+        "text": "Reiter wie Vater"
+      }
+    },
+    {
+      "text": "Auf der Polizeiwache schreibt er mit Mühe einen Namen auf das Papier: Kaspar Hauser.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "✍️",
+        "text": "Kaspar Hauser"
+      }
+    },
+    {
+      "text": "Er kennt Geld, er kann ein paar Gebete sprechen, doch sonst scheint er kaum etwas von der Welt zu wissen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "💰"
+      }
+    },
+    {
+      "text": "Der Brief nennt als Geburtsdatum den 30. April 1812, und der Schreiber behauptet, er habe das Kind seit Oktober 1812 aufgezogen.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1812",
+        "text": "Das Geburtsdatum",
+        "objekt": "📜"
+      }
+    },
+    {
+      "text": "Der Verfasser sagt, er habe den Jungen nie vor die Tür gelassen. Nun solle er Soldat werden, wie sein Vater.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🚪",
+        "text": "Nie vor die Tür"
+      }
+    },
+    {
+      "text": "Dazu kommt ein zweiter Zettel, der angeblich von der Mutter stammt. Auch er nennt das Geburtsdatum, doch beide Schriften wirken ähnlich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📄"
+      }
+    },
+    {
+      "text": "Schon damals fällt Leuten auf, dass beide Briefe vermutlich von derselben Hand stammen könnten. Gewiss ist das nicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🖋️",
+        "text": "Dieselbe Hand?"
+      }
+    },
+    {
+      "text": "Der Junge kommt zuerst in einen Turm der Stadt, wo viele Neugierige ihn besuchen wie eine Sehenswürdigkeit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🏰"
+      }
+    },
+    {
+      "text": "Seine Sinne gelten als sehr empfindlich, seine Muskeln als schwach. So schreiben es Beobachter jener Zeit.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "👁️",
+        "text": "Feine Sinne"
+      }
+    },
+    {
+      "text": "Bürgermeister Binder spricht lange mit ihm und veröffentlicht im Juli 1828 eine Bekanntmachung über seine Geschichte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📰",
+        "text": "Die Bekanntmachung"
+      }
+    },
+    {
+      "text": "Darin steht, Kaspar sei in einem dunklen, kleinen Raum aufgewachsen, mit Brot und Wasser, ohne je einen Menschen zu sehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "versteckt",
+        "objekt": "🕳️"
+      }
+    },
+    {
+      "text": "Ein Mann, den er nie richtig sah, habe ihn betreut. Zuletzt habe dieser ihm das Gehen beigebracht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "👤",
+        "text": "Ein Mann ohne Gesicht"
+      }
+    },
+    {
+      "text": "Viele Menschen glauben diese Geschichte sofort, denn sie passt zu dem Jungen, den sie in der Stadt sehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🧑"
+      }
+    },
+    {
+      "text": "Doch bis heute gibt es keinen Beweis für einen solchen Raum. Alles beruht auf Kaspars eigenen Worten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Nur seine Worte"
+      }
+    },
+    {
+      "text": "Im Juli 1828 nimmt ihn der Lehrer Georg Friedrich Daumer bei sich auf und unterrichtet ihn in vielen Fächern.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "📚"
+      }
+    },
+    {
+      "text": "Kaspar lernt schnell, er zeichnet gut und zeigt Geschick bei Handarbeiten. Seine Sprache wird von Monat zu Monat besser.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🎨",
+        "text": "Er lernt schnell"
+      }
+    },
+    {
+      "text": "Nun erzählt er mehr über sein früheres Leben, doch seine Berichte ändern sich manchmal in Kleinigkeiten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "💭"
+      }
+    },
+    {
+      "text": "Daumer glaubt ihm fest und berichtet begeistert von den Fortschritten, doch er neigt auch sehr zum Spekulieren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🧪",
+        "text": "Ein gläubiger Lehrer"
+      }
+    },
+    {
+      "text": "Am 17. Oktober 1829 findet man Kaspar im Keller des Hauses, mit einer Wunde an der Stirn.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1829",
+        "text": "Die Stirnwunde",
+        "objekt": "🩹"
+      }
+    },
+    {
+      "text": "Er sagt, ein maskierter Mann habe ihn überfallen und mit einem Messer verletzt. Danach habe er sich im Keller versteckt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🔪"
+      }
+    },
+    {
+      "text": "Der Angreifer wird nie gefunden. Manche Zeitgenossen zweifeln, ob es ihn gab, und ob Kaspar sich die Wunde selbst zufügte.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "❓",
+        "text": "Gab es ihn?"
+      }
+    },
+    {
+      "text": "Der Rechtsgelehrte Anselm von Feuerbach nimmt den Fall ernst und kümmert sich von nun an um Kaspars Sicherheit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Feuerbach hilft"
+      }
+    },
+    {
+      "text": "Kaspar zieht aus Daumers Haus aus und wird von Polizisten bewacht, was ihm nicht gefällt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "👮"
+      }
+    },
+    {
+      "text": "Dann kommt ein Mann in sein Leben, der den Fall berühmt macht: der englische Reisende Lord Stanhope.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🎩",
+        "text": "Lord Stanhope"
+      }
+    },
+    {
+      "text": "Der Lord ist neugierig auf alles Ungewöhnliche, er gibt viel Geld aus und will Kaspars Herkunft klären.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "💷"
+      }
+    },
+    {
+      "text": "Im Dezember 1831 bekommt Stanhope die Vormundschaft und bringt Kaspar nach Ansbach, in das Haus des Lehrers Meyer.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🏠",
+        "text": "Neues Zuhause"
+      }
+    },
+    {
+      "text": "Dort wird es für Kaspar ruhiger, doch er und sein Lehrer verstehen sich nicht gut.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "schlurft",
+        "objekt": "🏡"
+      }
+    },
+    {
+      "text": "Meyer hält ihn für ungeeignet für anspruchsvolle Berufe und findet ihn oft unehrlich. Kaspar lügt manchmal, wenn es ihm nützt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🤥",
+        "text": "Kleine Lügen"
+      }
+    },
+    {
+      "text": "Feuerbach besorgt ihm Arbeit als Schreiber bei Gericht, doch im Mai 1833 stirbt der Mann, der ihn am meisten beschützte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🕯️",
+        "text": "Feuerbach stirbt"
+      }
+    },
+    {
+      "text": "Kaspar wird in Ansbach noch konfirmiert und tritt in die Gemeinde ein. Damit endet seine ruhigste Zeit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "⛪"
+      }
+    },
+    {
+      "text": "Stanhope reist ab und kommt kaum noch zurück. Er verspricht Kaspar, ihn irgendwann mit nach England zu nehmen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚢",
+        "text": "Reise nach England"
+      }
+    },
+    {
+      "text": "Im Dezember 1833 streitet Kaspar heftig mit Meyer, und Stanhope will an Weihnachten wieder in Ansbach sein.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "objekt": "🎄"
+      }
+    },
+    {
+      "text": "Am 14. Dezember 1833 kommt Kaspar mit einer tiefen Wunde in der Brust nach Hause und sagt, er sei im Hofgarten niedergestochen worden.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1833",
+        "text": "Der Hofgarten",
+        "objekt": "🌳"
+      }
+    },
+    {
+      "text": "Ein Fremder habe ihn mit einer Nachricht in den Park gelockt, ihm einen Beutel gegeben und dann zugestochen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "👤"
+      }
+    },
+    {
+      "text": "Im Hofgarten findet man später einen Beutel, darin ein Zettel in Spiegelschrift mit den Worten: Hauser wird es euch ganz genau erzählen können.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "👜",
+        "text": "Zettel in"
+      }
+    },
+    {
+      "text": "Der Zettel enthält Fehler, die zu Kaspar passen, und die Untersucher sind misstrauisch, weil seine Angaben sich widersprechen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🔎",
+        "text": "Fehler wie bei ihm"
+      }
+    },
+    {
+      "text": "Drei Tage später, am 17. Dezember 1833, stirbt Kaspar Hauser im Alter von einundzwanzig Jahren.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "🕯️"
+      }
+    },
+    {
+      "text": "Auf dem Sterbebett soll er gesagt haben, er habe keinen Groll gegen die Menschen, denn man habe ihm nichts getan.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🕊️",
+        "text": "Kein Groll"
+      }
+    },
+    {
+      "text": "Er wird in Ansbach beerdigt. Auf seinem Grabstein steht ein Satz, der bis heute zitiert wird.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🪦"
+      }
+    },
+    {
+      "text": "Er nennt ihn das Rätsel seiner Zeit: unbekannt die Herkunft, geheimnisvoll der Tod.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪦",
+        "text": "Rätsel seiner Zeit"
+      }
+    },
+    {
+      "text": "Was weiß man heute sicher? Dass Kaspar 1828 in Nürnberg auftauchte, dass er 1833 an einer Stichwunde starb.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📋"
+      }
+    },
+    {
+      "text": "Die Spur zerfällt in vier Teile, und jeder hat Lücken.",
+      "szene": {
+        "typ": "liste",
+        "text": "Was steht fest",
+        "punkte": [
+          "Auftauchen 1828",
+          "Briefe vorhanden",
+          "Tod 1833",
+          "Herkunft unklar"
+        ]
+      }
+    },
+    {
+      "text": "Jetzt zu den Theorien, die bis heute erzählt werden. Die berühmteste lautet, Kaspar sei ein verschwundener Erbprinz aus Baden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "👑"
+      }
+    },
+    {
+      "text": "Das Gerücht sagt, man habe 1812 einen sterbenden Säugling untergeschoben und den echten Prinzen beiseitegeschafft.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "👶",
+        "text": "Der Prinzentausch"
+      }
+    },
+    {
+      "text": "Es sollte einer Nebenlinie die Thronfolge sichern. Beweise dafür gibt es keine, es blieb immer bei Vermutungen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "📜",
+        "text": "Kein Beweis"
+      }
+    },
+    {
+      "text": "Mit DNA wollte man es prüfen. In den Jahren 1996 und 2002 untersuchte man Blutflecken auf Kaspars Unterhose.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🧬"
+      }
+    },
+    {
+      "text": "Die Ergebnisse widersprachen sich, auch weil unklar blieb, ob die Flecken wirklich von ihm stammten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧪",
+        "text": "Widersprüchlich"
+      }
+    },
+    {
+      "text": "Eine neue Untersuchung aus dem Jahr 2024 schloss die Erbprinzen-Theorie nach Angaben der deutschen Wikipedia endgültig aus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🔬"
+      }
+    },
+    {
+      "text": "Wer war er dann? Eine zweite Deutung sagt: Er war ein junger Mann, der sich eine Geschichte ausdachte, um Aufmerksamkeit zu bekommen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🎭",
+        "text": "Ein Betrüger?"
+      }
+    },
+    {
+      "text": "Dafür spricht, dass die Untersucher Selbstverletzung für möglich hielten und dass Kaspar mehrfach Dinge unwahr erzählte.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🩹",
+        "text": "Selbst verletzt?"
+      }
+    },
+    {
+      "text": "Dagegen steht sein Zustand bei der Ankunft und sein Wille, lesen und schreiben zu lernen. Ein Schauspieler wäre das nicht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📖"
+      }
+    },
+    {
+      "text": "Eine dritte Deutung sagt: Er war ein Kind, das aus einer schlimmen Lage kam, und war später ein verwirrter junger Mann.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🧩",
+        "text": "Ein Kind in Not"
+      }
+    },
+    {
+      "text": "Sie erklärt Vieles, doch sie erklärt nicht, wer ihn einsperrte. Dazu fehlen schlicht die Quellen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🗝️"
+      }
+    },
+    {
+      "text": "Auch bei seinem Tod bleibt es offen: Mord, Unfall oder ein Streich, der schiefging, kein Gericht hat es geklärt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Nie geklärt"
+      }
+    },
+    {
+      "text": "Gerade das hält den Fall am Leben. Bücher, Filme und Lieder erzählen seine Geschichte bis heute immer wieder neu.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🎬"
+      }
+    },
+    {
+      "text": "In Ansbach erinnert der Gedenkstein im Hofgarten an den Ort, an dem er verletzt worden sein soll.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪨",
+        "text": "Gedenkstein"
+      }
+    },
+    {
+      "text": "Und in Nürnberg liegt auf dem Unschlittplatz ein Schriftband mit einem Gedicht, ein stiller Hinweis auf den Jungen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "📜",
+        "text": "Gedicht im Pflaster"
+      }
+    },
+    {
+      "text": "Was bleibt, ist ein Mensch, der wirklich lebte, und über dessen Herkunft wir bis heute wenig sicher wissen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "traurig",
+        "aktion": "denkt",
+        "objekt": "🕯️"
+      }
+    },
+    {
+      "text": "Vielleicht war er ein Opfer, vielleicht ein Erfinder seiner eigenen Geschichte. Beides ist denkbar, ohne dass man jemanden anklagt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Beides denkbar"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Was glaubst du, wer Kaspar Hauser war? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "💬"
+      }
+    }
+  ]
+}
