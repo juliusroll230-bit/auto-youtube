@@ -273,12 +273,16 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
 - **Lesen:** RSS jedes Kanals (kein Schlüssel, nichts heruntergeladen). **Auswerten:** Videos der letzten 7 Tage nach Aufrufen pro Tag
   → `docs/trends.json`: `hinweise` (fertige Sätze), `muster` (Titel-Muster mit Faktor zum Schnitt), `woerter` und `steigend`
   (Wörter in Titeln aus mind. 3 Kanälen, steigend gegen die Wochen davor), `titelbau` (Top 10 % gegen alle), `je_nische`, `top_videos`.
-- **Tägliche Skript-Aufgabe ab 06.12.2026** (`aktiv_ab`, davor nur Daten sammeln, Julius will bis zur Auswertung am 05.12. nichts Neues):
-  `docs/trends.json` lesen. **1 der 8 Skripte** (der Vielfalt- oder ein Vorbild-Ideen-Platz, kein Extra) ist eine **Trend-Idee**:
-  ein Titel-Muster aus `hinweise`/`muster` mit Faktor ≥ 1,3 oder ein Wort aus `steigend` als Anstoß für ein **eigenes** Thema
-  in unseren Nischen. Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“ unter „Was am besten funktioniert“).
-  Titelbau-Hinweise gelten für alle Skripte des Tages. Liegt „Trend-Idee“ ca. 20.12. bei mind. 5 Videos je Seite klar vorn,
-  Julius vorschlagen, 2 bis 3 am Tag zu machen.
+- **Tägliche Skript-Aufgabe ab 06.12.2026** (`aktiv_ab`, davor nur Daten sammeln, Julius will bis zur Auswertung am 05.12. nichts Neues).
+  Julius 03.12.: „Pass die Skripte an die 1.000 Kanäle an.“ Darum steuert der Radar die Skripte stark:
+  - Vor dem Schreiben `docs/trends.json` lesen. **`hinweise` und `titelbau` gelten für alle 8 Skripte** (Titellänge, Frage, Emoji, Muster).
+  - **5 der 8 Skripte sind Trend-Ideen** (kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
+    ein Wort aus `steigend` oder die Art eines Videos aus `je_nische`/`top_videos` als Anstoß für ein **eigenes** Thema in unseren Nischen.
+    Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“).
+  - **3 der 8 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
+  - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,
+    auf 7 von 8 zu gehen; klar hinten, zurück auf 2 von 8.
+  - Hat `trends.json` noch keine Muster mit genug Videos (z. B. ohne `YT_API_KEY`), wie bisher schreiben und nur `titelbau` beachten.
 - Wie bei den Vorbildern: nur Art und Muster lernen, nie Thema, Titel, Text, Bild oder Video 1:1 übernehmen, keine Marken, keine fremden Figuren,
   Fakten selbst prüfen. Neue Suchbegriffe nur in `trends.QUERIES`. Test: `tests/trends_test.py`.
 
