@@ -2379,6 +2379,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                   <option value="1">An</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="horrorOn">Horror-Shorts (seit 3.12. pausiert, Skripte bleiben liegen)</label>
+                <select id="horrorOn">
+                  <option value="0">Pausiert</option>
+                  <option value="1">An</option>
+                </select>
+              </div>
               <div class="row"><button class="btn primary" type="submit" id="planSave">Speichern</button><span class="msg" id="planMsg"></span></div>
             </form>
           </div>
@@ -6258,6 +6265,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     $("privacy").value = d.privacy || "public";
     if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
+    if ($("horrorOn")) $("horrorOn").value = d.horror_on ? "1" : "0";
   }
 
   function render() {
@@ -6893,7 +6901,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1" })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {

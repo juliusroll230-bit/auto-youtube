@@ -1,0 +1,120 @@
+{
+  "slug": "witz-block-stadt-gaehnen-training",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt gähnen alle beim Mittagessen 🥱",
+  "description": "Ein Trend-Witz in der Blockwelt: In dieser Stadt gähnen alle beim Mittagessen, nur ich trainiere dagegen. Und warum Gähnen ansteckend ist.\n\n#husshusshuss #inthistown #wissen #gähnen #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "gähnen",
+    "wissen",
+    "blockwelt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "frage": "Hast du beim Zuschauen auch gegähnt?",
+  "thumb_text": [
+    "Gähnen | ist ansteckend",
+    "Ich gähne nie"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt gähnt beim Mittagessen jeder, ohne Ausnahme.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "schlurft",
+        "objekt": "🥱"
+      }
+    },
+    {
+      "text": "Ich? Ich trainiere, *nie* zu gähnen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "💪"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Drei Wochen lang, jeden Mittag, mit offenen Augen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "📅",
+        "text": "3 Wochen"
+      }
+    },
+    {
+      "text": "Aber dann gähnt mein Nachbar direkt neben mir.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Und ich gähne *sofort* mit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🥱",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Gähnen ist *ansteckend*: Sehen, hören oder nur daran denken reicht oft schon.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🥱",
+        "text": "Ansteckend"
+      }
+    },
+    {
+      "text": "Na, hast du gerade auch gegähnt?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quellen": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12488162/",
+    "https://www.americanscientist.org/article/yawning"
+  ]
+}
