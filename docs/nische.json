@@ -1,36 +1,36 @@
 {
- "videos": 61,
- "median": 629,
+ "videos": 62,
+ "median": 700,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
    "videos": 8,
    "median": 890,
-   "faktor": 1.41
+   "faktor": 1.27
   },
   {
    "value": "Ich-Geschichte",
    "videos": 5,
    "median": 854,
-   "faktor": 1.36
+   "faktor": 1.22
   },
   {
    "value": "Warum …?",
    "videos": 15,
    "median": 840,
-   "faktor": 1.34
+   "faktor": 1.2
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 1.24
+   "faktor": 1.12
   },
   {
    "value": "Aussage/Fakt",
    "videos": 18,
    "median": 310,
-   "faktor": 0.49
+   "faktor": 0.44
   },
   {
    "value": "Das X, das niemand …",
@@ -40,7 +40,7 @@
   },
   {
    "value": "Frage",
-   "videos": 7,
+   "videos": 8,
    "median": 4,
    "faktor": 0.01
   }
@@ -50,25 +50,25 @@
    "value": "Körper & Sinne",
    "videos": 17,
    "median": 840,
-   "faktor": 1.34
+   "faktor": 1.2
   },
   {
    "value": "Natur & Erde",
    "videos": 6,
    "median": 828,
-   "faktor": 1.32
+   "faktor": 1.18
+  },
+  {
+   "value": "Alltagsgeschichte (ausgedacht)",
+   "videos": 11,
+   "median": 815,
+   "faktor": 1.16
   },
   {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
-   "faktor": 1.14
-  },
-  {
-   "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 11,
-   "median": 652,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "Echte Rätsel & Geschichte",
@@ -78,23 +78,23 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 3,
+   "videos": 4,
    "median": 6,
    "faktor": 0.01
   }
  ],
  "zwischenhaken": [
   {
+   "value": "mit",
+   "videos": 20,
+   "median": 815,
+   "faktor": 1.16
+  },
+  {
    "value": "ohne",
    "videos": 32,
    "median": 782,
-   "faktor": 1.24
-  },
-  {
-   "value": "mit",
-   "videos": 20,
-   "median": 718,
-   "faktor": 1.14
+   "faktor": 1.12
   }
  ],
  "hook_art": [
@@ -102,31 +102,31 @@
    "value": "Zahl/Rekord",
    "videos": 4,
    "median": 1000,
-   "faktor": 1.59
+   "faktor": 1.43
   },
   {
    "value": "Frage an dich",
    "videos": 21,
    "median": 855,
-   "faktor": 1.36
+   "faktor": 1.22
   },
   {
    "value": "Mitten in der Handlung",
    "videos": 7,
    "median": 840,
-   "faktor": 1.34
+   "faktor": 1.2
   },
   {
    "value": "Regel/Countdown",
    "videos": 13,
    "median": 718,
-   "faktor": 1.14
+   "faktor": 1.03
   },
   {
    "value": "Ich-Moment",
    "videos": 3,
    "median": 427,
-   "faktor": 0.68
+   "faktor": 0.61
   }
  ],
  "viral_note": [
@@ -134,13 +134,13 @@
    "value": "stark (ab 8)",
    "videos": 41,
    "median": 840,
-   "faktor": 1.34
+   "faktor": 1.2
   },
   {
    "value": "gut (6,5 bis 7,9)",
    "videos": 9,
    "median": 434,
-   "faktor": 0.69
+   "faktor": 0.62
   }
  ],
  "gewinner": [
@@ -231,6 +231,6 @@
    "skript": "seed/0383-erklaert-block-wasser-kaelter-als-luft.json"
   }
  ],
- "updated_at": "2026-12-04T14:57:18+00:00",
+ "updated_at": "2026-12-04T22:33:18+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

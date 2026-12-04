@@ -6,11 +6,56 @@
  },
  "videos": [
   {
+   "id": "d_NTKsljxMU",
+   "title": "Der Bloop: Das lauteste Geräusch der Tiefsee 🌊",
+   "text": "1997 hörten Forscher im Pazifik ein Geräusch, das lauter war als jeder Wal. Wir erzählen die Geschichte vom Bloop, von den fünf weiteren ungeklärten Tönen der NOAA und davon, was Forscher später über seine Quelle herausfanden. Quellen: NOAA Ocean Service, NOAA PMEL, Gizmodo.",
+   "niche": "Wissen",
+   "views": 20,
+   "published": "2026-12-04T19:08:00+00:00",
+   "thumb": "thumbs/d_NTKsljxMU.jpg"
+  },
+  {
+   "id": "ffVAi-Qm9kY",
+   "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
+   "text": "Ein Trend-Witz in der Blockwelt: In dieser Stadt zählt jeder 10.000 Schritte am Tag, nur ich laufe einen mehr. Und woher die Zahl wirklich kommt.",
+   "niche": "Wissen",
+   "views": 681,
+   "published": "2026-12-04T18:35:54+00:00",
+   "thumb": "thumbs/ffVAi-Qm9kY.jpg"
+  },
+  {
+   "id": "N9wGCmbDwK4",
+   "title": "Warum dauert ein Venustag länger als ein Jahr? 🪐",
+   "text": "Fakten in der Blockwelt: Die Venus dreht sich in rund 243 Erdentagen einmal um sich selbst, ihr Jahr dauert nur etwa 225 Erdentage. Dazu kommt die Drehung rückwärts.",
+   "niche": "Wissen",
+   "views": 473,
+   "published": "2026-12-04T17:35:45+00:00",
+   "thumb": "thumbs/N9wGCmbDwK4.jpg"
+  },
+  {
+   "id": "X5AT32Oeo-E",
+   "title": "Ein Blitz ist heißer als die Sonne ⚡",
+   "text": "Fakten in der Blockwelt: Ein Blitz wird rund fünfmal heißer als die Oberfläche der Sonne. Was das mit dem Donner zu tun hat und wie du die Entfernung zählst.",
+   "niche": "Wissen",
+   "views": 594,
+   "published": "2026-12-04T16:35:56+00:00",
+   "thumb": "thumbs/X5AT32Oeo-E.jpg"
+  },
+  {
+   "id": "54EiKE9E6qY",
+   "title": "In dieser Stadt gähnen alle beim Mittagessen 🥱",
+   "text": "Ein Trend-Witz in der Blockwelt: In dieser Stadt gähnen alle beim Mittagessen, nur ich trainiere dagegen. Und warum Gähnen ansteckend ist.",
+   "niche": "Wissen",
+   "views": 653,
+   "published": "2026-12-04T15:35:53+00:00",
+   "thumb": "thumbs/54EiKE9E6qY.jpg"
+  },
+  {
    "id": "It87ghOkDuM",
    "title": "Was passiert, wenn dir die Luft dünn wird? 🏔️",
    "text": "Erklärt in der Blockwelt: Was dein Körper in großer Höhe macht, wenn weniger Sauerstoff ankommt.",
    "niche": "Wissen",
-   "views": 144,
+   "views": 516,
    "published": "2026-12-04T14:36:04+00:00",
    "thumb": "thumbs/It87ghOkDuM.jpg"
   },
@@ -19,7 +64,7 @@
    "title": "Der Schirm an der Bank am Dorfplatz ☂️",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Am Dorfplatz hängt bei Regen immer ein Schirm an der Bank, und niemand weiß, wer ihn aufhängt.",
    "niche": "Geschichte",
-   "views": 408,
+   "views": 553,
    "published": "2026-12-04T13:35:51+00:00",
    "thumb": "thumbs/l76-xhXVgPQ.jpg"
   },
@@ -28,7 +73,7 @@
    "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
    "text": "Erklärt in der Blockwelt: Warum der Magen auch ohne Hunger knurrt und was dabei wirklich passiert.",
    "niche": "Wissen",
-   "views": 551,
+   "views": 983,
    "published": "2026-12-04T12:35:46+00:00",
    "thumb": "thumbs/G0SJnvQFfaY.jpg"
   },
@@ -37,7 +82,7 @@
    "title": "Wie viele Tiere wohnen heimlich bei dir? 🪲",
    "text": "Aktuell in der Blockwelt: Eine neue Studie in der Fachzeitschrift Ecology hat über zweitausend wilde Tierarten in Häusern in den USA und Kanada gezählt (Meldungen vom 24. bis 27.11.2026).",
    "niche": "Wissen",
-   "views": 224,
+   "views": 507,
    "published": "2026-12-04T10:35:34+00:00",
    "thumb": "thumbs/o0X0B_iRBPY.jpg"
   },
@@ -55,7 +100,7 @@
    "title": "Warum Papa abends den Schlüssel unter die Matte legt 🔑",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa legt jeden Abend den Schlüssel unter die Matte, und ich wollte wissen, für wen.",
    "niche": "Geschichte",
-   "views": 626,
+   "views": 815,
    "published": "2026-12-03T18:35:53+00:00",
    "thumb": "thumbs/nrY6yTpKVAE.jpg"
   },
@@ -64,7 +109,7 @@
    "title": "Warum siehst du nach dem Blitz Flecken? 📸",
    "text": "Erklärt in der Blockwelt: Warum helle Lichtblitze im Auge nachwirken.",
    "niche": "Wissen",
-   "views": 629,
+   "views": 729,
    "published": "2026-12-03T17:35:46+00:00",
    "thumb": "thumbs/HRHSl0eFOBk.jpg"
   },
@@ -73,7 +118,7 @@
    "title": "Warum hast du einen Kloß im Hals? 😢",
    "text": "Erklärt in der Blockwelt: Warum starke Gefühle ein Druckgefühl im Hals auslösen können.",
    "niche": "Wissen",
-   "views": 840,
+   "views": 833,
    "published": "2026-12-03T16:36:00+00:00",
    "thumb": "thumbs/qyz_9921TNo.jpg"
   },
@@ -82,7 +127,7 @@
    "title": "Warum fühlt sich Wasser kälter an als Luft? 💧",
    "text": "Erklärt in der Blockwelt: Warum gleich kaltes Wasser viel kälter wirkt als Luft.",
    "niche": "Wissen",
-   "views": 985,
+   "views": 878,
    "published": "2026-12-03T15:35:58+00:00",
    "thumb": "thumbs/PZe5oAY68Xw.jpg"
   },
@@ -91,54 +136,9 @@
    "title": "Der Hund, der mittags am Schultor wartet 🐕",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Ein Hund sitzt jeden Mittag am Schultor, und niemand weiß, auf wen er wartet.",
    "niche": "Geschichte",
-   "views": 1029,
+   "views": 832,
    "published": "2026-12-03T14:35:50+00:00",
    "thumb": "thumbs/fXV_vclKpzM.jpg"
-  },
-  {
-   "id": "Nd9PVIEDVCw",
-   "title": "Warum Papa jeden Morgen den Umweg fährt 🚗",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa fährt jeden Morgen einen Umweg zur Arbeit, und ich wollte wissen warum.",
-   "niche": "Geschichte",
-   "views": 1024,
-   "published": "2026-12-03T13:35:55+00:00",
-   "thumb": "thumbs/Nd9PVIEDVCw.jpg"
-  },
-  {
-   "id": "Ok8MB7JYtPE",
-   "title": "Demeter, Persephone und die Jahreszeiten: Griechische Götter",
-   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Demeter, Persephone und die Jahreszeiten“.",
-   "niche": "Geschichte",
-   "views": 310,
-   "published": "2026-12-03T12:36:02+00:00",
-   "thumb": "thumbs/Ok8MB7JYtPE.jpg"
-  },
-  {
-   "id": "Ks8cw0vYueU",
-   "title": "In dieser Stadt isst niemand den letzten Bissen 🍽️",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt auf jedem Teller ein Bissen übrig, und ich hatte Hunger.",
-   "niche": "Wissen",
-   "views": 718,
-   "published": "2026-12-03T10:35:41+00:00",
-   "thumb": "thumbs/Ks8cw0vYueU.jpg"
-  },
-  {
-   "id": "YkBK9EMuoW0",
-   "title": "Nazca-Linien: Wozu zeichnete man Bilder für den Himmel? 🦅",
-   "text": "In der Wüste von Peru liegen riesige Figuren, die man nur von oben erkennt. Wir erzählen die Geschichte der Nazca-Linien: Entdeckung, Technik, Theorien und was Forscher heute wissen.",
-   "niche": "Geschichte",
-   "views": 4,
-   "published": "2026-12-02T19:18:50+00:00",
-   "thumb": "thumbs/YkBK9EMuoW0.jpg"
-  },
-  {
-   "id": "xHMUlWcc_lg",
-   "title": "In dieser Stadt winkt man nie zurück 👋",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt winkt niemand zurück, und ich war neu und wusste nicht warum.",
-   "niche": "Wissen",
-   "views": 305,
-   "published": "2026-12-02T18:35:47+00:00",
-   "thumb": "thumbs/xHMUlWcc_lg.jpg"
   }
  ]
 }
