@@ -1,0 +1,123 @@
+{
+  "slug": "geschichte-block-papa-zweites-paar-handschuhe",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Papa immer ein zweites Paar Handschuhe hat 🧤",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa trägt jeden Winter ein zweites Paar Handschuhe herum, das ihm gar nicht passt.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Handschuhe | für wen",
+    "Papas Manteltasche"
+  ],
+  "segments": [
+    {
+      "text": "Heimlich zieht Papa an der Haltestelle ein *zweites* Paar Handschuhe hervor.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🧤"
+      }
+    },
+    {
+      "text": "Sie sind klein und rot und passen nie an seine Hände.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧤",
+        "text": "Kleine rote Handschuhe"
+      }
+    },
+    {
+      "text": "Ich frage, für wen, doch er pfeift nur leise.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Jeden Winter trägt er sie herum, ohne sie anzuziehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🧥"
+      }
+    },
+    {
+      "text": "Doch heute verliere ich im Gedränge wieder einen Handschuh.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧤",
+        "text": "Wieder einer weg"
+      }
+    },
+    {
+      "text": "Papa greift in die Tasche und hält mir ein Paar hin.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🎁",
+        "text": "Ein neues Paar"
+      }
+    },
+    {
+      "text": "Es ist meine Größe, mein Rot, wie jedes Jahr.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "text": "Meine Größe, mein Rot"
+      }
+    },
+    {
+      "text": "Er weiß längst, dass ich jeden Winter einen *verliere*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Dieses Jahr kaufe ich ihm einen Schal.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧣",
+        "text": "Ein Schal für Papa"
+      }
+    }
+  ],
+  "frage": "Wer sorgt bei dir immer heimlich für dich?",
+  "nachbau": "geschichte-zwei-brote"
+}

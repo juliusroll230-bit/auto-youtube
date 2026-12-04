@@ -1,0 +1,107 @@
+{
+  "slug": "erklaert-block-rot-werden-peinlich",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum wirst du rot, wenn es peinlich ist? 😳",
+  "description": "Erklärt in der Blockwelt: Warum dein Gesicht rot wird, wenn dir etwas peinlich ist, und was Darwin darüber schrieb.\n\n#wissen #körper #gefühle #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "gefühle",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Rot werden | Warum",
+    "Dein Gesicht verrät dich"
+  ],
+  "segments": [
+    {
+      "text": "Warum wirst du *rot*, wenn dir etwas peinlich ist?",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "versteckt",
+        "objekt": "😳"
+      }
+    },
+    {
+      "text": "Peinlichkeit setzt Stress in deinem Körper frei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "⚡",
+        "text": "Stress im Körper"
+      }
+    },
+    {
+      "text": "Dabei weiten sich winzige Adern in deinen Wangen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔴",
+        "text": "Adern werden weit"
+      }
+    },
+    {
+      "text": "Aber dann strömt dort mehr Blut hin und leuchtet durch.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "haende"
+        }
+      }
+    },
+    {
+      "text": "Darwin nannte Erröten den menschlichsten Ausdruck von allen.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "📖",
+          "text": "Darwin, 1872"
+        },
+        "rechts": {
+          "objekt": "😳",
+          "text": "Rot werden"
+        }
+      }
+    },
+    {
+      "text": "Dein Gesicht *verrät* dein Gefühl, auch wenn du schweigst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Erröten noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "😳",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Wann bist du zuletzt richtig rot geworden?"
+}

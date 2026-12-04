@@ -1,0 +1,108 @@
+{
+  "slug": "erklaert-block-keine-traenen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du keine Tränen hast? 😢",
+  "description": "Erklärt in der Blockwelt: Wozu der dünne Tränenfilm auf deinen Augen da ist und was ohne ihn passiert.\n\n#wissen #körper #augen #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "augen",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Tränen | Schutzfilm",
+    "Ohne sie brennt es"
+  ],
+  "segments": [
+    {
+      "text": "Was passiert, wenn dein Körper keine *Tränen* mehr macht?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "😢"
+      }
+    },
+    {
+      "text": "Dein Auge ist ständig von einem dünnen Tränenfilm bedeckt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "💧",
+        "text": "Dünner Tränenfilm"
+      }
+    },
+    {
+      "text": "Er hält die Hornhaut feucht und spült Staub weg.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "👁️",
+        "text": "Feucht und sauber"
+      }
+    },
+    {
+      "text": "Aber dann trocknet die Oberfläche aus und brennt.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "angst",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Mit Film bleibt das Auge klar, ohne wird es rau.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "👁️",
+          "text": "Mit Film: klar"
+        },
+        "rechts": {
+          "objekt": "🏜️",
+          "text": "Ohne: trocken, rot"
+        }
+      }
+    },
+    {
+      "text": "Ohne Tränen wird dein Auge leicht *verletzt*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "⚠️"
+      }
+    },
+    {
+      "text": "Und beim nächsten Blinzeln denk an die Frage:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "💧",
+        "text": "Denk an die Frage"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Wann hast du zuletzt vor Rührung geweint?",
+  "nachbau": "erklaert-extreme-hitze-koerper"
+}

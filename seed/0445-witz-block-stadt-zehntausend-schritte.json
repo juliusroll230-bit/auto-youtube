@@ -1,0 +1,118 @@
+{
+  "slug": "witz-block-stadt-zehntausend-schritte",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
+  "description": "Ein Trend-Witz in der Blockwelt: In dieser Stadt zählt jeder 10.000 Schritte am Tag, nur ich laufe einen mehr. Und woher die Zahl wirklich kommt.\n\n#husshusshuss #in dieser stadt #schritte #wissen #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "schritte",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "10.000 Schritte | echt?",
+    "Ich laufe einen mehr"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt zählt jeder jeden Tag zehntausend Schritte.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "schlurft",
+        "text": "10.000 Schritte"
+      }
+    },
+    {
+      "text": "Ich? Ich laufe *zehntausendundeins*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "staunen",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Jeden Abend, mit dem Schrittzähler am Gürtel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📟",
+        "text": "Zähler am Gürtel"
+      }
+    },
+    {
+      "text": "Aber dann lese ich, woher die *Zahl* kommt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "1965 verkaufte eine Firma in Japan einen Schrittzähler.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📟",
+        "text": "Japan, 1965"
+      }
+    },
+    {
+      "text": "Er hieß Zehntausend-Schritte-Messer, die Zahl war *Werbung*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "📟",
+        "text": "Die Zahl war Werbung"
+      }
+    },
+    {
+      "text": "Ich laufe trotzdem weiter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "👟"
+      }
+    }
+  ],
+  "format": "stadt",
+  "frage": "Wie viele Schritte läufst du am Tag?",
+  "quellen": [
+    "https://www.tagesanzeiger.ch/was-die-10000-schritte-regel-mit-den-spielen-in-tokio-zu-tun-hat-752643788153",
+    "https://www.nuhs.edu/debunking-the-10000-step-myth-figuring-out-what-actually-matters/"
+  ]
+}

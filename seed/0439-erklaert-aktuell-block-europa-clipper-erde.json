@@ -1,0 +1,122 @@
+{
+  "slug": "erklaert-aktuell-block-europa-clipper-erde",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum fliegt die Jupiter-Sonde erst zur Erde? 🚀",
+  "description": "Aktuell in der Blockwelt: Am 3. Dezember 2026 flog die NASA-Sonde Europa Clipper an der Erde vorbei und nutzte unsere Schwerkraft als Schwung für die Reise zum Jupitermond Europa (Quellen: NASA Science und NASA JPL).\n\n#wissen #aktuell #weltraum #nasa #shorts",
+  "tags": [
+    "wissen",
+    "aktuell",
+    "weltraum",
+    "nasa",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Europa Clipper | Erd-Schwung",
+    "Schwerkraft als Schleuder"
+  ],
+  "segments": [
+    {
+      "text": "Warum fliegt eine Jupiter-Sonde erst an der *Erde* vorbei?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🛰️"
+      }
+    },
+    {
+      "text": "Am 3. Dezember flog Europa Clipper an uns vorbei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "📅",
+        "text": "3. Dezember 2026"
+      }
+    },
+    {
+      "text": "Die Erde zieht die Sonde an und schleudert sie weiter.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🌍",
+        "text": "Schleudert sie weiter"
+      }
+    },
+    {
+      "text": "Aber dann ist sie schneller, ohne zusätzlichen Treibstoff.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Sie wiegt rund sechs Tonnen und erreicht Jupiter im April 2030.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🛰️",
+          "text": "6.000 Kilogramm"
+        },
+        "rechts": {
+          "objekt": "🪐",
+          "text": "Jupiter im April 2030"
+        }
+      }
+    },
+    {
+      "text": "Ihr Ziel ist der Jupitermond Europa mit seinem Eispanzer.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Ziel: Mond Europa"
+      }
+    },
+    {
+      "text": "Die Erde ist also ein *Sprungbrett* für die Reise.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Der Flug dauert noch Jahre, also viel Geduld.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏳",
+        "text": "Noch Jahre unterwegs"
+      }
+    }
+  ],
+  "aktuell": true,
+  "frage": "Wohin würdest du eine Sonde schicken?",
+  "quellen": [
+    "https://science.nasa.gov/mission/europa-clipper/earth-flyby/",
+    "https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/"
+  ]
+}
