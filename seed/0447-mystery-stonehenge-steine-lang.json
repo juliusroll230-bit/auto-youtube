@@ -1,0 +1,695 @@
+{
+  "slug": "mystery-stonehenge-steine-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#1a1a2e",
+    "#c9a66b"
+  ],
+  "accent": "#ffd166",
+  "title": "Stonehenge: Woher stammen seine Steine? 🪨",
+  "description": "Die Steine von Stonehenge kamen aus Wiltshire, aus Wales und aus Schottland. Wir erzählen, was Forscher belegt haben, was Vermutung ist und was nur eine Legende bleibt. Quellen: Wikipedia (de und en), Archaeology International (UCL Press, 2024), Nature (2024).\n\n#mystery #rätsel #geschichte #stonehenge #steinzeit",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "geschichte",
+    "stonehenge",
+    "steinzeit"
+  ],
+  "figur": {
+    "farbe": "rot",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Stonehenge | Woher?",
+    "Steine aus Schottland"
+  ],
+  "frage": "Warum schleppten sie Steine aus Wales und Schottland?",
+  "segments": [
+    {
+      "text": "Auf einer Ebene in Südengland stehen riesige Steine im Kreis, und niemand schrieb je auf, warum.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🪨"
+      }
+    },
+    {
+      "text": "Jeder kennt Stonehenge, doch kaum jemand weiß, wie die Steine dorthin kamen. Genau das ist heute unser Rätsel.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Woher? Wie? Warum?"
+      }
+    },
+    {
+      "text": "Wir erzählen, was Forscher belegt haben, was nur Vermutung ist und was ein Märchen aus dem Mittelalter bleibt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔍",
+        "text": "Belege und Legenden"
+      }
+    },
+    {
+      "text": "Wir reisen nach Wales, nach Schottland, zu den großen Steinen auf der Ebene und zu einem Dorf aus der Steinzeit.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Der Plan"
+      }
+    },
+    {
+      "text": "Die Ebene heißt Salisbury Plain. Hier beginnt die Geschichte vor etwa fünftausend Jahren mit einem Graben und einem Wall.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🌾"
+      }
+    },
+    {
+      "text": "Die Menschen dieser Zeit lebten als Bauern, hielten Rinder und Schweine und hatten gerade erst begonnen, große Gemeinschaftsbauten zu errichten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🐄",
+        "text": "Bauern der Steinzeit"
+      }
+    },
+    {
+      "text": "Um 3000 vor Christus heben Menschen einen kreisrunden Graben aus und häufen die Erde zu einem Wall auf.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "3000 v. Chr.",
+        "text": "Graben und Wall",
+        "objekt": "⭕"
+      }
+    },
+    {
+      "text": "Innen graben sie 56 Löcher, die heute Aubrey-Löcher heißen, nach einem Gelehrten, der sie im siebzehnten Jahrhundert bemerkte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⚫",
+        "text": "56 Löcher"
+      }
+    },
+    {
+      "text": "Ob in den Löchern zuerst Holzpfosten oder kleine Steine standen, wissen die Forscher bis heute nicht sicher.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Sicher ist: Schon früh wurden hier Tote verbrannt und ihre Asche beigesetzt. Stonehenge war auch ein Ort des Abschieds.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🕯️",
+        "text": "Ort des Abschieds"
+      }
+    },
+    {
+      "text": "Dann, etwa fünfhundert Jahre später, ändert sich alles, denn die großen Steine kommen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪨",
+        "text": "Die großen Steine"
+      }
+    },
+    {
+      "text": "Es sind die Sarsen-Steine, die riesigen grauen Blöcke, die auf jedem Foto sofort auffallen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🗿"
+      }
+    },
+    {
+      "text": "Ein einzelner Sarsen wiegt oft um die fünfundzwanzig Tonnen, so viel wie vier Elefanten.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 25,
+        "einheit": "Tonnen",
+        "objekt": "🐘",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Man muss sich das vorstellen: Hunderte Menschen, die zusammen an Seilen ziehen, jeden Tag ein kleines Stück weiter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "💪"
+      }
+    },
+    {
+      "text": "Die Steine sind etwa vier Meter hoch und zwei Meter breit, und darauf liegen waagerechte Decksteine.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🏛️",
+        "text": "Steine mit Deckstein"
+      }
+    },
+    {
+      "text": "Diese Decksteine halten mit Zapfen und Löchern, so wie Holzbalken, nur eben aus Stein.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔩"
+      }
+    },
+    {
+      "text": "Dieser Holzbau-Trick findet sich bei keinem vergleichbaren Denkmal jener Zeit. Hier arbeiteten Steinmetze mit Zimmermanns-Wissen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔩",
+        "text": "Zapfen und Loch"
+      }
+    },
+    {
+      "text": "Doch woher kamen diese Riesen? Lange blieb auch das ein Rätsel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Woher kamen sie?"
+      }
+    },
+    {
+      "text": "Im Jahr 2020 verglich ein Team der Universität Brighton die Steine chemisch mit Gestein aus der Umgebung.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔬"
+      }
+    },
+    {
+      "text": "Das Ergebnis passt zu einem Waldgebiet namens West Woods bei Marlborough, etwa fünfundzwanzig Kilometer nördlich von Stonehenge.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🌲",
+        "text": "West Woods, 25 km"
+      }
+    },
+    {
+      "text": "Das ist für Stonehenge fast ein Nachbarschaftsweg, und doch ein mühsamer, denn jeder Block wiegt viele Tonnen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛣️",
+        "text": "Mühsamer Weg"
+      }
+    },
+    {
+      "text": "Wie zog man sie? Mit Schlitten, Seilen und vielen Menschen. Versuche zeigen, dass das mit Muskelkraft möglich ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🪢"
+      }
+    },
+    {
+      "text": "Bis heute stehen Teile dieser Steine an ihrem Platz, und wer im Sommer morgens dort steht, spürt, wie alt dieser Ort ist.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Auch das Aufrichten stellt man sich so vor: ein Loch graben, den Stein hineinkippen und mit Seilen hochziehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⬆️",
+        "text": "Seil und Loch"
+      }
+    },
+    {
+      "text": "Aber das sind nur die großen Steine. Es gibt noch kleinere, blaugraue, und die haben eine viel weitere Reise hinter sich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🔵"
+      }
+    },
+    {
+      "text": "Man nennt sie Blausteine, im Englischen Bluestones, und ursprünglich gab es wohl etwa achtzig davon.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔵",
+        "text": "Blausteine, etwa 80"
+      }
+    },
+    {
+      "text": "Sie wiegen nur ein bis drei Tonnen, stammen aber aus den Preseli-Bergen in Westwales, rund zweihundertvierzig Kilometer entfernt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "⛰️",
+        "text": "Preseli, Wales"
+      }
+    },
+    {
+      "text": "Schon 1923 verglich ein Forscher namens Herbert Thomas die gefleckten Dolerit-Steine mit Felsen in genau diesen Bergen.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Von Wales nach Süden"
+      }
+    },
+    {
+      "text": "Warum schleppte jemand Steine so weit? Das ist die große Frage, auf die es nur Vermutungen gibt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🤷"
+      }
+    },
+    {
+      "text": "Eine Vermutung: Diese Steine waren schon am Ursprungsort heilig, und die Menschen wollten ein Stück davon bei sich haben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "✨",
+        "text": "Heilige Steine?"
+      }
+    },
+    {
+      "text": "Die Altersangaben der Forscher sind übrigens Spannen, denn niemand kann das Datum genau auf das Jahr festlegen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "In Waun Mawn, in den Preseli-Bergen, fanden Forscher Spuren eines Steinkreises mit etwa hundertzehn Metern Durchmesser.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Manche denken, dieser Kreis wurde abgebaut und in Stonehenge neu aufgebaut. Das ist eine Deutung, bewiesen ist sie nicht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Und wie kamen sie nach Süden, auf dem Wasser oder über Land? Auch darüber streiten Fachleute bis heute.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🌊"
+      }
+    },
+    {
+      "text": "Der Archäologe Mike Pitts hält den Landweg für wahrscheinlicher, mit Schlitten und Seilen quer durch die Hügel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛷",
+        "text": "Über Land?"
+      }
+    },
+    {
+      "text": "Interessant ist: Einige dieser Gesteine klingen. Schlägt man auf bestimmte Stücke, tönen sie fast wie eine Glocke.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Im walisischen Dorf Maenclochog, dem Dorf der klingenden Steine, dienten solche Felsen bis ins achtzehnte Jahrhundert als Kirchenglocken.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🔔",
+        "text": "Steine als Glocken"
+      }
+    },
+    {
+      "text": "Vielleicht war es also nicht nur ein Bild, sondern auch ein Klang, der diese Steine so wertvoll machte. Das ist eine Idee.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🎶",
+        "text": "Klang als Grund?"
+      }
+    },
+    {
+      "text": "Doch jetzt kommt die größte Überraschung. Ein einziger Stein liegt flach im Zentrum, der sogenannte Altarstein.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🟥"
+      }
+    },
+    {
+      "text": "Er wiegt etwa sechs Tonnen und besteht aus rotem Sandstein. Lange hielt man ihn für einen Stein aus Wales.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🟥",
+        "text": "Roter Sandstein"
+      }
+    },
+    {
+      "text": "Im Jahr 2024 veröffentlichte ein Team der Curtin-Universität in Australien in der Zeitschrift Nature eine neue Antwort.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📰"
+      }
+    },
+    {
+      "text": "Der Altarstein stammt aus einem Becken im Nordosten Schottlands, dem Orcadian Basin, und reiste mehr als siebenhundert Kilometer.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🏴",
+        "text": "Aus Schottland"
+      }
+    },
+    {
+      "text": "Etwa 700 Kilometer legte dieser Stein zurück, in der Jungsteinzeit, ohne Straßen und ohne Maschinen.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 700,
+        "einheit": "Kilometer",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Das zeigt: Schon vor viereinhalbtausend Jahren gab es Verbindungen zwischen dem Süden und dem hohen Norden Britanniens.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧭",
+        "text": "Weite Verbindungen"
+      }
+    },
+    {
+      "text": "Niemand schleppt einen Stein siebenhundert Kilometer weit, ohne dass viele Menschen und ein gemeinsamer Plan dahinterstehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤝"
+      }
+    },
+    {
+      "text": "Die Arbeit an Stonehenge ging über viele Generationen. Kein einzelner Mensch hat den Kreis je fertig gesehen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Und die Menschen brauchten einen Ort, an dem sie sich trafen. Ein solcher Ort liegt nur etwa drei Kilometer entfernt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "📍",
+        "text": "3 Kilometer entfernt"
+      }
+    },
+    {
+      "text": "Er heißt Durrington Walls, und dort fanden Forscher die Reste einer großen Siedlung aus derselben Zeit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🏘️"
+      }
+    },
+    {
+      "text": "Dort lagen viele Knochen von Schweinen und Rindern, ein Zeichen für große Feste, wohl im Winter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🍖",
+        "text": "Große Festmähler"
+      }
+    },
+    {
+      "text": "Möglicherweise kamen Menschen aus ganz Britannien, brachten ihre Tiere mit und feierten gemeinsam die Sonnenwende.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "dorf",
+        "objekt": "🎉",
+        "text": "Fest zur Sonnenwende"
+      }
+    },
+    {
+      "text": "Damit sind wir bei der Frage, wozu Stonehenge diente. Dafür gibt es mehrere Vorschläge, und keiner ist ganz sicher.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    },
+    {
+      "text": "Der erste Vorschlag: ein Kalender. Zur Sommersonnenwende geht die Sonne über dem sogenannten Heel Stone auf.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☀️",
+        "text": "Sonne am Heel Stone"
+      }
+    },
+    {
+      "text": "Zur Wintersonnenwende sieht man von der Mitte aus die Sonne zwischen den Steinen untergehen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🌅",
+        "text": "Winter:"
+      }
+    },
+    {
+      "text": "Der zweite Vorschlag: ein Ort für die Toten. Hier wurden über viele Jahrhunderte Menschen beigesetzt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🕯️"
+      }
+    },
+    {
+      "text": "Der dritte Vorschlag: ein Treffpunkt, der Gemeinschaften aus vielen Gegenden verband. Auch das passt zu den Funden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🤝",
+        "text": "Ein Treffpunkt"
+      }
+    },
+    {
+      "text": "Wahrscheinlich war es von allem etwas. Ein Ort kann gleichzeitig Kalender, Friedhof und Festplatz sein.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🧩",
+        "text": "Von allem etwas"
+      }
+    },
+    {
+      "text": "Nun zur Legende, die jeder Brite kennt, im zwölften Jahrhundert aufgeschrieben vom Geistlichen Geoffrey von Monmouth.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "📜"
+      }
+    },
+    {
+      "text": "Auch heute noch kommen zur Sommersonnenwende tausende Menschen, um den Sonnenaufgang zwischen den Steinen zu sehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌅",
+        "text": "Sonnenaufgang heute"
+      }
+    },
+    {
+      "text": "Darin ließ der Zauberer Merlin die Steine aus Irland holen, mit Magie, weil sie heilende Kräfte haben sollten.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Das ist eine Sage, kein Bericht. Aber sie zeigt, dass im Mittelalter niemand mehr wusste, wer Stonehenge gebaut hatte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📚"
+      }
+    },
+    {
+      "text": "Und noch etwas überrascht: Die Erbauer kannten keine Schrift und wohl noch kein Rad, doch ihr Kreis steht bis heute.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛞",
+        "text": "Ohne Schrift, ohne Rad"
+      }
+    },
+    {
+      "text": "Im Jahr 1986 wurde der Ort zum Welterbe der UNESCO erklärt, damit auch die Landschaft ringsum geschützt bleibt.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1986",
+        "text": "UNESCO-Welterbe",
+        "objekt": "🏛️"
+      }
+    },
+    {
+      "text": "Viele Steine sind im Lauf der Jahrtausende umgefallen, zerbrochen oder wurden weggebracht. Was wir sehen, ist nur ein Teil.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧱",
+        "text": "Nur ein Teil"
+      }
+    },
+    {
+      "text": "Das macht es schwer, das ursprüngliche Bild zu erkennen, und Forscher setzen es Stück für Stück zusammen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🧩"
+      }
+    },
+    {
+      "text": "Auch Radar im Boden findet immer neue Gruben und Gräben rund um den Kreis, ohne dass jemand graben muss.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "📡",
+        "text": "Radar im Boden"
+      }
+    },
+    {
+      "text": "Neue Methoden zeigen jedes Jahr etwas anderes: chemische Fingerabdrücke, Radar im Boden und genauere Datierungen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🔬",
+        "text": "Neue Methoden"
+      }
+    },
+    {
+      "text": "So wurde aus einem Rätsel über das Ob eines über das Wie, und jede Antwort stellt eine neue Frage.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Neue Fragen"
+      }
+    },
+    {
+      "text": "Was bleibt, ist ein Kreis aus Steinen von drei verschiedenen Orten, zusammengebracht von Menschen, die kein Wort hinterließen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪨"
+      }
+    },
+    {
+      "text": "Vielleicht ist das der Kern des Rätsels: Sie wollten etwas bauen, das länger hält als sie selbst.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏳",
+        "text": "Länger als wir"
+      }
+    },
+    {
+      "text": "Und es hat funktioniert, über viereinhalb Jahrtausende, durch Winter, Stürme und Millionen von Besuchern.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌄"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Warum, glaubst du, schleppten sie Steine aus Wales und Schottland? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    }
+  ]
+}

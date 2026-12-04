@@ -1,0 +1,116 @@
+{
+  "slug": "geschichte-block-zettel-in-buechern",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Wer steckt die Zettel in die Bücher? 📚",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: In den Büchern der Schulbücherei stecken Zettel mit einem Satz, und niemand weiß, von wem.\n\n#geschichte #erzählung #schule #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "schule",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Zettel | in Büchern",
+    "Wer schreibt sie"
+  ],
+  "segments": [
+    {
+      "text": "Jedes Buch in unserer Bücherei birgt einen *Zettel* mit einem Satz.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📚"
+      }
+    },
+    {
+      "text": "Auf einem steht: Du schaffst das, auch die Mathearbeit.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "📝",
+          "text": "Du schaffst das"
+        },
+        "rechts": {
+          "objekt": "📚",
+          "text": "Jeder Zettel anders"
+        }
+      }
+    },
+    {
+      "text": "Wir rätseln, wer sie schreibt, doch niemand hat es gesehen.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch heute bleibe ich nach dem Unterricht länger.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "versteckt",
+        "objekt": "🕵️"
+      }
+    },
+    {
+      "text": "Frau Lenz sitzt am Tisch und schreibt einen neuen Zettel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "✍️",
+        "text": "Frau Lenz schreibt"
+      }
+    },
+    {
+      "text": "Sie sieht, welche Bücher wir ausleihen, und schreibt etwas Passendes.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "schule",
+        "objekt": "📖",
+        "text": "Passend zum Buch"
+      }
+    },
+    {
+      "text": "Die Zettel sind ihr *Weg*, uns still Mut zu machen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seitdem stecke ich auch einen Zettel ins Buch.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "✉️",
+        "text": "Mein erster Zettel"
+      }
+    }
+  ],
+  "frage": "Welchen Satz würdest du in ein Buch stecken?"
+}

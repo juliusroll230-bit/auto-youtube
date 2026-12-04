@@ -1,0 +1,116 @@
+{
+  "slug": "wissen-block-erste-webcam-kaffeekanne",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum filmte die erste Webcam eine Kaffeekanne? ☕",
+  "description": "Erklärt in der Blockwelt: 1991 beobachtete die erste Webcam der Welt eine Kaffeekanne in einem Labor der Universität Cambridge. Wie daraus ein Internet-Star wurde.\n\n#wissen #technik #geschichte #internet #shorts",
+  "tags": [
+    "wissen",
+    "technik",
+    "geschichte",
+    "internet",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Webcam | Kaffeekanne",
+    "Der erste Internet-Star"
+  ],
+  "segments": [
+    {
+      "text": "Du streamst, doch die erste *Webcam* filmte nur eine Kaffeekanne.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "☕"
+      }
+    },
+    {
+      "text": "Sie hing in einem Labor der Universität Cambridge.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔬",
+        "text": "Labor in Cambridge"
+      }
+    },
+    {
+      "text": "Forscher wollten nicht umsonst zur leeren Kanne laufen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🚶",
+        "text": "Umsonst gelaufen"
+      }
+    },
+    {
+      "text": "Also schauten sie vom Rechner aus auf das Bild.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Aber dann kam das Bild ins Internet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🌐",
+        "text": "Ab 1993 online"
+      }
+    },
+    {
+      "text": "Menschen aus aller Welt schauten einer Kanne zu.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "buero",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Weltweit zugeschaut"
+      }
+    },
+    {
+      "text": "Die Kanne war der erste *Internet-Star*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Bis 2001 lief die Kamera, dann wurde sie abgeschaltet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📷",
+        "text": "Aus im Jahr 2001"
+      }
+    }
+  ],
+  "frage": "Welche Webcam hast du schon mal angeschaut?",
+  "quellen": [
+    "https://www.cl.cam.ac.uk/coffee/coffee.html",
+    "https://www.bbc.com/news/technology-20439301"
+  ]
+}

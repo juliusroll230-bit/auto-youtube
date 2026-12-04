@@ -1,0 +1,117 @@
+{
+  "slug": "fakten-block-venus-tag-laenger-als-jahr",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Fakten",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum dauert ein Venustag länger als ein Jahr? 🪐",
+  "description": "Fakten in der Blockwelt: Die Venus dreht sich in rund 243 Erdentagen einmal um sich selbst, ihr Jahr dauert nur etwa 225 Erdentage. Dazu kommt die Drehung rückwärts.\n\n#fakten #wissen #venus #weltraum #shorts",
+  "tags": [
+    "fakten",
+    "wissen",
+    "venus",
+    "weltraum",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Venus | 243 Tage",
+    "Tag länger als Jahr"
+  ],
+  "segments": [
+    {
+      "text": "*243* Erdentage dauert ein einziger Tag auf Venus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🪐"
+      }
+    },
+    {
+      "text": "Ihr Jahr ist kürzer: nur etwa 225 Erdentage.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪐",
+        "text": "Jahr: 225 Tage"
+      }
+    },
+    {
+      "text": "Eine einzige Drehung dauert fast acht Erdmonate.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🐌",
+        "text": "Extrem langsam"
+      }
+    },
+    {
+      "text": "Aber dann kommt das Seltsame: Sie dreht sich *rückwärts*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "haende"
+        }
+      }
+    },
+    {
+      "text": "Die Sonne geht dort im Westen auf.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌅",
+        "text": "Sonne im Westen"
+      }
+    },
+    {
+      "text": "Von Sonnenaufgang bis Sonnenaufgang vergehen etwa 117 Erdentage.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Sonnentag: 117 Tage"
+      }
+    },
+    {
+      "text": "Darum ist ein Venustag länger als ein *Venusjahr*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Und merk dir die verrückteste Zahl von allen:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪐",
+        "text": "Die verrückteste Zahl"
+      }
+    }
+  ],
+  "ende": "loop",
+  "frage": "Wie lange hältst du einen Tag auf Venus aus?",
+  "quellen": [
+    "https://science.nasa.gov/venus/",
+    "https://hirecadd.com/articles/pure-curiosity-day-longer-than-year-venus/"
+  ]
+}
