@@ -6,11 +6,92 @@
  },
  "videos": [
   {
+   "id": "AZVcomYk61M",
+   "title": "Der Somerton-Mann: Wer war der Tote am Strand? 🏖️",
+   "text": "Am 1. Dezember 1948 wird in Adelaide ein unbekannter Mann tot am Strand gefunden. Wir erzählen den Fall des Somerton-Manns: der Fund, der Koffer, der Zettel mit „Tamám Shud“, der Code und was Forscher 2022 über seine Identität berichteten.",
+   "niche": "Geschichte",
+   "views": 1,
+   "published": "2026-12-03T19:02:40+00:00",
+   "thumb": "thumbs/AZVcomYk61M.jpg"
+  },
+  {
+   "id": "nrY6yTpKVAE",
+   "title": "Warum Papa abends den Schlüssel unter die Matte legt 🔑",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa legt jeden Abend den Schlüssel unter die Matte, und ich wollte wissen, für wen.",
+   "niche": "Geschichte",
+   "views": 470,
+   "published": "2026-12-03T18:35:53+00:00",
+   "thumb": "thumbs/nrY6yTpKVAE.jpg"
+  },
+  {
+   "id": "HRHSl0eFOBk",
+   "title": "Warum siehst du nach dem Blitz Flecken? 📸",
+   "text": "Erklärt in der Blockwelt: Warum helle Lichtblitze im Auge nachwirken.",
+   "niche": "Wissen",
+   "views": 627,
+   "published": "2026-12-03T17:35:46+00:00",
+   "thumb": "thumbs/HRHSl0eFOBk.jpg"
+  },
+  {
+   "id": "qyz_9921TNo",
+   "title": "Warum hast du einen Kloß im Hals? 😢",
+   "text": "Erklärt in der Blockwelt: Warum starke Gefühle ein Druckgefühl im Hals auslösen können.",
+   "niche": "Wissen",
+   "views": 838,
+   "published": "2026-12-03T16:36:00+00:00",
+   "thumb": "thumbs/qyz_9921TNo.jpg"
+  },
+  {
+   "id": "PZe5oAY68Xw",
+   "title": "Warum fühlt sich Wasser kälter an als Luft? 💧",
+   "text": "Erklärt in der Blockwelt: Warum gleich kaltes Wasser viel kälter wirkt als Luft.",
+   "niche": "Wissen",
+   "views": 985,
+   "published": "2026-12-03T15:35:58+00:00",
+   "thumb": "thumbs/PZe5oAY68Xw.jpg"
+  },
+  {
+   "id": "fXV_vclKpzM",
+   "title": "Der Hund, der mittags am Schultor wartet 🐕",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Ein Hund sitzt jeden Mittag am Schultor, und niemand weiß, auf wen er wartet.",
+   "niche": "Geschichte",
+   "views": 1029,
+   "published": "2026-12-03T14:35:50+00:00",
+   "thumb": "thumbs/fXV_vclKpzM.jpg"
+  },
+  {
+   "id": "Nd9PVIEDVCw",
+   "title": "Warum Papa jeden Morgen den Umweg fährt 🚗",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa fährt jeden Morgen einen Umweg zur Arbeit, und ich wollte wissen warum.",
+   "niche": "Geschichte",
+   "views": 1024,
+   "published": "2026-12-03T13:35:55+00:00",
+   "thumb": "thumbs/Nd9PVIEDVCw.jpg"
+  },
+  {
+   "id": "Ok8MB7JYtPE",
+   "title": "Demeter, Persephone und die Jahreszeiten: Griechische Götter",
+   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Demeter, Persephone und die Jahreszeiten“.",
+   "niche": "Geschichte",
+   "views": 310,
+   "published": "2026-12-03T12:36:02+00:00",
+   "thumb": "thumbs/Ok8MB7JYtPE.jpg"
+  },
+  {
+   "id": "Ks8cw0vYueU",
+   "title": "In dieser Stadt isst niemand den letzten Bissen 🍽️",
+   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt bleibt auf jedem Teller ein Bissen übrig, und ich hatte Hunger.",
+   "niche": "Wissen",
+   "views": 718,
+   "published": "2026-12-03T10:35:41+00:00",
+   "thumb": "thumbs/Ks8cw0vYueU.jpg"
+  },
+  {
    "id": "YkBK9EMuoW0",
    "title": "Nazca-Linien: Wozu zeichnete man Bilder für den Himmel? 🦅",
    "text": "In der Wüste von Peru liegen riesige Figuren, die man nur von oben erkennt. Wir erzählen die Geschichte der Nazca-Linien: Entdeckung, Technik, Theorien und was Forscher heute wissen.",
    "niche": "Geschichte",
-   "views": 0,
+   "views": 4,
    "published": "2026-12-02T19:18:50+00:00",
    "thumb": "thumbs/YkBK9EMuoW0.jpg"
   },
@@ -19,7 +100,7 @@
    "title": "In dieser Stadt winkt man nie zurück 👋",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt winkt niemand zurück, und ich war neu und wusste nicht warum.",
    "niche": "Wissen",
-   "views": 225,
+   "views": 305,
    "published": "2026-12-02T18:35:47+00:00",
    "thumb": "thumbs/xHMUlWcc_lg.jpg"
   },
@@ -28,7 +109,7 @@
    "title": "Wie schlafen Delfine, ohne zu ertrinken? 🐬",
    "text": "Erklärt in der Blockwelt: Warum Delfine nur mit einer Gehirnhälfte schlafen und dabei ein Auge offen halten.",
    "niche": "Wissen",
-   "views": 234,
+   "views": 266,
    "published": "2026-12-02T17:35:45+00:00",
    "thumb": "thumbs/ZkbXYA8r_WA.jpg"
   },
@@ -37,7 +118,7 @@
    "title": "In dieser Stadt geht man nie zweimal denselben Weg 🧭",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt nimmt man jeden Tag eine andere Strecke, und ich wusste nicht warum.",
    "niche": "Wissen",
-   "views": 863,
+   "views": 868,
    "published": "2026-12-02T16:35:52+00:00",
    "thumb": "thumbs/bBHNIaSmKgM.jpg"
   },
@@ -46,7 +127,7 @@
    "title": "In dieser Stadt fährt niemand mit der letzten Bahn 🚋",
    "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt steigt niemand in die letzte Bahn, und ich verpasste die davor.",
    "niche": "Wissen",
-   "views": 563,
+   "views": 557,
    "published": "2026-12-02T15:35:40+00:00",
    "thumb": "thumbs/A0UQxG2KCxk.jpg"
   },
@@ -55,90 +136,9 @@
    "title": "Warum tut ein Bauchplatscher so weh? 💦",
    "text": "Erklärt in der Blockwelt: Warum Wasser hart wirken kann, wenn du flach darauf landest.",
    "niche": "Wissen",
-   "views": 863,
+   "views": 866,
    "published": "2026-12-02T14:35:52+00:00",
    "thumb": "thumbs/sD-4b6892Mk.jpg"
-  },
-  {
-   "id": "sV0cgUzYayM",
-   "title": "Hörst du in der Muschel wirklich das Meer? 🐚",
-   "text": "Erklärt in der Blockwelt: Was du wirklich hörst, wenn du eine Muschel ans Ohr hältst.",
-   "niche": "Wissen",
-   "views": 914,
-   "published": "2026-12-02T13:35:50+00:00",
-   "thumb": "thumbs/sV0cgUzYayM.jpg"
-  },
-  {
-   "id": "tkINBygtOqc",
-   "title": "Was wäre, wenn die Menschen nie ein Feuer bekommen hätten?",
-   "text": "Ausschnitt aus „Die GANZE Geschichte der griechischen Götter in 13 Minuten ⚡“, Kapitel „Prometheus bringt das Feuer“.",
-   "niche": "Geschichte",
-   "views": 111,
-   "published": "2026-12-02T12:35:25+00:00",
-   "thumb": "thumbs/tkINBygtOqc.jpg"
-  },
-  {
-   "id": "ZyHpjru8U8U",
-   "title": "Wer gießt die Blumen auf Omas Fensterbank? 🌷",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma liegt im Krankenhaus, und trotzdem sind ihre Blumen jeden Morgen nass.",
-   "niche": "Geschichte",
-   "views": 300,
-   "published": "2026-12-02T10:35:58+00:00",
-   "thumb": "thumbs/ZyHpjru8U8U.jpg"
-  },
-  {
-   "id": "RenA5CrJlxo",
-   "title": "Antikythera: Die Maschine, die es nicht geben dürfte ⚙️",
-   "text": "Taucher holen im Jahr 1900 einen verklumpten Bronzefund aus einem Schiffswrack, und darin stecken Zahnräder. Wir erzählen die Geschichte des Mechanismus von Antikythera: Fund, Funktion, Forschung und die offenen Fragen.",
-   "niche": "Geschichte",
-   "views": 4,
-   "published": "2026-12-01T19:00:05+00:00",
-   "thumb": "thumbs/RenA5CrJlxo.jpg"
-  },
-  {
-   "id": "ARaa65SlDI8",
-   "title": "Warum Opa das Flurlicht nie ausmacht 💡",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa lässt jede Nacht das Flurlicht brennen, obwohl es teuer ist, und ich wollte wissen, für wen.",
-   "niche": "Geschichte",
-   "views": 520,
-   "published": "2026-12-01T18:35:36+00:00",
-   "thumb": "thumbs/ARaa65SlDI8.jpg"
-  },
-  {
-   "id": "FLwFwX6shr4",
-   "title": "Warum fällt ein Flugzeug nicht vom Himmel? ✈️",
-   "text": "Erklärt in der Blockwelt: Wie ein tonnenschweres Flugzeug in der Luft bleibt, durch Flügel, Tempo und Auftrieb.",
-   "niche": "Wissen",
-   "views": 758,
-   "published": "2026-12-01T17:35:38+00:00",
-   "thumb": "thumbs/FLwFwX6shr4.jpg"
-  },
-  {
-   "id": "T3dbaTnBstM",
-   "title": "Warum knirscht Schnee unter deinen Schuhen? ❄️",
-   "text": "Erklärt in der Blockwelt: Warum Schnee beim Draufgehen knirscht und wie das mit Eiskristallen zusammenhängt.",
-   "niche": "Wissen",
-   "views": 885,
-   "published": "2026-12-01T16:35:29+00:00",
-   "thumb": "thumbs/T3dbaTnBstM.jpg"
-  },
-  {
-   "id": "Sgpkc-VLjv8",
-   "title": "Warum der Postbote bei Frau Albers klingelt 📮",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Der Postbote klingelt jeden Tag bei Frau Albers, obwohl er nie Post für sie hat.",
-   "niche": "Geschichte",
-   "views": 1,
-   "published": "2026-12-01T15:35:39+00:00",
-   "thumb": "thumbs/Sgpkc-VLjv8.jpg"
-  },
-  {
-   "id": "81jQpj0BbAw",
-   "title": "Warum Oma immer einen Teller mehr deckt 🍽️",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma deckt jeden Abend für fünf, obwohl wir nur vier sind, und eines Abends klingelt es.",
-   "niche": "Geschichte",
-   "views": 1000,
-   "published": "2026-12-01T14:35:51+00:00",
-   "thumb": "thumbs/81jQpj0BbAw.jpg"
   }
  ]
 }
