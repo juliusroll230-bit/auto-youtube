@@ -6,6 +6,42 @@
  },
  "videos": [
   {
+   "id": "It87ghOkDuM",
+   "title": "Was passiert, wenn dir die Luft dünn wird? 🏔️",
+   "text": "Erklärt in der Blockwelt: Was dein Körper in großer Höhe macht, wenn weniger Sauerstoff ankommt.",
+   "niche": "Wissen",
+   "views": 144,
+   "published": "2026-12-04T14:36:04+00:00",
+   "thumb": "thumbs/It87ghOkDuM.jpg"
+  },
+  {
+   "id": "l76-xhXVgPQ",
+   "title": "Der Schirm an der Bank am Dorfplatz ☂️",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Am Dorfplatz hängt bei Regen immer ein Schirm an der Bank, und niemand weiß, wer ihn aufhängt.",
+   "niche": "Geschichte",
+   "views": 408,
+   "published": "2026-12-04T13:35:51+00:00",
+   "thumb": "thumbs/l76-xhXVgPQ.jpg"
+  },
+  {
+   "id": "G0SJnvQFfaY",
+   "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
+   "text": "Erklärt in der Blockwelt: Warum der Magen auch ohne Hunger knurrt und was dabei wirklich passiert.",
+   "niche": "Wissen",
+   "views": 551,
+   "published": "2026-12-04T12:35:46+00:00",
+   "thumb": "thumbs/G0SJnvQFfaY.jpg"
+  },
+  {
+   "id": "o0X0B_iRBPY",
+   "title": "Wie viele Tiere wohnen heimlich bei dir? 🪲",
+   "text": "Aktuell in der Blockwelt: Eine neue Studie in der Fachzeitschrift Ecology hat über zweitausend wilde Tierarten in Häusern in den USA und Kanada gezählt (Meldungen vom 24. bis 27.11.2026).",
+   "niche": "Wissen",
+   "views": 224,
+   "published": "2026-12-04T10:35:34+00:00",
+   "thumb": "thumbs/o0X0B_iRBPY.jpg"
+  },
+  {
    "id": "AZVcomYk61M",
    "title": "Der Somerton-Mann: Wer war der Tote am Strand? 🏖️",
    "text": "Am 1. Dezember 1948 wird in Adelaide ein unbekannter Mann tot am Strand gefunden. Wir erzählen den Fall des Somerton-Manns: der Fund, der Koffer, der Zettel mit „Tamám Shud“, der Code und was Forscher 2022 über seine Identität berichteten.",
@@ -19,7 +55,7 @@
    "title": "Warum Papa abends den Schlüssel unter die Matte legt 🔑",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa legt jeden Abend den Schlüssel unter die Matte, und ich wollte wissen, für wen.",
    "niche": "Geschichte",
-   "views": 470,
+   "views": 626,
    "published": "2026-12-03T18:35:53+00:00",
    "thumb": "thumbs/nrY6yTpKVAE.jpg"
   },
@@ -28,7 +64,7 @@
    "title": "Warum siehst du nach dem Blitz Flecken? 📸",
    "text": "Erklärt in der Blockwelt: Warum helle Lichtblitze im Auge nachwirken.",
    "niche": "Wissen",
-   "views": 627,
+   "views": 629,
    "published": "2026-12-03T17:35:46+00:00",
    "thumb": "thumbs/HRHSl0eFOBk.jpg"
   },
@@ -37,7 +73,7 @@
    "title": "Warum hast du einen Kloß im Hals? 😢",
    "text": "Erklärt in der Blockwelt: Warum starke Gefühle ein Druckgefühl im Hals auslösen können.",
    "niche": "Wissen",
-   "views": 838,
+   "views": 840,
    "published": "2026-12-03T16:36:00+00:00",
    "thumb": "thumbs/qyz_9921TNo.jpg"
   },
@@ -103,42 +139,6 @@
    "views": 305,
    "published": "2026-12-02T18:35:47+00:00",
    "thumb": "thumbs/xHMUlWcc_lg.jpg"
-  },
-  {
-   "id": "ZkbXYA8r_WA",
-   "title": "Wie schlafen Delfine, ohne zu ertrinken? 🐬",
-   "text": "Erklärt in der Blockwelt: Warum Delfine nur mit einer Gehirnhälfte schlafen und dabei ein Auge offen halten.",
-   "niche": "Wissen",
-   "views": 266,
-   "published": "2026-12-02T17:35:45+00:00",
-   "thumb": "thumbs/ZkbXYA8r_WA.jpg"
-  },
-  {
-   "id": "bBHNIaSmKgM",
-   "title": "In dieser Stadt geht man nie zweimal denselben Weg 🧭",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt nimmt man jeden Tag eine andere Strecke, und ich wusste nicht warum.",
-   "niche": "Wissen",
-   "views": 868,
-   "published": "2026-12-02T16:35:52+00:00",
-   "thumb": "thumbs/bBHNIaSmKgM.jpg"
-  },
-  {
-   "id": "A0UQxG2KCxk",
-   "title": "In dieser Stadt fährt niemand mit der letzten Bahn 🚋",
-   "text": "Eine ausgedachte Gruselgeschichte in der Blockwelt: In dieser Stadt steigt niemand in die letzte Bahn, und ich verpasste die davor.",
-   "niche": "Wissen",
-   "views": 557,
-   "published": "2026-12-02T15:35:40+00:00",
-   "thumb": "thumbs/A0UQxG2KCxk.jpg"
-  },
-  {
-   "id": "sD-4b6892Mk",
-   "title": "Warum tut ein Bauchplatscher so weh? 💦",
-   "text": "Erklärt in der Blockwelt: Warum Wasser hart wirken kann, wenn du flach darauf landest.",
-   "niche": "Wissen",
-   "views": 866,
-   "published": "2026-12-02T14:35:52+00:00",
-   "thumb": "thumbs/sD-4b6892Mk.jpg"
   }
  ]
 }
