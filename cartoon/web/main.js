@@ -18,7 +18,9 @@ function grade(c) {
 const TOTAL_FRAMES = Math.round(DUR * FPS);
 const grains = [];
 for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.width = g.height = 256; const gc = g.getContext('2d'); const id = gc.createImageData(256, 256); const R = rng(k + 11); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 120; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); }
-const WORDS = PLAN.words;
+// Sätze, die eine Figur selbst sagt (PLAN.rede, seit 04.12.2026), stehen in der Sprechblase der 3D-Blockwelt statt im Untertitel
+const REDE = new Set(window.B3 ? PLAN.rede || [] : []);
+const WORDS = PLAN.words.filter(w => !REDE.has(w.line));
 // Test Tempo "schnell" (seit 21.11.2026, nach Julius' Vorbild-Reels): Schnitt alle ca. 1,3 s (PLAN.cuts, gleiche Zeiten wie die Snaps im Ton),
 // jede Einstellung anders gerahmt (nah, halbnah, schräg), Stoß-Zoom auf jedem Schnitt, Wort-für-Wort-Untertitel, Fortschrittsbalken.
 const FAST = PLAN.tempo === 'schnell' && !WIDE;
@@ -51,7 +53,7 @@ function riseCam(t) {
   const prog = clamp(last / RISE_END);
   let f = j < 0 ? { z: 1 + .1 * prog, x: 0, y: .46, r: 0 }
     : { z: 1.08 + .34 * prog, x: RISE_X[(j + si) % RISE_X.length] * (.5 + prog), y: .45 - .06 * prog, r: ((j + si) % 2 ? .015 : -.015) * prog };
-  if (sc && (TEXTY.has(sc.typ) || sc.text)) f = { z: j < 0 ? 1 : 1.05, x: 0, y: .47, r: 0 };   // Schrift nie abschneiden
+  if (sc && (TEXTY.has(sc.typ) || sc.text || sc.rede)) f = { z: j < 0 ? 1 : 1.05, x: 0, y: .47, r: 0 };   // Schrift und Sprechblasen nie abschneiden
   const mx = (f.z - 1) * W * .45; f.x = Math.max(-mx, Math.min(mx, f.x));   // nie über den Bildrand hinaus schieben
   const d = t - last, kick = j >= 0 && d < .45 ? .05 * Math.exp(-d * 11) : 0;
   return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: 0 };
@@ -259,7 +261,8 @@ function renderFrame(f) {
   if (PLAN.sticker && pt >= .12 && pt < 1.9) {   // Reaktions-Sticker (selbst gezeichnet, Emoji-Schrift): springt rein, wackelt, blendet aus
     const q = pt - .12, k = backOut(clamp(q / .25)), fade = 1 - clamp((q - 1.4) / .35);
     out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
-    emoji(out, PLAN.sticker, W * .8, H * .27, 300 * k, Math.sin(q * 9) * .14 * Math.exp(-q * 1.5), fade);
+    const vs = s.typ === 'vergleich';   // beim Vergleich nicht über das rechte Bild, sondern mittig darüber
+    emoji(out, PLAN.sticker, vs ? W * .5 : W * .8, vs ? H * .2 : H * .27, 300 * k, Math.sin(q * 9) * .14 * Math.exp(-q * 1.5), fade);
     out.restore();
   }
   trOverlay(ph);

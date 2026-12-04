@@ -44,11 +44,13 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # dass Uploads ab dem 11. am Tag kaum Aufrufe bekamen. Julius' Entscheidung gilt, die Zentrale zeigt es weiter an.)
                   # 28.11.: Julius stimmt 8 Shorts am Tag zu (5 Strichmännchen, 3 Blockwelt): die Shorts hängen bei ca. 3.000
                   # Aufrufen, späte Uploads des Tages bekommen kaum Testpublikum. Zeiten in der Hauptzeit der Zuschauer.
-                  "post_hours": [12, 14, 15, 16, 17, 18, 19, 20],
-                  "post_hours_weekend": [10, 11, 13, 15, 16, 17, 18, 19],
-                  "max_shorts_day": 8,
+                  # 04.12.: Julius: „lieber posten wir nur 5 oder weniger Videos, aber sie sollen gut sein“. 5 Shorts am Tag
+                  # (dazu das lange Video um 19 Uhr), Zeiten wie am 15.11. nach Zuschauer-Aktivität. Bis ca. 12.12. alle Blockwelt (Test nur 3D).
+                  "post_hours": [12, 15, 16, 17, 18],
+                  "post_hours_weekend": [11, 13, 15, 17, 18],
+                  "max_shorts_day": 5,
                   # davon so viele Blockwelt (3D), der Rest Strichmännchen. 0 = Lernmodus wählt frei.
-                  "block_per_day": 8,
+                  "block_per_day": 5,
                   "privacy": "public", "expired": False,
                   # zweiter Zugang nur für Zuschauer-Daten (siehe yt.py, Abschnitt YouTube Analytics)
                   "analytics_client_id": "", "analytics_client_secret": "", "analytics_token": "",
@@ -176,6 +178,11 @@ def init():
         if not cfg.get("hours_v12"):
             cfg["block_per_day"] = DEFAULT_CONFIG["block_per_day"]
             cfg["hours_v12"] = True
+        # 04.12.: 5 Shorts am Tag, alle Blockwelt (Julius: „lieber 5 oder weniger, aber gut“), einmalig für alle umstellen.
+        if not cfg.get("hours_v13"):
+            for key in ("post_hours", "post_hours_weekend", "max_shorts_day", "block_per_day"):
+                cfg[key] = DEFAULT_CONFIG[key] if not isinstance(DEFAULT_CONFIG[key], list) else list(DEFAULT_CONFIG[key])
+            cfg["hours_v13"] = True
         if not cfg.get("webhook_token"):
             import secrets
             cfg["webhook_token"] = secrets.token_urlsafe(18)
@@ -1064,7 +1071,8 @@ def next_extras(spec, posted=None):
         st["extras_n"] = n + 1
         write("state.json", st)
     return {"musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
-            "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, now().date())}
+            "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, now().date()),
+            "kino": learn.choose_kino(fs, n, now().date())}
 
 
 def next_voice(spec, posted=None):

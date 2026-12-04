@@ -23,6 +23,9 @@ import nische
 # --- Hook-Art des ersten Satzes (viral-hooks, deutsch) -----------------------------------------
 # Reihenfolge zählt: die erste passende Art gewinnt.
 HOOK_TYPES = [
+    # seit 04.12.2026 aus Julius' Paket „viral-hooks“ (Roman Knox, MIT): Verneinung („Nicht die Kälte.“) und POV
+    ("Verneinung", r"^nicht\b|^vergiss\b|^es ist nicht\b|\bist (eine )?lüge\b"),
+    ("POV", r"^pov\b|^stell dir vor\b"),
     ("Regel/Countdown", r"^in dieser stadt\b|^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
                         r"setz|leg|mach|hör|wenn)\w*\b.*\b(nie(mals)?|sofort|auf keinen fall)\b|\b\d+\s*sekunden\b"
                         r"|\bdu hast\b.*\bum\b|\b(sechzig|dreißig|zehn|fünf)\s+sekunden\b"),
@@ -31,7 +34,7 @@ HOOK_TYPES = [
     ("Mythos/Irrtum", r"\b(glauben|denken|sagen)\s+(fast\s+)?(alle|viele|die meisten)\b"
                       r"|\b(alle|viele|die meisten)\s+(glauben|denken|sagen)\b|\bstimmt (gar )?nicht\b"
                       r"|\bmythos\b|\birrtum\b|\bin wahrheit\b|\bin wirklichkeit\b|\bist falsch\b"),
-    ("Mitmachen/Wahl", r"^teste dich|\bwürdest du\b|\bwelche[rsnm]?\b.*\?$|\bhättest du\b|\bschaffst du\b"),
+    ("Mitmachen/Wahl", r"^teste dich|^rate mal\b|^was würdest du\b|\bwürdest du\b|\bwelche[rsnm]?\b.*\?$|\bhättest du\b|\bschaffst du\b"),
     ("Frage an dich", r"\?$"),
     ("Zahl/Rekord", r"^(\d|ein(e)?\s+(loch|mann|frau|stadt|schiff|buch|insel)\b.*\d)|^\w+\s+\d|"
                     r"\b\d[\d.,]*\s*(meter|kilometer|jahre|jahren|tage|tagen|grad|prozent|%|tonnen|menschen|stunden)\b"
@@ -58,6 +61,8 @@ def hook_type(spec):
     first = first_sentence(spec)
     if not first:
         return None
+    if ((spec.get("segments") or [{}])[0] or {}).get("sagt"):
+        return "Figur spricht"   # eine Figur sagt den ersten Satz selbst (Gespräch, seit 04.12.2026)
     for name, rx in HOOK_TYPES:
         if rx.search(first):
             return name
@@ -69,7 +74,7 @@ def hook_type(spec):
 # --- 3-Wörter-Test (viral-hooks, post-writer) ---------------------------------------------------
 WEAK_START = re.compile(r"^\s*(es\s+(gibt|ist|war)|das\s+ist|hier\b|so\b|also\b|okay\b|ok\b|heute\b|in\s+diesem|"
                         r"lass\s+uns|wir\b|man\b|eigentlich\b|wusstest\s+du|kennst\s+du)", re.I)
-PULL = re.compile(r"\d|\?|\b(du|dich|dir|dein\w*|ihr|euch|ich|mein\w*|nie\w*|niemand\w*|kein\w*|plötzlich|mitten|warum|wieso"
+PULL = re.compile(r"\d|\?|\b(du|dich|dir|dein\w*|ihr|euch|ich|mein\w*|nie\w*|niemand\w*|kein\w*|nicht|rate|pov|falsch|plötzlich|mitten|warum|wieso"
                   r"|was|wie|wer|wo|wozu|jeden|jede|jedes|nachts|heimlich|verboten\w*|tot\w*|tief\w*|leer\w*|allein\w*"
                   r"|geh|zähl|bleib|öffne|schau|hör|stopp|vorsicht|achtung|teste|zwei|drei|vier|fünf|sechs|sieben|acht"
                   r"|neun|zehn|elf|zwölf|hundert\w*|tausend\w*)\b", re.I)

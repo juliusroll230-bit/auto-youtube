@@ -245,8 +245,10 @@ def render_short(spec):
                     look["stimme"] = cartoon.FAST_VOICE   # schnell geschnitten, aber klar gesprochen (Julius, 21.11.2026)
                 # Vorbild-Taktiken (Test seit 25.11.2026): Musik-Stil, Übergang, Dranbleiben (Frage oben / Balken), gelernt
                 ex = store.next_extras(spec)
-                for k in ("musik", "uebergang", "halten", "rhythmus"):
+                for k in ("musik", "uebergang", "halten", "rhythmus", "kino"):
                     look[k] = spec.get(k) or ex.get(k)
+                if spec.get("welt") != "block":
+                    look["kino"] = None        # Kino-Look gibt es nur in der 3D-Blockwelt
                 if look["tempo"] == "schnell":
                     look["uebergang"] = None   # schnell hat eigene harte Schnitte, der Übergang zählt dort nicht
                     look["rhythmus"] = None    # ... und eigene Zwischenschnitte, der Rhythmus zählt dort nicht
