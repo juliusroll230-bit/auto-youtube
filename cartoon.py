@@ -28,7 +28,7 @@ CHROME = os.environ.get("CHROME_PATH", "")
 
 
 TYPES = {"figur", "zwei", "gruppe", "objekt", "zahl", "jahr", "liste", "vergleich", "horror", "monster", "titel",
-         "akte", "raetsel", "karte", "firma"}
+         "akte", "raetsel", "karte", "firma", "modell"}
 MOODS_VIDEO = set(learn.VOICES_FOR_MOOD)  # Stimmung des ganzen Videos: Musik, Licht, Stimme
 PLACES = {"strand", "meer", "stadt", "wald", "feld", "nacht", "haus", "kinderzimmer", "keller", "schule", "buero",
           "labor", "weltall", "wueste", "burg", "dorf", "farbe", "friedhof", "spukhaus", "krankenhaus", "strasse",
@@ -42,6 +42,41 @@ MONSTERS = {"zombie", "geist", "schatten"}
 COLORS = {"rot", "blau", "gelb", "gruen", "lila", "navy"}
 WORLDS = {"strich", "block"}  # block: 3D-Blockfiguren (cartoon/web/block3d.js)
 HATS = {"keiner", "bandana", "matrose", "kapitaen", "krone", "zylinder", "helm", "muetze", "hexe", "ritter"}
+# Szene "modell" (seit 04.12.2026, nach dem Vorbild von 3D-Technik-Shorts): fertige Modelle aus cartoon/web/modelle.js
+# oder eigene Teile ("modell": {"teile": [{"form": "kiste", "pos": [x, y, z], "groesse": [b, h, t], "farbe": "rot"}, ...]}).
+MODELS = {"zug", "auto", "flugzeug", "rakete", "schiff", "kran", "windrad", "ampel", "bruecke", "ballon"}
+MODEL_FORMS = {"kiste", "rolle", "rad", "kugel", "kegel"}
+MODEL_COLORS = {"rot", "blau", "gelb", "gruen", "lila", "navy", "weiss", "schwarz", "grau", "braun", "orange", "silber", "holz", "glas"}
+MOVES = {"steht", "faehrt", "dreht", "hebt_ab", "kippt", "wackelt", "schwebt"}
+VIEWS = {"schraeg", "seite", "vorne", "hinten"}
+# Kleine Gespräche (seit 04.12.2026): ein Segment mit "sagt" spricht eine Figur selbst, mit eigener Stimme und Sprechblase
+SPEAKERS = {"held", "zweite"}
+TALK_TYPES = {"figur", "zwei", "gruppe", "modell"}   # Szenen, in denen die 3D-Blockwelt eine Sprechblase zeigt
+
+
+def model_errors(m, where):
+    """Fehler in einem Modell der Szene "modell" (Name aus MODELS oder eigene Teile)."""
+    if isinstance(m, str):
+        return [] if m in MODELS else [f"{where}: Modell {m}, erlaubt: {', '.join(sorted(MODELS))} oder eigene teile"]
+    if not isinstance(m, dict) or not isinstance(m.get("teile"), list) or not 1 <= len(m["teile"]) <= 60:
+        return [f"{where}: modell braucht einen Namen oder 1 bis 60 teile"]
+    errs = []
+    for k, t in enumerate(m["teile"] + list(m.get("boden") or []), 1):
+        if not isinstance(t, dict):
+            errs.append(f"{where} Teil {k}: kein Objekt")
+            continue
+        if t.get("form", "kiste") not in MODEL_FORMS:
+            errs.append(f"{where} Teil {k}: Form {t.get('form')}, erlaubt: {', '.join(sorted(MODEL_FORMS))}")
+        for key, lo, hi in (("pos", -40, 40), ("groesse", 0.05, 40)):
+            v = t.get(key)
+            if v is None and key == "pos":
+                continue
+            if not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) and lo <= x <= hi for x in v)):
+                errs.append(f"{where} Teil {k}: {key} braucht 3 Zahlen zwischen {lo} und {hi}")
+        c = str(t.get("farbe", "grau"))
+        if c not in MODEL_COLORS and not re.fullmatch(r"#[0-9a-fA-F]{6}", c):
+            errs.append(f"{where} Teil {k}: Farbe {c}")
+    return errs
 
 
 def is_long(spec):
@@ -87,10 +122,14 @@ def validate(spec):
         errs.append(f"Abo-Aufruf {spec['abo']}, erlaubt: {', '.join(learn.ABO_MODES)}")
     if spec.get("tempo") and spec["tempo"] not in learn.TEMPOS:
         errs.append(f"Tempo {spec['tempo']}, erlaubt: {', '.join(learn.TEMPOS)}")
-    if spec.get("musik") and spec["musik"] not in {m for ms in learn.MUSIC_FOR_MOOD.values() for m in ms}:
-        errs.append(f"Musik {spec['musik']}, erlaubt: beat, spannung, leicht, drop, dunkel, warm")
+    # pausierte Stile (spannung, leicht, drop; Test Beat gegen Phonk seit 30.11.) bleiben im Skript erlaubt
+    music_ok = {m for ms in learn.MUSIC_FOR_MOOD.values() for m in ms} | {"spannung", "leicht", "drop"}
+    if spec.get("musik") and spec["musik"] not in music_ok:
+        errs.append(f"Musik {spec['musik']}, erlaubt: {', '.join(sorted(music_ok))}")
     if spec.get("uebergang") and spec["uebergang"] not in learn.CARTOON_TRANSITIONS:
         errs.append(f"Übergang {spec['uebergang']}, erlaubt: {', '.join(learn.CARTOON_TRANSITIONS)}")
+    if spec.get("kino") and spec["kino"] not in learn.KINO_LOOKS:
+        errs.append(f"Kino-Look {spec['kino']}, erlaubt: {', '.join(learn.KINO_LOOKS)}")
     if spec.get("rhythmus") and spec["rhythmus"] not in learn.RHYTHMS:
         errs.append(f"Rhythmus {spec['rhythmus']}, erlaubt: {', '.join(learn.RHYTHMS)}")
     if spec.get("halten") and spec["halten"] not in learn.HOLDS:
@@ -137,6 +176,22 @@ def validate(spec):
             errs.append(f"Segment {i}: vergleich braucht links und rechts")
         if typ == "objekt" and not sc.get("objekt"):
             errs.append(f"Segment {i}: objekt (Emoji) fehlt")
+        if typ == "modell":
+            if spec.get("welt") != "block":
+                errs.append(f"Segment {i}: modell gibt es nur in der Blockwelt")
+            errs += model_errors(sc.get("modell", ""), f"Segment {i}")
+            if sc.get("bewegung") and sc["bewegung"] not in MOVES:
+                errs.append(f"Segment {i}: Bewegung {sc['bewegung']}, erlaubt: {', '.join(sorted(MOVES))}")
+            if sc.get("blick") and sc["blick"] not in VIEWS:
+                errs.append(f"Segment {i}: Blick {sc['blick']}, erlaubt: {', '.join(sorted(VIEWS))}")
+        who = seg.get("sagt")
+        if who:
+            if who not in SPEAKERS:
+                errs.append(f"Segment {i}: sagt {who}, erlaubt: held, zweite")
+            elif who == "zweite" and not (typ == "zwei" or (typ == "modell" and sc.get("zweite"))):
+                errs.append(f"Segment {i}: sagt zweite braucht eine zweite Figur (Szene zwei oder modell mit zweite)")
+            if len(str(seg.get("text", "")).replace("*", "")) > 70:
+                errs.append(f"Segment {i}: ein gesprochener Satz einer Figur ist höchstens 70 Zeichen lang (Sprechblase)")
         if len(str(sc.get("chat") or "")) > 40:
             errs.append(f"Segment {i}: chat länger als 40 Zeichen")
         for k in ("text", "tafel"):
@@ -215,7 +270,13 @@ def plan(spec, timings, total, cta_at=None):
         scenes.append(sc)
     for sc in scenes:  # gleiche Figur im ganzen Video, wenn die Szene nichts anderes sagt
         sc.setdefault("figur", spec.get("figur") or {"farbe": "rot"})
+    rede = []   # Sätze, die eine Figur selbst sagt: in der Blockwelt als Sprechblase statt Untertitel
+    for i, (seg, sc) in enumerate(zip(segs, scenes)):
+        if seg.get("sagt") in SPEAKERS and spec.get("welt") == "block" and sc.get("typ") in TALK_TYPES:
+            sc["rede"] = {"wer": seg["sagt"], "text": re.sub(r"\*", "", seg["text"]).strip()}
+            rede.append(i)
     return {"scenes": scenes, "words": word_times(segs, timings, spec.get("language") or "de"), "dur": round(total, 3), "stimmung": mood(spec),
+            "rede": rede,
             "welt": spec.get("welt") or "strich", "figur": spec.get("figur") or {},  # "block": 3D-Blockwelt
             "wide": is_long(spec),  # lange Videos: Querformat 1920x1080
             # Soundeffekte "stark": Bild-Stoß mit kurzem Aufblitzen auf der Auflösung
@@ -239,6 +300,8 @@ def plan(spec, timings, total, cta_at=None):
             # Schnitt-Rhythmus "steigernd" (seit 06.12.2026, Editkin): Einstellungen werden bis zur Auflösung schneller und näher
             "rhythmus": "steigernd" if rising(spec) else "gleich",
             "rcuts": make_short.crescendo_cuts(timings, total) if rising(spec) else [],
+            # Kino-Look der Blockwelt (seit 06.12.2026): Himmel, Berge, Gegenlicht, Staub, Filmfarben (block3d.js)
+            "kino": "kino" if spec.get("kino") == "kino" and spec.get("welt") == "block" and not is_long(spec) else "normal",
             "frage": question(spec) if not is_long(spec) else None,
             "aufloesung": make_short.accent_time(timings) or (round(timings[-1][0], 3) if timings else None)}
 

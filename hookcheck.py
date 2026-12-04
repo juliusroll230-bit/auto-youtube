@@ -11,6 +11,9 @@ Emojis nur als Bild und nicht als Deko. Das gilt auch für Titel, Beschreibung u
 
     python3 hookcheck.py seed/0193-*.json          # Note und was fehlt
     python3 hookcheck.py --fix seed/0193-*.json    # zusätzlich Floskeln/Gedankenstriche entfernen
+    python3 hookcheck.py --formeln seed/X.json     # 3 passende Hook-Formeln mit Beispiel (hooks.py)
+    python3 hookcheck.py --hooks seed/X.json "Variante 1" "Variante 2" "Variante 3"   # ersten Satz vergleichen
+    python3 hookcheck.py --hooks --nimm seed/X.json "…" "…" "…"   # die beste Variante gleich eintragen
 
 Seit 28.11.2026 zusätzlich die Viral-Note aus dem Paket „contentskills“ (viral.py): Note bis 10, Einstieg zählt 50 %,
 3-Wörter-Test, Hook-Art, Füllwörter, Szenen-Abwechslung und gleiche Szenenfolgen. Zeile „Viral …“ unter der Note.
@@ -285,9 +288,10 @@ def check(spec):
 
     if spec.get("stil") == "cartoon" or "szene" in segs[0]:
         moving = typ in ("horror", "zahl", "jahr", "vergleich", "liste", "akte") or (
-            typ in ("figur", "gruppe") and str(scene.get("aktion", "")).lower() not in STILL)
+            typ in ("figur", "gruppe") and str(scene.get("aktion", "")).lower() not in STILL) or (
+            typ == "modell" and str(scene.get("bewegung", "steht")).lower() != "steht")   # 3D-Modell fährt, hebt ab …
         visible = bool(scene.get("objekt") or scene.get("text") or scene.get("augen") or scene.get("wetter")
-                       or scene.get("zahl") or scene.get("jahr"))
+                       or scene.get("zahl") or scene.get("jahr") or typ == "modell")
     else:  # normale Shorts haben immer einen bewegten Hintergrund; Bild = Grafik, Emoji, Auto oder Zahl
         moving = True
         visible = bool(scene or segs[0].get("emoji") or spec.get("style") == "car" or NUMBER_WORDS.search(first))
@@ -341,7 +345,50 @@ def _recent_seeds(files, n=40):
     return out
 
 
+def compare_hooks(spec, variants):
+    """Jede Variante als ersten Satz einsetzen und benoten. Liste (Viral-Note, Hook-Punkte, Text, Hook-Art), beste zuerst.
+    Der bisherige erste Satz läuft mit (Text in eckigen Klammern davor), damit man sieht, ob eine Variante besser ist."""
+    rows = []
+    first = str(((spec.get("segments") or [{}])[0] or {}).get("text", ""))
+    for text, now in [(first, True)] + [(v, False) for v in variants if v.strip() and v.strip() != first]:
+        s = json.loads(json.dumps(spec))
+        s["segments"][0]["text"] = text.strip()
+        g = viral.grade(s) or {"note": 0, "hook_art": "?"}
+        rows.append((g["note"], check(s)["score"], text.strip(), g["hook_art"], viral.three_label(s), now))
+    return sorted(rows, key=lambda r: (-r[0], -r[1], not r[5]))
+
+
+def hooks_cli(args):
+    import hooks
+    take = "--nimm" in args
+    args = [a for a in args if a not in ("--hooks", "--formeln", "--nimm")]
+    if not args:
+        print(__doc__)
+        return 1
+    name, variants = args[0], args[1:]
+    with open(name, encoding="utf-8") as f:
+        spec = json.load(f)
+    if not variants:
+        print(f"Hook-Formeln für {name} (eine stoppt den Daumen, eine hält, eine frei):")
+        for f in hooks.suggest(spec):
+            print(f"  {f['id']} {f['art']} ({f['rolle']}): {f['vorlage']}\n      z. B. {f['beispiel']}")
+        return 0
+    rows = compare_hooks(spec, variants)
+    for i, (note, pts, text, art, three, now) in enumerate(rows):
+        print(f"{'→' if i == 0 else ' '} {note:.1f}/10  {pts}/8  {art:<22} 3 Wörter {three:<11} {'[jetzt] ' if now else ''}{text}")
+    best = rows[0]
+    if take and not best[5]:
+        spec["segments"][0]["text"] = best[2]
+        with open(name, "w", encoding="utf-8") as f:
+            json.dump(spec, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print("Eingetragen:", best[2])
+    return 0
+
+
 def main(args):
+    if "--hooks" in args or "--formeln" in args:
+        return hooks_cli(args)
     fix = "--fix" in args
     files = [a for a in args if a != "--fix"]
     if not files:

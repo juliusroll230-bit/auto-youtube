@@ -6,7 +6,56 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
-## 8 Shorts am Tag (seit 28.11.2026, Julius' Entscheidung)
+## 5 Shorts am Tag, dafür richtig gut (seit 04.12.2026, Julius' Entscheidung)
+
+Julius 03.12.: „Lieber posten wir nur 5 oder weniger Videos, aber sie sollen gut sein.“ Dazu: immer Trends und Memes einbauen,
+mehr 3D-Szenarien statt nur Zug, kleine Gespräche zwischen Figuren, nachbauen, was bei anderen läuft (Vorbild: 3D-Technik-Shorts
+von „Segment Zero“), richtig gute Hooks (Paket „viral-hooks“) und alles täglich an die Trends anpassen.
+**Diese Regel ist neuer als „8 Shorts am Tag“ und alles darunter. Wo unten „von 8“ oder „von 15“ steht, gilt die Zahl hier.**
+
+- **App:** `max_shorts_day` 5, `block_per_day` 5, werktags 12, 15, 16, 17, 18 Uhr, Sa/So 11, 13, 15, 17, 18 Uhr (`hours_v13`).
+  Dazu weiter das lange Video. Ca. 15.12. mit Julius vergleichen: Ø Aufrufe je Short vorher (8 am Tag) gegen nachher (5 am Tag).
+- **Jeden Tag genau 5 Skripte** in `seed/`, bis ca. 12.12. alle Blockwelt (`"welt": "block"`, Beschreibung mit „Blockwelt“):
+
+| Platz | Typ | Pflicht |
+|---|---|---|
+| 1 | Körper/Alltag-Erklärvideo („Was passiert, wenn du …?“ / „Warum …?“) | Gewinner-Nachbau (`"nachbau"`), Loop-Ende |
+| 2 | **Technik-Warum** im Stil der 3D-Technik-Shorts (`"format": "technik"`, siehe unten) | Szene `modell`, kleines Gespräch |
+| 3 | Erzählte Geschichte (`"niche": "Erzählung"`, warm) | Gewinner-Nachbau |
+| 4 | Trend-Witz („In dieser Stadt …“ oder ein Meme-Format aus dem Radar, `"niche": "Witz"`) | eigener Text, nie Horror |
+| 5 | Fakten-Short oder Aktuell-Skript (`"niche": "Fakten"`, Zahl/Rekord/Irrtum) | Loop-Ende |
+
+- **Trend-Ideen (ab 06.12.):** 3 der 5 mit `"trend"` (aus `docs/trends.json`), 2 ohne als Gegentest. Höchstens 1 Meme-Format am Tag.
+- **Kleine Gespräche:** in ca. 3 der 5 Skripte 2 bis 4 Sätze, die eine Figur selbst sagt (siehe „Szene modell und Gespräche“).
+- **Hooks (Paket „viral-hooks“, `hooks.py`):** Für jedes Skript `python3 hookcheck.py --formeln seed/X.json` ausführen, 3 erste Sätze
+  schreiben (einer stoppt den Daumen, einer hält, einer frei), mit `python3 hookcheck.py --hooks seed/X.json "…" "…" "…"` vergleichen
+  und den besten nehmen (`--nimm` trägt ihn gleich ein). Höchstens **2 von 5 mit derselben Hook-Art**, jedes Skript Viral-Note ≥ 8.
+- Liegen in `seed/` schon mehr als **10** Skripte, die noch nicht in `docs/videos.json` stehen, den Tag auslassen.
+- Lieber ein Skript weniger als ein schwaches. Alle Regeln weiter unten (Fakten prüfen, `frage`, `thumb_text`, 2 bis 4 `*Schlüsselwörter*`,
+  Auflösung im vorletzten Satz, keine Doppelungen, kein Horror) gelten weiter.
+
+### Szene `modell` und Gespräche (seit 04.12.2026, Vorbild 3D-Technik-Shorts „Segment Zero“)
+
+Das Vorbild baut Maschinen in 3D und fragt „Warum kann X nicht …?“ / „Warum ist X so?“, oft mit einer Figur, die etwas Falsches
+behauptet, und einer echten Zahl. Übernommen ist nur die **Art**, kein Thema, Bild oder Text.
+
+- **Szene `modell`** (nur Blockwelt): `"modell": "zug" | "auto" | "flugzeug" | "rakete" | "schiff" | "kran" | "windrad" | "ampel" | "bruecke" | "ballon"`
+  oder eigene Teile `{"teile": [{"form": "kiste|rolle|rad|kugel|kegel", "pos": [x, y, z], "groesse": [b, h, t], "farbe": "rot|…|#hex",
+  "leuchtet": true}]}` (höchstens 60 Teile, Boden y = 0, Figur ist ca. 5 hoch, Nase nach +x).
+  `"bewegung"`: steht, faehrt, dreht, hebt_ab, kippt, wackelt, schwebt. `"blick"`: schraeg, seite, vorne, hinten. `"kamera"`: weit, nah.
+  Optional `"zweite"` (zweite Figur neben dem Modell). Die erste Szene bewegt sich (nicht `steht`). Vorbilder `seed/0439`, `seed/0440`.
+- **Gespräche:** Segment mit `"sagt": "held"` oder `"sagt": "zweite"` (zweite nur in Szene `zwei` oder `modell` mit `zweite`).
+  Die Figur spricht mit eigener Stimme, in der Blockwelt mit Sprechblase statt Untertitel. Höchstens 70 Zeichen, 2 bis 4 solche Sätze
+  je Skript. Gut: Figur sagt den Irrtum („Eckige Fenster sehen doch moderner aus.“), der Erzähler widerlegt ihn; oder die Figur
+  stellt die Frage, die der Zuschauer hat. Nie echte Personen, Marken oder fremde Figuren, nichts Gemeines.
+- **Technik-Warum:** Titel als Frage, `"format": "technik"`, `"niche": "Erklären"`, 55 bis 70 Wörter, mindestens eine echte, geprüfte Zahl
+  (zwei Quellen in `quellen`), die Beschreibung sagt „Szene nachgespielt, die Fakten sind echt.“ Themen aus Technik, Verkehr, Bauen,
+  Raumfahrt und Alltag (Fenster, Kran, Brücke, Rakete, Schiff, Windrad …), je Thema nur einmal.
+- **Kino-Look (ab 06.12.):** Die App gibt der Hälfte der Blockwelt-Shorts den Kino-Look (goldener Himmel, Dunst, Filmfarben) und lernt
+  „Kino-Look (3D)“. Nichts im Skript nötig. Lernmerkmale dazu: „Figuren sprechen“ und „3D-Modell (Technik)“.
+- Test: `tests/modell_test.py`.
+
+## 8 Shorts am Tag (seit 28.11.2026, Julius' Entscheidung; seit 04.12. gilt „5 Shorts am Tag“ oben)
 
 Julius hat am 28.11. zugestimmt: **8 Shorts am Tag plus das lange Video** auf dem Hauptkanal, **5 Strichmännchen und 3 Blockwelt**
 (`block_per_day` 3, `max_shorts_day` 8, werktags 12, 14 bis 20 Uhr, Sa/So 10, 11, 13, 15 bis 19 Uhr, `hours_v11`).
@@ -31,7 +80,7 @@ Julius will außerdem Abwechslung und lustige Trends („nicht immer das Gleiche
 
 ### Test „nur 3D“ (seit 28.11.2026 abends, Julius: „nur 3D-Blockvideos, nur zum Ausprobieren“)
 
-**Bis ca. 12.12.2026 sind alle 8 Skripte am Tag Blockwelt** (`"welt": "block"`, Beschreibung mit „Blockwelt“; `block_per_day` 8, `hours_v12`).
+**Bis ca. 12.12.2026 sind alle Skripte am Tag Blockwelt (seit 04.12. 5 statt 8)** (`"welt": "block"`, Beschreibung mit „Blockwelt“; `block_per_day` 8, `hours_v12`).
 Die Tabelle unten gilt weiter für die Themen-Verteilung, nur die Spalte „Strichmännchen“ wird auch Blockwelt. Alte 2D-Skripte in `seed/`
 bleiben liegen und laufen nur, wenn keine Blockwelt-Skripte mehr da sind. Nur Szenen schreiben, die in 3D gehen
 (`figur`, `zwei`, `gruppe`, `horror`, `monster`, `objekt`, `raetsel`; höchstens eine 2D-Szene wie `vergleich` oder `akte` je Skript),
@@ -289,8 +338,8 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
   (Wörter in Titeln aus mind. 3 Kanälen, steigend gegen die Wochen davor), `titelbau` (Top 10 % gegen alle), `je_nische`, `top_videos`.
 - **Tägliche Skript-Aufgabe ab 06.12.2026** (`aktiv_ab`, davor nur Daten sammeln, Julius will bis zur Auswertung am 05.12. nichts Neues).
   Julius 03.12.: „Pass die Skripte an die 1.000 Kanäle an.“ Darum steuert der Radar die Skripte stark:
-  - Vor dem Schreiben `docs/trends.json` lesen. **`hinweise` und `titelbau` gelten für alle 8 Skripte** (Titellänge, Frage, Emoji, Muster).
-  - **5 der 8 Skripte sind Trend-Ideen** (kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
+  - Vor dem Schreiben `docs/trends.json` lesen. **`hinweise` und `titelbau` gelten für alle 5 Skripte** (Titellänge, Frage, Emoji, Muster).
+  - **3 der 5 Skripte sind Trend-Ideen** (seit 04.12., vorher 5 der 8; kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
     ein Wort aus `steigend` oder die Art eines Videos aus `je_nische`/`top_videos` als Anstoß für ein **eigenes** Thema in unseren Nischen.
     Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“).
     **Abwechslung (Julius 03.12.: „nicht immer das Gleiche, auch mal Trends wie huss huss huss oder Patrick Patrick“):**
@@ -299,9 +348,9 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
     das **Format** mit eigenem Text, eigener Stimme und eigenem Witz umsetzen (z. B. ein Erklärvideo oder Fakten-Short, das den Ruf
     als Gag im Einstieg oder Loop nutzt). Nie den fremden Ton, Clip, Song oder eine echte Person übernehmen (Content ID, Rechte).
     Trend-Ideen sind **nie Horror oder gruselig** (Julius 03.12.: kein Horror), auch wenn so ein Muster im Radar vorn liegt.
-  - **3 der 8 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
+  - **2 der 5 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
   - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,
-    auf 7 von 8 zu gehen; klar hinten, zurück auf 2 von 8.
+    auf 4 von 5 zu gehen; klar hinten, zurück auf 1 von 5.
   - Hat `trends.json` noch keine Muster mit genug Videos (z. B. ohne `YT_API_KEY`), wie bisher schreiben und nur `titelbau` beachten.
 - Wie bei den Vorbildern: nur Art und Muster lernen, nie Thema, Titel, Text, Bild oder Video 1:1 übernehmen, keine Marken, keine fremden Figuren,
   Fakten selbst prüfen. Neue Suchbegriffe nur in `trends.QUERIES`. Test: `tests/trends_test.py`.

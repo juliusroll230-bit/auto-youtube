@@ -46,6 +46,10 @@ VOICES = {
     "sanft": (0.98, 1.08, 0.0),       # Thorsten-high, ruhiger und wärmer
     "ruhig": (1.0, 1.08, 0.0),        # Thorsten-emotional, Sprecher „neutral“: ruhiger, freundlicher Ton
     "english": (1.0, 0.95, 0.0),      # EN-Kanal: englische Piper-Stimme (en_GB), etwas flotter
+    # Kleine Gespräche (seit 04.12.2026): Sätze, die eine Figur selbst sagt ("sagt" im Segment), klar anders als die Erzählstimme
+    "held": (1.12, 0.93, 0.0),        # Held: Thorsten, deutlich heller und etwas flotter (Figur, nicht Erzähler)
+    "zweite": (1.03, 0.96, 0.0),      # zweite Figur: Kerstin
+    "zweite_tief": (0.91, 0.98, 0.0),  # zweite Figur, wenn schon Kerstin erzählt: Thorsten ruhig und tiefer
 }
 
 # Stimmen mit eigenem Piper-Modell (alle CC0): Ordner, Datei, Sprecher-Nummer im Modell.
@@ -55,6 +59,8 @@ VOICE_MODELS = {
     "erzaehlerin": ("vits-piper-de_DE-kerstin-low", "de_DE-kerstin-low.onnx", None),
     "aufgeregt": ("vits-piper-de_DE-thorsten_emotional-medium", "de_DE-thorsten_emotional-medium.onnx", 0),  # 0 = amused
     "ruhig": ("vits-piper-de_DE-thorsten_emotional-medium", "de_DE-thorsten_emotional-medium.onnx", 4),  # 4 = neutral
+    "zweite": ("vits-piper-de_DE-kerstin-low", "de_DE-kerstin-low.onnx", None),
+    "zweite_tief": ("vits-piper-de_DE-thorsten_emotional-medium", "de_DE-thorsten_emotional-medium.onnx", 4),
     # Englischer Kanal (seit 26.11.2026): dieselbe englische Stimme wie die Einschlaf-Geschichten von Quiet Corner
     "english": ("vits-piper-en_GB-northern_english_male-medium", "en_GB-northern_english_male-medium.onnx", None),
 }
@@ -94,6 +100,16 @@ def speak_piper(tts, text, voice=None, length_scale=1.0):
     ns, nw = VOICE_NOISE.get(voice, (None, None))
     cfg = SynthesisConfig(length_scale=length_scale, noise_scale=ns, noise_w_scale=nw)
     return np.concatenate([c.audio_float_array for c in tts.synthesize(text, syn_config=cfg)])
+
+
+def dialog_voice(who, narrator):
+    """Stimme für einen Satz: die Erzählstimme, oder eine eigene, wenn eine Figur ihn selbst sagt ("sagt": "held"/"zweite").
+    Die Figuren-Stimme ist immer eine andere als die des Erzählers (erzählt Kerstin, spricht die zweite Figur tief)."""
+    if who == "held":
+        return "held" if narrator != "held" else "zweite_tief"
+    if who == "zweite":
+        return "zweite_tief" if narrator in ("erzaehlerin", "zweite") else "zweite"
+    return narrator
 
 
 LIVELY = ("aufgeregt",)   # Stimmen mit Satzmelodie: Satzteile, Betonung auf Schlüsselwörtern (gegen "trocken")
@@ -175,11 +191,13 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
         for seg in segments:
             # tiefer heißt beim Strecken auch länger, darum vorher entsprechend schneller sprechen
             text = seg["text"].replace("*", "")
-            if voice in LIVELY:
-                samples = speak_lively(tts, seg["text"], voice, length_scale=speed * slower * pitch)
+            v = dialog_voice(seg.get("sagt"), voice)   # sagt eine Figur den Satz selbst, spricht sie mit eigener Stimme
+            p, sl = (pitch, slower) if v == voice else VOICES[v][:2]
+            if v in LIVELY:
+                samples = speak_lively(tts, seg["text"], v, length_scale=speed * sl * p)
             else:
-                samples = speak_piper(tts, text, voice, length_scale=speed * slower * pitch)
-            spoken.append(voice_color(samples, rate, voice) if voice else samples)
+                samples = speak_piper(tts, text, v, length_scale=speed * sl * p)
+            spoken.append(voice_color(samples, rate, v) if v else samples)
 
     chunks, timings, t = [], [], 0.0
     for samples in spoken:

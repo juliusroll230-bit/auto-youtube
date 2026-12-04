@@ -256,7 +256,7 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
                  "aktuell": "Aktuelles Thema", "musik": "Musik", "uebergang": "Übergang (Cartoon)",
-                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
+                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "kino": "Kino-Look (3D)", "gespraech": "Figuren sprechen", "modell": "3D-Modell (Technik)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
@@ -311,6 +311,10 @@ HOLDS = ("frage", "balken", "beides", "ohne")
 # Startet erst am 06.12.2026, damit die Auswertung am 05.12. (Beat gegen Phonk, Gewinner-Nachbau) sauber bleibt.
 RHYTHMS = ("gleich", "steigernd")
 RHYTHM_START = dt.date(2026, 12, 6)
+# Kino-Look der Blockwelt (seit 06.12.2026, Julius: „so müssen unsere Videos immer aussehen“): goldener Himmel, Berge im Dunst,
+# Gegenlicht, Staub, Filmfarben, Kamerabögen. Gelernt gegen den bisherigen Look, erst ab KINO_START (Auswertung 05.12. bleibt sauber).
+KINO_LOOKS = ("normal", "kino")
+KINO_START = dt.date(2026, 12, 6)
 
 
 def choose_music(fscores, step, spec):
@@ -326,6 +330,13 @@ def choose_transition(fscores, step):
 def choose_hold(fscores, step):
     """Dranbleib-Element (Frage oben, Fortschrittsbalken, beides, ohne), gelernt."""
     return choose(HOLDS, fscores.get("halten", {}), step + 7)
+
+
+def choose_kino(fscores, step, today=None):
+    """Kino-Look für einen Blockwelt-Short (gelernt), vor KINO_START None: dann läuft alles wie bisher."""
+    if (today or dt.date.today()) < KINO_START:
+        return None
+    return choose(KINO_LOOKS, fscores.get("kino", {}), step + 9)
 
 
 def choose_rhythm(fscores, step, today=None):
@@ -371,7 +382,7 @@ ABO_LINES = {
 def abo_lines(spec):
     """Die passenden Abo-Sätze für den Video-Typ (Erklärvideos teilen sich eine Liste)."""
     typ = video_type(spec)
-    return ABO_LINES["Erklärvideo" if typ.startswith("Erklär") else typ if typ in ABO_LINES else "Mystery"]
+    return ABO_LINES["Erklärvideo" if typ.startswith("Erklär") or typ in ("Fakten-Short", "Trend-Witz") else typ if typ in ABO_LINES else "Mystery"]
 
 
 def abo_ok(spec):
@@ -415,6 +426,8 @@ def video_type(spec):
     title = str(spec.get("title", "")).lower()
     if spec.get("serie") or "(teil " in title:
         return "Serie"
+    if str(spec.get("format", "")).lower() == "technik":   # Technik-Warum mit 3D-Modell (seit 04.12.2026, Vorbild Segment Zero)
+        return "Erklärvideo: Technik-Warum (3D-Modell)"
     if niche.startswith("erkl"):
         return "Erklärvideo: Was passiert, wenn" if title.startswith("was passiert") else "Erklärvideo: Warum/Rätsel"
     if niche == "mystery":
@@ -423,11 +436,19 @@ def video_type(spec):
         return "Horror"
     if niche == "witz":   # Trend-Witz, z. B. „In dieser Stadt …“ lustig wie das Original-Meme (seit 03.12.2026)
         return "Trend-Witz"
+    if niche == "fakten" and spec.get("stil") == "cartoon":   # Fakten-Short statt Mystery (seit 03.12.2026)
+        return "Fakten-Short"
     if niche == "erzählung":   # nicht "Geschichte": so heißt die alte Nische für echte Geschichte (History)
         return "Erzählte Geschichte"   # ausgedachte Ich-Geschichte mit Wendung, warme Stimme (Test seit 16.11.2026)
     if spec.get("stil") == "cartoon":
         return "Mystery"  # alte Cartoons wie die Tanzwut
     return "Normal (Fakten)"
+
+
+def talk_label(spec):
+    """Wie viel die Figuren selbst sagen (Feld "sagt"): ohne, 1 Satz oder ein kleines Gespräch ab 2 Sätzen."""
+    n = sum(1 for s in spec.get("segments", []) if s.get("sagt"))
+    return "ohne" if n == 0 else "1 Satz" if n == 1 else "Gespräch (2+ Sätze)"
 
 
 def world(spec):
@@ -503,6 +524,12 @@ def features(spec, look):
         "halten": look.get("halten") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         # Schnitt-Rhythmus (seit 06.12.2026, Editkin): nur neue Shorts mit Tempo "normal" haben den Wert
         "rhythmus": look.get("rhythmus") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        # Kino-Look (seit 06.12.2026): nur neue Blockwelt-Shorts haben den Wert
+        "kino": look.get("kino") if world(spec) == "Blockwelt 3D" else None,
+        # Kleine Gespräche und 3D-Modelle (seit 04.12.2026): aus dem Skript berechnet, nur Blockwelt-Shorts
+        "gespraech": talk_label(spec) if world(spec) == "Blockwelt 3D" else None,
+        "modell": ("mit 3D-Modell" if any((s.get("szene") or {}).get("typ") == "modell" for s in spec.get("segments", []))
+                   else "ohne") if world(spec) == "Blockwelt 3D" else None,
         # Nischen-Kompass: nur Shorts (lange Videos laufen anders und würden den Vergleich verzerren)
         "themenfeld": nische.topic_field(spec) if spec.get("laenge") != "lang" else None,
         "titel_muster": nische.title_pattern(spec.get("title"), spec.get("niche", "")) if spec.get("laenge") != "lang" else None,

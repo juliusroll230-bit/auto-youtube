@@ -1,0 +1,132 @@
+{
+  "slug": "technik-block-kran-kippt-nicht",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "technik",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum kippt ein Kran nicht um? 🏗️",
+  "description": "Technik in der Blockwelt erklärt: Vorne hängt die Last, hinten scheinbar nichts. Warum fällt ein Turmkran trotzdem nicht um? Szene nachgespielt, die Fakten sind echt.\n\n#technik #kran #baustelle #wissen #physik #shorts",
+  "tags": [
+    "technik",
+    "kran",
+    "baustelle",
+    "wissen",
+    "physik",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "frage": "Hättest du gedacht, dass ein Kran ohne Last nach hinten lehnt?",
+  "thumb_text": [
+    "Kran | lehnt nach hinten",
+    "Hinten hängt Beton"
+  ],
+  "segments": [
+    {
+      "text": "Warum kippt ein *Kran* nicht um?",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "kran",
+        "bewegung": "dreht",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Vorne hängen Ziegel, hinten nichts. Wieso fällt der nicht?",
+      "sagt": "held",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "kran",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "helm",
+          "gefuehl": "cool",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Hinten nichts? Schau mal genau hin.",
+      "sagt": "zweite",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "helm",
+          "gefuehl": "cool",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Am kurzen Arm hängen schwere Betonblöcke, das *Gegengewicht*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧱",
+        "text": "Gegengewicht"
+      }
+    },
+    {
+      "text": "Doch die Überraschung: Ohne Last lehnt der Kran leicht nach hinten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🏗️"
+      }
+    },
+    {
+      "text": "Erst bei *50 Prozent* Last steht er genau im Gleichgewicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⚖️",
+        "text": "50 % = Gleichgewicht"
+      }
+    },
+    {
+      "text": "Und je weiter außen die Last hängt, desto leichter muss sie sein.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🏗️",
+          "text": "Nah am Turm: schwer"
+        },
+        "rechts": {
+          "objekt": "🪶",
+          "text": "Ganz vorne: leicht"
+        }
+      }
+    },
+    {
+      "text": "Wenn du das nächste Mal einen Kran siehst, schau nach hinten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "👀"
+      }
+    }
+  ],
+  "quellen": [
+    "https://de.wikipedia.org/wiki/Turmkran",
+    "https://constructioncogs.com/how-do-cranes-not-tip-over/"
+  ]
+}

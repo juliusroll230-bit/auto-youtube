@@ -1,0 +1,128 @@
+{
+  "slug": "technik-block-flugzeugfenster-rund",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "technik",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum sind Flugzeugfenster rund? ✈️",
+  "description": "Technik in der Blockwelt erklärt: Warum haben Passagierflugzeuge runde Fenster? Die Antwort steckt im ersten Düsenjet für Passagiere, der Comet. Szene nachgespielt, die Fakten sind echt.\n\n#technik #flugzeug #wissen #physik #shorts",
+  "tags": [
+    "technik",
+    "flugzeug",
+    "fenster",
+    "wissen",
+    "physik",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Sitzt du im Flugzeug lieber am Fenster oder am Gang?",
+  "thumb_text": [
+    "Fenster | Ecken rissen",
+    "Darum nie eckig"
+  ],
+  "segments": [
+    {
+      "text": "Warum sind Flugzeugfenster *rund*?",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "flugzeug",
+        "bewegung": "faehrt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Eckige Fenster sehen doch viel moderner aus.",
+      "sagt": "zweite",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "flugzeug",
+        "bewegung": "steht",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "helm",
+          "gefuehl": "cool",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "1952 startete die Comet als erster Düsenjet für Passagiere.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "✈️",
+        "text": "Comet, 1952"
+      }
+    },
+    {
+      "text": "Dann der Schreck: Nach vielen Flügen hatte der Rumpf *Risse*.",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "flugzeug",
+        "bewegung": "wackelt",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Jeder Flug pumpt deine Kabine auf wie einen Ballon.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🎈",
+        "text": "Druck in der Kabine"
+      }
+    },
+    {
+      "text": "Und wo drückt das am stärksten?",
+      "sagt": "held",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt"
+      }
+    },
+    {
+      "text": "An Ecken sammelt sich die *Spannung*, runde Kanten verteilen sie.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "⬛",
+          "text": "Ecke: Risse"
+        },
+        "rechts": {
+          "objekt": "⚪",
+          "text": "Rund: hält"
+        }
+      }
+    },
+    {
+      "text": "Seitdem sind alle rund, merk dir das, wenn jemand fragt",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "flugzeug",
+        "bewegung": "hebt_ab",
+        "kamera": "weit"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.designreview.byu.edu/collections/the-reason-for-round-windows-the-de-havilland-comet",
+    "https://migflug.com/afterburner/de-havilland-comet-metal-fatigue-square-windows-investigation-1954/"
+  ]
+}
