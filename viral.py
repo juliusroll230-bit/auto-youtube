@@ -179,6 +179,42 @@ def still_tips(spec):
             "damit alle 3 bis 5 s etwas Neues kommt."]
 
 
+# --- Dopamin-Takt (seit 05.12.2026, Julius: „Dopamin-Loop“) -----------------------------------------
+# Belohnungs-Schleife im Skript, nur ehrliche Mittel: Erwartung aufbauen (offene Frage), alle 2 bis 3 Sätze eine kleine
+# Überraschung einlösen (Zahl, *Schlüsselwort*, Wendung), Zwischen-Haken in der Mitte, Auflösung im vorletzten Satz und
+# ein Ende, das in den Anfang zurückläuft (Loop). Idee „Reward Prediction Error“ (Erwartung gegen Ergebnis) aus Julius'
+# Paket „Dopamine“ (MIT, ein Coding-Skill), auf Shorts übertragen; kein Code übernommen.
+SURPRISE = re.compile(r"\b(aber|doch|plötzlich|eigentlich nicht|stimmt nicht|falsch|in wahrheit|der trick|das seltsame"
+                      r"|niemand|nie\b|erst|nur|sogar|genau|warum|statt)\b", re.I)
+DRY_RUN = 3   # so viele Sätze am Stück ohne Überraschung sind erlaubt
+
+
+def dopamin_tips(spec):
+    """Tipps für den Dopamin-Takt eines Shorts (zählen nicht zur Viral-Note)."""
+    if str(spec.get("laenge", "")).lower() == "lang":
+        return []
+    segs = spec.get("segments") or []
+    texts = _texts(spec)
+    if len(texts) < 4:
+        return []
+    tips = []   # Zwischen-Haken und Schlüsselwörter meldet hookcheck schon an anderer Stelle
+    if str(spec.get("ende", "")).lower() != "loop":
+        tips.append("Dopamin-Takt: Loop-Ende fehlt. Letzten Satz offen enden lassen, der erste Satz vollendet ihn.")
+    run, worst, at = 0, 0, 0
+    for i, (seg, t) in enumerate(zip(segs, texts)):
+        reward = "*" in str(seg.get("text", "")) or SPECIFIC.search(t) or SURPRISE.search(t) or t.endswith("?") or seg.get("sagt")
+        run = 0 if reward else run + 1
+        if run > worst:
+            worst, at = run, i + 1
+    if worst > DRY_RUN:
+        tips.append(f"Dopamin-Takt: {worst} Sätze am Stück ohne Überraschung (bis Satz {at}). Eine Zahl, ein *Schlüsselwort* "
+                    "oder eine Wendung einbauen, damit alle 2 bis 3 Sätze etwas eingelöst wird.")
+    avg = sum(len(t.split()) for t in texts) / len(texts)
+    if avg > 11:
+        tips.append(f"Dopamin-Takt: Sätze im Schnitt {avg:.0f} Wörter. Kürzer (5 bis 10), dann wechselt das Bild öfter.")
+    return tips
+
+
 # --- Viral-Note (post-grader, auf Shorts umgebaut) -----------------------------------------------
 EMOTION = re.compile(r"\b(angst|gruse\w*|gänsehaut|schreck\w*|schreit|weint|tränen|lacht|lächel\w*|herz\w*|stolz|wütend"
                      r"|staun\w*|ekel\w*|schmerz\w*|weh\b|tut weh|panik|zitter\w*|allein\w*|einsam\w*|vermiss\w*|liebe\w*"

@@ -180,7 +180,8 @@ def overview(cfg, runs, ctx):
                         + ", ".join(f"{h}" for h in (cfg.get("post_hours_weekend") or cfg["post_hours"])) + " Uhr"),
                        ("Gepostet", f"{ctx['posted']} Videos"),
                        ("Clips pro Tag", f"bis zu {s['clips_per_day']}" if s["clips_per_day"] else "keine"),
-                       ("Lange Videos", f"{s['long_per_week']} pro Woche" if s["long_per_week"] else "keine")]
+                       ("Lange Videos", "pausiert" if not cfg.get("lang_on") else
+                        f"{s['long_per_week']} pro Woche" if s["long_per_week"] else "keine")]
         elif a == "analyst":
             nxt = last + dt.timedelta(minutes=s["minutes"]) if last else now
             metrics = [("Abfrage", f"alle {s['minutes']} Min.")]

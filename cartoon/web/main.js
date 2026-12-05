@@ -159,6 +159,7 @@ function trPhase(t, i) {   // -1..0 kurz vor dem Schnitt (raus), 0..1 kurz danac
 }
 function trZoom(ph) {   // Zoom durchs Bild: raus ins Bild hinein, rein aus der Nähe zurück
   if (!ph) return 1;
+  if (ph.k === 'durch') return ph.p < 0 ? 1 + 1.6 * easeIn(1 + ph.p) : 1 + .9 * (1 - easeOut(ph.p));   // Push-through: tief hinein, neue Szene zieht sich auf
   if (ph.k === 'zoom') return ph.p < 0 ? 1 + .7 * easeIn(1 + ph.p) : 1 + .35 * (1 - easeOut(ph.p));
   if (ph.k === 'blitz') return ph.p >= 0 ? 1 + .1 * Math.exp(-ph.p * 4) : 1;
   return 1;
@@ -166,7 +167,12 @@ function trZoom(ph) {   // Zoom durchs Bild: raus ins Bild hinein, rein aus der 
 function trOverlay(ph) {
   if (!ph) return;
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over';
-  if (ph.k === 'zoom') {   // Zoom mit kurzem Aufhellen genau auf dem Schnitt
+  if (ph.k === 'durch') {   // Push-through: dunkler Tunnel-Rand, der auf dem Schnitt am stärksten ist
+    const a = ph.p < 0 ? easeIn(1 + ph.p) : 1 - easeOut(ph.p);
+    const g = out.createRadialGradient(W / 2, H * .45, 120, W / 2, H * .45, Math.hypot(W, H) * .6);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)');
+    out.globalAlpha = a; out.fillStyle = g; out.fillRect(0, 0, W, H);
+  } else if (ph.k === 'zoom') {   // Zoom mit kurzem Aufhellen genau auf dem Schnitt
     const a = ph.p < 0 ? .5 * easeIn(1 + ph.p) : .5 * (1 - easeOut(ph.p));
     out.globalAlpha = a; out.fillStyle = '#fff'; out.fillRect(0, 0, W, H);
   } else if (ph.k === 'blitz') {
@@ -230,6 +236,43 @@ function holdUI(t) {
   }
   out.restore();
 }
+// Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“, gelernt gegen "aus"): ehrliche kleine Belohnungen.
+// Aha-Zähler oben rechts: je *Schlüsselwort* füllt sich ein Punkt (Ton kommt aus make_short.aha_hits, gleiche Zeiten).
+// Loop-Naht: bei Loop-Shorts zoomen die letzten 0,3 s ins Bild und die ersten 0,3 s kommen aus demselben Zoom, so fällt der Neustart kaum auf.
+const DOPA = PLAN.dopamin === 'an' && !WIDE;
+const AHA = DOPA ? (PLAN.aha || []) : [];
+const SEAM = DOPA && PLAN.loop;
+const SEAM_OUT = .32, SEAM_IN = .3;
+function seamZoom(t) {
+  if (!SEAM) return 1;
+  if (t > DUR - SEAM_OUT) return 1 + .22 * easeIn(clamp((t - (DUR - SEAM_OUT)) / SEAM_OUT));
+  if (t < SEAM_IN) return 1 + .22 * (1 - easeOut(clamp(t / SEAM_IN)));
+  return 1;
+}
+function seamFlash(t) {
+  if (!SEAM) return 0;
+  if (t > DUR - SEAM_OUT) return .28 * easeIn(clamp((t - (DUR - SEAM_OUT)) / SEAM_OUT));
+  if (t < SEAM_IN) return .28 * (1 - easeOut(clamp(t / SEAM_IN)));
+  return 0;
+}
+function ahaUI(t) {
+  if (!AHA.length) return;
+  const n = AHA.length, r = 21, gap = 58, cy = 50, x0 = W - 64 - (n - 1) * gap;
+  const fade = SEAM ? 1 - clamp((t - (DUR - SEAM_OUT)) / .2) : 1;   // vor der Loop-Naht ausblenden, am Anfang sind alle leer
+  if (fade <= 0 || t < .4) return;
+  out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = fade * clamp((t - .4) / .25);
+  rrect(out, x0 - 44, cy - 32, (n - 1) * gap + 88, 64, 32); out.fillStyle = 'rgba(12,10,18,.55)'; out.fill();
+  AHA.forEach((h, k) => {
+    const x = x0 + k * gap, d = t - h, on = d >= 0;
+    const pop = on ? 1 + .45 * Math.exp(-d * 7) * (1 - Math.exp(-d * 50)) : 1;
+    out.lineWidth = 4; out.strokeStyle = on ? '#ffd23a' : 'rgba(255,255,255,.45)';
+    out.fillStyle = on ? '#ffd23a' : 'rgba(255,255,255,.08)';
+    circle(out, x, cy, r * pop); out.fill(); out.stroke();
+    if (on) text(out, '✓', x, cy + 2, 28 * pop, '#111', '#111', 0, 'Poppins', 700);
+    if (on && d < .5) { out.save(); out.globalAlpha *= 1 - d / .5; out.lineWidth = 3; out.strokeStyle = '#fff6c2'; circle(out, x, cy, r + 40 * d / .5 * 1.4); out.stroke(); out.restore(); }
+  });
+  out.restore();
+}
 function renderFrame(f) {
   const t = Math.min(f / FPS, DUR - 1e-3);
   let i = SHOTS.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = SHOTS.length - 1;
@@ -249,7 +292,7 @@ function renderFrame(f) {
   if (FAST) CAM = fastCam(t);
   else if (RISE) CAM = riseCam(t);
   const ph = trPhase(t, i);
-  ZOOM *= trZoom(ph);
+  ZOOM *= trZoom(ph) * seamZoom(t);
   blit(buf, dx, blur);
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
   const VK = WIDE ? .75 : 1; const g = out.createRadialGradient(W / 2, H * .47, (DARK ? 380 : 500) * VK, W / 2, H / 2, 1250 * VK * (WIDE ? 1.15 : 1)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, DARK ? 'rgba(4,2,14,.62)' : 'rgba(10,5,20,.2)'); out.fillStyle = g; out.fillRect(0, 0, W, H);
@@ -274,7 +317,10 @@ function renderFrame(f) {
     out.fillStyle = '#ffd23a'; out.fillRect(0, 0, W * clamp(t / DUR), 14);
     out.restore();
   }
+  const sf = seamFlash(t);
+  if (sf > 0) { out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = sf; out.fillStyle = '#fff'; out.fillRect(0, 0, W, H); out.restore(); }
   holdUI(t);
+  ahaUI(t);
   aboBadge(t);
   drawCaption(out, t);
 }

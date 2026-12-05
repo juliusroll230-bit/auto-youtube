@@ -132,6 +132,8 @@ def validate(spec):
         errs.append(f"Kino-Look {spec['kino']}, erlaubt: {', '.join(learn.KINO_LOOKS)}")
     if spec.get("rhythmus") and spec["rhythmus"] not in learn.RHYTHMS:
         errs.append(f"Rhythmus {spec['rhythmus']}, erlaubt: {', '.join(learn.RHYTHMS)}")
+    if spec.get("dopamin") and spec["dopamin"] not in learn.DOPAMIN:
+        errs.append(f"Dopamin-Loop {spec['dopamin']}, erlaubt: {', '.join(learn.DOPAMIN)}")
     if spec.get("halten") and spec["halten"] not in learn.HOLDS:
         errs.append(f"Dranbleiben {spec['halten']}, erlaubt: {', '.join(learn.HOLDS)}")
     if spec.get("welt") and spec["welt"] not in WORLDS:
@@ -248,6 +250,16 @@ def rising(spec):
 STICKERS = {"neugierig": "🤯", "gruselig": "😱", "mysterioes": "🤔", "warm": "🥹"}   # Reaktions-Sticker je Stimmung
 
 
+def dopamin(spec):
+    """Dopamin-Loop an? (Aha-Zähler und Loop-Naht, seit 06.12.2026, gelernt). Lange Videos nie."""
+    return spec.get("dopamin") == "an" and not is_long(spec)
+
+
+def aha_times(spec, timings):
+    """Zeitpunkte für den Aha-Zähler: die *Schlüsselwörter* (2 bis 4), sonst keiner (ein Zähler mit 1 Punkt belohnt nichts)."""
+    return make_short.aha_hits(spec["segments"], timings) if dopamin(spec) else []
+
+
 def abo(spec):
     """Abo-Aufruf dieses Shorts: ("gesprochen" | "eingeblendet", Satz) oder (None, None). Lange Videos nie."""
     mode, line = spec.get("abo"), spec.get("abo_text")
@@ -301,6 +313,10 @@ def plan(spec, timings, total, cta_at=None):
             "rhythmus": "steigernd" if rising(spec) else "gleich",
             "rcuts": make_short.crescendo_cuts(timings, total) if rising(spec) else [],
             # Kino-Look der Blockwelt (seit 06.12.2026): Himmel, Berge, Gegenlicht, Staub, Filmfarben (block3d.js)
+            # Dopamin-Loop (seit 06.12.2026): Aha-Zähler oben rechts, bei Loop-Shorts eine Naht ohne Bruch
+            "dopamin": "an" if dopamin(spec) else "aus",
+            "aha": aha_times(spec, timings),
+            "loop": str(spec.get("ende", "")).lower() == "loop" and not is_long(spec),
             "kino": "kino" if spec.get("kino") == "kino" and spec.get("welt") == "block" and not is_long(spec) else "normal",
             "frage": question(spec) if not is_long(spec) else None,
             "aufloesung": make_short.accent_time(timings) or (round(timings[-1][0], 3) if timings else None)}
@@ -376,7 +392,7 @@ def build_video(spec, out_dir, tts, stock_key=None, info=None):
                                            layout=layout(spec), tempo=spec.get("tempo") if fast(spec) else None,
                                            cta=abo(spec)[1] if abo(spec)[0] == "gesprochen" else None,
                                            music=None if is_long(spec) else spec.get("musik"),
-                                           badge=abo(spec)[0] == "eingeblendet")
+                                           badge=abo(spec)[0] == "eingeblendet", rewards=dopamin(spec))
     pause = FAST_PAUSE if fast(spec) else PAUSE
     cta_at = timings[-1][1] + pause if abo(spec)[0] == "gesprochen" else None
     total += make_short.TAIL

@@ -439,6 +439,72 @@ def lofi_music(seconds, rate, seed):
     return out.astype(np.float32)
 
 
+def film_music(seconds, rate, seed, cuts=(), lift=None):
+    """Filmmusik (seit 05.12.2026, Kino-Look, Regel aus Julius' Paket motion-graphics-skills: „ein tiefes Bett, ein Schlag auf
+    jeder neuen Einstellung, ein Aufschwung auf der letzten Zeile“): weiche Streicher-Fläche (vi IV I V), Klavier-Arpeggio,
+    tiefer Pauken-Schlag auf jedem Szenenwechsel, Becken-Anschwellen vor der Auflösung und ab da eine Oktave heller."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * rate)
+    out = np.zeros(n, dtype=np.float64)
+    root = int(rng.choice([0, 2, 3, 5, -2]))
+    prog = [(-3, 0, 4), (5, 9, 12), (0, 4, 7), (7, 11, 14)]   # vi IV I V: warm, ein bisschen episch
+    bpm = float(rng.choice([80, 84, 88]))
+    beat = 60 / bpm
+    bar = 4 * beat
+    lift_s = lift if lift is not None else seconds * 0.75
+
+    def strings(f, m, bright):
+        t = np.arange(m) / rate
+        y = np.zeros(m)
+        for d in (-0.12, 0.0, 0.13):          # drei leicht verstimmte Stimmen: klingt wie ein Ensemble
+            ff = f * 2 ** (d / 12)
+            for k in range(1, 6 if bright else 4):   # Sägezahn mit wenigen Obertönen (weich, nicht schrill)
+                y += np.sin(2 * np.pi * ff * k * t + k * 0.7) / (k ** 1.6)
+        vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t)
+        return y * vib
+
+    for k in range(int(seconds / bar) + 1):
+        start = k * bar
+        m = int(bar * rate)
+        tt = np.arange(m) / rate
+        chord = prog[k % len(prog)]
+        bright = start >= lift_s
+        swell = np.minimum(1, tt / 0.9) * np.minimum(1, (bar - tt) / 0.5)
+        pad = sum(strings(_note_hz(root + 12 + iv), m, bright) for iv in chord)
+        if bright:   # nach der Auflösung: eine Oktave höher dazu, die Musik „geht auf“
+            pad = pad + 0.6 * sum(strings(_note_hz(root + 24 + iv), m, True) for iv in chord)
+        _add(out, start * rate, 0.05 * pad * swell)
+        bass = np.sin(2 * np.pi * _note_hz(root - 12 + chord[0]) * tt) * swell
+        _add(out, start * rate, 0.22 * bass)
+        # Klavier: Akkordtöne in Vierteln (nach der Auflösung in Achteln), mit Obertönen und Ausklingen
+        steps = 8 if bright else 4
+        for j in range(steps):
+            iv = (chord + (chord[0] + 12,))[[0, 1, 2, 3, 2, 1, 2, 3][j % 8]]
+            f = _note_hz(root + 24 + iv)
+            pm = int(1.4 * rate)
+            pt = np.arange(pm) / rate
+            key = (np.sin(2 * np.pi * f * pt) + 0.45 * np.sin(4 * np.pi * f * pt) + 0.18 * np.sin(6 * np.pi * f * pt)) \
+                * np.exp(-pt * 3.2) * np.minimum(1, pt / 0.004)
+            _add(out, (start + j * bar / steps) * rate, 0.09 * key)
+    # Pauke auf jedem Szenenwechsel
+    pm = int(1.1 * rate)
+    pt = np.arange(pm) / rate
+    timp = np.sin(2 * np.pi * np.cumsum(62 + 30 * np.exp(-pt * 10)) / rate) * np.exp(-pt * 3.5)
+    timp += 0.25 * rng.standard_normal(pm) * np.exp(-pt * 60)
+    for c in cuts:
+        _add(out, c * rate, 0.55 * timp)
+    # Becken schwillt vor der Auflösung an
+    cm = int(1.6 * rate)
+    ct = np.linspace(0, 1, cm)
+    cym = np.diff(rng.standard_normal(cm + 1)) * ct ** 3
+    _add(out, max(0, lift_s - 1.6) * rate, 0.25 * cym)
+    _add(out, lift_s * rate, 0.8 * timp)
+    out /= max(1e-6, np.abs(out).max())
+    fade = int(0.8 * rate)
+    out[-fade:] *= np.linspace(1, 0, fade)
+    return out.astype(np.float32)
+
+
 def boom(rate):
     """Tiefer, dumpfer Schlag für den Einstieg bei Grusel-Videos."""
     n = int(0.9 * rate)
@@ -641,7 +707,7 @@ def mix(voice, rate, cuts, seed, pops=(), mood=None, accent=None, keys=(), stick
     beats: Herzschläge (Variante "Spannung"), dann ist die Musik leiser.
     snaps: Zwischenschnitte (Tempo "schnell"): kurzer Snap, Musik leiser, damit die Stimme klar bleibt.
     bell: Zeitpunkt (s), an dem der Abo-Knopf erscheint: leiser Klick und Glockenton.
-    style: Musik-Stil (learn.MUSIC_FOR_MOOD): "beat", "spannung", "leicht", "drop", "phonk", "lofi", "dunkel", "warm". None = nach Stimmung.
+    style: Musik-Stil (learn.MUSIC_FOR_MOOD): "beat", "spannung", "leicht", "drop", "phonk", "lofi", "film", "dunkel", "warm". None = nach Stimmung.
     drop: Zeitpunkt (s) der Auflösung, auf dem bei "drop" der Beat einsetzt.
     """
     n = len(voice)
@@ -658,6 +724,8 @@ def mix(voice, rate, cuts, seed, pops=(), mood=None, accent=None, keys=(), stick
         bed = phonk_music(secs, rate, seed)
     elif style == "lofi" and not dark and not warm:
         bed = lofi_music(secs, rate, seed)
+    elif style == "film" and not dark:
+        bed = film_music(secs, rate, seed, cuts=cuts, lift=drop)
     else:
         bed = (dark_music if dark else warm_music if warm else music)(secs, rate, seed)
     bed = bed[:n]

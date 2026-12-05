@@ -133,6 +133,28 @@ const B3 = (() => {
     add.slice(0, 60).forEach(sp => scene.add(sp));
   }
   const sunScr = new THREE.Vector3();
+  // Film-Look (seit 05.12.2026, Ideen aus Julius' Paketen claude-3d-animated-shorts und cinematic-3d-video, beide MIT, nur die Idee):
+  // Leuchten (Bloom) auf hellen Stellen und geringe Schärfentiefe wie bei einer Filmkamera (oben und unten weich, die Figur scharf).
+  const FX = KINO ? (() => { const sm = document.createElement('canvas'); sm.width = Math.round(RW / 4); sm.height = Math.round(RH / 4);
+    const big = document.createElement('canvas'); big.width = RW; big.height = RH; return { sm, sx: sm.getContext('2d'), big, bx: big.getContext('2d') }; })() : null;
+  function filmFX(ctx, world, src) {
+    const { sm, sx, big, bx } = FX, night = world.kinoNight;
+    // Bloom: nur die hellsten Stellen bleiben (Helligkeit runter, Kontrast hoch), weich gezeichnet, mit "screen" darüber
+    sx.globalCompositeOperation = 'copy'; sx.filter = 'brightness(.6) contrast(4.2) saturate(1.4) blur(6px)';
+    sx.drawImage(src, 0, 0, sm.width, sm.height); sx.filter = 'none';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = night ? .3 : .16;
+    ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sm, 0, 0, RW, RH); ctx.restore();
+    // Schärfentiefe: unscharfe Kopie, oben und unten sichtbar, im Schärfebereich um das Motiv durchsichtig
+    const fy = clamp(world.focusY != null ? world.focusY : RH * .5, RH * .25, RH * .75);
+    sx.globalCompositeOperation = 'copy'; sx.filter = 'blur(2.2px)'; sx.drawImage(ctx.canvas, 0, 0, sm.width, sm.height); sx.filter = 'none';
+    bx.globalCompositeOperation = 'copy'; bx.drawImage(sm, 0, 0, RW, RH);
+    const g = bx.createLinearGradient(0, 0, 0, RH), band = .17, f = fy / RH;
+    g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(clamp(f - band - .2), 'rgba(0,0,0,.6)');
+    g.addColorStop(clamp(f - band), 'rgba(0,0,0,0)'); g.addColorStop(clamp(f + band), 'rgba(0,0,0,0)');
+    g.addColorStop(clamp(f + band + .2), 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,.95)');
+    bx.globalCompositeOperation = 'destination-in'; bx.fillStyle = g; bx.fillRect(0, 0, RW, RH); bx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(big, 0, 0); ctx.restore();
+  }
   function kinoPost(ctx, world, lt) {
     const night = world.kinoNight;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -372,6 +394,9 @@ const B3 = (() => {
       if (KINO) kinoIndoor(scene, world, dark);
     }
     if (KINO) kinoGlows(scene);
+    if (KINO) {   // Gegenlicht von hinten: warme Kante um Köpfe und Modelle, trennt sie vom Hintergrund (Film-Look)
+      const rim = new THREE.DirectionalLight(env.night || dark ? '#9fb4ff' : '#ffd9a8', env.night || dark ? .7 : 1.25); rim.position.set(-9, 11, -28); scene.add(rim);
+    }
     const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
     if (typ !== 'objekt' && typ !== 'raetsel') {
@@ -490,15 +515,25 @@ const B3 = (() => {
       cp = [lk[0] + dx * Math.cos(a) - dz * Math.sin(a), low, lk[2] + dx * Math.sin(a) + dz * Math.cos(a)];
       if (ck !== 'schulter') lk[1] += ck === 'nah' ? .2 : .7;   // leicht von unten: Himmel und Berge stehen hinter den Köpfen
     }
+    if (KINO) {
+      if (sc.i === 0 && !sc.rede) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter
+      lk = [lk[0] + Math.sin(lt * .7 + sc.i) * .09, lk[1] + Math.sin(lt * .93 + sc.i * 2) * .06, lk[2]];   // ruhige Handkamera, nie ganz still
+    }
     camera.position.set(cp[0] + sh[0], cp[1] + sh[1], cp[2]); camera.lookAt(lk[0], lk[1], lk[2]);
-    if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.2 : world.kinoNight ? 1.3 : 1.05; }
+    if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : .95; }
     renderer.render(scene, camera);
     world.talkAt = null;
     if (talker) { const v = talker.obj.userData.head.getWorldPosition(new THREE.Vector3()); v.y += .9; v.project(camera); world.talkAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-    if (KINO) ctx.filter = world.kinoNight ? 'saturate(1.05) contrast(1.08)' : 'saturate(1.12) contrast(1.07)';
+    if (KINO) ctx.filter = world.kinoNight ? 'saturate(1.05) contrast(1.1)' : 'saturate(1.2) contrast(1.13)';
     ctx.drawImage(renderer.domElement, 0, 0); ctx.filter = 'none'; ctx.restore();
-    if (KINO) kinoPost(ctx, world, lt);
+    if (KINO) {
+      const fv = (talker || anchor) ? (talker || anchor).obj.userData.head.getWorldPosition(new THREE.Vector3()) : null;
+      if (world.model && !talker) { const c = world.model.wbb.getCenter(new THREE.Vector3()); c.y += world.model.grp.position.y; fv && fv.lerp(c, .6); }
+      world.focusY = fv ? (1 - fv.project(camera).y) / 2 * RH : null;
+      filmFX(ctx, world, renderer.domElement);
+      kinoPost(ctx, world, lt);
+    }
     overlay(ctx, sc, lt, d, world);
   }
 

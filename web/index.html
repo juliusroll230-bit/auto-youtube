@@ -2380,6 +2380,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                 </select>
               </div>
               <div class="field">
+                <label for="langOn">Lange Videos auf dem Hauptkanal (19 Uhr, Zusammenschnitt, ganze Geschichte; seit 5.12. pausiert)</label>
+                <select id="langOn">
+                  <option value="0">Pausiert</option>
+                  <option value="1">An</option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="horrorOn">Horror-Shorts (seit 3.12. pausiert, Skripte bleiben liegen)</label>
                 <select id="horrorOn">
                   <option value="0">Pausiert</option>
@@ -6266,6 +6273,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     $("privacy").value = d.privacy || "public";
     if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
     if ($("horrorOn")) $("horrorOn").value = d.horror_on ? "1" : "0";
+    if ($("langOn")) $("langOn").value = d.lang_on ? "1" : "0";
   }
 
   function render() {
@@ -6901,7 +6909,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1" })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1", lang_on: $("langOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {
@@ -7215,6 +7223,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   var TERMS = [
     [/Schnitt-Rhythmus/, "Ob die Bilder bis zur Auflösung immer schneller wechseln (steigernd) oder wie bisher je Satz (gleich). Läuft ab 6.12."],
     [/Kino-Look/, "Blockwelt-Shorts mit goldenem Himmel, Bergen im Dunst, Gegenlicht, Staub und Filmfarben (kino) gegen den bisherigen Look (normal). Läuft ab 6.12."],
+    [/Dopamin-Loop/, "Kleine Belohnungen im Video: oben rechts füllt sich bei jedem wichtigen Wort ein Punkt mit kurzem Ton, und bei Loop-Shorts merkt man den Neustart kaum (an) gegen ohne (aus). Läuft ab 6.12."],
     [/Figuren sprechen/, "Ob eine Figur im Video selbst etwas sagt (Sprechblase, eigene Stimme) oder nur der Erzähler spricht."],
     [/3D-Modell \(Technik\)/, "Blockwelt-Shorts mit einem gebauten 3D-Ding (Flugzeug, Kran, Rakete …) gegen Shorts ohne."],
     [/\d+(?:,\d+)?× Schnitt/, "So viel mehr Aufrufe als die Videos aus denselben Tagen. 1,3× heißt 30 % mehr."],
