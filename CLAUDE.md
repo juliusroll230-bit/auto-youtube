@@ -41,6 +41,27 @@ kein „Teil 2“, keine Clickbait-Lügen, nichts, was die Zuschauer täuscht.
   ehrlich benennen (anima), Erwartung gegen Ergebnis als Belohnung (Dopamine). Kein Code übernommen, keine Bezahl-Videomodelle (Seedance).
 - Test: `tests/dopamin_test.py`.
 
+## Shorts wie kleine Filme (seit 05.12.2026, Julius' Wunsch)
+
+Julius 05.12.: „Unsere Videos sollen wie kleine Filme werden, mit schönem Licht, schönen Animationen, guter Musik, allem drum und dran.“
+Vorbild war ein Reel über einen 3D-Erklärkanal (flache Figuren in 3D-Welt, Kamera steht nie still, schnelle Stimme, Untertitel Wort für Wort).
+Aus Julius' Paketen (alle MIT: motion-graphics-skills, claude-3d-animated-shorts, claude-animation-skill, cinematic-3d-video,
+claude-animation-skills) nur Ideen übernommen, kein Code, keine fremden Figuren, Welten oder Farben des Vorbilds.
+
+- **Film-Licht im Kino-Look** (`cartoon/web/block3d.js` `filmFX`): weiches Leuchten der hellen Stellen (Bloom), Tiefenschärfe oben und unten
+  (scharf ist, wer spricht), warmes Randlicht von hinten, Kran-Fahrt von oben in der ersten Szene, leichtes Handkamera-Schweben.
+- **Kino-Look ab 06.12. für 4 von 5 Blockwelt-Shorts** (`learn.choose_kino`, jedes 5. „normal“ als Gegentest). Liegt „normal“ unter
+  „Kino-Look (3D)“ nach mind. 5 Videos je Seite klar vorn, Julius sagen.
+- **Filmmusik „film“** (`audio.film_music`, selbst erzeugt): Streicher-Fläche, Klavier, Pauke auf jedem Schnitt, Becken-Anstieg und
+  Aufschwung auf der Auflösung. Läuft als dritte Variante bei Erklärvideos (neben Beat, Phonk) und Geschichten (neben warm), gelernt.
+- **Story-Formel für Technik-Warum** (aus claude-3d-animated-shorts): 1. seltsame Tatsache als Frage, 2. kurzer Zusammenhang,
+  3. eine Figur zweifelt mit einem lustigen Satz („Schief? Dann fliegt der Zug doch raus!“), 4. die andere antwortet stur,
+  5. Zwischen-Haken („Aber in der Kurve …“), 6. die Physik mit echter Zahl, 7. der Zweifler merkt es selbst, 8. Loop-Ende.
+  Vorbild `seed/0449` (Zugräder, Quellen drin). In den Technik-Skripten bevorzugt so bauen, Zahlen weiter mit zwei Quellen.
+- **Bildregel:** In Blockwelt-Skripten keine flachen 2D-Szenen (`vergleich`, `zahl`, `liste`) mehr, wenn es eine 3D-Szene auch tut:
+  sie reißen aus dem Film-Look. Lieber `objekt` mit kurzem `text` oder `modell`.
+- Test: `tests/film_test.py`.
+
 ## 5 Shorts am Tag, dafür richtig gut (seit 04.12.2026, Julius' Entscheidung)
 
 Julius 03.12.: „Lieber posten wir nur 5 oder weniger Videos, aber sie sollen gut sein.“ Dazu: immer Trends und Memes einbauen,

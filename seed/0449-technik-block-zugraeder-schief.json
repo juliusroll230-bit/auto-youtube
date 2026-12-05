@@ -1,0 +1,149 @@
+{
+  "slug": "technik-block-zugraeder-schief",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "technik",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum sind Zugräder schief? 🚆",
+  "description": "Technik in der Blockwelt erklärt: Jedes Zugrad ist ein kleiner Kegel. Warum fällt der Zug dann nicht aus den Schienen? Szene nachgespielt, die Fakten sind echt.\n\n#technik #zug #bahn #wissen #physik #shorts",
+  "tags": [
+    "technik",
+    "zug",
+    "bahn",
+    "wissen",
+    "physik",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Hättest du gedacht, dass ein Zug ohne Lenkrad um die Kurve kommt?",
+  "thumb_text": [
+    "Zugrad | ist ein Kegel",
+    "Schief mit Absicht"
+  ],
+  "segments": [
+    {
+      "text": "Warum ist jedes *Zugrad* schief?",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "zug",
+        "bewegung": "faehrt",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Du siehst es kaum: Die Lauffläche ist ein Kegel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛞",
+        "text": "Jedes Rad: ein Kegel"
+      }
+    },
+    {
+      "text": "Schief? Dann fliegt der Zug doch raus!",
+      "sagt": "zweite",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "zug",
+        "bewegung": "faehrt",
+        "blick": "seite",
+        "kamera": "nah",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "muetze",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Nein. Genau deshalb bleibt er drauf.",
+      "sagt": "held",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "muetze",
+          "gefuehl": "denken",
+          "aktion": "denkt"
+        }
+      }
+    },
+    {
+      "text": "Aber in der *Kurve* fährt das äußere Rad weiter.",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "zug",
+        "bewegung": "faehrt",
+        "blick": "vorne",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Also rutscht der Zug nach außen, auf den *dicken* Teil.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⭕",
+        "text": "Außen: größerer Kreis"
+      }
+    },
+    {
+      "text": "Moment, der lenkt sich selbst?",
+      "sagt": "zweite",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "cool",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "muetze",
+          "gefuehl": "staunen",
+          "aktion": "schockiert"
+        }
+      }
+    },
+    {
+      "text": "Ja. Eine Neigung von etwa *1 zu 20* reicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "📐",
+        "text": "Neigung 1 : 20"
+      }
+    },
+    {
+      "text": "Also frag dich am nächsten Bahnsteig noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🚉"
+      }
+    }
+  ],
+  "ende": "loop",
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)",
+    "https://de.wikipedia.org/wiki/Radsatz"
+  ]
+}

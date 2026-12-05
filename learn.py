@@ -296,8 +296,11 @@ TEMPO_BONUS = (0, 5, 9, 13)                   # läuft "schnell" klar besser, be
 # Seit 30.11.2026 (Julius: „Phonk und Beat zum Vergleichen“, Test bis 5. Dezember): Erklärvideos nur noch "beat" gegen
 # "phonk" (Drift-Phonk mit Kuhglocke und 808, selbst erzeugt, audio.phonk_music). "spannung", "leicht", "drop" pausieren
 # bei Erklärvideos (audio.mix kennt sie weiter). Am 5.12. auswerten und mit Julius entscheiden, was danach läuft.
-MUSIC_FOR_MOOD = {"neugierig": ("beat", "phonk"), "mysterioes": ("dunkel", "spannung"),
-                  "gruselig": ("dunkel",), "warm": ("warm",)}
+# Seit 05.12.2026 abends (Julius: „wie kleine Filme … gute Musik“, Pakete motion-graphics-skills und claude-3d-animated-shorts,
+# MIT, nur Ideen): "film" = Filmmusik mit Streicher-Fläche, Klavier, Pauke auf jedem Schnitt und Aufschwung auf der Auflösung
+# (audio.film_music). Läuft bei Erklärvideos und Geschichten als dritte Variante mit, der Lernmodus entscheidet.
+MUSIC_FOR_MOOD = {"neugierig": ("beat", "phonk", "film"), "mysterioes": ("dunkel", "spannung"),
+                  "gruselig": ("dunkel",), "warm": ("warm", "film")}
 # Übergänge zwischen den Szenen der Cartoons (vorher immer Wisch mit Unschärfe): "whip" (bisher), "zoom" (Zoom durchs Bild),
 # "wisch" (flüssiger Farb-Wisch), "kreis" (Kreis öffnet die nächste Szene), "blitz" (weißer Blitz mit Stoß).
 # Seit 05.12.2026 dazu "durch" (Push-through aus Julius' Paket awesome-seedance-2.5-prompts-skills, CC BY 4.0, nur die Idee):
@@ -340,10 +343,12 @@ def choose_hold(fscores, step):
 
 
 def choose_kino(fscores, step, today=None):
-    """Kino-Look für einen Blockwelt-Short (gelernt), vor KINO_START None: dann läuft alles wie bisher."""
+    """Kino-Look für einen Blockwelt-Short, vor KINO_START None: dann läuft alles wie bisher.
+    Seit 05.12.2026 (Julius: „unsere Videos sollen wie kleine Filme werden“) bekommen 4 von 5 den Kino-Look,
+    jedes 5. bleibt "normal" als Gegentest. Liegt "normal" klar vorn, Julius sagen."""
     if (today or dt.date.today()) < KINO_START:
         return None
-    return choose(KINO_LOOKS, fscores.get("kino", {}), step + 9)
+    return "normal" if step % 5 == 4 else "kino"
 
 
 def choose_dopamin(fscores, step, today=None):
