@@ -324,6 +324,7 @@ KINO_START = dt.date(2026, 12, 6)
 # bis STIL_TEST_END laufen alle 6 Stile reihum (gleiche Tage, gleiche Themen-Mischung, fairer als ein Stil pro Woche),
 # danach lernt die App wie sonst (Thompson) und nimmt meist den besten.
 STIL_TEST_END = dt.date(2026, 12, 13)
+STIL_FEST = "comic"   # fester Stil seit 05.12.2026 (Julius), andere Stile bleiben im Code
 STIL_NAMES = {"normal": "Blockwelt normal", "kino": "Kino (goldene Stunde)", "neon": "Neon-Nacht", "comic": "Comic (Tinten-Kanten)",
               "retro": "Retro-Pixel", "hell": "Hell & clean"}
 # Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“). Nur ehrliche Mittel, gelernt gegen "aus":
@@ -355,9 +356,8 @@ def choose_kino(fscores, step, today=None):
     day = today or dt.date.today()
     if day < KINO_START:
         return None
-    if day <= STIL_TEST_END:          # Stil-Test: reihum, jeder Stil gleich oft
-        return KINO_LOOKS[step % len(KINO_LOOKS)]
-    return choose(KINO_LOOKS, fscores.get("kino", {}), step + 11)
+    # Julius 05.12.2026 abends: „Benutze einfach den Comic-Stil.“ Der Stil-Test ist damit beendet, alle Blockwelt-Shorts sind Comic.
+    return STIL_FEST
 
 
 def choose_dopamin(fscores, step, today=None):

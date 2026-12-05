@@ -29,7 +29,7 @@ const B3 = (() => {
 
   // Pixel-Boden für den Kino-Look (Idee aus Julius' Paket claude-animation-skills, MIT: Klötzchen-Texturen selbst erzeugt):
   // 16x16 Felder in leicht wechselnden Tönen statt Fugen-Raster, wirkt wie echter Boden aus Blöcken statt wie ein Spielbrett.
-  function pixTex(col, n) { const base = new THREE.Color(col), rr = R(77); const t = canvasTex(64, 64, (g) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const v = (rr() - .5) * .16, c = base.clone().offsetHSL((rr() - .5) * .025, (rr() - .5) * .08, v); g.fillStyle = '#' + c.getHexString(); g.fillRect(x * 4, y * 4, 4, 4); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); t.anisotropy = 8; return t; }
+  function pixTex(col, n) { const base = new THREE.Color(col), rr = R(77); const t = canvasTex(64, 64, (g) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const v = (rr() - .5) * (COMIC ? .07 : .16), c = base.clone().offsetHSL((rr() - .5) * .025, (rr() - .5) * .08, v); g.fillStyle = '#' + c.getHexString(); g.fillRect(x * 4, y * 4, 4, 4); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); t.anisotropy = 8; return t; }
   // Grasbüschel und kleine Blumen um die Figur (nur Kino-Look, Tag, Wiese): der Boden bekommt Tiefe und fängt das Gegenlicht
   function kinoTufts(scene, col) { const rr = R(91), c = new THREE.Color(col), geo = new THREE.BoxGeometry(1, 1, 1);
     const grass = new THREE.MeshStandardMaterial({ color: c.clone().offsetHSL(0, .05, .06), roughness: .9 }), dark = new THREE.MeshStandardMaterial({ color: c.clone().offsetHSL(0, 0, -.08), roughness: 1 });
@@ -62,15 +62,16 @@ const B3 = (() => {
   const GRAIN = KINO ? [0, 1, 2].map(i => { const c = document.createElement('canvas'); c.width = 270; c.height = 480; const g = c.getContext('2d'), d = g.createImageData(270, 480), rr = R(31 + i * 7); for (let j = 0; j < d.data.length; j += 4) { const v = 128 + (rr() - .5) * 255; d.data[j] = d.data[j + 1] = d.data[j + 2] = v; d.data[j + 3] = 255; } g.putImageData(d, 0, 0); return c; }) : [];
   function kinoSky(scene, world, night, ort) {
     const dir = night ? MOON : SUN_DAY;
-    const hor = NEON ? new THREE.Color().setRGB(.26, .05, .24) : night ? new THREE.Color().setRGB(.05, .07, .16) : new THREE.Color().setRGB(1.0, .64, .38);
+    const hor = NEON ? new THREE.Color().setRGB(.26, .05, .24) : COMIC && !night ? new THREE.Color().setRGB(.86, .86, .8) : night ? new THREE.Color().setRGB(.05, .07, .16) : new THREE.Color().setRGB(1.0, .64, .38);
     const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 40, 20), new THREE.ShaderMaterial({
-      uniforms: { dir: { value: dir }, night: { value: night ? 1 : 0 }, neon: { value: NEON ? 1 : 0 } }, side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { dir: { value: dir }, night: { value: night ? 1 : 0 }, neon: { value: NEON ? 1 : 0 }, comic: { value: COMIC && !night ? 1 : 0 } }, side: THREE.BackSide, depthWrite: false, fog: false,
       vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `uniform vec3 dir; uniform float night; uniform float neon; varying vec3 vD;
+      fragmentShader: `uniform vec3 dir; uniform float night; uniform float neon; uniform float comic; varying vec3 vD;
         float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
         void main(){ vec3 d=normalize(vD); float h=d.y;
           vec3 zen=mix(vec3(.025,.11,.42), vec3(.006,.01,.04), night), mid=mix(vec3(.36,.50,.90), vec3(.02,.035,.10), night), hor=mix(vec3(1.25,.74,.40), vec3(.06,.08,.18), night);
           hor=mix(hor, vec3(.62,.10,.48), neon); mid=mix(mid, vec3(.10,.03,.22), neon); zen=mix(zen, vec3(.01,.02,.08), neon);
+          hor=mix(hor, vec3(1.05,.93,.72), comic); mid=mix(mid, vec3(.30,.66,1.), comic); zen=mix(zen, vec3(.05,.38,.86), comic);
           vec3 col=mix(hor, mid, smoothstep(.0,.07,h)); col=mix(col, zen, smoothstep(.05,.28,h));
           float s=max(dot(d,dir),0.);
           col += (1.-night)*(vec3(1.,.5,.22)*pow(s,6.)*.45 + vec3(1.,.8,.5)*pow(s,90.)*2. + vec3(1.,.95,.85)*smoothstep(.9986,.9991,s)*12.);
@@ -115,6 +116,12 @@ const B3 = (() => {
       vertexShader: 'varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader: 'uniform vec3 c; varying float vY; void main(){ gl_FragColor = vec4(c, (1. - smoothstep(-20., 6., vY)) * .85); \n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' }));
     haze.position.y = 0; haze.renderOrder = -2; scene.add(haze);
+    if (COMIC && !night) {   // Comic: dicke Block-Wolken am Himmel (bekommen wie alles eine schwarze Kontur)
+      const cw = new THREE.MeshToonMaterial({ color: '#ffffff', gradientMap: TOON_GRAD, emissive: '#c8dcff', emissiveIntensity: .55, fog: false }), cr = R(ort.length * 7 + 3);
+      for (let k = 0; k < 9; k++) { const g = new THREE.Group(), a = -Math.PI / 2 + (cr() - .5) * 2.4, r = 170 + cr() * 90, n = 2 + Math.floor(cr() * 3);
+        for (let j = 0; j < n; j++) { const w = 14 + cr() * 18, b = new THREE.Mesh(new THREE.BoxGeometry(w, 5 + cr() * 5, 8 + cr() * 6), cw); b.position.set((j - n / 2) * 10 + cr() * 6, cr() * 4, cr() * 4); g.add(b); }
+        g.position.set(Math.cos(a) * r, 24 + cr() * 26, Math.sin(a) * r); g.lookAt(0, g.position.y, 0); scene.add(g); }
+    }
     // Licht: Sonne tief von hinten (Gegenlicht, lange Schatten), Himmel, Aufhelllicht von vorn
     const key = new THREE.DirectionalLight(night ? '#9fb6ff' : '#ffb27a', night ? 1.15 : 2.7); key.position.copy(dir).multiplyScalar(60); key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 200 }); key.shadow.bias = -.0005; key.shadow.normalBias = .04; scene.add(key, key.target);
@@ -178,16 +185,16 @@ const B3 = (() => {
   function kinoPost(ctx, world, lt) {
     const night = world.kinoNight;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-    if (world.sunDir && !night) { // Sonnenglanz, wenn die Sonne im Bild ist
+    if (world.sunDir && !night && !COMIC) { // Sonnenglanz, wenn die Sonne im Bild ist
       sunScr.copy(world.camera.position).addScaledVector(world.sunDir, 500).project(world.camera);
       if (sunScr.z < 1 && Math.abs(sunScr.x) < 1.5 && Math.abs(sunScr.y) < 1.3) {
         const x = (sunScr.x + 1) / 2 * RW, y = (1 - sunScr.y) / 2 * RH, f = 1 - ksmooth(.6, 1.5, Math.max(Math.abs(sunScr.x), Math.abs(sunScr.y)));
         ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(255,214,150,${.34 * f})`); g.addColorStop(.3, `rgba(255,150,80,${.12 * f})`); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
       }
     }
-    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = NEON ? 'rgba(200,40,170,.2)' : COMIC ? 'rgba(120,80,210,.12)' : night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = NEON ? 'rgba(200,40,170,.2)' : COMIC ? 'rgba(255,190,120,.08)' : night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
     ctx.globalCompositeOperation = 'source-over';
-    const vg = ctx.createRadialGradient(RW / 2, RH * .46, RW * .36, RW / 2, RH / 2, RH * .66); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${night ? .62 : .5})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, RW, RH);
+    const vg = ctx.createRadialGradient(RW / 2, RH * .46, RW * .36, RW / 2, RH / 2, RH * .66); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${night ? .62 : COMIC ? .22 : .5})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, RW, RH);
     if (!COMIC) ctx.globalAlpha = .06, ctx.globalCompositeOperation = 'overlay', ctx.drawImage(GRAIN[Math.floor(lt * 30) % 3], 0, 0, RW, RH);
     ctx.restore();
   }
@@ -389,16 +396,27 @@ const B3 = (() => {
 
   // Stil "comic": dünne schwarze Tinten-Kanten auf allen Blöcken (wie gezeichnet), Boden, Himmel und Licht-Sprites bleiben ohne
   const INK_MAT = new THREE.LineBasicMaterial({ color: '#120e16' }), INK_HULL = new THREE.MeshBasicMaterial({ color: '#120e16', side: THREE.BackSide });
+  const TOON_GRAD = (() => { const d = new Uint8Array([90, 90, 90, 255, 170, 170, 170, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+  const TOONS = new Map();
+  function toon(m) {
+    if (TOONS.has(m)) return TOONS.get(m);
+    const t = new THREE.MeshToonMaterial({ color: m.color, map: m.map, gradientMap: TOON_GRAD, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap, side: m.side, vertexColors: m.vertexColors });
+    TOONS.set(m, t); return t;
+  }
   function inkLines(scene) {
     const add = [];
     scene.updateMatrixWorld(true);
-    scene.traverse(o => { if (!o.isMesh || !o.geometry || o.renderOrder < 0) return; const p = o.geometry.parameters || {};
+    scene.traverse(o => { if (!o.isMesh || !o.geometry || o.renderOrder < 0) return; const p = o.geometry.parameters || {}, m = o.material;
+      if (!m || Array.isArray(m) || m.transparent || m.blending !== THREE.NormalBlending || m.side === THREE.BackSide || p.openEnded) return;   // Lichtkegel, Glas, Himmel: keine Kontur
+      if (m.isMeshStandardMaterial) o.material = toon(m);   // Zellschattierung: 3 harte Helligkeitsstufen statt weicher Verläufe (wie gemalt)
       if (o.geometry.type === 'PlaneGeometry' || o.geometry.type === 'CircleGeometry' || o.geometry.type === 'SphereGeometry' && (p.radius || 0) > 50) return;
       if (Math.max(p.width || 0, p.height || 0, p.depth || 0) > 60) return;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-      const sz = o.geometry.boundingBox.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.y, sz.z) < .25) return;
+      const sz = o.geometry.boundingBox.getSize(new THREE.Vector3()), ws0 = o.getWorldScale(new THREE.Vector3()); if (Math.max(sz.x * ws0.x, sz.y * ws0.y, sz.z * ws0.z) < .45) return;   // Grashalme und Krümel ohne Linie
       // Kontur: schwarze Rückseiten-Hülle, an jeder Seite ca. 0,05 Einheiten größer (dicke Linie wie im Comic) plus feine Kanten
-      const hull = new THREE.Mesh(o.geometry, INK_HULL); hull.scale.set(1 + .1 / Math.max(sz.x, .05), 1 + .1 / Math.max(sz.y, .05), 1 + .1 / Math.max(sz.z, .05));
+      // weit entfernte Dinge (Wolken, Berge der Stadt) bekommen eine dickere Linie, damit sie wie gezeichnet bleiben
+      const wp = o.getWorldPosition(new THREE.Vector3()), ws = o.getWorldScale(new THREE.Vector3()), th = .1 * Math.max(1, Math.hypot(wp.x, wp.z) / 22);
+      const hull = new THREE.Mesh(o.geometry, INK_HULL); hull.scale.set(1 + th / Math.max(sz.x * ws.x, .05), 1 + th / Math.max(sz.y * ws.y, .05), 1 + th / Math.max(sz.z * ws.z, .05));
       const ct = o.geometry.boundingBox.getCenter(new THREE.Vector3()); hull.position.set(-ct.x * (hull.scale.x - 1), -ct.y * (hull.scale.y - 1), -ct.z * (hull.scale.z - 1));
       const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), INK_MAT); l.raycast = hull.raycast = () => {}; add.push([o, l, hull]); });
     add.slice(0, 1500).forEach(([o, l, hull]) => o.add(l, hull));
