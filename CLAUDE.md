@@ -66,7 +66,18 @@ claude-animation-skills) nur Ideen übernommen, kein Code, keine fremden Figuren
   große Ein-Wort-Untertitel mit gelben Schlüsselwörtern („1 zu 20“ bleibt zusammen), Ton in 44,1 kHz (`make_short.upsample`, vorher fehlte alles über 11 kHz).
 - Test: `tests/film_test.py`.
 
-## Stil-Test: 6 Video-Stile gegeneinander (seit 06.12.2026, Julius' Wunsch)
+## Comic-Stil für alle Blockwelt-Shorts (seit 05.12.2026 abends, Julius' Entscheidung)
+
+Julius 05.12. nach den 6 Testvideos: „Benutze einfach den Comic-Stil und lass ihn 200 Runden durchlaufen.“
+**Gilt vor dem Stil-Test und dem Kino-Look darunter.** `learn.choose_kino` gibt ab 06.12. immer `learn.STIL_FEST` („comic“) zurück,
+die anderen Stile bleiben im Code (zum Ausprobieren `"kino": "neon"` usw.). Kein Gegentest mehr, das hat Julius so entschieden.
+
+- Comic-Look in `cartoon/web/block3d.js`: Zellschattierung (`toon`, 3 harte Helligkeitsstufen), schwarze Kontur um alle Blöcke
+  (`inkLines`, Rückseiten-Hülle plus Kanten, weit entfernte Dinge dicker, Grashalme, Lichtkegel, Glas und Himmel ohne),
+  klarer blauer Comic-Himmel mit Block-Wolken, ruhiger Boden, keine Tiefenunschärfe, kein Sonnenglanz, kaum Vignette, kein Filmkorn.
+- Neue Ideen für den Comic-Look an Standbildern prüfen (Draußen und drinnen), nie ganze Lichtkegel oder Glas mit Kontur.
+
+## Stil-Test: 6 Video-Stile gegeneinander (seit 06.12.2026, Julius' Wunsch; am 05.12. abends durch „nur Comic“ ersetzt)
 
 Julius 05.12.: „Mache zu jedem Stil ein Testvideo und lasse sie eine Woche auf dem Kanal laufen, dann sehen wir, welcher Stil am besten ist.“
 Aus seinen Paketen nur Ideen (alle MIT): cinematic-3d-video (Looks „Neon night“, „Bright minimal“, „Golden hour“), claude-3d-animated-shorts
