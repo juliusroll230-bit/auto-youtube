@@ -1,0 +1,884 @@
+{
+  "slug": "mystery-mallory-irvine-everest-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#14213d",
+    "#a8dadc"
+  ],
+  "accent": "#ffd166",
+  "title": "Mallory und Irvine: Waren sie 1924 am Gipfel? 🏔️",
+  "description": "1924 verschwinden George Mallory und Andrew Irvine hoch am Everest. Wir erzählen, was Odell sah, was man 1933, 1999 und 2024 fand und was bis heute offen bleibt. Quellen: Wikipedia (1924 British Mount Everest expedition), Newsweek (Oktober 2024).\n\n#mystery #rätsel #everest #geschichte #bergsteigen",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "everest",
+    "geschichte",
+    "bergsteigen"
+  ],
+  "figur": {
+    "farbe": "rot",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Everest | 1924 verschwunden",
+    "Waren sie oben?"
+  ],
+  "frage": "Glaubst du, Mallory und Irvine standen oben?",
+  "quellen": [
+    "https://en.wikipedia.org/wiki/1924_British_Mount_Everest_expedition",
+    "https://www.newsweek.com/body-greatest-everest-mystery-discovered-100-years-later-irvine-1967659"
+  ],
+  "segments": [
+    {
+      "text": "Im Juni 1924 verschwinden zwei Männer auf dem höchsten Berg der Welt, und seit hundert Jahren fragt man: Waren sie oben?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🏔️"
+      }
+    },
+    {
+      "text": "Es geht um George Mallory und Andrew Irvine, und um den Mount Everest. Heute klären wir, was bewiesen ist und was offen bleibt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Waren sie oben?"
+      }
+    },
+    {
+      "text": "Wir folgen ihren letzten Tagen, einem Fund von 1933, einem Körper von 1999 und einem Stiefel aus dem Jahr 2024.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔍",
+        "text": "Spuren über 100 Jahre"
+      }
+    },
+    {
+      "text": "Wir reisen nach Tibet, zur Nordseite des Everest, und hinauf bis auf etwa achttausendzweihundert Meter.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Nordseite des Everest"
+      }
+    },
+    {
+      "text": "Im Frühjahr 1924 bricht die dritte britische Expedition zum Everest auf. Zwei Versuche sind schon gescheitert.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "⛺"
+      }
+    },
+    {
+      "text": "Damals hat noch nie ein Mensch den Gipfel erreicht. Niemand weiß, ob es überhaupt möglich ist.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧗",
+        "text": "Noch nie bestiegen"
+      }
+    },
+    {
+      "text": "Alles muss auf Rücken getragen werden: Zelte, Essen, Seile und Flaschen, über viele Wochen und in dünner Luft.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Mallory ist der erfahrenste Bergsteiger des Teams. Er ist siebenunddreißig und war schon 1921 und 1922 am Berg.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🧔"
+      }
+    },
+    {
+      "text": "Irvine ist erst zweiundzwanzig, Student aus Oxford, und er soll vor allem die Sauerstoffgeräte in Gang halten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🛠️",
+        "text": "Der Techniker"
+      }
+    },
+    {
+      "text": "Die Geräte sind schwer und störanfällig, und die Bergsteiger streiten, ob man damit überhaupt besser klettert.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "⚙️"
+      }
+    },
+    {
+      "text": "Mallory entscheidet sich trotzdem für Sauerstoff, denn ohne ihn, so fürchtet er, reicht die Kraft nicht für den Gipfel.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🫁",
+        "text": "Sauerstoff an Bord"
+      }
+    },
+    {
+      "text": "Am 6. Juni 1924 steigen die beiden vom Lager an der Nordscharte nach oben, Richtung Hochlager.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "6. Juni 1924",
+        "text": "Aufbruch",
+        "objekt": "🥾"
+      }
+    },
+    {
+      "text": "Am 7. Juni erreichen sie das letzte Lager, Lager Sechs, ein kleines Zelt hoch am Berg.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⛺",
+        "text": "Lager Sechs"
+      }
+    },
+    {
+      "text": "Von dort schickt Mallory Träger mit Briefen nach unten, kurze Zettel, mit Bleistift geschrieben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "✉️"
+      }
+    },
+    {
+      "text": "An Noel Odell schreibt er, das Wetter sei perfekt für die Arbeit, und der Kocher sei leider hinuntergerollt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "✉️",
+        "text": "Brief an Odell"
+      }
+    },
+    {
+      "text": "Mallory ist ein Mann mit Zweifeln und großem Ehrgeiz, und seine Frau Ruth wartet zu Hause in England.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🏠"
+      }
+    },
+    {
+      "text": "An den Filmer John Noel schreibt er, man solle am nächsten Morgen nach ihnen Ausschau halten.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Doch Mallory schreibt „acht Uhr abends“ und meint acht Uhr morgens. Der Filmer versteht den Fehler zum Glück.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Am Morgen des 8. Juni steht John Noel um acht Uhr am Aussichtspunkt, mit Fernrohr und Filmkamera.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Sie suchen den Berg ab, doch sie sehen niemanden. Um zehn Uhr ziehen Wolken auf und verdecken den Gipfelgrat.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "☁️"
+      }
+    },
+    {
+      "text": "Weiter oben steigt Noel Odell zum Lager Sechs, um Gestein zu untersuchen und Mallory und Irvine zu unterstützen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪨",
+        "text": "Odell steigt auf"
+      }
+    },
+    {
+      "text": "Auf etwa 7.925 Metern klettert Odell über einen kleinen Felsvorsprung, und dann reißt der Nebel plötzlich auf.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 7925,
+        "einheit": "Meter",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Es ist 12:50 Uhr. Odell sieht den Gipfelgrat und die Spitze der Felspyramide ganz klar.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "12:50 Uhr",
+        "text": "Odell sieht etwas",
+        "objekt": "🕐"
+      }
+    },
+    {
+      "text": "Auf einer kleinen Schneekante unter einer Felsstufe bewegt sich ein schwarzer Punkt, dann ein zweiter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⚫"
+      }
+    },
+    {
+      "text": "Ein Gipfeltag am Everest ist lang, und wer zu spät dran ist, muss im Dunkeln absteigen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌓",
+        "text": "Zeit ist knapp"
+      }
+    },
+    {
+      "text": "Der erste Punkt erreicht den Kamm der Stufe. Ob auch der zweite oben ankommt, kann Odell nicht sicher sagen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "⚫",
+        "text": "Zwei Punkte am Grat"
+      }
+    },
+    {
+      "text": "Dann ziehen die Wolken wieder zu. Es ist das letzte Mal, dass irgendjemand die beiden lebend sieht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☁️",
+        "text": "Wolken schließen sich"
+      }
+    },
+    {
+      "text": "Odell schreibt in sein Tagebuch, die beiden seien am Fuß der letzten Pyramide. Und er notiert noch etwas anderes.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📓"
+      }
+    },
+    {
+      "text": "Sie lagen fünf Stunden hinter ihrem Plan. Das beunruhigt ihn, denn am Berg ist Zeit auch Sicherheit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏳",
+        "text": "Fünf Stunden zu spät"
+      }
+    },
+    {
+      "text": "Um zwei Uhr nachmittags bricht ein Schneesturm los. Odell ruft und pfeift, doch niemand antwortet.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🌨️"
+      }
+    },
+    {
+      "text": "Als der Sturm um vier Uhr endet, sucht er den Berg ab. Er sieht niemanden mehr.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔭",
+        "text": "Kein Zeichen"
+      }
+    },
+    {
+      "text": "Am nächsten Tag steigt er noch einmal hinauf, bis auf etwa achttausendzweihundert Meter, und findet keine Spur.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🥶"
+      }
+    },
+    {
+      "text": "Im Lager Sechs legt er sechs Decken zu einem Kreuz in den Schnee. Das Zeichen heißt: Keine Spur, Hoffnung aufgegeben.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "✝️",
+        "text": "Ein Kreuz im Schnee"
+      }
+    },
+    {
+      "text": "Man muss sich vorstellen, wie dünn die Luft dort oben ist: Jeder Schritt kostet mehrere tiefe Atemzüge.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "😮‍💨"
+      }
+    },
+    {
+      "text": "Der Rest der Expedition tritt den Rückweg an. Zwei Männer sind verschwunden, und der Berg gibt nichts preis.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🕯️",
+        "text": "Zwei Vermisste"
+      }
+    },
+    {
+      "text": "Doch ein Satz, der Mallory schon lange begleitet, macht ihn berühmt: Man besteige den Berg, weil er da ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🏔️"
+      }
+    },
+    {
+      "text": "Er soll ihn 1923 einem Reporter geantwortet haben, der fragte, warum er unbedingt auf den Everest wolle.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📰",
+        "text": "Die berühmte Antwort"
+      }
+    },
+    {
+      "text": "Nun beginnt die eigentliche Geschichte: die Suche nach Beweisen. Und die dauert hundert Jahre.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🔎"
+      }
+    },
+    {
+      "text": "Im Jahr 1933 steigt eine neue britische Expedition zum Everest und sucht ausdrücklich nach Spuren von 1924.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🧭",
+        "text": "Neue Expedition"
+      }
+    },
+    {
+      "text": "Percy Wyn-Harris, ein Bergsteiger der Expedition, entdeckt auf einer Felsplatte etwas Glänzendes im Geröll.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "✨"
+      }
+    },
+    {
+      "text": "Es ist ein Eispickel, und man erkennt ihn als den von Irvine.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "⛏️",
+        "text": "Irvines Eispickel"
+      }
+    },
+    {
+      "text": "Er lag etwa 230 Meter östlich der ersten großen Felsstufe, rund 20 Meter unter dem Grat.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 230,
+        "einheit": "Meter",
+        "objekt": "📍",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Auf dieser Platte liegt loses Geröll, und die Neigung beträgt etwa dreißig Grad. Ein heikler Ort.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⛰️",
+        "text": "Glatte Platte"
+      }
+    },
+    {
+      "text": "Expeditionsleiter Hugh Ruttledge schließt daraus, hier sei wohl ein Unfall passiert. Der Pickel sei ausgerutscht oder abgelegt worden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Das ist eine Deutung, kein Beweis. Aber der Pickel ist das einzige Stück, das man damals findet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Deutung, kein Beweis"
+      }
+    },
+    {
+      "text": "Dann vergehen Jahrzehnte. Fast niemand sucht, und der Berg wird zu einem Ziel für Tausende.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "⏳"
+      }
+    },
+    {
+      "text": "1953 stehen Edmund Hillary und Tenzing Norgay als erste bekannte Menschen auf dem Gipfel.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1953",
+        "text": "Erster Gipfelerfolg",
+        "objekt": "🏆"
+      }
+    },
+    {
+      "text": "Das war neunundzwanzig Jahre nach 1924. Die Frage bleibt also, ob jemand diesen Rekord schon früher hielt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Erster schon 1924?"
+      }
+    },
+    {
+      "text": "Im Jahr 1999 bricht ein Team auf, das genau das klären will: die Mallory-und-Irvine-Forschungsexpedition.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🔬"
+      }
+    },
+    {
+      "text": "Eine Forschergruppe untersuchte später, wie weit die beiden mit dem damaligen Sauerstoff überhaupt hätten kommen können.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🔬",
+        "text": "Wie weit reicht es?"
+      }
+    },
+    {
+      "text": "Zu den Bergsteigern gehört Conrad Anker. Sie durchsuchen systematisch die Nordwand, Streifen für Streifen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Auf einem Geröllfeld unter dem Nordgrat sieht Anker etwas Helles im Stein: einen menschlichen Körper.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "😮"
+      }
+    },
+    {
+      "text": "Er liegt bei etwa 8.156 Metern, mit dem Gesicht nach unten, und sein Körper ist wie in den Berg gedrückt.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 8156,
+        "einheit": "Meter",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Die Kleidung ist aus Wolle und Baumwolle, und am Kragen steht ein Name: G. Leigh Mallory.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🏷️",
+        "text": "G. Leigh Mallory"
+      }
+    },
+    {
+      "text": "Mallory ist also gefunden, fünfundsiebzig Jahre nach dem Verschwinden. Die Kälte hat ihn bewahrt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "❄️",
+        "text": "Von der Kälte bewahrt"
+      }
+    },
+    {
+      "text": "Um seine Taille sind tiefe Spuren, die zu einem Seil passen. Offenbar stürzte er angeseilt und das Seil riss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪢"
+      }
+    },
+    {
+      "text": "Auch ein Bein ist gebrochen. Das spricht für einen Sturz, nicht für ein ruhiges Erfrieren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🦴",
+        "text": "Gebrochenes Bein"
+      }
+    },
+    {
+      "text": "Aber die Forscher suchen etwas Bestimmtes: eine Kamera. Denn die beiden hatten eine kleine Kodak dabei.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📷"
+      }
+    },
+    {
+      "text": "Der Film darin könnte zeigen, ob sie oben standen. Doch die Kamera findet das Team nicht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "📷",
+        "text": "Keine Kamera"
+      }
+    },
+    {
+      "text": "In seiner Tasche steckt eine Schneebrille. Das wirkt wie ein Hinweis: Wer sie in die Tasche steckt, geht wohl im Dunkeln.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🕶️"
+      }
+    },
+    {
+      "text": "Das deutet darauf hin, dass er auf dem Rückweg war und es schon dunkel wurde. Beweisen kann man es nicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌙",
+        "text": "Rückweg im Dunkeln?"
+      }
+    },
+    {
+      "text": "Und noch etwas fehlt. Mallory wollte ein Foto seiner Frau Ruth auf dem Gipfel zurücklassen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🖼️"
+      }
+    },
+    {
+      "text": "Er trug das Bild die ganze Expedition mit sich. Am Körper fand man es nicht, und das ist verblüffend.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🖼️",
+        "text": "Foto von Ruth fehlt"
+      }
+    },
+    {
+      "text": "Es ist eine eigenartige Mischung aus Bergsteigen, Detektivarbeit und Geduld, die diese Suche ausmacht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🕵️"
+      }
+    },
+    {
+      "text": "Manche sagen: Er hat es oben gelassen. Andere sagen: Es ging beim Sturz verloren. Beides ist möglich.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Zwei Deutungen"
+      }
+    },
+    {
+      "text": "Dann bleibt die zweite Frage. Wo ist Irvine? Und wo ist die Kamera, wenn Irvine sie hatte?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "❓"
+      }
+    },
+    {
+      "text": "Die Forscher suchen weiter, doch 1999 finden sie ihn nicht. Der Everest behält seine zweite Hälfte der Geschichte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🏔️",
+        "text": "Irvine bleibt"
+      }
+    },
+    {
+      "text": "Und auch eine andere Frage bleibt offen: Auf welcher Felsstufe sah Odell damals die beiden Punkte?",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🪨"
+      }
+    },
+    {
+      "text": "Es gibt drei große Stufen am Nordostgrat. Die zweite ist etwa dreißig Meter hoch und sehr schwierig.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪜",
+        "text": "Drei Felsstufen"
+      }
+    },
+    {
+      "text": "Odell nannte zuerst eine Stufe nahe der letzten Pyramide. Der offizielle Bericht später eine andere.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "📰",
+        "text": "Zwei Berichte"
+      }
+    },
+    {
+      "text": "Conrad Anker sagt dazu, Odell habe schräg hingesehen, in großer Höhe, mit ziehenden Wolken. Da sei vieles schwer zu sagen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🗣️"
+      }
+    },
+    {
+      "text": "Auch das zeigt: Es gibt viele Möglichkeiten, aber nur wenige harte Fakten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📊",
+        "text": "Wenige harte Fakten"
+      }
+    },
+    {
+      "text": "Jeder Fund wirft neue Fragen auf, und jede Antwort hängt an winzigen Einzelheiten wie einem Stoffband im Socken.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Im Herbst 2024 bricht ein Team von National Geographic auf, mit dem Bergsteiger und Filmemacher Jimmy Chin.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🎬"
+      }
+    },
+    {
+      "text": "Sie drehen eine Dokumentation und suchen nach Irvine. Zuerst finden sie eine Sauerstoffflasche von 1933.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🛢️",
+        "text": "Flasche von 1933"
+      }
+    },
+    {
+      "text": "Dann entdeckt der Bergsteiger Erich Roepke etwas, das aus dem Eis ragt: einen alten Lederstiefel.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🥾"
+      }
+    },
+    {
+      "text": "In dem Stiefel steckt ein Fuß, und in dem Socken ist ein Stoffband eingenäht mit dem Namen A. C. Irvine.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🧦",
+        "text": "A. C. Irvine"
+      }
+    },
+    {
+      "text": "Der Fund liegt auf dem Gletscher unter der Nordwand, mindestens 2.100 Meter tiefer als Mallorys Körper.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 2100,
+        "einheit": "Meter tiefer",
+        "objekt": "📏",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Die Familie bietet DNA-Proben an, damit man prüfen kann, ob es wirklich Irvine ist. Das Ergebnis ist offen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧬",
+        "text": "DNA-Vergleich"
+      }
+    },
+    {
+      "text": "Auch eine Kamera war im Stiefel nicht dabei. Das Rätsel der Kodak bleibt bestehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "📷"
+      }
+    },
+    {
+      "text": "Aber der Fund passt zu dem, was man vermutet: Beide stürzten die Nordwand hinab, nur an verschiedenen Stellen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🧩",
+        "text": "Zwei Stürze"
+      }
+    },
+    {
+      "text": "Was also wissen wir? Die beiden brachen am 6. Juni auf. Am 8. Juni sah Odell zwei Punkte hoch am Berg.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "📝"
+      }
+    },
+    {
+      "text": "Danach kam nur noch Schweigen. Gefunden wurden ein Pickel, ein Körper, ein Stiefel, aber kein Beweis für den Gipfel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📋",
+        "text": "Gefunden, aber kein"
+      }
+    },
+    {
+      "text": "Manche Fachleute glauben, sie seien hoch gekommen, aber nicht auf den Gipfel. Andere halten den Gipfel für möglich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🤷"
+      }
+    },
+    {
+      "text": "Der Hauptgrund ist einfach: Ohne Kamera, ohne Film, ohne Gipfelfoto gibt es keine Gewissheit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🎞️",
+        "text": "Ohne Film keine"
+      }
+    },
+    {
+      "text": "Vielleicht liegt der Film noch irgendwo im Eis. Kodak-Filme aus dieser Zeit könnte man nach Jahrzehnten vielleicht noch entwickeln.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🎞️",
+        "text": "Film im Eis?"
+      }
+    },
+    {
+      "text": "Das ist eine Hoffnung, kein Wissen. Aber sie hält die Suche am Leben, Jahr für Jahr.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🌄"
+      }
+    },
+    {
+      "text": "Und so bleibt die Frage: Zählt ein Gipfel, wenn man nicht lebend zurückkommt, um davon zu erzählen?",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "⛰️",
+        "text": "Zählt der Gipfel?"
+      }
+    },
+    {
+      "text": "Vielleicht zählt der Weg mehr als der Gipfel. Zwei Männer gingen los, ohne zu wissen, ob es überhaupt möglich ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🧭"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Glaubst du, Mallory und Irvine standen oben? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    }
+  ]
+}
