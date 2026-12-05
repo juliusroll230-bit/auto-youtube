@@ -60,6 +60,10 @@ claude-animation-skills) nur Ideen übernommen, kein Code, keine fremden Figuren
   Vorbild `seed/0449` (Zugräder, Quellen drin). In den Technik-Skripten bevorzugt so bauen, Zahlen weiter mit zwei Quellen.
 - **Bildregel:** In Blockwelt-Skripten keine flachen 2D-Szenen (`vergleich`, `zahl`, `liste`) mehr, wenn es eine 3D-Szene auch tut:
   sie reißen aus dem Film-Look. Lieber `objekt` mit kurzem `text` oder `modell`.
+- **50 Runden Feinschliff (05.12. abends, Julius: „verbessere das Video für 50 Runden“):** Boden aus Pixel-Blöcken mit Grasbüscheln
+  und Blumen (`pixTex`, `kinoTufts`), blauer Himmel mit goldenem Horizont, keine Bäume direkt vor der Kamera, Szenen `objekt`/`raetsel`
+  stellen das Bild auf einen Steinsockel, beim Ankommen schwingt die Kamera kurz aus, in jeder Einstellung langsamer Zoom,
+  große Ein-Wort-Untertitel mit gelben Schlüsselwörtern („1 zu 20“ bleibt zusammen), Ton in 44,1 kHz (`make_short.upsample`, vorher fehlte alles über 11 kHz).
 - Test: `tests/film_test.py`.
 
 ## 5 Shorts am Tag, dafür richtig gut (seit 04.12.2026, Julius' Entscheidung)

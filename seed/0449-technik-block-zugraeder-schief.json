@@ -112,12 +112,12 @@
         "typ": "zwei",
         "ort": "feld",
         "gefuehl": "cool",
-        "aktion": "jubelt",
+        "aktion": "zeigt",
         "zweite": {
           "farbe": "gelb",
           "hut": "muetze",
           "gefuehl": "staunen",
-          "aktion": "schockiert"
+          "aktion": "denkt"
         }
       }
     },
