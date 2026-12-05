@@ -256,7 +256,7 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
                  "aktuell": "Aktuelles Thema", "musik": "Musik", "uebergang": "Übergang (Cartoon)",
-                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "kino": "Kino-Look (3D)", "gespraech": "Figuren sprechen", "modell": "3D-Modell (Technik)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
+                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "kino": "Kino-Look (3D)", "dopamin": "Dopamin-Loop (Aha-Zähler, Loop-Naht)", "gespraech": "Figuren sprechen", "modell": "3D-Modell (Technik)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
@@ -300,7 +300,9 @@ MUSIC_FOR_MOOD = {"neugierig": ("beat", "phonk"), "mysterioes": ("dunkel", "span
                   "gruselig": ("dunkel",), "warm": ("warm",)}
 # Übergänge zwischen den Szenen der Cartoons (vorher immer Wisch mit Unschärfe): "whip" (bisher), "zoom" (Zoom durchs Bild),
 # "wisch" (flüssiger Farb-Wisch), "kreis" (Kreis öffnet die nächste Szene), "blitz" (weißer Blitz mit Stoß).
-CARTOON_TRANSITIONS = ("whip", "zoom", "wisch", "kreis", "blitz")
+# Seit 05.12.2026 dazu "durch" (Push-through aus Julius' Paket awesome-seedance-2.5-prompts-skills, CC BY 4.0, nur die Idee):
+# die Kamera fährt tief in die Bildmitte hinein, die neue Szene zieht sich aus der Nähe zurück auf.
+CARTOON_TRANSITIONS = ("whip", "zoom", "wisch", "kreis", "blitz", "durch")
 # Dranbleiben: "frage" (die Frage des Videos steht oben, bis sie aufgelöst ist, dann ein Haken: offene Schleife),
 # "balken" (Fortschrittsbalken oben: man sieht, es ist gleich vorbei), "beides", "ohne".
 HOLDS = ("frage", "balken", "beides", "ohne")
@@ -315,6 +317,11 @@ RHYTHM_START = dt.date(2026, 12, 6)
 # Gegenlicht, Staub, Filmfarben, Kamerabögen. Gelernt gegen den bisherigen Look, erst ab KINO_START (Auswertung 05.12. bleibt sauber).
 KINO_LOOKS = ("normal", "kino")
 KINO_START = dt.date(2026, 12, 6)
+# Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“). Nur ehrliche Mittel, gelernt gegen "aus":
+# "an" = Aha-Zähler oben rechts (ein Punkt je *Schlüsselwort* füllt sich mit kurzem Ton: kleine Belohnung alle paar Sekunden)
+# und bei Loop-Shorts eine unsichtbare Naht (die letzten 0,3 s zoomen ins Bild, die ersten 0,3 s kommen aus demselben Zoom).
+DOPAMIN = ("an", "aus")
+DOPAMIN_START = dt.date(2026, 12, 6)
 
 
 def choose_music(fscores, step, spec):
@@ -337,6 +344,13 @@ def choose_kino(fscores, step, today=None):
     if (today or dt.date.today()) < KINO_START:
         return None
     return choose(KINO_LOOKS, fscores.get("kino", {}), step + 9)
+
+
+def choose_dopamin(fscores, step, today=None):
+    """Dopamin-Loop für einen Cartoon-Short (gelernt), vor DOPAMIN_START None: dann läuft alles wie bisher."""
+    if (today or dt.date.today()) < DOPAMIN_START:
+        return None
+    return choose(DOPAMIN, fscores.get("dopamin", {}), step + 10)
 
 
 def choose_rhythm(fscores, step, today=None):
@@ -524,6 +538,8 @@ def features(spec, look):
         "halten": look.get("halten") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         # Schnitt-Rhythmus (seit 06.12.2026, Editkin): nur neue Shorts mit Tempo "normal" haben den Wert
         "rhythmus": look.get("rhythmus") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        # Dopamin-Loop (seit 06.12.2026): nur neue Cartoon-Shorts haben den Wert
+        "dopamin": look.get("dopamin") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         # Kino-Look (seit 06.12.2026): nur neue Blockwelt-Shorts haben den Wert
         "kino": look.get("kino") if world(spec) == "Blockwelt 3D" else None,
         # Kleine Gespräche und 3D-Modelle (seit 04.12.2026): aus dem Skript berechnet, nur Blockwelt-Shorts

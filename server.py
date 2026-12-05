@@ -245,7 +245,7 @@ def render_short(spec):
                     look["stimme"] = cartoon.FAST_VOICE   # schnell geschnitten, aber klar gesprochen (Julius, 21.11.2026)
                 # Vorbild-Taktiken (Test seit 25.11.2026): Musik-Stil, Übergang, Dranbleiben (Frage oben / Balken), gelernt
                 ex = store.next_extras(spec)
-                for k in ("musik", "uebergang", "halten", "rhythmus", "kino"):
+                for k in ("musik", "uebergang", "halten", "rhythmus", "kino", "dopamin"):
                     look[k] = spec.get(k) or ex.get(k)
                 if spec.get("welt") != "block":
                     look["kino"] = None        # Kino-Look gibt es nur in der 3D-Blockwelt
@@ -404,7 +404,7 @@ def prerender():
     ag = agents.settings(cfg)
     if not cfg["refresh_token"] or not ag["publisher"]["on"] or status["busy"]:
         return
-    if store.due_long(ag["publisher"].get("long_per_week", 0)) or store.due_firma(store.firma_hour(cfg)):
+    if store.due_long(store.long_per_week(cfg, ag["publisher"])) or store.due_firma(store.firma_hour(cfg)):
         return
     if en.wants_render(cfg):   # englischer Kanal hat keinen fertigen Short: der kommt zuerst dran
         return
@@ -1950,7 +1950,7 @@ def scheduler():
                 slot = store.due_slot() if ag["publisher"]["on"] else None
                 if slot and post_abgabe(slot):
                     pass  # Platz ab Nr. X ging an Clipi (Content-Rewards-Clip)
-                elif slot and ganze.cut_due() and post_ganze_cut(slot):
+                elif slot and store.long_on(cfg) and ganze.cut_due() and post_ganze_cut(slot):
                     pass  # Ausschnitt aus der ganzen Geschichte (1 pro Tag)
                 elif slot and store.ready_items():
                     post_ready(slot)  # fertiger Short aus dem Vorrat: nur hochladen, auch wenn gerade etwas rendert
@@ -1960,10 +1960,11 @@ def scheduler():
                 fslot = store.due_firma(store.firma_hour(cfg)) if ag["publisher"]["on"] else None
                 if fslot and not status["busy"] and not work_lock.locked():
                     background(post_next, fslot, False, False, True)  # Firmen-Spiel: zusätzlich zu den normalen
-                lslot = store.due_long(ag["publisher"].get("long_per_week", 0)) if ag["publisher"]["on"] else None
-                if ag["publisher"]["on"] and zusammenschnitt.due():
+                lslot = store.due_long(store.long_per_week(cfg, ag["publisher"])) if ag["publisher"]["on"] else None
+                long_ok = ag["publisher"]["on"] and store.long_on(cfg)   # seit 05.12. pausiert (Schalter lang_on)
+                if long_ok and zusammenschnitt.due():
                     background(run_wochenschnitt)  # Sonntag: Zusammenschnitt der besten Shorts statt des langen Videos
-                if ag["publisher"]["on"] and ganze.due():
+                if long_ok and ganze.due():
                     background(run_ganze)  # Samstag: die ganze Geschichte statt des normalen langen Videos
                 if lslot and ganze.active():
                     lslot = None   # gehört heute der ganzen Geschichte (klappt sie nicht, kommt das normale lange Video)
@@ -2433,6 +2434,8 @@ class Handler(BaseHTTPRequestHandler):
                 changes["privacy"] = data["privacy"]
             if isinstance(data.get("firma_on"), bool):
                 changes["firma_on"] = data["firma_on"]  # Firmen-Spiel an/aus (Daten und Code bleiben)
+            if isinstance(data.get("lang_on"), bool):
+                changes["lang_on"] = data["lang_on"]  # lange Videos des Hauptkanals an/aus (seit 05.12. aus)
             if isinstance(data.get("horror_on"), bool):
                 changes["horror_on"] = data["horror_on"]  # Horror-Skripte senden oder liegen lassen (seit 03.12. aus)
             store.save_config(**changes)

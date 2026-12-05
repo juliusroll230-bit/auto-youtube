@@ -6,6 +6,41 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
+## Dopamin-Loop, lange Videos pausiert, Geschichten nach „Zwei Brote“ (seit 05.12.2026, Julius' Entscheidung)
+
+Julius 05.12.: „Mache unsere Shorts so süchtig machend wie es geht, wir brauchen einen Dopamin-Loop, pausiere die langen Videos
+und mache Geschichten nach dem Video von Zwei Brote.“ Grundlage ist die Auswertung vom 05.12. (lange Videos und Götter-Ausschnitte
+1 bis 310 Aufrufe, Geschichten-Nachbau 854 gegen 553 eigene, Loop bei Erklärvideos 934 gegen 843). **Gilt vor allem darunter.**
+„Süchtig machend“ heißt hier nur ehrliche Mittel: Neugier, Tempo, kleine Belohnungen, Loop. Keine falschen Versprechen,
+kein „Teil 2“, keine Clickbait-Lügen, nichts, was die Zuschauer täuscht.
+
+- **Lange Videos pausiert** (`lang_on`, Standard aus, Kanäle > Erweitert > Zeitplan, `store.long_on`/`store.long_per_week`):
+  kein langes Video um 19 Uhr, kein Sonntags-Zusammenschnitt, keine „ganze Geschichte“ und keine Ausschnitte daraus.
+  Skripte, Code und Daten bleiben. Quiet Corner, Sleep History, Einschlafgeschichten und der englische Kanal laufen weiter.
+  **Tägliche Aufgabe: keine langen Cartoon-Skripte (`"laenge": "lang"`) und nichts nach `seed-long/` schreiben**, solange `lang_on` aus ist.
+- **Dopamin-Takt in jedem Skript** (alle 5):
+  - Erster Satz öffnet eine Frage oder Lage, die man aufgelöst sehen will (Erwartung).
+  - Alle 2 bis 3 Sätze wird etwas eingelöst: eine geprüfte Zahl, ein *Schlüsselwort*, eine Wendung oder ein Satz einer Figur.
+    `hookcheck.py` meldet mit „Dopamin-Takt“, wenn mehr als 3 Sätze am Stück nichts bringen (`viral.dopamin_tips`).
+  - **Zwischen-Haken in allen 5** (nach ca. einem Drittel, „Aber dann …“, echte neue Wendung).
+  - Auflösung im vorletzten Satz, **Loop-Ende in allen 5** (`"ende": "loop"`, letzter Satz offen, der erste vollendet ihn),
+    auch bei Geschichten (z. B. letzter Satz „Und genau deshalb frage ich mich heute noch:“ vor dem Titel-Satz).
+  - Kurze Sätze (5 bis 10 Wörter, Ø höchstens 11), 2 bis 4 `*Schlüsselwörter*` über das Video verteilt (sie füllen den Aha-Zähler).
+- **Dopamin-Loop im Bild** (App, gelernt ab 06.12., `learn.DOPAMIN`, `look.dopamin`, Merkmal „Dopamin-Loop (Aha-Zähler, Loop-Naht)“):
+  „an“ = oben rechts füllt sich bei jedem *Schlüsselwort* ein Punkt mit kurzem Ton (`make_short.aha_hits`, `main.js` ahaUI),
+  bei Loop-Shorts zoomen die letzten 0,3 s ins Bild und die ersten 0,3 s kommen aus demselben Zoom (Neustart fällt kaum auf).
+  „aus“ als Gegentest. Nichts im Skript nötig, zum Ausprobieren `"dopamin": "an"`. Ca. 20.12. ansehen, klar vorn: Julius sagen.
+- **Neuer Übergang „durch“** (Push-through, Idee aus Julius' Paket „awesome-seedance-2.5-prompts-skills“, CC BY 4.0, nur die Idee):
+  Kamera fährt tief ins Bild, die neue Szene zieht sich aus der Nähe auf. Wird wie die anderen Übergänge gelernt.
+- **Geschichten nur noch als Nachbau von „Zwei Brote“** (`seed/0234-geschichte-zwei-brote.json`, 2.800 Aufrufe):
+  Der Geschichten-Platz hat immer `"nachbau": "geschichte-zwei-brote"`. Aufbau: kleines Rätsel im Alltag, das sich jeden Tag
+  wiederholt („Warum packt Mama mir jeden Tag zwei Brote ein?“), ein unauffälliges Detail in der Mitte, Wendung im vorletzten Satz,
+  die alles in warmes Licht rückt. **Jedes Mal neue Figur, neuer Ort, neues Rätsel, neue Wendung** (nie dieselbe Geschichte mit anderen
+  Namen, YouTubes Regel gegen Massenware). Vorher `seed/` nach `geschichte-zwei-brote` durchsuchen und keine Wendung doppeln.
+- Aus den Paketen „anima“ (MIT, Bio-Grafiken) und „Dopamine“ (MIT, Coding-Skill) nur Ideen: jede Zahl mit Quelle, Vereinfachungen
+  ehrlich benennen (anima), Erwartung gegen Ergebnis als Belohnung (Dopamine). Kein Code übernommen, keine Bezahl-Videomodelle (Seedance).
+- Test: `tests/dopamin_test.py`.
+
 ## 5 Shorts am Tag, dafür richtig gut (seit 04.12.2026, Julius' Entscheidung)
 
 Julius 03.12.: „Lieber posten wir nur 5 oder weniger Videos, aber sie sollen gut sein.“ Dazu: immer Trends und Memes einbauen,
@@ -20,9 +55,9 @@ von „Segment Zero“), richtig gute Hooks (Paket „viral-hooks“) und alles 
 | Platz | Typ | Pflicht |
 |---|---|---|
 | 1 | Körper/Alltag-Erklärvideo („Was passiert, wenn du …?“ / „Warum …?“) | Gewinner-Nachbau (`"nachbau"`), Loop-Ende |
-| 2 | **Technik-Warum** im Stil der 3D-Technik-Shorts (`"format": "technik"`, siehe unten) | Szene `modell`, kleines Gespräch |
-| 3 | Erzählte Geschichte (`"niche": "Erzählung"`, warm) | Gewinner-Nachbau |
-| 4 | Trend-Witz („In dieser Stadt …“ oder ein Meme-Format aus dem Radar, `"niche": "Witz"`) | eigener Text, nie Horror |
+| 2 | **Technik-Warum** im Stil der 3D-Technik-Shorts (`"format": "technik"`, siehe unten) | Szene `modell`, kleines Gespräch, Loop-Ende |
+| 3 | Erzählte Geschichte (`"niche": "Erzählung"`, warm) | Nachbau von „Zwei Brote“ (`"nachbau": "geschichte-zwei-brote"`), Loop-Ende |
+| 4 | Trend-Witz („In dieser Stadt …“ oder ein Meme-Format aus dem Radar, `"niche": "Witz"`) | eigener Text, nie Horror, Loop-Ende |
 | 5 | Fakten-Short oder Aktuell-Skript (`"niche": "Fakten"`, Zahl/Rekord/Irrtum) | Loop-Ende |
 
 - **Trend-Ideen (ab 06.12.):** 3 der 5 mit `"trend"` (aus `docs/trends.json`), 2 ohne als Gegentest. Höchstens 1 Meme-Format am Tag.

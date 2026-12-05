@@ -79,6 +79,10 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # 03.12.: Horror pausiert (Julius: „bringt nichts, lieber Erklärvideos oder Fakten“). Skripte mit
                   # "niche": "Horror" bleiben in der Warteschlange liegen, auch schon gerenderte im Vorrat. Schalter in Kanäle > Erweitert.
                   "horror_on": False,
+                  # 05.12.: lange Videos des Hauptkanals pausiert (Auswertung: lange Videos und Götter-Ausschnitte 1 bis 310 Aufrufe).
+                  # Aus = kein langes Video um 19 Uhr, kein Sonntags-Zusammenschnitt, keine ganze Geschichte samt Ausschnitten.
+                  # Quiet Corner und der englische Kanal laufen weiter. Schalter in Kanäle > Erweitert.
+                  "lang_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
@@ -761,6 +765,16 @@ def due_long(per_week, hour=19, at=None):
     return None if key in state().get("long_slots", []) else key
 
 
+def long_on(cfg=None):
+    """Laufen lange Videos auf dem Hauptkanal? (Schalter lang_on, seit 05.12.2026 aus)"""
+    return bool((cfg if cfg is not None else config()).get("lang_on"))
+
+
+def long_per_week(cfg, publisher):
+    """Lange Videos pro Woche laut Publisher, 0 wenn lange Videos pausiert sind."""
+    return publisher.get("long_per_week", 0) if long_on(cfg) else 0
+
+
 def firma_hour(cfg):
     """Sendezeit des Firmen-Spiels oder None, wenn es pausiert ist (Schalter firma_on, seit 29.11. aus)."""
     return cfg.get("firma_hour") if cfg.get("firma_on") else None
@@ -957,7 +971,7 @@ def thumbs_overview(posted, long_queue):
                       "posted_at": p.get("posted_at")}
     missing = sum(1 for p in recent[-THUMB_RETRY_MAX:] if not (p.get("thumb") or {}).get("set"))
     return {"status": state().get("thumb_status"), "missing": missing,
-            "next_long": {"slug": long_queue[0]["slug"], "title": long_queue[0]["title"]} if long_queue else None,
+            "next_long": {"slug": long_queue[0]["slug"], "title": long_queue[0]["title"]} if long_queue and long_on() else None,
             "recent": [pick(p) for p in reversed(longs + shorts)]}
 
 
@@ -1072,7 +1086,7 @@ def next_extras(spec, posted=None):
         write("state.json", st)
     return {"musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
             "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, now().date()),
-            "kino": learn.choose_kino(fs, n, now().date())}
+            "kino": learn.choose_kino(fs, n, now().date()), "dopamin": learn.choose_dopamin(fs, n, now().date())}
 
 
 def next_voice(spec, posted=None):
@@ -1136,6 +1150,7 @@ def dashboard(extra=None, working=None, repo=True):
         "privacy": cfg["privacy"],
         "firma_on": bool(cfg.get("firma_on")),
         "horror_on": bool(cfg.get("horror_on")),
+        "lang_on": bool(cfg.get("lang_on")),
         "has_client": bool(cfg["client_id"] and cfg["client_secret"]),
         "has_stock": bool(cfg.get("stock_key")),
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
