@@ -86,18 +86,19 @@ const B3 = (() => {
     }));
     sky.renderOrder = -10; scene.add(sky);
     scene.background = null;
-    scene.fog = new THREE.Fog(hor, night ? 22 : 40, night ? 260 : 420);
+    scene.fog = new THREE.Fog(hor, night ? 22 : COMIC ? 140 : 40, night ? 260 : COMIC ? 900 : 420);   // Comic: Boden bleibt bis hinten satt grün
     // Boden bis zum Horizont, dann Bergketten (Stadt: Häuser-Silhouette) in Schichten, je weiter weg, desto heller im Dunst
-    const gnd = new THREE.Mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: night ? '#141a22' : ({ stadt: '#6a6258', strasse: '#5a5450', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || '#6f9a45'), roughness: 1 }));
+    const gnd = new THREE.Mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: night ? '#141a22' : ({ stadt: '#6a6258', strasse: '#5a5450', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (COMIC ? '#2c7a1e' : '#6f9a45')), roughness: 1 }));
     gnd.rotation.x = -Math.PI / 2; gnd.position.y = -.06; gnd.receiveShadow = true; scene.add(gnd);
     const urban = ['stadt', 'strasse', 'nacht', 'spukhaus', 'schule', 'buero'].includes(ort);
     const tint = (c, k) => new THREE.Color().setRGB(c[0], c[1], c[2]).lerp(hor, k);
     const layers = night
       ? [[560, 30, 90, [.035, .045, .11], .35], [430, 18, 55, [.02, .028, .07], .2], [320, 6, 30, [.012, .016, .04], .1]]
+      : COMIC ? [[560, 26, 70, [.16, .34, .72], .12], [430, 16, 44, [.05, .24, .36], .06], [320, 6, 24, [.07, .26, .05], .02]]   // Comic: flache Hügel in klaren Farben
       : [[560, 26, 75, [.42, .46, .66], .55], [430, 16, 48, [.26, .32, .48], .35], [320, 6, 30, [.14, .20, .26], .18]];
     layers.forEach(([rad, h0, h1, c, mist], li) => {
       const N = 720, pos = new Float32Array((N + 1) * 6), col = new Float32Array((N + 1) * 6), idx = [];
-      const top = tint(c, 0), base = tint(c, .2 + mist * 1.2), seed = li * 13.7 + ort.length;
+      const top = tint(c, 0), base = COMIC && !night ? tint(c, 0).multiplyScalar(.8) : tint(c, .2 + mist * 1.2), seed = li * 13.7 + ort.length;
       let step = 0, stepH = 0;
       for (let k = 0; k <= N; k++) {
         const a = k / N * Math.PI * 2, x = Math.cos(a), z = Math.sin(a);
@@ -110,27 +111,34 @@ const B3 = (() => {
       }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx);
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide, depthWrite: true })); m.renderOrder = -5 + li; scene.add(m);
+      if (COMIC && !night) {   // schwarze Kammlinie: gleiche Kette etwas höher und dahinter, schaut oben als Tintenstrich raus
+        const ip = pos.slice(), th = rad / 260; for (let k = 0; k <= N; k++) { const f = (rad + 3) / rad; ip[k * 6] *= f; ip[k * 6 + 2] *= f; ip[k * 6 + 3] *= f; ip[k * 6 + 5] *= f; ip[k * 6 + 4] += th; }
+        const ig = new THREE.BufferGeometry(); ig.setAttribute('position', new THREE.BufferAttribute(ip, 3)); ig.setIndex(idx);
+        const im = new THREE.Mesh(ig, new THREE.MeshBasicMaterial({ color: '#15161c', fog: false, side: THREE.DoubleSide })); im.renderOrder = -5 + li; scene.add(im);
+      }
     });
     // Dunst direkt über dem Horizont (verbindet Boden und Berge)
-    const haze = new THREE.Mesh(new THREE.CylinderGeometry(300, 300, 40, 64, 1, true), new THREE.ShaderMaterial({ uniforms: { c: { value: hor } }, transparent: true, depthWrite: false, side: THREE.BackSide, fog: false,
+    const haze = new THREE.Mesh(new THREE.CylinderGeometry(300, 300, 40, 64, 1, true), new THREE.ShaderMaterial({ uniforms: { c: { value: hor }, k: { value: COMIC ? 0 : .85 } }, transparent: true, depthWrite: false, side: THREE.BackSide, fog: false,
       vertexShader: 'varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: 'uniform vec3 c; varying float vY; void main(){ gl_FragColor = vec4(c, (1. - smoothstep(-20., 6., vY)) * .85); \n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' }));
+      fragmentShader: 'uniform vec3 c; uniform float k; varying float vY; void main(){ gl_FragColor = vec4(c, (1. - smoothstep(-20., 6., vY)) * k); \n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' }));
     haze.position.y = 0; haze.renderOrder = -2; scene.add(haze);
     if (COMIC && !night) {   // Comic: dicke Block-Wolken am Himmel (bekommen wie alles eine schwarze Kontur)
       const cw = new THREE.MeshToonMaterial({ color: '#ffffff', gradientMap: TOON_GRAD, emissive: '#c8dcff', emissiveIntensity: .55, fog: false }), cr = R(ort.length * 7 + 3);
-      for (let k = 0; k < 9; k++) { const g = new THREE.Group(), a = -Math.PI / 2 + (cr() - .5) * 2.4, r = 170 + cr() * 90, n = 2 + Math.floor(cr() * 3);
-        for (let j = 0; j < n; j++) { const w = 14 + cr() * 18, b = new THREE.Mesh(new THREE.BoxGeometry(w, 5 + cr() * 5, 8 + cr() * 6), cw); b.position.set((j - n / 2) * 10 + cr() * 6, cr() * 4, cr() * 4); g.add(b); }
-        g.position.set(Math.cos(a) * r, 24 + cr() * 26, Math.sin(a) * r); g.lookAt(0, g.position.y, 0); scene.add(g); }
+      for (let k = 0; k < 11; k++) { const g = new THREE.Group(), a = -Math.PI / 2 + (k / 10 - .5) * 2.6 + (cr() - .5) * .2, r = 200 + cr() * 80, n = 3 + Math.floor(cr() * 3);
+        // Haufenwolke aus Blöcken: breite Basis, darauf 1 bis 2 kleinere Blöcke (liest sich als Wolke, nicht als Brett)
+        for (let j = 0; j < n; j++) { const w = 16 + cr() * 14, b = new THREE.Mesh(new THREE.BoxGeometry(w, 7 + cr() * 3, 10), cw); b.position.set((j - (n - 1) / 2) * 13, 0, cr() * 3); g.add(b); }
+        for (let j = 0; j < n - 1; j++) { const w = 12 + cr() * 8, b = new THREE.Mesh(new THREE.BoxGeometry(w, 6 + cr() * 4, 9), cw); b.position.set((j - (n - 2) / 2) * 13 + (cr() - .5) * 5, 6 + cr() * 2, 1); g.add(b); }
+        g.position.set(Math.cos(a) * r, 16 + cr() * 16, Math.sin(a) * r); g.lookAt(0, g.position.y, 0); scene.add(g); }
     }
     // Licht: Sonne tief von hinten (Gegenlicht, lange Schatten), Himmel, Aufhelllicht von vorn
-    const key = new THREE.DirectionalLight(night ? '#9fb6ff' : '#ffb27a', night ? 1.15 : 2.7); key.position.copy(dir).multiplyScalar(60); key.castShadow = true;
+    const key = new THREE.DirectionalLight(night ? '#9fb6ff' : COMIC ? '#fff0d2' : '#ffb27a', night ? 1.15 : COMIC ? 1.7 : 2.7);   // Comic: helles, fast weißes Sonnenlicht, damit Farben satt bleiben key.position.copy(dir).multiplyScalar(60); key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 200 }); key.shadow.bias = -.0005; key.shadow.normalBias = .04; scene.add(key, key.target);
     scene.add(new THREE.HemisphereLight(night ? '#5a6fb8' : '#9db5ea', night ? '#1a1626' : '#6b5038', night ? .75 : .65));
     const fill = new THREE.DirectionalLight(night ? '#8090c8' : '#ffe2c8', night ? .3 : .6); fill.position.set(6, 10, 30); scene.add(fill);
     world.sunDir = dir; world.kinoNight = night;
     // Luft: Staub im Gegenlicht (Tag) oder Bodennebel (Nacht)
     world.motes = []; const rr = R(ort.length * 31 + 7);
-    if (!night) for (let k = 0; k < 70; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: '#ffd9a0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .5 })); const sz = .06 + rr() * .12; sp.scale.set(sz, sz, 1); scene.add(sp); world.motes.push({ sp, x: (rr() - .5) * 18, y: .5 + rr() * 8, z: -10 + rr() * 18, ph: rr() * 6, sp2: .3 + rr() * .6 }); }
+    if (!night && !COMIC) for (let k = 0; k < 70; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: '#ffd9a0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .5 })); const sz = .06 + rr() * .12; sp.scale.set(sz, sz, 1); scene.add(sp); world.motes.push({ sp, x: (rr() - .5) * 18, y: .5 + rr() * 8, z: -10 + rr() * 18, ph: rr() * 6, sp2: .3 + rr() * .6 }); }
     else for (let k = 0; k < 16; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: MIST, color: '#8ea0d8', transparent: true, depthWrite: false, opacity: .35 })); const sz = 14 + rr() * 16; sp.scale.set(sz * 1.8, sz * .5, 1); scene.add(sp); world.motes.push({ sp, mist: true, x: (rr() - .5) * 50, y: .8 + rr() * 2, z: -45 + rr() * 45, ph: rr() * 6, sp2: .2 + rr() * .3 }); }
   }
   function kinoIndoor(scene, world, night) {
@@ -140,7 +148,7 @@ const B3 = (() => {
     const from = new THREE.Vector3(4, 6.5, -9.6), to = new THREE.Vector3(.5, 0, 3), mid = from.clone().add(to).multiplyScalar(.5);
     cone.position.copy(mid); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), to.clone().sub(from).normalize()); cone.scale.y = from.distanceTo(to) / len; scene.add(cone);
     world.motes = []; const rr = R(17);
-    for (let k = 0; k < 50; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: night ? '#b8c6ff' : '#ffe0b0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .45 })); const sz = .05 + rr() * .1; sp.scale.set(sz, sz, 1); scene.add(sp); const t = rr(); const p = from.clone().lerp(to, t); world.motes.push({ sp, x: p.x + (rr() - .5) * 3 * t, y: p.y + (rr() - .5) * 1.5, z: p.z + (rr() - .5) * 2, ph: rr() * 6, sp2: .2 + rr() * .4 }); }
+    if (!COMIC) for (let k = 0; k < 50; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: night ? '#b8c6ff' : '#ffe0b0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .45 })); const sz = .05 + rr() * .1; sp.scale.set(sz, sz, 1); scene.add(sp); const t = rr(); const p = from.clone().lerp(to, t); world.motes.push({ sp, x: p.x + (rr() - .5) * 3 * t, y: p.y + (rr() - .5) * 1.5, z: p.z + (rr() - .5) * 2, ph: rr() * 6, sp2: .2 + rr() * .4 }); }
     world.kinoNight = night;
   }
   function kinoMotes(world, lt) {
@@ -165,12 +173,12 @@ const B3 = (() => {
     const big = document.createElement('canvas'); big.width = RW; big.height = RH; return { sm, sx: sm.getContext('2d'), big, bx: big.getContext('2d') }; })() : null;
   function filmFX(ctx, world, src) {
     const { sm, sx, big, bx } = FX, night = world.kinoNight;
+    if (COMIC) return;   // Comic: kein weiches Leuchten und keine Unschärfe, alles bleibt klar gezeichnet
     // Bloom: nur die hellsten Stellen bleiben (Helligkeit runter, Kontrast hoch), weich gezeichnet, mit "screen" darüber
     sx.globalCompositeOperation = 'copy'; sx.filter = 'brightness(.6) contrast(4.2) saturate(1.4) blur(6px)';
     sx.drawImage(src, 0, 0, sm.width, sm.height); sx.filter = 'none';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = NEON ? .45 : night ? .3 : .16;
     ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sm, 0, 0, RW, RH); ctx.restore();
-    if (COMIC) return;   // Comic bleibt überall scharf (Tinten-Kanten)
     // Schärfentiefe: unscharfe Kopie, oben und unten sichtbar, im Schärfebereich um das Motiv durchsichtig
     const fy = clamp(world.focusY != null ? world.focusY : RH * .5, RH * .25, RH * .75);
     sx.globalCompositeOperation = 'copy'; sx.filter = 'blur(2.2px)'; sx.drawImage(ctx.canvas, 0, 0, sm.width, sm.height); sx.filter = 'none';
@@ -182,6 +190,10 @@ const B3 = (() => {
     bx.globalCompositeOperation = 'destination-in'; bx.fillStyle = g; bx.fillRect(0, 0, RW, RH); bx.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(big, 0, 0); ctx.restore();
   }
+  // Comic: Rasterpunkte oben am Himmel (wie gedruckte Comics), nur draußen am Tag, ganz leicht
+  const DOTS = COMIC ? (() => { const c = document.createElement('canvas'); c.width = RW; c.height = Math.round(RH * .34); const g = c.getContext('2d'), s = Math.round(RW / 54);
+    for (let y = 0; y < c.height; y += s) for (let x = (y / s) % 2 ? s / 2 : 0; x < RW; x += s) { const r = s * .36 * (1 - y / c.height); if (r < .6) continue; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = '#0b3f9a'; g.fill(); }
+    return c; })() : null;
   function kinoPost(ctx, world, lt) {
     const night = world.kinoNight;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -192,6 +204,7 @@ const B3 = (() => {
         ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(255,214,150,${.34 * f})`); g.addColorStop(.3, `rgba(255,150,80,${.12 * f})`); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
       }
     }
+    if (DOTS && !world.indoor && !night) { ctx.globalAlpha = .16; ctx.drawImage(DOTS, 0, 0); ctx.globalAlpha = 1; }
     ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = NEON ? 'rgba(200,40,170,.2)' : COMIC ? 'rgba(255,190,120,.08)' : night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
     ctx.globalCompositeOperation = 'source-over';
     const vg = ctx.createRadialGradient(RW / 2, RH * .46, RW * .36, RW / 2, RH / 2, RH * .66); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${night ? .62 : COMIC ? .22 : .5})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, RW, RH);
@@ -330,8 +343,8 @@ const B3 = (() => {
     }
     // draußen
     const night = dark || NIGHT.has(ort);
-    const grassCol = NEON ? '#1d2f3a' : HELL && !night ? '#e6e1d8' : { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : '#5fae4f');
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+    const grassCol = NEON ? '#1d2f3a' : HELL && !night ? '#e6e1d8' : { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : COMIC ? '#2c7a1e' : '#5fae4f');
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(COMIC ? 640 : 200, COMIC ? 640 : 200), new THREE.MeshStandardMaterial(COMIC ? { color: grassCol, roughness: 1 } : { map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
     if (KINO && !night && !NEON && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
     const houses = ort === 'strasse' || ort === 'stadt' || ort === 'dorf' || ort === 'nacht' || ort === 'spukhaus';
     if (ort === 'strasse' || ort === 'stadt' || ort === 'nacht') {
@@ -599,7 +612,7 @@ const B3 = (() => {
       const fov = 54 - 8 * ease(prog); if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     }
     camera.position.set(cp[0] + sh[0], cp[1] + sh[1], cp[2]); camera.lookAt(lk[0], lk[1], lk[2]);
-    if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : .95; }
+    if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : COMIC ? .78 : .95; }
     renderer.render(scene, camera);
     world.talkAt = null;
     if (talker) { const v = talker.obj.userData.head.getWorldPosition(new THREE.Vector3()); v.y += .9; v.project(camera); world.talkAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
@@ -628,7 +641,11 @@ const B3 = (() => {
     if (sc.objekt && (sc.typ === 'objekt' || sc.typ === 'raetsel')) {
       const k = popIn(lt, .05, .4), oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
       if (oa) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(ox, y + sz * .5, sz * .36 * (1 - .06 * Math.sin(lt * 2)), 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }   // Schatten auf dem Sockel
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(ox, y, 40, ox, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore();
+      if (COMIC) {   // Comic: Strahlenkranz hinter dem Gegenstand statt weichem Leuchten (wie ein Aha-Bild im Heft)
+        ctx.save(); ctx.translate(ox, y); ctx.rotate(lt * .25); ctx.globalAlpha = .5 * k; const n = 14, r = sz * 1.05;
+        for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a, a + Math.PI / n); ctx.closePath(); ctx.fillStyle = world.dark ? 'rgba(255,90,60,.55)' : 'rgba(255,236,120,.75)'; ctx.fill(); }
+        ctx.globalAlpha = k; ctx.lineWidth = 9; ctx.strokeStyle = '#15161c'; ctx.fillStyle = '#fff6c8'; ctx.beginPath(); ctx.arc(0, 0, sz * .42, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+      } else { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(ox, y, 40, ox, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore(); }
       emoji(ctx, sc.objekt, ox, y, sz * k, Math.sin(lt * 1.6) * .06);
       if (sc.typ === 'raetsel') text(ctx, '?', ox + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
     } else if (sc.objekt) emoji(ctx, sc.objekt, 820, 1040, 190 * clamp((lt - d * .4) / .3), 0, .95);
