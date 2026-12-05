@@ -60,7 +60,27 @@ claude-animation-skills) nur Ideen übernommen, kein Code, keine fremden Figuren
   Vorbild `seed/0449` (Zugräder, Quellen drin). In den Technik-Skripten bevorzugt so bauen, Zahlen weiter mit zwei Quellen.
 - **Bildregel:** In Blockwelt-Skripten keine flachen 2D-Szenen (`vergleich`, `zahl`, `liste`) mehr, wenn es eine 3D-Szene auch tut:
   sie reißen aus dem Film-Look. Lieber `objekt` mit kurzem `text` oder `modell`.
+- **50 Runden Feinschliff (05.12. abends, Julius: „verbessere das Video für 50 Runden“):** Boden aus Pixel-Blöcken mit Grasbüscheln
+  und Blumen (`pixTex`, `kinoTufts`), blauer Himmel mit goldenem Horizont, keine Bäume direkt vor der Kamera, Szenen `objekt`/`raetsel`
+  stellen das Bild auf einen Steinsockel, beim Ankommen schwingt die Kamera kurz aus, in jeder Einstellung langsamer Zoom,
+  große Ein-Wort-Untertitel mit gelben Schlüsselwörtern („1 zu 20“ bleibt zusammen), Ton in 44,1 kHz (`make_short.upsample`, vorher fehlte alles über 11 kHz).
 - Test: `tests/film_test.py`.
+
+## Stil-Test: 6 Video-Stile gegeneinander (seit 06.12.2026, Julius' Wunsch)
+
+Julius 05.12.: „Mache zu jedem Stil ein Testvideo und lasse sie eine Woche auf dem Kanal laufen, dann sehen wir, welcher Stil am besten ist.“
+Aus seinen Paketen nur Ideen (alle MIT): cinematic-3d-video (Looks „Neon night“, „Bright minimal“, „Golden hour“), claude-3d-animated-shorts
+(Tinten-Umrisse auf 3D), claude-animation-skills („low-poly“ wie alte Konsolen). Kein Code, keine fremden Figuren oder Welten.
+**Gilt vor „Kino-Look ab 06.12. für 4 von 5“ weiter unten.**
+
+- Feld `kino` im Look trägt jetzt den **Video-Stil** (`learn.KINO_LOOKS`, Namen in `learn.STIL_NAMES`, Merkmal „Video-Stil (3D)“):
+  `normal` (bisherige Blockwelt), `kino` (goldene Stunde, Film-Licht), `neon` (Nacht mit Cyan/Magenta-Licht, starkes Leuchten),
+  `comic` (dicke schwarze Kontur um alle Blöcke, überall scharf), `retro` (grobe Pixel, wenige Farben mit Raster), `hell` (helle, ruhige Studio-Welt).
+  Umsetzung in `cartoon/web/block3d.js` (`STIL`, `inkLines`, `retroFX`), nur Blockwelt, nie lange Videos.
+- **Bis 13.12.2026 (`learn.STIL_TEST_END`) laufen alle 6 reihum** (gleiche Tage, gleiche Themen, fairer als ein Stil pro Woche),
+  danach lernt die App (Thompson) und nimmt meist den besten. Ca. 14.12. unter „Was am besten funktioniert“ > „Video-Stil (3D)“
+  mit Julius ansehen (je Stil nur ca. 5 bis 6 Videos, also nur klare Abstände ernst nehmen).
+- Nichts im Skript nötig. Zum Ausprobieren `"kino": "neon"` usw. Test-Videos: `/mnt/project-files/auto-youtube/stil-test/`. Test: `tests/film_test.py`.
 
 ## 5 Shorts am Tag, dafür richtig gut (seit 04.12.2026, Julius' Entscheidung)
 
