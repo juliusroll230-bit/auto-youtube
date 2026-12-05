@@ -1,36 +1,36 @@
 {
- "videos": 63,
- "median": 652,
+ "videos": 71,
+ "median": 742,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
-   "videos": 8,
+   "videos": 9,
    "median": 890,
-   "faktor": 1.37
+   "faktor": 1.2
   },
   {
    "value": "Ich-Geschichte",
-   "videos": 5,
+   "videos": 6,
    "median": 854,
-   "faktor": 1.31
+   "faktor": 1.15
   },
   {
    "value": "Warum …?",
-   "videos": 15,
+   "videos": 17,
    "median": 856,
-   "faktor": 1.31
+   "faktor": 1.15
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 1.2
+   "faktor": 1.05
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 18,
-   "median": 310,
-   "faktor": 0.48
+   "videos": 22,
+   "median": 473,
+   "faktor": 0.64
   },
   {
    "value": "Das X, das niemand …",
@@ -48,27 +48,27 @@
  "themenfeld": [
   {
    "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 11,
+   "videos": 12,
    "median": 854,
-   "faktor": 1.31
+   "faktor": 1.15
   },
   {
    "value": "Körper & Sinne",
-   "videos": 17,
-   "median": 855,
-   "faktor": 1.31
+   "videos": 20,
+   "median": 856,
+   "faktor": 1.15
   },
   {
    "value": "Natur & Erde",
-   "videos": 6,
+   "videos": 8,
    "median": 828,
-   "faktor": 1.27
+   "faktor": 1.12
   },
   {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
-   "faktor": 1.1
+   "faktor": 0.97
   },
   {
    "value": "Echte Rätsel & Geschichte",
@@ -78,7 +78,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 4,
+   "videos": 5,
    "median": 6,
    "faktor": 0.01
   }
@@ -86,61 +86,67 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 20,
-   "median": 856,
-   "faktor": 1.31
+   "videos": 24,
+   "median": 854,
+   "faktor": 1.15
   },
   {
    "value": "ohne",
-   "videos": 33,
-   "median": 758,
-   "faktor": 1.16
+   "videos": 36,
+   "median": 828,
+   "faktor": 1.12
   }
  ],
  "hook_art": [
   {
    "value": "Zahl/Rekord",
-   "videos": 4,
-   "median": 1000,
-   "faktor": 1.53
-  },
-  {
-   "value": "Frage an dich",
-   "videos": 22,
-   "median": 856,
-   "faktor": 1.31
+   "videos": 6,
+   "median": 867,
+   "faktor": 1.17
   },
   {
    "value": "Mitten in der Handlung",
-   "videos": 7,
-   "median": 840,
-   "faktor": 1.29
+   "videos": 8,
+   "median": 854,
+   "faktor": 1.15
+  },
+  {
+   "value": "Frage an dich",
+   "videos": 23,
+   "median": 856,
+   "faktor": 1.15
   },
   {
    "value": "Regel/Countdown",
-   "videos": 13,
-   "median": 718,
-   "faktor": 1.1
+   "videos": 15,
+   "median": 782,
+   "faktor": 1.05
+  },
+  {
+   "value": "Neugier-Lücke",
+   "videos": 3,
+   "median": 434,
+   "faktor": 0.58
   },
   {
    "value": "Ich-Moment",
    "videos": 3,
    "median": 427,
-   "faktor": 0.65
+   "faktor": 0.58
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 42,
+   "videos": 48,
    "median": 854,
-   "faktor": 1.31
+   "faktor": 1.15
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 9,
-   "median": 434,
-   "faktor": 0.67
+   "videos": 10,
+   "median": 722,
+   "faktor": 0.97
   }
  ],
  "gewinner": [
@@ -180,17 +186,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
+   "views": 996,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Was passiert, wenn du nie zum Friseur gehst? 💇",
    "views": 987,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum fühlt sich Wasser kälter an als Luft? 💧",
-   "views": 985,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0383-erklaert-block-wasser-kaelter-als-luft.json",
    "welt": "Blockwelt"
   },
   {
@@ -217,20 +223,20 @@
    "skript": "seed/0317-erklaert-block-regentropfen-kopf.json"
   },
   {
+   "slug": "erklaert-block-magen-knurrt-obwohl-satt",
+   "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
+   "views": 996,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json"
+  },
+  {
    "slug": "erklaert-block-nie-wieder-friseur",
    "title": "Was passiert, wenn du nie zum Friseur gehst? 💇",
    "views": 987,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
-  },
-  {
-   "slug": "erklaert-block-wasser-kaelter-als-luft",
-   "title": "Warum fühlt sich Wasser kälter an als Luft? 💧",
-   "views": 985,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0383-erklaert-block-wasser-kaelter-als-luft.json"
   }
  ],
- "updated_at": "2026-12-05T07:55:34+00:00",
+ "updated_at": "2026-12-05T18:05:09+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
