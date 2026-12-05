@@ -211,6 +211,11 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
         segments = segments[:-1]
     tail = np.zeros(int(TAIL * rate), dtype=np.float32)  # kurzer Ausklang
     voice_track = np.concatenate(chunks + [tail])
+    # Musik und Effekte in voller Bandbreite (seit 05.12.2026): die Stimme kommt mit 22 kHz, darüber fehlt sonst alles über 11 kHz
+    # (Becken, Whoosh, Glanz klingen dumpf). Stimme darum auf 44,1 kHz hochrechnen, Musik und Effekte entstehen gleich in 44,1 kHz.
+    if rate < HI_RATE:
+        voice_track = upsample(voice_track, rate, HI_RATE)
+        rate = HI_RATE
     track = audio.mix(voice_track, rate, [s for s, _ in timings[1:]], seed, pops=number_hits(segments, timings), mood=mood,
                       accent=accent_time(timings) if effects in ("stark", "voll") else None,
                       keys=key_hits(segments, timings) if effects == "voll" else
@@ -226,6 +231,15 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
         f.setframerate(rate)
         f.writeframes(pcm.tobytes())
     return timings, t
+
+
+HI_RATE = 44100
+
+
+def upsample(x, rate, to):
+    """Hochrechnen ohne scipy: lineare Zwischenwerte (die Stimme hat ohnehin nichts über rate/2, es entsteht kein neues Rauschen)."""
+    n = int(round(len(x) * to / rate))
+    return np.interp(np.arange(n) * (rate / to), np.arange(len(x)), x).astype(np.float32)
 
 
 FAST_SHOT = 1.3   # Tempo "schnell": so lange (s) bleibt eine Einstellung ungefähr stehen

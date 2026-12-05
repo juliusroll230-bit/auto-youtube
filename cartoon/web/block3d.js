@@ -27,6 +27,18 @@ const B3 = (() => {
   function tileTex(col, line, n = 8) { const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 6; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, k * 64); g.lineTo(w, k * 64); g.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); t.magFilter = THREE.LinearFilter; return t; }
 
 
+  // Pixel-Boden für den Kino-Look (Idee aus Julius' Paket claude-animation-skills, MIT: Klötzchen-Texturen selbst erzeugt):
+  // 16x16 Felder in leicht wechselnden Tönen statt Fugen-Raster, wirkt wie echter Boden aus Blöcken statt wie ein Spielbrett.
+  function pixTex(col, n) { const base = new THREE.Color(col), rr = R(77); const t = canvasTex(64, 64, (g) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const v = (rr() - .5) * .16, c = base.clone().offsetHSL((rr() - .5) * .025, (rr() - .5) * .08, v); g.fillStyle = '#' + c.getHexString(); g.fillRect(x * 4, y * 4, 4, 4); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); t.anisotropy = 8; return t; }
+  // Grasbüschel und kleine Blumen um die Figur (nur Kino-Look, Tag, Wiese): der Boden bekommt Tiefe und fängt das Gegenlicht
+  function kinoTufts(scene, col) { const rr = R(91), c = new THREE.Color(col), geo = new THREE.BoxGeometry(1, 1, 1);
+    const grass = new THREE.MeshStandardMaterial({ color: c.clone().offsetHSL(0, .05, .06), roughness: .9 }), dark = new THREE.MeshStandardMaterial({ color: c.clone().offsetHSL(0, 0, -.08), roughness: 1 });
+    const flowers = ['#ffe14d', '#ffffff', '#ff7aa8', '#9fd0ff'].map(f => new THREE.MeshStandardMaterial({ color: f, roughness: .6 }));
+    for (let k = 0; k < 150; k++) { const x = (rr() - .5) * 50, z = -34 + rr() * 32; if (Math.abs(x) < 4 && z > -6) continue;
+      const mat = rr() > .5 ? grass : dark;   // Büschel aus 3 kurzen Halmen, flach und breit statt Stäbchen
+      for (let j = 0; j < 3; j++) { const h = .15 + rr() * .3, m = new THREE.Mesh(geo, mat); m.scale.set(.2, h, .2); m.position.set(x + (rr() - .5) * .5, h / 2, z + (rr() - .5) * .5); m.rotation.y = rr() * 3; scene.add(m); }
+      if (rr() > .7) { const fl = new THREE.Mesh(geo, flowers[Math.floor(rr() * 4)]); fl.scale.set(.24, .18, .24); fl.position.set(x, .42, z); scene.add(fl); } } }
+
   // ---------- Kino-Look (Test ab 06.12.2026, Julius: „so müssen unsere Videos immer aussehen“) ----------
   // Goldener Himmel mit Sonne (nachts Mond und Sterne), Berge im Dunst, warmes Gegenlicht mit langen Schatten,
   // Staub im Licht, Lichtstrahl durchs Fenster, Filmfarben, Vignette, Körnung und ruhige Kamerabögen.
@@ -51,8 +63,8 @@ const B3 = (() => {
       fragmentShader: `uniform vec3 dir; uniform float night; varying vec3 vD;
         float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
         void main(){ vec3 d=normalize(vD); float h=d.y;
-          vec3 zen=mix(vec3(.10,.20,.56), vec3(.006,.01,.04), night), mid=mix(vec3(.95,.44,.30), vec3(.02,.035,.10), night), hor=mix(vec3(1.25,.74,.40), vec3(.06,.08,.18), night);
-          vec3 col=mix(hor, mid, smoothstep(.0,.10,h)); col=mix(col, zen, smoothstep(.06,.42,h));
+          vec3 zen=mix(vec3(.025,.11,.42), vec3(.006,.01,.04), night), mid=mix(vec3(.36,.50,.90), vec3(.02,.035,.10), night), hor=mix(vec3(1.25,.74,.40), vec3(.06,.08,.18), night);
+          vec3 col=mix(hor, mid, smoothstep(.0,.07,h)); col=mix(col, zen, smoothstep(.05,.28,h));
           float s=max(dot(d,dir),0.);
           col += (1.-night)*(vec3(1.,.5,.22)*pow(s,6.)*.45 + vec3(1.,.8,.5)*pow(s,90.)*2. + vec3(1.,.95,.85)*smoothstep(.9986,.9991,s)*12.);
           col += night*(vec3(.35,.45,.8)*pow(s,40.)*.5 + vec3(.95,.97,1.)*smoothstep(.9990,.9993,s)*3.);
@@ -74,7 +86,7 @@ const B3 = (() => {
     const tint = (c, k) => new THREE.Color().setRGB(c[0], c[1], c[2]).lerp(hor, k);
     const layers = night
       ? [[560, 30, 90, [.035, .045, .11], .35], [430, 18, 55, [.02, .028, .07], .2], [320, 6, 30, [.012, .016, .04], .1]]
-      : [[560, 26, 75, [.55, .38, .52], .55], [430, 16, 48, [.36, .24, .40], .35], [320, 6, 30, [.20, .13, .24], .18]];
+      : [[560, 26, 75, [.42, .46, .66], .55], [430, 16, 48, [.26, .32, .48], .35], [320, 6, 30, [.14, .20, .26], .18]];
     layers.forEach(([rad, h0, h1, c, mist], li) => {
       const N = 720, pos = new Float32Array((N + 1) * 6), col = new Float32Array((N + 1) * 6), idx = [];
       const top = tint(c, 0), base = tint(c, .2 + mist * 1.2), seed = li * 13.7 + ort.length;
@@ -165,7 +177,7 @@ const B3 = (() => {
         ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(255,214,150,${.34 * f})`); g.addColorStop(.3, `rgba(255,150,80,${.12 * f})`); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
       }
     }
-    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.16)'; ctx.fillRect(0, 0, RW, RH);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
     ctx.globalCompositeOperation = 'source-over';
     const vg = ctx.createRadialGradient(RW / 2, RH * .46, RW * .36, RW / 2, RH / 2, RH * .66); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${night ? .62 : .5})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, RW, RH);
     ctx.globalAlpha = .06; ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(GRAIN[Math.floor(lt * 30) % 3], 0, 0, RW, RH);
@@ -304,7 +316,8 @@ const B3 = (() => {
     // draußen
     const night = dark || NIGHT.has(ort);
     const grassCol = { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : '#5fae4f');
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ map: tileTex(grassCol, KINO ? 'rgba(0,0,0,.07)' : 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+    if (KINO && !night && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
     const houses = ort === 'strasse' || ort === 'stadt' || ort === 'dorf' || ort === 'nacht' || ort === 'spukhaus';
     if (ort === 'strasse' || ort === 'stadt' || ort === 'nacht') {
       const road = box(7, .1, 200, '#26262c'); at(road, 0, .05, 0); scene.add(road);
@@ -320,7 +333,7 @@ const B3 = (() => {
     if (ort === 'spukhaus') { const hs = box(14, 12, 10, '#2a2533'); at(hs, 0, 6, -26); scene.add(hs); const roof = box(15, 1.5, 11, '#17121c'); at(roof, 0, 12.75, -26); scene.add(roof); const top = box(6, 4, 6, '#2a2533'); at(top, 3, 15, -26); scene.add(top); [[-4, 8], [4, 8], [-4, 3.5]].forEach(([x, y], k) => { const wn = box(2.2, 2.6, .3, k === 1 ? '#ffcf7a' : '#0c0a10', { emissive: k === 1 ? '#ffb347' : '#000000', emissiveIntensity: k === 1 ? 1.6 : 0 }); at(wn, x, y, -20.9); scene.add(wn); }); const door = box(2.6, 4.4, .3, '#120c10'); at(door, 3.5, 2.2, -20.9); scene.add(door); world.door = door; }
     if (ort === 'wald' || ort === 'dunkelwald' || ort === 'feld' || ort === 'friedhof' || ort === 'dorf') {
       const n = ort === 'feld' ? 10 : 40;
-      for (let k = 0; k < n; k++) { const x = (rnd() - .5) * 70, z = -rnd() * 70 + 8; if (Math.abs(x) < 5 && z > -30) continue; const h = 6 + rnd() * 6, trunk = box(1, h, 1, ort === 'dunkelwald' || ort === 'friedhof' ? '#1c1418' : '#6b4428'); at(trunk, x, h / 2, z); scene.add(trunk);
+      for (let k = 0; k < n; k++) { const x = (rnd() - .5) * 70, z = -rnd() * 70 + 8; if ((Math.abs(x) < 5 && z > -30) || (KINO && z > -4)) continue; const h = 6 + rnd() * 6, trunk = box(1, h, 1, ort === 'dunkelwald' || ort === 'friedhof' ? '#1c1418' : '#6b4428'); at(trunk, x, h / 2, z); scene.add(trunk);
         if (ort !== 'friedhof' && ort !== 'dunkelwald') { const lv = box(4, 3.5, 4, night ? '#1f3d22' : '#3f9a48'); at(lv, x, h + 1, z); scene.add(lv); const lv2 = box(2.6, 2, 2.6, night ? '#1f3d22' : '#4fb558'); at(lv2, x, h + 3.5, z); scene.add(lv2); }
         else { const br = box(3, .5, .5, '#1c1418'); at(br, x + .8, h * .8, z); br.rotation.z = .5; scene.add(br); } }
     }
@@ -399,6 +412,11 @@ const B3 = (() => {
     }
     const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
+    if (KINO && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && !world.indoor) {   // Sockel aus Blöcken: das Bild steht im Raum statt zu schweben
+      const stone = box(2.6, 3, 2.6, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#3a3846' : '#8c8a86', 1), roughness: .95 })); at(stone, 0, 1.5, 0); stone.castShadow = stone.receiveShadow = true; scene.add(stone);
+      const top = box(3, .35, 3, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#4a4858' : '#aeaaa2', 1), roughness: .9 })); at(top, 0, 3.17, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
+      world.pedTop = new THREE.Vector3(0, 3.35, 0);
+    }
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
       if (dark) { const spot = new THREE.SpotLight('#fff1cc', 3.2, 34, .42, .55, 1.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); at(spot, 1.5, 3, .6); scene.add(spot); scene.add(spot.target); world.spot = spot; }
@@ -518,12 +536,18 @@ const B3 = (() => {
     if (KINO) {
       if (sc.i === 0 && !sc.rede) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter
       lk = [lk[0] + Math.sin(lt * .7 + sc.i) * .09, lk[1] + Math.sin(lt * .93 + sc.i * 2) * .06, lk[2]];   // ruhige Handkamera, nie ganz still
+      // Ankommen wie nach einem Schwenk (Shot-Plan aus claude-3d-animated-shorts, nur die Idee): die ersten 0,4 s schwingt der Blick aus und setzt sich
+      if (sc.i > 0) { const k = 1 - ease(clamp(lt / .4)); lk = [lk[0] + k * (sc.i % 2 ? 1.6 : -1.6), lk[1] + k * .4, lk[2]]; }
+      // Langsamer Zoom in jeder Einstellung (Brennweite wird länger): zusammen mit der Fahrt wirkt das wie eine Filmkamera
+      const fov = 54 - 8 * ease(prog); if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     }
     camera.position.set(cp[0] + sh[0], cp[1] + sh[1], cp[2]); camera.lookAt(lk[0], lk[1], lk[2]);
     if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : .95; }
     renderer.render(scene, camera);
     world.talkAt = null;
     if (talker) { const v = talker.obj.userData.head.getWorldPosition(new THREE.Vector3()); v.y += .9; v.project(camera); world.talkAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
+    world.objAt = null;
+    if (world.pedTop) { const v = world.pedTop.clone().project(camera); world.objAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (KINO) ctx.filter = world.kinoNight ? 'saturate(1.05) contrast(1.1)' : 'saturate(1.2) contrast(1.13)';
     ctx.drawImage(renderer.domElement, 0, 0); ctx.filter = 'none'; ctx.restore();
@@ -542,10 +566,11 @@ const B3 = (() => {
     base(ctx);
     if (world.emojiMonster) emoji(ctx, world.emojiMonster, lerp(900, 700, ease(clamp(lt / d))), 820, 360, Math.sin(lt * 3) * .1, .95);
     if (sc.objekt && (sc.typ === 'objekt' || sc.typ === 'raetsel')) {
-      const k = popIn(lt, .05, .4), y = 760 + Math.sin(lt * 2) * 14;
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(540, y, 40, 540, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore();
-      emoji(ctx, sc.objekt, 540, y, 380 * k, Math.sin(lt * 1.6) * .06);
-      if (sc.typ === 'raetsel') text(ctx, '?', 540 + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
+      const k = popIn(lt, .05, .4), oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
+      if (oa) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(ox, y + sz * .5, sz * .36 * (1 - .06 * Math.sin(lt * 2)), 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }   // Schatten auf dem Sockel
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(ox, y, 40, ox, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore();
+      emoji(ctx, sc.objekt, ox, y, sz * k, Math.sin(lt * 1.6) * .06);
+      if (sc.typ === 'raetsel') text(ctx, '?', ox + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
     } else if (sc.objekt) emoji(ctx, sc.objekt, 820, 1040, 190 * clamp((lt - d * .4) / .3), 0, .95);
     weather(ctx, sc, lt);
     if (sc.chat) chat(ctx, sc.chat, lt);

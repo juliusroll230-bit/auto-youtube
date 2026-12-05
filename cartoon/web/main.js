@@ -59,11 +59,14 @@ function riseCam(t) {
   return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: 0 };
 }
 let CAM = { z: 1, x: 0, y: .47, r: 0, flash: 0 };
+// Film-Look (seit 05.12.2026): ein Wort je Untertitel, groß, Schlüsselwörter gelb (wie im Vorbild-Reel, nur der Stil)
+const FILMCAP = PLAN.kino === 'kino' && PLAN.welt === 'block' && !WIDE;
 const CHUNKS = (() => {
   const ch = []; let cur = null;
   WORDS.forEach((w, i) => {
     const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= (FAST ? 1 + (w.w.length <= 3 || cur.text.length <= 3 ? 1 : 0) : 2) || (cur.text + ' ' + w.w).length > 13 || /[.,?!:;]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
+    const glue = cur && prev && prev.line === w.line && ((/\d$/.test(prev.w) && /^(zu|von|:)$/i.test(w.w)) || (/^(zu|von|:)$/i.test(prev.w) && /^\d/.test(w.w)));   // „1 zu 20“ bleibt zusammen
+    const brk = !glue && (!cur || cur.words.length >= (FAST || FILMCAP ? 1 + (w.w.length <= 3 || cur.text.length <= 3 ? 1 : 0) : 2) || (cur.text + ' ' + w.w).length > 13 || /[.,?!:;]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line));
     if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
@@ -74,12 +77,12 @@ function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, WIDE ? H - 130 : FAST ? 1400 : 1345); ctx.scale(sc, sc);   // Shorts: über YouTubes Textbereich (unten 450 px), max. 800 breit, rechts frei für die Knöpfe
-  const key = FAST && c.words.some(w => w.k);   // Schlüsselwort gelb wie in den schnellen Reels
+  const key = (FAST || FILMCAP) && c.words.some(w => w.k);   // Schlüsselwort gelb wie in den schnellen Reels
   if (FAST) ctx.rotate(Math.sin(c.s * 13) * .05 * (1 - k));
-  const str = capText(c.text); const FS = WIDE ? 66 : FAST ? 112 : 78, MW = WIDE ? 1500 : 800; ctx.font = `700 ${FS}px Poppins`; const wd = ctx.measureText(str).width; const fs = wd > MW ? FS * MW / wd : FS;
+  const str = capText(c.text); const FS = WIDE ? 66 : FAST ? 112 : FILMCAP ? 100 : 78, MW = WIDE ? 1500 : 800; ctx.font = `700 ${FS}px Poppins`; const wd = ctx.measureText(str).width; const fs = wd > MW ? FS * MW / wd : FS;
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
   const col = key ? '#ffd23a' : '#fff';
-  text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', FAST ? 18 : 14, 'Poppins', 700);
+  text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', FAST || FILMCAP ? 18 : 14, 'Poppins', 700);
   ctx.shadowColor = 'transparent'; text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', 0, 'Poppins', 700);
   ctx.restore();
 }
