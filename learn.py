@@ -256,7 +256,7 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
                  "aktuell": "Aktuelles Thema", "musik": "Musik", "uebergang": "Übergang (Cartoon)",
-                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "kino": "Kino-Look (3D)", "dopamin": "Dopamin-Loop (Aha-Zähler, Loop-Naht)", "gespraech": "Figuren sprechen", "modell": "3D-Modell (Technik)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
+                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "kino": "Video-Stil (3D)", "dopamin": "Dopamin-Loop (Aha-Zähler, Loop-Naht)", "gespraech": "Figuren sprechen", "modell": "3D-Modell (Technik)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
@@ -318,8 +318,14 @@ RHYTHMS = ("gleich", "steigernd")
 RHYTHM_START = dt.date(2026, 12, 6)
 # Kino-Look der Blockwelt (seit 06.12.2026, Julius: „so müssen unsere Videos immer aussehen“): goldener Himmel, Berge im Dunst,
 # Gegenlicht, Staub, Filmfarben, Kamerabögen. Gelernt gegen den bisherigen Look, erst ab KINO_START (Auswertung 05.12. bleibt sauber).
-KINO_LOOKS = ("normal", "kino")
+KINO_LOOKS = ("normal", "kino", "neon", "comic", "retro", "hell")
 KINO_START = dt.date(2026, 12, 6)
+# Stil-Test (Julius 05.12.2026: „zu jedem Stil ein Testvideo, eine Woche laufen lassen, dann sehen wir, welcher am besten ist“):
+# bis STIL_TEST_END laufen alle 6 Stile reihum (gleiche Tage, gleiche Themen-Mischung, fairer als ein Stil pro Woche),
+# danach lernt die App wie sonst (Thompson) und nimmt meist den besten.
+STIL_TEST_END = dt.date(2026, 12, 13)
+STIL_NAMES = {"normal": "Blockwelt normal", "kino": "Kino (goldene Stunde)", "neon": "Neon-Nacht", "comic": "Comic (Tinten-Kanten)",
+              "retro": "Retro-Pixel", "hell": "Hell & clean"}
 # Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“). Nur ehrliche Mittel, gelernt gegen "aus":
 # "an" = Aha-Zähler oben rechts (ein Punkt je *Schlüsselwort* füllt sich mit kurzem Ton: kleine Belohnung alle paar Sekunden)
 # und bei Loop-Shorts eine unsichtbare Naht (die letzten 0,3 s zoomen ins Bild, die ersten 0,3 s kommen aus demselben Zoom).
@@ -346,9 +352,12 @@ def choose_kino(fscores, step, today=None):
     """Kino-Look für einen Blockwelt-Short, vor KINO_START None: dann läuft alles wie bisher.
     Seit 05.12.2026 (Julius: „unsere Videos sollen wie kleine Filme werden“) bekommen 4 von 5 den Kino-Look,
     jedes 5. bleibt "normal" als Gegentest. Liegt "normal" klar vorn, Julius sagen."""
-    if (today or dt.date.today()) < KINO_START:
+    day = today or dt.date.today()
+    if day < KINO_START:
         return None
-    return "normal" if step % 5 == 4 else "kino"
+    if day <= STIL_TEST_END:          # Stil-Test: reihum, jeder Stil gleich oft
+        return KINO_LOOKS[step % len(KINO_LOOKS)]
+    return choose(KINO_LOOKS, fscores.get("kino", {}), step + 11)
 
 
 def choose_dopamin(fscores, step, today=None):

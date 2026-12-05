@@ -31,7 +31,19 @@ spec = {"stil": "cartoon", "slug": "x", "title": "Warum?", "welt": "block", "mus
 assert not [e for e in cartoon.validate(spec) if "Musik" in e], cartoon.validate(spec)
 assert [e for e in cartoon.validate(dict(spec, musik="techno")) if "Musik" in e]
 
-looks = [learn.choose_kino({}, n, dt.date(2026, 12, 6)) for n in range(10)]
-assert looks.count("kino") == 8 and looks.count("normal") == 2
+# Stil-Test (seit 06.12.2026): bis STIL_TEST_END alle 6 Stile reihum, jeder gleich oft, danach gelernt
+looks = [learn.choose_kino({}, n, dt.date(2026, 12, 6)) for n in range(12)]
+assert all(looks.count(x) == 2 for x in learn.KINO_LOOKS), looks
+assert set(learn.KINO_LOOKS) == {"normal", "kino", "neon", "comic", "retro", "hell"} and set(learn.STIL_NAMES) == set(learn.KINO_LOOKS)
+assert learn.choose_kino({}, 3, dt.date(2026, 12, 20)) in learn.KINO_LOOKS
+tim2 = [(0.0, 1.8), (2.0, 3.8)]
+for x in learn.KINO_LOOKS:
+    assert cartoon.plan(dict(spec, kino=x), tim2, 4.0)["kino"] == x
+    assert not [e for e in cartoon.validate(dict(spec, kino=x)) if "Kino" in e]
+assert cartoon.plan(dict(spec, kino="neon", welt="strich"), tim2, 4.0)["kino"] == "normal"
+js = open("cartoon/web/block3d.js", encoding="utf-8").read()
+for x in learn.KINO_LOOKS:
+    assert f"'{x}'" in js, x          # jeder Stil ist im Renderer bekannt
+assert "function inkLines" in js and "function retroFX" in js
 assert learn.choose_kino({}, 0, dt.date(2026, 12, 5)) is None
 print("film ok")

@@ -60,7 +60,7 @@ function riseCam(t) {
 }
 let CAM = { z: 1, x: 0, y: .47, r: 0, flash: 0 };
 // Film-Look (seit 05.12.2026): ein Wort je Untertitel, groß, Schlüsselwörter gelb (wie im Vorbild-Reel, nur der Stil)
-const FILMCAP = PLAN.kino === 'kino' && PLAN.welt === 'block' && !WIDE;
+const FILMCAP = !!PLAN.kino && PLAN.kino !== 'normal' && PLAN.welt === 'block' && !WIDE;   // alle Test-Stile außer "normal": Ein-Wort-Untertitel
 const CHUNKS = (() => {
   const ch = []; let cur = null;
   WORDS.forEach((w, i) => {

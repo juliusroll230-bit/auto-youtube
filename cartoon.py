@@ -317,7 +317,7 @@ def plan(spec, timings, total, cta_at=None):
             "dopamin": "an" if dopamin(spec) else "aus",
             "aha": aha_times(spec, timings),
             "loop": str(spec.get("ende", "")).lower() == "loop" and not is_long(spec),
-            "kino": "kino" if spec.get("kino") == "kino" and spec.get("welt") == "block" and not is_long(spec) else "normal",
+            "kino": spec["kino"] if spec.get("kino") in learn.KINO_LOOKS and spec.get("welt") == "block" and not is_long(spec) else "normal",
             "frage": question(spec) if not is_long(spec) else None,
             "aufloesung": make_short.accent_time(timings) or (round(timings[-1][0], 3) if timings else None)}
 

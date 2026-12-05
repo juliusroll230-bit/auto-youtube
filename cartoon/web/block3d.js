@@ -43,7 +43,13 @@ const B3 = (() => {
   // Goldener Himmel mit Sonne (nachts Mond und Sterne), Berge im Dunst, warmes Gegenlicht mit langen Schatten,
   // Staub im Licht, Lichtstrahl durchs Fenster, Filmfarben, Vignette, Körnung und ruhige Kamerabögen.
   // Alles selbst gebaut mit three.js (keine fremden Bilder). Aktiv, wenn der Plan "kino": "kino" hat (nie bei langen Videos).
-  const KINO = PLAN.kino === 'kino' && !WIDE;
+  // Stil-Test (seit 06.12.2026, Julius: „zu jedem Stil ein Testvideo, dann sehen wir, welcher am besten läuft“). Ideen aus seinen Paketen
+  // (cinematic-3d-video: Looks „Neon night“ und „Bright minimal“, claude-3d-animated-shorts: Tinten-Umrisse auf 3D, claude-animation-skills:
+  // „low-poly“ im Stil alter Konsolen), alle MIT, nur die Idee, alles selbst gebaut. Feld "kino" im Plan trägt den Stil.
+  const STILE = ['normal', 'kino', 'neon', 'comic', 'retro', 'hell'];
+  const STIL = !WIDE && STILE.includes(PLAN.kino) ? PLAN.kino : 'normal';
+  const KINO = STIL === 'kino' || STIL === 'neon' || STIL === 'comic';
+  const NEON = STIL === 'neon', COMIC = STIL === 'comic', RETRO = STIL === 'retro', HELL = STIL === 'hell';
   const ASKS = !WIDE && (PLAN.halten === 'frage' || PLAN.halten === 'beides') && !!PLAN.frage;   // main.js zeigt dann oben die Titel-Frage
   const khash = (x, z) => { const h = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return h - Math.floor(h); };
   const knoise = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi, u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
@@ -56,14 +62,15 @@ const B3 = (() => {
   const GRAIN = KINO ? [0, 1, 2].map(i => { const c = document.createElement('canvas'); c.width = 270; c.height = 480; const g = c.getContext('2d'), d = g.createImageData(270, 480), rr = R(31 + i * 7); for (let j = 0; j < d.data.length; j += 4) { const v = 128 + (rr() - .5) * 255; d.data[j] = d.data[j + 1] = d.data[j + 2] = v; d.data[j + 3] = 255; } g.putImageData(d, 0, 0); return c; }) : [];
   function kinoSky(scene, world, night, ort) {
     const dir = night ? MOON : SUN_DAY;
-    const hor = night ? new THREE.Color().setRGB(.05, .07, .16) : new THREE.Color().setRGB(1.0, .64, .38);
+    const hor = NEON ? new THREE.Color().setRGB(.26, .05, .24) : night ? new THREE.Color().setRGB(.05, .07, .16) : new THREE.Color().setRGB(1.0, .64, .38);
     const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 40, 20), new THREE.ShaderMaterial({
-      uniforms: { dir: { value: dir }, night: { value: night ? 1 : 0 } }, side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { dir: { value: dir }, night: { value: night ? 1 : 0 }, neon: { value: NEON ? 1 : 0 } }, side: THREE.BackSide, depthWrite: false, fog: false,
       vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `uniform vec3 dir; uniform float night; varying vec3 vD;
+      fragmentShader: `uniform vec3 dir; uniform float night; uniform float neon; varying vec3 vD;
         float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
         void main(){ vec3 d=normalize(vD); float h=d.y;
           vec3 zen=mix(vec3(.025,.11,.42), vec3(.006,.01,.04), night), mid=mix(vec3(.36,.50,.90), vec3(.02,.035,.10), night), hor=mix(vec3(1.25,.74,.40), vec3(.06,.08,.18), night);
+          hor=mix(hor, vec3(.62,.10,.48), neon); mid=mix(mid, vec3(.10,.03,.22), neon); zen=mix(zen, vec3(.01,.02,.08), neon);
           vec3 col=mix(hor, mid, smoothstep(.0,.07,h)); col=mix(col, zen, smoothstep(.05,.28,h));
           float s=max(dot(d,dir),0.);
           col += (1.-night)*(vec3(1.,.5,.22)*pow(s,6.)*.45 + vec3(1.,.8,.5)*pow(s,90.)*2. + vec3(1.,.95,.85)*smoothstep(.9986,.9991,s)*12.);
@@ -154,8 +161,9 @@ const B3 = (() => {
     // Bloom: nur die hellsten Stellen bleiben (Helligkeit runter, Kontrast hoch), weich gezeichnet, mit "screen" darüber
     sx.globalCompositeOperation = 'copy'; sx.filter = 'brightness(.6) contrast(4.2) saturate(1.4) blur(6px)';
     sx.drawImage(src, 0, 0, sm.width, sm.height); sx.filter = 'none';
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = night ? .3 : .16;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = NEON ? .45 : night ? .3 : .16;
     ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sm, 0, 0, RW, RH); ctx.restore();
+    if (COMIC) return;   // Comic bleibt überall scharf (Tinten-Kanten)
     // Schärfentiefe: unscharfe Kopie, oben und unten sichtbar, im Schärfebereich um das Motiv durchsichtig
     const fy = clamp(world.focusY != null ? world.focusY : RH * .5, RH * .25, RH * .75);
     sx.globalCompositeOperation = 'copy'; sx.filter = 'blur(2.2px)'; sx.drawImage(ctx.canvas, 0, 0, sm.width, sm.height); sx.filter = 'none';
@@ -177,10 +185,10 @@ const B3 = (() => {
         ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(255,214,150,${.34 * f})`); g.addColorStop(.3, `rgba(255,150,80,${.12 * f})`); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
       }
     }
-    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = NEON ? 'rgba(200,40,170,.2)' : COMIC ? 'rgba(120,80,210,.12)' : night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
     ctx.globalCompositeOperation = 'source-over';
     const vg = ctx.createRadialGradient(RW / 2, RH * .46, RW * .36, RW / 2, RH / 2, RH * .66); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${night ? .62 : .5})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, RW, RH);
-    ctx.globalAlpha = .06; ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(GRAIN[Math.floor(lt * 30) % 3], 0, 0, RW, RH);
+    if (!COMIC) ctx.globalAlpha = .06, ctx.globalCompositeOperation = 'overlay', ctx.drawImage(GRAIN[Math.floor(lt * 30) % 3], 0, 0, RW, RH);
     ctx.restore();
   }
 
@@ -315,9 +323,9 @@ const B3 = (() => {
     }
     // draußen
     const night = dark || NIGHT.has(ort);
-    const grassCol = { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : '#5fae4f');
+    const grassCol = NEON ? '#1d2f3a' : HELL && !night ? '#e6e1d8' : { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : '#5fae4f');
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
-    if (KINO && !night && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
+    if (KINO && !night && !NEON && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
     const houses = ort === 'strasse' || ort === 'stadt' || ort === 'dorf' || ort === 'nacht' || ort === 'spukhaus';
     if (ort === 'strasse' || ort === 'stadt' || ort === 'nacht') {
       const road = box(7, .1, 200, '#26262c'); at(road, 0, .05, 0); scene.add(road);
@@ -379,6 +387,34 @@ const B3 = (() => {
     return { grp, body, ground, pivots: Object.values(pivots), wheels, flames, hoch: !!def.hoch, blick: def.blick };
   }
 
+  // Stil "comic": dünne schwarze Tinten-Kanten auf allen Blöcken (wie gezeichnet), Boden, Himmel und Licht-Sprites bleiben ohne
+  const INK_MAT = new THREE.LineBasicMaterial({ color: '#120e16' }), INK_HULL = new THREE.MeshBasicMaterial({ color: '#120e16', side: THREE.BackSide });
+  function inkLines(scene) {
+    const add = [];
+    scene.updateMatrixWorld(true);
+    scene.traverse(o => { if (!o.isMesh || !o.geometry || o.renderOrder < 0) return; const p = o.geometry.parameters || {};
+      if (o.geometry.type === 'PlaneGeometry' || o.geometry.type === 'CircleGeometry' || o.geometry.type === 'SphereGeometry' && (p.radius || 0) > 50) return;
+      if (Math.max(p.width || 0, p.height || 0, p.depth || 0) > 60) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const sz = o.geometry.boundingBox.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.y, sz.z) < .25) return;
+      // Kontur: schwarze Rückseiten-Hülle, an jeder Seite ca. 0,05 Einheiten größer (dicke Linie wie im Comic) plus feine Kanten
+      const hull = new THREE.Mesh(o.geometry, INK_HULL); hull.scale.set(1 + .1 / Math.max(sz.x, .05), 1 + .1 / Math.max(sz.y, .05), 1 + .1 / Math.max(sz.z, .05));
+      const ct = o.geometry.boundingBox.getCenter(new THREE.Vector3()); hull.position.set(-ct.x * (hull.scale.x - 1), -ct.y * (hull.scale.y - 1), -ct.z * (hull.scale.z - 1));
+      const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), INK_MAT); l.raycast = hull.raycast = () => {}; add.push([o, l, hull]); });
+    add.slice(0, 1500).forEach(([o, l, hull]) => o.add(l, hull));
+  }
+  // Stil "retro": Bild in grobe Pixel, wenige Farben mit Raster-Dithering (wie alte Konsolen-Spiele)
+  const RET = RETRO ? (() => { const c = document.createElement('canvas'); c.width = Math.round(RW / 5); c.height = Math.round(RH / 5); return { c, x: c.getContext('2d', { willReadFrequently: true }) }; })() : null;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function retroFX(ctx) {
+    const { c, x } = RET; x.imageSmoothingEnabled = true; x.drawImage(ctx.canvas, 0, 0, c.width, c.height);
+    const im = x.getImageData(0, 0, c.width, c.height), d = im.data, L = 6, st = 255 / (L - 1);
+    for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) { const i = (y * c.width + xx) * 4, b = (BAYER[(y & 3) * 4 + (xx & 3)] / 16 - .5) * st;
+      for (let k = 0; k < 3; k++) d[i + k] = Math.round(clamp((d[i + k] * 1.08 + b) / 255) * (L - 1)) * st; }
+    x.putImageData(im, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, RW, RH); ctx.imageSmoothingEnabled = true; ctx.restore();
+  }
+
   // ---------- Welt je Einstellung ----------
   const cache = {};
   function build(sc) {
@@ -397,11 +433,12 @@ const B3 = (() => {
         world.model = md;
       }
     }
-    if (KINO && !world.indoor) kinoSky(scene, world, env.night || dark, ort);
+    if (KINO && !world.indoor) kinoSky(scene, world, env.night || dark || NEON, ort);
     else {
-      scene.background = new THREE.Color(env.sky);
-      scene.fog = new THREE.Fog(env.sky, dark ? 14 : 24, env.far);
-      scene.add(new THREE.HemisphereLight(dark ? '#6a7ab0' : '#cfe8ff', dark ? '#1c1626' : '#5a4a3a', dark ? .75 : .9));
+      const skyC = HELL && !dark ? '#e9eef5' : env.sky;   // Stil "hell": helle, ruhige Studio-Welt (Bright minimal)
+      scene.background = new THREE.Color(skyC);
+      scene.fog = new THREE.Fog(skyC, dark ? 14 : HELL ? 30 : 24, HELL ? env.far * 1.4 : env.far);
+      scene.add(new THREE.HemisphereLight(dark ? '#6a7ab0' : HELL ? '#ffffff' : '#cfe8ff', dark ? '#1c1626' : HELL ? '#c9c2b8' : '#5a4a3a', dark ? .75 : HELL ? 1.25 : .9));
       const moon = new THREE.DirectionalLight(dark ? '#9fb4ff' : '#fff4dc', dark ? .8 : 1.3); at(moon, 12, 25, 14); moon.castShadow = true;
       moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, far: 80 }); scene.add(moon);
       if (KINO) kinoIndoor(scene, world, dark);
@@ -409,6 +446,7 @@ const B3 = (() => {
     if (KINO) kinoGlows(scene);
     if (KINO) {   // Gegenlicht von hinten: warme Kante um Köpfe und Modelle, trennt sie vom Hintergrund (Film-Look)
       const rim = new THREE.DirectionalLight(env.night || dark ? '#9fb4ff' : '#ffd9a8', env.night || dark ? .7 : 1.25); rim.position.set(-9, 11, -28); scene.add(rim);
+      if (NEON) { const c1 = new THREE.DirectionalLight('#2de2ff', 1.5), c2 = new THREE.DirectionalLight('#ff2d95', 1.7); c1.position.set(-20, 6, -6); c2.position.set(20, 6, -6); scene.add(c1, c2); }
     }
     const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
@@ -441,6 +479,7 @@ const B3 = (() => {
       const eyes = new THREE.Group(); [-.5, .5].forEach(x => { const e = box(.45, .3, .1, sc.augen || '#ff2a1f', { emissive: sc.augen || '#ff2a1f', emissiveIntensity: 3 }); e.castShadow = false; at(e, x, 0, 0); eyes.add(e); });
       at(eyes, 4.5, 4.6, -8.5); eyes.visible = typ === 'horror'; scene.add(eyes); world.eyes = eyes;
     }
+    if (COMIC) inkLines(scene);
     const cam = new THREE.PerspectiveCamera(WIDE ? 42 : 50, RW / RH, .3, KINO ? 1100 : 300); world.camera = cam;
     // Kamera-Art je Einstellung: vorne (Gesicht), über die Schulter (Blick auf die Gefahr), weit (Ort)
     const kinds = sc.rede ? ['vorne'] : world.model ? ['weit', 'nah', 'vorne'] : typ === 'monster' ? ['schulter', 'vorne'] : typ === 'horror' ? ['vorne', 'nah'] : typ === 'objekt' || typ === 'raetsel' ? ['weit'] : act === 'rennt' ? ['vorne'] : ['vorne', 'weit', 'nah', 'schulter'];
@@ -549,7 +588,9 @@ const B3 = (() => {
     world.objAt = null;
     if (world.pedTop) { const v = world.pedTop.clone().project(camera); world.objAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-    if (KINO) ctx.filter = world.kinoNight ? 'saturate(1.05) contrast(1.1)' : 'saturate(1.2) contrast(1.13)';
+    if (KINO) ctx.filter = NEON ? 'saturate(1.45) contrast(1.16)' : COMIC ? 'saturate(1.4) contrast(1.06)' : world.kinoNight ? 'saturate(1.05) contrast(1.1)' : 'saturate(1.2) contrast(1.13)';
+    else if (HELL) ctx.filter = 'saturate(.92) brightness(1.04)';
+    else if (RETRO) ctx.filter = 'saturate(1.25) contrast(1.1)';
     ctx.drawImage(renderer.domElement, 0, 0); ctx.filter = 'none'; ctx.restore();
     if (KINO) {
       const fv = (talker || anchor) ? (talker || anchor).obj.userData.head.getWorldPosition(new THREE.Vector3()) : null;
@@ -558,6 +599,7 @@ const B3 = (() => {
       filmFX(ctx, world, renderer.domElement);
       kinoPost(ctx, world, lt);
     }
+    if (RETRO) retroFX(ctx);
     overlay(ctx, sc, lt, d, world);
   }
 
