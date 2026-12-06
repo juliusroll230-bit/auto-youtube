@@ -1,0 +1,121 @@
+{
+  "slug": "witz-block-stadt-zaehneputzen",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt putzt jeder zehn Sekunden Zähne 🪥",
+  "description": "Ein Trend-Witz in der Blockwelt: In dieser Stadt putzt jeder nur zehn Sekunden Zähne, nur ich mache es zum Wettkampf. Und wie lange Zähneputzen wirklich dauern sollte.\n\n#husshusshuss #inthistown #wissen #zähne #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "zähneputzen",
+    "zähne",
+    "wissen",
+    "blockwelt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie lange putzt du wirklich deine Zähne?",
+  "thumb_text": [
+    "Zähne | 2 Minuten",
+    "4 Sekunden pro Zahn"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt putzt niemand länger als zehn Sekunden Zähne.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "schlurft",
+        "objekt": "🪥"
+      }
+    },
+    {
+      "text": "Ich? Ich putze wie ein *Profisportler*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🏅"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Aber dann klopft meine Schwester an die Badtür.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Sie ruft genervt: Du bist seit Ewigkeiten da drin!",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zittert",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich sage: Erst bei zwei Minuten bin ich fertig.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⏱️",
+        "text": "2 Minuten"
+      }
+    },
+    {
+      "text": "Zahnärzte empfehlen *zwei Minuten*, das sind etwa vier Sekunden pro Zahn.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🦷",
+        "text": "4 Sekunden pro Zahn"
+      }
+    },
+    {
+      "text": "Und deshalb sage ich jeden Abend:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.ada.org/resources/ada-library/oral-health-topics/home-care",
+    "https://www.cdc.gov/oralhealth/"
+  ]
+}

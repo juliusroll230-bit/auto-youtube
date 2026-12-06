@@ -1,0 +1,121 @@
+{
+  "slug": "witz-block-stadt-schluckauf",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt hat niemand Schluckauf 🫢",
+  "description": "Ein Trend-Witz in der Blockwelt: In dieser Stadt hat niemand Schluckauf, nur ich sammle ihn. Und wer den längsten Schluckauf der Welt hatte.\n\n#husshusshuss #inthistown #wissen #schluckauf #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "schluckauf",
+    "rekord",
+    "wissen",
+    "blockwelt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Was hilft bei dir gegen Schluckauf?",
+  "thumb_text": [
+    "Schluckauf | 68 Jahre lang",
+    "Ich hicks nie"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt hat niemand Schluckauf, kein einziges Mal.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🫢"
+      }
+    },
+    {
+      "text": "Ich? Ich hab ihn *jeden* Tag, mit Stolz.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zittert",
+        "objekt": "🫢"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Aber dann sagt mein Nachbar: Ein Rekord ist das nicht.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "cool",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Ich zähle schon seit drei Tagen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📅",
+        "text": "3 Tage"
+      }
+    },
+    {
+      "text": "Der Amerikaner Charles Osborne hatte *68 Jahre* lang Schluckauf.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🏆",
+        "text": "68 Jahre"
+      }
+    },
+    {
+      "text": "Von 1922 bis 1990, ein *Weltrekord*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "📖",
+        "text": "1922 bis 1990"
+      }
+    },
+    {
+      "text": "Also atme ich tief durch und denke:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "kamera": "nah"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.guinnessworldrecords.com/world-records/67619-longest-attack-of-hiccups",
+    "https://www.smithsonianmag.com/history/the-curious-case-of-charles-osborne-who-hiccuped-for-68-years-straight-180980232/"
+  ]
+}

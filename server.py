@@ -408,7 +408,7 @@ def prerender():
         return
     if en.wants_render(cfg):   # englischer Kanal hat keinen fertigen Short: der kommt zuerst dran
         return
-    if len(store.ready_items()) >= store.READY_MAX:
+    if store.ready_full():
         return
     if relax_waiting.is_set() or not work_lock.acquire(blocking=False):
         return

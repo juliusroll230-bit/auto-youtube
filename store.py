@@ -819,7 +819,21 @@ def ready_items():
         if paused(item.get("spec")):
             continue   # bleibt im Vorrat liegen, kommt zurück, wenn der Schalter wieder an ist
         items.append({**item, "meta": meta})
+    if learn.stadt_woche(now().date()):   # Stadt-Woche: fertige "In dieser Stadt"-Shorts gehen zuerst raus
+        items.sort(key=lambda i: not learn.is_stadt(i.get("spec")))
     return items
+
+
+def ready_full():
+    """Vorrat voll? In der Stadt-Woche zählen nur die "In dieser Stadt"-Shorts, damit sie sofort vorgerendert werden."""
+    items = ready_items()
+    if len(items) < READY_MAX:
+        return False
+    if not learn.stadt_woche(now().date()):
+        return True
+    done = {i["file"] for i in items}
+    waiting = any(learn.is_stadt(load_spec(f)) for f in queue_files() if os.path.basename(f) not in done)
+    return not waiting or sum(learn.is_stadt(i.get("spec")) for i in items) >= READY_MAX
 
 
 def add_ready(file, rendered):
@@ -903,6 +917,10 @@ def planned_queue(posted=None, ready_only=False, long=False, with_ready=True):
     # Skripte mit "vorrang": true (z. B. "heute noch rausbringen") kommen vor allen anderen dran
     first = [q for q in queue if q[1].get("vorrang")]
     queue = [q for q in queue if not q[1].get("vorrang")]
+    if not long and learn.stadt_woche(now().date()):   # Stadt-Woche 07.-13.12.2026: "In dieser Stadt"-Skripte zuerst
+        head = [q for q in head if learn.is_stadt(q[1])] + [q for q in head if not learn.is_stadt(q[1])]
+        first = first + [q for q in queue if learn.is_stadt(q[1])]
+        queue = [q for q in queue if not learn.is_stadt(q[1])]
     planer = agents.settings(cfg)["planer"]
     share = None if long else block_share(cfg)
     if not planer["on"]:

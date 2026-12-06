@@ -327,6 +327,21 @@ STIL_TEST_END = dt.date(2026, 12, 13)
 STIL_FEST = "comic"   # fester Stil seit 05.12.2026 (Julius), andere Stile bleiben im Code
 STIL_NAMES = {"normal": "Blockwelt normal", "kino": "Kino (goldene Stunde)", "neon": "Neon-Nacht", "comic": "Comic (Tinten-Kanten)",
               "retro": "Retro-Pixel", "hell": "Hell & clean"}
+# Stadt-Woche (Julius 06.12.2026: „für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert“):
+# vom 07. bis 13.12. kommen Skripte mit "format": "stadt" (nur lustige, kein Horror) zuerst dran, im Vorrat und in der Warteschlange.
+# Fehlen sie, läuft der normale Mix weiter, damit kein Sendeplatz leer bleibt. Danach wieder normal (Auswertung ca. 14.12.).
+STADT_WOCHE = (dt.date(2026, 12, 7), dt.date(2026, 12, 13))
+
+
+def stadt_woche(today=None):
+    day = today or dt.date.today()
+    return STADT_WOCHE[0] <= day <= STADT_WOCHE[1]
+
+
+def is_stadt(spec):
+    return isinstance(spec, dict) and spec.get("format") == "stadt" and str(spec.get("niche", "")).lower() != "horror"
+
+
 # Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“). Nur ehrliche Mittel, gelernt gegen "aus":
 # "an" = Aha-Zähler oben rechts (ein Punkt je *Schlüsselwort* füllt sich mit kurzem Ton: kleine Belohnung alle paar Sekunden)
 # und bei Loop-Shorts eine unsichtbare Naht (die letzten 0,3 s zoomen ins Bild, die ersten 0,3 s kommen aus demselben Zoom).
