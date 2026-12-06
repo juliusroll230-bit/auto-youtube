@@ -1,0 +1,123 @@
+{
+  "slug": "witz-block-stadt-rosenkohl",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#9be15d"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt macht dein Lieblingsessen dich stark 🥦",
+  "description": "In dieser Stadt bestimmt dein Lieblingsessen deine Superkraft. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "rosenkohl",
+    "superkraft",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welche Kraft würde dir dein Lieblingsessen geben?",
+  "thumb_text": [
+    "Rosenkohl | als Superkraft",
+    "Alle lachen"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt bestimmt dein Lieblingsessen deine Kraft. Nur bei mir nicht!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍕"
+      }
+    },
+    {
+      "text": "Pizza-Fans *fliegen*. Nudel-Fans heben Autos.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich liebe Rosenkohl. Als Einziger.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Aber dann zieht ein riesiger *Sturm* auf.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌪️",
+        "text": "Sturm"
+      }
+    },
+    {
+      "text": "Kannst du nicht was Cooles?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Ich rede mit den Bäumen, und sie halten die Stadt fest.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌳"
+      }
+    },
+    {
+      "text": "Und darum sage ich jedem Kind:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

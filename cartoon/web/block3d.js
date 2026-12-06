@@ -506,7 +506,7 @@ const B3 = (() => {
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
       if (dark) { const spot = new THREE.SpotLight('#fff1cc', 3.2, 34, .42, .55, 1.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); at(spot, 1.5, 3, .6); scene.add(spot); scene.add(spot.target); world.spot = spot; }
-      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; if (COMIC && !sc.rede) { world.figs[0].x = -1.7; world.figs[1].x = 2.5; world.midX = .4; world.groupW = 3.9; } }
+      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; if (COMIC && !world.model) { world.figs[0].x = -1.7; world.figs[1].x = 2.5; world.midX = .4; world.groupW = 3.9; } }
       if (world.model) {   // Held vorn links neben dem Modell (näher an der Kamera), zweite Figur daneben, beide schauen zum Modell
         const b = world.model.wbb, f0 = world.figs[0]; f0.x = clamp(b.min.x - .6, -12, -3); f0.z = clamp(b.max.z - .5, 1.5, 8); f0.ry = .55;
         if (sc.zweite) { const z2 = sc.zweite; const o = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(o); world.figs.push({ obj: o, act: z2.aktion || 'zeigt', x: f0.x - 3, z: f0.z - 1.2, seed: 2, ry: .8 }); }
@@ -550,14 +550,14 @@ const B3 = (() => {
       const o = f.obj; o.position.set(f.x, 0, f.z);
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
       // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
-      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
+      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
       o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });
     const talker = sc.rede ? world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || world.figs[0] : null;
     if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = Math.sin(lt * 13) * .07;   // nickt beim Sprechen
     const anchor = talker || world.figs[0];
-    const hx = world.midX != null && !talker ? world.midX : anchor ? anchor.obj.position.x : 0, hz = anchor ? anchor.obj.position.z : 0;
+    const hx = world.midX != null && (!talker || COMIC) ? (talker ? world.midX + (talker.obj.position.x - world.midX) * .35 : world.midX) : anchor ? anchor.obj.position.x : 0, hz = anchor ? anchor.obj.position.z : 0;
     if (world.model) {   // Bewegung des Modells
       const md = world.model, mv = sc.bewegung || 'steht';
       const fx = Math.cos(md.ry), fz = -Math.sin(md.ry);   // Modell-Nase (+x) in der Welt

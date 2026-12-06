@@ -1,0 +1,126 @@
+{
+  "slug": "en-in-this-town-muetze",
+  "quelle": "witz-block-stadt-muetze",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ff7a59"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, your hat decides your job 🧢",
+  "description": "In this town, the color of your hat decides your job. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "hat",
+    "job",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Which hat color would you want?",
+  "thumb_text": [
+    "PLAID HAT | no job?",
+    "I can do it all"
+  ],
+  "segments": [
+    {
+      "text": "In this town, your hat decides your job. Except mine!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🧢"
+      }
+    },
+    {
+      "text": "Red means firefighter. Blue means *police*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Me? My hat is plaid. So I train for *everything*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🏋️"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "But then it all happens at once: burnt cake, lost dog, flat tire.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🚨"
+      }
+    },
+    {
+      "text": "Can anybody here do everything?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Now the whole town wears *plaid* hats.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎉"
+      }
+    },
+    {
+      "text": "But at the start, it was simple:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

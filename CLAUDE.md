@@ -21,6 +21,9 @@ Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Vi
   50 bis 65 Wörter, Beschreibung „Eine ausgedachte Geschichte aus der Blockwelt.“, keine `quellen` nötig, niemand wird ausgelacht oder verletzt.
   Vorbilder `seed/0451` bis `0455` (Seilspringen, Schneemann, Schildkröte, Blockflöte, Kürbis). Ab und zu darf der Einstieg dramatisch sein
   wie ein Spiel-Edit (Julius schickte ein Mobile-Legends-Edit „Immortality or death“): nur die Art „große Wahl“, nie Spielfiguren, Marken oder Tod.
+  **Variante „Regel-Welt“** (Julius schickte 06.12. ein Reel „In this world, your eye color decides your power“, ca. 9,8 Mio. Aufrufe):
+  „In dieser Stadt bestimmt [etwas Kleines] dein [Großes].“ (Mütze → Job, Lieblingsessen → Superkraft), die Ich-Figur hat die seltsame Ausnahme,
+  die am Ende alle rettet. Etwa 1 bis 2 von 5 am Tag so, nie Augenfarbe (das Thema des Vorbilds). Vorbilder `seed/0456`, `0457`.
   Keine anderen Typen, kein Horror. Jedes Thema und jede Pointe nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
   Themen breit streuen (Sport, Tiere, Garten, Schule, Musik, Essen, Wetter, Familie). Beim Hook-Check meldet die
   Ladung „5 von 5 Regel/Countdown“: das ist diese Woche so gewollt, trotzdem den Satz nach „In dieser Stadt“ abwechseln
