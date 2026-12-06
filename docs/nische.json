@@ -1,36 +1,36 @@
 {
  "videos": 71,
- "median": 742,
+ "median": 758,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
    "videos": 9,
    "median": 890,
-   "faktor": 1.2
+   "faktor": 1.17
   },
   {
    "value": "Ich-Geschichte",
    "videos": 6,
    "median": 854,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "Warum …?",
    "videos": 17,
    "median": 856,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 1.05
+   "faktor": 1.03
   },
   {
    "value": "Aussage/Fakt",
    "videos": 22,
    "median": 473,
-   "faktor": 0.64
+   "faktor": 0.62
   },
   {
    "value": "Das X, das niemand …",
@@ -50,25 +50,25 @@
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 12,
    "median": 854,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "Körper & Sinne",
    "videos": 20,
    "median": 856,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "Natur & Erde",
    "videos": 8,
    "median": 828,
-   "faktor": 1.12
+   "faktor": 1.09
   },
   {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
-   "faktor": 0.97
+   "faktor": 0.95
   },
   {
    "value": "Echte Rätsel & Geschichte",
@@ -88,51 +88,51 @@
    "value": "mit",
    "videos": 24,
    "median": 854,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "ohne",
    "videos": 36,
-   "median": 828,
-   "faktor": 1.12
+   "median": 836,
+   "faktor": 1.1
   }
  ],
  "hook_art": [
   {
    "value": "Zahl/Rekord",
    "videos": 6,
-   "median": 867,
-   "faktor": 1.17
+   "median": 868,
+   "faktor": 1.15
   },
   {
    "value": "Mitten in der Handlung",
    "videos": 8,
    "median": 854,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "Frage an dich",
    "videos": 23,
    "median": 856,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "Regel/Countdown",
    "videos": 15,
    "median": 782,
-   "faktor": 1.05
+   "faktor": 1.03
   },
   {
    "value": "Neugier-Lücke",
    "videos": 3,
    "median": 434,
-   "faktor": 0.58
+   "faktor": 0.57
   },
   {
    "value": "Ich-Moment",
    "videos": 3,
    "median": 427,
-   "faktor": 0.58
+   "faktor": 0.56
   }
  ],
  "viral_note": [
@@ -140,13 +140,13 @@
    "value": "stark (ab 8)",
    "videos": 48,
    "median": 854,
-   "faktor": 1.15
+   "faktor": 1.13
   },
   {
    "value": "gut (6,5 bis 7,9)",
    "videos": 10,
    "median": 722,
-   "faktor": 0.97
+   "faktor": 0.95
   }
  ],
  "gewinner": [
@@ -187,7 +187,7 @@
   },
   {
    "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
-   "views": 996,
+   "views": 999,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json",
    "welt": "Blockwelt"
@@ -225,7 +225,7 @@
   {
    "slug": "erklaert-block-magen-knurrt-obwohl-satt",
    "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
-   "views": 996,
+   "views": 999,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json"
   },
@@ -237,6 +237,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-05T18:05:09+00:00",
+ "updated_at": "2026-12-06T00:10:31+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
