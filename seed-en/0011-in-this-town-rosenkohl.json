@@ -11,39 +11,39 @@
   ],
   "accent": "#ffe14d",
   "title": "In this town, your favorite food is your power 🥦",
-  "description": "In this town, your favorite food decides your superpower. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "description": "In this town, your favorite food decides your superpower. A made-up story from the block world.\n\n#inthistown #story #shorts",
   "tags": [
-    "husshusshuss",
     "in this town",
     "sprouts",
     "superpower",
+    "storm",
     "story",
     "shorts"
   ],
   "figur": {
-    "farbe": "gruen"
+    "farbe": "blau"
   },
   "stimmung": "neugierig",
   "ende": "loop",
   "frage": "What power would your favorite food give you?",
   "thumb_text": [
-    "SPROUTS | superpower",
-    "Everyone laughs"
+    "SPROUTS | as a superpower",
+    "Everyone flies but me"
   ],
   "segments": [
     {
-      "text": "In this town, your favorite food decides your power. Except mine!",
+      "text": "In this town, your favorite food decides your superpower.",
       "szene": {
-        "typ": "gruppe",
+        "typ": "figur",
         "ort": "stadt",
-        "anzahl": 5,
-        "gefuehl": "freude",
-        "aktion": "jubelt",
-        "objekt": "🍕"
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍕",
+        "kamera": "nah"
       }
     },
     {
-      "text": "Pizza fans can *fly*. Pasta fans lift cars.",
+      "text": "Pizza fans *fly*. Pasta fans lift cars.",
       "szene": {
         "typ": "zwei",
         "ort": "stadt",
@@ -57,7 +57,16 @@
       }
     },
     {
-      "text": "Me? I love Brussels sprouts. The only one.",
+      "text": "Ice cream fans freeze puddles.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍦",
+        "text": "Ice power"
+      }
+    },
+    {
+      "text": "I love Brussels sprouts. The only one in town.",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -67,22 +76,83 @@
       }
     },
     {
-      "text": "Huss. Huss. Huss.",
+      "text": "My power? I can talk to plants.",
       "szene": {
         "typ": "figur",
         "ort": "feld",
         "gefuehl": "freude",
-        "aktion": "rennt",
-        "kamera": "weit"
+        "aktion": "zeigt",
+        "objekt": "🌱"
       }
     },
     {
-      "text": "But then a giant *storm* rolls in.",
+      "text": "My best friend Mo loves fries. He runs as fast as a car.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "cool",
+          "aktion": "rennt"
+        }
+      }
+    },
+    {
+      "text": "Mo thinks my power is *boring*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🍟"
+      }
+    },
+    {
+      "text": "Until the big autumn storm. Wind force ten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌪️",
+        "text": "Force 10"
+      }
+    },
+    {
+      "text": "The pizza fans couldn't fly. Too much wind.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Mo ran off to get his cat.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🐈"
+      }
+    },
+    {
+      "text": "Then a tree started falling. Right onto his path.",
       "szene": {
         "typ": "objekt",
         "ort": "feld",
-        "objekt": "🌪️",
-        "text": "Storm"
+        "objekt": "🌳",
+        "text": "Falling!",
+        "wetter": "regen"
       }
     },
     {
@@ -90,8 +160,9 @@
       "szene": {
         "typ": "zwei",
         "ort": "feld",
-        "gefuehl": "staunen",
-        "aktion": "schockiert",
+        "gefuehl": "angst",
+        "aktion": "steht",
+        "wetter": "regen",
         "zweite": {
           "farbe": "rot",
           "gefuehl": "angst",
@@ -101,18 +172,84 @@
       "sagt": "zweite"
     },
     {
-      "text": "I talk to the trees, and they hold the town down.",
+      "text": "Ten seconds. The tree creaked.",
       "szene": {
-        "typ": "gruppe",
+        "typ": "objekt",
         "ort": "feld",
-        "anzahl": 5,
-        "gefuehl": "freude",
-        "aktion": "jubelt",
-        "objekt": "🌳"
+        "objekt": "⏱️",
+        "text": "0:10"
       }
     },
     {
-      "text": "And that's why I tell every kid:",
+      "text": "That's when I realized: I don't need to be strong. Just polite.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Please hold on.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "wetter": "regen"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "The roots dug into the ground. The tree *stayed*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌳",
+        "text": "Holding"
+      }
+    },
+    {
+      "text": "Then I asked every tree in town. They held the roofs down.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mo came back with his cat. And a plate of sprouts.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Now school serves sprouts every Friday.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦"
+      }
+    },
+    {
+      "text": "In this town, lots of us talk to trees now.",
       "szene": {
         "typ": "figur",
         "ort": "stadt",

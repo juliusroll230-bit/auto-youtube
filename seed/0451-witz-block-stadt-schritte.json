@@ -1,0 +1,287 @@
+{
+  "slug": "witz-block-stadt-schritte",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ffd45c"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt hat jeder nur 1000 Schritte am Tag 👣",
+  "description": "In dieser Stadt hat jeder nur tausend Schritte am Tag. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "schritte",
+    "oma",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Was würdest du mit deinen 1000 Schritten machen?",
+  "thumb_text": [
+    "Oma | 12 Schritte übrig",
+    "Hüpfen zählt nicht"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt hat jeder nur tausend Schritte am Tag.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "👣",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Wer sie verbraucht hat, bleibt stehen. Bis Mitternacht.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "objekt": "🕛"
+      }
+    },
+    {
+      "text": "Der Postbote fährt Briefe mit dem Skateboard aus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "🛹"
+      }
+    },
+    {
+      "text": "Und der Bürgermeister lässt sich *tragen*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "cool",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich hüpfe überall hin. Mit beiden Füßen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🦘"
+      }
+    },
+    {
+      "text": "Denn Hüpfen zählt nicht als Schritt. Das hat mir Oma beigebracht.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die Nachbarn schütteln den Kopf. Oma *klatscht*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "denken",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Bis eines Nachmittags Oma im Park festsitzt. Drei Kilometer weit weg.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪑",
+        "text": "3 km"
+      }
+    },
+    {
+      "text": "Ich habe nur noch zwölf Schritte!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Und ein *Gewitter* zieht auf.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⛈️",
+        "text": "Gewitter"
+      }
+    },
+    {
+      "text": "Wir holen den Bollerwagen. Das Rad bricht ab.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🛞"
+      }
+    },
+    {
+      "text": "Papa will sie tragen. Aber er hat nur noch *vierzig* Schritte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "figur": {
+          "farbe": "navy"
+        },
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "👣"
+      }
+    },
+    {
+      "text": "Der Regen fängt an. Zehn Minuten bis zum Gewitter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "10 Min",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Oma hat mir das Hüpfen beigebracht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich nehme ihre Hand. Wir hüpfen los.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "Am Bäcker vorbei. Über die Brücke. Den ganzen Weg.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Vor der Haustür bleibt Oma stehen. Zwölf Schritte übrig.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏠",
+        "text": "12 übrig"
+      }
+    },
+    {
+      "text": "Die heben wir uns für morgen auf.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Jetzt hüpft sogar der Bürgermeister zur *Arbeit*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🦘"
+      }
+    },
+    {
+      "text": "In dieser Stadt zählt jetzt nur noch Hüpfen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

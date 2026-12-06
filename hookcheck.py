@@ -150,6 +150,38 @@ def polish(text, kind="line"):
     return out or text
 
 
+# Stadt-Geschichten (seit 06.12.2026): Beats aus Julius' Paket in-this-town-story-skill (CC BY 4.0, viewgum), gemessen an 30 Hits:
+# Ärger bei ca. 35 % der Wörter („Bis eines Tages …“), Idee bei ca. 64 % („Da wurde mir klar …“), Ende mit „Jetzt …“ und der Regel.
+STADT_TROUBLE = re.compile(r"^(bis|until|eines (tages|morgens|abends|nachmittags)|one (day|morning|afternoon|night|evening)|then one|but one)\b", re.I)
+STADT_IDEA = re.compile(r"\b(da wurde mir klar|da merkte ich|dann wusste ich|that'?s when i realized|then i realized|i knew)\b", re.I)
+STADT_NOW = re.compile(r"^(jetzt|heute|now)\b", re.I)
+
+
+def stadt_tips(spec):
+    """Prüft eine Stadt-Geschichte gegen die gemessenen Beats. Gibt Tipps (leer = passt)."""
+    segs = [str(s.get("text", "")).replace("*", "") for s in spec.get("segments") or []]
+    total = sum(len(t.split()) for t in segs) or 1
+    def at(rx, start=0):   # Anteil der Wörter vor dem ersten passenden Satz (ab start %, „Bis Mitternacht“ am Anfang zählt nicht)
+        seen = 0
+        for t in segs:
+            for sent in re.split(r"(?<=[.!?:])\s+", t):
+                if rx.search(sent.strip()) and 100 * seen / total >= start:
+                    return round(100 * seen / total)
+                seen += len(sent.split())
+        return None
+    tips = []
+    tr, idea, now = at(STADT_TROUBLE, 15), at(STADT_IDEA), at(STADT_NOW, 70)
+    if tr is None or not 20 <= tr <= 45:
+        tips.append("Stadt-Geschichte: der Ärger („Bis eines Tages …“) soll bei ca. 35 % kommen" + (f", steht bei {tr} %." if tr is not None else ", fehlt."))
+    if idea is None or not 50 <= idea <= 75:
+        tips.append("Stadt-Geschichte: die Idee („Da wurde mir klar …“) soll bei ca. 64 % kommen" + (f", steht bei {idea} %." if idea is not None else ", fehlt."))
+    if now is None or now < 80:
+        tips.append("Stadt-Geschichte: zum Schluss ein Satz mit „Jetzt …“, danach die Regel noch mal mit einer Änderung.")
+    if total < 120:
+        tips.append(f"Stadt-Geschichte: {total} Wörter. Die Hits sind länger (ca. 160 bis 220 Wörter, 40 bis 55 s); zu kurze Kopien floppen.")
+    return tips
+
+
 def text_tips(spec):
     """Tipps für Titel, Beschreibung und Thumbnail-Text (zählen nicht zur Hook-Note)."""
     tips = []
@@ -185,12 +217,14 @@ def text_tips(spec):
     segs = spec.get("segments") or []
     if str(spec.get("ende", "")).lower() == "loop" and segs:
         last = str(segs[-1].get("text", "")).strip()
-        if last.endswith((".", "!")):
+        if last.endswith((".", "!")) and spec.get("format") != "stadt":   # Stadt-Geschichten enden auf der Regel mit Änderung (Rückruf)
             tips.append("Loop-Ende: der letzte Satz soll offen enden und in den ersten Satz übergehen (ohne Schlusspunkt).")
     words = sum(len(str(s.get("text", "")).split()) for s in segs)
     if words >= 50 and nische.rehook(spec) == "ohne":
         tips.append("Zwischen-Haken fehlt: nach ca. einem Drittel ein Satz, der neu anzieht (z. B. „Aber dann …“, "
                     "„Doch das Seltsamste …“), damit niemand in der Mitte wegwischt.")
+    if spec.get("format") == "stadt" and not spec.get("laenge"):
+        tips += stadt_tips(spec)
     return tips
 
 
@@ -243,6 +277,7 @@ def tells(spec):
 
 YOU = re.compile(r"\b(?:du|dich|dir|dein\w*|ihr|euch|euer\w*)\b", re.I)
 WE_I = re.compile(r"^\s*(?:ich|wir|heute|in\s+diesem)\b", re.I)
+STADT_RULE = re.compile(r"^\s*(in dieser (stadt|welt)|in this (town|world))\b", re.I)   # unmögliche Regel = Spannung (Stadt-Geschichten)
 TENSION = re.compile(
     r"\?|!|\b(?:plötzlich|niemand\w*|nie|nichts|kein\w*|weg|verschw\w+|spurlos|allein\w*|tot\w*|tödlich\w*|stirbt|sterben"
     r"|verboten\w*|geheim\w*|rätsel\w*|seltsam\w*|unmöglich\w*|leer\w*|starr\w*|schreit|brennt|explod\w+|reißt|stürzt"
@@ -252,6 +287,7 @@ STILL = {"", "steht", "sitzt", "liegt", "schlaeft", "schläft"}
 NUMBER_WORDS = re.compile(r"\d|\b(?:hundert|tausend|million\w*|milliard\w*)\b", re.I)
 
 SHORT_WORDS = (40, 85)  # ca. 16 bis 34 Sekunden gesprochen
+STADT_WORDS = (40, 240)  # Stadt-Geschichten (seit 06.12.2026): lange Geschichte mit Beats, ca. 45 bis 55 s
 HOOK_MAX = 12
 HOOK_MAX_LONG = 25
 
@@ -296,14 +332,14 @@ def check(spec):
         moving = True
         visible = bool(scene or segs[0].get("emoji") or spec.get("style") == "car" or NUMBER_WORDS.search(first))
 
-    lo, hi = SHORT_WORDS
+    lo, hi = STADT_WORDS if spec.get("format") == "stadt" else SHORT_WORDS
     points = [
         ("start", "Startet sofort", not INTRO.match(first) and not re.match(r"^\s*(?:wusstest\s+du|kennst\s+du\s+das)", first, re.I),
          "Begrüßung oder „Wusstest du“ weglassen, direkt mit der Situation anfangen."),
         ("kurz", "Erster Satz kurz", words <= (HOOK_MAX_LONG if long else HOOK_MAX),
          f"Erster Satz hat {words} Wörter, besser höchstens {HOOK_MAX_LONG if long else HOOK_MAX}."),
         ("du", "Dreht sich um den Zuschauer", about_you, you_tip),
-        ("spannung", "Spannung im ersten Satz", bool(TENSION.search(first)),
+        ("spannung", "Spannung im ersten Satz", bool(TENSION.search(first)) or (spec.get("format") == "stadt" and STADT_RULE.match(first)),
          "Etwas Krasses passieren lassen: plötzlich, niemand, verschwunden, eine Frage …"),
         ("bewegung", "Bild bewegt sich ab Sekunde 0", moving,
          "Erste Szene mit Bewegung (rennt, zittert, zeigt, schockiert) statt „steht“."),

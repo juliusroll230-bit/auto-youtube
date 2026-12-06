@@ -1,0 +1,268 @@
+{
+  "slug": "witz-block-stadt-pizza",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ffb062"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wird Pizza nach 10 Minuten wieder Teig 🍕",
+  "description": "In dieser Stadt wird jede Pizza nach zehn Minuten wieder zu Teig. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "pizza",
+    "opa",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie schnell isst du eine ganze Pizza?",
+  "thumb_text": [
+    "Opas Ofen | auf Rädern",
+    "Der Teig gewinnt fast"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt wird jede Pizza nach zehn Minuten wieder Teig.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍕",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Zehn Minuten nach dem Backen. Keine Sekunde länger.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "10:00"
+      }
+    },
+    {
+      "text": "Darum essen hier alle in *Rekordzeit*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍕"
+      }
+    },
+    {
+      "text": "Und Lieferpizza gibt es nur in der eigenen Straße.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🛵",
+        "text": "Nur deine Straße"
+      }
+    },
+    {
+      "text": "Mein Opa hat die kleinste Pizzeria der Stadt.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Und einen alten Ofen auf *Rädern*. Den hat er nie benutzt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🛞",
+        "text": "Ofen auf Rädern"
+      }
+    },
+    {
+      "text": "Ich bin der langsamste Esser der Welt. Opa nennt mich Schnecke.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐌"
+      }
+    },
+    {
+      "text": "Bis zum Stadtfest. Der Bürgermeister bestellt Opas Pizza. Ans andere Ende der Stadt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📞",
+        "text": "Bestellung"
+      }
+    },
+    {
+      "text": "Das schafft keiner in zehn Minuten.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "traurig",
+          "aktion": "haende"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Wir versuchen es trotzdem. Mit dem Fahrrad.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "Fünf Minuten. Stau. Acht Minuten. Die Brücke ist zu.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "8:00"
+      }
+    },
+    {
+      "text": "Neun. Zehn. Der Teig klebt am Karton.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍕",
+        "text": "Teig"
+      }
+    },
+    {
+      "text": "Zurück am Laden sitzt Opa ganz still.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "figur": {
+          "farbe": "navy"
+        },
+        "gefuehl": "traurig",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Die Regel zählt ab dem *Backen*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Und Opas Ofen hat Räder.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🛞",
+        "text": "Räder!"
+      }
+    },
+    {
+      "text": "Wir hängen den Ofen ans Fahrrad. Ich trete, Opa backt.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Zwei Minuten vor dem Rathaus schiebt Opa die Pizza rein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔥",
+        "text": "Backen!"
+      }
+    },
+    {
+      "text": "Wir bremsen. Die Pizza kommt raus. Ganz frisch.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍕",
+        "text": "Frisch"
+      }
+    },
+    {
+      "text": "Endlich kann ich mal langsam essen.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Jetzt fährt in dieser Stadt jeder Ofen *Fahrrad*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "Und Pizza bleibt hier Pizza, solange man fährt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

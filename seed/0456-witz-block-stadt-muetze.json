@@ -26,23 +26,23 @@
   "ende": "loop",
   "frage": "Welche Mützenfarbe hättest du gern?",
   "thumb_text": [
-    "Karierte Mütze | kein Job?",
-    "Ich kann alles"
+    "Kariert | kein Job?",
+    "Alles auf einmal"
   ],
   "segments": [
     {
-      "text": "In dieser Stadt bestimmt deine Mütze deinen Job. Nur bei mir nicht!",
+      "text": "In dieser Stadt bestimmt die Farbe deiner Mütze deinen Job.",
       "szene": {
-        "typ": "gruppe",
+        "typ": "figur",
         "ort": "stadt",
-        "anzahl": 5,
-        "gefuehl": "cool",
+        "gefuehl": "staunen",
         "aktion": "zeigt",
-        "objekt": "🧢"
+        "objekt": "🧢",
+        "kamera": "nah"
       }
     },
     {
-      "text": "Rot wird Feuerwehr. Blau wird *Polizei*.",
+      "text": "Rot heißt Feuerwehr. Blau heißt *Polizei*.",
       "szene": {
         "typ": "zwei",
         "ort": "stadt",
@@ -50,18 +50,47 @@
         "aktion": "zeigt",
         "zweite": {
           "farbe": "rot",
-          "gefuehl": "freude",
+          "gefuehl": "cool",
           "aktion": "jubelt"
         }
       }
     },
     {
-      "text": "Ich? Meine Mütze ist kariert. Also trainiere ich *alles*.",
+      "text": "Gelb backt Brot. Grün mäht Rasen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🍞"
+      }
+    },
+    {
+      "text": "Die Mütze bekommt man mit zehn. Für immer.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🎂",
+        "text": "10 Jahre"
+      }
+    },
+    {
+      "text": "Meine ist kariert. Dazu passt kein Job.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧢",
+        "text": "Kariert = ?"
+      }
+    },
+    {
+      "text": "Also übe ich alles. Löschen, Backen, Rasenmähen.",
       "szene": {
         "typ": "figur",
-        "ort": "haus",
+        "ort": "feld",
         "gefuehl": "freude",
-        "aktion": "jubelt",
+        "aktion": "rennt",
         "objekt": "🏋️"
       }
     },
@@ -71,23 +100,113 @@
         "typ": "figur",
         "ort": "feld",
         "gefuehl": "freude",
-        "aktion": "rennt",
+        "aktion": "tanzt",
         "kamera": "weit"
       }
     },
     {
-      "text": "Aber dann passiert alles auf einmal: Kuchen brennt, Hund weg, Reifen platt.",
+      "text": "Kariert heißt Clown!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Bis zum Stadtfest. Da passiert alles auf einmal.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚨",
+        "text": "Alles auf einmal"
+      }
+    },
+    {
+      "text": "In der Bäckerei brennt der Festkuchen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🎂",
+        "text": "Feuer"
+      }
+    },
+    {
+      "text": "Ein Hund läuft weg. Und der Festwagen hat einen *Platten*.",
       "szene": {
         "typ": "gruppe",
         "ort": "stadt",
         "anzahl": 5,
         "gefuehl": "staunen",
         "aktion": "schockiert",
-        "objekt": "🚨"
+        "objekt": "🛞"
       }
     },
     {
-      "text": "Kann hier irgendwer alles?",
+      "text": "Die Feuerwehr löscht. Aber backen darf sie nicht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "🧯"
+      }
+    },
+    {
+      "text": "Noch drei Minuten bis zur Eröffnung.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "3 Min"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Kariert ist ein bisschen von jeder *Farbe*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich lösche. Ich backe. Ich flicke den Reifen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "🔧"
+      }
+    },
+    {
+      "text": "Und meine Schwester fängt den Hund.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Wer kann denn hier alles?",
       "szene": {
         "typ": "zwei",
         "ort": "stadt",
@@ -95,14 +214,23 @@
         "aktion": "steht",
         "zweite": {
           "farbe": "lila",
-          "gefuehl": "angst",
+          "gefuehl": "staunen",
           "aktion": "zeigt"
         }
       },
       "sagt": "zweite"
     },
     {
-      "text": "Seitdem trägt die ganze Stadt *karierte* Mützen.",
+      "text": "Meine Schwester zeigt auf meine Mütze.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧢",
+        "text": "Kariert"
+      }
+    },
+    {
+      "text": "Jetzt trägt die halbe Stadt karierte Mützen.",
       "szene": {
         "typ": "gruppe",
         "ort": "stadt",
@@ -113,7 +241,7 @@
       }
     },
     {
-      "text": "Aber am Anfang hieß es nur:",
+      "text": "In dieser Stadt darf man jetzt alles werden.",
       "szene": {
         "typ": "figur",
         "ort": "stadt",

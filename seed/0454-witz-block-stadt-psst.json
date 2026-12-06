@@ -1,0 +1,271 @@
+{
+  "slug": "witz-block-stadt-psst",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#8fe0b0"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt rennt der Ball weg, wenn du schreist ⚽",
+  "description": "In dieser Stadt rennt jeder Ball weg, wenn jemand schreit. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#inthistown #geschichte #shorts",
+  "tags": [
+    "in dieser stadt",
+    "fußball",
+    "finale",
+    "bruder",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Könntest du beim Finale still bleiben?",
+  "thumb_text": [
+    "Schreien | Ball weg",
+    "Mein Schild: Psst"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt rennt jeder Ball weg, wenn jemand schreit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⚽",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Je lauter der Schrei, desto weiter rennt er.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⚽",
+        "text": "Weg!"
+      }
+    },
+    {
+      "text": "Darum flüstern hier alle beim Fußball.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "rennt",
+        "objekt": "🤫"
+      }
+    },
+    {
+      "text": "Der Trainer gibt Anweisungen auf *Zetteln*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "📝"
+      }
+    },
+    {
+      "text": "Ich bin der Leiseste der Stadt. Ich trage immer ein Schild.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🪧"
+      }
+    },
+    {
+      "text": "Darauf steht nur: Psst.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🪧",
+        "text": "PSST"
+      }
+    },
+    {
+      "text": "Mein kleiner Bruder ist der Stürmer. Und der Lauteste.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Bis zum großen Finale. Unentschieden. Noch eine Minute.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "1:00"
+      }
+    },
+    {
+      "text": "Mein Bruder läuft allein aufs Tor.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Und das ganze Stadion fängt an zu *jubeln*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Der Ball rennt weg. Über die Linie. Raus.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⚽",
+        "text": "Raus"
+      }
+    },
+    {
+      "text": "Neuer Ball. Wieder Jubel. Wieder weg.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "⚽"
+      }
+    },
+    {
+      "text": "Noch dreißig Sekunden. Zwanzig.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "0:20"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Ich bin der Einzige, der nie schreit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich klettere auf die Bank und halte mein Schild hoch.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪧",
+        "text": "PSST"
+      }
+    },
+    {
+      "text": "Psst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "kamera": "nah"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Erst eine Reihe. Dann zwei. Dann das ganze Stadion.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Totale Stille. Zehn Sekunden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "0:10"
+      }
+    },
+    {
+      "text": "Der Ball bleibt liegen. Mein Bruder schießt. *Tor*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥅"
+      }
+    },
+    {
+      "text": "Leihst du mir dein Schild?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Jetzt jubelt man hier nur noch flüsternd.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🤫"
+      }
+    },
+    {
+      "text": "Und in dieser Stadt hängt mein Schild im Stadion.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

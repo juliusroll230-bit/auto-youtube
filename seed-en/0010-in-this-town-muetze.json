@@ -27,19 +27,19 @@
   "ende": "loop",
   "frage": "Which hat color would you want?",
   "thumb_text": [
-    "PLAID HAT | no job?",
-    "I can do it all"
+    "PLAID | no job?",
+    "Everything at once"
   ],
   "segments": [
     {
-      "text": "In this town, your hat decides your job. Except mine!",
+      "text": "In this town, the color of your hat decides your job.",
       "szene": {
-        "typ": "gruppe",
+        "typ": "figur",
         "ort": "stadt",
-        "anzahl": 5,
-        "gefuehl": "cool",
+        "gefuehl": "staunen",
         "aktion": "zeigt",
-        "objekt": "🧢"
+        "objekt": "🧢",
+        "kamera": "nah"
       }
     },
     {
@@ -51,18 +51,47 @@
         "aktion": "zeigt",
         "zweite": {
           "farbe": "rot",
-          "gefuehl": "freude",
+          "gefuehl": "cool",
           "aktion": "jubelt"
         }
       }
     },
     {
-      "text": "Me? My hat is plaid. So I train for *everything*.",
+      "text": "Yellow bakes bread. Green mows lawns.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🍞"
+      }
+    },
+    {
+      "text": "You get your hat at ten. Forever.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🎂",
+        "text": "Age 10"
+      }
+    },
+    {
+      "text": "Mine is plaid. No job matches it.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧢",
+        "text": "Plaid = ?"
+      }
+    },
+    {
+      "text": "So I practice everything. Hoses, bread, lawns.",
       "szene": {
         "typ": "figur",
-        "ort": "haus",
+        "ort": "feld",
         "gefuehl": "freude",
-        "aktion": "jubelt",
+        "aktion": "rennt",
         "objekt": "🏋️"
       }
     },
@@ -72,23 +101,113 @@
         "typ": "figur",
         "ort": "feld",
         "gefuehl": "freude",
-        "aktion": "rennt",
+        "aktion": "tanzt",
         "kamera": "weit"
       }
     },
     {
-      "text": "But then it all happens at once: burnt cake, lost dog, flat tire.",
+      "text": "Plaid means clown!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Until the town fair. Everything happened at once.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚨",
+        "text": "All at once"
+      }
+    },
+    {
+      "text": "The fair cake caught fire in the bakery.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🎂",
+        "text": "Fire"
+      }
+    },
+    {
+      "text": "A dog ran off. And the parade float got a *flat*.",
       "szene": {
         "typ": "gruppe",
         "ort": "stadt",
         "anzahl": 5,
         "gefuehl": "staunen",
         "aktion": "schockiert",
-        "objekt": "🚨"
+        "objekt": "🛞"
       }
     },
     {
-      "text": "Can anybody here do everything?",
+      "text": "Firefighters can put it out. But they can't bake.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "🧯"
+      }
+    },
+    {
+      "text": "Three minutes until the opening.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "3 min"
+      }
+    },
+    {
+      "text": "That's when I realized: plaid is a bit of every *color*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I put out the fire. I baked. I fixed the tire.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "🔧"
+      }
+    },
+    {
+      "text": "And my sister caught the dog.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Who here can do everything?",
       "szene": {
         "typ": "zwei",
         "ort": "stadt",
@@ -96,14 +215,23 @@
         "aktion": "steht",
         "zweite": {
           "farbe": "lila",
-          "gefuehl": "angst",
+          "gefuehl": "staunen",
           "aktion": "zeigt"
         }
       },
       "sagt": "zweite"
     },
     {
-      "text": "Now the whole town wears *plaid* hats.",
+      "text": "My sister pointed at my hat.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧢",
+        "text": "Plaid"
+      }
+    },
+    {
+      "text": "Now half the town wears plaid hats.",
       "szene": {
         "typ": "gruppe",
         "ort": "stadt",
@@ -114,7 +242,7 @@
       }
     },
     {
-      "text": "But at the start, it was simple:",
+      "text": "In this town, you can be anything now.",
       "szene": {
         "typ": "figur",
         "ort": "stadt",
