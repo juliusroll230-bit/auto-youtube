@@ -1,0 +1,702 @@
+{
+  "slug": "mystery-wow-signal-lang",
+  "stil": "cartoon",
+  "laenge": "lang",
+  "niche": "Mystery",
+  "stimmung": "mysterioes",
+  "colors": [
+    "#0b132b",
+    "#5bc0be"
+  ],
+  "accent": "#ffd166",
+  "title": "Das Wow!-Signal: Funkspruch aus dem All? 📡",
+  "description": "Am 15. August 1977 fängt das Teleskop Big Ear ein starkes Signal ein, das nie wieder auftaucht. Wir erzählen, was gemessen wurde, welche Erklärungen scheiterten und was Forscher heute vermuten. Quellen: Wikipedia (Wow! signal), SETI Institute (Januar 2025).\n\n#mystery #rätsel #weltall #seti #wowsignal",
+  "tags": [
+    "mystery",
+    "rätsel",
+    "weltall",
+    "seti",
+    "wowsignal"
+  ],
+  "figur": {
+    "farbe": "rot",
+    "hut": "zylinder",
+    "name": "Ermittler"
+  },
+  "thumb_text": [
+    "Wow!-Signal | 72 Sekunden",
+    "Nie wieder gehört"
+  ],
+  "frage": "Was glaubst du, war das Wow!-Signal?",
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Wow!_signal",
+    "https://www.seti.org/news/the-wow-signal-a-lingering-mystery-or-a-natural-phenomenon/"
+  ],
+  "segments": [
+    {
+      "text": "Am 15. August 1977 empfängt ein Teleskop in Ohio ein Signal aus dem All, so stark, dass ein Forscher „Wow!“ an den Rand schreibt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📡"
+      }
+    },
+    {
+      "text": "Es dauert 72 Sekunden, es wiederholt sich nie, und bis heute erklärt es niemand sicher. Das ist das Wow!-Signal.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "❓",
+        "text": "Was war das?"
+      }
+    },
+    {
+      "text": "Wir erzählen, wie es entdeckt wurde, was die Zeichenfolge 6EQUJ5 bedeutet und was Forscher seitdem versucht haben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🔍",
+        "text": "Funde und Thesen"
+      }
+    },
+    {
+      "text": "Wir reisen nach Ohio zu einem Teleskop in einem Feld, und dann tief in den Himmel, in Richtung Schütze.",
+      "szene": {
+        "typ": "karte",
+        "objekt": "🗺️",
+        "text": "Ohio und Schütze"
+      }
+    },
+    {
+      "text": "Die Geschichte beginnt 1959, als zwei Physiker eine Idee veröffentlichen: Fremde Zivilisationen könnten auf einer ganz bestimmten Frequenz funken.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "📝"
+      }
+    },
+    {
+      "text": "Damals hatte man erst wenige Radioteleskope und fast keine Rechenleistung, und doch fing man an zu lauschen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Sie heißen Giuseppe Cocconi und Philip Morrison, und sie denken an die Frequenz, die Wasserstoff aussendet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "⚛️",
+        "text": "Wasserstoff funkt"
+      }
+    },
+    {
+      "text": "Es ist die Linie bei 1420 Megahertz, auch 21-Zentimeter-Linie genannt, denn Wasserstoff ist das häufigste Element im Universum.",
+      "szene": {
+        "typ": "zahl",
+        "zahl": 1420,
+        "einheit": "Megahertz",
+        "objekt": "📻",
+        "farbcode": "#0c0c14"
+      }
+    },
+    {
+      "text": "Ihr Gedanke: Jede technische Zivilisation kennt Wasserstoff. Also wäre das ein natürlicher Treffpunkt für eine Nachricht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🤝",
+        "text": "Treffpunkt im Funk"
+      }
+    },
+    {
+      "text": "Die Idee gibt einer ganzen Forschung den Namen: SETI, die Suche nach außerirdischer Intelligenz.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🛸",
+        "text": "SETI beginnt"
+      }
+    },
+    {
+      "text": "Die Ohio State University baut dafür ein Radioteleskop namens Big Ear, das große Ohr.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "👂"
+      }
+    },
+    {
+      "text": "Es steht in Delaware, Ohio, auf dem Gelände der Ohio Wesleyan University, und es sieht aus wie eine riesige Metallwand.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "📡",
+        "text": "Big Ear in Ohio"
+      }
+    },
+    {
+      "text": "Ab 1973 sucht Big Ear den Himmel ab, Nacht für Nacht, und es wird das am längsten laufende SETI-Programm der Welt.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "1973",
+        "text": "Big Ear beginnt",
+        "objekt": "🔭"
+      }
+    },
+    {
+      "text": "Man muss sich den Himmel als riesiges Rauschen vorstellen, in dem eine einzige klare Stimme auffällt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌌",
+        "text": "Stimme im Rauschen"
+      }
+    },
+    {
+      "text": "Das Teleskop bewegt sich nicht. Die Erde dreht sich, und so zieht der Himmel langsam am Empfänger vorbei.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🌍"
+      }
+    },
+    {
+      "text": "Jeder Punkt am Himmel bleibt dabei nur etwa zweiundsiebzig Sekunden im Blickfeld. Das merken wir uns.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "72 Sekunden Fenster"
+      }
+    },
+    {
+      "text": "Die Messdaten laufen durch einen Computer und werden auf Endlospapier gedruckt, ein langer Streifen voller Zahlen und Buchstaben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🖨️",
+        "text": "Daten auf Papier"
+      }
+    },
+    {
+      "text": "Ein Freiwilliger namens Jerry Ehman prüft diese Ausdrucke von Hand, Seite für Seite, Tage nach der Messung.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🧑‍🔬"
+      }
+    },
+    {
+      "text": "Meist stehen dort nur Leerzeichen und kleine Ziffern, das Rauschen des Himmels, denn der Himmel ist laut und leer.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📄",
+        "text": "Rauschen"
+      }
+    },
+    {
+      "text": "Der Abend des 15. August 1977, 22:16 Uhr Ortszeit: Big Ear richtet sich auf eine Stelle im Sternbild Schütze.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "15.8.1977",
+        "text": "Abend in Ohio",
+        "objekt": "🌌"
+      }
+    },
+    {
+      "text": "Wenige Tage später blättert Ehman den Ausdruck durch und bleibt an einer Zeile hängen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📃"
+      }
+    },
+    {
+      "text": "In der Spalte steht eine Folge aus sechs Zeichen: 6, E, Q, U, J, 5. Das sieht wie ein Rätselcode aus.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🔤",
+        "text": "6EQUJ5"
+      }
+    },
+    {
+      "text": "Ehman war damals Freiwilliger und prüfte die Daten in seiner Freizeit, ohne ahnen zu können, was er finden würde.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🧑‍🔬"
+      }
+    },
+    {
+      "text": "Doch es ist kein Geheimcode. Jedes Zeichen sagt nur, wie stark das Signal in einem Zeitabschnitt war.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "📊",
+        "text": "Stärke pro Zeichen"
+      }
+    },
+    {
+      "text": "Die Skala geht von Eins bis Neun, danach folgen Buchstaben, damit auch sehr starke Werte in ein Zeichen passen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔢"
+      }
+    },
+    {
+      "text": "Das „U“ steht für etwa dreißig bis einunddreißig, also dreißigmal stärker als das Grundrauschen. Das ist enorm.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "📈",
+        "text": "U = 30× Rauschen"
+      }
+    },
+    {
+      "text": "Die Folge steigt von der Sechs bis zum U und fällt wieder ab, wie bei einer Quelle, an der das Teleskop vorbeizieht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "📉",
+        "text": "Hoch und runter"
+      }
+    },
+    {
+      "text": "Genau das ist das Besondere: Die Kurve passt zu einer Quelle, die fest am Himmel steht und nicht von der Erde kommt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌠"
+      }
+    },
+    {
+      "text": "Ehman nimmt einen roten Stift, umkreist die Zeichen und schreibt an den Rand ein einziges Wort: Wow!",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🖍️",
+        "text": "Wow!"
+      }
+    },
+    {
+      "text": "Damit hat das Signal seinen Namen, und Ehman hat eine Berühmtheit, die er nie wollte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "✏️"
+      }
+    },
+    {
+      "text": "Nun zu den Eigenschaften. Das Signal war schmalbandig, es lag also auf einer sehr engen Frequenz.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "📻",
+        "text": "Sehr enge Frequenz"
+      }
+    },
+    {
+      "text": "Natürliche Quellen wie Sterne und Gaswolken strahlen meist breit über viele Frequenzen, nicht schmal wie ein Sender.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🌟"
+      }
+    },
+    {
+      "text": "Die Frequenz lag etwa fünfzig Kilohertz über der Wasserstofflinie. Das ist nah genug, um aufzufallen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "📻",
+        "text": "Nahe der"
+      }
+    },
+    {
+      "text": "Ein Signal, das so deutlich über dem Rauschen liegt, ist selten, und genau deshalb blieb Ehman hängen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "📈",
+        "text": "Weit über dem Rauschen"
+      }
+    },
+    {
+      "text": "Und es hielt die ganze Messzeit durch. Die vollen zweiundsiebzig Sekunden, solange Big Ear hinsehen konnte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⏳"
+      }
+    },
+    {
+      "text": "Dann ist es plötzlich vorbei. Es gibt keine Wiederholung, keine zweite Zeile, nichts mehr.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "❌",
+        "text": "Nie wieder"
+      }
+    },
+    {
+      "text": "Und hier kommt das größte Problem. Big Ear hatte zwei Empfangshörner, die leicht versetzt in den Himmel sahen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📡"
+      }
+    },
+    {
+      "text": "Wenn ein Signal vom Himmel kommt, müsste es nacheinander in beiden Hörnern auftauchen, im Abstand von etwa drei Minuten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "➗",
+        "text": "Zwei Hörner, drei"
+      }
+    },
+    {
+      "text": "Doch das Wow!-Signal erschien nur in einem Horn. Im anderen blieb es still. Das ist bis heute ungeklärt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🤔",
+        "text": "Nur in einem Horn"
+      }
+    },
+    {
+      "text": "Ein Grund ist, dass die Daten so verarbeitet wurden, dass man heute nicht mehr sicher weiß, welches Horn es war.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🗂️",
+        "text": "Welches Horn?"
+      }
+    },
+    {
+      "text": "Deshalb kennt man auch den Ort am Himmel nur ungefähr, in einem kleinen Gebiet nahe dem Sternhaufen M55.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🧭"
+      }
+    },
+    {
+      "text": "Das Gebiet liegt im Schützen, etwa zweieinhalb Grad südlich einer Sterngruppe namens Chi Sagittarii.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⭐",
+        "text": "Im Schützen"
+      }
+    },
+    {
+      "text": "Ehman sucht in den Monaten danach mit Big Ear nach einer Wiederholung. Er findet nichts.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🔁"
+      }
+    },
+    {
+      "text": "Auch andere Forscher suchen später, mit anderen Teleskopen, zum Beispiel in Oak Ridge und mit dem Very Large Array.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🔭",
+        "text": "Mehr Teleskope"
+      }
+    },
+    {
+      "text": "Eine Beobachtung in Tasmanien nutzte 1999 sechs Messungen von je vierzehn Stunden. Auch dort tauchte nichts auf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🇦🇺"
+      }
+    },
+    {
+      "text": "Das ist ernüchternd. Wer ein starkes Signal sieht, möchte es noch einmal sehen, um es zu prüfen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "🧪",
+        "text": "Prüfen heißt"
+      }
+    },
+    {
+      "text": "Wer sich die Zeichenfolge ansieht, erkennt einen sauberen Anstieg und einen sauberen Abfall, ohne Ausreißer.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📊"
+      }
+    },
+    {
+      "text": "In der Wissenschaft zählt nur, was sich wiederholen lässt. Eine einzige Messung bleibt deshalb eine Spur, kein Beweis.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "⚖️",
+        "text": "Eine Messung reicht"
+      }
+    },
+    {
+      "text": "Was könnte es also gewesen sein? Die erste Idee sind menschliche Quellen, etwa ein Satellit oder ein Flugzeug.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🛰️"
+      }
+    },
+    {
+      "text": "Doch das Signal lag auf einer Frequenz, die für Sender gesperrt ist, und die Kurve passte zur Himmelsbewegung.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🚫",
+        "text": "Gesperrte Frequenz"
+      }
+    },
+    {
+      "text": "Die zweite Idee ist eine Spiegelung, etwa von Weltraumschrott, der zufällig ein irdisches Signal zurückwirft.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🪞"
+      }
+    },
+    {
+      "text": "Auch das konnte man nie belegen, und es bleibt eine Möglichkeit unter vielen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "❔",
+        "text": "Nicht belegt"
+      }
+    },
+    {
+      "text": "Im Jahr 2017 behauptete ein Hobby-Astronom, zwei Kometen hätten Wasserstoffwolken erzeugt, die das Signal erklären würden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "☄️"
+      }
+    },
+    {
+      "text": "Das klang gut, doch andere Fachleute widersprachen: Kometen bewegen sich vor dem Sternenhimmel, und das Signal passte nicht dazu.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🙅",
+        "text": "Kometen-These"
+      }
+    },
+    {
+      "text": "Heute gilt diese Kometen-Idee deshalb als widerlegt. Das gehört zur Wahrheit dazu.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📕",
+        "text": "Widerlegt"
+      }
+    },
+    {
+      "text": "Im August 2024 erscheint eine neue Arbeit, die auf Beobachtungen in Arecibo aus dem Jahr 2020 beruht.",
+      "szene": {
+        "typ": "jahr",
+        "jahr": "2024",
+        "text": "Neue Arbeit",
+        "objekt": "📄"
+      }
+    },
+    {
+      "text": "Die Forscher fanden schwächere, ähnliche Signale aus kalten Wasserstoffwolken, die plötzlich heller wurden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "☁️"
+      }
+    },
+    {
+      "text": "Ihre Idee: Ein Stern oder ein Ausbruch hat eine solche Wolke kurz zum Leuchten gebracht, wie ein natürlicher Laser.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "💡",
+        "text": "Wolke leuchtet kurz"
+      }
+    },
+    {
+      "text": "Das wäre dann kein Funkspruch, sondern ein seltenes Naturschauspiel. Es ist eine Hypothese, bewiesen ist sie nicht.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "buero",
+        "objekt": "🌫️",
+        "text": "Natur statt"
+      }
+    },
+    {
+      "text": "Das SETI-Institut schreibt dazu, dass das Signal nie wieder beobachtet wurde und die These deshalb schwer zu prüfen ist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "🧪"
+      }
+    },
+    {
+      "text": "Man kann es auch so sagen: Es gibt nun eine natürliche Erklärung, aber keinen Beweis dafür.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📋",
+        "text": "Erklärung ohne Beweis"
+      }
+    },
+    {
+      "text": "Und was ist mit Außerirdischen? Die Forscher bleiben vorsichtig: Eine einzige, nie wiederholte Messung reicht nicht für eine solche Aussage.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "👽"
+      }
+    },
+    {
+      "text": "Interessant ist, dass das Signal genau das war, wonach die Forscher gesucht hatten: schmal, stark und scheinbar vom Himmel.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Gerade das macht es so reizvoll. Es passt zu den Erwartungen, und trotzdem fehlt der zweite Blick.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Seitdem hören Teleskope in aller Welt weiter, mit viel besseren Empfängern als Big Ear damals.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    },
+    {
+      "text": "Big Ear selbst gibt es nicht mehr. Das Gelände wurde später zum Golfplatz, und das Teleskop abgebaut.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "objekt": "⛳"
+      }
+    },
+    {
+      "text": "Was blieb, ist ein Stück Papier mit sechs Zeichen und einem roten Wort daneben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "buero",
+        "objekt": "📃",
+        "text": "Ein Stück Papier"
+      }
+    },
+    {
+      "text": "Vielleicht war es ein Zufall der Natur. Vielleicht war es etwas, das wir noch nicht verstehen. Beides bleibt möglich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🌌"
+      }
+    },
+    {
+      "text": "Und genau deshalb lohnt es sich, weiter zuzuhören, denn jede Messung kann die nächste Antwort sein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "👂",
+        "text": "Weiter zuhören"
+      }
+    },
+    {
+      "text": "Jetzt bist du dran: Was glaubst du, war das Wow!-Signal? Schreib es in die Kommentare.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "💬"
+      }
+    },
+    {
+      "text": "Und doch fehlt, was jede Messung braucht: ein zweiter, unabhängiger Blick, der das Ergebnis bestätigt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🔎",
+        "text": "Das Rätsel"
+      }
+    }
+  ]
+}
