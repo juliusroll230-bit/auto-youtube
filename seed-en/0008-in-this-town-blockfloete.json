@@ -1,0 +1,127 @@
+{
+  "slug": "en-in-this-town-blockfloete",
+  "quelle": "witz-block-stadt-blockfloete",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ffd45c"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, every kid plays soccer ⚽",
+  "description": "In this town, every kid plays soccer. Except me. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "recorder",
+    "soccer",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Which instrument would you practice for six hours?",
+  "thumb_text": [
+    "RECORDER | in the stadium",
+    "Everyone sings"
+  ],
+  "segments": [
+    {
+      "text": "In this town, every kid plays soccer after school. Except me!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "⚽"
+      }
+    },
+    {
+      "text": "Except me.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🙅",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "schockiert"
+        }
+      }
+    },
+    {
+      "text": "Me? I practice the recorder. *Six hours* a day.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎶"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "But then the music dies at the big game.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🔇"
+      }
+    },
+    {
+      "text": "Can anyone play a song?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "I play, and the whole *stadium* sings along.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🏟️"
+      }
+    },
+    {
+      "text": "But let's start at the beginning:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

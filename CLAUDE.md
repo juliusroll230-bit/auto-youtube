@@ -6,6 +6,43 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
+## Stadt-Woche: 07. bis 13.12.2026 nur „In dieser Stadt …“ (Julius' Entscheidung vom 06.12.2026)
+
+Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“
+**Gilt in dieser Woche vor der 5-Plätze-Tabelle weiter unten.** Ab 14.12. wieder der normale Mix.
+
+- **Tägliche Aufgabe 07. bis 13.12.:** alle 5 Skripte im Format „In dieser Stadt …“ (siehe Abschnitt dazu weiter unten: `"format": "stadt"`,
+  `"niche": "Witz"`, Blockwelt, „Ich?“, „Huss. Huss. Huss.“, Zwischen-Haken, Loop-Ende).
+  **Seit 06.12. abends (Julius: „wie hier die Storys, nicht so Erklär-Sachen, nur solches In-this-town-Zeug, nichts anderes diese Woche“):
+  kleine ausgedachte Geschichten, KEIN Fakt und keine Erklärung.** Aufbau wie das Original-Meme (alle feiern, nur ich trainiere):
+  1. „In dieser Stadt [macht jeder X]. Außer mir!“ 2. kurzer Angeber-Satz („Die anderen haben kein *Talent*.“) 3. „Ich? Ich [übertriebene
+  Hingabe an etwas Kleines].“ 4. „Huss. Huss. Huss.“ 5. „Aber dann …“ (plötzliches Ereignis) 6. Satz einer anderen Figur (`"sagt": "zweite"`)
+  oder Steigerung 7. lustige Wendung, die alles umdreht (vorletzter Satz) 8. Loop-Satz („Aber ich schwöre euch, früher war es so:“).
+  50 bis 65 Wörter, Beschreibung „Eine ausgedachte Geschichte aus der Blockwelt.“, keine `quellen` nötig, niemand wird ausgelacht oder verletzt.
+  Vorbilder `seed/0451` bis `0455` (Seilspringen, Schneemann, Schildkröte, Blockflöte, Kürbis). Ab und zu darf der Einstieg dramatisch sein
+  wie ein Spiel-Edit (Julius schickte ein Mobile-Legends-Edit „Immortality or death“): nur die Art „große Wahl“, nie Spielfiguren, Marken oder Tod.
+  **Variante „Regel-Welt“** (Julius schickte 06.12. ein Reel „In this world, your eye color decides your power“, ca. 9,8 Mio. Aufrufe):
+  „In dieser Stadt bestimmt [etwas Kleines] dein [Großes].“ (Mütze → Job, Lieblingsessen → Superkraft), die Ich-Figur hat die seltsame Ausnahme,
+  die am Ende alle rettet. Etwa 1 bis 2 von 5 am Tag so, nie Augenfarbe (das Thema des Vorbilds). Vorbilder `seed/0456`, `0457`.
+  Keine anderen Typen, kein Horror. Jedes Thema und jede Pointe nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
+  Themen breit streuen (Sport, Tiere, Garten, Schule, Musik, Essen, Wetter, Familie). Beim Hook-Check meldet die
+  Ladung „5 von 5 Regel/Countdown“: das ist diese Woche so gewollt, trotzdem den Satz nach „In dieser Stadt“ abwechseln
+  (niemand / jeder / alle / nur …). Vorbilder `seed/0437`, `seed/0451` bis `0455`.
+- **App** (`learn.STADT_WOCHE`, `learn.stadt_woche`, `learn.is_stadt`): In der Woche gehen fertige Stadt-Shorts im Vorrat zuerst raus
+  (`store.ready_items`), Stadt-Skripte werden zuerst gerendert (`store.planned_queue`), der Vorrat gilt erst als voll, wenn 6 Stadt-Shorts
+  bereitliegen (`store.ready_full`). Fehlt ein Stadt-Skript, läuft der normale Mix weiter (kein leerer Sendeplatz). Horror-Stadt-Skripte bleiben pausiert.
+- **Auch auf Englisch (Julius 06.12., Entscheidung „Beides“):** Hauptkanal bleibt deutsch, dieselben Witze laufen als „In this town …“
+  auf dem EN-Kanal (`seed-en/0005` bis `0009`, `"quelle"` = deutscher Stadt-Short). Tägliche Aufgabe in der Woche: zu jedem deutschen
+  Stadt-Skript höchstens 2 englische Fassungen am Tag nach `seed-en/` (Regeln aus „Englischer Kanal“ unten, Satz „In this town, nobody …“,
+  „Me?“, „Huss. Huss. Huss.“, „But then …“). `en.next_script` nimmt in der Woche Stadt-Skripte zuerst, `en.block_look` gibt Blockwelt
+  auch auf Englisch Comic-Look und Dopamin-Loop. Untertitel: Apostroph bleibt, „i“ wird „I“ (`main.js` capText).
+- **Comic-Stadt schöner (06.12. abends, Julius: „genau so schön, nicht so schlecht wie andere“):** bunte Häuser dicht an der Straße mit
+  Fenstern, Türen und Bäumchen, helle Straße mit Gehweg, halb so viele Laternen; Gruppen und Zwei-Figuren-Szenen immer von vorn und so weit
+  weg, dass alle ins Bild passen (drinnen als Schlange, Kamera nie durch die Wand); bei Tag kein Blick über die Schulter (Figur zeigte
+  sonst den Rücken); „nah“ etwas weiter weg, Kopf ganz im Bild.
+- **Auswertung ca. 14.12.:** Ø Aufrufe der Stadt-Woche gegen die Woche davor (gleiche 5 Plätze am Tag) und „Trend-Witz“ unter Video-Typ.
+  Liegt die Stadt-Woche klar vorn, Julius vorschlagen, mehr davon im Mix zu behalten. Test: `tests/stadt_woche_test.py`.
+
 ## Dopamin-Loop, lange Videos pausiert, Geschichten nach „Zwei Brote“ (seit 05.12.2026, Julius' Entscheidung)
 
 Julius 05.12.: „Mache unsere Shorts so süchtig machend wie es geht, wir brauchen einen Dopamin-Loop, pausiere die langen Videos

@@ -1,0 +1,124 @@
+{
+  "slug": "en-in-this-town-rosenkohl",
+  "quelle": "witz-block-stadt-rosenkohl",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#9be15d"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, your favorite food is your power 🥦",
+  "description": "In this town, your favorite food decides your superpower. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "sprouts",
+    "superpower",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "What power would your favorite food give you?",
+  "thumb_text": [
+    "SPROUTS | superpower",
+    "Everyone laughs"
+  ],
+  "segments": [
+    {
+      "text": "In this town, your favorite food decides your power. Except mine!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍕"
+      }
+    },
+    {
+      "text": "Pizza fans can *fly*. Pasta fans lift cars.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Me? I love Brussels sprouts. The only one.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "But then a giant *storm* rolls in.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌪️",
+        "text": "Storm"
+      }
+    },
+    {
+      "text": "Can't you do something cool?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "I talk to the trees, and they hold the town down.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌳"
+      }
+    },
+    {
+      "text": "And that's why I tell every kid:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

@@ -348,11 +348,28 @@ const B3 = (() => {
     if (KINO && !night && !NEON && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
     const houses = ort === 'strasse' || ort === 'stadt' || ort === 'dorf' || ort === 'nacht' || ort === 'spukhaus';
     if (ort === 'strasse' || ort === 'stadt' || ort === 'nacht') {
-      const road = box(7, .1, 200, '#26262c'); at(road, 0, .05, 0); scene.add(road);
+      const sunny = COMIC && !night;   // Comic-Stadt am Tag: hellere Straße mit Gehweg statt schwarzem Band (Stadt-Woche 12/2026)
+      const road = box(7, .1, 200, sunny ? '#5a6070' : '#26262c'); at(road, 0, .05, 0); scene.add(road);
+      if (sunny) [-1, 1].forEach(s => { const walk = box(3.2, .3, 200, '#d8d2c4'); at(walk, s * 5.1, .15, 0); scene.add(walk); const kerb = box(.3, .34, 200, '#f2eee4'); at(kerb, s * 3.55, .17, 0); scene.add(kerb); });
       for (let z = -90; z < 90; z += 6) { const stripe = box(.4, .12, 2.5, '#d9d2a6'); at(stripe, 0, .06, z); scene.add(stripe); }
-      for (let z = -60; z < 30; z += 14) [-1, 1].forEach(s => { const pole = box(.35, 9, .35, '#3a3c44'); at(pole, s * 5, 4.5, z); scene.add(pole); const arm = box(1.6, .3, .3, '#3a3c44'); at(arm, s * 4.3, 8.9, z); scene.add(arm); const head = box(.8, .3, .8, '#fff2c0', { emissive: '#ffe6a0', emissiveIntensity: night ? 2.2 : .2 }); at(head, s * 3.6, 8.7, z); scene.add(head); if (night && z > -40 && (z / 14 + s) % 2 === 0) { const l = new THREE.PointLight('#ffcf7a', 1.3, 18, 1.5); at(l, s * 3.6, 8, z); scene.add(l); } });
+      for (let z = -60; z < 30; z += (COMIC && !night ? 28 : 14)) [-1, 1].forEach(s => { const pole = box(.35, 9, .35, '#3a3c44'); at(pole, s * 5, 4.5, z); scene.add(pole); const arm = box(1.6, .3, .3, '#3a3c44'); at(arm, s * 4.3, 8.9, z); scene.add(arm); const head = box(.8, .3, .8, '#fff2c0', { emissive: '#ffe6a0', emissiveIntensity: night ? 2.2 : .2 }); at(head, s * 3.6, 8.7, z); scene.add(head); if (night && z > -40 && (z / 14 + s) % 2 === 0) { const l = new THREE.PointLight('#ffcf7a', 1.3, 18, 1.5); at(l, s * 3.6, 8, z); scene.add(l); } });
     }
-    if (houses) for (let z = -70; z < 20; z += 12) [-1, 1].forEach((s, k) => {
+    if (houses && COMIC && !night && ort !== 'spukhaus') {   // Comic-Stadt: bunte Häuser dicht an der Straße, Fenster mit Rahmen, Türen, Bäumchen
+      const COLS = ['#7ec8f2', '#ffd45c', '#ff9aa8', '#8fe0b0', '#ffb062', '#c7a6ff'], ROOFS = ['#e0533f', '#3f6fd8', '#2f9e5a', '#8a4fd0'];
+      const off = ort === 'dorf' ? 11 : 7.4;
+      for (let z = -78; z < 14; z += 9.5) [-1, 1].forEach(s => {
+        const w = 6 + rnd() * 2.5, h = 7 + rnd() * 6, col = COLS[Math.floor(rnd() * COLS.length)], cx = s * (off + w / 2);
+        const hs = box(w, h, 8.4, col); at(hs, cx, h / 2, z); scene.add(hs);
+        const roof = box(w + .9, 1.1, 9.2, ROOFS[Math.floor(rnd() * ROOFS.length)]); at(roof, cx, h + .55, z); scene.add(roof);
+        const front = s * off - s * .12;   // Fassade zur Straße
+        for (let fy = 3.2; fy < h - 1.5; fy += 3.1) for (const fz of [-2.2, 2.2]) {
+          const fr = box(.22, 1.9, 1.9, '#ffffff'); at(fr, front, fy, z + fz); scene.add(fr);
+          const gl = box(.26, 1.4, 1.4, '#3d7fd6', { emissive: '#1d4f9a', emissiveIntensity: .25 }); at(gl, front - s * .04, fy, z + fz); scene.add(gl);
+        }
+        const dr = box(.24, 2.6, 1.5, '#7a4a2a'); at(dr, front, 1.3, z); scene.add(dr);
+        if (rnd() > .45 && z < -4) { const tz = z + 4.75, tr = box(.6, 3, .6, '#7a4a2a'); at(tr, s * 5.6, 1.8, tz); scene.add(tr); const cr = box(2.4, 2.4, 2.4, '#4fbf5a'); at(cr, s * 5.6, 4.2, tz); scene.add(cr); }
+      });
+    } else if (houses) for (let z = -70; z < 20; z += 12) [-1, 1].forEach((s, k) => {
       const w = 7 + rnd() * 3, h = 6 + rnd() * 5, col = night ? ['#3b3446', '#2e3646', '#463a34'][Math.floor(rnd() * 3)] : ['#d9c3a0', '#c7d2e0', '#e0b8a0'][Math.floor(rnd() * 3)];
       const hs = box(w, h, 8, col); at(hs, s * (11 + w / 2), h / 2, z); scene.add(hs);
       const roof = box(w + .8, 1.2, 8.8, night ? '#2a1e22' : '#b3473a'); at(roof, s * (11 + w / 2), h + .6, z); scene.add(roof);
@@ -489,7 +506,7 @@ const B3 = (() => {
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
       if (dark) { const spot = new THREE.SpotLight('#fff1cc', 3.2, 34, .42, .55, 1.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); at(spot, 1.5, 3, .6); scene.add(spot); scene.add(spot.target); world.spot = spot; }
-      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; }
+      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; if (COMIC && !world.model) { world.figs[0].x = -1.7; world.figs[1].x = 2.5; world.midX = .4; world.groupW = 3.9; } }
       if (world.model) {   // Held vorn links neben dem Modell (näher an der Kamera), zweite Figur daneben, beide schauen zum Modell
         const b = world.model.wbb, f0 = world.figs[0]; f0.x = clamp(b.min.x - .6, -12, -3); f0.z = clamp(b.max.z - .5, 1.5, 8); f0.ry = .55;
         if (sc.zweite) { const z2 = sc.zweite; const o = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(o); world.figs.push({ obj: o, act: z2.aktion || 'zeigt', x: f0.x - 3, z: f0.z - 1.2, seed: 2, ry: .8 }); }
@@ -499,7 +516,7 @@ const B3 = (() => {
           if (other) { other.x = tk.x + 3.2; other.z = tk.z - 1.4; other.ry = -.45; }
         }
       }
-      if (typ === 'gruppe') { const n = clamp(sc.anzahl || 4, 3, 7); world.figs[0].x = 0; for (let k = 1; k < n; k++) { const b = blocky({ shirt: Object.values(SHIRTS)[k % 6], mood: sc.gefuehl || 'staunen', hair: ['#3b2a20', '#1b1b22', '#c9873b'][k % 3] }); scene.add(b); const side = k % 2 ? 1 : -1; world.figs.push({ obj: b, act, x: side * (Math.ceil(k / 2) * 2.8), z: -Math.ceil(k / 2) * 1.6, seed: k, ry: -side * .25 }); } }
+      if (typ === 'gruppe') { const n = clamp(sc.anzahl || 4, 3, 7); world.figs[0].x = 0; for (let k = 1; k < n; k++) { const b = blocky({ shirt: Object.values(SHIRTS)[k % 6], mood: sc.gefuehl || 'staunen', hair: ['#3b2a20', '#1b1b22', '#c9873b'][k % 3] }); scene.add(b); const side = k % 2 ? 1 : -1; const row = Math.ceil(k / 2), inQ = COMIC && world.indoor; world.figs.push({ obj: b, act, x: side * row * (inQ ? 1.5 : COMIC ? 2.3 : 2.8), z: -row * (inQ ? 2.4 : COMIC ? 2 : 1.6), seed: k, ry: -side * .25 }); } world.groupW = Math.max(...world.figs.map(f => Math.abs(f.x))) + 1.4; }
     }
     const mk = sc.monster || (typ === 'monster' ? 'schatten' : null);
     if (mk && ['zombie', 'geist', 'schatten'].includes(mk)) {
@@ -516,6 +533,9 @@ const B3 = (() => {
     const kinds = sc.rede ? ['vorne'] : world.model ? ['weit', 'nah', 'vorne'] : typ === 'monster' ? ['schulter', 'vorne'] : typ === 'horror' ? ['vorne', 'nah'] : typ === 'objekt' || typ === 'raetsel' ? ['weit'] : act === 'rennt' ? ['vorne'] : ['vorne', 'weit', 'nah', 'schulter'];
     if (world.model && scene.fog) { scene.fog.near = Math.max(scene.fog.near, 45); scene.fog.far = Math.max(scene.fog.far, 170); }
     world.camKind = sc.kamera || kinds[sc.i % kinds.length];
+    // Comic (Stadt-Woche 12/2026): bei Tag kein Blick über die Schulter (die Figur dreht sonst dem Zuschauer den Rücken zu), Gruppen von vorn
+    if (COMIC && !sc.kamera && !dark && !mk && typ !== 'horror' && world.camKind === 'schulter') world.camKind = act === 'rennt' ? 'vorne' : 'weit';
+    if (COMIC && !sc.kamera && (typ === 'gruppe' || (typ === 'zwei' && !sc.rede))) world.camKind = 'vorne';
     return world;
   }
 
@@ -530,14 +550,14 @@ const B3 = (() => {
       const o = f.obj; o.position.set(f.x, 0, f.z);
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
       // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
-      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
+      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
       o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });
     const talker = sc.rede ? world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || world.figs[0] : null;
     if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = Math.sin(lt * 13) * .07;   // nickt beim Sprechen
     const anchor = talker || world.figs[0];
-    const hx = anchor ? anchor.obj.position.x : 0, hz = anchor ? anchor.obj.position.z : 0;
+    const hx = world.midX != null && (!talker || COMIC) ? (talker ? world.midX + (talker.obj.position.x - world.midX) * .35 : world.midX) : anchor ? anchor.obj.position.x : 0, hz = anchor ? anchor.obj.position.z : 0;
     if (world.model) {   // Bewegung des Modells
       const md = world.model, mv = sc.bewegung || 'steht';
       const fx = Math.cos(md.ry), fz = -Math.sin(md.ry);   // Modell-Nase (+x) in der Welt
@@ -574,7 +594,7 @@ const B3 = (() => {
     const ck = world.camKind;
     let cp, lk;
     if (ck === 'schulter') { cp = [hx + 4.2, 7.6, hz + 15 - push * 3]; lk = [hx - 1.2, 3, hz - 10]; }
-    else if (ck === 'nah') { cp = [hx + 1, 4.6, hz + 7.5 - push * 1.5]; lk = [hx, 3.6, hz]; }
+    else if (ck === 'nah') { cp = [hx + (COMIC ? 0 : 1), 4.6, hz + (COMIC ? 9 : 7.5) - push * 1.5]; lk = [hx - (COMIC ? .5 : 0), 3.6, hz]; }
     else if (ck === 'weit') { cp = [hx - 6 + push * 2, 8.5, hz + 15 - push * 3]; lk = [hx, 2.5, hz - 4]; }
     else { cp = [hx + 2, 4.4, hz + 12.5 - push * 2.5]; lk = [hx, 2.9, hz - 2]; }
     const runs = world.act === 'rennt' && ck !== 'schulter';
@@ -601,7 +621,12 @@ const B3 = (() => {
       const a = (push - .5) * .1 * (sc.i % 2 ? 1 : -1), dx = cp[0] - lk[0], dz = cp[2] - lk[2];
       const low = ck === 'schulter' ? cp[1] - .8 : ck === 'weit' ? 4.6 : ck === 'nah' ? 3.4 : sc.rede ? 4.2 : 2.5;   // beim Sprechen auf Augenhöhe (Hand verdeckt sonst das Gesicht)
       cp = [lk[0] + dx * Math.cos(a) - dz * Math.sin(a), low, lk[2] + dx * Math.sin(a) + dz * Math.cos(a)];
-      if (ck !== 'schulter') lk[1] += ck === 'nah' ? .2 : .7;   // leicht von unten: Himmel und Berge stehen hinter den Köpfen
+      if (ck !== 'schulter') lk[1] += ck === 'nah' ? (COMIC ? .8 : .2) : .7;   // Comic nah: Kopf ganz im Bild   // leicht von unten: Himmel und Berge stehen hinter den Köpfen
+    }
+    if (world.groupW && !orbit) {   // Gruppe: so weit zurück, dass alle ins Hochformat passen (bei der engsten Brennweite)
+      const need = world.groupW / (Math.tan(23 * Math.PI / 180) * camera.aspect), dx = cp[0] - lk[0], dy = cp[1] - lk[1], dz = cp[2] - lk[2], dist = Math.hypot(dx, dz);
+      if (dist < need) { const f = need / dist; cp = [lk[0] + dx * f, cp[1] + .5, lk[2] + dz * f]; }
+      if (world.indoor) cp[2] = Math.min(cp[2], 15.5);   // drinnen nie durch die Wand nach draußen
     }
     if (KINO) {
       if (sc.i === 0 && !sc.rede) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter

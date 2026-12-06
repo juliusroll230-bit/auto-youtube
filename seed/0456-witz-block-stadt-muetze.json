@@ -1,0 +1,125 @@
+{
+  "slug": "witz-block-stadt-muetze",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ff7a59"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt bestimmt deine Mütze deinen Job 🧢",
+  "description": "In dieser Stadt bestimmt die Farbe deiner Mütze deinen Job. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "mütze",
+    "job",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welche Mützenfarbe hättest du gern?",
+  "thumb_text": [
+    "Karierte Mütze | kein Job?",
+    "Ich kann alles"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt bestimmt deine Mütze deinen Job. Nur bei mir nicht!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🧢"
+      }
+    },
+    {
+      "text": "Rot wird Feuerwehr. Blau wird *Polizei*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Meine Mütze ist kariert. Also trainiere ich *alles*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🏋️"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Aber dann passiert alles auf einmal: Kuchen brennt, Hund weg, Reifen platt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🚨"
+      }
+    },
+    {
+      "text": "Kann hier irgendwer alles?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Seitdem trägt die ganze Stadt *karierte* Mützen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎉"
+      }
+    },
+    {
+      "text": "Aber am Anfang hieß es nur:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}
