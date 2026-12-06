@@ -594,7 +594,7 @@ const B3 = (() => {
     const ck = world.camKind;
     let cp, lk;
     if (ck === 'schulter') { cp = [hx + 4.2, 7.6, hz + 15 - push * 3]; lk = [hx - 1.2, 3, hz - 10]; }
-    else if (ck === 'nah') { cp = [hx + 1, 4.6, hz + (COMIC ? 9 : 7.5) - push * 1.5]; lk = [hx, 3.6, hz]; }
+    else if (ck === 'nah') { cp = [hx + (COMIC ? 0 : 1), 4.6, hz + (COMIC ? 9 : 7.5) - push * 1.5]; lk = [hx - (COMIC ? .5 : 0), 3.6, hz]; }
     else if (ck === 'weit') { cp = [hx - 6 + push * 2, 8.5, hz + 15 - push * 3]; lk = [hx, 2.5, hz - 4]; }
     else { cp = [hx + 2, 4.4, hz + 12.5 - push * 2.5]; lk = [hx, 2.9, hz - 2]; }
     const runs = world.act === 'rennt' && ck !== 'schulter';
