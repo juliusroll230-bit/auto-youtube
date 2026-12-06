@@ -633,6 +633,39 @@ Jedes neue Skript in `seed/` (vor allem das lange Video) bekommt dafür das Feld
 
 Fehlt das Feld, baut die App den Text aus dem Titel (Thema + Neugier-Zeile je Video-Typ).
 
+## Quiet Corner neu: „Doku zum Einschlafen“ auf Deutsch (seit 30.11.2026, Julius: „komplett umbauen“)
+
+**Gilt vor den älteren Quiet-Corner-Abschnitten weiter unten.** Auf Quiet Corner kam kaum etwas an: reine Klang-Videos
+treten gegen tausende fast gleiche Kanäle an, und weil der Kanal nicht per Telefon bestätigt ist (nur 15 Minuten erlaubt),
+lehnte YouTube die 1-Stunden-Geschichten ab. Neu gibt es nur noch **ein Format: eine ruhig erzählte Wissens-Doku auf Deutsch**
+(`doku.py`, `relax_mode` „doku“, Standard), 1 am Tag ab 18 Uhr, Stimme Thorsten, darunter leise die Szene, nach dem letzten
+Kapitel läuft der Klang bis zur vollen Stunde weiter, dazu ein Teaser-Short mit Stimme. Ohne bestätigten Kanal baut die App
+**gar nichts** (Hinweis im Reiter Quiet Corner, Push), damit keine abgelehnten Videos entstehen. Die englischen
+Einschlaf-Geschichten (`sleep/`) und Sleep History (`sleep-history/`) sind **pausiert**: dafür keine neuen Skripte mehr schreiben.
+Alter Modus bleibt im Code (`relax_mode` „alt“ über `/api/relax/settings`).
+
+Für die tägliche Skript-Aufgabe: **1 Doku pro Tag** nach `doku/NNNN-kurzer-name.json` (nächste freie Nummer).
+Solange in der Projekt-Memory nicht steht, dass Quiet Corner auf youtube.com/verify bestätigt ist, höchstens 5 Skripte in `doku/` insgesamt
+(sonst stauen sie sich). Felder (Prüfung `doku.validate`, Test `tests/doku_test.py`):
+
+- `id` (= Dateiname ohne .json), `title`: **Frage auf Deutsch**, höchstens ca. 60 Zeichen, ohne „zum Einschlafen“ (hängt die App an:
+  „… | Doku zum Einschlafen 🌙“), kein Gedankenstrich. Muster der großen deutschen Kanäle: „Wie überlebten Wikinger den Winter?“,
+  „Wie lebten Menschen im Mittelalter wirklich?“, „Warum können wir den Ozean nicht erforschen?“. Gewinner-Muster von
+  60 Sekunden Wissen nutzen: „Was passiert in deinem Körper, wenn …?“, Du-Perspektive.
+- `topic` (1 bis 2 Wörter), `thumb` (höchstens 3 Wörter, nicht der Titel), `scene` (regenzimmer, kamin, cafe, bibliothek, lagerfeuer),
+  `about` (ein Satz), `teaser` (8 bis 30 Wörter, die Stimme liest ihn im Short), `tags` (optional, 3 bis 6), `sources` (mind. 2, echte
+  Quellen aus der Web-Suche), `chapters`: mind. 3 (besser 6 bis 10) mit `title`, `icon` (1 Emoji), `text` (300 bis 900 Wörter).
+- Insgesamt mindestens 2.500 Wörter, besser 4.000 bis 8.000 (ca. 40 bis 75 Minuten Stimme). Erstes Kapitel: kurzes Willkommen und
+  2 Atemsätze, letztes endet mit „Gute Nacht.“
+- Ton: ruhig, langsam, Du-Perspektive, kurze klare Sätze, **Zahlen als Wörter** („neunzig Minuten“, „zweitausenddreizehn“), keine
+  Gedankenstriche, keine Spannungsspitzen, nichts Brutales, Kriege und Unglücke nur kurz und ruhig. Sagen als Sagen kennzeichnen.
+- Fakten mit **zwei unabhängigen Quellen** prüfen, nichts erfinden, keine Gesundheits-, Geld- oder Rechtsratschläge.
+- Themen abwechseln (Geschichte, Körper und Schlaf, Natur und Meer, Weltall, Alltag früher), jedes Thema nur einmal, vorher `doku/` ansehen.
+  Themenideen: Wie überlebten Menschen im Mittelalter den Winter? Was passiert in deinem Körper, wenn du frierst? Wie lebten die Römer
+  in Germanien? Warum ist das Meer salzig? Wie entstehen Wolken? Wie lebte man in einer Burg? Was passiert, wenn du träumst?
+  Wie bauten die Ägypter die Pyramiden? Wie entsteht ein Gewitter? Wie sah ein Tag im alten Pompeji aus?
+- Nach ca. 3 Wochen mit Julius Aufrufe, Wiedergabezeit und Abos ansehen.
+
 ## Quiet Corner: Einschlaf-Geschichten (seit 24.11.2026, Julius' Entscheidung)
 
 Nach der Nischen-Recherche (Einschlaf-Geschichten: wenig Konkurrenz, 5 bis 12 $ pro 1.000 Aufrufe, ruhiges Hören über lange Zeit)
@@ -640,7 +673,7 @@ liest Quiet Corner jetzt eine **ausgedachte englische Geschichte** vor (`sleepst
 Julius hat sie am 24.11. aus 4 Hörproben gewählt). Darunter läuft leise die Szene, danach weiter bis zur vollen Stunde.
 Gibt es keine neue Geschichte, läuft wie bisher nur die Szene (`relax_stories` in der Config, Standard an).
 
-- Für die tägliche Aufgabe: **eine neue Geschichte pro Tag** als `sleep/NNNN-kurzer-name.json` (nächste freie Nummer), Felder
+- **Pausiert seit 30.11.2026** (ersetzt durch „Doku zum Einschlafen“, siehe oben). Früher: **eine neue Geschichte pro Tag** als `sleep/NNNN-kurzer-name.json` (nächste freie Nummer), Felder
   `id` (= Dateiname ohne .json), `title` (Englisch, 2 bis 6 Wörter), `thumb` (höchstens 3 Wörter), `scene` (eine aus `entspannung.SCENES`:
   regenzimmer, kamin, cafe, bibliothek, lagerfeuer), `about` (ein Satz, „An invented story about …. Not a true story.“), `text`.
 - Text: Englisch, 2.500 bis 4.000 Wörter (ca. 25 bis 40 Minuten Sprache), Absätze mit Leerzeile, ruhig und gleichmäßig.
@@ -789,7 +822,7 @@ Fakten mit **zwei unabhängigen Quellen** prüfen (Web-Suche), Quellen ins Skrip
 
 ### Teil 1: Quiet Corner „Sleep History“ (`sleephistory.py`)
 
-- Für die tägliche Aufgabe: **2 Mal pro Woche** (Montag und Donnerstag) ein Skript nach `sleep-history/NNNN-kurzer-name.json`
+- **Pausiert seit 30.11.2026** (ersetzt durch „Doku zum Einschlafen“, siehe oben). Früher: **2 Mal pro Woche** (Montag und Donnerstag) ein Skript nach `sleep-history/NNNN-kurzer-name.json`
   (nächste freie Nummer). Nur solange höchstens 3 Skripte noch nicht gesendet sind (stehen nicht in `relax_uploads` mit `history`), sonst auslassen.
 - Felder: `id` (= Dateiname ohne .json), `title` (**„The Entire Story of <Topic>“**, die App hängt „to Fall Asleep To 🌙 | N Hours“ an),
   `topic`, `thumb` (höchstens 3 Wörter), `scene` (eine aus `entspannung.SCENES`: regenzimmer, kamin, cafe, bibliothek, lagerfeuer),

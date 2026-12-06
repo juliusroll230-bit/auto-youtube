@@ -6740,8 +6740,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var now = h("button", { cls: "btn sm", type: "button", text: "Jetzt bauen und hochladen" });
     now.addEventListener("click", function () { api("api/relax/now").then(function () { toast("Wird gebaut, dauert ca. 10 bis 20 Minuten"); soon(); }, function (e) { toast(e.message); }); });
     [pd, sh, on, now].forEach(function (e) { e.disabled = !live || !Q.connected; });
+    if (Q.mode === "doku") pd.hidden = true;   // Doku zum Einschlafen: immer 1 am Tag
     // Länge und Uhrzeit regelt die App selbst (Lernmodus): hier nur anzeigen, ändern unter Kanäle > Erweitert
-    n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Länge " + (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "wählt der Lernmodus") + " · letztes Video ab " + Q.hour + " Uhr" }));
+    if (Q.mode === "doku") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Doku zum Einschlafen auf Deutsch, ca. 1 Stunde · " + (Q.doku_open ? Q.doku_open + " Doku" + (Q.doku_open === 1 ? "" : "s") + " bereit" : "wartet auf die nächste Doku") }));
+    else n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Länge " + (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "wählt der Lernmodus") + " · letztes Video ab " + Q.hour + " Uhr" }));
     n.appendChild(uiFold("qc-set", "Einstellungen", [h("div", { cls: "qc-set" }, [pd, sh, on, now]), h("p", { cls: "label" }, [h("span", { text: "Länge und Uhrzeit: " }), h("a", { href: "#kanal/erweitert", text: "Kanäle > Erweitert" })])], (Q.per_day || 1) + " am Tag · " + (Q.on ? "an" : "pausiert")));
 
     var pl = clear($("qcPlan"));

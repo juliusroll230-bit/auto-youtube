@@ -52,7 +52,7 @@ assert sh.gap_days(ups(100, 2000, 300), today) == sh.SLOW_GAP, "klarer Verlierer
 assert sh.gap_days(ups(500, 520, 480), today) == sh.GAP_DAYS, "knapp: bleibt bei 3 Tagen"
 assert sh.gap_days(ups(2000, 200, 200)[:6], today) == sh.GAP_DAYS, "unter 4 Videos je Seite: nichts ändern"
 rows = entspannung.learn_rows(ups(2000, 200, 200), today)["inhalt"]
-assert [r["key"] for r in rows] == ["History", "Geschichte", "Szene"] and rows[0]["n"] == 5, rows
+assert [r["key"] for r in rows] == ["Doku", "History", "Geschichte", "Szene"] and rows[1]["n"] == 5, rows
 
 # 3. Sprechspur: Kapitel beginnen auf vollen Minuten (Stimme vorgetäuscht)
 spoken = []

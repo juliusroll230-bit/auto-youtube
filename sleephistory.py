@@ -37,6 +37,8 @@ NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
        "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
 DISCLOSURE = ("Narrated with a synthetic voice. Every picture and sound was made by Quiet Corner. "
               "Facts were checked with two sources; legends and myths are told as legends, not as history.")
+NUM_DE = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf",
+          "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn", "zwanzig"]
 FONT_SERIF = os.path.join(HERE, "fonts", "DMSerifDisplay-Regular.ttf")
 FONT_SEMI = os.path.join(HERE, "fonts", "InterDisplay-SemiBold.otf")
 FONT_EMOJI = os.path.join(HERE, "fonts", "NotoColorEmoji.ttf")
@@ -127,9 +129,10 @@ def due(uploads, today=None):
 
 # --- Ton: Kapitel einzeln sprechen, jedes Kapitel beginnt auf einer vollen Minute --------------
 
-def _spoken_title(i, c):
-    n = NUM[i + 1] if i + 1 < len(NUM) else str(i + 1)
-    return f"Chapter {n}. {c['title'].rstrip('.')}."
+def _spoken_title(i, c, lang="en"):
+    nums = NUM_DE if lang == "de" else NUM
+    n = nums[i + 1] if i + 1 < len(nums) else str(i + 1)
+    return f"{'Kapitel' if lang == 'de' else 'Chapter'} {n}. {c['title'].rstrip('.?!')}."
 
 
 def _silence(path, seconds, rate):
@@ -145,16 +148,17 @@ def _len(path):
         return w.getnframes() / w.getframerate()
 
 
-def narrate(h, out_wav, workdir, rate=24000, narrate_fn=None):
+def narrate(h, out_wav, workdir, rate=24000, narrate_fn=None, lang="en"):
     """Sprechspur (wav) für alle Kapitel. Gibt [(start_minute, titel, minuten)] und die Länge in Minuten zurück.
 
     Kapitel k beginnt bei start_minute*60 s, die Stimme 6 s später, danach Stille bis zur nächsten vollen Minute."""
     import sleepstory
-    narrate_fn = narrate_fn or sleepstory.narrate
+    if narrate_fn is None:
+        narrate_fn = lambda text, wav, r: sleepstory.narrate(text, wav, r, lang=lang)   # noqa: E731
     parts, chapters, minute = [], [], 0
     for i, c in enumerate(h["chapters"]):
         speech = os.path.join(workdir, f"ch{i:02d}.wav")
-        narrate_fn(_spoken_title(i, c) + "\n\n" + c["text"], speech, rate)
+        narrate_fn(_spoken_title(i, c, lang) + "\n\n" + c["text"], speech, rate)
         secs = _len(speech)
         mins = max(1, math.ceil((VOICE_IN + secs + CHAPTER_GAP) / 60))
         lead, tail = os.path.join(workdir, f"ch{i:02d}-a.wav"), os.path.join(workdir, f"ch{i:02d}-b.wav")
@@ -179,7 +183,7 @@ def total_minutes(story_minutes):
 
 # --- Bild: Kapitel-Karten über der Szene ------------------------------------------------------
 
-def card_png(out, size, index, count, title, icon):
+def card_png(out, size, index, count, title, icon, lang="en"):
     """Durchsichtige Karte in Videogröße: Glas-Fläche unten links, Illustration (Emoji-Zeichnung), Kapitel und Titel."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     w, h = size
@@ -210,7 +214,8 @@ def card_png(out, size, index, count, title, icon):
     except (OSError, ValueError):
         pass
     tx = x0 + int(206 * s)
-    d.text((tx, y0 + int(46 * s)), f"CHAPTER {index + 1} OF {count}", font=fs, fill=(232, 199, 140, 235))
+    label = f"KAPITEL {index + 1} VON {count}" if lang == "de" else f"CHAPTER {index + 1} OF {count}"
+    d.text((tx, y0 + int(46 * s)), label, font=fs, fill=(232, 199, 140, 235))
     d.text((tx, y0 + int(84 * s)), title, font=ft, fill=(250, 244, 234, 250))
     img.save(out)
     return out
@@ -230,7 +235,7 @@ def _probe_video(path):
     return (int(st["width"]), int(st["height"])), float(j["format"]["duration"]), int(num) / int(den)
 
 
-def chapter_video(loop_mp4, h, chapters, minutes, out_mp4, workdir):
+def chapter_video(loop_mp4, h, chapters, minutes, out_mp4, workdir, lang="en"):
     """Ganzes Bild (ohne Ton): je Kapitel Szene + Karte (die erste Minute blendet die Karte langsam ein), danach nur die Szene.
     Gebaut aus fertigen Stücken in Schleifenlänge, die nur noch hintereinander kopiert werden."""
     size, loop_s, fps = _probe_video(loop_mp4)
@@ -239,7 +244,7 @@ def chapter_video(loop_mp4, h, chapters, minutes, out_mp4, workdir):
     plain = os.path.join(workdir, "plain.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", loop_mp4, "-frames:v", str(frames)] + ENC + [plain], check=True)
     for i, (start, title, mins) in enumerate(chapters):
-        png = card_png(os.path.join(workdir, f"card{i:02d}.png"), size, i, len(chapters), title, h["chapters"][i]["icon"])
+        png = card_png(os.path.join(workdir, f"card{i:02d}.png"), size, i, len(chapters), title, h["chapters"][i]["icon"], lang)
         first, rest = os.path.join(workdir, f"c{i:02d}a.mp4"), os.path.join(workdir, f"c{i:02d}b.mp4")
         fade = min(4.0, loop_s / 3)
         # genau so viele Bilder wie die Schleife (overlay mit shortest/fps verliert sonst das letzte Bild, das summiert sich)
@@ -295,14 +300,14 @@ def meta(h, idea, minutes, chapters):
     return {"title": title, "description": "\n".join(lines), "tags": tags, "thumb_text": h.get("thumb")}
 
 
-def build_into(h, idea, loop_mp4, loop_wav, tmp, out_mp4, rate, narrate_fn=None):
+def build_into(h, idea, loop_mp4, loop_wav, tmp, out_mp4, rate, narrate_fn=None, lang="en"):
     """Für entspannung.build: Sprechspur + Kapitel-Bild + Mischung. Gibt (minuten, kapitel) zurück."""
     import sleepstory
     narr = os.path.join(tmp, "history.wav")
-    chapters, story_min = narrate(h, narr, tmp, narrate_fn=narrate_fn)
+    chapters, story_min = narrate(h, narr, tmp, narrate_fn=narrate_fn, lang=lang)
     minutes = total_minutes(story_min)
     full = os.path.join(tmp, "history-video.mp4")
-    chapter_video(loop_mp4, h, chapters, minutes, full, tmp)
+    chapter_video(loop_mp4, h, chapters, minutes, full, tmp, lang)
     sleepstory.mux(full, loop_wav, narr, minutes, out_mp4, rate, lead=0)
     for f in glob.glob(os.path.join(tmp, "c[0-9][0-9]*.mp4")):
         os.remove(f)
