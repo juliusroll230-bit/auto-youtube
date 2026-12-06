@@ -67,8 +67,8 @@
   {
    "value": "Sonstiges",
    "videos": 6,
-   "median": 760,
-   "faktor": 0.97
+   "median": 764,
+   "faktor": 0.98
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -138,14 +138,14 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 52,
+   "videos": 53,
    "median": 856,
    "faktor": 1.09
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 11,
-   "median": 720,
+   "videos": 10,
+   "median": 722,
    "faktor": 0.92
   }
  ],
@@ -244,6 +244,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-06T21:34:51+00:00",
+ "updated_at": "2026-12-06T22:00:24+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
