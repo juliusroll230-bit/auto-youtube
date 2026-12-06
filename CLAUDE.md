@@ -76,6 +76,9 @@ die anderen Stile bleiben im Code (zum Ausprobieren `"kino": "neon"` usw.). Kein
   (`inkLines`, Rückseiten-Hülle plus Kanten, weit entfernte Dinge dicker, Grashalme, Lichtkegel, Glas und Himmel ohne),
   klarer blauer Comic-Himmel mit Block-Wolken, ruhiger Boden, keine Tiefenunschärfe, kein Sonnenglanz, kaum Vignette, kein Filmkorn.
 - Neue Ideen für den Comic-Look an Standbildern prüfen (Draußen und drinnen), nie ganze Lichtkegel oder Glas mit Kontur.
+- **Feinschliff 05.12. spät (Julius: „und jetzt noch die 200 Runden verbessern“, ehrlich ca. 18 Standbild-Runden):** flache Comic-Hügel in klaren
+  Farben mit schwarzer Kammlinie statt Dunst-Bergen, Haufenwolken aus Blöcken, satteres Gras (helles Licht, kein Dunstband), kein Bloom und
+  keine Staubpunkte, hinter Gegenständen ein gelber Strahlenkranz mit Kreis statt weichem Leuchten, leichte Rasterpunkte oben am Himmel.
 
 ## Stil-Test: 6 Video-Stile gegeneinander (seit 06.12.2026, Julius' Wunsch; am 05.12. abends durch „nur Comic“ ersetzt)
 
