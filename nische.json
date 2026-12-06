@@ -67,8 +67,8 @@
   {
    "value": "Sonstiges",
    "videos": 6,
-   "median": 725,
-   "faktor": 0.93
+   "median": 760,
+   "faktor": 0.97
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -145,8 +145,8 @@
   {
    "value": "gut (6,5 bis 7,9)",
    "videos": 11,
-   "median": 668,
-   "faktor": 0.85
+   "median": 720,
+   "faktor": 0.92
   }
  ],
  "gewinner": [
@@ -244,6 +244,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-06T17:56:31+00:00",
+ "updated_at": "2026-12-06T21:34:51+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
