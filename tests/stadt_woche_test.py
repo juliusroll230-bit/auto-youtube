@@ -47,5 +47,16 @@ assert store.ready_full()
 
 store.now = lambda: dt.datetime(2026, 12, 14, 10)   # nach der Woche: normale Reihenfolge
 assert [i["file"] for i in store.ready_items()][0] == "0001-erklaer.json"
+# Englischer Kanal: in der Woche die „In this town“-Skripte zuerst, Blockwelt im Comic-Look mit Dopamin-Loop
+import en  # noqa: E402
+store.now = lambda: dt.datetime(2026, 12, 8, 10, tzinfo=real_now().tzinfo)
+empty = {"uploads": [], "done": [], "ready": None, "failed": []}
+name, spec = en.next_script(empty)
+assert learn.is_stadt(spec) and spec["welt"] == "block", name
+look = en.choose_look(spec, empty)
+assert look["kino"] == learn.STIL_FEST and look["stimme"] == "english", look
+assert "kino" not in en.choose_look({"welt": "flach"}, empty)
+store.now = lambda: dt.datetime(2026, 12, 20, 10, tzinfo=real_now().tzinfo)
+assert not learn.is_stadt(en.next_script(empty)[1])   # danach wieder der Reihe nach
 store.now = real_now
 print("stadt woche ok")

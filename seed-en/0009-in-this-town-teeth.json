@@ -1,0 +1,121 @@
+{
+  "slug": "en-in-this-town-teeth",
+  "quelle": "witz-block-stadt-zaehneputzen",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, nobody brushes for long 🪥",
+  "description": "A trend joke in the block world: in this town nobody brushes their teeth for more than ten seconds, except me. And how long dentists recommend.\n\n#husshusshuss #inthistown #teeth #dentist #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "teeth",
+    "brushing",
+    "facts",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "How long do you really brush your teeth?",
+  "thumb_text": [
+    "TEETH | 2 minutes",
+    "4 seconds per tooth"
+  ],
+  "segments": [
+    {
+      "text": "In this town, nobody brushes their teeth for more than ten seconds.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "schlurft",
+        "objekt": "🪥"
+      }
+    },
+    {
+      "text": "Me? I brush like a *pro athlete*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🏅"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "But then my sister knocks on the bathroom door.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "She yells: You've been in there forever!",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zittert",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I say: I'm done at two minutes, not before.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⏱️",
+        "text": "2 minutes"
+      }
+    },
+    {
+      "text": "Dentists recommend *2 minutes*. That's about 4 seconds per tooth.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🦷",
+        "text": "4 seconds per tooth"
+      }
+    },
+    {
+      "text": "So every night I say:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.ada.org/resources/ada-library/oral-health-topics/home-care",
+    "https://www.cdc.gov/oralhealth/"
+  ]
+}

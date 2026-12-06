@@ -1,0 +1,123 @@
+{
+  "slug": "en-in-this-town-handwashing",
+  "quelle": "witz-block-stadt-haende-waschen",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, nobody washes their hands 🧼",
+  "description": "A trend joke in the block world: in this town nobody washes their hands for more than two seconds, except me. And how long experts actually recommend.\n\n#husshusshuss #inthistown #handwashing #health #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "hand washing",
+    "health",
+    "facts",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "lila"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Be honest: how long do you wash your hands?",
+  "thumb_text": [
+    "HANDS | 20 seconds",
+    "I sing while washing"
+  ],
+  "segments": [
+    {
+      "text": "In this town, nobody washes their hands for more than two seconds.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "rennt",
+        "objekt": "💨"
+      }
+    },
+    {
+      "text": "Me? I wash with total *dedication*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🧼"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "But then there's a line behind me all the way to the door.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 6,
+        "gefuehl": "wut",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Someone yells: Are you done yet?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "I happily sing Happy Birthday twice, then I'm done.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎶",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "That's what experts recommend: at least *20 seconds*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "20 seconds"
+      }
+    },
+    {
+      "text": "And that's exactly why I tell everyone:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.cdc.gov/clean-hands/about/index.html",
+    "https://www.cdc.gov/clean-hands/data-research/facts-stats/index.html"
+  ]
+}

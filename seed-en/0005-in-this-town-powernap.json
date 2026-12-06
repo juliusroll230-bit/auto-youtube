@@ -1,0 +1,122 @@
+{
+  "slug": "en-in-this-town-powernap",
+  "quelle": "witz-block-stadt-powernap",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, nobody naps 😴",
+  "description": "A trend joke in the block world: in this town nobody naps, except me. And what a NASA study found about short naps.\n\n#husshusshuss #inthistown #sleep #science #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "nap",
+    "sleep",
+    "science",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "How long is your perfect nap?",
+  "thumb_text": [
+    "NAP | 26 minutes",
+    "I nap for science"
+  ],
+  "segments": [
+    {
+      "text": "In this town, nobody naps. Not even for a minute.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "rennt",
+        "objekt": "☕"
+      }
+    },
+    {
+      "text": "Me? I train for the *perfect* power nap.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "😴"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "But then my boss asks why I'm snoring at my desk.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "buero",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "I tell him: This is science.",
+      "szene": {
+        "typ": "figur",
+        "ort": "buero",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🧪",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "In a *NASA* study, pilots napped 26 minutes in the cockpit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "✈️",
+        "text": "26 minutes"
+      }
+    },
+    {
+      "text": "Afterwards they did 34 percent *better* on tests.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "📈",
+        "text": "34% better"
+      }
+    },
+    {
+      "text": "And that's exactly why I tell everyone:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quellen": [
+    "https://www.sleepfoundation.org/sleep-hygiene/nasa-nap",
+    "https://airguide.info/nasa-pilot-nap-study-26-minute-rest-boosted-alertness-by-54/"
+  ]
+}

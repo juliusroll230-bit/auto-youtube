@@ -247,7 +247,7 @@ TENSION = re.compile(
     r"\?|!|\b(?:plötzlich|niemand\w*|nie|nichts|kein\w*|weg|verschw\w+|spurlos|allein\w*|tot\w*|tödlich\w*|stirbt|sterben"
     r"|verboten\w*|geheim\w*|rätsel\w*|seltsam\w*|unmöglich\w*|leer\w*|starr\w*|schreit|brennt|explod\w+|reißt|stürzt"
     r"|fällt|fällst|knapp|riesig\w*|ohne|nicht\s+mehr|warum|wieso|was\s+passiert|niemals|zurück|doch|aber|still|bewegt|öffnet|klopft|kichert"
-    r"|flüstert|läutet|brummt|schwebt)\b", re.I)
+    r"|flüstert|läutet|brummt|schwebt|nobody|no\s+one|never|nothing|suddenly|but|why)\b", re.I)
 STILL = {"", "steht", "sitzt", "liegt", "schlaeft", "schläft"}
 NUMBER_WORDS = re.compile(r"\d|\b(?:hundert|tausend|million\w*|milliard\w*)\b", re.I)
 

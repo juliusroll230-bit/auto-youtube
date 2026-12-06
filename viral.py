@@ -77,7 +77,7 @@ WEAK_START = re.compile(r"^\s*(es\s+(gibt|ist|war)|das\s+ist|hier\b|so\b|also\b|
 PULL = re.compile(r"\d|\?|\b(du|dich|dir|dein\w*|ihr|euch|ich|mein\w*|nie\w*|niemand\w*|kein\w*|nicht|rate|pov|falsch|plötzlich|mitten|warum|wieso"
                   r"|was|wie|wer|wo|wozu|jeden|jede|jedes|nachts|heimlich|verboten\w*|tot\w*|tief\w*|leer\w*|allein\w*"
                   r"|geh|zähl|bleib|öffne|schau|hör|stopp|vorsicht|achtung|teste|zwei|drei|vier|fünf|sechs|sieben|acht"
-                  r"|neun|zehn|elf|zwölf|hundert\w*|tausend\w*)\b", re.I)
+                  r"|neun|zehn|elf|zwölf|hundert\w*|tausend\w*|you|your|me|my|nobody|never|why|what|how)\b", re.I)
 
 
 def first_three(spec):
