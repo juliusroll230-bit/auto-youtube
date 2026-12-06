@@ -12,9 +12,17 @@ Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Vi
 **Gilt in dieser Woche vor der 5-Plätze-Tabelle weiter unten.** Ab 14.12. wieder der normale Mix.
 
 - **Tägliche Aufgabe 07. bis 13.12.:** alle 5 Skripte im Format „In dieser Stadt …“ (siehe Abschnitt dazu weiter unten: `"format": "stadt"`,
-  `"niche": "Witz"`, Blockwelt, „Ich?“, „Huss. Huss. Huss.“, Zwischen-Haken, geprüfter Fakt im vorletzten Satz, Loop-Ende).
-  Keine anderen Typen, keine Geschichten, kein Horror. Jedes Thema und jede Pointe nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
-  Themen breit streuen (Körper, Alltag, Technik, Tiere, Natur, Essen, Schule), Zahlen mit zwei Quellen. Beim Hook-Check meldet die
+  `"niche": "Witz"`, Blockwelt, „Ich?“, „Huss. Huss. Huss.“, Zwischen-Haken, Loop-Ende).
+  **Seit 06.12. abends (Julius: „wie hier die Storys, nicht so Erklär-Sachen, nur solches In-this-town-Zeug, nichts anderes diese Woche“):
+  kleine ausgedachte Geschichten, KEIN Fakt und keine Erklärung.** Aufbau wie das Original-Meme (alle feiern, nur ich trainiere):
+  1. „In dieser Stadt [macht jeder X]. Außer mir!“ 2. kurzer Angeber-Satz („Die anderen haben kein *Talent*.“) 3. „Ich? Ich [übertriebene
+  Hingabe an etwas Kleines].“ 4. „Huss. Huss. Huss.“ 5. „Aber dann …“ (plötzliches Ereignis) 6. Satz einer anderen Figur (`"sagt": "zweite"`)
+  oder Steigerung 7. lustige Wendung, die alles umdreht (vorletzter Satz) 8. Loop-Satz („Aber ich schwöre euch, früher war es so:“).
+  50 bis 65 Wörter, Beschreibung „Eine ausgedachte Geschichte aus der Blockwelt.“, keine `quellen` nötig, niemand wird ausgelacht oder verletzt.
+  Vorbilder `seed/0451` bis `0455` (Seilspringen, Schneemann, Schildkröte, Blockflöte, Kürbis). Ab und zu darf der Einstieg dramatisch sein
+  wie ein Spiel-Edit (Julius schickte ein Mobile-Legends-Edit „Immortality or death“): nur die Art „große Wahl“, nie Spielfiguren, Marken oder Tod.
+  Keine anderen Typen, kein Horror. Jedes Thema und jede Pointe nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
+  Themen breit streuen (Sport, Tiere, Garten, Schule, Musik, Essen, Wetter, Familie). Beim Hook-Check meldet die
   Ladung „5 von 5 Regel/Countdown“: das ist diese Woche so gewollt, trotzdem den Satz nach „In dieser Stadt“ abwechseln
   (niemand / jeder / alle / nur …). Vorbilder `seed/0437`, `seed/0451` bis `0455`.
 - **App** (`learn.STADT_WOCHE`, `learn.stadt_woche`, `learn.is_stadt`): In der Woche gehen fertige Stadt-Shorts im Vorrat zuerst raus

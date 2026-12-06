@@ -1,0 +1,117 @@
+{
+  "slug": "witz-block-stadt-schneemann",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7ec8f2"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt schläft im Winter jeder aus ⛄",
+  "description": "In dieser Stadt schläft im Winter jeder bis Mittag. Außer mir. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "schneemann",
+    "winter",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wo würdest du deinen Schneemann retten?",
+  "thumb_text": [
+    "Schneemann | im Gefrierfach",
+    "Meine Mission"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt schläft im Winter jeder bis Mittag. Außer mir!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "neutral",
+        "aktion": "schlurft",
+        "objekt": "😴"
+      }
+    },
+    {
+      "text": "Außer mir. Ich habe eine *Mission*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🎯",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "schockiert"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich baue den größten Schneemann der Welt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "⛄"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Aber dann kommt plötzlich die Sonne raus.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☀️",
+        "text": "Plötzlich Sonne"
+      }
+    },
+    {
+      "text": "Mein Schneemann wird *kleiner* und kleiner.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Heute steht er im *Gefrierfach*, neben Mamas Erbsen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧊",
+        "text": "Gefrierfach"
+      }
+    },
+    {
+      "text": "Und jeden Winter fängt es wieder so an:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}
