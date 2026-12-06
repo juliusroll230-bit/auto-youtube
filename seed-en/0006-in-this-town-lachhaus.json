@@ -1,0 +1,278 @@
+{
+  "slug": "en-in-this-town-lachhaus",
+  "quelle": "witz-block-stadt-lachhaus",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ff9f6b"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, your house grows when you laugh 🏠",
+  "description": "In this town, every house grows when someone laughs inside. A made-up story from the block world.\n\n#inthistown #story #shorts",
+  "tags": [
+    "in this town",
+    "laugh",
+    "house",
+    "fireworks",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "How tall would your house be after one evening?",
+  "thumb_text": [
+    "LAUGH | = new floor",
+    "Dad never laughs"
+  ],
+  "segments": [
+    {
+      "text": "In this town, a house grows every time someone laughs inside.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🏠",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "One laugh, one floor. Overnight.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "+1 floor"
+      }
+    },
+    {
+      "text": "The clown lives on the *fiftieth* floor.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🤡",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "The library is a basement.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📚",
+        "text": "Basement"
+      }
+    },
+    {
+      "text": "Our house has one floor. Dad never laughs.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "And I laugh like a pig. So only into my pillow.",
+      "szene": {
+        "typ": "figur",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "versteckt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "My little sister wants one thing: to see the fireworks.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Until New Year's Eve. The fireworks were behind the hill.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🎆",
+        "text": "Behind the hill"
+      }
+    },
+    {
+      "text": "From our roof, you only see the hill.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⛰️",
+        "text": "Too low"
+      }
+    },
+    {
+      "text": "I told Dad jokes. One, two, three. Nothing.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "I tickled him. Nothing again.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Five minutes to midnight.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🕛",
+        "text": "5 min"
+      }
+    },
+    {
+      "text": "My sister sat quiet by the window.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "kinderzimmer",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "traurig",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "That's when I realized: nobody had ever *heard* my laugh.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "So I laughed. Loud. Like a pig.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "Oink. Oink. Oink.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐷",
+        "text": "OINK!"
+      }
+    },
+    {
+      "text": "My sister burst out. Then Mom. Then Dad.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "The house creaked. Two floors. Five. *Ten*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "10 floors"
+      }
+    },
+    {
+      "text": "At midnight, we sat on top.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "dorf",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎆",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Do that again.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Now I oink every evening. For our roof.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "In this town, our house grows the fastest.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

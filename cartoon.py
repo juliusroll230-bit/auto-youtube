@@ -99,6 +99,11 @@ def validate(spec):
             errs.append(f"{len(segs)} Segmente, erlaubt sind 40 bis 140 (lange Videos)")
         if not 1200 <= words <= 2600:
             errs.append(f"{words} Wörter, ein langes Video braucht 1200 bis 2600 (ca. 7 bis 14 Minuten)")
+    elif spec.get("format") == "stadt":   # Stadt-Geschichten (seit 06.12.2026): die Hits dauern 50 bis 180 s, zu kurze Kopien floppen
+        if not 6 <= len(segs) <= 26:
+            errs.append(f"{len(segs)} Segmente, erlaubt sind 6 bis 26 (Stadt-Geschichte)")
+        if words > 240:
+            errs.append(f"{words} Wörter, höchstens 240 (Stadt-Geschichte, ca. 55 s)")
     else:
         if not 6 <= len(segs) <= 12:
             errs.append(f"{len(segs)} Segmente, erlaubt sind 6 bis 12")
@@ -234,6 +239,14 @@ def layout(spec):
 # Tempo "schnell": Stimme NICHT schneller (Julius 21.11.2026: „die Stimme muss klarer sein“), dafür kurze Atempause
 # zwischen den Sätzen, damit jedes Wort ankommt. Das Tempo kommt aus den Schnitten, nicht aus der Stimme.
 FAST_PAUSE = 0.12
+# „In dieser Stadt“-Geschichten (seit 06.12.2026, Julius' Pakete in-this-town-story-skill, roblox-in-this-town, in-this-town-3d):
+# die Hits sprechen ca. 4,4 Wörter pro Sekunde (244 bis 282 pro Minute), unsere Stimme sonst ca. 3,3. Darum schneller und kürzere Pausen.
+STADT_SPEED = 0.8
+
+
+def stadt_story(spec):
+    """Stadt-Geschichte als Short (nicht als langes Video)."""
+    return spec.get("format") == "stadt" and not is_long(spec)
 FAST_VOICE = "klar"   # Thorsten-high: die deutlichste Stimme
 
 
@@ -303,6 +316,7 @@ def plan(spec, timings, total, cta_at=None):
             "beats": audio.tension_beats(make_short.accent_time(timings)) if layout(spec) == "spannung" else [],
             # Test Tempo "schnell": Zwischenschnitte (gleiche Zeiten wie die Snaps im Ton)
             "tempo": "schnell" if fast(spec) else "normal",
+            "stadt": stadt_story(spec),   # Stadt-Geschichte: Held groß ab dem ersten Bild, kein Kran von oben
             "cuts": make_short.fast_cuts(timings, total) if fast(spec) else [],
             # Test Abo-Aufruf: Abo-Knopf mit Satz am Ende (gesprochen ab cta_at, sonst ca. 2,6 s vor Schluss)
             "abo": abo_plan(spec, timings, total, cta_at),
@@ -386,8 +400,8 @@ def build_video(spec, out_dir, tts, stock_key=None, info=None):
     wav = os.path.join(out_dir, f"{spec['slug']}.wav")
     mp4 = os.path.join(out_dir, f"{spec['slug']}.mp4")
     timings, total = make_short.synthesize(tts, spec["segments"], wav, seed=sum(map(ord, spec["slug"])),
-                                           speed=(spec.get("voice_speed") or make_short.SPEED) * (0.9 if is_long(spec) else 1),
-                                           voice=spec.get("stimme") or "erzaehler", mood=mood(spec), pause=FAST_PAUSE if fast(spec) else PAUSE,
+                                           speed=(spec.get("voice_speed") or make_short.SPEED) * (0.9 if is_long(spec) else STADT_SPEED if stadt_story(spec) else 1),
+                                           voice=spec.get("stimme") or "erzaehler", mood=mood(spec), pause=FAST_PAUSE if fast(spec) or stadt_story(spec) else PAUSE,
                                            effects=None if is_long(spec) else spec.get("effekte"),
                                            layout=layout(spec), tempo=spec.get("tempo") if fast(spec) else None,
                                            cta=abo(spec)[1] if abo(spec)[0] == "gesprochen" else None,

@@ -1,0 +1,277 @@
+{
+  "slug": "witz-block-stadt-lachhaus",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ff9f6b"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
+  "description": "In dieser Stadt wächst jedes Haus, wenn darin gelacht wird. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#inthistown #geschichte #shorts",
+  "tags": [
+    "in dieser stadt",
+    "lachen",
+    "haus",
+    "feuerwerk",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie hoch wäre euer Haus nach einem Abend?",
+  "thumb_text": [
+    "Lachen | = Stockwerk",
+    "Papa lacht nie"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt wächst jedes Haus, wenn darin gelacht wird.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🏠",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ein Lacher, ein Stockwerk. Über Nacht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "+1 Stock"
+      }
+    },
+    {
+      "text": "Der Clown wohnt im *fünfzigsten* Stock.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🤡",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die Bücherei ist dagegen ein Keller.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📚",
+        "text": "Keller"
+      }
+    },
+    {
+      "text": "Unser Haus hat ein Stockwerk. Papa lacht nie.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Und ich lache wie ein Schwein. Darum nur heimlich, ins Kissen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "versteckt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "Meine kleine Schwester wünscht sich nur eins: das Feuerwerk sehen.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Bis Silvester. Das Feuerwerk ist hinter dem Hügel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🎆",
+        "text": "Hinter dem Hügel"
+      }
+    },
+    {
+      "text": "Von unserem Dach sieht man nur den Hügel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⛰️",
+        "text": "Zu niedrig"
+      }
+    },
+    {
+      "text": "Ich erzähle Papa Witze. Eins, zwei, drei. Nichts.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Ich kitzle ihn. Wieder nichts.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "haende",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Noch fünf Minuten bis Mitternacht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🕛",
+        "text": "5 Min"
+      }
+    },
+    {
+      "text": "Meine Schwester sitzt still am Fenster.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "kinderzimmer",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "traurig",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Mein Lachen hat noch nie jemand *gehört*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich lache. Laut. Wie ein Schwein.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "Grunz. Grunz. Grunz.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐷",
+        "text": "GRUNZ!"
+      }
+    },
+    {
+      "text": "Meine Schwester prustet los. Dann Mama. Dann Papa.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Das Haus knarrt. Zwei Stockwerke. Fünf. *Zehn*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "10 Stockwerke"
+      }
+    },
+    {
+      "text": "Um Mitternacht sitzen wir ganz oben.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "dorf",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎆",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mach das noch mal.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Jetzt grunze ich jeden Abend. Für unser Dach.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "In dieser Stadt wächst unser Haus am schnellsten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

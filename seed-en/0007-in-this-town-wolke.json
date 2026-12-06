@@ -1,0 +1,280 @@
+{
+  "slug": "en-in-this-town-wolke",
+  "quelle": "witz-block-stadt-wolke",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7ec8f2"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, it rains on the saddest person 🌧️",
+  "description": "In this town, it always rains over the saddest person. A made-up story from the block world.\n\n#inthistown #story #shorts",
+  "tags": [
+    "in this town",
+    "rain",
+    "best friend",
+    "birthday",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "What sad thing would you think of?",
+  "thumb_text": [
+    "RAIN CLOUD | over Ben",
+    "I take it"
+  ],
+  "segments": [
+    {
+      "text": "In this town, it always rains on the saddest person.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌧️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Only on them. Until they laugh again.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "☁️",
+        "text": "Just over you"
+      }
+    },
+    {
+      "text": "Broken hearts buy rain boots.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "lila"
+        },
+        "gefuehl": "traurig",
+        "aktion": "schlurft",
+        "objekt": "🥾"
+      }
+    },
+    {
+      "text": "And the weather report reads out *names*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📺",
+        "text": "Today: Mr. Kuehn"
+      }
+    },
+    {
+      "text": "I've never had a cloud. I laugh all the time.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "☀️"
+      }
+    },
+    {
+      "text": "My best friend Ben is the opposite.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gruen",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "He always carries a yellow umbrella. Just in case.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "☂️",
+        "text": "Ben's umbrella"
+      }
+    },
+    {
+      "text": "Until Ben's birthday. In the park.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎂"
+      }
+    },
+    {
+      "text": "His dog ran away. And it got dark over Ben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🐕",
+        "text": "Gone"
+      }
+    },
+    {
+      "text": "The cloud grew. It rained on the cake.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🎂",
+        "text": "Soaked",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "The guests ran. Five. Three. One.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Ben sat alone under his *cloud*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "wetter": "regen",
+        "zweite": {
+          "farbe": "gruen",
+          "gefuehl": "traurig",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "That's when I realized: the cloud wants the *saddest*. Not Ben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "So I thought of the saddest thing I know.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "💭",
+        "text": "Saddest thing"
+      }
+    },
+    {
+      "text": "My ice cream. First day of summer. On the ground.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🍦",
+        "text": "Splat"
+      }
+    },
+    {
+      "text": "The cloud moved over. To me.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "☁️",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "I got soaked. Ben was dry.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "wetter": "regen",
+        "zweite": {
+          "farbe": "gruen",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Then someone held a yellow umbrella over me.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☂️",
+        "text": "Ben"
+      }
+    },
+    {
+      "text": "Your ice cream? Really?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gruen",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "We laughed. The cloud was gone. And behind the hedge, his *dog* barked.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐕",
+        "zweite": {
+          "farbe": "gruen",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Now everyone here carries a second umbrella.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "☂️"
+      }
+    },
+    {
+      "text": "In this town, nobody gets rained on alone.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

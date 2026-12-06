@@ -59,4 +59,22 @@ assert "kino" not in en.choose_look({"welt": "flach"}, empty)
 store.now = lambda: dt.datetime(2026, 12, 20, 10, tzinfo=real_now().tzinfo)
 assert not learn.is_stadt(en.next_script(empty)[1])   # danach wieder der Reihe nach
 store.now = real_now
+# Lange Stadt-Geschichten (06.12. spät): eigene Grenzen, schnellere Stimme, Takt-Prüfung
+import glob  # noqa: E402
+import cartoon  # noqa: E402
+import hookcheck  # noqa: E402
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+stadt = [f for f in sorted(glob.glob(os.path.join(root, "seed", "045[1-7]-*.json")) + glob.glob(os.path.join(root, "seed-en", "00*.json")))
+         if json.load(open(f, encoding="utf-8")).get("format") == "stadt"]
+assert len(stadt) >= 14, stadt
+for f in stadt:
+    sp = json.load(open(f, encoding="utf-8"))
+    assert not cartoon.validate(sp), (f, cartoon.validate(sp))
+    assert cartoon.stadt_story(sp) and sp.get("ende") == "loop", f
+    assert (sp.get("figur") or {}).get("farbe") == "blau", f
+    assert not hookcheck.stadt_tips(sp), (f, hookcheck.stadt_tips(sp))
+long_bad = {"format": "stadt", "segments": [{"text": "wort " * 30, "szene": {"typ": "figur"}}] * 9}
+assert any("240" in e for e in cartoon.validate(long_bad))
+assert not cartoon.stadt_story({"format": "stadt", "laenge": "lang"})
+assert hookcheck.stadt_tips({"format": "stadt", "segments": [{"text": "In dieser Stadt lacht niemand."}]})
 print("stadt woche ok")

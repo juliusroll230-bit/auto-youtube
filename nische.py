@@ -94,7 +94,7 @@ def topic_field(spec):
 # --- Zwischen-Haken (going-viral: „re-hook at the dips“) ----------------------------------
 REHOOK = re.compile(
     r"^(aber|doch|dann|und dann|jetzt|plötzlich|erst|warte|bis|nur|das seltsamste|das verrückte|der haken|der trick"
-    r"|das eigentliche|noch seltsamer|und es wird|es wird|hier wird|genau da|ab da|ab hier|but|then|suddenly)\b|\baber\s+(dann|erst|jetzt)\b",
+    r"|das eigentliche|noch seltsamer|und es wird|es wird|hier wird|genau da|ab da|ab hier|but|then|suddenly|until)\b|\baber\s+(dann|erst|jetzt)\b",
     re.I)
 
 

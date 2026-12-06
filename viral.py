@@ -26,7 +26,7 @@ HOOK_TYPES = [
     # seit 04.12.2026 aus Julius' Paket „viral-hooks“ (Roman Knox, MIT): Verneinung („Nicht die Kälte.“) und POV
     ("Verneinung", r"^nicht\b|^vergiss\b|^es ist nicht\b|\bist (eine )?lüge\b"),
     ("POV", r"^pov\b|^stell dir vor\b"),
-    ("Regel/Countdown", r"^in dieser stadt\b|^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
+    ("Regel/Countdown", r"^in dieser (stadt|welt)\b|^in this (town|world)\b|^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
                         r"setz|leg|mach|hör|wenn)\w*\b.*\b(nie(mals)?|sofort|auf keinen fall)\b|\b\d+\s*sekunden\b"
                         r"|\bdu hast\b.*\bum\b|\b(sechzig|dreißig|zehn|fünf)\s+sekunden\b"),
     ("Warnung/Fehler", r"^(hör auf|stopp|tu das nicht|mach das nicht|vorsicht|achtung)\b|\bfalsch\b.*\bmachst\b"
@@ -90,7 +90,7 @@ def first_three(spec):
     if not words:
         return None
     head = " ".join(words[:3])
-    if re.match(r"^in dieser stadt\b", first, re.I):   # Format „In dieser Stadt …“ (Trend, seit 28.11.2026): die Regel ist der Haken
+    if re.match(r"^(in dieser (stadt|welt)|in this (town|world))\b", first, re.I):   # Format „In dieser Stadt …“ (Trend, seit 28.11.2026): die Regel ist der Haken
         return True
     return not WEAK_START.match(first) and bool(PULL.search(head))
 
@@ -293,7 +293,7 @@ def grade(spec):
 
     # Passt zu Shorts: Länge, kurzer erster Satz, Titel unter 60 Zeichen
     words = len(full.split())
-    lo, hi = (45, 65) if str(spec.get("ende", "")).lower() == "loop" else (40, 85)
+    lo, hi = (120, 240) if spec.get("format") == "stadt" else (45, 65) if str(spec.get("ende", "")).lower() == "loop" else (40, 85)
     title = nische.plain_title(spec.get("title"))
     passung = (4 if lo <= words <= hi else 1) + (3 if len(first.split()) <= 12 else 0) + (3 if len(title) <= 60 else 1)
     if not lo <= words <= hi:

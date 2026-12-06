@@ -13,28 +13,34 @@ Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Vi
 
 - **Tägliche Aufgabe 07. bis 13.12.:** alle 5 Skripte im Format „In dieser Stadt …“ (siehe Abschnitt dazu weiter unten: `"format": "stadt"`,
   `"niche": "Witz"`, Blockwelt, „Ich?“, „Huss. Huss. Huss.“, Zwischen-Haken, Loop-Ende).
-  **Seit 06.12. abends (Julius: „wie hier die Storys, nicht so Erklär-Sachen, nur solches In-this-town-Zeug, nichts anderes diese Woche“):
-  kleine ausgedachte Geschichten, KEIN Fakt und keine Erklärung.** Aufbau wie das Original-Meme (alle feiern, nur ich trainiere):
-  1. „In dieser Stadt [macht jeder X]. Außer mir!“ 2. kurzer Angeber-Satz („Die anderen haben kein *Talent*.“) 3. „Ich? Ich [übertriebene
-  Hingabe an etwas Kleines].“ 4. „Huss. Huss. Huss.“ 5. „Aber dann …“ (plötzliches Ereignis) 6. Satz einer anderen Figur (`"sagt": "zweite"`)
-  oder Steigerung 7. lustige Wendung, die alles umdreht (vorletzter Satz) 8. Loop-Satz („Aber ich schwöre euch, früher war es so:“).
-  50 bis 65 Wörter, Beschreibung „Eine ausgedachte Geschichte aus der Blockwelt.“, keine `quellen` nötig, niemand wird ausgelacht oder verletzt.
-  Vorbilder `seed/0451` bis `0455` (Seilspringen, Schneemann, Schildkröte, Blockflöte, Kürbis). Ab und zu darf der Einstieg dramatisch sein
-  wie ein Spiel-Edit (Julius schickte ein Mobile-Legends-Edit „Immortality or death“): nur die Art „große Wahl“, nie Spielfiguren, Marken oder Tod.
-  **Variante „Regel-Welt“** (Julius schickte 06.12. ein Reel „In this world, your eye color decides your power“, ca. 9,8 Mio. Aufrufe):
-  „In dieser Stadt bestimmt [etwas Kleines] dein [Großes].“ (Mütze → Job, Lieblingsessen → Superkraft), die Ich-Figur hat die seltsame Ausnahme,
-  die am Ende alle rettet. Etwa 1 bis 2 von 5 am Tag so, nie Augenfarbe (das Thema des Vorbilds). Vorbilder `seed/0456`, `0457`.
-  Keine anderen Typen, kein Horror. Jedes Thema und jede Pointe nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
-  Themen breit streuen (Sport, Tiere, Garten, Schule, Musik, Essen, Wetter, Familie). Beim Hook-Check meldet die
-  Ladung „5 von 5 Regel/Countdown“: das ist diese Woche so gewollt, trotzdem den Satz nach „In dieser Stadt“ abwechseln
-  (niemand / jeder / alle / nur …). Vorbilder `seed/0437`, `seed/0451` bis `0455`.
+  **Seit 06.12. spät (Julius: „die Videos müssen richtig gut werden, dass sie viral gehen können, benutze diese Skills“, Pakete
+  viral-hooks-skill, create-viral-content, in-this-town, in-this-town-3d, in-this-town-story-skill, roblox-in-this-town; nur Ideen, kein Text,
+  keine Beispiel-Regeln und keine Marken daraus): kleine ausgedachte Geschichten mit Regel, KEIN Fakt und keine Erklärung, ca. 40 bis 55 s.**
+  Elf Takte (Wort-Anteil in Klammern, `hookcheck.py` prüft sie mit „·“ über `stadt_tips`):
+  1. Regel: „In dieser Stadt [Regel].“ (höchstens 12 Wörter, Satz danach abwechseln: niemand / jeder / alle / nur …)
+  2. Alltag unter der Regel (1 bis 2 Sätze, Bild-Gag) 3. „Ich? Ich …“: die Ich-Figur hat etwas Kleines, das sie liebt
+  (ein Mensch oder Tier, das ihr wichtig ist, und gern Pflanzen/Garten), „Huss. Huss. Huss.“ darf als eigener Satz bleiben
+  4. Ärger bei ca. 35 % mit „Bis …“ / „Eines Tages …“ 5. Es wird schlimmer, gern laut gezählt („Eins. Zwei. Drei.“)
+  6. Satz einer anderen Figur (`"sagt": "zweite"`) 7. Idee bei ca. 64 % mit „Da wurde mir klar …“ 8. Wendung bei ca. 74 %
+  (die Regel wird anders benutzt, nie Gewalt, niemand wird ausgelacht) 9. Auszahlung 10. „Jetzt …“ / „Heute …“: neue Normalität
+  11. Loop: die Regel noch einmal, mit genau einer Änderung, offen ohne Schlusspunkt.
+  160 bis 220 Wörter, 20 bis 24 Segmente (`cartoon.validate`: 6 bis 26, höchstens 240), 2 bis 4 `*Schlüsselwörter*`, `"ende": "loop"`,
+  `"stimmung": "neugierig"`, Feld `frage`, Beschreibung endet mit „Eine ausgedachte Geschichte aus der Blockwelt.“, keine `quellen`.
+  **Erkennungsfigur:** Die Ich-Figur ist immer blau (`"figur": {"farbe": "blau"}`), die erste Szene zeigt sie groß (`"kamera": "nah"`, Aktion, kein `steht`).
+  Die App spricht Stadt-Shorts schneller (`cartoon.STADT_SPEED`, kurze Pausen) und lässt die Kran-Fahrt weg (Figur sofort im Bild).
+  Vorbilder `seed/0451` bis `0457` (Schritte zählen, Lachhaus, Wolke, Psst, Pizza, Mütze, Rosenkohl) und `seed-en/0005` bis `0011`.
+  Nicht nehmen: Regeln aus den Paket-Beispielen (Lüge macht kleiner, Feuer, Schneemann, Einfrieren, Leuchten, Akku, Gans …), „Roblox“,
+  Spielfiguren, Marken, Tod, Horror, Augenfarbe. Ehrlich: ein Short rendert länger als bisher (ca. doppelt so lang wie 20 s).
+  Keine anderen Typen. Jedes Thema und jede Regel nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
+  Themen breit streuen (Sport, Tiere, Garten, Schule, Musik, Essen, Wetter, Familie). Die Ladung meldet „5 von 5 Regel/Countdown“:
+  das ist diese Woche so gewollt.
 - **App** (`learn.STADT_WOCHE`, `learn.stadt_woche`, `learn.is_stadt`): In der Woche gehen fertige Stadt-Shorts im Vorrat zuerst raus
   (`store.ready_items`), Stadt-Skripte werden zuerst gerendert (`store.planned_queue`), der Vorrat gilt erst als voll, wenn 6 Stadt-Shorts
   bereitliegen (`store.ready_full`). Fehlt ein Stadt-Skript, läuft der normale Mix weiter (kein leerer Sendeplatz). Horror-Stadt-Skripte bleiben pausiert.
 - **Auch auf Englisch (Julius 06.12., Entscheidung „Beides“):** Hauptkanal bleibt deutsch, dieselben Witze laufen als „In this town …“
-  auf dem EN-Kanal (`seed-en/0005` bis `0009`, `"quelle"` = deutscher Stadt-Short). Tägliche Aufgabe in der Woche: zu jedem deutschen
+  auf dem EN-Kanal (`seed-en/0005` bis `0011`, `"quelle"` = deutscher Stadt-Short). Tägliche Aufgabe in der Woche: zu jedem deutschen
   Stadt-Skript höchstens 2 englische Fassungen am Tag nach `seed-en/` (Regeln aus „Englischer Kanal“ unten, Satz „In this town, nobody …“,
-  „Me?“, „Huss. Huss. Huss.“, „But then …“). `en.next_script` nimmt in der Woche Stadt-Skripte zuerst, `en.block_look` gibt Blockwelt
+  „Me?“, „Until …“, „That's when I realized …“, „Now …“). `en.next_script` nimmt in der Woche Stadt-Skripte zuerst, `en.block_look` gibt Blockwelt
   auch auf Englisch Comic-Look und Dopamin-Loop. Untertitel: Apostroph bleibt, „i“ wird „I“ (`main.js` capText).
 - **Comic-Stadt schöner (06.12. abends, Julius: „genau so schön, nicht so schlecht wie andere“):** bunte Häuser dicht an der Straße mit
   Fenstern, Türen und Bäumchen, helle Straße mit Gehweg, halb so viele Laternen; Gruppen und Zwei-Figuren-Szenen immer von vorn und so weit

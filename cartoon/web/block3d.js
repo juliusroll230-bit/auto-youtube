@@ -629,7 +629,7 @@ const B3 = (() => {
       if (world.indoor) cp[2] = Math.min(cp[2], 15.5);   // drinnen nie durch die Wand nach draußen
     }
     if (KINO) {
-      if (sc.i === 0 && !sc.rede) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter
+      if (sc.i === 0 && !sc.rede && !PLAN.stadt) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter
       lk = [lk[0] + Math.sin(lt * .7 + sc.i) * .09, lk[1] + Math.sin(lt * .93 + sc.i * 2) * .06, lk[2]];   // ruhige Handkamera, nie ganz still
       // Ankommen wie nach einem Schwenk (Shot-Plan aus claude-3d-animated-shorts, nur die Idee): die ersten 0,4 s schwingt der Blick aus und setzt sich
       if (sc.i > 0) { const k = 1 - ease(clamp(lt / .4)); lk = [lk[0] + k * (sc.i % 2 ? 1.6 : -1.6), lk[1] + k * .4, lk[2]]; }
