@@ -1,5 +1,5 @@
 {
- "videos": 73,
+ "videos": 76,
  "median": 782,
  "titel_muster": [
   {
@@ -9,15 +9,15 @@
    "faktor": 1.14
   },
   {
-   "value": "Ich-Geschichte",
-   "videos": 6,
-   "median": 862,
-   "faktor": 1.1
+   "value": "Warum …?",
+   "videos": 21,
+   "median": 866,
+   "faktor": 1.11
   },
   {
-   "value": "Warum …?",
-   "videos": 19,
-   "median": 856,
+   "value": "Ich-Geschichte",
+   "videos": 7,
+   "median": 854,
    "faktor": 1.09
   },
   {
@@ -48,14 +48,14 @@
  "themenfeld": [
   {
    "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 13,
+   "videos": 14,
    "median": 854,
    "faktor": 1.09
   },
   {
    "value": "Körper & Sinne",
-   "videos": 21,
-   "median": 855,
+   "videos": 22,
+   "median": 856,
    "faktor": 1.09
   },
   {
@@ -63,6 +63,12 @@
    "videos": 8,
    "median": 828,
    "faktor": 1.06
+  },
+  {
+   "value": "Sonstiges",
+   "videos": 6,
+   "median": 725,
+   "faktor": 0.93
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -75,19 +81,13 @@
    "videos": 8,
    "median": 21,
    "faktor": 0.03
-  },
-  {
-   "value": "Sonstiges",
-   "videos": 5,
-   "median": 6,
-   "faktor": 0.01
   }
  ],
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 26,
-   "median": 854,
+   "videos": 29,
+   "median": 856,
    "faktor": 1.09
   },
   {
@@ -99,28 +99,28 @@
  ],
  "hook_art": [
   {
-   "value": "Mitten in der Handlung",
-   "videos": 8,
-   "median": 854,
-   "faktor": 1.09
-  },
-  {
    "value": "Zahl/Rekord",
-   "videos": 7,
-   "median": 854,
-   "faktor": 1.09
+   "videos": 8,
+   "median": 948,
+   "faktor": 1.21
   },
   {
    "value": "Frage an dich",
-   "videos": 23,
-   "median": 856,
-   "faktor": 1.09
+   "videos": 24,
+   "median": 866,
+   "faktor": 1.11
   },
   {
    "value": "Ich-Moment",
    "videos": 4,
    "median": 854,
    "faktor": 1.09
+  },
+  {
+   "value": "Mitten in der Handlung",
+   "videos": 9,
+   "median": 840,
+   "faktor": 1.07
   },
   {
    "value": "Regel/Countdown",
@@ -138,15 +138,15 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 50,
-   "median": 855,
+   "videos": 52,
+   "median": 856,
    "faktor": 1.09
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 10,
-   "median": 722,
-   "faktor": 0.92
+   "videos": 11,
+   "median": 668,
+   "faktor": 0.85
   }
  ],
  "gewinner": [
@@ -179,6 +179,13 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
+   "views": 1014,
+   "typ": "Trend-Witz",
+   "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Regentropfen auf dem Kopf: Tut das weh? 💧",
    "views": 1004,
    "typ": "Erklärvideo: Warum/Rätsel",
@@ -198,13 +205,6 @@
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json",
    "welt": "Blockwelt"
-  },
-  {
-   "title": "Was passiert, wenn dir heiß wird? 🥵",
-   "views": 949,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0291-erklaert-extreme-hitze-koerper.json",
-   "welt": "Strichmännchen"
   }
  ],
  "en_quellen": [
@@ -214,6 +214,13 @@
    "views": 1061,
    "typ": "Horror",
    "skript": "seed/0390-stadt-block-nicht-nach-oben.json"
+  },
+  {
+   "slug": "witz-block-stadt-zehntausend-schritte",
+   "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
+   "views": 1014,
+   "typ": "Trend-Witz",
+   "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   },
   {
    "slug": "erklaert-block-regentropfen-kopf",
@@ -237,6 +244,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-06T07:41:29+00:00",
+ "updated_at": "2026-12-06T17:56:31+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
