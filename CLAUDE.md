@@ -20,6 +20,15 @@ Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Vi
 - **App** (`learn.STADT_WOCHE`, `learn.stadt_woche`, `learn.is_stadt`): In der Woche gehen fertige Stadt-Shorts im Vorrat zuerst raus
   (`store.ready_items`), Stadt-Skripte werden zuerst gerendert (`store.planned_queue`), der Vorrat gilt erst als voll, wenn 6 Stadt-Shorts
   bereitliegen (`store.ready_full`). Fehlt ein Stadt-Skript, läuft der normale Mix weiter (kein leerer Sendeplatz). Horror-Stadt-Skripte bleiben pausiert.
+- **Auch auf Englisch (Julius 06.12., Entscheidung „Beides“):** Hauptkanal bleibt deutsch, dieselben Witze laufen als „In this town …“
+  auf dem EN-Kanal (`seed-en/0005` bis `0009`, `"quelle"` = deutscher Stadt-Short). Tägliche Aufgabe in der Woche: zu jedem deutschen
+  Stadt-Skript höchstens 2 englische Fassungen am Tag nach `seed-en/` (Regeln aus „Englischer Kanal“ unten, Satz „In this town, nobody …“,
+  „Me?“, „Huss. Huss. Huss.“, „But then …“). `en.next_script` nimmt in der Woche Stadt-Skripte zuerst, `en.block_look` gibt Blockwelt
+  auch auf Englisch Comic-Look und Dopamin-Loop. Untertitel: Apostroph bleibt, „i“ wird „I“ (`main.js` capText).
+- **Comic-Stadt schöner (06.12. abends, Julius: „genau so schön, nicht so schlecht wie andere“):** bunte Häuser dicht an der Straße mit
+  Fenstern, Türen und Bäumchen, helle Straße mit Gehweg, halb so viele Laternen; Gruppen und Zwei-Figuren-Szenen immer von vorn und so weit
+  weg, dass alle ins Bild passen (drinnen als Schlange, Kamera nie durch die Wand); bei Tag kein Blick über die Schulter (Figur zeigte
+  sonst den Rücken); „nah“ etwas weiter weg, Kopf ganz im Bild.
 - **Auswertung ca. 14.12.:** Ø Aufrufe der Stadt-Woche gegen die Woche davor (gleiche 5 Plätze am Tag) und „Trend-Witz“ unter Video-Typ.
   Liegt die Stadt-Woche klar vorn, Julius vorschlagen, mehr davon im Mix zu behalten. Test: `tests/stadt_woche_test.py`.
 
