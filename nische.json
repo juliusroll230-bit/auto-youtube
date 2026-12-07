@@ -1,80 +1,80 @@
 {
- "videos": 76,
- "median": 782,
+ "videos": 81,
+ "median": 836,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
-   "videos": 9,
-   "median": 890,
-   "faktor": 1.14
+   "videos": 11,
+   "median": 893,
+   "faktor": 1.07
   },
   {
    "value": "Warum …?",
-   "videos": 21,
-   "median": 866,
-   "faktor": 1.11
+   "videos": 23,
+   "median": 885,
+   "faktor": 1.06
   },
   {
    "value": "Ich-Geschichte",
    "videos": 7,
    "median": 854,
-   "faktor": 1.09
+   "faktor": 1.02
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 1.0
+   "faktor": 0.94
   },
   {
    "value": "Aussage/Fakt",
    "videos": 22,
    "median": 473,
-   "faktor": 0.6
+   "faktor": 0.57
+  },
+  {
+   "value": "Frage",
+   "videos": 10,
+   "median": 266,
+   "faktor": 0.32
   },
   {
    "value": "Das X, das niemand …",
    "videos": 5,
    "median": 21,
    "faktor": 0.03
-  },
-  {
-   "value": "Frage",
-   "videos": 9,
-   "median": 4,
-   "faktor": 0.01
   }
  ],
  "themenfeld": [
   {
+   "value": "Körper & Sinne",
+   "videos": 24,
+   "median": 868,
+   "faktor": 1.04
+  },
+  {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 14,
    "median": 854,
-   "faktor": 1.09
+   "faktor": 1.02
   },
   {
-   "value": "Körper & Sinne",
-   "videos": 22,
-   "median": 856,
-   "faktor": 1.09
+   "value": "Sonstiges",
+   "videos": 9,
+   "median": 837,
+   "faktor": 1.0
   },
   {
    "value": "Natur & Erde",
    "videos": 8,
    "median": 828,
-   "faktor": 1.06
-  },
-  {
-   "value": "Sonstiges",
-   "videos": 6,
-   "median": 764,
-   "faktor": 0.98
+   "faktor": 0.99
   },
   {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
-   "faktor": 0.92
+   "faktor": 0.86
   },
   {
    "value": "Echte Rätsel & Geschichte",
@@ -86,15 +86,15 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 29,
-   "median": 856,
-   "faktor": 1.09
+   "videos": 34,
+   "median": 890,
+   "faktor": 1.06
   },
   {
    "value": "ohne",
    "videos": 36,
    "median": 836,
-   "faktor": 1.07
+   "faktor": 1.0
   }
  ],
  "hook_art": [
@@ -102,51 +102,57 @@
    "value": "Zahl/Rekord",
    "videos": 8,
    "median": 948,
-   "faktor": 1.21
+   "faktor": 1.13
   },
   {
    "value": "Frage an dich",
-   "videos": 24,
-   "median": 866,
-   "faktor": 1.11
+   "videos": 28,
+   "median": 885,
+   "faktor": 1.06
   },
   {
    "value": "Ich-Moment",
    "videos": 4,
    "median": 854,
-   "faktor": 1.09
+   "faktor": 1.02
   },
   {
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
-   "faktor": 1.07
+   "faktor": 1.0
   },
   {
    "value": "Regel/Countdown",
    "videos": 15,
    "median": 782,
-   "faktor": 1.0
+   "faktor": 0.94
   },
   {
    "value": "Neugier-Lücke",
    "videos": 3,
    "median": 434,
-   "faktor": 0.55
+   "faktor": 0.52
+  },
+  {
+   "value": "Aussage",
+   "videos": 3,
+   "median": 6,
+   "faktor": 0.01
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 53,
-   "median": 856,
-   "faktor": 1.09
+   "videos": 58,
+   "median": 868,
+   "faktor": 1.04
   },
   {
    "value": "gut (6,5 bis 7,9)",
    "videos": 10,
    "median": 722,
-   "faktor": 0.92
+   "faktor": 0.86
   }
  ],
  "gewinner": [
@@ -244,6 +250,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-07T00:18:40+00:00",
+ "updated_at": "2026-12-07T13:38:44+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

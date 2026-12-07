@@ -6,11 +6,29 @@
  },
  "videos": [
   {
+   "id": "8huKIbLKJiQ",
+   "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
+   "text": "In dieser Stadt wächst jedes Haus, wenn darin gelacht wird. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 0,
+   "published": "2026-12-07T13:36:05+00:00",
+   "thumb": "thumbs/8huKIbLKJiQ.jpg"
+  },
+  {
+   "id": "xY-aOnrtlyc",
+   "title": "In dieser Stadt hat jeder nur 1000 Schritte am Tag 👣",
+   "text": "In dieser Stadt hat jeder nur tausend Schritte am Tag. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 429,
+   "published": "2026-12-07T10:36:21+00:00",
+   "thumb": "thumbs/xY-aOnrtlyc.jpg"
+  },
+  {
    "id": "dzkKmSZrqMo",
    "title": "Warum läuft dir beim Weinen die Nase? 😢",
    "text": "Erklärt in der Blockwelt: Warum Tränen nicht nur über die Wangen laufen, sondern auch durch die Nase.",
    "niche": "Wissen",
-   "views": 862,
+   "views": 894,
    "published": "2026-12-06T16:35:45+00:00",
    "thumb": "thumbs/dzkKmSZrqMo.jpg"
   },
@@ -19,7 +37,7 @@
    "title": "Was passiert, wenn du nie Nägel schneidest? 💅",
    "text": "Erklärt in der Blockwelt: Wie schnell Fingernägel wachsen und was passiert, wenn niemand sie jemals kürzt.",
    "niche": "Wissen",
-   "views": 934,
+   "views": 942,
    "published": "2026-12-06T15:35:43+00:00",
    "thumb": "thumbs/cmKZ7ukpce0.jpg"
   },
@@ -28,7 +46,7 @@
    "title": "Warum schmeckt Kaffee irgendwann doch? ☕",
    "text": "Aktuell in der Blockwelt: Forschende der Universität Kalifornien in San Francisco und aus Köln haben in der Fachzeitschrift Nature beschrieben, wie der Darm dem Gehirn beibringt, Geschmäcker zu mögen (Meldungen vom 28.11.2026).",
    "niche": "Wissen",
-   "views": 786,
+   "views": 868,
    "published": "2026-12-06T13:36:09+00:00",
    "thumb": "thumbs/qgbl1aCroW0.jpg"
   },
@@ -37,7 +55,7 @@
    "title": "Woher kommen die bunten Farben im Herbst? 🍂",
    "text": "Erklärt in der Blockwelt: Warum Blätter im Herbst gelb, orange und rot werden und woher die Farben kommen.",
    "niche": "Wissen",
-   "views": 836,
+   "views": 837,
    "published": "2026-12-06T13:31:20+00:00",
    "thumb": "thumbs/i0X0eM8jRaM.jpg"
   },
@@ -46,7 +64,7 @@
    "title": "Was passiert, wenn du nie Schmerz spürst? 🔥",
    "text": "Erklärt in der Blockwelt: Was mit Menschen passiert, die wegen einer sehr seltenen Veranlagung keinen Schmerz spüren.",
    "niche": "Wissen",
-   "views": 892,
+   "views": 893,
    "published": "2026-12-06T09:35:48+00:00",
    "thumb": "thumbs/6yFcWkH1WTM.jpg"
   },
@@ -64,7 +82,7 @@
    "title": "Warum hast du Heißhunger auf Süßes? 🍫",
    "text": "Erklärt in der Blockwelt: Warum dein Kopf nach Süßem verlangt, obwohl du längst satt bist.",
    "niche": "Wissen",
-   "views": 923,
+   "views": 970,
    "published": "2026-12-05T16:35:48+00:00",
    "thumb": "thumbs/Jyct59e3w3Y.jpg"
   },
@@ -73,7 +91,7 @@
    "title": "Warum war die Erde zwei Grad zu warm? 🌡️",
    "text": "Aktuell in der Blockwelt: Der Klimadienst Copernicus der EU meldete Ende November 2026 mehrere Tage, an denen die Erde mehr als zwei Grad wärmer war als in der Zeit von 1850 bis 1900 (Meldungen vom 23. bis 27.11.2026).",
    "niche": "Wissen",
-   "views": 760,
+   "views": 786,
    "published": "2026-12-05T15:35:46+00:00",
    "thumb": "thumbs/a4R_cGu6l4g.jpg"
   },
@@ -82,7 +100,7 @@
    "title": "Wer steckt die Zettel in die Bücher? 📚",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: In den Büchern der Schulbücherei stecken Zettel mit einem Satz, und niemand weiß, von wem.",
    "niche": "Geschichte",
-   "views": 720,
+   "views": 764,
    "published": "2026-12-05T13:35:42+00:00",
    "thumb": "thumbs/XhHpQSDHBxI.jpg"
   },
@@ -91,7 +109,7 @@
    "title": "Warum Papa immer ein zweites Paar Handschuhe hat 🧤",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa trägt jeden Winter ein zweites Paar Handschuhe herum, das ihm gar nicht passt.",
    "niche": "Geschichte",
-   "views": 904,
+   "views": 907,
    "published": "2026-12-05T11:36:01+00:00",
    "thumb": "thumbs/gWruyyh3FL4.jpg"
   },
@@ -100,7 +118,7 @@
    "title": "Warum geht dein Handy in der Kälte aus? 🥶",
    "text": "Erklärt in der Blockwelt: Warum sich ein Handy bei Kälte abschalten kann, obwohl der Akku noch nicht leer ist.",
    "niche": "Wissen",
-   "views": 851,
+   "views": 899,
    "published": "2026-12-05T09:35:56+00:00",
    "thumb": "thumbs/3UU8Yj50jNY.jpg"
   },
@@ -109,7 +127,7 @@
    "title": "Der Bloop: Das lauteste Geräusch der Tiefsee 🌊",
    "text": "1997 hörten Forscher im Pazifik ein Geräusch, das lauter war als jeder Wal. Wir erzählen die Geschichte vom Bloop, von den fünf weiteren ungeklärten Tönen der NOAA und davon, was Forscher später über seine Quelle herausfanden. Quellen: NOAA Ocean Service, NOAA PMEL, Gizmodo.",
    "niche": "Wissen",
-   "views": 44,
+   "views": 45,
    "published": "2026-12-04T19:08:00+00:00",
    "thumb": "thumbs/d_NTKsljxMU.jpg"
   },
@@ -121,24 +139,6 @@
    "views": 1014,
    "published": "2026-12-04T18:35:54+00:00",
    "thumb": "thumbs/ffVAi-Qm9kY.jpg"
-  },
-  {
-   "id": "N9wGCmbDwK4",
-   "title": "Warum dauert ein Venustag länger als ein Jahr? 🪐",
-   "text": "Fakten in der Blockwelt: Die Venus dreht sich in rund 243 Erdentagen einmal um sich selbst, ihr Jahr dauert nur etwa 225 Erdentage. Dazu kommt die Drehung rückwärts.",
-   "niche": "Wissen",
-   "views": 948,
-   "published": "2026-12-04T17:35:45+00:00",
-   "thumb": "thumbs/N9wGCmbDwK4.jpg"
-  },
-  {
-   "id": "X5AT32Oeo-E",
-   "title": "Ein Blitz ist heißer als die Sonne ⚡",
-   "text": "Fakten in der Blockwelt: Ein Blitz wird rund fünfmal heißer als die Oberfläche der Sonne. Was das mit dem Donner zu tun hat und wie du die Entfernung zählst.",
-   "niche": "Wissen",
-   "views": 978,
-   "published": "2026-12-04T16:35:56+00:00",
-   "thumb": "thumbs/X5AT32Oeo-E.jpg"
   }
  ]
 }
