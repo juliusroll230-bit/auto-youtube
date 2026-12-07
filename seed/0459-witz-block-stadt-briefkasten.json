@@ -1,0 +1,251 @@
+{
+  "slug": "witz-block-stadt-briefkasten",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#e85d75"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt sprechen die Briefkästen 📬",
+  "description": "In dieser Stadt sprechen alle Briefkästen. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "briefkasten",
+    "opa"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Was würde dein Briefkasten dir sagen?",
+  "thumb_text": [
+    "Briefkasten | flüstert",
+    "Nur meiner schweigt"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt sprechen alle Briefkästen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📬",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Sie meckern über zu viel Werbung.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📬",
+        "text": "Zu viel Werbung!"
+      }
+    },
+    {
+      "text": "Der Briefkasten vom Bäcker singt *Lieder*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🎵"
+      }
+    },
+    {
+      "text": "Nur unser Briefkasten sagt nie ein Wort.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich unterhalte mich trotzdem jeden Tag mit ihm.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "📮"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die Nachbarn lachen. Mein Briefkasten bleibt *stumm*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "denken",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Bis ein Brief kommt, der nicht ankommt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "✉️",
+        "text": "Verschwunden"
+      }
+    },
+    {
+      "text": "Mein Opa schreibt mir. Jede Woche. Seit Monaten.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Heute ist sein Geburtstag. Und kein Brief.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🎂",
+        "text": "Kein Brief"
+      }
+    },
+    {
+      "text": "Alle Briefkästen helfen suchen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "📬"
+      }
+    },
+    {
+      "text": "Der Brief ist weg! Sucht weiter!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Eine Stunde. Nichts. Wir suchen überall.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔎",
+        "text": "1 Std"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Mein Briefkasten schweigt, weil er *wartet*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich öffne ihn. Ganz hinten klemmt ein Umschlag.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "✉️",
+        "text": "Gefunden!"
+      }
+    },
+    {
+      "text": "Alle Briefkästen jubeln zusammen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎉"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Opa liest mir seinen Brief am Telefon vor.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Jetzt ruft mein Briefkasten laut: Post für dich!",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📬",
+        "text": "Post für dich!"
+      }
+    },
+    {
+      "text": "In dieser Stadt hört jetzt jeder auf sein Schweigen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

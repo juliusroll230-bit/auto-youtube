@@ -1,0 +1,242 @@
+{
+  "slug": "witz-block-stadt-strassenbahn",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ff7a59"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt fährt die Bahn nur, wenn alle singen 🚋",
+  "description": "In dieser Stadt fährt die Straßenbahn nur, wenn alle singen. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "bahn",
+    "singen"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welches Lied singst du in der Bahn?",
+  "thumb_text": [
+    "Die Bahn | will Musik",
+    "Ich kann nicht singen"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt fährt die Straßenbahn nur, wenn alle singen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🚋",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Es reicht ein Lied. Es darf auch *schief* sein.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🎵"
+      }
+    },
+    {
+      "text": "Der Schaffner singt Opern. Der Hund heult mit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎤"
+      }
+    },
+    {
+      "text": "Ich? Ich singe nicht. Ich bewege nur den Mund.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "versteckt",
+        "objekt": "🤫"
+      }
+    },
+    {
+      "text": "Meine Stimme klingt wie eine kaputte Tür.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚪",
+        "text": "Quietsch"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die Bahn fährt trotzdem. Die anderen singen für mich mit.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Bis ein Nebel kommt. Alle sind heiser vom Frieren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌫️",
+        "text": "Nebel"
+      }
+    },
+    {
+      "text": "Keiner kann singen. Die Bahn bleibt stehen. Mitten im Nebel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚋",
+        "text": "Steht"
+      }
+    },
+    {
+      "text": "Mein kleiner Bruder muss zum Zug nach Hause.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Der letzte Zug fährt in zehn Minuten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "10 Min"
+      }
+    },
+    {
+      "text": "Du musst singen! Du bist unsere letzte Chance!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Meine Knie zittern. Ich atme tief ein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "😰",
+        "text": "Zittern"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Schief ist auch ein *Ton*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich singe. Laut. Wie eine kaputte Tür.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎵"
+      }
+    },
+    {
+      "text": "Die Bahn ruckelt. Und fährt los.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚋",
+        "text": "Fährt!"
+      }
+    },
+    {
+      "text": "Alle singen mit. Alle quietschen mit.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Jetzt erwischt mein Bruder den Zug. Mit einer Minute.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚂",
+        "text": "+1 Min"
+      }
+    },
+    {
+      "text": "In dieser Stadt singt jetzt jeder in der Bahn.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

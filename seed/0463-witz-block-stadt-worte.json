@@ -1,0 +1,258 @@
+{
+  "slug": "witz-block-stadt-worte",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#5ec8c0"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt kostet jedes Wort einen Cent 💰",
+  "description": "In dieser Stadt kostet jedes Wort einen Cent. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "worte",
+    "schwester"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welche drei Worte würdest du dir leisten?",
+  "thumb_text": [
+    "Wörter | kosten Geld",
+    "Meine drei Worte"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt kostet jedes Wort einen Cent.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "💰",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Der Bäcker sagt nur: Brot. Zwei Cent.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "objekt": "🍞"
+      }
+    },
+    {
+      "text": "Politiker reden *nie* lange.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "cool",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Ich? Ich spare. Ich sage am Tag nur zehn Worte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🐷"
+      }
+    },
+    {
+      "text": "Den Rest schreibe ich meiner Schwester auf Zettel.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mein Sparschwein wird dicker. Die Stadt wird *stiller*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "kinderzimmer",
+        "objekt": "🐷",
+        "text": "+10 Cent"
+      }
+    },
+    {
+      "text": "Bis meine Schwester Fieber bekommt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "kinderzimmer",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "objekt": "🤒"
+      }
+    },
+    {
+      "text": "Der Arzt braucht viele Worte. Wie, wo, wann, seit wann.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Zehn Worte reichen nicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🩺",
+        "text": "10 Worte"
+      }
+    },
+    {
+      "text": "Mein Sparschwein hat genau achtzig Cent. Achtzig Worte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐷",
+        "text": "80 Cent"
+      }
+    },
+    {
+      "text": "Sprich nicht! Das ist dein ganzes Geld!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Ich schlage das Schwein auf. Die Münzen klirren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🪙",
+        "text": "Klirr"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Worte sind mehr wert als Geld, wenn man sie *braucht*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich erzähle dem Arzt alles. Hundert Worte.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Meine Schwester bekommt Tee und eine Decke. Und ist bald gesund.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "kinderzimmer",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Der Arzt schenkt mir die Cent zurück. Für die Worte.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🪙",
+        "text": "Geschenkt"
+      }
+    },
+    {
+      "text": "Jetzt hat die Stadt einen Tag, an dem Worte gratis sind.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💬"
+      }
+    },
+    {
+      "text": "In dieser Stadt reden wir jetzt wieder viel.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}
