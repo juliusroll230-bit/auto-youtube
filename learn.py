@@ -338,6 +338,13 @@ def stadt_woche(today=None):
     return STADT_WOCHE[0] <= day <= STADT_WOCHE[1]
 
 
+# Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“.
+# In der Stadt-Woche jeden Tag 10 Sendeplätze von 11 bis 20 Uhr (der letzte am Sonntag 13.12. um 20 Uhr), alle Blockwelt.
+# Mehr als 10 nicht: Uploads ab dem 11. am Tag bekamen im November kaum Testpublikum. Danach gelten wieder die Zeiten aus der Config.
+STADT_HOURS = list(range(11, 21))
+STADT_PER_DAY = len(STADT_HOURS)
+
+
 def is_stadt(spec):
     return isinstance(spec, dict) and spec.get("format") == "stadt" and str(spec.get("niche", "")).lower() != "horror"
 

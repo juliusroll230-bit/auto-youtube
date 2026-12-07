@@ -11,7 +11,11 @@ Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-M
 Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“
 **Gilt in dieser Woche vor der 5-Plätze-Tabelle weiter unten.** Ab 14.12. wieder der normale Mix.
 
-- **Tägliche Aufgabe 07. bis 13.12.:** alle 5 Skripte im Format „In dieser Stadt …“ (siehe Abschnitt dazu weiter unten: `"format": "stadt"`,
+- **10 Videos am Tag (Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“):**
+  vom 07. bis 13.12. jeden Tag 10 Sendeplätze um 11 bis 20 Uhr (`learn.STADT_HOURS`, `store.hours_for`, Grenze `store.shorts_cap`),
+  alle Blockwelt. Danach gelten wieder die Zeiten aus der Config (5 am Tag). Ein langer Stadt-Short rendert auf dem Server ca. 2 Stunden,
+  die App rendert rund um die Uhr vor; fehlt ein fertiges Video, rendert sie zum Sendeplatz direkt.
+- **Tägliche Aufgabe 07. bis 13.12.:** **10** Skripte (nicht 5), alle im Format „In dieser Stadt …“ (siehe Abschnitt dazu weiter unten: `"format": "stadt"`,
   `"niche": "Witz"`, Blockwelt, „Ich?“, „Huss. Huss. Huss.“, Zwischen-Haken, Loop-Ende).
   **Seit 06.12. spät (Julius: „die Videos müssen richtig gut werden, dass sie viral gehen können, benutze diese Skills“, Pakete
   viral-hooks-skill, create-viral-content, in-this-town, in-this-town-3d, in-this-town-story-skill, roblox-in-this-town; nur Ideen, kein Text,
