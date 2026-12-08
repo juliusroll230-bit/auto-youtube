@@ -948,3 +948,10 @@ sondern auf seinem eigenen Windows-PC (GTX 1050 Ti). Die Zentrale zeigt nur den 
 Config `eleven_key`, `eleven_voice`, `eleven_voice_warm`. Geht vor Fish Audio (`server.video_voice`), fällt bei Fehlern auf Piper zurück
 (`make_short`, `tts.say`). **Den Schlüssel nie ins Repo, in Tests, Logs oder Notizen schreiben**, nur Julius trägt ihn in der Zentrale ein.
 Gratis-Tarif erlaubt keine kommerzielle Nutzung, für den monetarisierten Kanal braucht es einen bezahlten Tarif. Test: `tests/elevenlabs_test.py`.
+
+## Piper-Stimme verbessert (seit 08.12.2026, Julius: „1 und 3 verbinden“)
+
+Julius mochte von 5 Hörproben die heutige Stimme (1) und „Pausen und Wärme“ (3) am besten. Die App verbindet beides:
+`make_short.speak_piper` setzt an Komma, Doppelpunkt und Semikolon eine Atempause von 0,09 s (`CLAUSE_PAUSE`, Teile unter 3 Wörtern bleiben zusammen,
+Tempo unverändert) und `AUDIO_FILTER` hat etwas mehr Tiefe (110 Hz) und weniger scharfe Höhen (5,5 kHz). Test: `tests/piper_pausen_test.py`.
+Hörproben: `/mnt/project-files/auto-youtube/stimmen-test/`. Weitere Wünsche (zu hoch, zu hektisch, zu dumpf) dort nachstellen.
