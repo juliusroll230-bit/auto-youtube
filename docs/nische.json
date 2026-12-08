@@ -1,6 +1,6 @@
 {
- "videos": 81,
- "median": 836,
+ "videos": 86,
+ "median": 837,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -24,13 +24,13 @@
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 0.94
+   "faktor": 0.93
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 22,
-   "median": 473,
-   "faktor": 0.57
+   "videos": 27,
+   "median": 531,
+   "faktor": 0.63
   },
   {
    "value": "Frage",
@@ -60,7 +60,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 9,
+   "videos": 13,
    "median": 837,
    "faktor": 1.0
   },
@@ -78,7 +78,7 @@
   },
   {
    "value": "Echte Rätsel & Geschichte",
-   "videos": 8,
+   "videos": 9,
    "median": 21,
    "faktor": 0.03
   }
@@ -86,9 +86,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 34,
-   "median": 890,
-   "faktor": 1.06
+   "videos": 39,
+   "median": 868,
+   "faktor": 1.04
   },
   {
    "value": "ohne",
@@ -124,9 +124,9 @@
   },
   {
    "value": "Regel/Countdown",
-   "videos": 15,
-   "median": 782,
-   "faktor": 0.94
+   "videos": 20,
+   "median": 839,
+   "faktor": 1.0
   },
   {
    "value": "Neugier-Lücke",
@@ -144,9 +144,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 58,
-   "median": 868,
-   "faktor": 1.04
+   "videos": 63,
+   "median": 866,
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -156,6 +156,13 @@
   }
  ],
  "gewinner": [
+  {
+   "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
+   "views": 1207,
+   "typ": "Trend-Witz",
+   "skript": "seed/0452-witz-block-stadt-lachhaus.json",
+   "welt": "Blockwelt"
+  },
   {
    "title": "Schule: 60 Sekunden bis zur Glocke 🔔",
    "views": 1103,
@@ -204,13 +211,6 @@
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json",
    "welt": "Blockwelt"
-  },
-  {
-   "title": "Was passiert, wenn du nie zum Friseur gehst? 💇",
-   "views": 987,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json",
-   "welt": "Blockwelt"
   }
  ],
  "en_quellen": [
@@ -250,6 +250,6 @@
    "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-08T04:26:18+00:00",
+ "updated_at": "2026-12-08T18:38:38+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
