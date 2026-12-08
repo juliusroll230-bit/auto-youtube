@@ -1,0 +1,143 @@
+{
+  "slug": "wahr-block-golfball-dellen",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "wahr",
+  "niche": "Erklären",
+  "dauer": 30,
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum hämmerte er Dellen in den Golfball? ⛳",
+  "description": "Wahre Geschichte in der Blockwelt: Golfer machten neue Bälle absichtlich kaputt, und die Physik gibt ihnen recht. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#golf #physik #geschichte #wissen #shorts",
+  "tags": [
+    "golf",
+    "golfball",
+    "physik",
+    "geschichte",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen",
+    "hut": "muetze",
+    "kopf": "rund"
+  },
+  "figur_text": "Golfer: großer weißer runder Kopf, grüne Jacke, grüne Mütze, dicke schwarze Kontur",
+  "stimmung": "neugierig",
+  "frage": "Hättest du mitgelacht oder es auch ausprobiert?",
+  "thumb_text": [
+    "Golfball | absichtlich kaputt",
+    "Dellen fliegen weiter"
+  ],
+  "wahr": {
+    "fakten": [
+      "Ab 1848 spielte man mit glatten Bällen aus Guttapercha.",
+      "Golfer merkten, dass zerkratzte, alte Bälle weiter und ruhiger flogen als glatte neue.",
+      "Darum wurden neue Bälle schon im 19. Jahrhundert von Hand mit dem Hammer gemustert.",
+      "1905 meldete der Engländer William Taylor ein Patent auf Dellen an.",
+      "Dellen machen die Luft am Ball unruhig (turbulente Grenzschicht), sie löst sich später, der Sog hinten wird kleiner, der Ball fliegt weiter."
+    ],
+    "erfunden": [
+      "Der eine Golfer und seine Freunde sind ausgedacht.",
+      "Die Sätze der Figuren, der Abschlag am Morgen und das Ende mit den Freunden sind nachgespielt."
+    ]
+  },
+  "segments": [
+    {
+      "text": "Vor 150 Jahren hämmert ein Golfer *absichtlich* Dellen in seinen neuen Ball.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "cool",
+        "aktion": "schlaegt",
+        "kamera": "nah",
+        "objekt": "🔨"
+      }
+    },
+    {
+      "text": "Du machst deinen teuren Ball kaputt!",
+      "sagt": "zweite",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "cool",
+        "aktion": "schlaegt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Er hämmert weiter, bis der Ball aussieht wie eine Walnuss. Am Morgen fliegt er weiter als alle anderen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "⛳"
+      }
+    },
+    {
+      "text": "Aber dann starren seine Freunde. Wie fliegt ein kaputter Ball weiter?",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "anzahl": 4
+      }
+    },
+    {
+      "text": "Siehst du, ein glatter Ball zieht hinten einen großen *Sog* hinter sich her.",
+      "szene": {
+        "typ": "objekt",
+        "objekt": "🌀",
+        "text": "Glatt: großer Sog",
+        "ort": "feld",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Dellen wirbeln die Luft am Ball auf. Sie klebt länger an ihm. Der Sog wird kleiner.",
+      "szene": {
+        "typ": "objekt",
+        "objekt": "💨",
+        "text": "Dellen: kleiner Sog",
+        "ort": "feld",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "1905 ließ sich ein Engländer die *Dellen* patentieren. Heute hat sie jeder Golfball.",
+      "szene": {
+        "typ": "figur",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "⛳",
+        "ort": "feld",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Und die Freunde, die gelacht haben? Die hämmerten am nächsten Tag selbst.",
+      "szene": {
+        "typ": "gruppe",
+        "gefuehl": "freude",
+        "aktion": "schlaegt",
+        "anzahl": 4,
+        "ort": "feld",
+        "licht": "nacht"
+      }
+    }
+  ],
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Guttie",
+    "https://en.wikipedia.org/wiki/Golf_ball",
+    "https://www.smithsonianmag.com/innovation/600-years-golf-ball-evolved-primitive-wood-sphere-smart-ball-sensors-180986813/"
+  ]
+}

@@ -171,7 +171,8 @@ def still_tips(spec):
     """Tipp, wenn ein Satz so lang ist, dass das Bild zu lange gleich bleibt (nur Shorts)."""
     if str(spec.get("laenge", "")).lower() == "lang":
         return []
-    long_ones = [(i + 1, len(t.split())) for i, t in enumerate(_texts(spec)) if len(t.split()) > STILL_WORDS]
+    limit = 24 if spec.get("format") == "wahr" else STILL_WORDS   # Wahre Geschichte: ein Shot ist 4 bis 6 s lang (Rezept)
+    long_ones = [(i + 1, len(t.split())) for i, t in enumerate(_texts(spec)) if len(t.split()) > limit]
     if not long_ones:
         return []
     i, n = long_ones[0]
@@ -198,7 +199,7 @@ def dopamin_tips(spec):
     if len(texts) < 4:
         return []
     tips = []   # Zwischen-Haken und Schlüsselwörter meldet hookcheck schon an anderer Stelle
-    if str(spec.get("ende", "")).lower() != "loop":
+    if str(spec.get("ende", "")).lower() != "loop" and spec.get("format") != "wahr":   # Wahre Geschichte endet mit der Pointe (Vorbild)
         tips.append("Dopamin-Takt: Loop-Ende fehlt. Letzten Satz offen enden lassen, der erste Satz vollendet ihn.")
     run, worst, at = 0, 0, 0
     for i, (seg, t) in enumerate(zip(segs, texts)):
@@ -210,7 +211,7 @@ def dopamin_tips(spec):
         tips.append(f"Dopamin-Takt: {worst} Sätze am Stück ohne Überraschung (bis Satz {at}). Eine Zahl, ein *Schlüsselwort* "
                     "oder eine Wendung einbauen, damit alle 2 bis 3 Sätze etwas eingelöst wird.")
     avg = sum(len(t.split()) for t in texts) / len(texts)
-    if avg > 11:
+    if avg > 11 and spec.get("format") != "wahr":   # Wahre Geschichte: Shots mit 2 bis 3 kurzen Sätzen
         tips.append(f"Dopamin-Takt: Sätze im Schnitt {avg:.0f} Wörter. Kürzer (5 bis 10), dann wechselt das Bild öfter.")
     return tips
 
@@ -293,7 +294,7 @@ def grade(spec):
 
     # Passt zu Shorts: Länge, kurzer erster Satz, Titel unter 60 Zeichen
     words = len(full.split())
-    lo, hi = (120, 240) if spec.get("format") == "stadt" else (45, 65) if str(spec.get("ende", "")).lower() == "loop" else (40, 85)
+    lo, hi = (120, 240) if spec.get("format") == "stadt" else (70, 175) if spec.get("format") == "wahr" else (45, 65) if str(spec.get("ende", "")).lower() == "loop" else (40, 85)
     title = nische.plain_title(spec.get("title"))
     passung = (4 if lo <= words <= hi else 1) + (3 if len(first.split()) <= 12 else 0) + (3 if len(title) <= 60 else 1)
     if not lo <= words <= hi:

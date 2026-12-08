@@ -49,6 +49,7 @@ const B3 = (() => {
   const STILE = ['normal', 'kino', 'neon', 'comic', 'retro', 'hell'];
   const STIL = !WIDE && STILE.includes(PLAN.kino) ? PLAN.kino : 'normal';
   const KINO = STIL === 'kino' || STIL === 'neon' || STIL === 'comic';
+  const ROUND = PLAN.kopf === 'rund';   // Figuren mit großem weißem Rundkopf (Format „Wahre Geschichte“)
   const NEON = STIL === 'neon', COMIC = STIL === 'comic', RETRO = STIL === 'retro', HELL = STIL === 'hell';
   const ASKS = !WIDE && (PLAN.halten === 'frage' || PLAN.halten === 'beides') && !!PLAN.frage;   // main.js zeigt dann oben die Titel-Frage
   const khash = (x, z) => { const h = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return h - Math.floor(h); };
@@ -173,13 +174,15 @@ const B3 = (() => {
     const big = document.createElement('canvas'); big.width = RW; big.height = RH; return { sm, sx: sm.getContext('2d'), big, bx: big.getContext('2d') }; })() : null;
   function filmFX(ctx, world, src) {
     const { sm, sx, big, bx } = FX, night = world.kinoNight;
-    if (COMIC) return;   // Comic: kein weiches Leuchten und keine Unschärfe, alles bleibt klar gezeichnet
+    if (COMIC && !ROUND) return;   // Comic: kein weiches Leuchten und keine Unschärfe, alles bleibt klar gezeichnet
+    if (!COMIC) {
     // Bloom: nur die hellsten Stellen bleiben (Helligkeit runter, Kontrast hoch), weich gezeichnet, mit "screen" darüber
     sx.globalCompositeOperation = 'copy'; sx.filter = 'brightness(.6) contrast(4.2) saturate(1.4) blur(6px)';
     sx.drawImage(src, 0, 0, sm.width, sm.height); sx.filter = 'none';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = NEON ? .45 : night ? .3 : .16;
     ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sm, 0, 0, RW, RH); ctx.restore();
-    // Schärfentiefe: unscharfe Kopie, oben und unten sichtbar, im Schärfebereich um das Motiv durchsichtig
+    }
+    // Schärfentiefe (Comic mit Rundköpfen: nur sie, wie bei den Vorbildern ist der Hintergrund weich und das Auge geht zur Figur): unscharfe Kopie, oben und unten sichtbar, im Schärfebereich um das Motiv durchsichtig
     const fy = clamp(world.focusY != null ? world.focusY : RH * .5, RH * .25, RH * .75);
     sx.globalCompositeOperation = 'copy'; sx.filter = 'blur(2.2px)'; sx.drawImage(ctx.canvas, 0, 0, sm.width, sm.height); sx.filter = 'none';
     bx.globalCompositeOperation = 'copy'; bx.drawImage(sm, 0, 0, RW, RH);
@@ -244,11 +247,23 @@ const B3 = (() => {
   function blocky(o = {}) {
     const g = new THREE.Group();
     const shirt = o.shirt || '#d63a2f', pants = o.pants || '#2b3550', skin = o.skin || SKIN;
-    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = box(.95, h, .95, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
-    const legL = limb(-.5, 2, 2, pants), legR = limb(.5, 2, 2, pants);
-    const torso = box(2, 2, 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso);
-    const armL = limb(-1.5, 3.9, 1.9, o.arms || shirt), armR = limb(1.5, 3.9, 1.9, o.arms || shirt);
-    [armL, armR].forEach(a => { const hand = box(.96, .45, .96, skin, o.matOpts); at(hand, 0, -1.75, 0); a.add(hand); });
+    const thin = ROUND && !o.glow && !o.matOpts, lw = thin ? .32 : .95;   // „Wahre Geschichte“: dünne Arme und Beine
+    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
+    const legL = limb(thin ? -.3 : -.5, 2, 2, pants), legR = limb(thin ? .3 : .5, 2, 2, pants);
+    const torso = box(thin ? 1.2 : 2, 2, thin ? .7 : 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso);
+    const armL = limb(thin ? -.8 : -1.5, 3.9, 1.9, o.arms || shirt), armR = limb(thin ? .8 : 1.5, 3.9, 1.9, o.arms || shirt);
+    [armL, armR].forEach(a => { const hand = thin ? new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), mat(skin)) : box(.96, .45, .96, skin, o.matOpts); at(hand, 0, -1.75, 0); a.add(hand); });
+    if (thin) {   // „Wahre Geschichte“ (seit 08.12.2026): großer weißer runder Kopf, Gesicht als Kappe vorn, dicke Comic-Kontur
+      const W = '#f7f6f1';
+      [armL, armR].forEach(a => a.children.forEach(c => { if (c !== a.children[0]) c.material = mat(W); }));
+      const head = new THREE.Mesh(new THREE.SphereGeometry(.82, 32, 24), mat(W)); head.castShadow = true; at(head, 0, 4.78, 0); g.add(head);
+      const face = new THREE.Mesh(new THREE.SphereGeometry(.84, 24, 16, Math.PI / 2 - .62, 1.24, Math.PI / 2 - .62, 1.24),
+        new THREE.MeshBasicMaterial({ map: faceTex('rgba(0,0,0,0)', o.mood || 'neutral'), transparent: true, depthWrite: false }));
+      head.add(face);
+      if (o.hat === 'muetze') { const cap = new THREE.Mesh(new THREE.SphereGeometry(.86, 24, 12, 0, Math.PI * 2, 0, 1.05), mat(shirt)); head.add(cap); }
+      g.userData = { legL, legR, armL, armR, head, torso };
+      return g;
+    }
     const headMats = Array.from({ length: 6 }, (_, k) => k === 4 ? new THREE.MeshStandardMaterial({ map: faceTex(skin, o.mood || 'neutral', o.glow), roughness: .8, ...(o.glow ? { emissive: '#ffffff', emissiveMap: faceTex(skin, o.mood || 'neutral', o.glow), emissiveIntensity: .9 } : {}), ...(o.matOpts || {}) }) : mat(skin, o.matOpts));
     const head = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), headMats); head.castShadow = true; at(head, 0, 4.65, 0); g.add(head);
     if (o.hair) { const hair = box(1.3, .35, 1.3, o.hair); at(hair, 0, 5.3, -.03); g.add(hair); const back = box(1.3, .9, .3, o.hair); at(back, 0, 4.85, -.55); g.add(back); }
@@ -469,7 +484,7 @@ const B3 = (() => {
     const scene = new THREE.Scene(), world = { scene, figs: [] };
     const gruselig = PLAN.stimmung === 'gruselig' || PLAN.stimmung === 'mysterioes';
     const ort = sc.ort || (sc.typ === 'horror' ? 'keller' : 'strasse');
-    const dark = gruselig || NIGHT.has(ort) || sc.typ === 'horror';
+    const dark = gruselig || NIGHT.has(ort) || sc.typ === 'horror' || sc.licht === 'nacht';   // licht nacht: Erklärung in tiefem Nachtblau (Wahre Geschichte)
     const env = place(scene, ort, dark, world);
     if (sc.typ === 'modell') {
       const md = buildModel(sc.modell || 'auto');
