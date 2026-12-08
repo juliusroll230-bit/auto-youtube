@@ -1380,6 +1380,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#ruhe" data-tab="ruhe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 20c3-4 6-7 10-10"/></svg><span>Quiet Corner</span></a>
       <a href="#en" data-tab="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
+      <a href="#mia" data-tab="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
     </div>
     <div class="ng" data-g="geld"><div class="ng-h">Geld</div>
       <a href="#kampagnen" data-tab="kampagnen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Kampagnen</span></a>
@@ -2162,6 +2163,34 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <div class="card" id="enUpsCard">
         <div class="card-h"><div><h2>Hochgeladen</h2><div class="sub" id="enUpSub"></div></div></div>
         <div class="card-b" id="enUps"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-mia" hidden>
+      <div class="head">
+        <div>
+          <h1>Mia auf Twitch</h1>
+        </div>
+      </div>
+      <div class="mia-hero" id="miaHero"></div>
+      <div class="mg-k" id="miaK"></div>
+      <div class="grid g-11">
+        <div class="card" id="miaChecks">
+          <div class="card-h"><div><h2>Läuft alles?</h2><div class="sub" id="miaChecksSub">Wird jede Minute geprüft</div></div></div>
+          <div class="card-b" id="miaCheckList"></div>
+        </div>
+        <div class="card" id="miaShowCard">
+          <div class="card-h"><div><h2>Gerade in der Show</h2><div class="sub" id="miaShowSub"></div></div></div>
+          <div class="card-b" id="miaShow"></div>
+        </div>
+      </div>
+      <div class="card" id="miaAff">
+        <div class="card-h"><div><h2>Weg zu Twitch-Affiliate</h2><div class="sub">Ab hier kann Twitch Werbung schalten und du verdienst mit. Gezählt werden die letzten 30 Tage.</div></div></div>
+        <div class="card-b" id="miaAffList"></div>
+      </div>
+      <div class="card" id="miaSetup">
+        <div class="card-h"><div><h2>Einrichten</h2><div class="sub">Die Adresse zeigt dir der Mia-PC am Ende der Installation an.</div></div></div>
+        <div class="card-b" id="miaSetupBox"></div>
       </div>
     </section>
 
@@ -6295,6 +6324,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     renderSocialView(d);
     if (pg === "ruhe") renderQuiet(d);
     if (pg === "en") renderEn(d);
+    if (pg === "mia") renderMia(d);
     if (pg === "hauptkanal") { if (NAV.sub === "videos") renderVideos(d); else { renderPlan(d, sch); renderAbgabe(d); renderWochenschnitt(d); renderGanze(d); } }
     renderChannel(d);
     renderHours(d);
@@ -6633,6 +6663,63 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     into.appendChild(h("div", { cls: "acts" }, [go]));
   }
+  // Mia (seit 08.12.2026): KI-VTuberin auf Julius' eigenem PC, Status kommt aus mia.py (Mia-PC /status + DecAPI)
+  function renderMia(d) {
+    if (!$("miaHero")) return;
+    var M = d.mia || {}, nfm = function (x) { return x == null ? "–" : nf.format(x); };
+    var hero = clear($("miaHero"));
+    hero.className = "mia-hero " + (M.ampel || "off");
+    hero.appendChild(h("span", { cls: "big", "aria-hidden": "true" }));
+    var titel = { ok: M.live ? "Mia ist live" : "Alles bereit", warn: "Fast alles läuft", err: "Mia hat ein Problem", off: M.configured ? "Mia schläft" : "Noch nicht eingerichtet" }[M.ampel || "off"];
+    hero.appendChild(h("div", { style: "min-width:0" }, [h("h2", { text: titel }), h("p", { text: M.satz || "" })]));
+    var acts = [];
+    if (M.twitch) acts.push(h("a", { cls: "btn sm primary", href: "https://www.twitch.tv/" + M.twitch, target: "_blank", rel: "noopener", text: "Stream ansehen" }));
+    if (M.configured) acts.push(actBtn("Jetzt prüfen", "sm", function () { return api("api/mia/check", {}).then(soon); }));
+    hero.appendChild(h("div", { cls: "acts" }, acts));
+
+    var k = clear($("miaK"));
+    var z = M.sendezeit || [16, 22];
+    [[M.live ? nfm(M.zuschauer) : "–", M.live ? "Zuschauer jetzt" : "Zuschauer (offline)"], [nfm(M.follower), "Follower"],
+     [M.spiel || "–", "Spiel gerade"], [z[0] + " bis " + z[1] + " Uhr", M.in_sendezeit ? "Sendezeit (jetzt)" : "Sendezeit"]
+    ].forEach(function (x) { k.appendChild(h("div", null, [h("b", { text: String(x[0]) }), h("span", { text: x[1] })])); });
+
+    var cl = clear($("miaCheckList"));
+    if (!(M.checks || []).length) cl.appendChild(h("p", { cls: "sub", text: "Trag unten die Adresse vom Mia-PC und deinen Twitch-Namen ein, dann prüft die Zentrale alles von selbst." }));
+    (M.checks || []).forEach(function (c) {
+      cl.appendChild(h("div", { cls: "mia-row" }, [h("i", { cls: "d" + (c.ok ? " ok" : c.soft ? " soft" : "") }), h("b", { text: c.name }), h("span", { text: c.info || (c.ok ? "ok" : "") })]));
+    });
+    if (M.geprueft) $("miaChecksSub").textContent = "Zuletzt geprüft " + fTime.format(new Date(M.geprueft)) + " Uhr, jede Minute neu";
+
+    var sh = clear($("miaShow"));
+    $("miaShowSub").textContent = M.spiel ? M.spiel + (M.naechstes_in ? " · nächstes Spiel in " + Math.ceil(M.naechstes_in / 60) + " Min" : "") : "Die Show läuft gerade nicht";
+    if ((M.top || []).length) {
+      M.top.slice(0, 5).forEach(function (t, i) {
+        sh.appendChild(h("div", { cls: "mia-row" }, [h("b", { text: (i + 1) + ". " + (t.name || t[0] || "") }), h("span", { text: nf.format(t.punkte != null ? t.punkte : (t[1] || 0)) + " Punkte" })]));
+      });
+    } else sh.appendChild(h("p", { cls: "sub", text: "Noch keine Bestenliste. Sobald der Chat mitspielt, stehen hier die Besten." }));
+
+    var al = clear($("miaAffList")), box = h("div", { cls: "mia-aff" });
+    var names = { follower: ["Follower", ""], tage: ["Sendetage", ""], stunden: ["Stunden live", " h"], zuschauer: ["Ø Zuschauer", ""] };
+    (M.affiliate || []).forEach(function (a) {
+      var n = names[a.key] || [a.key, ""], frac = Math.max(0, Math.min(1, a.ziel ? a.ist / a.ziel : 0));
+      box.appendChild(h("div", null, [h("small", { text: n[0] + (a.ok ? " ✓" : "") }), h("b", { text: nf.format(a.ist) + n[1] + " / " + a.ziel + n[1] }),
+        h("div", { cls: "mia-bar" }, [h("i", { cls: a.ok ? "ok" : "", style: "transform:scaleX(" + frac + ")" })])]));
+    });
+    al.appendChild(box);
+
+    var sb = clear($("miaSetupBox"));
+    var hi = h("input", { cls: "tin", name: "host", autocomplete: "off", placeholder: "z. B. 192.168.178.50", value: M.host ? M.host.replace(/:12400$/, "") : "" });
+    var ti = h("input", { cls: "tin", name: "twitch", autocomplete: "off", placeholder: "dein Twitch-Name", value: M.twitch || "" });
+    var f = h("form", { cls: "mia-form" }, [h("label", null, ["Adresse vom Mia-PC", hi]), h("label", null, ["Twitch-Name", ti]), h("button", { cls: "btn sm primary", type: "submit", text: "Speichern" })]);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      api("api/mia/settings", { host: hi.value, twitch: ti.value }).then(function () { toast("Gespeichert. Ich prüfe gleich, ob Mia antwortet."); soon(); }, function (er) { toast(er.message); });
+    });
+    f.querySelectorAll("input,button").forEach(function (e) { e.disabled = !S.live; });
+    sb.appendChild(f);
+    $("miaSetup").classList.toggle("mia-done", !!(M.host && M.twitch));
+  }
+
   function renderEn(d) {
     if (!$("enK")) return;
     var E = d.en || {}, ch = E.channel || {}, ups = E.uploads || [];
@@ -6926,7 +7013,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // weil viele Karten ihr hidden selbst setzen). Treffer: "#id", ".klasse" oder "@Überschrift" (erste h2 der Karte).
   var GROUPS = [
     { id: "start", name: "Start", pages: ["zentrale"] },
-    { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "social"] },
+    { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "social", "mia"] },
     { id: "geld", name: "Geld", pages: ["kampagnen", "geld"] },
     { id: "auswertung", name: "Auswertung", pages: ["uebersicht", "zuschauer"] },
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
@@ -6938,6 +7025,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     en: { name: "Englisch (EN)" },
     ruhe: { name: "Quiet Corner", subs: [["plan", "Als Nächstes", ["@Als Nächstes"]], ["hoch", "Hochgeladen", ["@Hochgeladen"]], ["lernen", "Was am besten läuft", ["@Was am besten läuft"]], ["look", "Kanal-Look", ["@Kanal-Look"]]] },
     social: { name: "Insta & TikTok" },
+    mia: { name: "Mia (Twitch)" },
     kampagnen: { name: "Kampagnen", subs: [["kampagnen", "Kampagnen", [".newc", ".wpc", ".vsc", ".more"]], ["freigabe", "Freigabe", ["#camps"]], ["einreichen", "Einreichen", ["#erCard"]], ["statistik", "Statistik", ["#erStats", "#erCr"]]] },
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
@@ -7188,6 +7276,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "ruhe/lernen": "Hier siehst du, welche Szenen und Längen bei Quiet Corner die meisten Aufrufe bringen.",
     "ruhe/look": "Hier siehst du Banner und Profilbild von Quiet Corner.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
+    "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
     "social": "Hier siehst du, was auf Instagram und TikTok läuft und wie weit dein Profil eingerichtet ist.",
     "kampagnen/kampagnen": "Hier verknüpfst du Kampagnen und gibst Videos ab, aus denen der Clipper Clips macht.",
     "kampagnen/freigabe": "Hier siehst du alle Clips je Video. Neue Clips gibst du frei oder lehnst sie ab.",
@@ -7295,6 +7384,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function stAgent(id) { var a = agentById(id); if (!a) return null; var s = effState(a); return s === "fehler" ? "err" : s === "aus" ? "off" : s === "wartet" ? "warn" : "ok"; }
   var STW = { ok: "Läuft", warn: "Wartet", err: "Fehler", todo: "Zu tun", off: "Aus", done: "Erledigt" };
   var UI_CARDS = [
+    // Mia (Twitch)
+    { q: "#miaChecks", what: "Prüft jede Minute, ob der Mia-PC antwortet, Mia verbunden ist, ihr Gehirn läuft und der Stream live ist.",
+      st: function (d) { var M = d.mia || {}; if (!M.configured) return ["todo", "Einrichten", "Adresse fehlt"];
+        return [M.ampel === "ok" ? "ok" : M.ampel === "off" ? "off" : M.ampel, { ok: "Läuft", warn: "Prüfen", err: "Fehler", off: "Aus" }[M.ampel] || "Aus", M.live ? stNum(M.zuschauer || 0, "Zuschauer", "Zuschauer") : "offline"]; } },
+    { q: "#miaShowCard", what: "Welches Spiel Mia gerade gegen den Chat spielt und wer in der Bestenliste vorn liegt." },
+    { q: "#miaAff", what: "Wie weit Mia vom Twitch-Affiliate-Status weg ist. Erst dann kann Twitch Werbung schalten. Die Auszahlung läuft über das Konto eines Elternteils.",
+      st: function (d) { var A = (d.mia || {}).affiliate || []; var ok = A.filter(function (a) { return a.ok; }).length; return [ok === 4 ? "done" : "todo", ok === 4 ? "Geschafft" : "Unterwegs", ok + " von 4 erfüllt"]; } },
+    { q: "#miaSetup", what: "Hier trägst du einmal die Adresse vom Mia-PC und deinen Twitch-Namen ein." },
     // Zentrale
     { q: "#vsCard", what: "Sucht alle 6 Stunden in der öffentlichen Übersicht von Content Rewards nach Kampagnen, die zu dir passen. Beitreten machst du selbst.",
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
@@ -7979,6 +8076,30 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   .tl li::before { left: 56px; }
   .tl a b, .best a b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
+.mia-hero { display: flex; align-items: center; gap: 18px; padding: 22px 24px; margin-bottom: 18px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
+.mia-hero .big { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--muted); box-shadow: 0 0 0 6px rgba(255, 255, 255, .05); }
+.mia-hero.ok .big { background: #30d158; box-shadow: 0 0 0 6px rgba(48, 209, 88, .18), 0 0 24px rgba(48, 209, 88, .6); animation: miaPulse 2.4s ease-in-out infinite; }
+.mia-hero.warn .big { background: #ffd60a; box-shadow: 0 0 0 6px rgba(255, 214, 10, .18); }
+.mia-hero.err .big { background: #ff453a; box-shadow: 0 0 0 6px rgba(255, 69, 58, .2), 0 0 24px rgba(255, 69, 58, .5); }
+.mia-hero h2 { margin: 0; font: 650 24px/1.2 var(--f-display); letter-spacing: -.01em; }
+.mia-hero p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.mia-hero .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+@keyframes miaPulse { 50% { box-shadow: 0 0 0 10px rgba(48, 209, 88, .08), 0 0 30px rgba(48, 209, 88, .7); } }
+@media (prefers-reduced-motion: reduce) { .mia-hero.ok .big { animation: none; } }
+.mia-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.mia-row:last-child { border-bottom: 0; }
+.mia-row .d { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #ff453a; }
+.mia-row .d.ok { background: #30d158; } .mia-row .d.soft { background: #8e8e93; }
+.mia-row b { font-weight: 600; } .mia-row span { margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; overflow-wrap: anywhere; }
+.mia-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; margin-top: 8px; }
+.mia-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.mia-bar i.ok { background: #30d158; }
+.mia-aff { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.mia-aff small { color: var(--muted); font-size: 12px; }
+.mia-aff b { display: block; font: 650 20px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.mia-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.mia-form label { font-size: 12px; color: var(--muted); display: grid; gap: 6px; min-width: 0; }
+@media (max-width: 860px) { .mia-aff { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mia-form { grid-template-columns: minmax(0, 1fr); } .mia-hero { flex-wrap: wrap; } .mia-hero .acts { margin-left: 0; } }
 .qc-state { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 18px; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
 .qc-state .msg { flex: 1 1 260px; }
 .qc-connect { flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }

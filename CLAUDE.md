@@ -896,3 +896,14 @@ Die Firmen-Folgen (Abo Motors, Burger, Rakete, Games, täglich 20 Uhr) bekamen i
 Darum `firma_on` (Standard `false`): `store.firma_hour(cfg)` gibt dann `None`, nichts wird geplant, gerendert oder hochgeladen,
 und der Vorrat der normalen Shorts rendert auch um 20 Uhr weiter. Code, Spielstand (`firma.json`) und alte Videos bleiben.
 Wieder an: Kanäle > Erweitert > Sendezeiten und Sichtbarkeit > „Firmen-Spiel“ auf „An“. Die 8 Shorts + langes Video bleiben gleich.
+
+## Mia auf Twitch (seit 08.12.2026, Julius' Wunsch)
+
+Julius' KI-VTuberin „Mia“ (Open-LLM-VTuber + Mia-Show, Dateien in `/mnt/project-files/vtuber-mia/`) läuft **nicht** in diesem Repo,
+sondern auf seinem eigenen Windows-PC (GTX 1050 Ti). Die Zentrale zeigt nur den Stand: Reiter Kanäle > „Mia (Twitch)“ (`#mia`, `mia.py`).
+
+- `mia_worker` fragt jede Minute `http://<mia_url>:12400/status` (Mia-Show) und öffentlich DecAPI (Live, Zuschauer, Follower, ohne Schlüssel).
+  Config `mia_url`, `mia_twitch` (Karte „Einrichten“). Live-Minuten und Zuschauer pro Tag in `mia.json` (35 Tage) für den Affiliate-Fortschritt.
+- Ampel: grün alles ok, gelb Mia läuft aber nicht live, rot ein Teil fehlt in der Sendezeit, grau außerhalb der Sendezeit oder nicht eingerichtet.
+  Push nur über `push.alert`, wenn Mia in der Sendezeit über 10 Minuten nicht antwortet.
+- Nichts auf Twitch schreiben, nichts automatisch posten. Test: `tests/mia_test.py`.

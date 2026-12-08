@@ -33,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import abgabe
 import agents
+import mia
 import push
 import videocheck
 import vorschlaege
@@ -763,6 +764,17 @@ def push_worker():
         except Exception:  # noqa: BLE001
             traceback.print_exc()
         time.sleep(60)
+
+
+def mia_worker():
+    """Eigener Faden: jede Minute Mia-PC und Twitch prüfen (Sendezeit mitzählen, Push wenn Mia ausfällt)."""
+    while True:
+        try:
+            if mia.settings()["host"] or mia.settings()["twitch"]:
+                mia.refresh()
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        time.sleep(mia.EVERY)
 
 
 def clipi_worker():
@@ -2105,7 +2117,8 @@ class Handler(BaseHTTPRequestHandler):
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
-                                                   "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary()},
+                                                   "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary(),
+                                                   "mia": store._safe(mia.summary, {})},
                                                   working=tasks_now(), repo=bool(SCRIPTS_REPO)))
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
@@ -2480,6 +2493,15 @@ class Handler(BaseHTTPRequestHandler):
             status["connect_en"] = {"status": "idle"}
             store.log("warn", "Englischer Kanal getrennt.")
             return self.send(200, {"ok": True})
+        if p == "/api/mia/settings":
+            try:
+                ms = mia.save(data.get("host"), data.get("twitch"))
+            except ValueError as e:
+                return self.send(400, {"error": str(e)})
+            background(mia.refresh)
+            return self.send(200, {"ok": True, **ms})
+        if p == "/api/mia/check":
+            return self.send(200, mia.refresh())
         if p == "/api/en/settings":
             store.save_config(en_on=bool(data.get("on")))
             return self.send(200, {"ok": True})
@@ -3068,6 +3090,7 @@ def main():
     threading.Thread(target=push_worker, daemon=True).start()
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
+    threading.Thread(target=mia_worker, daemon=True).start()
     threading.Thread(target=ready_worker, daemon=True).start()
     background(warm_thumbs)
     print(f"Shorts-Zentrale läuft auf Port {PORT}", flush=True)

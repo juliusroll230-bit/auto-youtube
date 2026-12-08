@@ -161,6 +161,8 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 | Englischer Kanal: „Englischen Kanal verbinden“ | A | Reiter Kanäle > Englisch (EN), nur solange nicht verbunden |
 | Englischer Kanal: Pausieren, Trennen | B | ⋯ oben im Reiter Englisch (EN) |
 | Die ganze Geschichte (Samstag): Ein-/Ausschalten | B | aufklappbar „Einstellungen“ unten in der Karte (Sendeplan) |
+| Mia (Twitch): „Stream ansehen“, „Jetzt prüfen“ | A | oben im Reiter Mia (Twitch), Statuszeile |
+| Mia (Twitch): Adresse vom Mia-PC, Twitch-Name, „Speichern“ | A | Karte „Einrichten“ unten im Reiter |
 
 ## Was jede Karte neu zeigt
 
