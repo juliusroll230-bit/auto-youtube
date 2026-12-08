@@ -6,11 +6,101 @@
  },
  "videos": [
   {
+   "id": "m8Me6OUQ0C4",
+   "title": "In dieser Stadt kostet jedes Wort einen Cent 💰",
+   "text": "In dieser Stadt kostet jedes Wort einen Cent. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 0,
+   "published": "2026-12-08T18:35:54+00:00",
+   "thumb": "thumbs/m8Me6OUQ0C4.jpg"
+  },
+  {
+   "id": "3W6Hm7eLw3E",
+   "title": "In dieser Stadt gibt es keine Uhren, nur einen Hahn 🐓",
+   "text": "In dieser Stadt gibt es keine Uhren. Man fragt den Hahn. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 179,
+   "published": "2026-12-08T17:35:47+00:00",
+   "thumb": "thumbs/3W6Hm7eLw3E.jpg"
+  },
+  {
+   "id": "1kCReKYAZpY",
+   "title": "In dieser Stadt geht man Treppen nur rückwärts 🪜",
+   "text": "In dieser Stadt darf man Treppen nur rückwärts gehen. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 236,
+   "published": "2026-12-08T16:36:14+00:00",
+   "thumb": "thumbs/1kCReKYAZpY.jpg"
+  },
+  {
+   "id": "HB_wiHmI8Gw",
+   "title": "In dieser Stadt wird dein Schatten nachts zum Haustier 🐕",
+   "text": "In dieser Stadt wird dein Schatten nachts zum Haustier. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 190,
+   "published": "2026-12-08T15:36:18+00:00",
+   "thumb": "thumbs/HB_wiHmI8Gw.jpg"
+  },
+  {
+   "id": "sYpzHK7opww",
+   "title": "In dieser Stadt sprechen die Briefkästen 📬",
+   "text": "In dieser Stadt sprechen alle Briefkästen. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 201,
+   "published": "2026-12-08T14:36:14+00:00",
+   "thumb": "thumbs/sYpzHK7opww.jpg"
+  },
+  {
+   "id": "WSh0KFVaZOU",
+   "title": "In dieser Stadt schiebt jeder den Bus an 🚌",
+   "text": "In dieser Stadt muss jeder Fahrgast den Bus anschieben. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 457,
+   "published": "2026-12-08T13:36:27+00:00",
+   "thumb": "thumbs/WSh0KFVaZOU.jpg"
+  },
+  {
+   "id": "Xg_KkbKXIyY",
+   "title": "Gibt es die Männergrippe wirklich? 🤧",
+   "text": "Aktuell in der Blockwelt: Neue Berichte über Studien (Meldungen der Apotheken Umschau und der Frankfurter Rundschau, Dezember 2026) fragen, ob Männer bei Virusinfekten wirklich schwerer erkranken. Unter Forschenden ist das umstritten.",
+   "niche": "Wissen",
+   "views": 439,
+   "published": "2026-12-08T12:35:55+00:00",
+   "thumb": "thumbs/Xg_KkbKXIyY.jpg"
+  },
+  {
+   "id": "rUdufNb7dt4",
+   "title": "Das kleine Loch im Flugzeugfenster 🛫",
+   "text": "Erklärt in der Blockwelt: Wozu das winzige Loch im Flugzeugfenster da ist und warum es dich schützt.",
+   "niche": "Wissen",
+   "views": 298,
+   "published": "2026-12-08T11:35:48+00:00",
+   "thumb": "thumbs/rUdufNb7dt4.jpg"
+  },
+  {
+   "id": "_xK8f-_K2Kk",
+   "title": "In dieser Stadt macht dein Lieblingsessen dich stark 🥦",
+   "text": "In dieser Stadt bestimmt dein Lieblingsessen deine Superkraft. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 798,
+   "published": "2026-12-08T10:36:20+00:00",
+   "thumb": "thumbs/_xK8f-_K2Kk.jpg"
+  },
+  {
+   "id": "kzzTsDkrtf0",
+   "title": "In dieser Stadt bestimmt deine Mütze deinen Job 🧢",
+   "text": "In dieser Stadt bestimmt die Farbe deiner Mütze deinen Job. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 363,
+   "published": "2026-12-08T09:36:37+00:00",
+   "thumb": "thumbs/kzzTsDkrtf0.jpg"
+  },
+  {
    "id": "wcO5Qj3zhp4",
    "title": "In dieser Stadt wird Pizza nach 10 Minuten wieder Teig 🍕",
    "text": "In dieser Stadt wird jede Pizza nach zehn Minuten wieder zu Teig. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 619,
+   "views": 750,
    "published": "2026-12-07T16:36:42+00:00",
    "thumb": "thumbs/wcO5Qj3zhp4.jpg"
   },
@@ -19,7 +109,7 @@
    "title": "In dieser Stadt rennt der Ball weg, wenn du schreist ⚽",
    "text": "In dieser Stadt rennt jeder Ball weg, wenn jemand schreit. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 754,
+   "views": 863,
    "published": "2026-12-07T15:36:05+00:00",
    "thumb": "thumbs/rRRxJTSFNkw.jpg"
   },
@@ -28,7 +118,7 @@
    "title": "In dieser Stadt regnet es über dem Traurigsten 🌧️",
    "text": "In dieser Stadt regnet es immer über dem traurigsten Menschen. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 354,
+   "views": 414,
    "published": "2026-12-07T14:36:05+00:00",
    "thumb": "thumbs/xn0wfor7dBA.jpg"
   },
@@ -37,7 +127,7 @@
    "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
    "text": "In dieser Stadt wächst jedes Haus, wenn darin gelacht wird. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 1169,
+   "views": 1207,
    "published": "2026-12-07T13:36:05+00:00",
    "thumb": "thumbs/8huKIbLKJiQ.jpg"
   },
@@ -46,99 +136,9 @@
    "title": "In dieser Stadt hat jeder nur 1000 Schritte am Tag 👣",
    "text": "In dieser Stadt hat jeder nur tausend Schritte am Tag. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 885,
+   "views": 888,
    "published": "2026-12-07T10:36:21+00:00",
    "thumb": "thumbs/xY-aOnrtlyc.jpg"
-  },
-  {
-   "id": "dzkKmSZrqMo",
-   "title": "Warum läuft dir beim Weinen die Nase? 😢",
-   "text": "Erklärt in der Blockwelt: Warum Tränen nicht nur über die Wangen laufen, sondern auch durch die Nase.",
-   "niche": "Wissen",
-   "views": 896,
-   "published": "2026-12-06T16:35:45+00:00",
-   "thumb": "thumbs/dzkKmSZrqMo.jpg"
-  },
-  {
-   "id": "cmKZ7ukpce0",
-   "title": "Was passiert, wenn du nie Nägel schneidest? 💅",
-   "text": "Erklärt in der Blockwelt: Wie schnell Fingernägel wachsen und was passiert, wenn niemand sie jemals kürzt.",
-   "niche": "Wissen",
-   "views": 957,
-   "published": "2026-12-06T15:35:43+00:00",
-   "thumb": "thumbs/cmKZ7ukpce0.jpg"
-  },
-  {
-   "id": "qgbl1aCroW0",
-   "title": "Warum schmeckt Kaffee irgendwann doch? ☕",
-   "text": "Aktuell in der Blockwelt: Forschende der Universität Kalifornien in San Francisco und aus Köln haben in der Fachzeitschrift Nature beschrieben, wie der Darm dem Gehirn beibringt, Geschmäcker zu mögen (Meldungen vom 28.11.2026).",
-   "niche": "Wissen",
-   "views": 866,
-   "published": "2026-12-06T13:36:09+00:00",
-   "thumb": "thumbs/qgbl1aCroW0.jpg"
-  },
-  {
-   "id": "i0X0eM8jRaM",
-   "title": "Woher kommen die bunten Farben im Herbst? 🍂",
-   "text": "Erklärt in der Blockwelt: Warum Blätter im Herbst gelb, orange und rot werden und woher die Farben kommen.",
-   "niche": "Wissen",
-   "views": 836,
-   "published": "2026-12-06T13:31:20+00:00",
-   "thumb": "thumbs/i0X0eM8jRaM.jpg"
-  },
-  {
-   "id": "6yFcWkH1WTM",
-   "title": "Was passiert, wenn du nie Schmerz spürst? 🔥",
-   "text": "Erklärt in der Blockwelt: Was mit Menschen passiert, die wegen einer sehr seltenen Veranlagung keinen Schmerz spüren.",
-   "niche": "Wissen",
-   "views": 892,
-   "published": "2026-12-06T09:35:48+00:00",
-   "thumb": "thumbs/6yFcWkH1WTM.jpg"
-  },
-  {
-   "id": "bwWJrgjRPQs",
-   "title": "Dschingis Khan: Wo liegt sein Grab? 🏔️",
-   "text": "Der Herrscher der Mongolen starb 1227, und sein Grab wurde nie sicher gefunden. Wir erzählen, was Quellen sagen, was nur Sage ist und warum die Suche bis heute weitergeht. Quellen: Royal Society for Asian Affairs (Robin Ackroyd), Amicus Mongolia, UNESCO-Welterbeliste.",
-   "niche": "Geschichte",
-   "views": 0,
-   "published": "2026-12-05T19:15:46+00:00",
-   "thumb": "thumbs/bwWJrgjRPQs.jpg"
-  },
-  {
-   "id": "Jyct59e3w3Y",
-   "title": "Warum hast du Heißhunger auf Süßes? 🍫",
-   "text": "Erklärt in der Blockwelt: Warum dein Kopf nach Süßem verlangt, obwohl du längst satt bist.",
-   "niche": "Wissen",
-   "views": 998,
-   "published": "2026-12-05T16:35:48+00:00",
-   "thumb": "thumbs/Jyct59e3w3Y.jpg"
-  },
-  {
-   "id": "a4R_cGu6l4g",
-   "title": "Warum war die Erde zwei Grad zu warm? 🌡️",
-   "text": "Aktuell in der Blockwelt: Der Klimadienst Copernicus der EU meldete Ende November 2026 mehrere Tage, an denen die Erde mehr als zwei Grad wärmer war als in der Zeit von 1850 bis 1900 (Meldungen vom 23. bis 27.11.2026).",
-   "niche": "Wissen",
-   "views": 805,
-   "published": "2026-12-05T15:35:46+00:00",
-   "thumb": "thumbs/a4R_cGu6l4g.jpg"
-  },
-  {
-   "id": "XhHpQSDHBxI",
-   "title": "Wer steckt die Zettel in die Bücher? 📚",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: In den Büchern der Schulbücherei stecken Zettel mit einem Satz, und niemand weiß, von wem.",
-   "niche": "Geschichte",
-   "views": 775,
-   "published": "2026-12-05T13:35:42+00:00",
-   "thumb": "thumbs/XhHpQSDHBxI.jpg"
-  },
-  {
-   "id": "gWruyyh3FL4",
-   "title": "Warum Papa immer ein zweites Paar Handschuhe hat 🧤",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa trägt jeden Winter ein zweites Paar Handschuhe herum, das ihm gar nicht passt.",
-   "niche": "Geschichte",
-   "views": 979,
-   "published": "2026-12-05T11:36:01+00:00",
-   "thumb": "thumbs/gWruyyh3FL4.jpg"
   }
  ]
 }
