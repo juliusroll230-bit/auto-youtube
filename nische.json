@@ -243,13 +243,13 @@
    "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json"
   },
   {
-   "slug": "erklaert-block-nie-wieder-friseur",
-   "title": "Was passiert, wenn du nie zum Friseur gehst? 💇",
-   "views": 987,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
+   "slug": "erklaert-block-heisshunger-suesses",
+   "title": "Warum hast du Heißhunger auf Süßes? 🍫",
+   "views": 998,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-07T13:38:44+00:00",
+ "updated_at": "2026-12-08T04:26:18+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

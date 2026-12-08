@@ -6,11 +6,38 @@
  },
  "videos": [
   {
+   "id": "wcO5Qj3zhp4",
+   "title": "In dieser Stadt wird Pizza nach 10 Minuten wieder Teig 🍕",
+   "text": "In dieser Stadt wird jede Pizza nach zehn Minuten wieder zu Teig. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 619,
+   "published": "2026-12-07T16:36:42+00:00",
+   "thumb": "thumbs/wcO5Qj3zhp4.jpg"
+  },
+  {
+   "id": "rRRxJTSFNkw",
+   "title": "In dieser Stadt rennt der Ball weg, wenn du schreist ⚽",
+   "text": "In dieser Stadt rennt jeder Ball weg, wenn jemand schreit. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 754,
+   "published": "2026-12-07T15:36:05+00:00",
+   "thumb": "thumbs/rRRxJTSFNkw.jpg"
+  },
+  {
+   "id": "xn0wfor7dBA",
+   "title": "In dieser Stadt regnet es über dem Traurigsten 🌧️",
+   "text": "In dieser Stadt regnet es immer über dem traurigsten Menschen. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 354,
+   "published": "2026-12-07T14:36:05+00:00",
+   "thumb": "thumbs/xn0wfor7dBA.jpg"
+  },
+  {
    "id": "8huKIbLKJiQ",
    "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
    "text": "In dieser Stadt wächst jedes Haus, wenn darin gelacht wird. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 0,
+   "views": 1169,
    "published": "2026-12-07T13:36:05+00:00",
    "thumb": "thumbs/8huKIbLKJiQ.jpg"
   },
@@ -19,7 +46,7 @@
    "title": "In dieser Stadt hat jeder nur 1000 Schritte am Tag 👣",
    "text": "In dieser Stadt hat jeder nur tausend Schritte am Tag. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 429,
+   "views": 885,
    "published": "2026-12-07T10:36:21+00:00",
    "thumb": "thumbs/xY-aOnrtlyc.jpg"
   },
@@ -28,7 +55,7 @@
    "title": "Warum läuft dir beim Weinen die Nase? 😢",
    "text": "Erklärt in der Blockwelt: Warum Tränen nicht nur über die Wangen laufen, sondern auch durch die Nase.",
    "niche": "Wissen",
-   "views": 894,
+   "views": 896,
    "published": "2026-12-06T16:35:45+00:00",
    "thumb": "thumbs/dzkKmSZrqMo.jpg"
   },
@@ -37,7 +64,7 @@
    "title": "Was passiert, wenn du nie Nägel schneidest? 💅",
    "text": "Erklärt in der Blockwelt: Wie schnell Fingernägel wachsen und was passiert, wenn niemand sie jemals kürzt.",
    "niche": "Wissen",
-   "views": 942,
+   "views": 957,
    "published": "2026-12-06T15:35:43+00:00",
    "thumb": "thumbs/cmKZ7ukpce0.jpg"
   },
@@ -46,7 +73,7 @@
    "title": "Warum schmeckt Kaffee irgendwann doch? ☕",
    "text": "Aktuell in der Blockwelt: Forschende der Universität Kalifornien in San Francisco und aus Köln haben in der Fachzeitschrift Nature beschrieben, wie der Darm dem Gehirn beibringt, Geschmäcker zu mögen (Meldungen vom 28.11.2026).",
    "niche": "Wissen",
-   "views": 868,
+   "views": 866,
    "published": "2026-12-06T13:36:09+00:00",
    "thumb": "thumbs/qgbl1aCroW0.jpg"
   },
@@ -55,7 +82,7 @@
    "title": "Woher kommen die bunten Farben im Herbst? 🍂",
    "text": "Erklärt in der Blockwelt: Warum Blätter im Herbst gelb, orange und rot werden und woher die Farben kommen.",
    "niche": "Wissen",
-   "views": 837,
+   "views": 836,
    "published": "2026-12-06T13:31:20+00:00",
    "thumb": "thumbs/i0X0eM8jRaM.jpg"
   },
@@ -64,7 +91,7 @@
    "title": "Was passiert, wenn du nie Schmerz spürst? 🔥",
    "text": "Erklärt in der Blockwelt: Was mit Menschen passiert, die wegen einer sehr seltenen Veranlagung keinen Schmerz spüren.",
    "niche": "Wissen",
-   "views": 893,
+   "views": 892,
    "published": "2026-12-06T09:35:48+00:00",
    "thumb": "thumbs/6yFcWkH1WTM.jpg"
   },
@@ -82,7 +109,7 @@
    "title": "Warum hast du Heißhunger auf Süßes? 🍫",
    "text": "Erklärt in der Blockwelt: Warum dein Kopf nach Süßem verlangt, obwohl du längst satt bist.",
    "niche": "Wissen",
-   "views": 970,
+   "views": 998,
    "published": "2026-12-05T16:35:48+00:00",
    "thumb": "thumbs/Jyct59e3w3Y.jpg"
   },
@@ -91,7 +118,7 @@
    "title": "Warum war die Erde zwei Grad zu warm? 🌡️",
    "text": "Aktuell in der Blockwelt: Der Klimadienst Copernicus der EU meldete Ende November 2026 mehrere Tage, an denen die Erde mehr als zwei Grad wärmer war als in der Zeit von 1850 bis 1900 (Meldungen vom 23. bis 27.11.2026).",
    "niche": "Wissen",
-   "views": 786,
+   "views": 805,
    "published": "2026-12-05T15:35:46+00:00",
    "thumb": "thumbs/a4R_cGu6l4g.jpg"
   },
@@ -100,7 +127,7 @@
    "title": "Wer steckt die Zettel in die Bücher? 📚",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: In den Büchern der Schulbücherei stecken Zettel mit einem Satz, und niemand weiß, von wem.",
    "niche": "Geschichte",
-   "views": 764,
+   "views": 775,
    "published": "2026-12-05T13:35:42+00:00",
    "thumb": "thumbs/XhHpQSDHBxI.jpg"
   },
@@ -109,36 +136,9 @@
    "title": "Warum Papa immer ein zweites Paar Handschuhe hat 🧤",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa trägt jeden Winter ein zweites Paar Handschuhe herum, das ihm gar nicht passt.",
    "niche": "Geschichte",
-   "views": 907,
+   "views": 979,
    "published": "2026-12-05T11:36:01+00:00",
    "thumb": "thumbs/gWruyyh3FL4.jpg"
-  },
-  {
-   "id": "3UU8Yj50jNY",
-   "title": "Warum geht dein Handy in der Kälte aus? 🥶",
-   "text": "Erklärt in der Blockwelt: Warum sich ein Handy bei Kälte abschalten kann, obwohl der Akku noch nicht leer ist.",
-   "niche": "Wissen",
-   "views": 899,
-   "published": "2026-12-05T09:35:56+00:00",
-   "thumb": "thumbs/3UU8Yj50jNY.jpg"
-  },
-  {
-   "id": "d_NTKsljxMU",
-   "title": "Der Bloop: Das lauteste Geräusch der Tiefsee 🌊",
-   "text": "1997 hörten Forscher im Pazifik ein Geräusch, das lauter war als jeder Wal. Wir erzählen die Geschichte vom Bloop, von den fünf weiteren ungeklärten Tönen der NOAA und davon, was Forscher später über seine Quelle herausfanden. Quellen: NOAA Ocean Service, NOAA PMEL, Gizmodo.",
-   "niche": "Wissen",
-   "views": 45,
-   "published": "2026-12-04T19:08:00+00:00",
-   "thumb": "thumbs/d_NTKsljxMU.jpg"
-  },
-  {
-   "id": "ffVAi-Qm9kY",
-   "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
-   "text": "Ein Trend-Witz in der Blockwelt: In dieser Stadt zählt jeder 10.000 Schritte am Tag, nur ich laufe einen mehr. Und woher die Zahl wirklich kommt.",
-   "niche": "Wissen",
-   "views": 1014,
-   "published": "2026-12-04T18:35:54+00:00",
-   "thumb": "thumbs/ffVAi-Qm9kY.jpg"
   }
  ]
 }
