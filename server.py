@@ -151,8 +151,11 @@ def tts():
 
 
 def video_voice():
-    """Stimme für die Videos: Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme."""
+    """Stimme für die Videos: ElevenLabs oder Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme."""
     cfg = store.config()
+    if cfg.get("eleven_key") and cfg.get("eleven_voice"):
+        import elevenlabs
+        return elevenlabs.Voice(tts(), cfg["eleven_key"], cfg["eleven_voice"], "", cfg.get("eleven_voice_warm", ""))
     if cfg.get("fish_key") and cfg.get("fish_voice"):
         import fishtts
         return fishtts.Voice(tts(), cfg["fish_key"], cfg["fish_voice"], cfg.get("fish_voice_dark", ""),
@@ -2240,7 +2243,20 @@ class Handler(BaseHTTPRequestHandler):
         text = "Hallo! So klingt die Stimme deiner Shorts mit diesem Sprechtempo."
         conf = store.config()
         which = q.get("fish", [""])[0]
-        if which and conf.get("fish_key"):  # Hörprobe der Fish-Audio-Stimme (normal oder dunkel)
+        eleven = q.get("eleven", [""])[0]
+        if eleven and conf.get("eleven_key"):  # Hörprobe der ElevenLabs-Stimme (normal oder warm)
+            import elevenlabs
+            vid = (conf.get("eleven_voice_warm") if eleven == "warm" else "") or conf.get("eleven_voice")
+            if not vid:
+                return self.send(400, {"error": "Bitte zuerst eine Stimme eintragen."})
+            try:
+                with working("sprecher", task="Spricht eine Hörprobe mit ElevenLabs"):
+                    audio = elevenlabs.speak("Vor hundertfünfzig Jahren hämmert ein Golfer absichtlich Dellen in seinen "
+                                             "neuen Ball. Siehst du, genau deshalb fliegt er weiter.", conf["eleven_key"],
+                                             vid, voice.config.sample_rate)
+            except Exception as e:
+                return self.send(502, {"error": str(e)})
+        elif which and conf.get("fish_key"):  # Hörprobe der Fish-Audio-Stimme (normal oder dunkel)
             import fishtts
             vid = {"dark": conf.get("fish_voice_dark"), "warm": conf.get("fish_voice_warm")}.get(which) or conf.get("fish_voice")
             if not vid:
@@ -2418,6 +2434,16 @@ class Handler(BaseHTTPRequestHandler):
                 changes["stock_key"] = data["stock_key"].strip()  # leer = Clips ausschalten
             if isinstance(data.get("fish_key"), str):
                 changes["fish_key"] = data["fish_key"].strip()  # leer = eingebaute Stimme
+            if isinstance(data.get("eleven_key"), str):
+                changes["eleven_key"] = data["eleven_key"].strip()  # leer = ElevenLabs aus
+            for k in ("eleven_voice", "eleven_voice_warm"):
+                if isinstance(data.get(k), str):
+                    import elevenlabs
+                    vid = elevenlabs.voice_id(data[k])
+                    if data[k].strip() and not vid:
+                        return self.send(400, {"error": "Das ist keine ElevenLabs-Stimme. Bitte die Voice ID "
+                                                        "(„Copy voice ID“ in der Voice Library) einfügen."})
+                    changes[k] = vid
             for k in ("fish_voice", "fish_voice_dark", "fish_voice_warm"):
                 if isinstance(data.get(k), str):
                     import fishtts

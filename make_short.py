@@ -175,17 +175,17 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
     import fishtts
     if cta:
         segments = list(segments) + [{"text": cta}]
-    if isinstance(tts, fishtts.Voice):  # Fish Audio ist eingerichtet
+    if isinstance(tts, fishtts.Voice):  # Fish Audio oder ElevenLabs ist eingerichtet
         try:
-            # Fish-Stimmen nicht verstellen, nur Tempo und Hall übernehmen
-            spoken = [fishtts.speak(seg["text"].replace("*", ""), tts.key, tts.pick(mood, voice), rate,
-                                    speed=SPEED / (speed * slower)) for seg in segments]
+            # Fremd-Stimmen nicht verstellen, nur Tempo und Hall übernehmen
+            spoken = [tts.say(seg["text"].replace("*", ""), mood, voice, rate,
+                              speed=SPEED / (speed * slower)) for seg in segments]
             if echo:
                 spoken = [voice_color(x, rate, voice, pitch=1.0) for x in spoken]
             tts.error = None
         except Exception as e:  # Schlüssel, Guthaben oder Netz: dann spricht Piper
             tts.error = str(e)
-            print("Fish Audio nicht erreichbar, nehme Piper:", e)
+            print(tts.name, "nicht erreichbar, nehme Piper:", e)
             spoken = None
     if spoken is None:
         spoken = []

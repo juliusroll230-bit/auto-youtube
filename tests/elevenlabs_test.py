@@ -1,0 +1,70 @@
+"""ElevenLabs-Stimme (elevenlabs.py): ID erkennen, Anfrage bauen, Ton lesen, Rückfall auf Piper. Kein Netz."""
+import io
+import json
+import os
+import sys
+import urllib.error
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import numpy as np
+
+import elevenlabs
+import fishtts
+
+VID = "21m00Tcm4TlvDq8ikWAM"
+assert elevenlabs.voice_id(VID) == VID
+assert elevenlabs.voice_id(f"https://elevenlabs.io/app/voice-library?voiceId=x  ") == ""
+assert elevenlabs.voice_id(f"https://elevenlabs.io/app/voice-lab/share/{VID}") == VID
+assert elevenlabs.voice_id("hallo welt") == ""
+
+b = elevenlabs.body("Hallo", speed=2.0)
+assert b["model_id"] == "eleven_multilingual_v2" and b["voice_settings"]["speed"] == 1.2
+assert elevenlabs.body("Hallo", speed=0.1)["voice_settings"]["speed"] == 0.7
+
+# Ton: 0,1 s Stille, 0,5 s Sinus, 0,1 s Stille in 24 kHz -> 22,05 kHz, Stille gekürzt
+t = np.arange(int(0.5 * 24000)) / 24000
+x = np.concatenate([np.zeros(2400), 0.5 * np.sin(2 * np.pi * 220 * t), np.zeros(2400)])
+pcm = (x * 32767).astype("<i2").tobytes()
+y = elevenlabs.decode(pcm, 22050)
+assert y.dtype == np.float32 and 0.5 < len(y) / 22050 < 0.65, len(y) / 22050
+
+sent = {}
+
+
+class Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def fake_ok(req, timeout=0):
+    sent["url"], sent["key"], sent["body"] = req.full_url, req.get_header("Xi-api-key"), json.loads(req.data)
+    return Resp(pcm)
+
+
+elevenlabs.urllib.request.urlopen = fake_ok
+v = elevenlabs.Voice(None, "geheim", VID, "", "WARMvoice1234567890ab")
+assert isinstance(v, fishtts.Voice) and v.name == "ElevenLabs"
+out = v.say("Siehst du, so geht das.", "neugierig", "klar", 22050)
+assert len(out) > 1000 and VID in sent["url"] and "pcm_24000" in sent["url"] and sent["key"] == "geheim"
+v.say("Warm", "warm", None, 22050)
+assert "WARMvoice1234567890ab" in sent["url"]
+
+
+def fake_401(req, timeout=0):
+    raise urllib.error.HTTPError(req.full_url, 401, "no", {}, None)
+
+
+elevenlabs.urllib.request.urlopen = fake_401
+try:
+    elevenlabs.speak("x", "k", VID, 22050)
+    raise SystemExit("Fehler erwartet")
+except RuntimeError as e:
+    assert "Schlüssel ungültig" in str(e)
+
+# make_short nimmt bei Fehler wieder Piper (gleicher Weg wie Fish Audio)
+src = open(os.path.join(os.path.dirname(__file__), "..", "make_short.py"), encoding="utf-8").read()
+assert "tts.say(" in src and "tts.name" in src
+print("elevenlabs ok")

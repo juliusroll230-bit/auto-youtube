@@ -941,3 +941,10 @@ sondern auf seinem eigenen Windows-PC (GTX 1050 Ti). Die Zentrale zeigt nur den 
 - Ampel: grün alles ok, gelb Mia läuft aber nicht live, rot ein Teil fehlt in der Sendezeit, grau außerhalb der Sendezeit oder nicht eingerichtet.
   Push nur über `push.alert`, wenn Mia in der Sendezeit über 10 Minuten nicht antwortet.
 - Nichts auf Twitch schreiben, nichts automatisch posten. Test: `tests/mia_test.py`.
+
+## Stimme von ElevenLabs (seit 08.12.2026, Julius' Wunsch)
+
+`elevenlabs.py` (Modell `eleven_multilingual_v2`, Ton `pcm_24000`), Karte „Stimme von ElevenLabs“ unter Kanäle > Erweitert > Mehr Einstellungen,
+Config `eleven_key`, `eleven_voice`, `eleven_voice_warm`. Geht vor Fish Audio (`server.video_voice`), fällt bei Fehlern auf Piper zurück
+(`make_short`, `tts.say`). **Den Schlüssel nie ins Repo, in Tests, Logs oder Notizen schreiben**, nur Julius trägt ihn in der Zentrale ein.
+Gratis-Tarif erlaubt keine kommerzielle Nutzung, für den monetarisierten Kanal braucht es einen bezahlten Tarif. Test: `tests/elevenlabs_test.py`.
