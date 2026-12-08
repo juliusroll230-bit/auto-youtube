@@ -53,6 +53,40 @@ Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Vi
 - **Auswertung ca. 14.12.:** Ø Aufrufe der Stadt-Woche gegen die Woche davor (gleiche 5 Plätze am Tag) und „Trend-Witz“ unter Video-Typ.
   Liegt die Stadt-Woche klar vorn, Julius vorschlagen, mehr davon im Mix zu behalten. Test: `tests/stadt_woche_test.py`.
 
+## Rezept „Wahre Geschichte“ im Stil von Rick's Clips (ab 14.12.2026, Julius' Entscheidung vom 08.12.2026)
+
+Julius 08.12.: Beim Schreiben und Bauen immer dieses Rezept beachten (wahre Geschichte, jemand tut etwas, das dumm aussieht, Physik oder
+Geschichte geben ihm recht, wie der Golfball mit Dellen) und „richtig gut aussehen wie @RicksClips3000“, gelernt aus zwei Anleitungs-Videos
+(Mr omi „How to Make Viral Animated Shorts Using Claude“, Mr Quad „How I Cracked the Viral Rick's Clips Shorts“). Nur Art und Regeln
+übernommen, keine Themen, Texte, Figuren oder Bilder von Rick's Clips, kein Google Flow, keine Bezahl-Videomodelle.
+**Gilt ab 14.12. (nach der Stadt-Woche) vor der 5-Plätze-Tabelle unten: Platz 5 (Fakten-Short) wird jeden Tag eine Wahre Geschichte.**
+Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.paused`).
+
+- **Skript-Felder:** `"format": "wahr"`, `"niche": "Erklären"`, `"welt": "block"`, `"stimmung": "neugierig"`, `"dauer"` (30, 45 oder 60,
+  reihum nach der Zahl der schon geschriebenen Wahre-Geschichte-Skripte, `learn.wahr_dauer_next`; Lernmerkmal „Wahre Geschichte: Länge“),
+  `"wahr": {"fakten": [...], "erfunden": [...]}` (intern trennen: was belegt ist und was nachgespielt/ausgedacht ist), `quellen` (mind. 2,
+  jede Zahl, jedes Jahr und jeder Name per Web-Suche mit zwei Quellen geprüft, sonst weglassen), `frage`, `thumb_text`, 2 bis 4 `*Schlüsselwörter*`,
+  Beschreibung mit „Wahre Geschichte in der Blockwelt“ und „Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.“
+  `"figur"` immer mit fester Beschreibung (Farbe, Mütze …) und `"figur_text"` (ein Satz, gleich im ganzen Video).
+- **Ablauf (Formel der Vorbilder, 14 von 20 Hits so):** 1. Erster Satz = konkrete, seltsame Handlung als Paradox, keine Frage, kein Intro
+  („Vor 150 Jahren hämmert ein Golfer absichtlich Dellen in seinen neuen Ball.“). 2. Steigern (andere lachen, eine Figur sagt den Einwand mit
+  `"sagt": "zweite"`, es wird noch verrückter). 3. Zwischen-Haken („Aber dann …“). 4. **Wendepunkt bei ca. 60 % mit „Siehst du, …“**
+  (dort kommt der echte Grund, Physik oder Geschichte, mit echter Zahl). 5. Auszahlung. 6. **Letzter Satz = Pointe**, die nachwirkt
+  (kein Loop nötig, das Rezept geht hier vor dem Dopamin-Loop).
+- **Shots:** ein Segment = ein Shot, 4 bis 6 s, **eine klare Aktion** (Figur mit `aktion`, nie nur `steht`; sonst `objekt`/`modell`),
+  1 bis 3 kurze Sätze, höchstens 24 Wörter. Wörter: 30 s = 95 bis 120, 45 s = 140 bis 170, 60 s = 185 bis 225 (gesprochen schnell
+  wie die Vorbilder, ca. 4 Wörter pro Sekunde, `cartoon.STADT_SPEED`, kurze Pausen). Shots: 30 s = 5 bis 8, 45 s = 8 bis 11, 60 s = 10 bis 15.
+- **Licht folgt der Geschichte:** warm und hell beim Aufbau, ab dem Wendepunkt alle Szenen mit `"licht": "nacht"` (tiefes Nachtblau).
+- **Look (App, nichts im Skript nötig):** Figuren mit großem weißem Rundkopf, dünnen Armen und Beinen, ca. 3,5 Köpfe hoch, runde Hände
+  (`cartoon.head_style` → `PLAN.kopf`, `block3d.js` ROUND), dicke schwarze Comic-Kontur auf der 3D-Welt, Hintergrund oben und unten weich
+  (Blick geht zur Figur). Gelernt aus den Videos, aber noch nicht eingebaut (größere Umbauten, erst nach den ersten Zahlen): Kamera gleitet
+  statt zu schneiden, sprechende Münder, gemalte Holz-/Stein-Texturen, mehr Häuser und Dinge im Hintergrund.
+- **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
+  keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
+  nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).
+- `hookcheck.py` prüft das Rezept mit „·“ (`hookcheck.wahr_tips`), `cartoon.validate` die Pflichtfelder. Test: `tests/wahr_test.py`.
+- Ca. 28.12. „Wahre Geschichte (wirkt dumm, ist richtig)“ unter Video-Typ gegen den Fakten-Short davor ansehen und Julius sagen.
+
 ## Dopamin-Loop, lange Videos pausiert, Geschichten nach „Zwei Brote“ (seit 05.12.2026, Julius' Entscheidung)
 
 Julius 05.12.: „Mache unsere Shorts so süchtig machend wie es geht, wir brauchen einen Dopamin-Loop, pausiere die langen Videos

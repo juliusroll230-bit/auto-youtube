@@ -27,6 +27,7 @@ import os
 import re
 import sys
 
+import learn
 import nische
 import viral
 
@@ -182,6 +183,49 @@ def stadt_tips(spec):
     return tips
 
 
+# Rezept „Wahre Geschichte“ (Julius 08.12.2026): Start mit einer konkreten, seltsamen Handlung, ein Shot je Segment (4 bis 6 s, eine Aktion)
+WAHR_STILL = {"steht", ""}
+WAHR_PIVOT = re.compile(r"^\s*(siehst du|weißt du|you see)\b", re.I)
+
+
+def wahr_tips(spec):
+    """Prüft ein Wahre-Geschichte-Skript gegen das Rezept. Gibt Tipps (leer = passt)."""
+    segs = spec.get("segments") or []
+    texts = [str(s.get("text", "")).replace("*", "").strip() for s in segs]
+    words = sum(len(t.split()) for t in texts)
+    tips = []
+    d = spec.get("dauer")
+    if d in learn.WAHR_WORDS:
+        lo, hi = learn.WAHR_WORDS[d]
+        if not lo <= words <= hi:
+            tips.append(f"Wahre Geschichte ({d} s): {words} Wörter, passend sind {lo} bis {hi}.")
+        lo, hi = learn.WAHR_SHOTS[d]
+        if not lo <= len(segs) <= hi:
+            tips.append(f"Wahre Geschichte ({d} s): {len(segs)} Shots, passend sind {lo} bis {hi} (je 4 bis 6 s).")
+    if texts and texts[0].endswith("?"):
+        tips.append("Wahre Geschichte: erster Satz ist eine Frage. Starte mit der seltsamen Handlung selbst (wer tut was, z. B. „Ein Mann hämmert Dellen in einen neuen Golfball.“).")
+    for i, t in enumerate(texts):
+        n = len(t.split())
+        if n > 24:
+            tips.append(f"Wahre Geschichte: Shot {i + 1} hat {n} Wörter, das sind mehr als 6 s. Teilen.")
+        if len(re.findall(r"[.!?:](\s|$)", t)) > 3:
+            tips.append(f"Wahre Geschichte: Shot {i + 1} hat mehr als 3 Sätze. Ein Shot, eine Aktion.")
+    seen, pivot = 0, None   # Wendepunkt „Siehst du,“: hier kommt der echte Grund (bei den Vorbildern 14 von 20 mit „You see“)
+    for t in texts:
+        if pivot is None and WAHR_PIVOT.match(t):
+            pivot = round(100 * seen / max(words, 1))
+        seen += len(t.split())
+    if pivot is None or not 40 <= pivot <= 80:
+        tips.append("Wahre Geschichte: der Wendepunkt („Siehst du, …“) soll bei ca. 60 % kommen" + (f", steht bei {pivot} %." if pivot is not None else ", fehlt."))
+    if not any((s.get("szene") or {}).get("licht") == "nacht" for s in segs):
+        tips.append("Wahre Geschichte: ab dem Wendepunkt die Szenen mit \"licht\": \"nacht\" (Licht kippt in Nachtblau, wie bei den Vorbildern).")
+    for i, s in enumerate(segs):
+        sc = s.get("szene") or {}
+        if sc.get("typ") in ("figur", "zwei", "gruppe") and str(sc.get("aktion", "")) in WAHR_STILL and not s.get("sagt"):
+            tips.append(f"Wahre Geschichte: Shot {i + 1} ohne klare Aktion (aktion fehlt oder „steht“).")
+    return tips
+
+
 def text_tips(spec):
     """Tipps für Titel, Beschreibung und Thumbnail-Text (zählen nicht zur Hook-Note)."""
     tips = []
@@ -225,6 +269,8 @@ def text_tips(spec):
                     "„Doch das Seltsamste …“), damit niemand in der Mitte wegwischt.")
     if spec.get("format") == "stadt" and not spec.get("laenge"):
         tips += stadt_tips(spec)
+    if spec.get("format") == "wahr":
+        tips += wahr_tips(spec)
     return tips
 
 
@@ -282,10 +328,11 @@ TENSION = re.compile(
     r"\?|!|\b(?:plötzlich|niemand\w*|nie|nichts|kein\w*|weg|verschw\w+|spurlos|allein\w*|tot\w*|tödlich\w*|stirbt|sterben"
     r"|verboten\w*|geheim\w*|rätsel\w*|seltsam\w*|unmöglich\w*|leer\w*|starr\w*|schreit|brennt|explod\w+|reißt|stürzt"
     r"|fällt|fällst|knapp|riesig\w*|ohne|nicht\s+mehr|warum|wieso|was\s+passiert|niemals|zurück|doch|aber|still|bewegt|öffnet|klopft|kichert"
-    r"|flüstert|läutet|brummt|schwebt|nobody|no\s+one|never|nothing|suddenly|but|why)\b", re.I)
+    r"|flüstert|läutet|brummt|schwebt|absichtlich|freiwillig|kaputt\w*|nobody|no\s+one|never|nothing|suddenly|but|why)\b", re.I)
 STILL = {"", "steht", "sitzt", "liegt", "schlaeft", "schläft"}
 NUMBER_WORDS = re.compile(r"\d|\b(?:hundert|tausend|million\w*|milliard\w*)\b", re.I)
 
+WAHR_WORDS = (95, 225)  # Wahre Geschichte (seit 08.12.2026): 30 bis 60 s, schnell gesprochen
 SHORT_WORDS = (40, 85)  # ca. 16 bis 34 Sekunden gesprochen
 STADT_WORDS = (40, 240)  # Stadt-Geschichten (seit 06.12.2026): lange Geschichte mit Beats, ca. 45 bis 55 s
 HOOK_MAX = 12
@@ -312,7 +359,10 @@ def check(spec):
     total = sum(len(str(s.get("text", "")).split()) for s in segs)
     found = tells(spec)
 
-    if niche.startswith("erkl"):
+    if spec.get("format") == "wahr":   # Rezept „Wahre Geschichte“: Start mit der seltsamen Handlung, keine Frage
+        about_you = not WE_I.search(first) and not first.endswith("?")
+        you_tip = "Wahre Geschichte: mit der seltsamen Handlung anfangen (wer tut was), nicht mit einer Frage."
+    elif niche.startswith("erkl"):
         about_you = bool(YOU.search(first)) or first.endswith("?")
         you_tip = "Erklärvideo: im ersten Satz „du“ sagen oder die Frage stellen."
     elif niche == "erzählung":  # Ich-Geschichte: „Ich“ ist erlaubt, nur kein „Heute“ oder „In diesem Video“
@@ -332,7 +382,7 @@ def check(spec):
         moving = True
         visible = bool(scene or segs[0].get("emoji") or spec.get("style") == "car" or NUMBER_WORDS.search(first))
 
-    lo, hi = STADT_WORDS if spec.get("format") == "stadt" else SHORT_WORDS
+    lo, hi = STADT_WORDS if spec.get("format") == "stadt" else WAHR_WORDS if spec.get("format") == "wahr" else SHORT_WORDS
     points = [
         ("start", "Startet sofort", not INTRO.match(first) and not re.match(r"^\s*(?:wusstest\s+du|kennst\s+du\s+das)", first, re.I),
          "Begrüßung oder „Wusstest du“ weglassen, direkt mit der Situation anfangen."),

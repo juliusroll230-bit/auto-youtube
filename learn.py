@@ -248,10 +248,24 @@ VOICES_FOR_MOOD = {"gruselig": ("unheimlich", "erzaehler"), "mysterioes": ("erza
                    # Julius 25.11.2026: „angenehmer“ -> sanft und ruhig neu, froehlich raus (zu hoch)
                    "neugierig": ("sanft", "ruhig", "aufgeregt", "klar", "freundlich"),
                    "warm": ("freundlich", "erzaehlerin", "erzaehler")}
+# Rezept „Wahre Geschichte“ (Julius 08.12.2026): jemand tut etwas, das dumm aussieht, Physik oder Geschichte geben ihm recht.
+# Läuft ab WAHR_START täglich auf Platz 5 (statt Fakten-Short), Länge reihum 30/45/60 s, danach lernt die Zentrale.
+WAHR_START = dt.date(2026, 12, 14)
+WAHR_DAUER = (30, 45, 60)
+# Wörter je Länge: gesprochen wie die Vorbilder fast 4 Wörter pro Sekunde ohne Pausen (cartoon.STADT_SPEED), Shots je 4 bis 6 s
+WAHR_WORDS = {30: (95, 120), 45: (140, 170), 60: (185, 225)}
+WAHR_SHOTS = {30: (5, 8), 45: (8, 11), 60: (10, 15)}
+
+
+def wahr_dauer_next(existing):
+    """Nächste Länge reihum, aus der Zahl der schon geschriebenen Wahre-Geschichte-Skripte."""
+    return WAHR_DAUER[existing % len(WAHR_DAUER)]
+
+
 FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "Untertitel", "transition": "Übergang", "kopfzeile": "Kopfzeile", "laenge": "Länge",
                  "einstieg": "Erster Satz", "grafik": "Grafik", "hintergrund": "Hintergrund",
                  "stil": "Video-Art", "stimmung": "Stimmung", "stimme": "Stimme", "serie": "Serie",
-                 "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“",
+                 "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“", "wahr_dauer": "Wahre Geschichte: Länge",
                  "welt_typ": "Look je Video-Typ", "ende": "Ende (Loop)",
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
@@ -476,6 +490,8 @@ def video_type(spec):
     title = str(spec.get("title", "")).lower()
     if spec.get("serie") or "(teil " in title:
         return "Serie"
+    if str(spec.get("format", "")).lower() == "wahr":   # Rezept „Wahre Geschichte“: wirkt dumm, ist richtig (seit 08.12.2026)
+        return "Wahre Geschichte (wirkt dumm, ist richtig)"
     if str(spec.get("format", "")).lower() == "technik":   # Technik-Warum mit 3D-Modell (seit 04.12.2026, Vorbild Segment Zero)
         return "Erklärvideo: Technik-Warum (3D-Modell)"
     if niche.startswith("erkl"):
@@ -560,6 +576,8 @@ def features(spec, look):
         "welt_typ": world_by_type(spec),
         # Test „In dieser Stadt …“ (seit 28.11.2026, Julius' Trend-Reel): Regel-Storytime in der Blockwelt gegen die übrigen Blockwelt-Shorts
         "stadt": "In dieser Stadt" if spec.get("format") == "stadt" else "anderes Format",
+        # Rezept „Wahre Geschichte“ (seit 08.12.2026, Julius): welche Länge (30, 45, 60 s) bei uns am besten läuft
+        "wahr_dauer": f"{spec.get('dauer')} s" if spec.get("format") == "wahr" and spec.get("dauer") in WAHR_DAUER else None,
         "ende": ending(spec),
         "effekte": look.get("effekte") if spec.get("stil") == "cartoon" else None,
         "aufbau": look.get("aufbau") if spec.get("stil") == "cartoon" else None,

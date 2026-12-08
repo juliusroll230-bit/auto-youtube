@@ -320,6 +320,8 @@ def add_scripts(files):
 def paused(spec, cfg=None):
     """True, wenn das Skript gerade nicht gesendet wird: Horror ist seit 03.12.2026 pausiert (Schalter horror_on)."""
     cfg = cfg if cfg is not None else config()
+    if isinstance(spec, dict) and spec.get("format") == "wahr" and now().date() < learn.WAHR_START:
+        return True   # „Wahre Geschichte“ startet erst nach der Stadt-Woche (Julius 08.12.2026)
     return isinstance(spec, dict) and str(spec.get("niche", "")).lower() == "horror" and not cfg.get("horror_on")
 
 

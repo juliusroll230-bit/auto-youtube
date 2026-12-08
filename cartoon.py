@@ -104,6 +104,18 @@ def validate(spec):
             errs.append(f"{len(segs)} Segmente, erlaubt sind 6 bis 26 (Stadt-Geschichte)")
         if words > 240:
             errs.append(f"{words} Wörter, höchstens 240 (Stadt-Geschichte, ca. 55 s)")
+    elif spec.get("format") == "wahr":   # Rezept „Wahre Geschichte“ (seit 08.12.2026): 30, 45 oder 60 s, ein Shot je Segment
+        if not 5 <= len(segs) <= 15:
+            errs.append(f"{len(segs)} Segmente, erlaubt sind 5 bis 15 (Wahre Geschichte, ein Shot je Segment)")
+        if words > 230:
+            errs.append(f"{words} Wörter, höchstens 230 (Wahre Geschichte, ca. 60 s)")
+        if spec.get("dauer") not in learn.WAHR_DAUER:
+            errs.append("Wahre Geschichte: Feld dauer fehlt (30, 45 oder 60)")
+        w = spec.get("wahr") or {}
+        if not w.get("fakten") or not w.get("erfunden"):
+            errs.append("Wahre Geschichte: Feld wahr mit fakten und erfunden fehlt (Fakten und Ausgedachtes trennen)")
+        if len(spec.get("quellen") or []) < 2:
+            errs.append("Wahre Geschichte: mindestens 2 Quellen in quellen")
     else:
         if not 6 <= len(segs) <= 12:
             errs.append(f"{len(segs)} Segmente, erlaubt sind 6 bis 12")
@@ -169,6 +181,8 @@ def validate(spec):
         if typ == "titel" and not (sc.get("serie") or sc.get("text")):
             errs.append(f"Segment {i}: titel braucht serie")
         fig(sc.get("figur"), f"Segment {i}")
+        if sc.get("licht") and sc["licht"] not in ("tag", "nacht"):
+            errs.append(f"Segment {i}: Licht {sc['licht']}, erlaubt: tag, nacht")
         fig(sc.get("zweite"), f"Segment {i} zweite")
         if typ == "zahl" and not isinstance(sc.get("zahl"), (int, float)):
             errs.append(f"Segment {i}: zahl muss eine Zahl sein")
@@ -244,6 +258,13 @@ FAST_PAUSE = 0.12
 STADT_SPEED = 0.8
 
 
+def head_style(spec):
+    """„rund“ = große weiße Rundköpfe mit dicker Kontur (Rezept „Wahre Geschichte“), sonst Würfelkopf."""
+    if spec.get("format") == "wahr" or (spec.get("figur") or {}).get("kopf") == "rund":
+        return "rund"
+    return None
+
+
 def stadt_story(spec):
     """Stadt-Geschichte als Short (nicht als langes Video)."""
     return spec.get("format") == "stadt" and not is_long(spec)
@@ -303,6 +324,7 @@ def plan(spec, timings, total, cta_at=None):
     return {"scenes": scenes, "words": word_times(segs, timings, spec.get("language") or "de"), "dur": round(total, 3), "stimmung": mood(spec),
             "rede": rede,
             "welt": spec.get("welt") or "strich", "figur": spec.get("figur") or {},  # "block": 3D-Blockwelt
+            "kopf": head_style(spec),   # "rund": große weiße Rundköpfe (Format „Wahre Geschichte“, seit 08.12.2026)
             "wide": is_long(spec),  # lange Videos: Querformat 1920x1080
             # Soundeffekte "stark": Bild-Stoß mit kurzem Aufblitzen auf der Auflösung
             "punch": make_short.accent_time(timings) if fx else None,
@@ -400,8 +422,8 @@ def build_video(spec, out_dir, tts, stock_key=None, info=None):
     wav = os.path.join(out_dir, f"{spec['slug']}.wav")
     mp4 = os.path.join(out_dir, f"{spec['slug']}.mp4")
     timings, total = make_short.synthesize(tts, spec["segments"], wav, seed=sum(map(ord, spec["slug"])),
-                                           speed=(spec.get("voice_speed") or make_short.SPEED) * (0.9 if is_long(spec) else STADT_SPEED if stadt_story(spec) else 1),
-                                           voice=spec.get("stimme") or "erzaehler", mood=mood(spec), pause=FAST_PAUSE if fast(spec) or stadt_story(spec) else PAUSE,
+                                           speed=(spec.get("voice_speed") or make_short.SPEED) * (0.9 if is_long(spec) else STADT_SPEED if stadt_story(spec) or spec.get("format") == "wahr" else 1),
+                                           voice=spec.get("stimme") or "erzaehler", mood=mood(spec), pause=FAST_PAUSE if fast(spec) or stadt_story(spec) or spec.get("format") == "wahr" else PAUSE,
                                            effects=None if is_long(spec) else spec.get("effekte"),
                                            layout=layout(spec), tempo=spec.get("tempo") if fast(spec) else None,
                                            cta=abo(spec)[1] if abo(spec)[0] == "gesprochen" else None,
