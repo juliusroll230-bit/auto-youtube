@@ -61,7 +61,7 @@
   {
    "value": "Sonstiges",
    "videos": 13,
-   "median": 855,
+   "median": 857,
    "faktor": 1.02
   },
   {
@@ -113,7 +113,7 @@
   {
    "value": "Regel/Countdown",
    "videos": 20,
-   "median": 855,
+   "median": 857,
    "faktor": 1.02
   },
   {
@@ -158,7 +158,7 @@
  "gewinner": [
   {
    "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
-   "views": 1210,
+   "views": 1212,
    "typ": "Trend-Witz",
    "skript": "seed/0452-witz-block-stadt-lachhaus.json",
    "welt": "Blockwelt"
@@ -250,6 +250,6 @@
    "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-08T19:34:01+00:00",
+ "updated_at": "2026-12-08T20:49:53+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
