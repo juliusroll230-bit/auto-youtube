@@ -2441,6 +2441,22 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
             </form>
           </div>
           <div class="card">
+            <div class="card-h"><div><h2>Stimme von ElevenLabs</h2><div class="sub">Sehr echte Sprecher-Stimme, geht vor Fish Audio</div></div><span class="pill" id="elStatus"></span></div>
+            <form class="card-b form" id="elForm">
+              <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), spricht automatisch wieder die eingebaute Stimme.</p>
+              <ol class="steps">
+                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen (Rechte: Text to Speech) und kopieren.</div></li>
+                <li><div>In der <a href="https://elevenlabs.io/app/voice-library" target="_blank" rel="noopener">Voice Library</a> eine Stimme aussuchen, zu „My Voices“ hinzufügen und mit „Copy voice ID“ die ID kopieren.</div></li>
+                <li><div>Optional eine zweite, warme Stimme für Geschichten. Leer lassen, dann gilt die erste.</div></li>
+              </ol>
+              <div class="field"><label for="elKey">API-Schlüssel</label><input id="elKey" type="password" autocomplete="off" spellcheck="false" placeholder="Schlüssel einfügen (leer lassen = bleibt wie er ist)"></div>
+              <div class="field"><label for="elVoice">Stimme</label><input id="elVoice" autocomplete="off" spellcheck="false" placeholder="Voice ID"></div>
+              <div class="field"><label for="elWarm">Stimme für Geschichten</label><input id="elWarm" autocomplete="off" spellcheck="false" placeholder="optional, warm und freundlich"></div>
+              <div class="row"><button class="btn primary" type="submit">Speichern</button><button class="btn" type="button" id="elTest">Probe hören</button><button class="btn" type="button" id="elOff">Ausschalten</button><span class="msg" id="elMsg"></span></div>
+              <div id="elAudio"></div>
+            </form>
+          </div>
+          <div class="card">
             <div class="card-h"><div><h2>Stimme von Fish Audio</h2><div class="sub">Echtere Sprecher-Stimme statt der eingebauten</div></div><span class="pill" id="fishStatus"></span></div>
             <form class="card-b form" id="fishForm">
               <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der Fish-Audio-Stimme. Klappt es mal nicht (zum Beispiel kein Guthaben), spricht automatisch wieder die eingebaute Stimme.</p>
@@ -6226,6 +6242,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     cqCheck();
     pill($("credStatus"), d.has_client ? "ok" : "warn", d.has_client ? "Gespeichert" : "Fehlt");
     pill($("pxStatus"), d.has_stock ? "ok" : "warn", d.has_stock ? "Aktiv" : "Aus");
+    var el = d.eleven || {}; var elOn = el.has_key && el.voice;
+    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : (el.has_key ? "Stimme fehlt" : "Aus"));
+    if (document.activeElement !== $("elVoice")) $("elVoice").value = el.voice || "";
+    if (document.activeElement !== $("elWarm")) $("elWarm").value = el.voice_warm || "";
     var fi = d.fish || {}; var fishOn = fi.has_key && fi.voice;
     pill($("fishStatus"), fishOn ? "ok" : "warn", fishOn ? "Aktiv" : (fi.has_key ? "Stimme fehlt" : "Aus"));
     if (document.activeElement !== $("fishVoice")) $("fishVoice").value = fi.voice || "";
@@ -6966,6 +6986,25 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var v = $("pxKey").value.trim();
     api("api/settings", { stock_key: v })
       .then(function () { $("pxKey").value = ""; flash("pxMsg", "ok", v ? "Gespeichert. Die nächsten Videos testen Clips." : "Clips ausgeschaltet"); load(); }, function (err) { flash("pxMsg", "err", err.message); });
+  });
+  $("elForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var body = { eleven_voice: $("elVoice").value, eleven_voice_warm: $("elWarm").value };
+    if ($("elKey").value.trim()) body.eleven_key = $("elKey").value.trim();
+    api("api/settings", body)
+      .then(function () { $("elKey").value = ""; flash("elMsg", "ok", "Gespeichert. Mit „Probe hören“ testen."); load(); }, function (err) { flash("elMsg", "err", err.message); });
+  });
+  $("elOff").addEventListener("click", function () {
+    api("api/settings", { eleven_key: "" }).then(function () { flash("elMsg", "ok", "Ausgeschaltet."); load(); }, function (err) { flash("elMsg", "err", err.message); });
+  });
+  $("elTest").addEventListener("click", function () {
+    flash("elMsg", "ok", "Spricht …");
+    fetch("api/voice-sample.wav?eleven=1&t=" + Date.now(), { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || "Fehler"); });
+      return r.blob();
+    }).then(function (b) {
+      var box = $("elAudio"); box.innerHTML = ""; box.appendChild(h("audio", { controls: "", autoplay: "", src: URL.createObjectURL(b) })); flash("elMsg", "ok", "So klingt die Stimme.");
+    }, function (err) { flash("elMsg", "err", err.message); });
   });
   $("fishForm").addEventListener("submit", function (e) {
     e.preventDefault();

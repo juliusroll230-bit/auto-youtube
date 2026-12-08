@@ -60,6 +60,8 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "stock_key": "",
                   # Fish Audio (fishtts.py): API-Schlüssel und Stimmen-IDs, leer = eingebaute Piper-Stimme
                   "fish_key": "", "fish_voice": "", "fish_voice_dark": "", "fish_voice_warm": "",
+                  # ElevenLabs (elevenlabs.py, seit 08.12.2026): geht vor Fish Audio, leer = aus
+                  "eleven_key": "", "eleven_voice": "", "eleven_voice_warm": "",
                   # Einstellungen der Agenten (agents.py) und Freigabe-Pflicht für neue Videos
                   "agents": {}, "approval": False,
                   # Schlüssel für den Video-Webhook (POST /webhook/video), wird beim ersten Start erzeugt
@@ -1186,6 +1188,8 @@ def dashboard(extra=None, working=None, repo=True):
         "has_stock": bool(cfg.get("stock_key")),
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
                  "voice_dark": cfg.get("fish_voice_dark", ""), "voice_warm": cfg.get("fish_voice_warm", "")},
+        "eleven": {"has_key": bool(cfg.get("eleven_key")), "voice": cfg.get("eleven_voice", ""),
+                   "voice_warm": cfg.get("eleven_voice_warm", "")},
         "connected": bool(cfg["refresh_token"]),
         "expired": bool(cfg["expired"]) and not cfg["refresh_token"],
         "channel": read("channel.json", None),
