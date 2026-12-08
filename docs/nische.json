@@ -1,18 +1,18 @@
 {
  "videos": 86,
- "median": 837,
+ "median": 839,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
    "videos": 11,
    "median": 893,
-   "faktor": 1.07
+   "faktor": 1.06
   },
   {
    "value": "Warum …?",
    "videos": 23,
    "median": 885,
-   "faktor": 1.06
+   "faktor": 1.05
   },
   {
    "value": "Ich-Geschichte",
@@ -50,7 +50,7 @@
    "value": "Körper & Sinne",
    "videos": 24,
    "median": 868,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
@@ -61,8 +61,8 @@
   {
    "value": "Sonstiges",
    "videos": 13,
-   "median": 837,
-   "faktor": 1.0
+   "median": 855,
+   "faktor": 1.02
   },
   {
    "value": "Natur & Erde",
@@ -87,7 +87,7 @@
   {
    "value": "mit",
    "videos": 39,
-   "median": 868,
+   "median": 870,
    "faktor": 1.04
   },
   {
@@ -108,7 +108,13 @@
    "value": "Frage an dich",
    "videos": 28,
    "median": 885,
-   "faktor": 1.06
+   "faktor": 1.05
+  },
+  {
+   "value": "Regel/Countdown",
+   "videos": 20,
+   "median": 855,
+   "faktor": 1.02
   },
   {
    "value": "Ich-Moment",
@@ -120,12 +126,6 @@
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
-   "faktor": 1.0
-  },
-  {
-   "value": "Regel/Countdown",
-   "videos": 20,
-   "median": 839,
    "faktor": 1.0
   },
   {
@@ -145,7 +145,7 @@
   {
    "value": "stark (ab 8)",
    "videos": 63,
-   "median": 866,
+   "median": 868,
    "faktor": 1.03
   },
   {
@@ -158,7 +158,7 @@
  "gewinner": [
   {
    "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
-   "views": 1207,
+   "views": 1210,
    "typ": "Trend-Witz",
    "skript": "seed/0452-witz-block-stadt-lachhaus.json",
    "welt": "Blockwelt"
@@ -250,6 +250,6 @@
    "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-08T18:38:38+00:00",
+ "updated_at": "2026-12-08T19:34:01+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
