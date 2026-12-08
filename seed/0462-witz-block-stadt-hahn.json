@@ -1,0 +1,242 @@
+{
+  "slug": "witz-block-stadt-hahn",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#f0a35e"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt gibt es keine Uhren, nur einen Hahn 🐓",
+  "description": "In dieser Stadt gibt es keine Uhren. Man fragt den Hahn. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "hahn",
+    "sonne"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wen fragst du nach der Uhrzeit?",
+  "thumb_text": [
+    "Hahn | sagt die Zeit",
+    "Er irrt sich nie"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt gibt es keine Uhren. Man fragt den Hahn.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐓",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Einmal krähen heißt Mittag. Dreimal heißt Feierabend.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐓",
+        "text": "Kikeriki"
+      }
+    },
+    {
+      "text": "Wer zu spät kommt, hat den Hahn *überhört*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "denken",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Ich? Ich hasse Uhren. Ich liebe den Hahn.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐓"
+      }
+    },
+    {
+      "text": "Er heißt Karl und frühstückt bei mir. Mit Körnern.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Karl ist nie zu früh und nie zu spät.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🕰️",
+        "text": "Pünktlich"
+      }
+    },
+    {
+      "text": "Bis zum Schulfest. Ich soll um zwölf auf der Bühne stehen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🎭",
+        "text": "12 Uhr"
+      }
+    },
+    {
+      "text": "Aber Karl ist seit gestern *heiser*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "objekt": "🐓"
+      }
+    },
+    {
+      "text": "Er kräht nur ein leises Piep.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🔇",
+        "text": "Piep"
+      }
+    },
+    {
+      "text": "Wie spät ist es? Niemand weiß es.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "haende"
+      }
+    },
+    {
+      "text": "Vielleicht ist es schon zu spät!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Noch zehn Minuten. Oder fünf. Oder gar keine.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "⏱️",
+        "text": "???"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Karl ist nicht das Wichtige. Die *Sonne* ist es.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich schaue zum Himmel. Die Sonne steht ganz oben.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "☀️",
+        "text": "Mittag"
+      }
+    },
+    {
+      "text": "Es ist genau zwölf. Ich renne los.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Ich stehe auf der Bühne. Punkt zwölf.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Jetzt hat die Schule einen Sonnenstand an der Wand.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "☀️",
+        "text": "Sonnenuhr"
+      }
+    },
+    {
+      "text": "In dieser Stadt schauen wir jetzt auch nach oben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

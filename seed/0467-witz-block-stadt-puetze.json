@@ -1,0 +1,247 @@
+{
+  "slug": "witz-block-stadt-puetze",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#6fb1f2"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt ist jede Pfütze ein Tor zu etwas Neuem 🌧️",
+  "description": "In dieser Stadt führt jede Pfütze zu einem anderen Ort. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "pfuetze",
+    "hund"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wohin würde deine Pfütze führen?",
+  "thumb_text": [
+    "Pfütze | wird Tor",
+    "Ich springe rein"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt führt jede Pfütze zu einem anderen Ort.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "💦",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Man springt hinein und landet am *Strand*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏖️",
+        "text": "Strand"
+      }
+    },
+    {
+      "text": "Oder auf dem Mond. Das hängt von der Pfütze ab.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌕",
+        "text": "Mond"
+      }
+    },
+    {
+      "text": "Mama nimmt jeden Morgen dieselbe Pfütze zur Arbeit.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich teste jeden Tag eine neue Pfütze.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "📓"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Ich war schon auf dem Mond und im Zirkus. Und im Schwimmbad.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Bis zu einer Pfütze mit grünem Rand.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🟢",
+        "text": "Grüner Rand"
+      }
+    },
+    {
+      "text": "Mein Hund Bello springt hinein. Und kommt nicht zurück.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🐕"
+      }
+    },
+    {
+      "text": "Die Pfütze trocknet in der Sonne. Zehn Minuten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "☀️",
+        "text": "10 Min"
+      }
+    },
+    {
+      "text": "Bello! Wo bist du?",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "haende"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Springen wir hinterher! Sonst ist sie weg!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Noch eine Minute. Die Pfütze ist kaum noch ein Fleck.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "1 Min"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Das Tor führt dorthin, wo ich *hinwill*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich denke fest an Bello und springe.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "🐕"
+      }
+    },
+    {
+      "text": "Plopp. Ich lande in meinem eigenen Garten.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Bello wedelt am Zaun. Er war nur zu Hause.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐕",
+        "text": "Wuff!"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "Jetzt nehme ich immer meine Regenjacke mit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🧥"
+      }
+    },
+    {
+      "text": "In dieser Stadt gehen wir bei Regen nach draußen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

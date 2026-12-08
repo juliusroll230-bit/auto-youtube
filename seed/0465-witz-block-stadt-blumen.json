@@ -1,0 +1,253 @@
+{
+  "slug": "witz-block-stadt-blumen",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ff8fb1"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist 🌷",
+  "description": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "blumen",
+    "papa"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wann warst du zuletzt richtig ehrlich?",
+  "thumb_text": [
+    "Blumen | wachsen",
+    "Vor Papas Tür nicht"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌷",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Eine Wahrheit, eine Blume. Direkt am Gehweg.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌷",
+        "text": "Blüht"
+      }
+    },
+    {
+      "text": "Vor dem Rathaus ist die Wiese *kahl*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏛️",
+        "text": "Kahl"
+      }
+    },
+    {
+      "text": "Vor unserem Haus blüht ein ganzer Garten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌻"
+      }
+    },
+    {
+      "text": "Ich? Ich sage immer, was ich denke. Auch wenn es wehtut.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Nur vor Papas Tür wächst nichts. Er schweigt immer.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Bis ich eine kaputte Vase finde. Hinter dem Sofa.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏺",
+        "text": "Scherben"
+      }
+    },
+    {
+      "text": "Papa hat sie zerbrochen. Und mir die Schuld gegeben.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "angst",
+          "aktion": "versteckt"
+        }
+      }
+    },
+    {
+      "text": "Ich bin so sauer, dass ich nicht mehr rede.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "haende"
+      }
+    },
+    {
+      "text": "Drei Tage. Keine Blume mehr bei uns. Der Garten welkt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🥀",
+        "text": "Welkt"
+      }
+    },
+    {
+      "text": "Warum sagst du nichts mehr?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Da wurde mir klar: Ehrlich sein heißt auch, *Danke* zu sagen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Papa, ich vermisse dich. Und die Vase war mir egal.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Papa schluckt. Dann sagt er: Es tut mir leid.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Vor seiner Tür sprießt die erste Blume. Eine rote.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🌹",
+        "text": "Blüht!"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "Der ganze Garten blüht zurück. Bis zum Zaun.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🌸",
+        "text": "Voller Garten"
+      }
+    },
+    {
+      "text": "Jetzt wächst auch vor dem Rathaus ein kleiner Anfang.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏛️",
+        "text": "Erste Blume"
+      }
+    },
+    {
+      "text": "In dieser Stadt riecht es jetzt nach Wahrheit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

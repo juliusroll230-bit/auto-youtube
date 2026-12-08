@@ -1,0 +1,259 @@
+{
+  "slug": "witz-block-stadt-hut",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#b78cf5"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wird dein Hut jeden Tag größer 🎩",
+  "description": "In dieser Stadt wird dein Hut jeden Tag ein bisschen größer. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "hut",
+    "opa"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie groß ist dein Hut nach einer Woche?",
+  "thumb_text": [
+    "Der Hut | wächst",
+    "Opas Hut ist ein Zelt"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt wird dein Hut jeden Tag ein bisschen größer.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🎩",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Nach einer Woche ist er ein *Schirm*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "☂️",
+        "text": "Nach 1 Woche"
+      }
+    },
+    {
+      "text": "Nach einem Monat ein Zelt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⛺",
+        "text": "Nach 1 Monat"
+      }
+    },
+    {
+      "text": "Opa trägt seit dreißig Jahren denselben Hut. Er ist ein *Haus*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich schneide meinen Hut jeden Abend zurecht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "✂️"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mein Hut passt immer. Opas Hut passt auf *fünf* Leute.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "objekt": "⛺"
+      }
+    },
+    {
+      "text": "Bis ein Sturm aufzieht. Ein richtiger.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌪️",
+        "text": "Sturm",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Alle Hüte fliegen davon. Nur Opas nicht.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Aber Opa fliegt mit. Samt Hut.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🎩",
+        "text": "Weg!",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Halt dich fest, Opa!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        },
+        "wetter": "regen"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Noch zwanzig Sekunden bis zur Klippe.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "0:20",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Mein Hut ist *klein*. Aber nicht im Weg.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich werfe ihn wie eine Schlinge über Opas Hutspitze.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪢",
+        "text": "Fang!"
+      }
+    },
+    {
+      "text": "Der Hut hält. Opa landet im Gras. Weich.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Der ganze Ort fängt seine Hüte wieder ein.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎩"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "Opa schneidet seinen Hut kleiner. Er passt wieder.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Jetzt gibt es einen Hutschneider an jeder Ecke.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "✂️"
+      }
+    },
+    {
+      "text": "In dieser Stadt sind alle Hüte jetzt maßgeschneidert.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}
