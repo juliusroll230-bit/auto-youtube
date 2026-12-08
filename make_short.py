@@ -21,7 +21,9 @@ SPEED = 0.88      # Sprechtempo der Stimme (kleiner = schneller)
 TAIL = 0.35       # Stille nach dem letzten Satz: kurz, damit das Video sofort wieder von vorn läuft (Schleife)
 # Ton: Brummen weg, Stimme gleichmäßiger (Kompressor), Lautheit auf YouTube-Standard (-14 LUFS).
 # Seit 25.11.2026 angenehmer (Julius): etwas mehr Wärme (170 Hz), weniger schrille Höhen (3,2 kHz), weichere S-Laute (De-Esser).
-AUDIO_FILTER = ("highpass=f=75,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.4:g=-3,deesser=i=0.5:m=0.5:f=0.5,"
+# Seit 08.12.2026 (Julius mochte „Klang mit Wärme“ am besten): etwas mehr Tiefe (110 Hz), weniger scharfe Höhen (5,5 kHz).
+AUDIO_FILTER = ("highpass=f=75,equalizer=f=110:t=q:w=1:g=1.5,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.4:g=-3,"
+                "equalizer=f=5500:t=q:w=1.2:g=-1.5,deesser=i=0.5:m=0.5:f=0.5,"
                 "lowpass=f=12000,acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.5,"
                 "loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000,apad")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,8 +86,37 @@ def voice_model(voice):
     return _voice_models[voice]
 
 
+CLAUSE_PAUSE = 0.09   # Atempause an Komma, Doppelpunkt und Semikolon (Sekunden), seit 08.12.2026
+
+
 def speak_piper(tts, text, voice=None, length_scale=1.0):
-    """Ein Satz mit Piper, mit dem Modell der Stimme (falls eigenes), immer in der Abtastrate von tts."""
+    """Ein Satz mit Piper, an Kommas und Doppelpunkten mit kurzer Atempause (klingt weniger wie vorgelesen).
+    Kurze Teile (unter 3 Wörter) bleiben am Nachbarn, damit es nicht zerhackt klingt. Das Tempo bleibt gleich."""
+    parts = []
+    for piece in re.split(r"(?<=[,:;])\s+", text.strip()):
+        if parts and (len(piece.split()) < 3 or len(parts[-1].split()) < 3):
+            parts[-1] += " " + piece
+        else:
+            parts.append(piece)
+    if len(parts) < 2:
+        return _speak_piper_one(tts, text, voice, length_scale)
+    rate = tts.config.sample_rate
+    gap = np.zeros(int(CLAUSE_PAUSE * rate), np.float32)
+    out = []
+    for i, part in enumerate(parts):
+        x = _speak_piper_one(tts, part, voice, length_scale).astype(np.float32)
+        f = min(len(x) // 4, int(0.006 * rate))   # winziges Ein-/Ausblenden gegen Knacken an der Naht
+        if f:
+            x[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+            x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+        out.append(x)
+        if i < len(parts) - 1:
+            out.append(gap)
+    return np.concatenate(out)
+
+
+def _speak_piper_one(tts, text, voice=None, length_scale=1.0):
+    """Ein Satzteil mit Piper, mit dem Modell der Stimme (falls eigenes), immer in der Abtastrate von tts."""
     rate = tts.config.sample_rate
     model = voice_model(voice)
     if model:
