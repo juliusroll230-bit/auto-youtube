@@ -962,6 +962,9 @@ def render(c, clip, info, words, settings):
     if rules.get("music"):  # eigene, selbst erzeugte Hintergrundmusik (audio.py), leise unter dem Originalton
         music = write_music(os.path.join(folder, name + ".music.wav"), dur, seed=c["id"] + name)
         args += ["-i", music]
+    elif settings.get("musik") and settings["musik"] != "ohne" and info["audio"] and \
+            musik.has_music(source_path(c), start, dur):  # Video hat schon Musik: keine zweite darunter
+        clip["music_skip"] = True
     elif settings.get("musik") and settings["musik"] != "ohne":  # Clipi: Julius' Musik (musik.py), duckt sich
         wav = os.path.join(folder, name + ".music.wav")
         meta = musik.bed(settings["musik"], dur, c["id"] + name, wav)
@@ -1068,7 +1071,9 @@ def process(cid, settings, task=lambda text: None):
             if variant:
                 clip["variant"] = variant
             clip["duration"] = render(c, clip, info, tr["words"], clip_settings)
-            if variant and "musik" in variant:  # tatsächlich genutzt (leere Bibliothek → ohne)
+            if variant and clip.get("music_skip"):  # hatte schon Musik: zählt nicht fürs Musik-Lernen
+                variant.pop("musik", None)
+            elif variant and "musik" in variant:  # tatsächlich genutzt (leere Bibliothek → ohne)
                 variant["musik"] = (clip.get("music") or {}).get("style") or "ohne"
             t0 = max(0.0, clip["start"] - 0.15)
             clip["marks"] = [round(max(0.0, s["s"] - t0) / clip["duration"], 4) for s in part] or None
@@ -1102,7 +1107,11 @@ def process_ready(cid, task=lambda text: None):
             "text": "", "score": None, "status": "freigegeben", "sentences": [], "marks": None,
             "duration": round(info["duration"], 2), "ready": True}
     os.makedirs(folder, exist_ok=True)
-    if c.get("music") and src != out:  # „Ganz posten, mit Musik“: Bild bleibt, Ton bekommt Musik darunter
+    if c.get("music") and src != out and info["audio"] and musik.has_music(src, 0, min(120.0, info["duration"])):
+        store.log("info", f"„{c['name'][:40]}“ hat schon Musik, Clipi legt keine zweite darunter.",
+                  agent="clipper", kind="input")
+        clip["music_skip"] = True
+    elif c.get("music") and src != out:  # „Ganz posten, mit Musik“: Bild bleibt, Ton bekommt Musik darunter
         mus = pick_music(learn_step())
         try:
             meta = musik.add_to_file(src, out, mus, c["id"], info["duration"], info["audio"])

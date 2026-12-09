@@ -1029,6 +1029,7 @@ Ordner `<DATA>/musik/`, Liste `musik.json` mit `source` und `license`). Ohne Upl
 Die Musik duckt sich unter die Sprache (Sidechain, Sprache ca. 17 dB über der Musik, Test `tests/musik_test.py`).
 Erlaubte Lizenzen: YouTube Audio Library, CC0, CC BY/BY-SA (Namensnennung schreibt die App in die Beschreibung), selbst gemacht.
 Nie NC, ND oder Charts-Songs ohne Lizenz (Content ID). Clipi lernt, welcher Track am besten läuft (Merkmal „Musik“, `clips.pick_music`).
+**Schon Musik im Video (seit 09.12.2026, Julius' Wunsch):** Vor dem Drunterlegen prüft `musik.has_music` den Ton (50-ms-Fenster: Sprache allein hat viele leise Stellen, mit Musikteppich fast keine, Grenze `QUIET_SHARE`). Hat das Video schon Musik, legt Clipi keine zweite darunter (`clip.music_skip`, beim Schnellschnitt zählt der Clip nicht fürs Musik-Lernen, bei „ganz, mit Musik“ Hinweis im Log). Lauter Dauerlärm (Wind, Menge) kann auch als Musik gelten, dann eben ohne Zusatz-Musik. Test: `tests/musik_erkennen_test.py`.
 Die selbst erzeugten Stile (`musik.STYLES`, `audio.phonk_music`/`lofi_music`) laufen **nicht** auf Clipi; Julius: „wenn dann für
 60 Sekunden Wissen“. Der Hauptkanal hat schon eigene Musik-Stile (`learn.MUSIC_FOR_MOOD`); Phonk/Lo-Fi dort erst nach der
 Auswertung am 5.12. als Test vorschlagen.
