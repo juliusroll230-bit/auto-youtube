@@ -1,0 +1,54 @@
+{
+ "stand": "2026-12-09",
+ "gewinner": [],
+ "videos": 0,
+ "lernen": {
+  "art": [
+   {
+    "key": "erklaerung",
+    "name": "Erklärung („Wie viele …?“, „Warum …?“)",
+    "n": 0,
+    "per_day": null,
+    "chance": null
+   },
+   {
+    "key": "whatif",
+    "name": "Was wäre, wenn …?",
+    "n": 0,
+    "per_day": null,
+    "chance": null
+   },
+   {
+    "key": "geschichte",
+    "name": "Geschichte (wahre Geschichte erklärt)",
+    "n": 0,
+    "per_day": null,
+    "chance": null
+   },
+   {
+    "key": "serie",
+    "name": "Wissenschaft hinter Filmen und Serien",
+    "n": 0,
+    "per_day": null,
+    "chance": null
+   }
+  ],
+  "nachbau_ja": [
+   {
+    "key": "ja",
+    "name": "Gewinner nachgebaut",
+    "n": 0,
+    "per_day": null,
+    "chance": null
+   },
+   {
+    "key": "nein",
+    "name": "Eigene Idee",
+    "n": 0,
+    "per_day": null,
+    "chance": null
+   }
+  ]
+ },
+ "stats": {}
+}

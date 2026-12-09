@@ -1,0 +1,167 @@
+{
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "figur": {
+  "farbe": "blau"
+ },
+ "slug": "wissen-bunker-300-jahre",
+ "art": "serie",
+ "title": "Könnten Menschen 300 Jahre in einem Bunker leben? 🕳️",
+ "frage": "Wie lange würdest du es in einem Bunker aushalten?",
+ "description": "Inspiriert von Serien wie Silo: Was bräuchten Menschen wirklich, um viele Generationen unter der Erde zu überleben? Echte Versuche und Zahlen, alles selbst gezeichnet, keine Ausschnitte aus der Serie.\n\n#wissen #silo #bunker #shorts",
+ "tags": [
+  "wissen",
+  "silo",
+  "bunker",
+  "überleben",
+  "biosphere 2",
+  "shorts"
+ ],
+ "thumb_text": [
+  "Bunker | 300 Jahre?",
+  "Die Luft wird knapp"
+ ],
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Biosphere_2",
+  "https://dartmouthalumnimagazine.com/articles/biosphere-2-what-really-happened",
+  "https://technology.inquirer.net/125487/nasa-98-percent-water-recovery"
+ ],
+ "segments": [
+  {
+   "text": "Könntest du dreihundert Jahre in einem *Bunker* überleben?",
+   "szene": {
+    "typ": "figur",
+    "ort": "erde",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🕳️"
+   }
+  },
+  {
+   "text": "In manchen Serien leben ganze Städte so unter der Erde.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "erde",
+    "anzahl": 5,
+    "gefuehl": "neutral",
+    "aktion": "steht"
+   }
+  },
+  {
+   "text": "Doch ein echter Versuch zeigte, wo es hakt.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "erde",
+    "text": "Ein echter Versuch"
+   }
+  },
+  {
+   "text": "Neunzehnhunderteinundneunzig ließen sich acht Menschen in Arizona in eine Glaskuppel einschließen.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "wueste",
+    "anzahl": 8,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Mit eigenen Pflanzen, eigenem Wasser und eigener *Luft*.",
+   "szene": {
+    "typ": "liste",
+    "ort": "natur",
+    "text": "Biosphere 2",
+    "punkte": [
+     "🌱 Pflanzen",
+     "💧 Wasser",
+     "🌬️ Luft"
+    ]
+   }
+  },
+  {
+   "text": "Nach sechzehn Monaten war der Sauerstoff von knapp einundzwanzig auf vierzehn Prozent gefallen.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "labor",
+    "links": {
+     "objekt": "🌬️",
+     "text": "Start: 20,9 %",
+     "wert": 209
+    },
+    "rechts": {
+     "objekt": "😮‍💨",
+     "text": "Später: 14,5 %",
+     "wert": 145
+    }
+   }
+  },
+  {
+   "text": "Das fühlt sich an wie Leben auf einem hohen Berg.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🏔️"
+   }
+  },
+  {
+   "text": "Der Beton der Kuppel hatte einen Teil davon geschluckt.",
+   "szene": {
+    "typ": "welle",
+    "ort": "labor",
+    "objekt": "🧱",
+    "text": "Beton frisst Luft"
+   }
+  },
+  {
+   "text": "Wasser ist leichter: Die Raumstation ISS holt *achtundneunzig* Prozent zurück.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "weltall",
+    "zahl": 98,
+    "einheit": "Prozent Wasser zurück",
+    "objekt": "💧"
+   }
+  },
+  {
+   "text": "Das Seltsamste: Am schwierigsten ist nicht die Technik, sondern das Gleichgewicht.",
+   "szene": {
+    "typ": "skala",
+    "ort": "natur",
+    "punkte": [
+     "🦠 Bakterien",
+     "🌱 Pflanzen",
+     "🧑 Menschen",
+     "🌍 alles zusammen"
+    ]
+   }
+  },
+  {
+   "text": "Ein Bunker müsste ein ganzer kleiner Planet sein.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "erde",
+      "text": "Ein Mini-Planet"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Also überleg mal, was du als Erstes vermissen würdest.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "denken",
+    "aktion": "denkt"
+   }
+  }
+ ]
+}

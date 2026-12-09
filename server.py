@@ -1424,9 +1424,24 @@ def en_worker():
 
 
 def relax_brand_files():
-    """Banner und Profilbilder für Quiet Corner (einmal gebaut, dann aus dem Speicher). Gibt {name: pfad} zurück."""
+    """Banner und Profilbilder für Quiet Corner (einmal gebaut, dann aus dem Speicher). Gibt {name: pfad} zurück.
+    Im Modus „wissen“ (seit 09.12.2026) der neue Auftritt im Flat-Look mit dem Kanalnamen aus relax_name."""
     import entspannung
     folder = store.path("relax-brand")
+    cfg = store.config()
+    if cfg.get("relax_mode", "wissen") == "wissen":
+        import wissen
+        name = cfg.get("relax_name") or wissen.NAME
+        want = [f"wissen-{k}-{v}.{'jpg' if k == 'banner' else 'png'}" for v in wissen.BRAND_VARIANTS for k in ("banner", "profil")]
+        want += ["wissen-wasserzeichen.png", "wissen-kanaltext.txt"]
+        try:
+            with open(os.path.join(folder, "wissen-name.txt"), encoding="utf-8") as f:
+                same = f.read() == name
+        except OSError:
+            same = False
+        if not same or not all(os.path.exists(os.path.join(folder, f)) for f in want):
+            wissen.branding(folder, name)
+        return {f: os.path.join(folder, f) for f in want}
     want = [f"quiet-corner-{k}-{v}.{'jpg' if k == 'banner' else 'png'}" for v in entspannung.BRAND_VARIANTS for k in ("banner", "profil")]
     if not all(os.path.exists(os.path.join(folder, f)) for f in want):
         entspannung.branding(folder)
@@ -1446,23 +1461,26 @@ def relax_apply_branding(variant=None):
     try:
         files = relax_brand_files()
         mode = cfg.get("relax_mode", "wissen")
-        if mode == "wissen":   # seit 09.12.2026: animierte Erklärvideos auf Deutsch
+        pre, wm = "quiet-corner", "quiet-corner-wasserzeichen.png"
+        if mode == "wissen":   # seit 09.12.2026: animierte Erklärvideos auf Deutsch, neuer Name, Banner und Wasserzeichen
             import wissen
-            desc, keys, lang = wissen.CHANNEL_DESCRIPTION, wissen.CHANNEL_KEYWORDS, "de"
+            desc, keys, lang = wissen.channel_description(cfg.get("relax_name") or wissen.NAME), wissen.CHANNEL_KEYWORDS, "de"
+            pre, wm = "wissen", "wissen-wasserzeichen.png"
         elif mode == "doku":   # seit 30.11.2026: Doku zum Einschlafen auf Deutsch
             import doku
             desc, keys, lang = doku.CHANNEL_DESCRIPTION, doku.CHANNEL_KEYWORDS, "de"
         else:
             desc, keys, lang = entspannung.CHANNEL_DESCRIPTION, entspannung.CHANNEL_KEYWORDS, "en"
-        yt.set_branding({**cfg, "refresh_token": cfg["relax_token"]}, files[f"quiet-corner-banner-{variant}.jpg"],
+        yt.set_branding({**cfg, "refresh_token": cfg["relax_token"]}, files[f"{pre}-banner-{variant}.jpg"],
                         desc, keys, language=lang, country="DE")
         try:
-            yt.set_watermark({**cfg, "refresh_token": cfg["relax_token"]}, files["quiet-corner-wasserzeichen.png"])
+            yt.set_watermark({**cfg, "refresh_token": cfg["relax_token"]}, files[wm])
             store.log("ok", "Quiet Corner: Wasserzeichen gesetzt.")
         except Exception as e:
             store.log("warn", f"Quiet Corner: Wasserzeichen nicht gesetzt: {e}")
         info = store.read("relax.json", {}) or {}
-        info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds"), "lang": lang, "mode": mode}
+        info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds"), "lang": lang, "mode": mode,
+                           "name": cfg.get("relax_name") if mode == "wissen" else None}
         store.write("relax.json", info)
         store.log("ok", f"Quiet Corner: Banner {variant} und Kanalbeschreibung gesetzt.")
         return True
@@ -1529,7 +1547,8 @@ def post_relax_wissen(manual=False):
         except Exception:
             verified = False
         ups = (store.read("relax.json", {}) or {}).get("uploads") or []
-        spec = wissen.pick([u.get("wissen") for u in ups if u.get("wissen")], verified)
+        spec = wissen.pick([u.get("wissen") for u in ups if u.get("wissen")], verified, ups, store.now().date(),
+                           int(store.state().get("relax_n", 0)))
         if not spec:
             _relax_tried("Kein neues Wissen-Video da. Die tägliche Skript-Aufgabe legt jeden Tag zwei in wissen/ an.")
             relax_phase("")
@@ -1585,12 +1604,13 @@ def post_relax_wissen(manual=False):
         info["uploads"] = (info.get("uploads") or [])[-200:] + [{
             "video_id": video_id, "title": spec["title"], "idea": None, "scene": "wissen", "minutes": round(dur / 60, 1),
             "at": day, "hour": store.now().hour, "thumb": thumb, "teaser_id": None, "views": 0, "wissen": spec["slug"],
-            "short": not long, "lang": "de"}]
+            "short": not long, "lang": "de", "art": wissen.art(spec), "nachbau": spec.get("nachbau")}]
         store.write("relax.json", info)
         relax_phase("")
         store.log("ok", f"Quiet Corner: Wissen-Video hochgeladen: {spec['title']}")
-        if (info.get("branded") or {}).get("mode") != "wissen":
-            relax_apply_branding()   # Kanalbeschreibung auf das neue Format umstellen
+        br = info.get("branded") or {}
+        if br.get("mode") != "wissen" or br.get("name") != cfg.get("relax_name"):
+            relax_apply_branding()   # Kanalbeschreibung, Banner und Wasserzeichen auf das neue Format umstellen
         return True
     except Exception as e:
         traceback.print_exc()
@@ -2371,10 +2391,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, open(os.path.join(WEB, "icon.png"), "rb").read(), "image/png", cache="max-age=86400")
         if p.startswith("/relax-brand/"):
             name = p[len("/relax-brand/"):]
-            if not re.fullmatch(r"quiet-corner-(banner-[ABC]\.jpg|profil-[ABC]\.png|kanaltext\.txt)", name):
+            if not re.fullmatch(r"(quiet-corner|wissen)-(banner-[ABC]\.jpg|profil-[ABC]\.png|kanaltext\.txt|wasserzeichen\.png)", name):
                 return self.send(404, {"error": "Nicht gefunden"})
             try:
-                file = relax_brand_files()[name]
+                file = relax_brand_files().get(name)
+                if not file:
+                    return self.send(404, {"error": "Nicht gefunden"})
             except Exception as e:
                 return self.send(500, {"error": f"Bilder konnten nicht gebaut werden: {e}"})
             typ = {"jpg": "image/jpeg", "png": "image/png", "txt": "text/plain; charset=utf-8"}[name.rsplit(".", 1)[1]]
@@ -2852,6 +2874,13 @@ class Handler(BaseHTTPRequestHandler):
             if not store.config()["relax_token"]:
                 return self.send(400, {"error": "Der Entspannungskanal ist nicht verbunden."})
             v = data.get("banner") or store.config().get("relax_banner", "A")
+            if v not in ("A", "B", "C"):
+                return self.send(400, {"error": "Banner A, B oder C."})
+            if "name" in data:   # neuer Kanalname (Wissen): Banner und Beschreibung werden damit neu gebaut
+                name = re.sub(r"\s+", " ", str(data["name"] or "")).strip()
+                if not 2 <= len(name) <= 30 or re.search(r"(?i)kurzgesagt|zack", name):
+                    return self.send(400, {"error": "Name mit 2 bis 30 Zeichen, ohne Namen anderer Kanäle."})
+                store.save_config(relax_name=name)
             store.save_config(relax_banner=v)
             background(relax_apply_branding, v)
             return self.send(200, {"ok": True})
