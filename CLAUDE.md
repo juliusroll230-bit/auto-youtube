@@ -11,6 +11,7 @@ Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-M
 Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“
 **Gilt in dieser Woche vor der 5-Plätze-Tabelle weiter unten.** Ab 14.12. wieder der normale Mix.
 
+- **Seit 09.12. wieder 5 Videos am Tag (Julius: „wir sollten wieder runter auf 5 Videos am Tag“), Sendezeiten und Grenze aus der Config; 5 Stadt-Skripte am Tag statt 10. Der Rest dieses Punkts ist der alte Stand (06.12.).**
 - **10 Videos am Tag (Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“):**
   vom 07. bis 13.12. jeden Tag 10 Sendeplätze um 11 bis 20 Uhr (`learn.STADT_HOURS`, `store.hours_for`, Grenze `store.shorts_cap`),
   alle Blockwelt. Danach gelten wieder die Zeiten aus der Config (5 am Tag). Ein langer Stadt-Short rendert auf dem Server ca. 2 Stunden,

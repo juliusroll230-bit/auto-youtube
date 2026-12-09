@@ -58,10 +58,10 @@ assert look["kino"] == learn.STIL_FEST and look["stimme"] == "english", look
 assert "kino" not in en.choose_look({"welt": "flach"}, empty)
 store.now = lambda: dt.datetime(2026, 12, 20, 10, tzinfo=real_now().tzinfo)
 assert not learn.is_stadt(en.next_script(empty)[1])   # danach wieder der Reihe nach
-cfg = store.config()   # 10 Sendeplätze am Tag in der Woche, bis Sonntag 20 Uhr, danach wieder die Config
-assert store.hours_for(cfg, dt.datetime(2026, 12, 13, 9)) == list(range(11, 21))
+cfg = store.config()   # seit 09.12. auch in der Woche 5 am Tag aus der Config
+assert store.hours_for(cfg, dt.datetime(2026, 12, 13, 9)) == cfg["post_hours_weekend"]
 assert store.hours_for(cfg, dt.date(2026, 12, 14)) == cfg["post_hours"]
-assert store.shorts_cap(cfg, dt.datetime(2026, 12, 9, 12)) == 10 and store.shorts_cap(cfg, dt.datetime(2026, 12, 15, 12)) == 5
+assert store.shorts_cap(cfg, dt.datetime(2026, 12, 9, 12)) == 5 and store.shorts_cap(cfg, dt.datetime(2026, 12, 15, 12)) == 5
 store.now = lambda: dt.datetime(2026, 12, 9, 12)
 assert store.block_share(cfg) == 1.0
 store.now = real_now

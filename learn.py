@@ -355,8 +355,9 @@ def stadt_woche(today=None):
 # Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“.
 # In der Stadt-Woche jeden Tag 10 Sendeplätze von 11 bis 20 Uhr (der letzte am Sonntag 13.12. um 20 Uhr), alle Blockwelt.
 # Mehr als 10 nicht: Uploads ab dem 11. am Tag bekamen im November kaum Testpublikum. Danach gelten wieder die Zeiten aus der Config.
-STADT_HOURS = list(range(11, 21))
-STADT_PER_DAY = len(STADT_HOURS)
+# Julius 09.12.: „wir sollten wieder runter auf 5 Videos am Tag“: store.hours_for und store.shorts_cap nehmen wieder die Config (5 am Tag).
+STADT_HOURS = list(range(11, 21))  # nur noch Altwert, nicht mehr benutzt
+STADT_PER_DAY = 5
 
 
 def is_stadt(spec):
