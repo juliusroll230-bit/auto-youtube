@@ -6,11 +6,23 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
+## Mehr Dranbleiben: Ideen aus dem Paket claude-animation-skills (seit 09.12.2026, Julius' Wunsch)
+
+Julius 09.12.: „verbessere unsere Videos mit dem Skill, damit Leute sie wirklich anschauen, runter auf 5 Videos am Tag, und schau mehr bei anderen ab.“
+Paket von Artem Novitckii (MIT), nur Ideen übernommen, kein Code (zach-d-films und stick-figure sind unsere Art Videos, die anderen Skills sind Diagramm-/Karten-Animationen und passen nicht zu Shorts).
+
+- **Gebaut:** kurzes Abdunkeln (ca. 0,5 s) auf dem Wendepunkt der „Wahren Geschichte“, wenn das Licht auf Nachtblau kippt (`main.js`, `SHOTS[].nacht`). Nur Format „wahr“.
+- **Regeln für jedes Skript (Schreiben):** erstes Bild schon in Aktion, kein Anlauf; alle 2 bis 4 s neues Bild; der Satz mit dem Mechanismus bekommt den längsten Shot;
+  Schlüsselwörter kleingeschrieben und kurz (1 bis 2 Wörter pro Untertitel); Gesichter und wichtige Gegenstände nie in der unteren Untertitelzone; jede Zahl mit Quelle.
+- **Noch nicht gebaut (ehrlich):** Zeitlupe auf dem Aufprall, roter Kraft-Ring bei Aufprall, Whip mit Bewegungsunschärfe in allen Formaten, Kamera-Gleitfahrt. Erst nach den ersten Zahlen der Wahren Geschichte (ca. 28.12.).
+- **Von anderen lernen:** `docs/vorbilder.json` und `docs/trends.json` vor dem Schreiben lesen. Stand 09.12.: Trend-Radar liest nur 14 Kanäle (Pool 14, Suche aus), weil das GitHub-Secret `YT_API_KEY` fehlt. Mit Schlüssel wächst er bis 1.000 Kanäle. Bisheriger Befund: Vorbild-Titel im Schnitt 6 Wörter (wir 8), Top-Videos enden öfter mit Emoji (100 % gegen 48 %), „Aussage/Fakt“ läuft schwach (0,6×).
+
 ## Stadt-Woche: 07. bis 13.12.2026 nur „In dieser Stadt …“ (Julius' Entscheidung vom 06.12.2026)
 
 Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“
 **Gilt in dieser Woche vor der 5-Plätze-Tabelle weiter unten.** Ab 14.12. wieder der normale Mix.
 
+- **Seit 09.12. wieder 5 Videos am Tag (Julius: „wir sollten wieder runter auf 5 Videos am Tag“), Sendezeiten und Grenze aus der Config; 5 Stadt-Skripte am Tag statt 10. Der Rest dieses Punkts ist der alte Stand (06.12.).**
 - **10 Videos am Tag (Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“):**
   vom 07. bis 13.12. jeden Tag 10 Sendeplätze um 11 bis 20 Uhr (`learn.STADT_HOURS`, `store.hours_for`, Grenze `store.shorts_cap`),
   alle Blockwelt. Danach gelten wieder die Zeiten aus der Config (5 am Tag). Ein langer Stadt-Short rendert auf dem Server ca. 2 Stunden,

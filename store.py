@@ -406,9 +406,7 @@ def is_weekend(day):
 
 
 def hours_for(cfg, day):
-    """Sendezeiten (volle Stunden) für diesen Tag: Sa/So eigene Zeiten, sonst die normalen. Stadt-Woche: 10 am Tag."""
-    if learn.stadt_woche(day.date() if isinstance(day, dt.datetime) else day):
-        return list(learn.STADT_HOURS)
+    """Sendezeiten (volle Stunden) für diesen Tag: Sa/So eigene Zeiten, sonst die normalen (seit 09.12. auch in der Stadt-Woche 5 am Tag)."""
     if is_weekend(day) and cfg.get("post_hours_weekend"):
         return cfg["post_hours_weekend"]
     return cfg["post_hours"]
@@ -896,9 +894,7 @@ def _worlds(posted):
 
 
 def shorts_cap(cfg, day=None):
-    """Höchstens so viele Shorts am Tag (0 = keine Grenze). In der Stadt-Woche 10."""
-    if learn.stadt_woche((day or now()).date()):
-        return learn.STADT_PER_DAY
+    """Höchstens so viele Shorts am Tag (0 = keine Grenze). Seit 09.12. gilt die Config auch in der Stadt-Woche."""
     return int(cfg.get("max_shorts_day") or 0)
 
 
