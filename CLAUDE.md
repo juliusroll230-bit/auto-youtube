@@ -6,6 +6,17 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
+## Mehr Dranbleiben: Ideen aus dem Paket claude-animation-skills (seit 09.12.2026, Julius' Wunsch)
+
+Julius 09.12.: „verbessere unsere Videos mit dem Skill, damit Leute sie wirklich anschauen, runter auf 5 Videos am Tag, und schau mehr bei anderen ab.“
+Paket von Artem Novitckii (MIT), nur Ideen übernommen, kein Code (zach-d-films und stick-figure sind unsere Art Videos, die anderen Skills sind Diagramm-/Karten-Animationen und passen nicht zu Shorts).
+
+- **Gebaut:** kurzes Abdunkeln (ca. 0,5 s) auf dem Wendepunkt der „Wahren Geschichte“, wenn das Licht auf Nachtblau kippt (`main.js`, `SHOTS[].nacht`). Nur Format „wahr“.
+- **Regeln für jedes Skript (Schreiben):** erstes Bild schon in Aktion, kein Anlauf; alle 2 bis 4 s neues Bild; der Satz mit dem Mechanismus bekommt den längsten Shot;
+  Schlüsselwörter kleingeschrieben und kurz (1 bis 2 Wörter pro Untertitel); Gesichter und wichtige Gegenstände nie in der unteren Untertitelzone; jede Zahl mit Quelle.
+- **Noch nicht gebaut (ehrlich):** Zeitlupe auf dem Aufprall, roter Kraft-Ring bei Aufprall, Whip mit Bewegungsunschärfe in allen Formaten, Kamera-Gleitfahrt. Erst nach den ersten Zahlen der Wahren Geschichte (ca. 28.12.).
+- **Von anderen lernen:** `docs/vorbilder.json` und `docs/trends.json` vor dem Schreiben lesen. Stand 09.12.: Trend-Radar liest nur 14 Kanäle (Pool 14, Suche aus), weil das GitHub-Secret `YT_API_KEY` fehlt. Mit Schlüssel wächst er bis 1.000 Kanäle. Bisheriger Befund: Vorbild-Titel im Schnitt 6 Wörter (wir 8), Top-Videos enden öfter mit Emoji (100 % gegen 48 %), „Aussage/Fakt“ läuft schwach (0,6×).
+
 ## Stadt-Woche: 07. bis 13.12.2026 nur „In dieser Stadt …“ (Julius' Entscheidung vom 06.12.2026)
 
 Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“

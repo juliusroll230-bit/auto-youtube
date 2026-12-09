@@ -313,6 +313,10 @@ function renderFrame(f) {
     out.restore();
   }
   trOverlay(ph);
+  if (PLAN.kopf === 'rund' && s.nacht && !(prev && prev.nacht)) {   // Wahre Geschichte: kurzes Abdunkeln auf dem Wendepunkt („Siehst du,“), Licht kippt auf Nachtblau
+    const q = t - s.start;
+    if (q >= 0 && q < .55) { out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = .9 * Math.exp(-q * 6.5); out.fillStyle = '#04060f'; out.fillRect(0, 0, W, H); out.restore(); }
+  }
   if (TENSE) tension(t);
   if (FAST) {   // kurzer heller Blitz auf jedem Schnitt und Fortschrittsbalken oben (zeigt: gleich ist es vorbei, also dranbleiben)
     out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over';
