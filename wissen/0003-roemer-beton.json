@@ -1,0 +1,161 @@
+{
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "figur": {
+  "farbe": "blau"
+ },
+ "slug": "wissen-roemer-beton",
+ "art": "geschichte",
+ "title": "Warum hält Beton der Römer seit 2.000 Jahren? 🏛️",
+ "frage": "Welches Bauwerk von heute steht wohl in 2.000 Jahren noch?",
+ "description": "Das Pantheon in Rom steht seit fast 1.900 Jahren. Forscher haben 2023 herausgefunden, warum der Beton der Römer so lange hält. Erklärt mit eigener Animation.\n\n#wissen #geschichte #römer #shorts",
+ "tags": [
+  "wissen",
+  "geschichte",
+  "römer",
+  "beton",
+  "pantheon",
+  "shorts"
+ ],
+ "thumb_text": [
+  "Römer-Beton | heilt sich selbst",
+  "Beton, der Risse flickt"
+ ],
+ "quellen": [
+  "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+  "https://doi.org/10.1126/sciadv.add1602",
+  "https://www.popularmechanics.com/science/archaeology/a74480803/ancient-roman-concrete-has-a-secret/"
+ ],
+ "segments": [
+  {
+   "text": "Warum bröckelt dieser Beton nach *zweitausend* Jahren nicht?",
+   "szene": {
+    "typ": "figur",
+    "ort": "burg",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🏛️",
+    "text": "Pantheon, Rom"
+   }
+  },
+  {
+   "text": "Das Pantheon in Rom wurde im Jahr hundertachtundzwanzig eingeweiht.",
+   "szene": {
+    "typ": "jahr",
+    "ort": "burg",
+    "jahr": 128,
+    "objekt": "🏛️",
+    "text": "eingeweiht"
+   }
+  },
+  {
+   "text": "Bis heute ist seine Kuppel die größte aus Beton ohne Stahl.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "burg",
+    "objekt": "🏛️",
+    "text": "Kuppel ohne Stahl"
+   }
+  },
+  {
+   "text": "Moderner Beton bekommt dagegen oft schon nach Jahrzehnten Risse.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "stadt",
+    "links": {
+     "objekt": "🏛️",
+     "text": "Römer: 1.900 Jahre",
+     "wert": 1900
+    },
+    "rechts": {
+     "objekt": "🏢",
+     "text": "Heute: oft Jahrzehnte",
+     "wert": 80
+    }
+   }
+  },
+  {
+   "text": "Lange dachten Forscher, die kleinen weißen Klümpchen darin seien Pfusch.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "labor",
+    "objekt": "⚪",
+    "text": "Pfusch beim Mischen?"
+   }
+  },
+  {
+   "text": "Aber zweitausenddreiundzwanzig zeigte ein Team vom MIT das Gegenteil.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🔬"
+   }
+  },
+  {
+   "text": "Die Römer mischten *Branntkalk* heiß in den Beton.",
+   "szene": {
+    "typ": "welle",
+    "ort": "wueste",
+    "objekt": "🔥",
+    "text": "Heiß gemischt"
+   }
+  },
+  {
+   "text": "Dabei blieben winzige Kalk-Klümpchen übrig, wie kleine Vorratskammern.",
+   "szene": {
+    "typ": "teilchen",
+    "ort": "labor",
+    "art": "atome",
+    "text": "Kalk-Vorrat"
+   }
+  },
+  {
+   "text": "Läuft Wasser in einen Riss, löst sich der Kalk und füllt ihn wieder auf.",
+   "szene": {
+    "typ": "liste",
+    "ort": "labor",
+    "text": "So heilt der Beton",
+    "punkte": [
+     "💧 Wasser im Riss",
+     "⚪ Kalk löst sich",
+     "🧱 Riss wird zu"
+    ]
+   }
+  },
+  {
+   "text": "Im Test war so ein Riss nach zwei Wochen dicht.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "labor",
+    "zahl": 2,
+    "einheit": "Wochen bis der Riss zu ist",
+    "objekt": "🧱"
+   }
+  },
+  {
+   "text": "Der Beton der Römer *heilt* sich also selbst.",
+   "szene": {
+    "typ": "figur",
+    "ort": "burg",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🏛️"
+   }
+  },
+  {
+   "text": "Und vielleicht bauen wir bald wieder so, damit deine Brücke länger hält.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🌉",
+    "text": "Bauen wie die Römer"
+   }
+  }
+ ]
+}

@@ -752,6 +752,34 @@ Vorbilder `wissen/0001` (Erde hört auf, sich zu drehen) und `wissen/0002` (Zell
   Mindestens 4 verschiedene Szenen je Short, nie zweimal dieselbe hintereinander.
 - Ca. 23.12. mit Julius Aufrufe pro Video (Shorts gegen lange) ansehen.
 
+### Wissen: 4 Formate, Lernsystem, Gewinner nachbauen, neuer Name (seit 09.12.2026, Julius' Wunsch)
+
+Julius 09.12.: „mach ein Lernsystem daraus, probiere What if oder Geschichte oder Erklärung, und wenn eins richtig gut performt,
+bau es nach und verbessere es mit einem neuen Thema; dazu neuer Name, Banner und Wasserzeichen.“ **Gilt vor dem Abschnitt darüber.**
+
+- **Feld `"art"` in jedem Wissen-Skript** (`wissen.ARTEN`, Pflicht für neue Skripte):
+  - `erklaerung`: „Wie viele …?“, „Warum …?“ (Vorbild `wissen/0002`).
+  - `whatif`: „Was wäre, wenn …?“, ein Gedankenexperiment, das Schritt für Schritt eskaliert, jeder Schritt mit echter Physik (Vorbild `wissen/0001`).
+  - `geschichte`: eine **wahre**, belegte Geschichte aus Geschichte, Technik oder Wissenschaft, erklärt warum es so kam (Vorbild `wissen/0003`, Römer-Beton).
+  - `serie`: **Wissenschaft hinter Filmen und Serien** (Vorbild `wissen/0004`, Bunker wie in Silo). Die Frage aus der Serie mit echten Versuchen
+    und Zahlen beantworten. **Nie Ausschnitte, Bilder, Figuren, Logos, Musik oder Zitate aus Film oder Serie**, alles selbst gezeichnet.
+    Der Name der Serie steht nur in Beschreibung („Inspiriert von Serien wie …, keine Ausschnitte“) und Tags, nicht im Titel. Nichts verraten, was Spoiler wäre.
+- **Tägliche Aufgabe:** die 2 Skripte am Tag auf zwei **verschiedene** Formate verteilen, über die Woche alle 4. Die App wählt selbst, welches
+  Format als Nächstes gesendet wird (`wissen.choose_art`: erst jedes einmal, dann Thompson nach Aufrufen pro Tag, jedes 8. Video testet trotzdem),
+  darum immer von jedem Format mindestens 1 ungesendetes Skript in `wissen/` liegen lassen. Lange Videos (Samstag) kommen vor, wenn das letzte über 6 Tage her ist.
+- **Gewinner nachbauen:** Vor dem Schreiben `docs/wissen.json` → `gewinner` lesen (GitHub Actions, `tools/wissen_feed.py`, öffentliche Aufrufe;
+  die Zentrale rechnet dasselbe in `wissen.gewinner`: ab 4 bewerteten Shorts 1,5× Median der Aufrufe pro Tag, oder ab 10.000 Aufrufen).
+  Steht dort ein Gewinner, ist **1 der 2 Skripte des Tages ein Nachbau**: gleiches Format, gleicher Aufbau und Rhythmus (Haken, Wendung, Szenenfolge,
+  Länge), aber **neues Thema** und besser gemacht (stärkerer erster Satz, eine überraschende Zahl mehr, Viral-Note höher als das Original).
+  Im Skript `"nachbau": "<slug des Gewinners>"`. Die App sendet Nachbauten eines aktuellen Gewinners zuerst und vergleicht unter
+  „Gewinner nachbauen“ (Nachbau gegen eigene Idee). Nie dieselbe Geschichte mit anderen Namen (YouTubes Regel gegen Massenware), je Gewinner höchstens 3 Nachbauten.
+  Fehlt die Kanal-ID in `docs/wissen-kanal.json`, ist die Liste leer: dann normal schreiben.
+- **Neuer Auftritt:** Name aus Config `relax_name` (Vorschlag „Bohne erklärt“, nach unserer Bohnen-Figur; „Neugier Planet“, „Wissensfunke“, „Staunwerk“,
+  „Planet Warum“, „Kopfkino Wissen“ gibt es schon). `wissen.branding` baut Banner A/B/C (Weltall, Körper, Meer), Profilbilder und das Wasserzeichen
+  (Bohnen-Kopf im weißen Ring) im Flat-Look; die App setzt Banner, Wasserzeichen und deutsche Beschreibung selbst (`server.relax_apply_branding`),
+  Name und Profilbild ändert Julius von Hand in YouTube Studio. Zentrale: Reiter Quiet Corner, Karte Banner (Feld Kanalname).
+- Test: `tests/wissen_test.py`.
+
 ## Quiet Corner neu: „Doku zum Einschlafen“ auf Deutsch (seit 30.11.2026, Julius: „komplett umbauen“)
 
 **Gilt vor den älteren Quiet-Corner-Abschnitten weiter unten.** Auf Quiet Corner kam kaum etwas an: reine Klang-Videos

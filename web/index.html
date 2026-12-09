@@ -2106,7 +2106,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <div class="head">
         <div>
           <h1>Quiet Corner</h1>
-          <p>Dein Entspannungskanal. Die Zentrale denkt sich die Videos aus, zeichnet und vertont sie, schreibt Titel und Beschreibung auf Englisch und lädt täglich eins hoch. Du musst nichts tun.</p>
+          <p>Dein dritter Kanal, seit 09.12. mit animierten Wissensvideos auf Deutsch. Die Zentrale zeichnet und vertont sie, lernt, welches Format am besten läuft, und lädt täglich zwei hoch. Du musst nichts tun.</p>
         </div>
       </div>
       <div class="qc-state" id="qcState"></div>
@@ -6828,7 +6828,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var views = ups.reduce(function (a, u) { return a + (u.views || 0) + (u.teaser_views || 0); }, 0);
     var k = clear($("qcK"));
     [[nf.format(ch.subscribers || 0), "Abonnenten"], [nf.format(ch.views != null ? ch.views : views), "Aufrufe gesamt"],
-     [nf.format(ups.length), "lange Videos"], [nf.format(ups.reduce(function (a, u) { return a + (u.minutes || 0); }, 0) / 60), "Stunden Ruhe online"]
+     Q.mode === "wissen" ? [nf.format(ups.filter(function (u) { return u.wissen; }).length), "Wissen-Videos"] : [nf.format(ups.length), "lange Videos"],
+     Q.mode === "wissen" ? [nf.format((Q.gewinner || []).length), "Gewinner"] : [nf.format(ups.reduce(function (a, u) { return a + (u.minutes || 0); }, 0) / 60), "Stunden Ruhe online"]
     ].forEach(function (x) { k.appendChild(h("div", null, [h("b", { text: x[0] }), h("span", { text: x[1] })])); });
 
     var plan = Q.plan || [], nx = plan[0];
@@ -6872,7 +6873,17 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
 
     var le = clear($("qcLearn")), L = Q.learn || {};
-    [["scene", "Szene"], ["minutes", "Länge"], ["inhalt", "Geschichte oder nur Szene"], ["zeit", "Uhrzeit"], ["title_style", "Titel-Stil"], ["thumb_style", "Vorschaubild"], ["sound", "Klang"]].forEach(function (g) {
+    var groups = Q.mode === "wissen" ? [["art", "Format (lernt mit, welches am besten läuft)"], ["nachbau_ja", "Gewinner nachbauen"], ["zeit", "Uhrzeit"]]
+      : [["scene", "Szene"], ["minutes", "Länge"], ["inhalt", "Geschichte oder nur Szene"], ["zeit", "Uhrzeit"], ["title_style", "Titel-Stil"], ["thumb_style", "Vorschaubild"], ["sound", "Klang"]];
+    if (Q.mode === "wissen") {
+      var gw = Q.gewinner || [];
+      le.appendChild(h("p", { cls: "label", text: "Gewinner: " + (gw.length ? "die nächsten Skripte bauen sie mit neuem Thema nach" : "noch keiner (ab 4 bewerteten Shorts, wenn eins 1,5× so gut läuft wie die anderen)") }));
+      gw.forEach(function (g) {
+        le.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: "🏆 " + g.title }), h("span", { text: ((Q.arten || {})[g.art] || g.art) + " · " + nf.format(g.faktor) + "× so gut wie der Schnitt" })]),
+          h("div", { cls: "n" }, [h("b", { text: nf.format(g.per_day) }), h("span", { text: "pro Tag" })])]));
+      });
+    }
+    groups.forEach(function (g) {
       var rows = L[g[0]] || [], max = Math.max.apply(null, rows.map(function (r) { return r.per_day || 0; }).concat([1]));
       le.appendChild(h("p", { cls: "label", style: "margin-top:8px", text: g[1] }));
       rows.forEach(function (r) {
@@ -6881,26 +6892,48 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       });
     });
 
-    var id = clear($("qcIdeas"));
-    (Q.ideas || []).forEach(function (i) {
+    var id = clear($("qcIdeas")), idH = id.parentNode.querySelector(".card-h");
+    if (Q.mode === "wissen" && idH) {   // statt der alten Ideenliste: wie viele Skripte je Format bereitliegen
+      idH.querySelector("h2").textContent = "Bereit je Format";
+      idH.querySelector(".sub").textContent = "Ungesendete Shorts in wissen/, die tägliche Aufgabe hält jedes Format gefüllt";
+      Object.keys(Q.arten || {}).forEach(function (a) {
+        var c = (Q.open_by_art || {})[a] || 0;
+        id.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: Q.arten[a] })]), h("div", { cls: "n" }, [h("b", { text: nf.format(c) }), h("span", { text: c === 1 ? "Skript" : "Skripte" })])]));
+      });
+    }
+    if (Q.mode !== "wissen") (Q.ideas || []).forEach(function (i) {
       id.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: i.title }), h("span", { text: i.scene + " · Ton: " + i.layers })]),
         h("div", { cls: "n" }, [h("span", { text: i.used ? i.used + "× gezeigt" : "neu" })])]));
     });
 
-    var br = clear($("qcBrand")), grid = h("div", { cls: "qc-brand" });
+    var brSub = $("qcBrand").parentNode.querySelector(".sub");
+    if (brSub && Q.mode === "wissen") brSub.textContent = "Name, Banner, Profilbild und Wasserzeichen im Wissen-Look. Zum Herunterladen anklicken.";
+    var br = clear($("qcBrand")), grid = h("div", { cls: "qc-brand" }), pre = Q.brand_prefix || "quiet-corner", qn = Q.name ? "?n=" + encodeURIComponent(Q.name) : "";
+    if (Q.mode === "wissen") {   // neuer Kanalname: Banner und Beschreibung werden damit gebaut, Umbenennen selbst nur in YouTube Studio
+      var nm = h("input", { id: "qcName", type: "text", value: Q.name || "", maxlength: 30, list: "qcNames", autocomplete: "off" });
+      var dl = h("datalist", { id: "qcNames" }, (Q.names || []).map(function (x) { return h("option", { value: x }); }));
+      var sv = h("button", { cls: "btn sm primary", type: "button", text: "Name übernehmen" });
+      sv.disabled = !live;
+      sv.addEventListener("click", function () {
+        api("api/relax/branding", { name: nm.value, banner: Q.banner }).then(function () { toast("Banner werden mit dem neuen Namen gebaut"); soon(); }, function (e) { toast(e.message); });
+      });
+      br.appendChild(h("div", { cls: "qc-set", style: "align-items:flex-end;margin:0 0 6px" }, [h("div", { cls: "field", style: "flex:1;min-width:200px;max-width:340px" }, [h("label", { for: "qcName", text: "Kanalname" }), nm]), dl, sv]));
+      br.appendChild(h("p", { cls: "label", text: "Den Namen selbst ändert YouTube nur von Hand: YouTube Studio > Anpassung > Grundlegende Infos > Name." }));
+    }
     Object.keys(Q.variants || {}).forEach(function (v) {
       var set = h("button", { cls: "btn sm" + (Q.banner === v ? " primary" : ""), type: "button", text: Q.banner === v ? "Ist eingestellt" : "Diesen Banner nehmen" });
       set.disabled = !live || !Q.connected;
       set.addEventListener("click", function () { api("api/relax/branding", { banner: v }).then(function () { toast("Banner und Beschreibung werden gesetzt"); soon(); }, function (e) { toast(e.message); }); });
       grid.appendChild(h("figure", { cls: Q.banner === v ? "on" : "" }, [
         h("div", { cls: "ims" }, [
-          h("a", { href: "relax-brand/quiet-corner-banner-" + v + ".jpg", download: "quiet-corner-banner-" + v + ".jpg" }, [h("img", { src: "relax-brand/quiet-corner-banner-" + v + ".jpg", alt: "Banner " + v, loading: "lazy" })]),
-          h("a", { href: "relax-brand/quiet-corner-profil-" + v + ".png", download: "quiet-corner-profil-" + v + ".png" }, [h("img", { src: "relax-brand/quiet-corner-profil-" + v + ".png", alt: "Profilbild " + v, loading: "lazy" })])]),
+          h("a", { href: "relax-brand/" + pre + "-banner-" + v + ".jpg" + qn, download: pre + "-banner-" + v + ".jpg" }, [h("img", { src: "relax-brand/" + pre + "-banner-" + v + ".jpg" + qn, alt: "Banner " + v, loading: "lazy" })]),
+          h("a", { href: "relax-brand/" + pre + "-profil-" + v + ".png" + qn, download: pre + "-profil-" + v + ".png" }, [h("img", { src: "relax-brand/" + pre + "-profil-" + v + ".png" + qn, alt: "Profilbild " + v, loading: "lazy" })])]),
         h("figcaption", { text: v + ": " + Q.variants[v] }), set]));
     });
     br.appendChild(grid);
-    br.appendChild(h("p", { cls: "label", style: "margin-top:12px", text: (Q.branded ? "Auf dem Kanal: Banner " + Q.branded.variant + " und die englische Kanalbeschreibung. " : "Banner und Beschreibung setzt die Zentrale selbst, sobald der Kanal verbunden ist. ") + "Das Profilbild lässt YouTube nur von Hand ändern: Bild herunterladen, dann in YouTube Studio unter Anpassung > Branding hochladen." }));
-    br.appendChild(h("a", { cls: "link", href: "relax-brand/quiet-corner-kanaltext.txt", target: "_blank", rel: "noopener", text: "Kanaltext ansehen" }));
+    br.appendChild(h("p", { cls: "label", style: "margin-top:12px", text: (Q.branded ? "Auf dem Kanal: Banner " + Q.branded.variant + ", Wasserzeichen und die " + (Q.branded.lang === "de" ? "deutsche" : "englische") + " Kanalbeschreibung. " : "Banner, Wasserzeichen und Beschreibung setzt die Zentrale selbst, sobald der Kanal verbunden ist. ") + "Das Profilbild lässt YouTube nur von Hand ändern: Bild herunterladen, dann in YouTube Studio unter Anpassung > Branding hochladen." }));
+    br.appendChild(h("div", { cls: "qc-set" }, [h("a", { cls: "link", href: "relax-brand/" + pre + "-kanaltext.txt" + qn, target: "_blank", rel: "noopener", text: "Kanaltext ansehen" }),
+      h("a", { cls: "link", href: "relax-brand/" + pre + "-wasserzeichen.png" + qn, download: pre + "-wasserzeichen.png", text: "Wasserzeichen herunterladen" })]));
   }
 
   function renderSocialView(d) {
@@ -7316,7 +7349,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "ruhe/plan": "Hier siehst du, welches lange Entspannungsvideo als Nächstes auf Quiet Corner kommt. Das läuft von selbst.",
     "ruhe/hoch": "Hier siehst du alle Videos, die Quiet Corner schon hochgeladen hat.",
     "ruhe/lernen": "Hier siehst du, welche Szenen und Längen bei Quiet Corner die meisten Aufrufe bringen.",
-    "ruhe/look": "Hier siehst du Banner und Profilbild von Quiet Corner.",
+    "ruhe/look": "Hier siehst du Name, Banner, Profilbild und Wasserzeichen des Kanals.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
     "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
     "social": "Hier siehst du, was auf Instagram und TikTok läuft und wie weit dein Profil eingerichtet ist.",
@@ -7494,7 +7527,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var u = (d.relax_channel || {}).uploads || []; return [u.length ? "ok" : "warn", u.length ? "Läuft" : "Wartet", stNum(u.length, "Video", "Videos"), nf.format(u.reduce(function (a, x) { return a + (x.views || 0); }, 0)) + " Aufrufe"]; } },
     { q: "v-ruhe@Was am besten läuft", what: "Welche Szene, Länge und Uhrzeit die meisten Aufrufe pro Tag bringt. Die App nimmt davon öfter." },
     { q: "v-ruhe@Ideenliste", what: "Alle Video-Ideen für Quiet Corner, selbst gezeichnet und vertont." },
-    { q: "v-ruhe@Kanal-Look", what: "Banner und Profilbild. Die App setzt den Banner selbst, das Profilbild lädst du einmal von Hand hoch.", fold: "Banner und Profilbild ansehen",
+    { q: "v-ruhe@Kanal-Look", what: "Name, Banner, Profilbild und Wasserzeichen. Die App setzt Banner und Wasserzeichen selbst, Name und Profilbild änderst du einmal von Hand.", fold: "Banner und Profilbild ansehen",
       st: function (d) { var Q = d.relax_channel || {}; return Q.branded ? ["done", "Erledigt", "Banner " + Q.branded.variant + " ist gesetzt"] : ["warn", "Wartet", "setzt die App nach dem Verbinden"]; } },
     // Instagram & TikTok
     { q: "#svIg", what: "Instagram: was gepostet wurde und wie es läuft.", headless: true, st: function (d) { return stPlat(d, "instagram"); } },

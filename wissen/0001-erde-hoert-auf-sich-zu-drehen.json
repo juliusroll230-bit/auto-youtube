@@ -23,6 +23,11 @@
  "figur": {
   "farbe": "gelb"
  },
+ "quellen": [
+  "https://doi.org/10.1098/rspa.2016.0404 (Morrison u. a. 2016: Tag wird ca. 1,8 ms pro Jahrhundert länger)",
+  "https://www.esri.com/news/arcnews/winter0809articles/if-earth-stood-still.html (Fraczek: Meere wandern zu den Polen)"
+ ],
+ "art": "whatif",
  "segments": [
   {
    "text": "Was passiert, wenn die Erde plötzlich aufhört, sich zu drehen?",
@@ -150,9 +155,5 @@
     "objekt": "mond"
    }
   }
- ],
- "quellen": [
-  "https://doi.org/10.1098/rspa.2016.0404 (Morrison u. a. 2016: Tag wird ca. 1,8 ms pro Jahrhundert länger)",
-  "https://www.esri.com/news/arcnews/winter0809articles/if-earth-stood-still.html (Fraczek: Meere wandern zu den Polen)"
  ]
 }

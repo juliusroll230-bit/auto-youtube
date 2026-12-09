@@ -71,7 +71,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # dritter YouTube-Kanal nur für lange Entspannungsvideos (entspannung.py): Länge in Minuten, ab dieser Uhrzeit täglich 1
                   "relax_token": "", "relax_expired": False, "relax_on": True, "relax_minutes": 120, "relax_hour": 17,
                   # Quiet Corner (21.11.): Länge "auto" (Lernmodus, 1 bis 3 Std.) oder Minuten, Teaser-Short an/aus, Banner-Variante A/B/C
-                  "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_per_day": 2,
+                  "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_name": "Bohne erklärt", "relax_per_day": 2,
                   "relax_mode": "wissen", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
@@ -1064,7 +1064,15 @@ def relax_overview(cfg, st):
         nxt = wissen.pending(sent)[:8]
         plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short",
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
-    return {"mode": mode, "mode_name": entspannung.MODES.get(mode, mode),
+    variants, prefix, extra = entspannung.BRAND_VARIANTS, "quiet-corner", {}
+    if mode == "wissen":   # Lernsystem der Formate, Gewinner und neuer Auftritt (seit 09.12.2026)
+        import wissen
+        learnt = {**learnt, **wissen.learn_rows(ups, today)}
+        variants, prefix = wissen.BRAND_VARIANTS, "wissen"
+        extra = {"gewinner": wissen.gewinner(ups, today), "name": cfg.get("relax_name") or wissen.NAME, "names": wissen.NAMES,
+                 "arten": wissen.ARTEN, "open_by_art": {a: sum(1 for x in wissen.pending(sent) if wissen.art(x) == a and x.get("laenge") != "lang")
+                                                       for a in wissen.ARTEN}}
+    return {**extra, "mode": mode, "mode_name": entspannung.MODES.get(mode, mode), "brand_prefix": prefix,
             "doku_open": len(plan) if mode in ("doku", "wissen") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
             "channel": read("relaxchannel.json", None) if cfg["relax_token"] else None,
             "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode in ("doku", "wissen") else cfg["relax_hour"],
@@ -1075,7 +1083,7 @@ def relax_overview(cfg, st):
             "plan": plan, "per_day": len(entspannung.slots(cfg)) if mode in ("doku", "wissen") else int(cfg.get("relax_per_day", 2)), "slots": entspannung.slots(cfg),
             "ideas": [{"id": i["id"], "scene": entspannung.SCENES[i["scene"]], "title": i["title"], "thumb": i["thumb"],
                        "layers": i["layers"], "used": used.get(i["id"], 0)} for i in entspannung.IDEAS],
-            "variants": entspannung.BRAND_VARIANTS}
+            "variants": variants}
 
 
 def next_effects(posted=None):

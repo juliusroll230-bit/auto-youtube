@@ -93,4 +93,49 @@ with store.LOCK:
     st = store.state(); st.pop("relax_tried", None); store.write("state.json", st)
 assert server.post_relax() is False and "Kein neues Wissen-Video" in store.read("relax.json", {})["notice"]
 cartoon.build_video, cartoon.render_thumbnail = cartoon_build, cartoon_thumb
+assert up["art"] == wissen.art(first)
+ov = store.relax_overview(store.config(), store.state())
+assert ov["brand_prefix"] == "wissen" and ov["name"] == "Bohne erklärt" and "art" in ov["learn"] and "gewinner" in ov
+
+# ---------- Formate, Lernsystem, Gewinner (09.12.2026) ----------
+import datetime as _dt
+T0 = _dt.date(2026, 12, 20)
+assert wissen.art({"title": "Was wäre, wenn der Mond verschwindet?"}) == "whatif"
+assert wissen.art({"title": "Wie viele Zellen …?", "art": "serie"}) == "serie"
+assert wissen.art({"title": "Wie viele Zellen …?"}) == "erklaerung"
+assert any("art muss" in e for e in wissen.validate({**first, "art": "quatsch"}))
+arts = {wissen.art(sp) for _, sp in wissen.scripts()}
+assert arts == set(wissen.ARTEN), arts   # Probe-Skripte decken alle vier Formate ab
+# erst jedes Format einmal: nach einem Erklärvideo kommt ein anderes Format
+ups1 = [{"wissen": "wissen-zellen-neu", "at": "2026-12-10", "views": 100, "short": True, "art": "erklaerung"}]
+assert wissen.choose_art(ups1, set(wissen.ARTEN), T0) != "erklaerung"
+nxt = wissen.pick(["wissen-zellen-neu"], True, ups1, T0)
+assert nxt and wissen.art(nxt) != "erklaerung"
+# Gewinner: ab 4 bewerteten Shorts, 1,5x Median
+ups4 = [{"wissen": f"s{k}", "title": f"T{k}", "at": "2026-12-10", "views": v, "short": True, "art": a}
+        for k, (v, a) in enumerate([(100, "erklaerung"), (120, "whatif"), (90, "geschichte"), (1000, "serie")])]
+g = wissen.gewinner(ups4, T0)
+assert [x["slug"] for x in g] == ["s3"] and g[0]["faktor"] >= 1.5, g
+assert wissen.gewinner(ups4[:3], T0) == []
+assert wissen.gewinner([{**ups4[0], "views": 20000}], T0)[0]["slug"] == "s0"   # ab 10.000 Aufrufen immer Gewinner
+# ein Nachbau eines Gewinners geht vor
+orig_scripts = wissen.scripts
+wissen.scripts = lambda: orig_scripts() + [("9999-nachbau.json", {**first, "slug": "nb", "nachbau": "s3"})]
+assert wissen.pick([], True, ups4, T0)["slug"] == "nb"
+wissen.scripts = orig_scripts
+rows = wissen.learn_rows(ups4, T0)
+assert [r["key"] for r in rows["art"]] == list(wissen.ARTEN) and rows["art"][3]["n"] == 1
+assert {r["key"] for r in rows["nachbau_ja"]} == {"ja", "nein"}
+assert "Bohne erklärt" in wissen.channel_description()
+
+# Banner, Profilbild, Wasserzeichen im Flat-Look
+import tempfile
+from PIL import Image
+with tempfile.TemporaryDirectory() as tmp:
+    files = wissen.branding(tmp, "Testname")
+    assert Image.open(files["wissen-banner-A.jpg"]).size == (2560, 1440)
+    assert Image.open(files["wissen-profil-C.png"]).size == (800, 800)
+    wm = Image.open(files["wissen-wasserzeichen.png"])
+    assert wm.size == (300, 300) and wm.mode == "RGBA" and wm.getpixel((2, 2))[3] == 0
+    assert "Testname" in open(files["wissen-kanaltext.txt"], encoding="utf-8").read()
 print("ok")
