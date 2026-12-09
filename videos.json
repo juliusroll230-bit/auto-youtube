@@ -6,11 +6,20 @@
  },
  "videos": [
   {
+   "id": "RW4oNhSX16w",
+   "title": "In dieser Stadt wird dein Hut jeden Tag größer 🎩",
+   "text": "In dieser Stadt wird dein Hut jeden Tag ein bisschen größer. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 40,
+   "published": "2026-12-09T11:36:32+00:00",
+   "thumb": "thumbs/RW4oNhSX16w.jpg"
+  },
+  {
    "id": "5B1fe94BreA",
    "title": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist 🌷",
    "text": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 9,
+   "views": 50,
    "published": "2026-12-09T10:36:20+00:00",
    "thumb": "thumbs/5B1fe94BreA.jpg"
   },
@@ -19,7 +28,7 @@
    "title": "In dieser Stadt fährt die Bahn nur, wenn alle singen 🚋",
    "text": "In dieser Stadt fährt die Straßenbahn nur, wenn alle singen. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 0,
+   "views": 51,
    "published": "2026-12-09T10:13:11+00:00",
    "thumb": "thumbs/CGEiwOW_HuM.jpg"
   },
@@ -28,7 +37,7 @@
    "title": "In dieser Stadt fährt die Bahn nur, wenn alle singen 🚋",
    "text": "In dieser Stadt fährt die Straßenbahn nur, wenn alle singen. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 1,
+   "views": 64,
    "published": "2026-12-09T10:12:29+00:00",
    "thumb": "thumbs/zyqEDxvvApE.jpg"
   },
@@ -37,7 +46,7 @@
    "title": "In dieser Stadt kostet jedes Wort einen Cent 💰",
    "text": "In dieser Stadt kostet jedes Wort einen Cent. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 893,
+   "views": 896,
    "published": "2026-12-08T18:35:54+00:00",
    "thumb": "thumbs/m8Me6OUQ0C4.jpg"
   },
@@ -130,15 +139,6 @@
    "views": 941,
    "published": "2026-12-07T16:36:42+00:00",
    "thumb": "thumbs/wcO5Qj3zhp4.jpg"
-  },
-  {
-   "id": "rRRxJTSFNkw",
-   "title": "In dieser Stadt rennt der Ball weg, wenn du schreist ⚽",
-   "text": "In dieser Stadt rennt jeder Ball weg, wenn jemand schreit. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 893,
-   "published": "2026-12-07T15:36:05+00:00",
-   "thumb": "thumbs/rRRxJTSFNkw.jpg"
   }
  ]
 }
