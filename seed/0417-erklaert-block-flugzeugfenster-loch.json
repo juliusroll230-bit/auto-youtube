@@ -1,0 +1,117 @@
+{
+  "slug": "erklaert-block-flugzeugfenster-loch",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Das kleine Loch im Flugzeugfenster 🛫",
+  "description": "Erklärt in der Blockwelt: Wozu das winzige Loch im Flugzeugfenster da ist und warum es dich schützt.\n\n#wissen #technik #flugzeug #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "technik",
+    "flugzeug",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Fenster | kleines Loch",
+    "Es hält dich sicher"
+  ],
+  "segments": [
+    {
+      "text": "Zwei Scheiben, ein *Loch*: Das rettet dich beim Fliegen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🛫"
+      }
+    },
+    {
+      "text": "Es sieht aus wie ein Fehler, doch es ist Absicht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔍",
+        "text": "Das Loch mit Absicht"
+      }
+    },
+    {
+      "text": "Doch das Fenster hat drei Scheiben, nicht nur eine.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🪟",
+          "text": "Außen"
+        },
+        "rechts": {
+          "objekt": "🪟",
+          "text": "Innen"
+        }
+      }
+    },
+    {
+      "text": "Das Loch sitzt in der mittleren Scheibe.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "💨",
+        "text": "Luft kann durch"
+      }
+    },
+    {
+      "text": "Es gleicht den Druck zwischen den Scheiben aus.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Die *äußere* Scheibe trägt dadurch fast die ganze Last.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Außen hält alles"
+      }
+    },
+    {
+      "text": "So bleibt dein Fenster klar und hält auch viel *aus*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Schau beim nächsten Flug einfach mal hin.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "👀",
+        "text": "Schau mal hin"
+      }
+    }
+  ],
+  "frage": "Wie oft bist du schon geflogen?"
+}

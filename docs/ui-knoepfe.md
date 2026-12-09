@@ -81,8 +81,8 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 | Warteschlange ansehen | A | bleibt (aufklappbar) |
 | Schnitt-Art kurz/ganz/ganz mit Musik, Clips pro Tag (Regler), „Nächsten Clip jetzt posten“ | B | Bereich „Einstellungen“ der Karte |
 | Sendezeiten, Pause bei YouTube-Limit | C | nur Anzeige |
-| „Deine Musik für Clipi“: Datei, Name, Lizenz, Quelle, „Musik hochladen“, „Raus“ (seit 30.11.2026) | B | aufklappbar „Deine Musik für Clipi“ |
-| Musik-Stil je Clip | C | macht der Lernmodus, Anzeige unter „Was Clipi lernt“ |
+| „Deine Musik für Clipi“: Datei, Name, Lizenz, Quelle, „Musik hochladen“, „Raus“ (seit 30.11.2026) | A | eigener Bereich „Deine Musik für Clipi“ (Julius wollte ein eigenes Feld) |
+| Track je Clip | C | macht der Lernmodus, Anzeige unter „Was Clipi lernt“ |
 
 ## Quiet Corner
 
@@ -152,7 +152,7 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 | Client-ID, Clientschlüssel, Anleitung | B | aufklappbar „Zugangsdaten ändern“ |
 | Sendezeiten (48 Stunden-Knöpfe), Sichtbarkeit | C | Kanäle > Erweitert > „Sendezeiten und Sichtbarkeit“ |
 | Agenten-Einstellungen | C | Kanäle > Erweitert > „Agenten-Einstellungen“ |
-| Mehr Einstellungen (echte Videoclips, Stimme von Fish Audio) | C | Kanäle > Erweitert |
+| Mehr Einstellungen (echte Videoclips, Stimme von ElevenLabs, Stimme von Fish Audio) | C | Kanäle > Erweitert |
 | „Jetzt ein Video posten“, „Alles aktualisieren“ | B | Kanäle > Erweitert > „Von Hand anstoßen“ |
 | Kampagnen-Vorschläge: „Verknüpfen“ | A | bleibt für 3 Vorschläge, weitere unter „Weitere Vorschläge“ |
 | Kampagnen-Vorschläge: „Auf Content Rewards ansehen“, „Nicht interessant“ | B | ⋯ am Vorschlag |
@@ -161,6 +161,8 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 | Englischer Kanal: „Englischen Kanal verbinden“ | A | Reiter Kanäle > Englisch (EN), nur solange nicht verbunden |
 | Englischer Kanal: Pausieren, Trennen | B | ⋯ oben im Reiter Englisch (EN) |
 | Die ganze Geschichte (Samstag): Ein-/Ausschalten | B | aufklappbar „Einstellungen“ unten in der Karte (Sendeplan) |
+| Mia (Twitch): „Stream ansehen“, „Jetzt prüfen“ | A | oben im Reiter Mia (Twitch), Statuszeile |
+| Mia (Twitch): Adresse vom Mia-PC, Twitch-Name, „Speichern“ | A | Karte „Einrichten“ unten im Reiter |
 
 ## Was jede Karte neu zeigt
 

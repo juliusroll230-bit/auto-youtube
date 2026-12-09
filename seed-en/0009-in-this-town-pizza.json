@@ -1,0 +1,269 @@
+{
+  "slug": "en-in-this-town-pizza",
+  "quelle": "witz-block-stadt-pizza",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ffb062"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, pizza turns back to dough in 10 minutes 🍕",
+  "description": "In this town, every pizza turns back into dough after ten minutes. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "pizza",
+    "grandpa",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "How fast can you eat a whole pizza?",
+  "thumb_text": [
+    "GRANDPA'S OVEN | on wheels",
+    "Dough almost wins"
+  ],
+  "segments": [
+    {
+      "text": "In this town, every pizza turns back to dough in ten minutes.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍕",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ten minutes after baking. Not one second more.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "10:00"
+      }
+    },
+    {
+      "text": "So everyone here eats at *record* speed.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍕"
+      }
+    },
+    {
+      "text": "And delivery only works on your own street.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🛵",
+        "text": "Your street only"
+      }
+    },
+    {
+      "text": "My grandpa has the smallest pizza place in town.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "And an old oven on *wheels*. He never used it.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🛞",
+        "text": "Oven on wheels"
+      }
+    },
+    {
+      "text": "I'm the slowest eater alive. Grandpa calls me snail.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐌"
+      }
+    },
+    {
+      "text": "Until the town fair. The mayor ordered Grandpa's pizza. Across town.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📞",
+        "text": "Order"
+      }
+    },
+    {
+      "text": "Nobody can make that in ten minutes.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "traurig",
+          "aktion": "haende"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "We tried anyway. By bike.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "Five minutes. Traffic. Eight. The bridge was closed.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "8:00"
+      }
+    },
+    {
+      "text": "Nine. Ten. Dough stuck to the box.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍕",
+        "text": "Dough"
+      }
+    },
+    {
+      "text": "Back at the shop, Grandpa sat very still.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "figur": {
+          "farbe": "navy"
+        },
+        "gefuehl": "traurig",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "That's when I realized: the rule counts from *baking*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "And Grandpa's oven has wheels.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🛞",
+        "text": "Wheels!"
+      }
+    },
+    {
+      "text": "We hooked the oven to my bike. I pedaled. Grandpa baked.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Two minutes from city hall, Grandpa slid the pizza in.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔥",
+        "text": "Bake!"
+      }
+    },
+    {
+      "text": "We stopped. Out came the pizza. Fresh.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍕",
+        "text": "Fresh"
+      }
+    },
+    {
+      "text": "Finally, I can eat slowly.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Now every oven in town rides a *bike*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "In this town, pizza stays pizza while you ride.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

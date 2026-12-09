@@ -23,7 +23,10 @@ import nische
 # --- Hook-Art des ersten Satzes (viral-hooks, deutsch) -----------------------------------------
 # Reihenfolge zählt: die erste passende Art gewinnt.
 HOOK_TYPES = [
-    ("Regel/Countdown", r"^in dieser stadt\b|^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
+    # seit 04.12.2026 aus Julius' Paket „viral-hooks“ (Roman Knox, MIT): Verneinung („Nicht die Kälte.“) und POV
+    ("Verneinung", r"^nicht\b|^vergiss\b|^es ist nicht\b|\bist (eine )?lüge\b"),
+    ("POV", r"^pov\b|^stell dir vor\b"),
+    ("Regel/Countdown", r"^in dieser (stadt|welt)\b|^in this (town|world)\b|^(geh|schwimm|steig|öffne|schau|dreh|antworte|bleib|lauf|fahr|nimm|iss|trink|sag|zähl|"
                         r"setz|leg|mach|hör|wenn)\w*\b.*\b(nie(mals)?|sofort|auf keinen fall)\b|\b\d+\s*sekunden\b"
                         r"|\bdu hast\b.*\bum\b|\b(sechzig|dreißig|zehn|fünf)\s+sekunden\b"),
     ("Warnung/Fehler", r"^(hör auf|stopp|tu das nicht|mach das nicht|vorsicht|achtung)\b|\bfalsch\b.*\bmachst\b"
@@ -31,7 +34,7 @@ HOOK_TYPES = [
     ("Mythos/Irrtum", r"\b(glauben|denken|sagen)\s+(fast\s+)?(alle|viele|die meisten)\b"
                       r"|\b(alle|viele|die meisten)\s+(glauben|denken|sagen)\b|\bstimmt (gar )?nicht\b"
                       r"|\bmythos\b|\birrtum\b|\bin wahrheit\b|\bin wirklichkeit\b|\bist falsch\b"),
-    ("Mitmachen/Wahl", r"^teste dich|\bwürdest du\b|\bwelche[rsnm]?\b.*\?$|\bhättest du\b|\bschaffst du\b"),
+    ("Mitmachen/Wahl", r"^teste dich|^rate mal\b|^was würdest du\b|\bwürdest du\b|\bwelche[rsnm]?\b.*\?$|\bhättest du\b|\bschaffst du\b"),
     ("Frage an dich", r"\?$"),
     ("Zahl/Rekord", r"^(\d|ein(e)?\s+(loch|mann|frau|stadt|schiff|buch|insel)\b.*\d)|^\w+\s+\d|"
                     r"\b\d[\d.,]*\s*(meter|kilometer|jahre|jahren|tage|tagen|grad|prozent|%|tonnen|menschen|stunden)\b"
@@ -58,6 +61,8 @@ def hook_type(spec):
     first = first_sentence(spec)
     if not first:
         return None
+    if ((spec.get("segments") or [{}])[0] or {}).get("sagt"):
+        return "Figur spricht"   # eine Figur sagt den ersten Satz selbst (Gespräch, seit 04.12.2026)
     for name, rx in HOOK_TYPES:
         if rx.search(first):
             return name
@@ -69,10 +74,10 @@ def hook_type(spec):
 # --- 3-Wörter-Test (viral-hooks, post-writer) ---------------------------------------------------
 WEAK_START = re.compile(r"^\s*(es\s+(gibt|ist|war)|das\s+ist|hier\b|so\b|also\b|okay\b|ok\b|heute\b|in\s+diesem|"
                         r"lass\s+uns|wir\b|man\b|eigentlich\b|wusstest\s+du|kennst\s+du)", re.I)
-PULL = re.compile(r"\d|\?|\b(du|dich|dir|dein\w*|ihr|euch|ich|mein\w*|nie\w*|niemand\w*|kein\w*|plötzlich|mitten|warum|wieso"
+PULL = re.compile(r"\d|\?|\b(du|dich|dir|dein\w*|ihr|euch|ich|mein\w*|nie\w*|niemand\w*|kein\w*|nicht|rate|pov|falsch|plötzlich|mitten|warum|wieso"
                   r"|was|wie|wer|wo|wozu|jeden|jede|jedes|nachts|heimlich|verboten\w*|tot\w*|tief\w*|leer\w*|allein\w*"
                   r"|geh|zähl|bleib|öffne|schau|hör|stopp|vorsicht|achtung|teste|zwei|drei|vier|fünf|sechs|sieben|acht"
-                  r"|neun|zehn|elf|zwölf|hundert\w*|tausend\w*)\b", re.I)
+                  r"|neun|zehn|elf|zwölf|hundert\w*|tausend\w*|you|your|me|my|nobody|never|why|what|how)\b", re.I)
 
 
 def first_three(spec):
@@ -85,7 +90,7 @@ def first_three(spec):
     if not words:
         return None
     head = " ".join(words[:3])
-    if re.match(r"^in dieser stadt\b", first, re.I):   # Format „In dieser Stadt …“ (Trend, seit 28.11.2026): die Regel ist der Haken
+    if re.match(r"^(in dieser (stadt|welt)|in this (town|world))\b", first, re.I):   # Format „In dieser Stadt …“ (Trend, seit 28.11.2026): die Regel ist der Haken
         return True
     return not WEAK_START.match(first) and bool(PULL.search(head))
 
@@ -154,6 +159,61 @@ def template_tips(spec, recent):
         return [f"Die ersten Szenen {me.replace('-', ' → ')} hatten schon {n} der letzten {len(recent)} Skripte. "
                 "Szenen umstellen oder eine andere Art einbauen (vergleich, karte, zahl, liste, akte), damit nicht jedes Video gleich aussieht."]
     return []
+
+
+# Bildwechsel (seit 02.12.2026, aus Julius' Paket „awesome-claude-video-skills“ → tiktok-video-skills „short-form-video“:
+# alle 3 bis 5 s ein neuer Reiz, sonst wischen Leute weiter). Ein Satz mit mehr als STILL_WORDS Wörtern steht ca. 6 s
+# auf derselben Szene. Nur ein Tipp, zählt nicht zur Viral-Note (sonst verschieben sich die gelernten Noten alter Videos).
+STILL_WORDS = 18
+
+
+def still_tips(spec):
+    """Tipp, wenn ein Satz so lang ist, dass das Bild zu lange gleich bleibt (nur Shorts)."""
+    if str(spec.get("laenge", "")).lower() == "lang":
+        return []
+    limit = 24 if spec.get("format") == "wahr" else STILL_WORDS   # Wahre Geschichte: ein Shot ist 4 bis 6 s lang (Rezept)
+    long_ones = [(i + 1, len(t.split())) for i, t in enumerate(_texts(spec)) if len(t.split()) > limit]
+    if not long_ones:
+        return []
+    i, n = long_ones[0]
+    return [f"Satz {i} hat {n} Wörter (ca. {round(n / 3)} s dieselbe Szene). In zwei Sätze mit eigener Szene teilen, "
+            "damit alle 3 bis 5 s etwas Neues kommt."]
+
+
+# --- Dopamin-Takt (seit 05.12.2026, Julius: „Dopamin-Loop“) -----------------------------------------
+# Belohnungs-Schleife im Skript, nur ehrliche Mittel: Erwartung aufbauen (offene Frage), alle 2 bis 3 Sätze eine kleine
+# Überraschung einlösen (Zahl, *Schlüsselwort*, Wendung), Zwischen-Haken in der Mitte, Auflösung im vorletzten Satz und
+# ein Ende, das in den Anfang zurückläuft (Loop). Idee „Reward Prediction Error“ (Erwartung gegen Ergebnis) aus Julius'
+# Paket „Dopamine“ (MIT, ein Coding-Skill), auf Shorts übertragen; kein Code übernommen.
+SURPRISE = re.compile(r"\b(aber|doch|plötzlich|eigentlich nicht|stimmt nicht|falsch|in wahrheit|der trick|das seltsame"
+                      r"|niemand|nie\b|erst|nur|sogar|genau|warum|statt)\b", re.I)
+DRY_RUN = 3   # so viele Sätze am Stück ohne Überraschung sind erlaubt
+
+
+def dopamin_tips(spec):
+    """Tipps für den Dopamin-Takt eines Shorts (zählen nicht zur Viral-Note)."""
+    if str(spec.get("laenge", "")).lower() == "lang":
+        return []
+    segs = spec.get("segments") or []
+    texts = _texts(spec)
+    if len(texts) < 4:
+        return []
+    tips = []   # Zwischen-Haken und Schlüsselwörter meldet hookcheck schon an anderer Stelle
+    if str(spec.get("ende", "")).lower() != "loop" and spec.get("format") != "wahr":   # Wahre Geschichte endet mit der Pointe (Vorbild)
+        tips.append("Dopamin-Takt: Loop-Ende fehlt. Letzten Satz offen enden lassen, der erste Satz vollendet ihn.")
+    run, worst, at = 0, 0, 0
+    for i, (seg, t) in enumerate(zip(segs, texts)):
+        reward = "*" in str(seg.get("text", "")) or SPECIFIC.search(t) or SURPRISE.search(t) or t.endswith("?") or seg.get("sagt")
+        run = 0 if reward else run + 1
+        if run > worst:
+            worst, at = run, i + 1
+    if worst > DRY_RUN:
+        tips.append(f"Dopamin-Takt: {worst} Sätze am Stück ohne Überraschung (bis Satz {at}). Eine Zahl, ein *Schlüsselwort* "
+                    "oder eine Wendung einbauen, damit alle 2 bis 3 Sätze etwas eingelöst wird.")
+    avg = sum(len(t.split()) for t in texts) / len(texts)
+    if avg > 11 and spec.get("format") != "wahr":   # Wahre Geschichte: Shots mit 2 bis 3 kurzen Sätzen
+        tips.append(f"Dopamin-Takt: Sätze im Schnitt {avg:.0f} Wörter. Kürzer (5 bis 10), dann wechselt das Bild öfter.")
+    return tips
 
 
 # --- Viral-Note (post-grader, auf Shorts umgebaut) -----------------------------------------------
@@ -234,7 +294,7 @@ def grade(spec):
 
     # Passt zu Shorts: Länge, kurzer erster Satz, Titel unter 60 Zeichen
     words = len(full.split())
-    lo, hi = (45, 65) if str(spec.get("ende", "")).lower() == "loop" else (40, 85)
+    lo, hi = (120, 240) if spec.get("format") == "stadt" else (70, 175) if spec.get("format") == "wahr" else (45, 65) if str(spec.get("ende", "")).lower() == "loop" else (40, 85)
     title = nische.plain_title(spec.get("title"))
     passung = (4 if lo <= words <= hi else 1) + (3 if len(first.split()) <= 12 else 0) + (3 if len(title) <= 60 else 1)
     if not lo <= words <= hi:

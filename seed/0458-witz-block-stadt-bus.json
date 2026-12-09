@@ -1,0 +1,250 @@
+{
+  "slug": "witz-block-stadt-bus",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#f2c14e"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt schiebt jeder den Bus an 🚌",
+  "description": "In dieser Stadt muss jeder Fahrgast den Bus anschieben. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "bus",
+    "oma"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wann hast du zuletzt etwas gemeinsam geschafft?",
+  "thumb_text": [
+    "Der Bus | steckt fest",
+    "Auf drei"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt muss jeder Fahrgast den Bus anschieben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🚌",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Wer nicht schiebt, steigt nicht ein.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Der Fahrer winkt nur und *singt*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "cool",
+        "aktion": "winkt",
+        "objekt": "🎤"
+      }
+    },
+    {
+      "text": "Ich schiebe jeden Morgen. Mit Oma auf dem Rücksitz.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich schiebe am liebsten bergauf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💪"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die anderen sind müde. Oma ist *nie* müde.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "traurig",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Bis der Bus eines Morgens im Matsch steckt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚌",
+        "text": "Matsch",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Oma muss zum Zug. In zehn Minuten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "10 Min"
+      }
+    },
+    {
+      "text": "Alle schieben. Eins. Zwei. Drei. Nichts.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "angst",
+        "aktion": "haende"
+      }
+    },
+    {
+      "text": "Wir schaffen das nie!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Noch fünf Minuten. Der Bus bewegt sich keinen *Zentimeter*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "5 Min"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Wir schieben in verschiedene Richtungen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Alle zusammen! Auf drei!",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Eins. Zwei. Drei. Der Bus rollt los.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Wir erreichen den Zug mit einer *Minute* Reserve.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚂",
+        "text": "+1 Min"
+      }
+    },
+    {
+      "text": "Oma winkt aus dem Fenster. Sie hat uns gezählt.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Jetzt zählt der Fahrer jeden Morgen bis drei.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🚌"
+      }
+    },
+    {
+      "text": "In dieser Stadt schieben wir jetzt im Takt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

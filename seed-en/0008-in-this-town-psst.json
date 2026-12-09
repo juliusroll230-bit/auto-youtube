@@ -1,0 +1,272 @@
+{
+  "slug": "en-in-this-town-psst",
+  "quelle": "witz-block-stadt-psst",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#8fe0b0"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, the ball runs away if you shout ⚽",
+  "description": "In this town, every ball runs away when somebody shouts. A made-up story from the block world.\n\n#inthistown #story #shorts",
+  "tags": [
+    "in this town",
+    "soccer",
+    "final",
+    "brother",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Could you stay quiet in a final?",
+  "thumb_text": [
+    "FINAL | 20 seconds left",
+    "My sign says shh"
+  ],
+  "segments": [
+    {
+      "text": "In this town, a ball runs away when anyone shouts.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⚽",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "The louder the shout, the farther it runs.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⚽",
+        "text": "Gone!"
+      }
+    },
+    {
+      "text": "So everyone whispers at soccer.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "neutral",
+        "aktion": "rennt",
+        "objekt": "🤫"
+      }
+    },
+    {
+      "text": "The coach gives orders on *notes*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "📝"
+      }
+    },
+    {
+      "text": "I'm the quietest kid in town. I always carry a sign.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🪧"
+      }
+    },
+    {
+      "text": "It just says: shh.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🪧",
+        "text": "SHH"
+      }
+    },
+    {
+      "text": "My little brother is our striker. And the loudest.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Until the big final. A tie. One minute left.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "1:00"
+      }
+    },
+    {
+      "text": "My brother broke away, alone.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "And the whole stadium started to *cheer*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "The ball ran. Over the line. Out.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⚽",
+        "text": "Out"
+      }
+    },
+    {
+      "text": "New ball. More cheering. Gone again.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "⚽"
+      }
+    },
+    {
+      "text": "Thirty seconds. Twenty.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "0:20"
+      }
+    },
+    {
+      "text": "That's when I realized: I'm the only one who never shouts.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I climbed on the bench and held up my sign.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪧",
+        "text": "SHH"
+      }
+    },
+    {
+      "text": "Shh.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "kamera": "nah"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "One row. Then two. Then the whole stadium.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Dead silence. Ten seconds.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⏱️",
+        "text": "0:10"
+      }
+    },
+    {
+      "text": "The ball stayed put. My brother shot. *Goal*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥅"
+      }
+    },
+    {
+      "text": "Can I borrow your sign?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Now people here only cheer in whispers.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🤫"
+      }
+    },
+    {
+      "text": "In this town, my sign hangs in the stadium.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

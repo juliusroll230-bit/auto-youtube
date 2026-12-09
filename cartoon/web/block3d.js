@@ -3,6 +3,8 @@
 // Keine Marken, Logos oder Figuren anderer Spiele: alles hier ist aus einfachen Kästen selbst gebaut.
 // Aktiv, wenn das Skript oben "welt": "block" hat. Szenen figur, zwei, gruppe, horror, monster, objekt, raetsel
 // werden dann in 3D gezeichnet, alle anderen Typen bleiben 2D. Zusatzfeld je Szene: "chat" (Spiel-Chat oben links).
+// Seit 04.12.2026: Szene "modell" (3D-Modell aus modelle.js oder eigenen Teilen, mit Bewegung) und Sprechblasen ("rede"),
+// wenn eine Figur selbst spricht (Segment mit "sagt": "held" oder "zweite", eigene Stimme im Ton).
 // Ohne WebGL bleibt B3 = null und alles läuft wie bisher als Strichmännchen.
 const B3 = (() => {
   if (!window.THREE || PLAN.welt !== 'block') return null;
@@ -14,7 +16,7 @@ const B3 = (() => {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35;
 
-  const TYPES3 = new Set(['figur', 'zwei', 'gruppe', 'horror', 'monster', 'objekt', 'raetsel']);
+  const TYPES3 = new Set(['figur', 'zwei', 'gruppe', 'horror', 'monster', 'objekt', 'raetsel', 'modell']);
   const MATS = {};
   const mat = (c, o = {}) => { const k = c + JSON.stringify(o); return MATS[k] || (MATS[k] = new THREE.MeshStandardMaterial({ color: c, roughness: .75, metalness: 0, ...o })); };
   const box = (w, h, d, c, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'string' ? mat(c, o) : c); m.castShadow = m.receiveShadow = true; return m; };
@@ -23,6 +25,195 @@ const B3 = (() => {
   function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.magFilter = THREE.NearestFilter; return t; }
   // Klötzchen-Muster für Böden und Wände (leichte Fugen, wie gebaute Platten)
   function tileTex(col, line, n = 8) { const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 6; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, k * 64); g.lineTo(w, k * 64); g.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); t.magFilter = THREE.LinearFilter; return t; }
+
+
+  // Pixel-Boden für den Kino-Look (Idee aus Julius' Paket claude-animation-skills, MIT: Klötzchen-Texturen selbst erzeugt):
+  // 16x16 Felder in leicht wechselnden Tönen statt Fugen-Raster, wirkt wie echter Boden aus Blöcken statt wie ein Spielbrett.
+  function pixTex(col, n) { const base = new THREE.Color(col), rr = R(77); const t = canvasTex(64, 64, (g) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const v = (rr() - .5) * (COMIC ? .07 : .16), c = base.clone().offsetHSL((rr() - .5) * .025, (rr() - .5) * .08, v); g.fillStyle = '#' + c.getHexString(); g.fillRect(x * 4, y * 4, 4, 4); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); t.anisotropy = 8; return t; }
+  // Grasbüschel und kleine Blumen um die Figur (nur Kino-Look, Tag, Wiese): der Boden bekommt Tiefe und fängt das Gegenlicht
+  function kinoTufts(scene, col) { const rr = R(91), c = new THREE.Color(col), geo = new THREE.BoxGeometry(1, 1, 1);
+    const grass = new THREE.MeshStandardMaterial({ color: c.clone().offsetHSL(0, .05, .06), roughness: .9 }), dark = new THREE.MeshStandardMaterial({ color: c.clone().offsetHSL(0, 0, -.08), roughness: 1 });
+    const flowers = ['#ffe14d', '#ffffff', '#ff7aa8', '#9fd0ff'].map(f => new THREE.MeshStandardMaterial({ color: f, roughness: .6 }));
+    for (let k = 0; k < 150; k++) { const x = (rr() - .5) * 50, z = -34 + rr() * 32; if (Math.abs(x) < 4 && z > -6) continue;
+      const mat = rr() > .5 ? grass : dark;   // Büschel aus 3 kurzen Halmen, flach und breit statt Stäbchen
+      for (let j = 0; j < 3; j++) { const h = .15 + rr() * .3, m = new THREE.Mesh(geo, mat); m.scale.set(.2, h, .2); m.position.set(x + (rr() - .5) * .5, h / 2, z + (rr() - .5) * .5); m.rotation.y = rr() * 3; scene.add(m); }
+      if (rr() > .7) { const fl = new THREE.Mesh(geo, flowers[Math.floor(rr() * 4)]); fl.scale.set(.24, .18, .24); fl.position.set(x, .42, z); scene.add(fl); } } }
+
+  // ---------- Kino-Look (Test ab 06.12.2026, Julius: „so müssen unsere Videos immer aussehen“) ----------
+  // Goldener Himmel mit Sonne (nachts Mond und Sterne), Berge im Dunst, warmes Gegenlicht mit langen Schatten,
+  // Staub im Licht, Lichtstrahl durchs Fenster, Filmfarben, Vignette, Körnung und ruhige Kamerabögen.
+  // Alles selbst gebaut mit three.js (keine fremden Bilder). Aktiv, wenn der Plan "kino": "kino" hat (nie bei langen Videos).
+  // Stil-Test (seit 06.12.2026, Julius: „zu jedem Stil ein Testvideo, dann sehen wir, welcher am besten läuft“). Ideen aus seinen Paketen
+  // (cinematic-3d-video: Looks „Neon night“ und „Bright minimal“, claude-3d-animated-shorts: Tinten-Umrisse auf 3D, claude-animation-skills:
+  // „low-poly“ im Stil alter Konsolen), alle MIT, nur die Idee, alles selbst gebaut. Feld "kino" im Plan trägt den Stil.
+  const STILE = ['normal', 'kino', 'neon', 'comic', 'retro', 'hell'];
+  const STIL = !WIDE && STILE.includes(PLAN.kino) ? PLAN.kino : 'normal';
+  const KINO = STIL === 'kino' || STIL === 'neon' || STIL === 'comic';
+  const ROUND = PLAN.kopf === 'rund';   // Figuren mit großem weißem Rundkopf (Format „Wahre Geschichte“)
+  const NEON = STIL === 'neon', COMIC = STIL === 'comic', RETRO = STIL === 'retro', HELL = STIL === 'hell';
+  const ASKS = !WIDE && (PLAN.halten === 'frage' || PLAN.halten === 'beides') && !!PLAN.frage;   // main.js zeigt dann oben die Titel-Frage
+  const khash = (x, z) => { const h = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return h - Math.floor(h); };
+  const knoise = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi, u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+    const a = khash(xi, zi), b = khash(xi + 1, zi), c = khash(xi, zi + 1), d = khash(xi + 1, zi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const kridge = (x, z) => { let s = 0, a = .55, f = 1; for (let i = 0; i < 5; i++) { const n = 1 - Math.abs(knoise(x * f, z * f) * 2 - 1); s += a * n * n; f *= 2.1; a *= .5; } return s; };
+  const ksmooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const SUN_DAY = new THREE.Vector3(-.26, .14, -.955).normalize(), MOON = new THREE.Vector3(.16, .2, -.97).normalize();
+  const GLOW = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.3, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const MIST = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), rr = R(5); for (let i = 0; i < 12; i++) { const x = 128 + (rr() - .5) * 120, y = 128 + (rr() - .5) * 60, r = 40 + rr() * 60, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(255,255,255,.25)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); } return new THREE.CanvasTexture(c); })();
+  const GRAIN = KINO ? [0, 1, 2].map(i => { const c = document.createElement('canvas'); c.width = 270; c.height = 480; const g = c.getContext('2d'), d = g.createImageData(270, 480), rr = R(31 + i * 7); for (let j = 0; j < d.data.length; j += 4) { const v = 128 + (rr() - .5) * 255; d.data[j] = d.data[j + 1] = d.data[j + 2] = v; d.data[j + 3] = 255; } g.putImageData(d, 0, 0); return c; }) : [];
+  function kinoSky(scene, world, night, ort) {
+    const dir = night ? MOON : SUN_DAY;
+    const hor = NEON ? new THREE.Color().setRGB(.26, .05, .24) : COMIC && !night ? new THREE.Color().setRGB(.86, .86, .8) : night ? new THREE.Color().setRGB(.05, .07, .16) : new THREE.Color().setRGB(1.0, .64, .38);
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 40, 20), new THREE.ShaderMaterial({
+      uniforms: { dir: { value: dir }, night: { value: night ? 1 : 0 }, neon: { value: NEON ? 1 : 0 }, comic: { value: COMIC && !night ? 1 : 0 } }, side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: `uniform vec3 dir; uniform float night; uniform float neon; uniform float comic; varying vec3 vD;
+        float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
+        void main(){ vec3 d=normalize(vD); float h=d.y;
+          vec3 zen=mix(vec3(.025,.11,.42), vec3(.006,.01,.04), night), mid=mix(vec3(.36,.50,.90), vec3(.02,.035,.10), night), hor=mix(vec3(1.25,.74,.40), vec3(.06,.08,.18), night);
+          hor=mix(hor, vec3(.62,.10,.48), neon); mid=mix(mid, vec3(.10,.03,.22), neon); zen=mix(zen, vec3(.01,.02,.08), neon);
+          hor=mix(hor, vec3(1.05,.93,.72), comic); mid=mix(mid, vec3(.30,.66,1.), comic); zen=mix(zen, vec3(.05,.38,.86), comic);
+          vec3 col=mix(hor, mid, smoothstep(.0,.07,h)); col=mix(col, zen, smoothstep(.05,.28,h));
+          float s=max(dot(d,dir),0.);
+          col += (1.-night)*(vec3(1.,.5,.22)*pow(s,6.)*.45 + vec3(1.,.8,.5)*pow(s,90.)*2. + vec3(1.,.95,.85)*smoothstep(.9986,.9991,s)*12.);
+          col += night*(vec3(.35,.45,.8)*pow(s,40.)*.5 + vec3(.95,.97,1.)*smoothstep(.9990,.9993,s)*3.);
+          vec3 p=d*160.; vec3 c=floor(p); float st=step(.9965,h3(c))*smoothstep(.45,.0,length(fract(p)-.5))*smoothstep(.02,.2,h);
+          col += night*st*vec3(1.3);
+          if(h<0.) col=mix(col, hor*.6, smoothstep(0.,-.12,h));
+          gl_FragColor=vec4(col,1.);
+          #include <tonemapping_fragment>
+          #include <encodings_fragment>
+        }`
+    }));
+    sky.renderOrder = -10; scene.add(sky);
+    scene.background = null;
+    scene.fog = new THREE.Fog(hor, night ? 22 : COMIC ? 140 : 40, night ? 260 : COMIC ? 900 : 420);   // Comic: Boden bleibt bis hinten satt grün
+    // Boden bis zum Horizont, dann Bergketten (Stadt: Häuser-Silhouette) in Schichten, je weiter weg, desto heller im Dunst
+    const gnd = new THREE.Mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: night ? '#141a22' : ({ stadt: '#6a6258', strasse: '#5a5450', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (COMIC ? '#2c7a1e' : '#6f9a45')), roughness: 1 }));
+    gnd.rotation.x = -Math.PI / 2; gnd.position.y = -.06; gnd.receiveShadow = true; scene.add(gnd);
+    const urban = ['stadt', 'strasse', 'nacht', 'spukhaus', 'schule', 'buero'].includes(ort);
+    const tint = (c, k) => new THREE.Color().setRGB(c[0], c[1], c[2]).lerp(hor, k);
+    const layers = night
+      ? [[560, 30, 90, [.035, .045, .11], .35], [430, 18, 55, [.02, .028, .07], .2], [320, 6, 30, [.012, .016, .04], .1]]
+      : COMIC ? [[560, 26, 70, [.16, .34, .72], .12], [430, 16, 44, [.05, .24, .36], .06], [320, 6, 24, [.07, .26, .05], .02]]   // Comic: flache Hügel in klaren Farben
+      : [[560, 26, 75, [.42, .46, .66], .55], [430, 16, 48, [.26, .32, .48], .35], [320, 6, 30, [.14, .20, .26], .18]];
+    layers.forEach(([rad, h0, h1, c, mist], li) => {
+      const N = 720, pos = new Float32Array((N + 1) * 6), col = new Float32Array((N + 1) * 6), idx = [];
+      const top = tint(c, 0), base = COMIC && !night ? tint(c, 0).multiplyScalar(.8) : tint(c, .2 + mist * 1.2), seed = li * 13.7 + ort.length;
+      let step = 0, stepH = 0;
+      for (let k = 0; k <= N; k++) {
+        const a = k / N * Math.PI * 2, x = Math.cos(a), z = Math.sin(a);
+        let h;
+        if (urban && li === 2) { if (k >= step) { step = k + 3 + Math.floor(khash(k, seed) * 9); stepH = h0 + Math.pow(khash(seed, k), 2.2) * (h1 - h0); } h = stepH; }
+        else { const u = a * 9 + seed; h = h0 + (h1 - h0) * clamp(Math.pow(kridge(u, seed * .7), 1.6) * 1.15); }
+        pos.set([x * rad, -4, z * rad, x * rad, h, z * rad], k * 6);
+        col.set([base.r, base.g, base.b, top.r, top.g, top.b], k * 6);
+        if (k < N) { const b = k * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide, depthWrite: true })); m.renderOrder = -5 + li; scene.add(m);
+      if (COMIC && !night) {   // schwarze Kammlinie: gleiche Kette etwas höher und dahinter, schaut oben als Tintenstrich raus
+        const ip = pos.slice(), th = rad / 260; for (let k = 0; k <= N; k++) { const f = (rad + 3) / rad; ip[k * 6] *= f; ip[k * 6 + 2] *= f; ip[k * 6 + 3] *= f; ip[k * 6 + 5] *= f; ip[k * 6 + 4] += th; }
+        const ig = new THREE.BufferGeometry(); ig.setAttribute('position', new THREE.BufferAttribute(ip, 3)); ig.setIndex(idx);
+        const im = new THREE.Mesh(ig, new THREE.MeshBasicMaterial({ color: '#15161c', fog: false, side: THREE.DoubleSide })); im.renderOrder = -5 + li; scene.add(im);
+      }
+    });
+    // Dunst direkt über dem Horizont (verbindet Boden und Berge)
+    const haze = new THREE.Mesh(new THREE.CylinderGeometry(300, 300, 40, 64, 1, true), new THREE.ShaderMaterial({ uniforms: { c: { value: hor }, k: { value: COMIC ? 0 : .85 } }, transparent: true, depthWrite: false, side: THREE.BackSide, fog: false,
+      vertexShader: 'varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: 'uniform vec3 c; uniform float k; varying float vY; void main(){ gl_FragColor = vec4(c, (1. - smoothstep(-20., 6., vY)) * k); \n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' }));
+    haze.position.y = 0; haze.renderOrder = -2; scene.add(haze);
+    if (COMIC && !night) {   // Comic: dicke Block-Wolken am Himmel (bekommen wie alles eine schwarze Kontur)
+      const cw = new THREE.MeshToonMaterial({ color: '#ffffff', gradientMap: TOON_GRAD, emissive: '#c8dcff', emissiveIntensity: .55, fog: false }), cr = R(ort.length * 7 + 3);
+      for (let k = 0; k < 11; k++) { const g = new THREE.Group(), a = -Math.PI / 2 + (k / 10 - .5) * 2.6 + (cr() - .5) * .2, r = 200 + cr() * 80, n = 3 + Math.floor(cr() * 3);
+        // Haufenwolke aus Blöcken: breite Basis, darauf 1 bis 2 kleinere Blöcke (liest sich als Wolke, nicht als Brett)
+        for (let j = 0; j < n; j++) { const w = 16 + cr() * 14, b = new THREE.Mesh(new THREE.BoxGeometry(w, 7 + cr() * 3, 10), cw); b.position.set((j - (n - 1) / 2) * 13, 0, cr() * 3); g.add(b); }
+        for (let j = 0; j < n - 1; j++) { const w = 12 + cr() * 8, b = new THREE.Mesh(new THREE.BoxGeometry(w, 6 + cr() * 4, 9), cw); b.position.set((j - (n - 2) / 2) * 13 + (cr() - .5) * 5, 6 + cr() * 2, 1); g.add(b); }
+        g.position.set(Math.cos(a) * r, 16 + cr() * 16, Math.sin(a) * r); g.lookAt(0, g.position.y, 0); scene.add(g); }
+    }
+    // Licht: Sonne tief von hinten (Gegenlicht, lange Schatten), Himmel, Aufhelllicht von vorn
+    const key = new THREE.DirectionalLight(night ? '#9fb6ff' : COMIC ? '#fff0d2' : '#ffb27a', night ? 1.15 : COMIC ? 1.7 : 2.7);   // Comic: helles, fast weißes Sonnenlicht, damit Farben satt bleiben key.position.copy(dir).multiplyScalar(60); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 200 }); key.shadow.bias = -.0005; key.shadow.normalBias = .04; scene.add(key, key.target);
+    scene.add(new THREE.HemisphereLight(night ? '#5a6fb8' : '#9db5ea', night ? '#1a1626' : '#6b5038', night ? .75 : .65));
+    const fill = new THREE.DirectionalLight(night ? '#8090c8' : '#ffe2c8', night ? .3 : .6); fill.position.set(6, 10, 30); scene.add(fill);
+    world.sunDir = dir; world.kinoNight = night;
+    // Luft: Staub im Gegenlicht (Tag) oder Bodennebel (Nacht)
+    world.motes = []; const rr = R(ort.length * 31 + 7);
+    if (!night && !COMIC) for (let k = 0; k < 70; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: '#ffd9a0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .5 })); const sz = .06 + rr() * .12; sp.scale.set(sz, sz, 1); scene.add(sp); world.motes.push({ sp, x: (rr() - .5) * 18, y: .5 + rr() * 8, z: -10 + rr() * 18, ph: rr() * 6, sp2: .3 + rr() * .6 }); }
+    else for (let k = 0; k < 16; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: MIST, color: '#8ea0d8', transparent: true, depthWrite: false, opacity: .35 })); const sz = 14 + rr() * 16; sp.scale.set(sz * 1.8, sz * .5, 1); scene.add(sp); world.motes.push({ sp, mist: true, x: (rr() - .5) * 50, y: .8 + rr() * 2, z: -45 + rr() * 45, ph: rr() * 6, sp2: .2 + rr() * .3 }); }
+  }
+  function kinoIndoor(scene, world, night) {
+    // Lichtstrahl durchs Fenster (Fenster in der Rückwand bei x 4, y 6.5) und Staub darin
+    const beam = new THREE.SpotLight(night ? '#9fb2ff' : '#ffcf96', night ? 1.4 : 2.4, 40, .45, .6, 1.2); at(beam, 4, 7, -12); beam.target.position.set(.5, 0, 2); beam.castShadow = true; beam.shadow.mapSize.set(1024, 1024); scene.add(beam, beam.target);
+    const len = 15, cone = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 4.2, len, 24, 1, true), new THREE.MeshBasicMaterial({ color: night ? '#7f95ff' : '#ffd29a', transparent: true, opacity: night ? .05 : .07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    const from = new THREE.Vector3(4, 6.5, -9.6), to = new THREE.Vector3(.5, 0, 3), mid = from.clone().add(to).multiplyScalar(.5);
+    cone.position.copy(mid); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), to.clone().sub(from).normalize()); cone.scale.y = from.distanceTo(to) / len; scene.add(cone);
+    world.motes = []; const rr = R(17);
+    if (!COMIC) for (let k = 0; k < 50; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: night ? '#b8c6ff' : '#ffe0b0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .45 })); const sz = .05 + rr() * .1; sp.scale.set(sz, sz, 1); scene.add(sp); const t = rr(); const p = from.clone().lerp(to, t); world.motes.push({ sp, x: p.x + (rr() - .5) * 3 * t, y: p.y + (rr() - .5) * 1.5, z: p.z + (rr() - .5) * 2, ph: rr() * 6, sp2: .2 + rr() * .4 }); }
+    world.kinoNight = night;
+  }
+  function kinoMotes(world, lt) {
+    for (const m of world.motes || []) {
+      if (m.mist) { m.sp.position.set(m.x + Math.sin(lt * .15 * m.sp2 + m.ph) * 4, m.y + Math.sin(lt * .3 + m.ph) * .3, m.z); continue; }
+      m.sp.position.set(m.x + Math.sin(lt * .5 * m.sp2 + m.ph) * .6, m.y + Math.sin(lt * .35 * m.sp2 + m.ph * 2) * .5 + lt * .05, m.z + Math.cos(lt * .4 * m.sp2 + m.ph) * .4);
+      m.sp.material.opacity = .25 + .3 * (.5 + .5 * Math.sin(lt * 2 * m.sp2 + m.ph));
+    }
+  }
+  function kinoGlows(scene) {
+    const add = [], wp = new THREE.Vector3();
+    scene.updateMatrixWorld(true);
+    scene.traverse(o => { const m = o.material; if (!o.isMesh || !m || Array.isArray(m) || !m.emissive || (m.emissiveIntensity || 0) < 1.2 || m.emissive.getHex() === 0) return;
+      o.getWorldPosition(wp); const sz = Math.min(7, 2.4 + (o.geometry.parameters ? Math.max(o.geometry.parameters.width || 0, o.geometry.parameters.height || 0) * 1.6 : 0));
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: m.emissive.clone(), transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.copy(wp); sp.scale.set(sz, sz, 1); add.push(sp); });
+    add.slice(0, 60).forEach(sp => scene.add(sp));
+  }
+  const sunScr = new THREE.Vector3();
+  // Film-Look (seit 05.12.2026, Ideen aus Julius' Paketen claude-3d-animated-shorts und cinematic-3d-video, beide MIT, nur die Idee):
+  // Leuchten (Bloom) auf hellen Stellen und geringe Schärfentiefe wie bei einer Filmkamera (oben und unten weich, die Figur scharf).
+  const FX = KINO ? (() => { const sm = document.createElement('canvas'); sm.width = Math.round(RW / 4); sm.height = Math.round(RH / 4);
+    const big = document.createElement('canvas'); big.width = RW; big.height = RH; return { sm, sx: sm.getContext('2d'), big, bx: big.getContext('2d') }; })() : null;
+  function filmFX(ctx, world, src) {
+    const { sm, sx, big, bx } = FX, night = world.kinoNight;
+    if (COMIC && !ROUND) return;   // Comic: kein weiches Leuchten und keine Unschärfe, alles bleibt klar gezeichnet
+    if (!COMIC) {
+    // Bloom: nur die hellsten Stellen bleiben (Helligkeit runter, Kontrast hoch), weich gezeichnet, mit "screen" darüber
+    sx.globalCompositeOperation = 'copy'; sx.filter = 'brightness(.6) contrast(4.2) saturate(1.4) blur(6px)';
+    sx.drawImage(src, 0, 0, sm.width, sm.height); sx.filter = 'none';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = NEON ? .45 : night ? .3 : .16;
+    ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sm, 0, 0, RW, RH); ctx.restore();
+    }
+    // Schärfentiefe (Comic mit Rundköpfen: nur sie, wie bei den Vorbildern ist der Hintergrund weich und das Auge geht zur Figur): unscharfe Kopie, oben und unten sichtbar, im Schärfebereich um das Motiv durchsichtig
+    const fy = clamp(world.focusY != null ? world.focusY : RH * .5, RH * .25, RH * .75);
+    sx.globalCompositeOperation = 'copy'; sx.filter = 'blur(2.2px)'; sx.drawImage(ctx.canvas, 0, 0, sm.width, sm.height); sx.filter = 'none';
+    bx.globalCompositeOperation = 'copy'; bx.drawImage(sm, 0, 0, RW, RH);
+    const g = bx.createLinearGradient(0, 0, 0, RH), band = .17, f = fy / RH;
+    g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(clamp(f - band - .2), 'rgba(0,0,0,.6)');
+    g.addColorStop(clamp(f - band), 'rgba(0,0,0,0)'); g.addColorStop(clamp(f + band), 'rgba(0,0,0,0)');
+    g.addColorStop(clamp(f + band + .2), 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,.95)');
+    bx.globalCompositeOperation = 'destination-in'; bx.fillStyle = g; bx.fillRect(0, 0, RW, RH); bx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(big, 0, 0); ctx.restore();
+  }
+  // Comic: Rasterpunkte oben am Himmel (wie gedruckte Comics), nur draußen am Tag, ganz leicht
+  const DOTS = COMIC ? (() => { const c = document.createElement('canvas'); c.width = RW; c.height = Math.round(RH * .34); const g = c.getContext('2d'), s = Math.round(RW / 54);
+    for (let y = 0; y < c.height; y += s) for (let x = (y / s) % 2 ? s / 2 : 0; x < RW; x += s) { const r = s * .36 * (1 - y / c.height); if (r < .6) continue; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = '#0b3f9a'; g.fill(); }
+    return c; })() : null;
+  function kinoPost(ctx, world, lt) {
+    const night = world.kinoNight;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (world.sunDir && !night && !COMIC) { // Sonnenglanz, wenn die Sonne im Bild ist
+      sunScr.copy(world.camera.position).addScaledVector(world.sunDir, 500).project(world.camera);
+      if (sunScr.z < 1 && Math.abs(sunScr.x) < 1.5 && Math.abs(sunScr.y) < 1.3) {
+        const x = (sunScr.x + 1) / 2 * RW, y = (1 - sunScr.y) / 2 * RH, f = 1 - ksmooth(.6, 1.5, Math.max(Math.abs(sunScr.x), Math.abs(sunScr.y)));
+        ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(255,214,150,${.34 * f})`); g.addColorStop(.3, `rgba(255,150,80,${.12 * f})`); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
+      }
+    }
+    if (DOTS && !world.indoor && !night) { ctx.globalAlpha = .16; ctx.drawImage(DOTS, 0, 0); ctx.globalAlpha = 1; }
+    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = NEON ? 'rgba(200,40,170,.2)' : COMIC ? 'rgba(255,190,120,.08)' : night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
+    ctx.globalCompositeOperation = 'source-over';
+    const vg = ctx.createRadialGradient(RW / 2, RH * .46, RW * .36, RW / 2, RH / 2, RH * .66); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${night ? .62 : COMIC ? .22 : .5})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, RW, RH);
+    if (!COMIC) ctx.globalAlpha = .06, ctx.globalCompositeOperation = 'overlay', ctx.drawImage(GRAIN[Math.floor(lt * 30) % 3], 0, 0, RW, RH);
+    ctx.restore();
+  }
 
   // ---------- Gesichter: auf die Vorderseite des Würfelkopfs gemalt ----------
   const FACES = {};
@@ -56,11 +247,23 @@ const B3 = (() => {
   function blocky(o = {}) {
     const g = new THREE.Group();
     const shirt = o.shirt || '#d63a2f', pants = o.pants || '#2b3550', skin = o.skin || SKIN;
-    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = box(.95, h, .95, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
-    const legL = limb(-.5, 2, 2, pants), legR = limb(.5, 2, 2, pants);
-    const torso = box(2, 2, 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso);
-    const armL = limb(-1.5, 3.9, 1.9, o.arms || shirt), armR = limb(1.5, 3.9, 1.9, o.arms || shirt);
-    [armL, armR].forEach(a => { const hand = box(.96, .45, .96, skin, o.matOpts); at(hand, 0, -1.75, 0); a.add(hand); });
+    const thin = ROUND && !o.glow && !o.matOpts, lw = thin ? .32 : .95;   // „Wahre Geschichte“: dünne Arme und Beine
+    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
+    const legL = limb(thin ? -.3 : -.5, 2, 2, pants), legR = limb(thin ? .3 : .5, 2, 2, pants);
+    const torso = box(thin ? 1.2 : 2, 2, thin ? .7 : 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso);
+    const armL = limb(thin ? -.8 : -1.5, 3.9, 1.9, o.arms || shirt), armR = limb(thin ? .8 : 1.5, 3.9, 1.9, o.arms || shirt);
+    [armL, armR].forEach(a => { const hand = thin ? new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), mat(skin)) : box(.96, .45, .96, skin, o.matOpts); at(hand, 0, -1.75, 0); a.add(hand); });
+    if (thin) {   // „Wahre Geschichte“ (seit 08.12.2026): großer weißer runder Kopf, Gesicht als Kappe vorn, dicke Comic-Kontur
+      const W = '#f7f6f1';
+      [armL, armR].forEach(a => a.children.forEach(c => { if (c !== a.children[0]) c.material = mat(W); }));
+      const head = new THREE.Mesh(new THREE.SphereGeometry(.82, 32, 24), mat(W)); head.castShadow = true; at(head, 0, 4.78, 0); g.add(head);
+      const face = new THREE.Mesh(new THREE.SphereGeometry(.84, 24, 16, Math.PI / 2 - .62, 1.24, Math.PI / 2 - .62, 1.24),
+        new THREE.MeshBasicMaterial({ map: faceTex('rgba(0,0,0,0)', o.mood || 'neutral'), transparent: true, depthWrite: false }));
+      head.add(face);
+      if (o.hat === 'muetze') { const cap = new THREE.Mesh(new THREE.SphereGeometry(.86, 24, 12, 0, Math.PI * 2, 0, 1.05), mat(shirt)); head.add(cap); }
+      g.userData = { legL, legR, armL, armR, head, torso };
+      return g;
+    }
     const headMats = Array.from({ length: 6 }, (_, k) => k === 4 ? new THREE.MeshStandardMaterial({ map: faceTex(skin, o.mood || 'neutral', o.glow), roughness: .8, ...(o.glow ? { emissive: '#ffffff', emissiveMap: faceTex(skin, o.mood || 'neutral', o.glow), emissiveIntensity: .9 } : {}), ...(o.matOpts || {}) }) : mat(skin, o.matOpts));
     const head = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), headMats); head.castShadow = true; at(head, 0, 4.65, 0); g.add(head);
     if (o.hair) { const hair = box(1.3, .35, 1.3, o.hair); at(hair, 0, 5.3, -.03); g.add(hair); const back = box(1.3, .9, .3, o.hair); at(back, 0, 4.85, -.55); g.add(back); }
@@ -90,6 +293,7 @@ const B3 = (() => {
       case 'winkt': set(0, -2.8, 0, 0, 0, .4 + Math.sin(lt * 11) * .35); break;
       case 'denkt': set(0, -2.3, 0, 0, 0, -.6); u.head.rotation.z = .12; break;
       case 'haende': set(-2.3, -2.3, 0, 0, .5, -.5); break;
+      case 'redet': set(-.75 + Math.sin(lt * 5 + seed) * .18, -.95 - Math.sin(lt * 5 + seed + 1) * .18, 0, 0, .3, -.3); break;   // nur beim Sprechen (Sprechblase)
       case 'versteckt': set(-2.4, -2.4, -1.3, -1.3, .4, -.4); y = -1.1; break;
       // Neue Bewegungen (28.11.2026), Zeiten nach den gemessenen Pose-Rezepten aus Julius' Paket roblox-ai-skills (Wissen, kein Code):
       // Schlag ca. 0,5 s: Deckung, Ausholen bei ca. 16 %, Treffer bei ca. 56 %, Nachschwingen, zurück in die Deckung.
@@ -154,15 +358,33 @@ const B3 = (() => {
     }
     // draußen
     const night = dark || NIGHT.has(ort);
-    const grassCol = { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a' }[ort] || (night ? '#2f4a2c' : '#5fae4f');
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ map: tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+    const grassCol = NEON ? '#1d2f3a' : HELL && !night ? '#e6e1d8' : { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : COMIC ? '#2c7a1e' : '#5fae4f');
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(COMIC ? 640 : 200, COMIC ? 640 : 200), new THREE.MeshStandardMaterial(COMIC ? { color: grassCol, roughness: 1 } : { map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+    if (KINO && !night && !NEON && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
     const houses = ort === 'strasse' || ort === 'stadt' || ort === 'dorf' || ort === 'nacht' || ort === 'spukhaus';
     if (ort === 'strasse' || ort === 'stadt' || ort === 'nacht') {
-      const road = box(7, .1, 200, '#26262c'); at(road, 0, .05, 0); scene.add(road);
+      const sunny = COMIC && !night;   // Comic-Stadt am Tag: hellere Straße mit Gehweg statt schwarzem Band (Stadt-Woche 12/2026)
+      const road = box(7, .1, 200, sunny ? '#5a6070' : '#26262c'); at(road, 0, .05, 0); scene.add(road);
+      if (sunny) [-1, 1].forEach(s => { const walk = box(3.2, .3, 200, '#d8d2c4'); at(walk, s * 5.1, .15, 0); scene.add(walk); const kerb = box(.3, .34, 200, '#f2eee4'); at(kerb, s * 3.55, .17, 0); scene.add(kerb); });
       for (let z = -90; z < 90; z += 6) { const stripe = box(.4, .12, 2.5, '#d9d2a6'); at(stripe, 0, .06, z); scene.add(stripe); }
-      for (let z = -60; z < 30; z += 14) [-1, 1].forEach(s => { const pole = box(.35, 9, .35, '#3a3c44'); at(pole, s * 5, 4.5, z); scene.add(pole); const arm = box(1.6, .3, .3, '#3a3c44'); at(arm, s * 4.3, 8.9, z); scene.add(arm); const head = box(.8, .3, .8, '#fff2c0', { emissive: '#ffe6a0', emissiveIntensity: night ? 2.2 : .2 }); at(head, s * 3.6, 8.7, z); scene.add(head); if (night && z > -40 && (z / 14 + s) % 2 === 0) { const l = new THREE.PointLight('#ffcf7a', 1.3, 18, 1.5); at(l, s * 3.6, 8, z); scene.add(l); } });
+      for (let z = -60; z < 30; z += (COMIC && !night ? 28 : 14)) [-1, 1].forEach(s => { const pole = box(.35, 9, .35, '#3a3c44'); at(pole, s * 5, 4.5, z); scene.add(pole); const arm = box(1.6, .3, .3, '#3a3c44'); at(arm, s * 4.3, 8.9, z); scene.add(arm); const head = box(.8, .3, .8, '#fff2c0', { emissive: '#ffe6a0', emissiveIntensity: night ? 2.2 : .2 }); at(head, s * 3.6, 8.7, z); scene.add(head); if (night && z > -40 && (z / 14 + s) % 2 === 0) { const l = new THREE.PointLight('#ffcf7a', 1.3, 18, 1.5); at(l, s * 3.6, 8, z); scene.add(l); } });
     }
-    if (houses) for (let z = -70; z < 20; z += 12) [-1, 1].forEach((s, k) => {
+    if (houses && COMIC && !night && ort !== 'spukhaus') {   // Comic-Stadt: bunte Häuser dicht an der Straße, Fenster mit Rahmen, Türen, Bäumchen
+      const COLS = ['#7ec8f2', '#ffd45c', '#ff9aa8', '#8fe0b0', '#ffb062', '#c7a6ff'], ROOFS = ['#e0533f', '#3f6fd8', '#2f9e5a', '#8a4fd0'];
+      const off = ort === 'dorf' ? 11 : 7.4;
+      for (let z = -78; z < 14; z += 9.5) [-1, 1].forEach(s => {
+        const w = 6 + rnd() * 2.5, h = 7 + rnd() * 6, col = COLS[Math.floor(rnd() * COLS.length)], cx = s * (off + w / 2);
+        const hs = box(w, h, 8.4, col); at(hs, cx, h / 2, z); scene.add(hs);
+        const roof = box(w + .9, 1.1, 9.2, ROOFS[Math.floor(rnd() * ROOFS.length)]); at(roof, cx, h + .55, z); scene.add(roof);
+        const front = s * off - s * .12;   // Fassade zur Straße
+        for (let fy = 3.2; fy < h - 1.5; fy += 3.1) for (const fz of [-2.2, 2.2]) {
+          const fr = box(.22, 1.9, 1.9, '#ffffff'); at(fr, front, fy, z + fz); scene.add(fr);
+          const gl = box(.26, 1.4, 1.4, '#3d7fd6', { emissive: '#1d4f9a', emissiveIntensity: .25 }); at(gl, front - s * .04, fy, z + fz); scene.add(gl);
+        }
+        const dr = box(.24, 2.6, 1.5, '#7a4a2a'); at(dr, front, 1.3, z); scene.add(dr);
+        if (rnd() > .45 && z < -4) { const tz = z + 4.75, tr = box(.6, 3, .6, '#7a4a2a'); at(tr, s * 5.6, 1.8, tz); scene.add(tr); const cr = box(2.4, 2.4, 2.4, '#4fbf5a'); at(cr, s * 5.6, 4.2, tz); scene.add(cr); }
+      });
+    } else if (houses) for (let z = -70; z < 20; z += 12) [-1, 1].forEach((s, k) => {
       const w = 7 + rnd() * 3, h = 6 + rnd() * 5, col = night ? ['#3b3446', '#2e3646', '#463a34'][Math.floor(rnd() * 3)] : ['#d9c3a0', '#c7d2e0', '#e0b8a0'][Math.floor(rnd() * 3)];
       const hs = box(w, h, 8, col); at(hs, s * (11 + w / 2), h / 2, z); scene.add(hs);
       const roof = box(w + .8, 1.2, 8.8, night ? '#2a1e22' : '#b3473a'); at(roof, s * (11 + w / 2), h + .6, z); scene.add(roof);
@@ -171,12 +393,89 @@ const B3 = (() => {
     if (ort === 'spukhaus') { const hs = box(14, 12, 10, '#2a2533'); at(hs, 0, 6, -26); scene.add(hs); const roof = box(15, 1.5, 11, '#17121c'); at(roof, 0, 12.75, -26); scene.add(roof); const top = box(6, 4, 6, '#2a2533'); at(top, 3, 15, -26); scene.add(top); [[-4, 8], [4, 8], [-4, 3.5]].forEach(([x, y], k) => { const wn = box(2.2, 2.6, .3, k === 1 ? '#ffcf7a' : '#0c0a10', { emissive: k === 1 ? '#ffb347' : '#000000', emissiveIntensity: k === 1 ? 1.6 : 0 }); at(wn, x, y, -20.9); scene.add(wn); }); const door = box(2.6, 4.4, .3, '#120c10'); at(door, 3.5, 2.2, -20.9); scene.add(door); world.door = door; }
     if (ort === 'wald' || ort === 'dunkelwald' || ort === 'feld' || ort === 'friedhof' || ort === 'dorf') {
       const n = ort === 'feld' ? 10 : 40;
-      for (let k = 0; k < n; k++) { const x = (rnd() - .5) * 70, z = -rnd() * 70 + 8; if (Math.abs(x) < 5 && z > -30) continue; const h = 6 + rnd() * 6, trunk = box(1, h, 1, ort === 'dunkelwald' || ort === 'friedhof' ? '#1c1418' : '#6b4428'); at(trunk, x, h / 2, z); scene.add(trunk);
+      for (let k = 0; k < n; k++) { const x = (rnd() - .5) * 70, z = -rnd() * 70 + 8; if ((Math.abs(x) < 5 && z > -30) || (KINO && z > -4)) continue; const h = 6 + rnd() * 6, trunk = box(1, h, 1, ort === 'dunkelwald' || ort === 'friedhof' ? '#1c1418' : '#6b4428'); at(trunk, x, h / 2, z); scene.add(trunk);
         if (ort !== 'friedhof' && ort !== 'dunkelwald') { const lv = box(4, 3.5, 4, night ? '#1f3d22' : '#3f9a48'); at(lv, x, h + 1, z); scene.add(lv); const lv2 = box(2.6, 2, 2.6, night ? '#1f3d22' : '#4fb558'); at(lv2, x, h + 3.5, z); scene.add(lv2); }
         else { const br = box(3, .5, .5, '#1c1418'); at(br, x + .8, h * .8, z); br.rotation.z = .5; scene.add(br); } }
     }
     if (ort === 'friedhof') for (let k = 0; k < 18; k++) { const x = (rnd() - .5) * 26, z = -rnd() * 40 + 2; if (Math.abs(x) < 2.5) continue; const g = box(1.8, 2.4 + rnd(), .5, '#7d7a88'); at(g, x, 1.2, z); g.rotation.z = (rnd() - .5) * .25; scene.add(g); }
     return { sky: night ? '#0b0d1e' : '#8fcff5', far: night ? 62 : 120, night };
+  }
+
+  // ---------- 3D-Modell (Szene "modell", seit 04.12.2026) ----------
+  // Fertige Modelle aus modelle.js ("modell": "zug") oder eigene Teile aus dem Skript ("modell": {"teile": [...]}).
+  const COLS = { rot: '#d63a2f', blau: '#2f6fd6', gelb: '#f2b52a', gruen: '#3c9e57', lila: '#7a4bc4', navy: '#2a3f8f', weiss: '#f2f2f5',
+    schwarz: '#1b1b20', grau: '#7d7a88', braun: '#6b4428', orange: '#f08a24', silber: '#c7ccd4', holz: '#8a6a44', glas: '#9fd3ff' };
+  const FORM = { kiste: 'kiste', rolle: 'rolle', rad: 'rad', kugel: 'kugel', kegel: 'kegel' };
+  const partOf = t => ({ f: FORM[t.f || t.form] || 'kiste', p: t.p || t.pos || [0, 1, 0], g: t.g || t.groesse || [1, 1, 1],
+    c: COLS[t.c || t.farbe] || t.c || t.farbe || '#c7ccd4', d: t.d || t.dreh, l: t.l || t.leuchtet, m: t.m || t.metall, gl: t.gl || t.glas || (t.farbe === 'glas'),
+    n: t.n || t.name, gr: t.gr || t.gruppe });
+  function meshOf(t) {
+    const [w, h, d] = t.g; let geo;
+    if (t.f === 'rolle') geo = new THREE.CylinderGeometry(w / 2, w / 2, h, 28);
+    else if (t.f === 'rad') { geo = new THREE.CylinderGeometry(w / 2, w / 2, h, 28); geo.rotateX(Math.PI / 2); }   // Achse nach vorn: von der Seite rund
+    else if (t.f === 'kugel') { geo = new THREE.SphereGeometry(.5, 28, 18); geo.scale(w, h, d); }
+    else if (t.f === 'kegel') geo = new THREE.ConeGeometry(w / 2, h, 28);
+    else geo = new THREE.BoxGeometry(w, h, d);
+    const o = t.l ? { emissive: t.c, emissiveIntensity: 1.6 } : t.m ? { metalness: .55, roughness: .38 } : t.gl ? { metalness: .25, roughness: .12 } : {};
+    const m = new THREE.Mesh(geo, mat(t.c, o)); m.castShadow = !t.l; m.receiveShadow = true;
+    m.position.set(t.p[0], t.p[1], t.p[2]);
+    if (t.d) m.rotation.set(t.d[0] * Math.PI / 180, t.d[1] * Math.PI / 180, t.d[2] * Math.PI / 180);
+    m.userData.part = t; return m;
+  }
+  function buildModel(spec) {
+    const lib = window.MODELLE || {};
+    const def = typeof spec === 'string' ? lib[spec] : Array.isArray(spec) ? { teile: spec } : spec;
+    if (!def || !(def.teile || []).length) return null;
+    const grp = new THREE.Group(), body = new THREE.Group(), ground = new THREE.Group(); grp.add(body);
+    const pivots = {}, wheels = [], flames = [];
+    Object.entries(def.gruppen || {}).forEach(([k, g]) => { const pv = new THREE.Group(), c = g.mitte || [0, 0, 0]; pv.position.set(c[0], c[1], c[2]); body.add(pv); pivots[k] = { obj: pv, spin: g.spin || 'z', tempo: g.tempo == null ? 1 : g.tempo }; });
+    def.teile.slice(0, 120).map(partOf).forEach(t => {
+      const m = meshOf(t);
+      if (t.gr && pivots[t.gr]) { m.position.sub(pivots[t.gr].obj.position); pivots[t.gr].obj.add(m); } else body.add(m);
+      if (t.f === 'rad') wheels.push(m);
+      if (t.n === 'flamme') flames.push(m);
+    });
+    (def.boden || []).slice(0, 80).map(partOf).forEach(t => ground.add(meshOf(t)));
+    return { grp, body, ground, pivots: Object.values(pivots), wheels, flames, hoch: !!def.hoch, blick: def.blick };
+  }
+
+  // Stil "comic": dünne schwarze Tinten-Kanten auf allen Blöcken (wie gezeichnet), Boden, Himmel und Licht-Sprites bleiben ohne
+  const INK_MAT = new THREE.LineBasicMaterial({ color: '#120e16' }), INK_HULL = new THREE.MeshBasicMaterial({ color: '#120e16', side: THREE.BackSide });
+  const TOON_GRAD = (() => { const d = new Uint8Array([90, 90, 90, 255, 170, 170, 170, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+  const TOONS = new Map();
+  function toon(m) {
+    if (TOONS.has(m)) return TOONS.get(m);
+    const t = new THREE.MeshToonMaterial({ color: m.color, map: m.map, gradientMap: TOON_GRAD, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap, side: m.side, vertexColors: m.vertexColors });
+    TOONS.set(m, t); return t;
+  }
+  function inkLines(scene) {
+    const add = [];
+    scene.updateMatrixWorld(true);
+    scene.traverse(o => { if (!o.isMesh || !o.geometry || o.renderOrder < 0) return; const p = o.geometry.parameters || {}, m = o.material;
+      if (!m || Array.isArray(m) || m.transparent || m.blending !== THREE.NormalBlending || m.side === THREE.BackSide || p.openEnded) return;   // Lichtkegel, Glas, Himmel: keine Kontur
+      if (m.isMeshStandardMaterial) o.material = toon(m);   // Zellschattierung: 3 harte Helligkeitsstufen statt weicher Verläufe (wie gemalt)
+      if (o.geometry.type === 'PlaneGeometry' || o.geometry.type === 'CircleGeometry' || o.geometry.type === 'SphereGeometry' && (p.radius || 0) > 50) return;
+      if (Math.max(p.width || 0, p.height || 0, p.depth || 0) > 60) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const sz = o.geometry.boundingBox.getSize(new THREE.Vector3()), ws0 = o.getWorldScale(new THREE.Vector3()); if (Math.max(sz.x * ws0.x, sz.y * ws0.y, sz.z * ws0.z) < .45) return;   // Grashalme und Krümel ohne Linie
+      // Kontur: schwarze Rückseiten-Hülle, an jeder Seite ca. 0,05 Einheiten größer (dicke Linie wie im Comic) plus feine Kanten
+      // weit entfernte Dinge (Wolken, Berge der Stadt) bekommen eine dickere Linie, damit sie wie gezeichnet bleiben
+      const wp = o.getWorldPosition(new THREE.Vector3()), ws = o.getWorldScale(new THREE.Vector3()), th = .1 * Math.max(1, Math.hypot(wp.x, wp.z) / 22);
+      const hull = new THREE.Mesh(o.geometry, INK_HULL); hull.scale.set(1 + th / Math.max(sz.x * ws.x, .05), 1 + th / Math.max(sz.y * ws.y, .05), 1 + th / Math.max(sz.z * ws.z, .05));
+      const ct = o.geometry.boundingBox.getCenter(new THREE.Vector3()); hull.position.set(-ct.x * (hull.scale.x - 1), -ct.y * (hull.scale.y - 1), -ct.z * (hull.scale.z - 1));
+      const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), INK_MAT); l.raycast = hull.raycast = () => {}; add.push([o, l, hull]); });
+    add.slice(0, 1500).forEach(([o, l, hull]) => o.add(l, hull));
+  }
+  // Stil "retro": Bild in grobe Pixel, wenige Farben mit Raster-Dithering (wie alte Konsolen-Spiele)
+  const RET = RETRO ? (() => { const c = document.createElement('canvas'); c.width = Math.round(RW / 5); c.height = Math.round(RH / 5); return { c, x: c.getContext('2d', { willReadFrequently: true }) }; })() : null;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function retroFX(ctx) {
+    const { c, x } = RET; x.imageSmoothingEnabled = true; x.drawImage(ctx.canvas, 0, 0, c.width, c.height);
+    const im = x.getImageData(0, 0, c.width, c.height), d = im.data, L = 6, st = 255 / (L - 1);
+    for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) { const i = (y * c.width + xx) * 4, b = (BAYER[(y & 3) * 4 + (xx & 3)] / 16 - .5) * st;
+      for (let k = 0; k < 3; k++) d[i + k] = Math.round(clamp((d[i + k] * 1.08 + b) / 255) * (L - 1)) * st; }
+    x.putImageData(im, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, RW, RH); ctx.imageSmoothingEnabled = true; ctx.restore();
   }
 
   // ---------- Welt je Einstellung ----------
@@ -185,20 +484,54 @@ const B3 = (() => {
     const scene = new THREE.Scene(), world = { scene, figs: [] };
     const gruselig = PLAN.stimmung === 'gruselig' || PLAN.stimmung === 'mysterioes';
     const ort = sc.ort || (sc.typ === 'horror' ? 'keller' : 'strasse');
-    const dark = gruselig || NIGHT.has(ort) || sc.typ === 'horror';
+    const dark = gruselig || NIGHT.has(ort) || sc.typ === 'horror' || sc.licht === 'nacht';   // licht nacht: Erklärung in tiefem Nachtblau (Wahre Geschichte)
     const env = place(scene, ort, dark, world);
-    scene.background = new THREE.Color(env.sky);
-    scene.fog = new THREE.Fog(env.sky, dark ? 14 : 24, env.far);
-    scene.add(new THREE.HemisphereLight(dark ? '#6a7ab0' : '#cfe8ff', dark ? '#1c1626' : '#5a4a3a', dark ? .75 : .9));
-    const moon = new THREE.DirectionalLight(dark ? '#9fb4ff' : '#fff4dc', dark ? .8 : 1.3); at(moon, 12, 25, 14); moon.castShadow = true;
-    moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, far: 80 }); scene.add(moon);
+    if (sc.typ === 'modell') {
+      const md = buildModel(sc.modell || 'auto');
+      if (md) {   // Fahrzeuge schräg zur Kamera (im Hochformat passt so die Länge ins Bild und es wirkt tiefer), hohe Modelle fast gerade
+        const blick = sc.blick || md.blick || (md.hoch ? 'vorne' : 'schraeg');
+        md.ry = blick === 'seite' ? 0 : blick === 'vorne' ? -.3 : blick === 'hinten' ? 2.2 : -.95;
+        md.grp.rotation.y = md.ry; md.ground.rotation.y = md.ry; scene.add(md.grp, md.ground);
+        md.grp.updateMatrixWorld(true); md.wbb = new THREE.Box3().setFromObject(md.body); md.size = md.wbb.getSize(new THREE.Vector3());
+        world.model = md;
+      }
+    }
+    if (KINO && !world.indoor) kinoSky(scene, world, env.night || dark || NEON, ort);
+    else {
+      const skyC = HELL && !dark ? '#e9eef5' : env.sky;   // Stil "hell": helle, ruhige Studio-Welt (Bright minimal)
+      scene.background = new THREE.Color(skyC);
+      scene.fog = new THREE.Fog(skyC, dark ? 14 : HELL ? 30 : 24, HELL ? env.far * 1.4 : env.far);
+      scene.add(new THREE.HemisphereLight(dark ? '#6a7ab0' : HELL ? '#ffffff' : '#cfe8ff', dark ? '#1c1626' : HELL ? '#c9c2b8' : '#5a4a3a', dark ? .75 : HELL ? 1.25 : .9));
+      const moon = new THREE.DirectionalLight(dark ? '#9fb4ff' : '#fff4dc', dark ? .8 : 1.3); at(moon, 12, 25, 14); moon.castShadow = true;
+      moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, far: 80 }); scene.add(moon);
+      if (KINO) kinoIndoor(scene, world, dark);
+    }
+    if (KINO) kinoGlows(scene);
+    if (KINO) {   // Gegenlicht von hinten: warme Kante um Köpfe und Modelle, trennt sie vom Hintergrund (Film-Look)
+      const rim = new THREE.DirectionalLight(env.night || dark ? '#9fb4ff' : '#ffd9a8', env.night || dark ? .7 : 1.25); rim.position.set(-9, 11, -28); scene.add(rim);
+      if (NEON) { const c1 = new THREE.DirectionalLight('#2de2ff', 1.5), c2 = new THREE.DirectionalLight('#ff2d95', 1.7); c1.position.set(-20, 6, -6); c2.position.set(20, 6, -6); scene.add(c1, c2); }
+    }
     const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
+    if (KINO && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && !world.indoor) {   // Sockel aus Blöcken: das Bild steht im Raum statt zu schweben
+      const stone = box(2.6, 3, 2.6, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#3a3846' : '#8c8a86', 1), roughness: .95 })); at(stone, 0, 1.5, 0); stone.castShadow = stone.receiveShadow = true; scene.add(stone);
+      const top = box(3, .35, 3, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#4a4858' : '#aeaaa2', 1), roughness: .9 })); at(top, 0, 3.17, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
+      world.pedTop = new THREE.Vector3(0, 3.35, 0);
+    }
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
       if (dark) { const spot = new THREE.SpotLight('#fff1cc', 3.2, 34, .42, .55, 1.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); at(spot, 1.5, 3, .6); scene.add(spot); scene.add(spot.target); world.spot = spot; }
-      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; }
-      if (typ === 'gruppe') { const n = clamp(sc.anzahl || 4, 3, 7); world.figs[0].x = 0; for (let k = 1; k < n; k++) { const b = blocky({ shirt: Object.values(SHIRTS)[k % 6], mood: sc.gefuehl || 'staunen', hair: ['#3b2a20', '#1b1b22', '#c9873b'][k % 3] }); scene.add(b); const side = k % 2 ? 1 : -1; world.figs.push({ obj: b, act, x: side * (Math.ceil(k / 2) * 2.8), z: -Math.ceil(k / 2) * 1.6, seed: k, ry: -side * .25 }); } }
+      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; if (COMIC && !world.model) { world.figs[0].x = -1.7; world.figs[1].x = 2.5; world.midX = .4; world.groupW = 3.9; } }
+      if (world.model) {   // Held vorn links neben dem Modell (näher an der Kamera), zweite Figur daneben, beide schauen zum Modell
+        const b = world.model.wbb, f0 = world.figs[0]; f0.x = clamp(b.min.x - .6, -12, -3); f0.z = clamp(b.max.z - .5, 1.5, 8); f0.ry = .55;
+        if (sc.zweite) { const z2 = sc.zweite; const o = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(o); world.figs.push({ obj: o, act: z2.aktion || 'zeigt', x: f0.x - 3, z: f0.z - 1.2, seed: 2, ry: .8 }); }
+        if (sc.rede) {   // Figur spricht: vor das Modell, zur Kamera gedreht; das Modell steht groß dahinter
+          const tk = world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || f0, other = world.figs.find(f => f !== tk);
+          tk.x = clamp((b.min.x + b.max.x) / 2 - 2.5, -12, 6); tk.z = clamp(b.max.z + 2.5, 3, 14); tk.ry = .25;
+          if (other) { other.x = tk.x + 3.2; other.z = tk.z - 1.4; other.ry = -.45; }
+        }
+      }
+      if (typ === 'gruppe') { const n = clamp(sc.anzahl || 4, 3, 7); world.figs[0].x = 0; for (let k = 1; k < n; k++) { const b = blocky({ shirt: Object.values(SHIRTS)[k % 6], mood: sc.gefuehl || 'staunen', hair: ['#3b2a20', '#1b1b22', '#c9873b'][k % 3] }); scene.add(b); const side = k % 2 ? 1 : -1; const row = Math.ceil(k / 2), inQ = COMIC && world.indoor; world.figs.push({ obj: b, act, x: side * row * (inQ ? 1.5 : COMIC ? 2.3 : 2.8), z: -row * (inQ ? 2.4 : COMIC ? 2 : 1.6), seed: k, ry: -side * .25 }); } world.groupW = Math.max(...world.figs.map(f => Math.abs(f.x))) + 1.4; }
     }
     const mk = sc.monster || (typ === 'monster' ? 'schatten' : null);
     if (mk && ['zombie', 'geist', 'schatten'].includes(mk)) {
@@ -209,10 +542,15 @@ const B3 = (() => {
       const eyes = new THREE.Group(); [-.5, .5].forEach(x => { const e = box(.45, .3, .1, sc.augen || '#ff2a1f', { emissive: sc.augen || '#ff2a1f', emissiveIntensity: 3 }); e.castShadow = false; at(e, x, 0, 0); eyes.add(e); });
       at(eyes, 4.5, 4.6, -8.5); eyes.visible = typ === 'horror'; scene.add(eyes); world.eyes = eyes;
     }
-    const cam = new THREE.PerspectiveCamera(WIDE ? 42 : 50, RW / RH, .3, 300); world.camera = cam;
+    if (COMIC) inkLines(scene);
+    const cam = new THREE.PerspectiveCamera(WIDE ? 42 : 50, RW / RH, .3, KINO ? 1100 : 300); world.camera = cam;
     // Kamera-Art je Einstellung: vorne (Gesicht), über die Schulter (Blick auf die Gefahr), weit (Ort)
-    const kinds = typ === 'monster' ? ['schulter', 'vorne'] : typ === 'horror' ? ['vorne', 'nah'] : typ === 'objekt' || typ === 'raetsel' ? ['weit'] : act === 'rennt' ? ['vorne'] : ['vorne', 'weit', 'nah', 'schulter'];
+    const kinds = sc.rede ? ['vorne'] : world.model ? ['weit', 'nah', 'vorne'] : typ === 'monster' ? ['schulter', 'vorne'] : typ === 'horror' ? ['vorne', 'nah'] : typ === 'objekt' || typ === 'raetsel' ? ['weit'] : act === 'rennt' ? ['vorne'] : ['vorne', 'weit', 'nah', 'schulter'];
+    if (world.model && scene.fog) { scene.fog.near = Math.max(scene.fog.near, 45); scene.fog.far = Math.max(scene.fog.far, 170); }
     world.camKind = sc.kamera || kinds[sc.i % kinds.length];
+    // Comic (Stadt-Woche 12/2026): bei Tag kein Blick über die Schulter (die Figur dreht sonst dem Zuschauer den Rücken zu), Gruppen von vorn
+    if (COMIC && !sc.kamera && !dark && !mk && typ !== 'horror' && world.camKind === 'schulter') world.camKind = act === 'rennt' ? 'vorne' : 'weit';
+    if (COMIC && !sc.kamera && (typ === 'gruppe' || (typ === 'zwei' && !sc.rede))) world.camKind = 'vorne';
     return world;
   }
 
@@ -222,14 +560,34 @@ const B3 = (() => {
     const prog = clamp(lt / Math.max(.5, d));
     // Figuren
     let runZ = 0;
+    const tIdx = sc.rede ? (sc.rede.wer === 'zweite' && world.figs[1] ? 1 : 0) : -1;
     world.figs.forEach((f, k) => {
       const o = f.obj; o.position.set(f.x, 0, f.z);
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
-      const y = animate(o, f.act, lt, f.seed); o.position.y = y;
+      // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
+      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
       o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });
-    const hx = world.figs[0] ? world.figs[0].obj.position.x : 0, hz = world.figs[0] ? world.figs[0].obj.position.z : 0;
+    const talker = sc.rede ? world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || world.figs[0] : null;
+    if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = Math.sin(lt * 13) * .07;   // nickt beim Sprechen
+    const anchor = talker || world.figs[0];
+    const hx = world.midX != null && (!talker || COMIC) ? (talker ? world.midX + (talker.obj.position.x - world.midX) * .35 : world.midX) : anchor ? anchor.obj.position.x : 0, hz = anchor ? anchor.obj.position.z : 0;
+    if (world.model) {   // Bewegung des Modells
+      const md = world.model, mv = sc.bewegung || 'steht';
+      const fx = Math.cos(md.ry), fz = -Math.sin(md.ry);   // Modell-Nase (+x) in der Welt
+      let off = 0;
+      if (mv === 'faehrt') off = (ease(prog) - .55) * Math.max(8, md.size.x * .8);
+      md.grp.position.set(fx * off, 0, fz * off); md.grp.rotation.set(0, md.ry, 0);
+      if (mv === 'faehrt') md.wheels.forEach(w => { w.rotation.z = -off / Math.max(.2, w.userData.part.g[0] / 2); });
+      if (mv === 'dreht') md.grp.rotation.y = md.ry + lt * .45;
+      if (mv === 'hebt_ab') { const k = clamp((lt - d * .25) / (d * .75)); md.grp.position.y = k * k * 16; }
+      if (mv === 'kippt') { const a = ease(clamp((lt - d * .3) / (d * .5))) * 1.3; md.grp.rotation.z = -a; md.grp.position.y = Math.sin(a) * md.size.x * .25; }
+      if (mv === 'wackelt') md.grp.rotation.z = Math.sin(lt * 23) * .035 * (1 - prog * .5);
+      if (mv === 'schwebt') md.grp.position.y = 1 + Math.sin(lt * 1.8) * .35;
+      md.flames.forEach(f => { f.visible = mv === 'hebt_ab' && lt > d * .2; f.scale.set(1, 1 + Math.sin(lt * 31) * .12, 1); });
+      md.pivots.forEach(p => { p.obj.rotation[p.spin] = -lt * p.tempo; });
+    }
     if (world.monsters) world.monsters.forEach(m => {
       const o = m.obj, near = ease(prog), off = (m.k - (world.monsters.length - 1) / 2) * 3.2;
       const startZ = world.indoor ? -8.5 + m.k * .4 : hz - 18 - m.k * 2, endZ = hz - (world.act === 'rennt' ? 7 : 5) - m.k * 1.5; // drinnen steht die Rückwand bei z -10
@@ -249,13 +607,70 @@ const B3 = (() => {
     const sh = world.dark ? shake(lt, .06, 1, sc.i) : [0, 0];
     const push = ease(prog);
     const ck = world.camKind;
-    if (ck === 'schulter') { camera.position.set(hx + 4.2 + sh[0], 7.6 + sh[1], hz + 15 - push * 3); camera.lookAt(hx - 1.2, 3, hz - 10); }
-    else if (ck === 'nah') { camera.position.set(hx + 1 + sh[0], 4.6 + sh[1], hz + 7.5 - push * 1.5); camera.lookAt(hx, 3.6, hz); }
-    else if (ck === 'weit') { camera.position.set(hx - 6 + push * 2 + sh[0], 8.5 + sh[1], hz + 15 - push * 3); camera.lookAt(hx, 2.5, hz - 4); }
-    else { camera.position.set(hx + 2 + sh[0], 4.4 + sh[1], hz + 12.5 - push * 2.5); camera.lookAt(hx, 2.9, hz - 2); }
-    if (world.act === 'rennt' && ck !== 'schulter') { camera.position.set(hx + 1.5 + sh[0], 4.6 + sh[1], hz + 12); camera.lookAt(hx, 3, hz - 3); }
+    let cp, lk;
+    if (ck === 'schulter') { cp = [hx + 4.2, 7.6, hz + 15 - push * 3]; lk = [hx - 1.2, 3, hz - 10]; }
+    else if (ck === 'nah') { cp = [hx + (COMIC ? 0 : 1), 4.6, hz + (COMIC ? 9 : 7.5) - push * 1.5]; lk = [hx - (COMIC ? .5 : 0), 3.6, hz]; }
+    else if (ck === 'weit') { cp = [hx - 6 + push * 2, 8.5, hz + 15 - push * 3]; lk = [hx, 2.5, hz - 4]; }
+    else { cp = [hx + 2, 4.4, hz + 12.5 - push * 2.5]; lk = [hx, 2.9, hz - 2]; }
+    const runs = world.act === 'rennt' && ck !== 'schulter';
+    if (runs) { cp = [hx + 1.5, 4.6, hz + 12]; lk = [hx, 3, hz - 3]; }
+    const orbit = !!world.model;
+    if (orbit) {
+      const mb = world.model.wbb.clone(); mb.min.y += world.model.grp.position.y; mb.max.y += world.model.grp.position.y;
+      const mc = mb.getCenter(new THREE.Vector3()), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect;
+      if (talker) {   // Figur spricht: vorn links im Bild, das Modell dahinter (Aufstellung in build)
+        const t = talker.obj.position, up = Math.max(0, world.model.size.y - 8) * .15;
+        cp = [t.x - 1.2 + push * .6, 5.2, t.z + 17 - push * 2]; lk = [t.x + 3, 6.2 + up, t.z - 6];
+      } else if (ck === 'vorne') {   // hinter der Figur auf das Modell: Figur groß vorn links, Modell dahinter (Blick leicht nach oben)
+        const f = world.figs[0].obj.position;
+        const back = 9.5 + Math.max(0, world.model.size.y - 8) * .6;   // hohe Modelle (Kran, Windrad): weiter zurück
+        cp = [f.x - 2.6 + push * .8, KINO ? 3.1 : 3.8, f.z + back - push * 1.5]; lk = [(f.x + mc.x) / 2 + 1, Math.min(Math.max(3.2, mc.y * .8), 9), mc.z];
+      } else {   // weit: ruhiger Bogen um Modell und Figur; nah: nur das Modell, von der anderen Seite
+        const b = ck === 'nah' ? mb : mb.clone().expandByPoint(new THREE.Vector3(hx, 5.3, hz)), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+        const fit = Math.max(s.y * .6 / tv, (Math.max(s.x, s.z * .6) * .55 + 1) / th) * (ck === 'nah' ? .72 : 1.02);
+        const a = ck === 'nah' ? .5 - push * .25 : (sc.i % 2 ? -1 : 1) * (.3 - push * .35), ty = ck === 'nah' ? Math.max(2.8, c.y) : Math.max(2.6, c.y * .75);
+        lk = [ck === 'nah' ? c.x : c.x * .85, ty, c.z]; cp = [lk[0] + Math.sin(a) * fit, ty + fit * (KINO ? .1 : .2), lk[2] + Math.cos(a) * fit];
+      }
+    }
+    if (KINO && !runs && !orbit) { // Kino-Look: ruhiger Kamerabogen um das Ziel und etwas tiefer (Untersicht wirkt filmischer)
+      const a = (push - .5) * .1 * (sc.i % 2 ? 1 : -1), dx = cp[0] - lk[0], dz = cp[2] - lk[2];
+      const low = ck === 'schulter' ? cp[1] - .8 : ck === 'weit' ? 4.6 : ck === 'nah' ? 3.4 : sc.rede ? 4.2 : 2.5;   // beim Sprechen auf Augenhöhe (Hand verdeckt sonst das Gesicht)
+      cp = [lk[0] + dx * Math.cos(a) - dz * Math.sin(a), low, lk[2] + dx * Math.sin(a) + dz * Math.cos(a)];
+      if (ck !== 'schulter') lk[1] += ck === 'nah' ? (COMIC ? .8 : .2) : .7;   // Comic nah: Kopf ganz im Bild   // leicht von unten: Himmel und Berge stehen hinter den Köpfen
+    }
+    if (world.groupW && !orbit) {   // Gruppe: so weit zurück, dass alle ins Hochformat passen (bei der engsten Brennweite)
+      const need = world.groupW / (Math.tan(23 * Math.PI / 180) * camera.aspect), dx = cp[0] - lk[0], dy = cp[1] - lk[1], dz = cp[2] - lk[2], dist = Math.hypot(dx, dz);
+      if (dist < need) { const f = need / dist; cp = [lk[0] + dx * f, cp[1] + .5, lk[2] + dz * f]; }
+      if (world.indoor) cp[2] = Math.min(cp[2], 15.5);   // drinnen nie durch die Wand nach draußen
+    }
+    if (KINO) {
+      if (sc.i === 0 && !sc.rede && !PLAN.stadt) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter
+      lk = [lk[0] + Math.sin(lt * .7 + sc.i) * .09, lk[1] + Math.sin(lt * .93 + sc.i * 2) * .06, lk[2]];   // ruhige Handkamera, nie ganz still
+      // Ankommen wie nach einem Schwenk (Shot-Plan aus claude-3d-animated-shorts, nur die Idee): die ersten 0,4 s schwingt der Blick aus und setzt sich
+      if (sc.i > 0) { const k = 1 - ease(clamp(lt / .4)); lk = [lk[0] + k * (sc.i % 2 ? 1.6 : -1.6), lk[1] + k * .4, lk[2]]; }
+      // Langsamer Zoom in jeder Einstellung (Brennweite wird länger): zusammen mit der Fahrt wirkt das wie eine Filmkamera
+      const fov = 54 - 8 * ease(prog); if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    }
+    camera.position.set(cp[0] + sh[0], cp[1] + sh[1], cp[2]); camera.lookAt(lk[0], lk[1], lk[2]);
+    if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : COMIC ? .78 : .95; }
     renderer.render(scene, camera);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(renderer.domElement, 0, 0); ctx.restore();
+    world.talkAt = null;
+    if (talker) { const v = talker.obj.userData.head.getWorldPosition(new THREE.Vector3()); v.y += .9; v.project(camera); world.talkAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
+    world.objAt = null;
+    if (world.pedTop) { const v = world.pedTop.clone().project(camera); world.objAt = [(v.x + 1) / 2 * RW, (1 - v.y) / 2 * RH]; }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (KINO) ctx.filter = NEON ? 'saturate(1.45) contrast(1.16)' : COMIC ? 'saturate(1.4) contrast(1.06)' : world.kinoNight ? 'saturate(1.05) contrast(1.1)' : 'saturate(1.2) contrast(1.13)';
+    else if (HELL) ctx.filter = 'saturate(.92) brightness(1.04)';
+    else if (RETRO) ctx.filter = 'saturate(1.25) contrast(1.1)';
+    ctx.drawImage(renderer.domElement, 0, 0); ctx.filter = 'none'; ctx.restore();
+    if (KINO) {
+      const fv = (talker || anchor) ? (talker || anchor).obj.userData.head.getWorldPosition(new THREE.Vector3()) : null;
+      if (world.model && !talker) { const c = world.model.wbb.getCenter(new THREE.Vector3()); c.y += world.model.grp.position.y; fv && fv.lerp(c, .6); }
+      world.focusY = fv ? (1 - fv.project(camera).y) / 2 * RH : null;
+      filmFX(ctx, world, renderer.domElement);
+      kinoPost(ctx, world, lt);
+    }
+    if (RETRO) retroFX(ctx);
     overlay(ctx, sc, lt, d, world);
   }
 
@@ -264,14 +679,44 @@ const B3 = (() => {
     base(ctx);
     if (world.emojiMonster) emoji(ctx, world.emojiMonster, lerp(900, 700, ease(clamp(lt / d))), 820, 360, Math.sin(lt * 3) * .1, .95);
     if (sc.objekt && (sc.typ === 'objekt' || sc.typ === 'raetsel')) {
-      const k = popIn(lt, .05, .4), y = 760 + Math.sin(lt * 2) * 14;
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(540, y, 40, 540, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore();
-      emoji(ctx, sc.objekt, 540, y, 380 * k, Math.sin(lt * 1.6) * .06);
-      if (sc.typ === 'raetsel') text(ctx, '?', 540 + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
+      const k = popIn(lt, .05, .4), oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
+      if (oa) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(ox, y + sz * .5, sz * .36 * (1 - .06 * Math.sin(lt * 2)), 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }   // Schatten auf dem Sockel
+      if (COMIC) {   // Comic: Strahlenkranz hinter dem Gegenstand statt weichem Leuchten (wie ein Aha-Bild im Heft)
+        ctx.save(); ctx.translate(ox, y); ctx.rotate(lt * .25); ctx.globalAlpha = .5 * k; const n = 14, r = sz * 1.05;
+        for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a, a + Math.PI / n); ctx.closePath(); ctx.fillStyle = world.dark ? 'rgba(255,90,60,.55)' : 'rgba(255,236,120,.75)'; ctx.fill(); }
+        ctx.globalAlpha = k; ctx.lineWidth = 9; ctx.strokeStyle = '#15161c'; ctx.fillStyle = '#fff6c8'; ctx.beginPath(); ctx.arc(0, 0, sz * .42, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+      } else { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(ox, y, 40, ox, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore(); }
+      emoji(ctx, sc.objekt, ox, y, sz * k, Math.sin(lt * 1.6) * .06);
+      if (sc.typ === 'raetsel') text(ctx, '?', ox + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
     } else if (sc.objekt) emoji(ctx, sc.objekt, 820, 1040, 190 * clamp((lt - d * .4) / .3), 0, .95);
     weather(ctx, sc, lt);
     if (sc.chat) chat(ctx, sc.chat, lt);
-    if (sc.text) { base(ctx); const k = popIn(lt, .05, .3); ctx.save(); ctx.translate(540, 300); ctx.scale(k, k); fitText(ctx, sc.text.toUpperCase(), 0, 0, 86, 900, world.dark ? '#f2ecff' : '#ffe14d', '#000', 14); ctx.restore(); }
+    if (sc.rede && sc.rede.text) bubble(ctx, sc.rede.text, lt, d, world.talkAt);
+    if (sc.text) { base(ctx); const k = popIn(lt, .05, .3); ctx.save(); ctx.translate(540, ASKS ? 400 : 300);   // unter der Frage oben (Dranbleiben)
+      ctx.scale(k, k); fitText(ctx, sc.text.toUpperCase(), 0, 0, 86, 900, world.dark ? '#f2ecff' : '#ffe14d', '#000', 14); ctx.restore(); }
+  }
+  // Sprechblase über der Figur, die gerade spricht (Segment mit "sagt"): Text tippt sich mit der Stimme ein, Spitze zeigt zum Kopf
+  function bubble(ctx, said, lt, d, at) {
+    base(ctx);
+    ctx.save(); ctx.font = '700 58px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const words = said.split(/\s+/), lines = []; let cur = '';
+    words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > 680 && cur) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur);
+    const lh = 70, bw = Math.min(860, Math.max(...lines.map(l => ctx.measureText(l).width)) + 96), bh = lines.length * lh + 58;
+    const hx = at ? at[0] : 540, hy = at ? at[1] : 900;
+    const cx = clamp(hx, bw / 2 + 90, RW - bw / 2 - 90), top = clamp(hy - 70 - bh, 300, 1160 - bh), bot = top + bh;
+    const k = popIn(lt, 0, .28); ctx.translate(cx, bot); ctx.scale(k, k); ctx.translate(-cx, -bot);
+    const tx = clamp(hx, cx - bw / 2 + 70, cx + bw / 2 - 70), tipY = Math.min(Math.max(hy - 18, bot + 40), bot + 120);
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#141018'; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(tx - 34, bot - 4); ctx.lineTo(clamp(hx, tx - 70, tx + 70), tipY); ctx.lineTo(tx + 30, bot - 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    rrect(ctx, cx - bw / 2, top, bw, bh, 40); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx - 30, bot - 3.5); ctx.lineTo(tx + 26, bot - 3.5); ctx.lineWidth = 9; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    const total = said.length, shown = Math.max(1, Math.ceil(clamp((lt - .05) / Math.max(.5, d * .72)) * total));
+    let used = 0; ctx.fillStyle = '#141018';
+    lines.forEach((l, i) => { const n = clamp(shown - used, 0, l.length); used += l.length + 1; if (n <= 0) return;
+      const full = ctx.measureText(l).width, x0 = cx - full / 2; ctx.textAlign = 'left'; ctx.fillText(l.slice(0, n), x0, top + 29 + lh / 2 + i * lh); });
+    ctx.restore();
   }
   // Spiel-Chat wie in einem Online-Spiel: Nachricht tippt sich Buchstabe für Buchstabe
   function chat(ctx, msg, lt) {

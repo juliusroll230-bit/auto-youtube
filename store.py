@@ -44,11 +44,13 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # dass Uploads ab dem 11. am Tag kaum Aufrufe bekamen. Julius' Entscheidung gilt, die Zentrale zeigt es weiter an.)
                   # 28.11.: Julius stimmt 8 Shorts am Tag zu (5 Strichmännchen, 3 Blockwelt): die Shorts hängen bei ca. 3.000
                   # Aufrufen, späte Uploads des Tages bekommen kaum Testpublikum. Zeiten in der Hauptzeit der Zuschauer.
-                  "post_hours": [12, 14, 15, 16, 17, 18, 19, 20],
-                  "post_hours_weekend": [10, 11, 13, 15, 16, 17, 18, 19],
-                  "max_shorts_day": 8,
+                  # 04.12.: Julius: „lieber posten wir nur 5 oder weniger Videos, aber sie sollen gut sein“. 5 Shorts am Tag
+                  # (dazu das lange Video um 19 Uhr), Zeiten wie am 15.11. nach Zuschauer-Aktivität. Bis ca. 12.12. alle Blockwelt (Test nur 3D).
+                  "post_hours": [12, 15, 16, 17, 18],
+                  "post_hours_weekend": [11, 13, 15, 17, 18],
+                  "max_shorts_day": 5,
                   # davon so viele Blockwelt (3D), der Rest Strichmännchen. 0 = Lernmodus wählt frei.
-                  "block_per_day": 8,
+                  "block_per_day": 5,
                   "privacy": "public", "expired": False,
                   # zweiter Zugang nur für Zuschauer-Daten (siehe yt.py, Abschnitt YouTube Analytics)
                   "analytics_client_id": "", "analytics_client_secret": "", "analytics_token": "",
@@ -58,6 +60,8 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "stock_key": "",
                   # Fish Audio (fishtts.py): API-Schlüssel und Stimmen-IDs, leer = eingebaute Piper-Stimme
                   "fish_key": "", "fish_voice": "", "fish_voice_dark": "", "fish_voice_warm": "",
+                  # ElevenLabs (elevenlabs.py, seit 08.12.2026): geht vor Fish Audio, leer = aus
+                  "eleven_key": "", "eleven_voice": "", "eleven_voice_warm": "",
                   # Einstellungen der Agenten (agents.py) und Freigabe-Pflicht für neue Videos
                   "agents": {}, "approval": False,
                   # Schlüssel für den Video-Webhook (POST /webhook/video), wird beim ersten Start erzeugt
@@ -75,6 +79,13 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "firma_hour": 20,
                   # 29.11.: Firmen-Spiel pausiert (Julius: Folgen bekamen 0 bis 8 Aufrufe). Schalter in Kanäle > Erweitert.
                   "firma_on": False,
+                  # 03.12.: Horror pausiert (Julius: „bringt nichts, lieber Erklärvideos oder Fakten“). Skripte mit
+                  # "niche": "Horror" bleiben in der Warteschlange liegen, auch schon gerenderte im Vorrat. Schalter in Kanäle > Erweitert.
+                  "horror_on": False,
+                  # 05.12.: lange Videos des Hauptkanals pausiert (Auswertung: lange Videos und Götter-Ausschnitte 1 bis 310 Aufrufe).
+                  # Aus = kein langes Video um 19 Uhr, kein Sonntags-Zusammenschnitt, keine ganze Geschichte samt Ausschnitten.
+                  # Quiet Corner und der englische Kanal laufen weiter. Schalter in Kanäle > Erweitert.
+                  "lang_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
@@ -174,6 +185,11 @@ def init():
         if not cfg.get("hours_v12"):
             cfg["block_per_day"] = DEFAULT_CONFIG["block_per_day"]
             cfg["hours_v12"] = True
+        # 04.12.: 5 Shorts am Tag, alle Blockwelt (Julius: „lieber 5 oder weniger, aber gut“), einmalig für alle umstellen.
+        if not cfg.get("hours_v13"):
+            for key in ("post_hours", "post_hours_weekend", "max_shorts_day", "block_per_day"):
+                cfg[key] = DEFAULT_CONFIG[key] if not isinstance(DEFAULT_CONFIG[key], list) else list(DEFAULT_CONFIG[key])
+            cfg["hours_v13"] = True
         if not cfg.get("webhook_token"):
             import secrets
             cfg["webhook_token"] = secrets.token_urlsafe(18)
@@ -304,6 +320,14 @@ def add_scripts(files):
     return added
 
 
+def paused(spec, cfg=None):
+    """True, wenn das Skript gerade nicht gesendet wird: Horror ist seit 03.12.2026 pausiert (Schalter horror_on)."""
+    cfg = cfg if cfg is not None else config()
+    if isinstance(spec, dict) and spec.get("format") == "wahr" and now().date() < learn.WAHR_START:
+        return True   # „Wahre Geschichte“ startet erst nach der Stadt-Woche (Julius 08.12.2026)
+    return isinstance(spec, dict) and str(spec.get("niche", "")).lower() == "horror" and not cfg.get("horror_on")
+
+
 def queue_files():
     return sorted(glob.glob(path("queue", "*.json")))
 
@@ -382,7 +406,9 @@ def is_weekend(day):
 
 
 def hours_for(cfg, day):
-    """Sendezeiten (volle Stunden) für diesen Tag: Sa/So eigene Zeiten, sonst die normalen."""
+    """Sendezeiten (volle Stunden) für diesen Tag: Sa/So eigene Zeiten, sonst die normalen. Stadt-Woche: 10 am Tag."""
+    if learn.stadt_woche(day.date() if isinstance(day, dt.datetime) else day):
+        return list(learn.STADT_HOURS)
     if is_weekend(day) and cfg.get("post_hours_weekend"):
         return cfg["post_hours_weekend"]
     return cfg["post_hours"]
@@ -746,6 +772,16 @@ def due_long(per_week, hour=19, at=None):
     return None if key in state().get("long_slots", []) else key
 
 
+def long_on(cfg=None):
+    """Laufen lange Videos auf dem Hauptkanal? (Schalter lang_on, seit 05.12.2026 aus)"""
+    return bool((cfg if cfg is not None else config()).get("lang_on"))
+
+
+def long_per_week(cfg, publisher):
+    """Lange Videos pro Woche laut Publisher, 0 wenn lange Videos pausiert sind."""
+    return publisher.get("long_per_week", 0) if long_on(cfg) else 0
+
+
 def firma_hour(cfg):
     """Sendezeit des Firmen-Spiels oder None, wenn es pausiert ist (Schalter firma_on, seit 29.11. aus)."""
     return cfg.get("firma_hour") if cfg.get("firma_on") else None
@@ -787,8 +823,24 @@ def ready_items():
                 except OSError:
                     pass
             continue
+        if paused(item.get("spec")):
+            continue   # bleibt im Vorrat liegen, kommt zurück, wenn der Schalter wieder an ist
         items.append({**item, "meta": meta})
+    if learn.stadt_woche(now().date()):   # Stadt-Woche: fertige "In dieser Stadt"-Shorts gehen zuerst raus
+        items.sort(key=lambda i: not learn.is_stadt(i.get("spec")))
     return items
+
+
+def ready_full():
+    """Vorrat voll? In der Stadt-Woche zählen nur die "In dieser Stadt"-Shorts, damit sie sofort vorgerendert werden."""
+    items = ready_items()
+    if len(items) < READY_MAX:
+        return False
+    if not learn.stadt_woche(now().date()):
+        return True
+    done = {i["file"] for i in items}
+    waiting = any(learn.is_stadt(load_spec(f)) for f in queue_files() if os.path.basename(f) not in done)
+    return not waiting or sum(learn.is_stadt(i.get("spec")) for i in items) >= READY_MAX
 
 
 def add_ready(file, rendered):
@@ -843,8 +895,17 @@ def _worlds(posted):
     return out
 
 
+def shorts_cap(cfg, day=None):
+    """Höchstens so viele Shorts am Tag (0 = keine Grenze). In der Stadt-Woche 10."""
+    if learn.stadt_woche((day or now()).date()):
+        return learn.STADT_PER_DAY
+    return int(cfg.get("max_shorts_day") or 0)
+
+
 def block_share(cfg, at=None):
     n = int(cfg.get("block_per_day") or 0)
+    if n > 0 and learn.stadt_woche((at or now()).date()):
+        return 1.0   # Stadt-Woche: alles Blockwelt
     slots = len(hours_for(cfg, at or now())) or 1
     return min(1.0, n / slots) if n > 0 else None
 
@@ -860,7 +921,7 @@ def planned_queue(posted=None, ready_only=False, long=False, with_ready=True):
     posted = posted if posted is not None else posted_items()
     cfg = config()
     queue = [(f, load_spec(f)) for f in queue_files()]
-    queue = [q for q in queue if is_long(q[1]) == long]  # lange Videos haben eine eigene Warteschlange
+    queue = [q for q in queue if is_long(q[1]) == long and not paused(q[1], cfg)]  # lange Videos: eigene Warteschlange
     ready = [] if long else ready_items()
     ready_files = [r["file"] for r in ready]
     in_ready = [q for f in ready_files for q in queue if os.path.basename(q[0]) == f]
@@ -872,6 +933,10 @@ def planned_queue(posted=None, ready_only=False, long=False, with_ready=True):
     # Skripte mit "vorrang": true (z. B. "heute noch rausbringen") kommen vor allen anderen dran
     first = [q for q in queue if q[1].get("vorrang")]
     queue = [q for q in queue if not q[1].get("vorrang")]
+    if not long and learn.stadt_woche(now().date()):   # Stadt-Woche 07.-13.12.2026: "In dieser Stadt"-Skripte zuerst
+        head = [q for q in head if learn.is_stadt(q[1])] + [q for q in head if not learn.is_stadt(q[1])]
+        first = first + [q for q in queue if learn.is_stadt(q[1])]
+        queue = [q for q in queue if not learn.is_stadt(q[1])]
     planer = agents.settings(cfg)["planer"]
     share = None if long else block_share(cfg)
     if not planer["on"]:
@@ -940,7 +1005,7 @@ def thumbs_overview(posted, long_queue):
                       "posted_at": p.get("posted_at")}
     missing = sum(1 for p in recent[-THUMB_RETRY_MAX:] if not (p.get("thumb") or {}).get("set"))
     return {"status": state().get("thumb_status"), "missing": missing,
-            "next_long": {"slug": long_queue[0]["slug"], "title": long_queue[0]["title"]} if long_queue else None,
+            "next_long": {"slug": long_queue[0]["slug"], "title": long_queue[0]["title"]} if long_queue and long_on() else None,
             "recent": [pick(p) for p in reversed(longs + shorts)]}
 
 
@@ -1068,7 +1133,8 @@ def next_extras(spec, posted=None):
         st["extras_n"] = n + 1
         write("state.json", st)
     return {"musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
-            "halten": learn.choose_hold(fs, n)}
+            "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, now().date()),
+            "kino": learn.choose_kino(fs, n, now().date()), "dopamin": learn.choose_dopamin(fs, n, now().date())}
 
 
 def next_voice(spec, posted=None):
@@ -1131,10 +1197,14 @@ def dashboard(extra=None, working=None, repo=True):
         "slots_weekday": cfg["post_hours"], "slots_weekend": cfg.get("post_hours_weekend") or cfg["post_hours"],
         "privacy": cfg["privacy"],
         "firma_on": bool(cfg.get("firma_on")),
+        "horror_on": bool(cfg.get("horror_on")),
+        "lang_on": bool(cfg.get("lang_on")),
         "has_client": bool(cfg["client_id"] and cfg["client_secret"]),
         "has_stock": bool(cfg.get("stock_key")),
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
                  "voice_dark": cfg.get("fish_voice_dark", ""), "voice_warm": cfg.get("fish_voice_warm", "")},
+        "eleven": {"has_key": bool(cfg.get("eleven_key")), "voice": cfg.get("eleven_voice", ""),
+                   "voice_warm": cfg.get("eleven_voice_warm", "")},
         "connected": bool(cfg["refresh_token"]),
         "expired": bool(cfg["expired"]) and not cfg["refresh_token"],
         "channel": read("channel.json", None),

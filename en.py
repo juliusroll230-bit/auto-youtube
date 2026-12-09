@@ -73,7 +73,10 @@ def next_script(d=None):
     used = {u.get("name") for u in d["uploads"]} | set(d.get("failed") or [])
     if d.get("ready"):
         used.add(d["ready"].get("name"))
-    return next(((n, s) for n, s in scripts() if n not in used), None)
+    todo = [(n, s) for n, s in scripts() if n not in used]
+    if learn.stadt_woche(store.now().date()):   # Stadt-Woche 07. bis 13.12.: englische „In this town“-Shorts zuerst
+        todo.sort(key=lambda x: not learn.is_stadt(x[1]))
+    return todo[0] if todo else None
 
 
 def waiting(d=None):
@@ -159,7 +162,15 @@ def choose_look(spec, d=None):
     return {"stimme": VOICE, "effekte": learn.choose(learn.EFFECTS, fs.get("effekte", {}), n),
             "musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
             "halten": learn.choose_hold(fs, n), "aufbau": "normal", "tempo": "normal", "abo": "ohne",
-            "hintergrund": "animation"}
+            "hintergrund": "animation", **block_look(spec, fs, n)}
+
+
+def block_look(spec, fs, n):
+    """Blockwelt-Shorts bekommen auf Englisch denselben Look wie auf dem Hauptkanal (seit 06.12.2026 Comic, Dopamin-Loop)."""
+    if (spec or {}).get("welt") != "block":
+        return {}
+    out = {"kino": learn.choose_kino(fs, n), "dopamin": learn.choose_dopamin(fs, n)}
+    return {k: v for k, v in out.items() if v}
 
 
 LEARN_SHOWN = ("typ", "effekte", "musik", "uebergang", "halten", "welt")

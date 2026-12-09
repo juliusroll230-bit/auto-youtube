@@ -1,0 +1,260 @@
+{
+  "slug": "witz-block-stadt-rosenkohl",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#9be15d"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt macht dein Lieblingsessen dich stark 🥦",
+  "description": "In dieser Stadt bestimmt dein Lieblingsessen deine Superkraft. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#inthistown #geschichte #shorts",
+  "tags": [
+    "in dieser stadt",
+    "rosenkohl",
+    "superkraft",
+    "sturm",
+    "geschichte",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welche Kraft gäbe dir dein Lieblingsessen?",
+  "thumb_text": [
+    "Rosenkohl | als Superkraft",
+    "Alle fliegen, ich nicht"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt bestimmt dein Lieblingsessen deine Superkraft.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍕",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Pizza-Fans *fliegen*. Nudel-Fans heben Autos.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Eis-Fans frieren Pfützen ein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍦",
+        "text": "Eis-Kraft"
+      }
+    },
+    {
+      "text": "Ich liebe Rosenkohl. Als Einziger der Stadt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦"
+      }
+    },
+    {
+      "text": "Meine Kraft? Ich kann mit Pflanzen reden.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🌱"
+      }
+    },
+    {
+      "text": "Mein bester Freund Mo liebt Pommes. Er rennt so schnell wie ein Auto.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "cool",
+          "aktion": "rennt"
+        }
+      }
+    },
+    {
+      "text": "Mo findet meine Kraft *langweilig*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🍟"
+      }
+    },
+    {
+      "text": "Bis zum großen Herbststurm. Windstärke zehn.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌪️",
+        "text": "Windstärke 10"
+      }
+    },
+    {
+      "text": "Die Pizza-Fans können nicht fliegen. Zu viel Wind.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Mo rennt los, um seine Katze zu holen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🐈"
+      }
+    },
+    {
+      "text": "Da kippt ein Baum. Direkt auf seinen Weg.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌳",
+        "text": "Kippt!",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "Kannst du nicht mal was Cooles?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "steht",
+        "wetter": "regen",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Noch zehn Sekunden. Der Baum knarrt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "0:10"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Ich muss nicht stark sein. Nur nett fragen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Bitte halt dich fest.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "neutral",
+        "aktion": "zeigt",
+        "wetter": "regen"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Die Wurzeln greifen in die Erde. Der Baum bleibt *stehen*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌳",
+        "text": "Hält"
+      }
+    },
+    {
+      "text": "Dann frage ich alle Bäume der Stadt. Sie halten die Dächer fest.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mo kommt mit seiner Katze. Und mit einem Teller Rosenkohl.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Jetzt gibt es in der Schule jeden Freitag Rosenkohl.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🥦"
+      }
+    },
+    {
+      "text": "In dieser Stadt reden jetzt viele mit Bäumen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

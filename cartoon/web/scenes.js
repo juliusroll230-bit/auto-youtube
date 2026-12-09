@@ -388,6 +388,8 @@ Object.assign(TYPES, {
 // Wetter auch über allen anderen Szenen, wenn angegeben
 ['figur', 'zwei', 'gruppe', 'horror', 'objekt'].forEach(k => { const f = TYPES[k]; TYPES[k] = (ctx, sc, lt, d) => { f(ctx, sc, lt, d); if (sc.monster && k !== 'objekt') { applyCam(ctx, cam(lt, d, 1, 1.08, sc.i)); if (sc.monster === 'geist') ghost(ctx, 860, 760, 360, lt); else if (sc.monster === 'schatten') shadowMan(ctx, 900, G, 700, lt, .9); else if (sc.monster === 'zombie') zombie(ctx, sc, 900, G, 520, lt); } weather(ctx, sc, lt); }; });
 
+// Szene "modell" (seit 04.12.2026) gibt es nur in der 3D-Blockwelt; ohne WebGL zeigt sie das Emoji wie "objekt"
+TYPES.modell = (ctx, sc, lt, d) => TYPES.objekt(ctx, { ...sc, objekt: sc.objekt || '⚙️' }, lt, d);
 Object.assign(TYPES, window.EXTRA_TYPES || {}); // z. B. firma.js (Firmen-Spiel)
 
 // ---------- Plan -> Einstellungen ----------
@@ -397,7 +399,7 @@ Object.assign(TYPES, window.EXTRA_TYPES || {}); // z. B. firma.js (Firmen-Spiel)
     sc.i = i;
     const typ = TYPES[sc.typ] ? sc.typ : 'figur';
     const block = window.B3 && B3.types.has(typ); // Blockwelt in 3D ("welt": "block"), sonst Strichmännchen
-    SHOTS.push({ start: sc.start, end: sc.end, tr: PLAN.tempo !== 'schnell' && i < list.length - 1 && !(PLAN.punch != null && Math.abs(list[i + 1].start - PLAN.punch) < .02) ? (PLAN.uebergang || 'whip') : 'cut',  // vor der Auflösung harter Schnitt + Stoß
+    SHOTS.push({ start: sc.start, end: sc.end, typ, tr: PLAN.tempo !== 'schnell' && i < list.length - 1 && !(PLAN.punch != null && Math.abs(list[i + 1].start - PLAN.punch) < .02) ? (PLAN.uebergang || 'whip') : 'cut',  // vor der Auflösung harter Schnitt + Stoß
       draw(ctx, lt) { (block ? B3.draw : TYPES[typ])(ctx, sc, lt, sc.end - sc.start); } });
   });
 })();

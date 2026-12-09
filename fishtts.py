@@ -69,6 +69,11 @@ class Voice:
     def __getattr__(self, name):
         return getattr(self.piper, name)
 
+    name = "Fish Audio"
+
+    def say(self, text, mood, voice, rate, speed=1.0):
+        return speak(text, self.key, self.pick(mood, voice), rate, speed=speed)
+
     def pick(self, mood, voice=None):
         if mood in DARK_MOODS:
             return self.dark_voice

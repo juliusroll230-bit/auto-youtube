@@ -6,7 +6,227 @@ Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ih
 Die Zahlen auf YouTube zeigen: Erklärvideos laufen deutlich besser als Einzel-Mystery
 (Erklärvideos im Schnitt ca. 560 Aufrufe, Mystery seit 11.11. ca. 210).
 
-## 8 Shorts am Tag (seit 28.11.2026, Julius' Entscheidung)
+## Stadt-Woche: 07. bis 13.12.2026 nur „In dieser Stadt …“ (Julius' Entscheidung vom 06.12.2026)
+
+Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“
+**Gilt in dieser Woche vor der 5-Plätze-Tabelle weiter unten.** Ab 14.12. wieder der normale Mix.
+
+- **10 Videos am Tag (Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“):**
+  vom 07. bis 13.12. jeden Tag 10 Sendeplätze um 11 bis 20 Uhr (`learn.STADT_HOURS`, `store.hours_for`, Grenze `store.shorts_cap`),
+  alle Blockwelt. Danach gelten wieder die Zeiten aus der Config (5 am Tag). Ein langer Stadt-Short rendert auf dem Server ca. 2 Stunden,
+  die App rendert rund um die Uhr vor; fehlt ein fertiges Video, rendert sie zum Sendeplatz direkt.
+- **Tägliche Aufgabe 07. bis 13.12.:** **10** Skripte (nicht 5), alle im Format „In dieser Stadt …“ (siehe Abschnitt dazu weiter unten: `"format": "stadt"`,
+  `"niche": "Witz"`, Blockwelt, „Ich?“, „Huss. Huss. Huss.“, Zwischen-Haken, Loop-Ende).
+  **Seit 06.12. spät (Julius: „die Videos müssen richtig gut werden, dass sie viral gehen können, benutze diese Skills“, Pakete
+  viral-hooks-skill, create-viral-content, in-this-town, in-this-town-3d, in-this-town-story-skill, roblox-in-this-town; nur Ideen, kein Text,
+  keine Beispiel-Regeln und keine Marken daraus): kleine ausgedachte Geschichten mit Regel, KEIN Fakt und keine Erklärung, ca. 40 bis 55 s.**
+  Elf Takte (Wort-Anteil in Klammern, `hookcheck.py` prüft sie mit „·“ über `stadt_tips`):
+  1. Regel: „In dieser Stadt [Regel].“ (höchstens 12 Wörter, Satz danach abwechseln: niemand / jeder / alle / nur …)
+  2. Alltag unter der Regel (1 bis 2 Sätze, Bild-Gag) 3. „Ich? Ich …“: die Ich-Figur hat etwas Kleines, das sie liebt
+  (ein Mensch oder Tier, das ihr wichtig ist, und gern Pflanzen/Garten), „Huss. Huss. Huss.“ darf als eigener Satz bleiben
+  4. Ärger bei ca. 35 % mit „Bis …“ / „Eines Tages …“ 5. Es wird schlimmer, gern laut gezählt („Eins. Zwei. Drei.“)
+  6. Satz einer anderen Figur (`"sagt": "zweite"`) 7. Idee bei ca. 64 % mit „Da wurde mir klar …“ 8. Wendung bei ca. 74 %
+  (die Regel wird anders benutzt, nie Gewalt, niemand wird ausgelacht) 9. Auszahlung 10. „Jetzt …“ / „Heute …“: neue Normalität
+  11. Loop: die Regel noch einmal, mit genau einer Änderung, offen ohne Schlusspunkt.
+  160 bis 220 Wörter, 20 bis 24 Segmente (`cartoon.validate`: 6 bis 26, höchstens 240), 2 bis 4 `*Schlüsselwörter*`, `"ende": "loop"`,
+  `"stimmung": "neugierig"`, Feld `frage`, Beschreibung endet mit „Eine ausgedachte Geschichte aus der Blockwelt.“, keine `quellen`.
+  **Erkennungsfigur:** Die Ich-Figur ist immer blau (`"figur": {"farbe": "blau"}`), die erste Szene zeigt sie groß (`"kamera": "nah"`, Aktion, kein `steht`).
+  Die App spricht Stadt-Shorts schneller (`cartoon.STADT_SPEED`, kurze Pausen) und lässt die Kran-Fahrt weg (Figur sofort im Bild).
+  Vorbilder `seed/0451` bis `0457` (Schritte zählen, Lachhaus, Wolke, Psst, Pizza, Mütze, Rosenkohl) und `seed-en/0005` bis `0011`.
+  Nicht nehmen: Regeln aus den Paket-Beispielen (Lüge macht kleiner, Feuer, Schneemann, Einfrieren, Leuchten, Akku, Gans …), „Roblox“,
+  Spielfiguren, Marken, Tod, Horror, Augenfarbe. Ehrlich: ein Short rendert länger als bisher (ca. doppelt so lang wie 20 s).
+  Keine anderen Typen. Jedes Thema und jede Regel nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen),
+  Themen breit streuen (Sport, Tiere, Garten, Schule, Musik, Essen, Wetter, Familie). Die Ladung meldet „5 von 5 Regel/Countdown“:
+  das ist diese Woche so gewollt.
+- **App** (`learn.STADT_WOCHE`, `learn.stadt_woche`, `learn.is_stadt`): In der Woche gehen fertige Stadt-Shorts im Vorrat zuerst raus
+  (`store.ready_items`), Stadt-Skripte werden zuerst gerendert (`store.planned_queue`), der Vorrat gilt erst als voll, wenn 6 Stadt-Shorts
+  bereitliegen (`store.ready_full`). Fehlt ein Stadt-Skript, läuft der normale Mix weiter (kein leerer Sendeplatz). Horror-Stadt-Skripte bleiben pausiert.
+- **Auch auf Englisch (Julius 06.12., Entscheidung „Beides“):** Hauptkanal bleibt deutsch, dieselben Witze laufen als „In this town …“
+  auf dem EN-Kanal (`seed-en/0005` bis `0011`, `"quelle"` = deutscher Stadt-Short). Tägliche Aufgabe in der Woche: zu jedem deutschen
+  Stadt-Skript höchstens 2 englische Fassungen am Tag nach `seed-en/` (Regeln aus „Englischer Kanal“ unten, Satz „In this town, nobody …“,
+  „Me?“, „Until …“, „That's when I realized …“, „Now …“). `en.next_script` nimmt in der Woche Stadt-Skripte zuerst, `en.block_look` gibt Blockwelt
+  auch auf Englisch Comic-Look und Dopamin-Loop. Untertitel: Apostroph bleibt, „i“ wird „I“ (`main.js` capText).
+- **Comic-Stadt schöner (06.12. abends, Julius: „genau so schön, nicht so schlecht wie andere“):** bunte Häuser dicht an der Straße mit
+  Fenstern, Türen und Bäumchen, helle Straße mit Gehweg, halb so viele Laternen; Gruppen und Zwei-Figuren-Szenen immer von vorn und so weit
+  weg, dass alle ins Bild passen (drinnen als Schlange, Kamera nie durch die Wand); bei Tag kein Blick über die Schulter (Figur zeigte
+  sonst den Rücken); „nah“ etwas weiter weg, Kopf ganz im Bild.
+- **Auswertung ca. 14.12.:** Ø Aufrufe der Stadt-Woche gegen die Woche davor (gleiche 5 Plätze am Tag) und „Trend-Witz“ unter Video-Typ.
+  Liegt die Stadt-Woche klar vorn, Julius vorschlagen, mehr davon im Mix zu behalten. Test: `tests/stadt_woche_test.py`.
+
+## Rezept „Wahre Geschichte“ im Stil von Rick's Clips (ab 14.12.2026, Julius' Entscheidung vom 08.12.2026)
+
+Julius 08.12.: Beim Schreiben und Bauen immer dieses Rezept beachten (wahre Geschichte, jemand tut etwas, das dumm aussieht, Physik oder
+Geschichte geben ihm recht, wie der Golfball mit Dellen) und „richtig gut aussehen wie @RicksClips3000“, gelernt aus zwei Anleitungs-Videos
+(Mr omi „How to Make Viral Animated Shorts Using Claude“, Mr Quad „How I Cracked the Viral Rick's Clips Shorts“). Nur Art und Regeln
+übernommen, keine Themen, Texte, Figuren oder Bilder von Rick's Clips, kein Google Flow, keine Bezahl-Videomodelle.
+**Gilt ab 14.12. (nach der Stadt-Woche) vor der 5-Plätze-Tabelle unten: Platz 5 (Fakten-Short) wird jeden Tag eine Wahre Geschichte.**
+Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.paused`).
+
+- **Skript-Felder:** `"format": "wahr"`, `"niche": "Erklären"`, `"welt": "block"`, `"stimmung": "neugierig"`, `"dauer"` (30, 45 oder 60,
+  reihum nach der Zahl der schon geschriebenen Wahre-Geschichte-Skripte, `learn.wahr_dauer_next`; Lernmerkmal „Wahre Geschichte: Länge“),
+  `"wahr": {"fakten": [...], "erfunden": [...]}` (intern trennen: was belegt ist und was nachgespielt/ausgedacht ist), `quellen` (mind. 2,
+  jede Zahl, jedes Jahr und jeder Name per Web-Suche mit zwei Quellen geprüft, sonst weglassen), `frage`, `thumb_text`, 2 bis 4 `*Schlüsselwörter*`,
+  Beschreibung mit „Wahre Geschichte in der Blockwelt“ und „Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.“
+  `"figur"` immer mit fester Beschreibung (Farbe, Mütze …) und `"figur_text"` (ein Satz, gleich im ganzen Video).
+- **Ablauf (Formel der Vorbilder, 14 von 20 Hits so):** 1. Erster Satz = konkrete, seltsame Handlung als Paradox, keine Frage, kein Intro
+  („Vor 150 Jahren hämmert ein Golfer absichtlich Dellen in seinen neuen Ball.“). 2. Steigern (andere lachen, eine Figur sagt den Einwand mit
+  `"sagt": "zweite"`, es wird noch verrückter). 3. Zwischen-Haken („Aber dann …“). 4. **Wendepunkt bei ca. 60 % mit „Siehst du, …“**
+  (dort kommt der echte Grund, Physik oder Geschichte, mit echter Zahl). 5. Auszahlung. 6. **Letzter Satz = Pointe**, die nachwirkt
+  (kein Loop nötig, das Rezept geht hier vor dem Dopamin-Loop).
+- **Shots:** ein Segment = ein Shot, 4 bis 6 s, **eine klare Aktion** (Figur mit `aktion`, nie nur `steht`; sonst `objekt`/`modell`),
+  1 bis 3 kurze Sätze, höchstens 24 Wörter. Wörter: 30 s = 95 bis 120, 45 s = 140 bis 170, 60 s = 185 bis 225 (gesprochen schnell
+  wie die Vorbilder, ca. 4 Wörter pro Sekunde, `cartoon.STADT_SPEED`, kurze Pausen). Shots: 30 s = 5 bis 8, 45 s = 8 bis 11, 60 s = 10 bis 15.
+- **Licht folgt der Geschichte:** warm und hell beim Aufbau, ab dem Wendepunkt alle Szenen mit `"licht": "nacht"` (tiefes Nachtblau).
+- **Look (App, nichts im Skript nötig):** Figuren mit großem weißem Rundkopf, dünnen Armen und Beinen, ca. 3,5 Köpfe hoch, runde Hände
+  (`cartoon.head_style` → `PLAN.kopf`, `block3d.js` ROUND), dicke schwarze Comic-Kontur auf der 3D-Welt, Hintergrund oben und unten weich
+  (Blick geht zur Figur). Gelernt aus den Videos, aber noch nicht eingebaut (größere Umbauten, erst nach den ersten Zahlen): Kamera gleitet
+  statt zu schneiden, sprechende Münder, gemalte Holz-/Stein-Texturen, mehr Häuser und Dinge im Hintergrund.
+- **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
+  keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
+  nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).
+- `hookcheck.py` prüft das Rezept mit „·“ (`hookcheck.wahr_tips`), `cartoon.validate` die Pflichtfelder. Test: `tests/wahr_test.py`.
+- Ca. 28.12. „Wahre Geschichte (wirkt dumm, ist richtig)“ unter Video-Typ gegen den Fakten-Short davor ansehen und Julius sagen.
+
+## Dopamin-Loop, lange Videos pausiert, Geschichten nach „Zwei Brote“ (seit 05.12.2026, Julius' Entscheidung)
+
+Julius 05.12.: „Mache unsere Shorts so süchtig machend wie es geht, wir brauchen einen Dopamin-Loop, pausiere die langen Videos
+und mache Geschichten nach dem Video von Zwei Brote.“ Grundlage ist die Auswertung vom 05.12. (lange Videos und Götter-Ausschnitte
+1 bis 310 Aufrufe, Geschichten-Nachbau 854 gegen 553 eigene, Loop bei Erklärvideos 934 gegen 843). **Gilt vor allem darunter.**
+„Süchtig machend“ heißt hier nur ehrliche Mittel: Neugier, Tempo, kleine Belohnungen, Loop. Keine falschen Versprechen,
+kein „Teil 2“, keine Clickbait-Lügen, nichts, was die Zuschauer täuscht.
+
+- **Lange Videos pausiert** (`lang_on`, Standard aus, Kanäle > Erweitert > Zeitplan, `store.long_on`/`store.long_per_week`):
+  kein langes Video um 19 Uhr, kein Sonntags-Zusammenschnitt, keine „ganze Geschichte“ und keine Ausschnitte daraus.
+  Skripte, Code und Daten bleiben. Quiet Corner, Sleep History, Einschlafgeschichten und der englische Kanal laufen weiter.
+  **Tägliche Aufgabe: keine langen Cartoon-Skripte (`"laenge": "lang"`) und nichts nach `seed-long/` schreiben**, solange `lang_on` aus ist.
+- **Dopamin-Takt in jedem Skript** (alle 5):
+  - Erster Satz öffnet eine Frage oder Lage, die man aufgelöst sehen will (Erwartung).
+  - Alle 2 bis 3 Sätze wird etwas eingelöst: eine geprüfte Zahl, ein *Schlüsselwort*, eine Wendung oder ein Satz einer Figur.
+    `hookcheck.py` meldet mit „Dopamin-Takt“, wenn mehr als 3 Sätze am Stück nichts bringen (`viral.dopamin_tips`).
+  - **Zwischen-Haken in allen 5** (nach ca. einem Drittel, „Aber dann …“, echte neue Wendung).
+  - Auflösung im vorletzten Satz, **Loop-Ende in allen 5** (`"ende": "loop"`, letzter Satz offen, der erste vollendet ihn),
+    auch bei Geschichten (z. B. letzter Satz „Und genau deshalb frage ich mich heute noch:“ vor dem Titel-Satz).
+  - Kurze Sätze (5 bis 10 Wörter, Ø höchstens 11), 2 bis 4 `*Schlüsselwörter*` über das Video verteilt (sie füllen den Aha-Zähler).
+- **Dopamin-Loop im Bild** (App, gelernt ab 06.12., `learn.DOPAMIN`, `look.dopamin`, Merkmal „Dopamin-Loop (Aha-Zähler, Loop-Naht)“):
+  „an“ = oben rechts füllt sich bei jedem *Schlüsselwort* ein Punkt mit kurzem Ton (`make_short.aha_hits`, `main.js` ahaUI),
+  bei Loop-Shorts zoomen die letzten 0,3 s ins Bild und die ersten 0,3 s kommen aus demselben Zoom (Neustart fällt kaum auf).
+  „aus“ als Gegentest. Nichts im Skript nötig, zum Ausprobieren `"dopamin": "an"`. Ca. 20.12. ansehen, klar vorn: Julius sagen.
+- **Neuer Übergang „durch“** (Push-through, Idee aus Julius' Paket „awesome-seedance-2.5-prompts-skills“, CC BY 4.0, nur die Idee):
+  Kamera fährt tief ins Bild, die neue Szene zieht sich aus der Nähe auf. Wird wie die anderen Übergänge gelernt.
+- **Geschichten nur noch als Nachbau von „Zwei Brote“** (`seed/0234-geschichte-zwei-brote.json`, 2.800 Aufrufe):
+  Der Geschichten-Platz hat immer `"nachbau": "geschichte-zwei-brote"`. Aufbau: kleines Rätsel im Alltag, das sich jeden Tag
+  wiederholt („Warum packt Mama mir jeden Tag zwei Brote ein?“), ein unauffälliges Detail in der Mitte, Wendung im vorletzten Satz,
+  die alles in warmes Licht rückt. **Jedes Mal neue Figur, neuer Ort, neues Rätsel, neue Wendung** (nie dieselbe Geschichte mit anderen
+  Namen, YouTubes Regel gegen Massenware). Vorher `seed/` nach `geschichte-zwei-brote` durchsuchen und keine Wendung doppeln.
+- Aus den Paketen „anima“ (MIT, Bio-Grafiken) und „Dopamine“ (MIT, Coding-Skill) nur Ideen: jede Zahl mit Quelle, Vereinfachungen
+  ehrlich benennen (anima), Erwartung gegen Ergebnis als Belohnung (Dopamine). Kein Code übernommen, keine Bezahl-Videomodelle (Seedance).
+- Test: `tests/dopamin_test.py`.
+
+## Shorts wie kleine Filme (seit 05.12.2026, Julius' Wunsch)
+
+Julius 05.12.: „Unsere Videos sollen wie kleine Filme werden, mit schönem Licht, schönen Animationen, guter Musik, allem drum und dran.“
+Vorbild war ein Reel über einen 3D-Erklärkanal (flache Figuren in 3D-Welt, Kamera steht nie still, schnelle Stimme, Untertitel Wort für Wort).
+Aus Julius' Paketen (alle MIT: motion-graphics-skills, claude-3d-animated-shorts, claude-animation-skill, cinematic-3d-video,
+claude-animation-skills) nur Ideen übernommen, kein Code, keine fremden Figuren, Welten oder Farben des Vorbilds.
+
+- **Film-Licht im Kino-Look** (`cartoon/web/block3d.js` `filmFX`): weiches Leuchten der hellen Stellen (Bloom), Tiefenschärfe oben und unten
+  (scharf ist, wer spricht), warmes Randlicht von hinten, Kran-Fahrt von oben in der ersten Szene, leichtes Handkamera-Schweben.
+- **Kino-Look ab 06.12. für 4 von 5 Blockwelt-Shorts** (`learn.choose_kino`, jedes 5. „normal“ als Gegentest). Liegt „normal“ unter
+  „Kino-Look (3D)“ nach mind. 5 Videos je Seite klar vorn, Julius sagen.
+- **Filmmusik „film“** (`audio.film_music`, selbst erzeugt): Streicher-Fläche, Klavier, Pauke auf jedem Schnitt, Becken-Anstieg und
+  Aufschwung auf der Auflösung. Läuft als dritte Variante bei Erklärvideos (neben Beat, Phonk) und Geschichten (neben warm), gelernt.
+- **Story-Formel für Technik-Warum** (aus claude-3d-animated-shorts): 1. seltsame Tatsache als Frage, 2. kurzer Zusammenhang,
+  3. eine Figur zweifelt mit einem lustigen Satz („Schief? Dann fliegt der Zug doch raus!“), 4. die andere antwortet stur,
+  5. Zwischen-Haken („Aber in der Kurve …“), 6. die Physik mit echter Zahl, 7. der Zweifler merkt es selbst, 8. Loop-Ende.
+  Vorbild `seed/0449` (Zugräder, Quellen drin). In den Technik-Skripten bevorzugt so bauen, Zahlen weiter mit zwei Quellen.
+- **Bildregel:** In Blockwelt-Skripten keine flachen 2D-Szenen (`vergleich`, `zahl`, `liste`) mehr, wenn es eine 3D-Szene auch tut:
+  sie reißen aus dem Film-Look. Lieber `objekt` mit kurzem `text` oder `modell`.
+- **50 Runden Feinschliff (05.12. abends, Julius: „verbessere das Video für 50 Runden“):** Boden aus Pixel-Blöcken mit Grasbüscheln
+  und Blumen (`pixTex`, `kinoTufts`), blauer Himmel mit goldenem Horizont, keine Bäume direkt vor der Kamera, Szenen `objekt`/`raetsel`
+  stellen das Bild auf einen Steinsockel, beim Ankommen schwingt die Kamera kurz aus, in jeder Einstellung langsamer Zoom,
+  große Ein-Wort-Untertitel mit gelben Schlüsselwörtern („1 zu 20“ bleibt zusammen), Ton in 44,1 kHz (`make_short.upsample`, vorher fehlte alles über 11 kHz).
+- Test: `tests/film_test.py`.
+
+## Comic-Stil für alle Blockwelt-Shorts (seit 05.12.2026 abends, Julius' Entscheidung)
+
+Julius 05.12. nach den 6 Testvideos: „Benutze einfach den Comic-Stil und lass ihn 200 Runden durchlaufen.“
+**Gilt vor dem Stil-Test und dem Kino-Look darunter.** `learn.choose_kino` gibt ab 06.12. immer `learn.STIL_FEST` („comic“) zurück,
+die anderen Stile bleiben im Code (zum Ausprobieren `"kino": "neon"` usw.). Kein Gegentest mehr, das hat Julius so entschieden.
+
+- Comic-Look in `cartoon/web/block3d.js`: Zellschattierung (`toon`, 3 harte Helligkeitsstufen), schwarze Kontur um alle Blöcke
+  (`inkLines`, Rückseiten-Hülle plus Kanten, weit entfernte Dinge dicker, Grashalme, Lichtkegel, Glas und Himmel ohne),
+  klarer blauer Comic-Himmel mit Block-Wolken, ruhiger Boden, keine Tiefenunschärfe, kein Sonnenglanz, kaum Vignette, kein Filmkorn.
+- Neue Ideen für den Comic-Look an Standbildern prüfen (Draußen und drinnen), nie ganze Lichtkegel oder Glas mit Kontur.
+- **Feinschliff 05.12. spät (Julius: „und jetzt noch die 200 Runden verbessern“, ehrlich ca. 18 Standbild-Runden):** flache Comic-Hügel in klaren
+  Farben mit schwarzer Kammlinie statt Dunst-Bergen, Haufenwolken aus Blöcken, satteres Gras (helles Licht, kein Dunstband), kein Bloom und
+  keine Staubpunkte, hinter Gegenständen ein gelber Strahlenkranz mit Kreis statt weichem Leuchten, leichte Rasterpunkte oben am Himmel.
+
+## Stil-Test: 6 Video-Stile gegeneinander (seit 06.12.2026, Julius' Wunsch; am 05.12. abends durch „nur Comic“ ersetzt)
+
+Julius 05.12.: „Mache zu jedem Stil ein Testvideo und lasse sie eine Woche auf dem Kanal laufen, dann sehen wir, welcher Stil am besten ist.“
+Aus seinen Paketen nur Ideen (alle MIT): cinematic-3d-video (Looks „Neon night“, „Bright minimal“, „Golden hour“), claude-3d-animated-shorts
+(Tinten-Umrisse auf 3D), claude-animation-skills („low-poly“ wie alte Konsolen). Kein Code, keine fremden Figuren oder Welten.
+**Gilt vor „Kino-Look ab 06.12. für 4 von 5“ weiter unten.**
+
+- Feld `kino` im Look trägt jetzt den **Video-Stil** (`learn.KINO_LOOKS`, Namen in `learn.STIL_NAMES`, Merkmal „Video-Stil (3D)“):
+  `normal` (bisherige Blockwelt), `kino` (goldene Stunde, Film-Licht), `neon` (Nacht mit Cyan/Magenta-Licht, starkes Leuchten),
+  `comic` (dicke schwarze Kontur um alle Blöcke, überall scharf), `retro` (grobe Pixel, wenige Farben mit Raster), `hell` (helle, ruhige Studio-Welt).
+  Umsetzung in `cartoon/web/block3d.js` (`STIL`, `inkLines`, `retroFX`), nur Blockwelt, nie lange Videos.
+- **Bis 13.12.2026 (`learn.STIL_TEST_END`) laufen alle 6 reihum** (gleiche Tage, gleiche Themen, fairer als ein Stil pro Woche),
+  danach lernt die App (Thompson) und nimmt meist den besten. Ca. 14.12. unter „Was am besten funktioniert“ > „Video-Stil (3D)“
+  mit Julius ansehen (je Stil nur ca. 5 bis 6 Videos, also nur klare Abstände ernst nehmen).
+- Nichts im Skript nötig. Zum Ausprobieren `"kino": "neon"` usw. Test-Videos: `/mnt/project-files/auto-youtube/stil-test/`. Test: `tests/film_test.py`.
+
+## 5 Shorts am Tag, dafür richtig gut (seit 04.12.2026, Julius' Entscheidung)
+
+Julius 03.12.: „Lieber posten wir nur 5 oder weniger Videos, aber sie sollen gut sein.“ Dazu: immer Trends und Memes einbauen,
+mehr 3D-Szenarien statt nur Zug, kleine Gespräche zwischen Figuren, nachbauen, was bei anderen läuft (Vorbild: 3D-Technik-Shorts
+von „Segment Zero“), richtig gute Hooks (Paket „viral-hooks“) und alles täglich an die Trends anpassen.
+**Diese Regel ist neuer als „8 Shorts am Tag“ und alles darunter. Wo unten „von 8“ oder „von 15“ steht, gilt die Zahl hier.**
+
+- **App:** `max_shorts_day` 5, `block_per_day` 5, werktags 12, 15, 16, 17, 18 Uhr, Sa/So 11, 13, 15, 17, 18 Uhr (`hours_v13`).
+  Dazu weiter das lange Video. Ca. 15.12. mit Julius vergleichen: Ø Aufrufe je Short vorher (8 am Tag) gegen nachher (5 am Tag).
+- **Jeden Tag genau 5 Skripte** in `seed/`, bis ca. 12.12. alle Blockwelt (`"welt": "block"`, Beschreibung mit „Blockwelt“):
+
+| Platz | Typ | Pflicht |
+|---|---|---|
+| 1 | Körper/Alltag-Erklärvideo („Was passiert, wenn du …?“ / „Warum …?“) | Gewinner-Nachbau (`"nachbau"`), Loop-Ende |
+| 2 | **Technik-Warum** im Stil der 3D-Technik-Shorts (`"format": "technik"`, siehe unten) | Szene `modell`, kleines Gespräch, Loop-Ende |
+| 3 | Erzählte Geschichte (`"niche": "Erzählung"`, warm) | Nachbau von „Zwei Brote“ (`"nachbau": "geschichte-zwei-brote"`), Loop-Ende |
+| 4 | Trend-Witz („In dieser Stadt …“ oder ein Meme-Format aus dem Radar, `"niche": "Witz"`) | eigener Text, nie Horror, Loop-Ende |
+| 5 | Fakten-Short oder Aktuell-Skript (`"niche": "Fakten"`, Zahl/Rekord/Irrtum) | Loop-Ende |
+
+- **Trend-Ideen (ab 06.12.):** 3 der 5 mit `"trend"` (aus `docs/trends.json`), 2 ohne als Gegentest. Höchstens 1 Meme-Format am Tag.
+- **Kleine Gespräche:** in ca. 3 der 5 Skripte 2 bis 4 Sätze, die eine Figur selbst sagt (siehe „Szene modell und Gespräche“).
+- **Hooks (Paket „viral-hooks“, `hooks.py`):** Für jedes Skript `python3 hookcheck.py --formeln seed/X.json` ausführen, 3 erste Sätze
+  schreiben (einer stoppt den Daumen, einer hält, einer frei), mit `python3 hookcheck.py --hooks seed/X.json "…" "…" "…"` vergleichen
+  und den besten nehmen (`--nimm` trägt ihn gleich ein). Höchstens **2 von 5 mit derselben Hook-Art**, jedes Skript Viral-Note ≥ 8.
+- Liegen in `seed/` schon mehr als **10** Skripte, die noch nicht in `docs/videos.json` stehen, den Tag auslassen.
+- Lieber ein Skript weniger als ein schwaches. Alle Regeln weiter unten (Fakten prüfen, `frage`, `thumb_text`, 2 bis 4 `*Schlüsselwörter*`,
+  Auflösung im vorletzten Satz, keine Doppelungen, kein Horror) gelten weiter.
+
+### Szene `modell` und Gespräche (seit 04.12.2026, Vorbild 3D-Technik-Shorts „Segment Zero“)
+
+Das Vorbild baut Maschinen in 3D und fragt „Warum kann X nicht …?“ / „Warum ist X so?“, oft mit einer Figur, die etwas Falsches
+behauptet, und einer echten Zahl. Übernommen ist nur die **Art**, kein Thema, Bild oder Text.
+
+- **Szene `modell`** (nur Blockwelt): `"modell": "zug" | "auto" | "flugzeug" | "rakete" | "schiff" | "kran" | "windrad" | "ampel" | "bruecke" | "ballon"`
+  oder eigene Teile `{"teile": [{"form": "kiste|rolle|rad|kugel|kegel", "pos": [x, y, z], "groesse": [b, h, t], "farbe": "rot|…|#hex",
+  "leuchtet": true}]}` (höchstens 60 Teile, Boden y = 0, Figur ist ca. 5 hoch, Nase nach +x).
+  `"bewegung"`: steht, faehrt, dreht, hebt_ab, kippt, wackelt, schwebt. `"blick"`: schraeg, seite, vorne, hinten. `"kamera"`: weit, nah.
+  Optional `"zweite"` (zweite Figur neben dem Modell). Die erste Szene bewegt sich (nicht `steht`). Vorbilder `seed/0439`, `seed/0440`.
+- **Gespräche:** Segment mit `"sagt": "held"` oder `"sagt": "zweite"` (zweite nur in Szene `zwei` oder `modell` mit `zweite`).
+  Die Figur spricht mit eigener Stimme, in der Blockwelt mit Sprechblase statt Untertitel. Höchstens 70 Zeichen, 2 bis 4 solche Sätze
+  je Skript. Gut: Figur sagt den Irrtum („Eckige Fenster sehen doch moderner aus.“), der Erzähler widerlegt ihn; oder die Figur
+  stellt die Frage, die der Zuschauer hat. Nie echte Personen, Marken oder fremde Figuren, nichts Gemeines.
+- **Technik-Warum:** Titel als Frage, `"format": "technik"`, `"niche": "Erklären"`, 55 bis 70 Wörter, mindestens eine echte, geprüfte Zahl
+  (zwei Quellen in `quellen`), die Beschreibung sagt „Szene nachgespielt, die Fakten sind echt.“ Themen aus Technik, Verkehr, Bauen,
+  Raumfahrt und Alltag (Fenster, Kran, Brücke, Rakete, Schiff, Windrad …), je Thema nur einmal.
+- **Kino-Look (ab 06.12.):** Die App gibt der Hälfte der Blockwelt-Shorts den Kino-Look (goldener Himmel, Dunst, Filmfarben) und lernt
+  „Kino-Look (3D)“. Nichts im Skript nötig. Lernmerkmale dazu: „Figuren sprechen“ und „3D-Modell (Technik)“.
+- Test: `tests/modell_test.py`.
+
+## 8 Shorts am Tag (seit 28.11.2026, Julius' Entscheidung; seit 04.12. gilt „5 Shorts am Tag“ oben)
 
 Julius hat am 28.11. zugestimmt: **8 Shorts am Tag plus das lange Video** auf dem Hauptkanal, **5 Strichmännchen und 3 Blockwelt**
 (`block_per_day` 3, `max_shorts_day` 8, werktags 12, 14 bis 20 Uhr, Sa/So 10, 11, 13, 15 bis 19 Uhr, `hours_v11`).
@@ -14,9 +234,24 @@ Grund: Die Shorts hängen bei ca. 3.000 Aufrufen, und Uploads ab dem 11. am Tag 
 Weniger, dafür stärkere Videos. Das ersetzt die 15-Skripte-Regel vom 25.11. **Wo weiter unten „von 15“ steht, gilt die Zahl hier.**
 Ca. 10.12. mit Julius vergleichen: Ø Aufrufe je Short vorher (15 am Tag) gegen nachher (8 am Tag).
 
+### Kein Horror mehr (seit 03.12.2026, Julius: „bringt nichts, einfach Erklärvideos oder Fakten, aber kein Horror“)
+
+Julius will außerdem Abwechslung und lustige Trends („nicht immer das Gleiche, auch mal Trends wie Huss Huss Huss“).
+**Gilt vor allem, was weiter unten über Horror, Blockwelt-Horror, Gruseliges oder Mystery-Plätze steht.**
+
+- **Keine Horror-Skripte mehr schreiben:** kein `"niche": "Horror"`, keine `"stimmung": "gruselig"`, keine Szenen `horror` oder `monster`,
+  keine Augen im Dunkeln, keine Leute, die verschwinden. Der Horror-Platz der Tabelle wird ein **Trend-Witz**, der Mystery-Platz ein **Fakten-Short**.
+- **Die App lässt alte Horror-Skripte liegen** (`store.paused`, Schalter `horror_on`, Standard aus, Kanäle > Erweitert > Zeitplan):
+  `planned_queue` und der Vorrat (`ready_items`) überspringen `"niche": "Horror"`, gerenderte Videos bleiben liegen. Test: `tests/horror_pause_test.py`.
+- **Fakten-Short** (`"niche": "Fakten"`, `"stimmung": "neugierig"`): eine Zahl, ein Rekord oder ein Irrtum, den jeder kennt,
+  erster Satz die krasse Zahl oder Behauptung (nicht als Frage, die haben die Erklärvideos), 2 bis 3 überraschende, **geprüfte** Fakten
+  zum selben Thema, Aha im vorletzten Satz. Zahlen nur mit Quelle (Web-Suche), sonst weglassen. Vorbild `seed/0438`.
+- **Trend-Witz** (`"niche": "Witz"`): lustige Formate aus Trends, eigene Witze mit unseren Figuren, siehe „In dieser Stadt …“ unten.
+  Der Trend-Radar (`docs/trends.json`, PR #126) liefert neue Formate; daraus nur das Format, nie Ton, Figuren oder Text übernehmen.
+
 ### Test „nur 3D“ (seit 28.11.2026 abends, Julius: „nur 3D-Blockvideos, nur zum Ausprobieren“)
 
-**Bis ca. 12.12.2026 sind alle 8 Skripte am Tag Blockwelt** (`"welt": "block"`, Beschreibung mit „Blockwelt“; `block_per_day` 8, `hours_v12`).
+**Bis ca. 12.12.2026 sind alle Skripte am Tag Blockwelt (seit 04.12. 5 statt 8)** (`"welt": "block"`, Beschreibung mit „Blockwelt“; `block_per_day` 8, `hours_v12`).
 Die Tabelle unten gilt weiter für die Themen-Verteilung, nur die Spalte „Strichmännchen“ wird auch Blockwelt. Alte 2D-Skripte in `seed/`
 bleiben liegen und laufen nur, wenn keine Blockwelt-Skripte mehr da sind. Nur Szenen schreiben, die in 3D gehen
 (`figur`, `zwei`, `gruppe`, `horror`, `monster`, `objekt`, `raetsel`; höchstens eine 2D-Szene wie `vergleich` oder `akte` je Skript),
@@ -30,38 +265,37 @@ Jeden Tag genau **8 Cartoon-Skripte** in `seed/`:
 |---|---|---|---|
 | Körper/Alltag-Erklärvideos („Was passiert, wenn du …?“ / „Warum …?“, Du-Perspektive, inkl. Aktuell-Skript) | 2 | 1 | 3 |
 | Erzählte Geschichten (`"niche": "Erzählung"`, warm, siehe unten) | 1 | 1 | 2 |
-| Mystery | 1 | 0 | 1 |
-| Horror | 0 | 1 | 1 |
+| Fakten-Short (`"niche": "Fakten"`, seit 03.12. statt Mystery) | 1 | 0 | 1 |
+| Trend-Witz „In dieser Stadt …“ (`"niche": "Witz"`, seit 03.12. statt Horror) | 0 | 1 | 1 |
 | Vielfalt (Technik, Natur, Geschichte) | 1 | 0 | 1 |
 | **Summe** | **5** | **3** | **8** |
 
 Umrechnung der Regeln weiter unten auf 8 am Tag:
-- Loop-Ende: **3 der 8** (1 Erklärvideo 2D, 1 Mystery 2D, 1 Horror 3D).
+- Loop-Ende: **3 der 8** (1 Erklärvideo 2D, 1 Erklärvideo 3D, 1 Fakten-Short 2D).
 - Gewinner-Nachbau: **2** (1 der beiden Geschichten, 1 Erklärvideo). Vorbild-Ideen: **1**. Aktuell-Skript: 1 (zählt zu den Erklärvideos).
 - Nachbarthemen der Gewinner: 2 der 3 Erklärvideos. Hook-Art: **höchstens 3 von 8** gleich. Zwischen-Haken: ca. 4 der 8.
-- Erklärvideos dürfen mit einer Frage anfangen, Mystery, Horror und Vielfalt fangen anders an (Regel, Zahl, mitten in der Handlung).
+- Erklärvideos dürfen mit einer Frage anfangen, Fakten, Trend-Witz und Vielfalt fangen anders an (Zahl, „In dieser Stadt …“, mitten in der Handlung).
 - Liegen in `seed/` schon mehr als 16 Skripte, die noch nicht in `docs/videos.json` stehen, den Tag auslassen (sonst staut es sich).
 
 Seit 26.11.2026 laufen erzählte Geschichten täglich (der meistgesehene Short ist die Geschichte „Warum Mama mir zwei Brote einpackt“, 2.800 Aufrufe).
 
-### Test: Format „In dieser Stadt …“ als echte Gruselgeschichte (seit 28.11.2026, Julius: „nicht als Spiel, sondern dass man verschwindet oder was Schlimmes passiert, als wäre es in echt“)
+### Format „In dieser Stadt …“: seit 03.12.2026 lustig wie das Original (Trend „Huss Huss Huss“)
 
-Vorbild ist ein Trend-Reel mit Blockfiguren („In this town …“, ca. 2:20 min). Nur das **Format** übernommen,
-keine Figuren, Texte, Marken oder Spielnamen (kein „Roblox“ in Titel, Tags oder Text). Julius' Pakete `animate-roblox-characters`
-und `roblox-ai-skills` bauen Roblox-Spiele und passen nicht zu unserem Server; übernommen sind nur Bewegungs-Zeiten als
-Blockwelt-Aktionen `tanzt` und `schlaegt` (nur mit `"welt": "block"`).
+Vorbild ist das Trend-Meme „In this town …“ (Animation mit Blockfiguren vom 13.11.2026, daraus die Remixe „Huss Huss Huss“):
+eine Figur erzählt, was alle in der Stadt machen, und dass sie selbst etwas Alltägliches übertrieben ernst nimmt, mit lautem Schnaufen.
+Vom 28.11. bis 03.12. lief es bei uns als Gruselgeschichte (Vorbilder `seed/0389` bis `0391`, jetzt als Horror pausiert).
+Nur das **Format** übernommen: keine fremden Töne oder Remixe (Content ID), keine fremden Figuren (auch kein Patrick aus SpongeBob),
+keine Marken oder Spielnamen (kein „Roblox“ in Titel, Tags oder Text). `tanzt` und `schlaegt` gibt es nur mit `"welt": "block"`.
 
-- **Kein Spiel:** kein `"chat"`, kein „Server“, „Spieler“, „Level“, „Respawn“. Es ist eine echte Stadt, „ich“ ist ein Mensch,
-  Leute **verschwinden** oder es passiert etwas Schlimmes (gruselig, nichts Blutiges, keine echten Personen).
-- **Jeden Tag 2 Skripte** im Format, kein Extra: der Blockwelt-Horror-Platz (`"welt": "block"`, ohne Chat) und der Mystery-Platz
-  der Strichmännchen (2D, ohne `welt`; während des Tests „nur 3D“ oben auch mit `"welt": "block"`). Beide `"format": "stadt"`, `"niche": "Horror"`, `"stimmung": "gruselig"`.
-- Erster Satz beginnt mit **„In dieser Stadt …“** und nennt eine seltsame Regel (höchstens 12 Wörter). Dann: was mit Leuten passiert,
-  die sie brechen (verschwunden), „ich“ breche sie (neu in der Stadt), Zwischen-Haken („Aber dann …“), **Auflösung im vorletzten
-  Satz erklärt, warum es die Regel gibt**, letzter Satz mit bösem Nachklang.
-- 60 bis 85 Wörter (Loop 45 bis 65). Feld `frage` wie immer. Jede Stadt-Regel nur einmal, vorher `seed/` nach „In dieser Stadt“ durchsuchen.
-- Vorbilder `seed/0389` (Tanzen, Block), `seed/0390` (nicht nach oben, Block, Loop), `seed/0391` (nachts kein Licht, 2D).
-- Lernmerkmal **„Format „In dieser Stadt““** (`learn.features` → `stadt`) vergleicht mit allen übrigen Shorts.
-  Liegt es ca. 10.12. bei mind. 5 Videos je Seite klar vorn, Julius vorschlagen, mehr davon zu machen.
+- **Jeden Tag 1 Skript** auf dem Trend-Witz-Platz: `"welt": "block"`, `"format": "stadt"`, `"niche": "Witz"`, `"stimmung": "neugierig"`.
+  Kein `"chat"`, kein „Server“, „Spieler“, „Level“. Nichts Gruseliges, niemand verschwindet, keine echten Personen, niemand wird ausgelacht.
+- Erster Satz beginnt mit **„In dieser Stadt …“** und sagt, was alle machen (höchstens 12 Wörter). Dann „Ich?“ und die übertriebene
+  Hingabe an etwas Kleines, dazu als eigener Satz **„Huss. Huss. Huss.“** (unsere Stimme, Szene mit `tanzt`, `rennt` oder `jubelt`).
+  Zwischen-Haken („Aber dann …“), im vorletzten Satz ein **echter, geprüfter Fakt** zum Thema als Pointe (so ist es auch ein Erklärvideo),
+  letzter Satz kurz und trocken. 45 bis 75 Wörter, 2 bis 4 `*Schlüsselwörter*`, Feld `frage`, Tag `husshusshuss` in `tags`.
+- Jedes Thema nur einmal (vorher `seed/` nach „In dieser Stadt“ durchsuchen), nie dieselbe Pointe. Vorbild `seed/0437`.
+- Lernmerkmal **„Format „In dieser Stadt““** (`learn.features` → `stadt`) und Video-Typ **„Trend-Witz“** (`learn.video_type`).
+  Liegt der Trend-Witz ca. 17.12. bei mind. 5 Videos klar vorn, Julius vorschlagen, mehr davon zu machen.
 
 ### Aktuell-Skript (seit 23.11.2026, Julius' Wunsch nach dem Video „20 NEW Faceless YouTube Niches“)
 
@@ -86,7 +320,7 @@ in freien Minuten (auch nachts) bis zu 6 Shorts vor (`ready/`, Vorrat) und lädt
 `"vorrang": true` im Skript schiebt es in der Warteschlange ganz nach vorn (nur für „heute noch rausbringen“,
 nicht in der täglichen Aufgabe benutzen).
 
-- **Blockwelt-Horror:** ausgedachte Gruselgeschichten aus einer Spielwelt (leerer Server, Spieler ohne
+- **Blockwelt-Horror (seit 03.12.2026 pausiert, siehe „Kein Horror mehr“):** ausgedachte Gruselgeschichten aus einer Spielwelt (leerer Server, Spieler ohne
   Namen, Chat-Nachrichten, Etage, die es nicht gibt …), `"chat"` in 2 bis 3 Szenen, Wendung am Ende.
   Vorbilder `seed/0199` bis `0201`.
 - **Blockwelt-Mystery:** das echte Rätsel mit Blockfiguren nachgespielt (Fakten bleiben echt, nichts
@@ -261,6 +495,37 @@ lesen selbst Titel und Aufrufe ihrer neuesten Videos. Für die tägliche Skript-
   („Geh nachts nie zum Eiswagen“, „Du hast 60 Sekunden, um …“) an vertrauten Orten (Schule, Bus, Supermarkt);
   ab und zu ein Mitmach-Hook („Teste dich: …“) oder eine Wahl-Frage („Welche Tür würdest du nehmen?“).
 
+### Trend-Radar: jede Woche bis zu 1.000 Kanäle (seit 03.12.2026, Julius' Wunsch, wirkt ab 06.12.2026)
+
+Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das an, was gerade im Trend ist.“
+`trends.py` + `tools/trends_feed.py`, GitHub Action `.github/workflows/trends.yml` (sonntags nachts, höchstens 1× pro Woche):
+
+- **Kanäle finden:** offizielle YouTube-Suche (Data API v3) mit dem GitHub-Secret `YT_API_KEY`, 24 Suchbegriffe aus unseren Nischen
+  (`trends.QUERIES`, DE und EN, **kein Horror**, Julius 03.12.: lieber Erklärvideos und Fakten), Shorts der letzten 14 Tage nach Aufrufen, Kanäle ab 1.000 Abos. Pool `docs/kanalpool.json`,
+  höchstens 1.000, wächst pro Woche um einige hundert. Inaktiv (60 Tage kein Video) oder 3× Feed kaputt fliegt raus, bei vollem Pool
+  der schwächste. Die 14 Vorbilder bleiben immer. Ohne Schlüssel liest es nur die bekannten Kanäle.
+- **Lesen:** RSS jedes Kanals (kein Schlüssel, nichts heruntergeladen). **Auswerten:** Videos der letzten 7 Tage nach Aufrufen pro Tag
+  → `docs/trends.json`: `hinweise` (fertige Sätze), `muster` (Titel-Muster mit Faktor zum Schnitt), `woerter` und `steigend`
+  (Wörter in Titeln aus mind. 3 Kanälen, steigend gegen die Wochen davor), `titelbau` (Top 10 % gegen alle), `je_nische`, `top_videos`.
+- **Tägliche Skript-Aufgabe ab 06.12.2026** (`aktiv_ab`, davor nur Daten sammeln, Julius will bis zur Auswertung am 05.12. nichts Neues).
+  Julius 03.12.: „Pass die Skripte an die 1.000 Kanäle an.“ Darum steuert der Radar die Skripte stark:
+  - Vor dem Schreiben `docs/trends.json` lesen. **`hinweise` und `titelbau` gelten für alle 5 Skripte** (Titellänge, Frage, Emoji, Muster).
+  - **3 der 5 Skripte sind Trend-Ideen** (seit 04.12., vorher 5 der 8; kein Extra, sie füllen die Plätze des Mixes oben): Titel-Muster aus `muster` mit Faktor ≥ 1,3,
+    ein Wort aus `steigend` oder die Art eines Videos aus `je_nische`/`top_videos` als Anstoß für ein **eigenes** Thema in unseren Nischen.
+    Im Skript `"trend": "<Muster oder Wort>"` setzen (Lernmerkmal „Trend-Idee (Radar)“).
+    **Abwechslung (Julius 03.12.: „nicht immer das Gleiche, auch mal Trends wie huss huss huss oder Patrick Patrick“):**
+    Die 5 Trend-Ideen nie alle nach demselben Muster. Steht in `memes` ein Meme-/Sound-Trend (Wiederholung oder Phrase aus mind. 3 Kanälen),
+    wird **höchstens 1 Trend-Idee am Tag** daraus: vorher per Web-Suche klären, was das Meme bedeutet und ob es harmlos ist, dann
+    das **Format** mit eigenem Text, eigener Stimme und eigenem Witz umsetzen (z. B. ein Erklärvideo oder Fakten-Short, das den Ruf
+    als Gag im Einstieg oder Loop nutzt). Nie den fremden Ton, Clip, Song oder eine echte Person übernehmen (Content ID, Rechte).
+    Trend-Ideen sind **nie Horror oder gruselig** (Julius 03.12.: kein Horror), auch wenn so ein Muster im Radar vorn liegt.
+  - **2 der 5 bleiben ohne Trend** (Gewinner-Nachbau, eigene Ideen) als Gegentest, sonst kann der Lernmodus nicht vergleichen.
+  - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,
+    auf 4 von 5 zu gehen; klar hinten, zurück auf 1 von 5.
+  - Hat `trends.json` noch keine Muster mit genug Videos (z. B. ohne `YT_API_KEY`), wie bisher schreiben und nur `titelbau` beachten.
+- Wie bei den Vorbildern: nur Art und Muster lernen, nie Thema, Titel, Text, Bild oder Video 1:1 übernehmen, keine Marken, keine fremden Figuren,
+  Fakten selbst prüfen. Neue Suchbegriffe nur in `trends.QUERIES`. Test: `tests/trends_test.py`.
+
 ### Vorbild-Taktiken und besseres Lernsystem (seit 25.11.2026, Julius' Wunsch)
 
 Julius: „Taktiken der anderen Kanäle übernehmen, Musik und Stimme anpassen, coolere Übergänge, mehr was die Leute dranhält,
@@ -370,6 +635,26 @@ danach „Was passiert, wenn du tagelang nicht schläfst?“ (2.600). Darum baut
 - **Geschichten-Playlist:** Jede erzählte Geschichte kommt von selbst in die Playlist „Ruhige Geschichten zum Zuhören“, die
   meistgesehenen oben, Playlist auch als Abschnitt auf der Kanalseite. Ehrlich bleiben: kein „Teil 2“, keine Serien (siehe oben).
   Die Skripte ändern sich dafür nicht.
+
+### Schnitt-Rhythmus und Bildwechsel (seit 02.12.2026, Julius' Pakete „Editkin“, „awesome-claude-video-skills“, „codingshorts“)
+
+Aus **Editkin** (GPL-3.0, Video-Editor) nur zwei Schnitt-Ideen übernommen, kein Code: „rhythmic_crescendo“ (Einstellungen werden bis zum
+Höhepunkt kürzer, kurze Atempause, Höhepunkt stehen lassen) und „reveal_ladder“ (erst nah und Ausschnitt, auf der Auflösung weit).
+Aus **awesome-claude-video-skills** (nur eine Linkliste) die Regel aus „tiktok-video-skills/short-form-video“: alle 3 bis 5 s ein neuer Reiz.
+**codingshorts** sind .NET-Programmier-Beispiele, nichts für uns.
+
+- **Schnitt-Rhythmus** (`look.rhythmus`, `learn.RHYTHMS`, `learn.choose_rhythm`, `make_short.crescendo_cuts`, `cartoon/web/main.js` riseCam):
+  „steigernd“ setzt bei Cartoon-Shorts mit Tempo „normal“ Zwischenschnitte, erst ca. alle 3 s, zuletzt ca. alle 1 s, immer näher dran,
+  0,7 s Atempause vor der Auflösung, ab der Auflösung weit und ruhig. Szenen mit Schrift (`text`, vergleich, liste …) zoomen kaum.
+  „gleich“ = wie bisher. Nicht bei Tempo „schnell“, nie bei langen Videos, Ton bleibt gleich.
+- **Startet erst am 06.12.2026** (`learn.RHYTHM_START`), damit die Auswertung am 05.12. (Beat gegen Phonk, Gewinner-Nachbau) sauber bleibt.
+  Davor ist `look.rhythmus` leer. Lernmerkmal „Schnitt-Rhythmus“ unter „Was am besten funktioniert“, nur neue Shorts zählen.
+  Zum Ausprobieren im Skript `"rhythmus": "steigernd"`. Ca. 20.12. ansehen: Liegt eine Seite nach mind. 5 Videos klar vorn, Julius sagen.
+- **Bildwechsel-Tipp** (`viral.still_tips`, in `hookcheck.py` mit „·“): Ein Satz mit mehr als 18 Wörtern steht ca. 6 s auf derselben Szene.
+  Für die tägliche Aufgabe: solche Sätze teilen, jeder Teil mit eigener Szene. Zählt nicht zur Viral-Note.
+- Nicht übernommen: Editkin als Programm (Desktop-Editor für echtes Filmmaterial, braucht Whisper/GPU, wir erzeugen Bilder selbst),
+  Stile anderer Kanäle (z. B. stickman-video-director, nur Werbung für Bezahl-Videomodelle), alles mit Bezahl-API, Laden fremder Videos.
+  Test: `tests/rhythmus_test.py`.
 
 ## Hook-Prüfliste und Humanizer (seit 14.11.2026)
 
@@ -659,14 +944,18 @@ solange der Kanal nicht „allowed“ ist (Hinweis mit Link im Reiter Quiet Corn
 
 ## Musik unter Clipi-Clips (seit 30.11.2026, Julius' Wunsch)
 
-`musik.py`: Clipi legt unter Schnellschnitt-Clips und unter Videos mit Modus „Ganz posten, mit Musik darunter“ Musik,
-die sich unter die Sprache duckt (Sidechain, Sprache ca. 17 dB über der Musik, Test `tests/musik_test.py`).
-**Nur YouTube-sichere Musik:** eigene Stile aus `audio.py` (Phonk, Beat, Lo-Fi, Spannung; Quelle und Lizenz in `musik.STYLES`)
-und Julius' eigene Uploads (Zentrale > Clipi > „Deine Musik für Clipi“, Ordner `<DATA>/musik/`, Liste `musik.json`
-mit `source` und `license`). Erlaubt: YouTube Audio Library, CC0, CC BY/BY-SA (Namensnennung schreibt die App in die Beschreibung),
-selbst gemacht. Nie NC, ND, Charts-Songs oder Musik ohne Lizenz. Eigene Uploads kommen 3 von 4 Mal dran (`clips.pick_music`),
-der Rest testet Stile und „ohne“. Lernmerkmal „Musik“ unter „Was Clipi lernt“ (`clips.LEARN_OPTIONS["musik"]`).
-„Ganz posten, wie es ist“ bleibt unverändert. Kampagnen-Clips (Content Rewards) bekommen keine Clipi-Musik.
+`musik.py`: Clipi legt unter Schnellschnitt-Clips und unter Videos mit Modus „Ganz posten, mit Musik darunter“ **nur Julius'
+hochgeladene Musik** (Zentrale > Clipi > „Deine Musik für Clipi“: Videos oder Musik-Dateien, nur der Ton wird genommen,
+Ordner `<DATA>/musik/`, Liste `musik.json` mit `source` und `license`). Ohne Uploads laufen die Clips ohne Musik.
+Die Musik duckt sich unter die Sprache (Sidechain, Sprache ca. 17 dB über der Musik, Test `tests/musik_test.py`).
+Erlaubte Lizenzen: YouTube Audio Library, CC0, CC BY/BY-SA (Namensnennung schreibt die App in die Beschreibung), selbst gemacht.
+Nie NC, ND oder Charts-Songs ohne Lizenz (Content ID). Clipi lernt, welcher Track am besten läuft (Merkmal „Musik“, `clips.pick_music`).
+Die selbst erzeugten Stile (`musik.STYLES`, `audio.phonk_music`/`lofi_music`) laufen **nicht** auf Clipi; Julius: „wenn dann für
+60 Sekunden Wissen“. Der Hauptkanal hat schon eigene Musik-Stile (`learn.MUSIC_FOR_MOOD`); Phonk/Lo-Fi dort erst nach der
+Auswertung am 5.12. als Test vorschlagen.
+**Update 30.11.2026 abends (Julius: „als Test bis 5. Dezember“):** Erklärvideos auf dem Hauptkanal vergleichen bis 5.12.
+nur **Beat gegen Phonk** (`learn.MUSIC_FOR_MOOD["neugierig"]`; Spannung, Leicht, Drop und Lo-Fi pausieren dort, Julius' Wahl). Am 5.12. unter „Was am besten funktioniert“ > Musik ansehen und Julius sagen,
+ob sie bleiben oder wieder raus. „Ganz posten, wie es ist“ bleibt unverändert, Kampagnen-Clips bekommen keine Clipi-Musik.
 
 ## Firmen-Spiel pausiert (seit 29.11.2026, Julius' Entscheidung)
 
@@ -674,3 +963,28 @@ Die Firmen-Folgen (Abo Motors, Burger, Rakete, Games, täglich 20 Uhr) bekamen i
 Darum `firma_on` (Standard `false`): `store.firma_hour(cfg)` gibt dann `None`, nichts wird geplant, gerendert oder hochgeladen,
 und der Vorrat der normalen Shorts rendert auch um 20 Uhr weiter. Code, Spielstand (`firma.json`) und alte Videos bleiben.
 Wieder an: Kanäle > Erweitert > Sendezeiten und Sichtbarkeit > „Firmen-Spiel“ auf „An“. Die 8 Shorts + langes Video bleiben gleich.
+
+## Mia auf Twitch (seit 08.12.2026, Julius' Wunsch)
+
+Julius' KI-VTuberin „Mia“ (Open-LLM-VTuber + Mia-Show, Dateien in `/mnt/project-files/vtuber-mia/`) läuft **nicht** in diesem Repo,
+sondern auf seinem eigenen Windows-PC (GTX 1050 Ti). Die Zentrale zeigt nur den Stand: Reiter Kanäle > „Mia (Twitch)“ (`#mia`, `mia.py`).
+
+- `mia_worker` fragt jede Minute `http://<mia_url>:12400/status` (Mia-Show) und öffentlich DecAPI (Live, Zuschauer, Follower, ohne Schlüssel).
+  Config `mia_url`, `mia_twitch` (Karte „Einrichten“). Live-Minuten und Zuschauer pro Tag in `mia.json` (35 Tage) für den Affiliate-Fortschritt.
+- Ampel: grün alles ok, gelb Mia läuft aber nicht live, rot ein Teil fehlt in der Sendezeit, grau außerhalb der Sendezeit oder nicht eingerichtet.
+  Push nur über `push.alert`, wenn Mia in der Sendezeit über 10 Minuten nicht antwortet.
+- Nichts auf Twitch schreiben, nichts automatisch posten. Test: `tests/mia_test.py`.
+
+## Stimme von ElevenLabs (seit 08.12.2026, Julius' Wunsch)
+
+`elevenlabs.py` (Modell `eleven_multilingual_v2`, Ton `pcm_24000`), Karte „Stimme von ElevenLabs“ unter Kanäle > Erweitert > Mehr Einstellungen,
+Config `eleven_key`, `eleven_voice`, `eleven_voice_warm`. Geht vor Fish Audio (`server.video_voice`), fällt bei Fehlern auf Piper zurück
+(`make_short`, `tts.say`). **Den Schlüssel nie ins Repo, in Tests, Logs oder Notizen schreiben**, nur Julius trägt ihn in der Zentrale ein.
+Gratis-Tarif erlaubt keine kommerzielle Nutzung, für den monetarisierten Kanal braucht es einen bezahlten Tarif. Test: `tests/elevenlabs_test.py`.
+
+## Piper-Stimme verbessert (seit 08.12.2026, Julius: „1 und 3 verbinden“)
+
+Julius mochte von 5 Hörproben die heutige Stimme (1) und „Pausen und Wärme“ (3) am besten. Die App verbindet beides:
+`make_short.speak_piper` setzt an Komma, Doppelpunkt und Semikolon eine Atempause von 0,09 s (`CLAUSE_PAUSE`, Teile unter 3 Wörtern bleiben zusammen,
+Tempo unverändert) und `AUDIO_FILTER` hat etwas mehr Tiefe (110 Hz) und weniger scharfe Höhen (5,5 kHz). Test: `tests/piper_pausen_test.py`.
+Hörproben: `/mnt/project-files/auto-youtube/stimmen-test/`. Weitere Wünsche (zu hoch, zu hektisch, zu dumpf) dort nachstellen.

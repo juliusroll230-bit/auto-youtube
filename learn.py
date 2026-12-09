@@ -248,18 +248,34 @@ VOICES_FOR_MOOD = {"gruselig": ("unheimlich", "erzaehler"), "mysterioes": ("erza
                    # Julius 25.11.2026: „angenehmer“ -> sanft und ruhig neu, froehlich raus (zu hoch)
                    "neugierig": ("sanft", "ruhig", "aufgeregt", "klar", "freundlich"),
                    "warm": ("freundlich", "erzaehlerin", "erzaehler")}
+# Rezept „Wahre Geschichte“ (Julius 08.12.2026): jemand tut etwas, das dumm aussieht, Physik oder Geschichte geben ihm recht.
+# Läuft ab WAHR_START täglich auf Platz 5 (statt Fakten-Short), Länge reihum 30/45/60 s, danach lernt die Zentrale.
+WAHR_START = dt.date(2026, 12, 14)
+WAHR_DAUER = (30, 45, 60)
+# Wörter je Länge: gesprochen wie die Vorbilder fast 4 Wörter pro Sekunde ohne Pausen (cartoon.STADT_SPEED), Shots je 4 bis 6 s
+WAHR_WORDS = {30: (95, 120), 45: (140, 170), 60: (185, 225)}
+WAHR_SHOTS = {30: (5, 8), 45: (8, 11), 60: (10, 15)}
+
+
+def wahr_dauer_next(existing):
+    """Nächste Länge reihum, aus der Zahl der schon geschriebenen Wahre-Geschichte-Skripte."""
+    return WAHR_DAUER[existing % len(WAHR_DAUER)]
+
+
 FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "Untertitel", "transition": "Übergang", "kopfzeile": "Kopfzeile", "laenge": "Länge",
                  "einstieg": "Erster Satz", "grafik": "Grafik", "hintergrund": "Hintergrund",
                  "stil": "Video-Art", "stimmung": "Stimmung", "stimme": "Stimme", "serie": "Serie",
-                 "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“",
+                 "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“", "wahr_dauer": "Wahre Geschichte: Länge",
                  "welt_typ": "Look je Video-Typ", "ende": "Ende (Loop)",
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
                  "tempo": "Tempo (schnell)", "abo": "Abo-Aufruf", "abo_text": "Abo-Aufruf (Satz)",
                  "aktuell": "Aktuelles Thema", "musik": "Musik", "uebergang": "Übergang (Cartoon)",
-                 "halten": "Dranbleiben (Frage oben/Balken)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
+                 "halten": "Dranbleiben (Frage oben/Balken)", "rhythmus": "Schnitt-Rhythmus", "kino": "Video-Stil (3D)", "dopamin": "Dopamin-Loop (Aha-Zähler, Loop-Naht)", "gespraech": "Figuren sprechen", "modell": "3D-Modell (Technik)", "platz": "Upload des Tages", "uhrzeit": "Uhrzeit",
                  # Nischen-Kompass (seit 25.11.2026, aus claude-content-skills): aus dem Skript berechnet, gilt auch für alte Videos
                  "themenfeld": "Themenfeld", "titel_muster": "Titel-Muster", "zwischenhaken": "Zwischen-Haken (Mitte)",
                  "nachbau": "Gewinner-Nachbau",
+                 # Trend-Radar (seit 06.12.2026, trends.py): Skript nach einem Wochentrend aus bis zu 1.000 Kanälen gebaut
+                 "trend": "Trend-Idee (Radar)",
                  # contentskills (seit 28.11.2026, viral.py): aus dem Skript berechnet, gilt auch für alte Videos
                  "hook_art": "Hook-Art (erster Satz)", "viral_note": "Viral-Note", "drei_woerter": "3-Wörter-Test",
                  "abwechslung": "Szenen-Abwechslung",
@@ -291,14 +307,67 @@ TEMPO_BONUS = (0, 5, 9, 13)                   # läuft "schnell" klar besser, be
 # Musik: "beat" (bisher), "spannung" (pulsierende Spannungsmusik mit Ticken wie bei den 3D-Erklärkanälen),
 # "leicht" (verspieltes Zupfen, wie bei den Was-wäre-wenn-Kanälen), "drop" (bis zur Auflösung nur leises Ticken,
 # auf dem Aha-Moment setzt der Beat ein). Grusel bleibt dunkel, Geschichten bleiben warm.
-MUSIC_FOR_MOOD = {"neugierig": ("beat", "spannung", "leicht", "drop"), "mysterioes": ("dunkel", "spannung"),
-                  "gruselig": ("dunkel",), "warm": ("warm",)}
+# Seit 30.11.2026 (Julius: „Phonk und Beat zum Vergleichen“, Test bis 5. Dezember): Erklärvideos nur noch "beat" gegen
+# "phonk" (Drift-Phonk mit Kuhglocke und 808, selbst erzeugt, audio.phonk_music). "spannung", "leicht", "drop" pausieren
+# bei Erklärvideos (audio.mix kennt sie weiter). Am 5.12. auswerten und mit Julius entscheiden, was danach läuft.
+# Seit 05.12.2026 abends (Julius: „wie kleine Filme … gute Musik“, Pakete motion-graphics-skills und claude-3d-animated-shorts,
+# MIT, nur Ideen): "film" = Filmmusik mit Streicher-Fläche, Klavier, Pauke auf jedem Schnitt und Aufschwung auf der Auflösung
+# (audio.film_music). Läuft bei Erklärvideos und Geschichten als dritte Variante mit, der Lernmodus entscheidet.
+MUSIC_FOR_MOOD = {"neugierig": ("beat", "phonk", "film"), "mysterioes": ("dunkel", "spannung"),
+                  "gruselig": ("dunkel",), "warm": ("warm", "film")}
 # Übergänge zwischen den Szenen der Cartoons (vorher immer Wisch mit Unschärfe): "whip" (bisher), "zoom" (Zoom durchs Bild),
 # "wisch" (flüssiger Farb-Wisch), "kreis" (Kreis öffnet die nächste Szene), "blitz" (weißer Blitz mit Stoß).
-CARTOON_TRANSITIONS = ("whip", "zoom", "wisch", "kreis", "blitz")
+# Seit 05.12.2026 dazu "durch" (Push-through aus Julius' Paket awesome-seedance-2.5-prompts-skills, CC BY 4.0, nur die Idee):
+# die Kamera fährt tief in die Bildmitte hinein, die neue Szene zieht sich aus der Nähe zurück auf.
+CARTOON_TRANSITIONS = ("whip", "zoom", "wisch", "kreis", "blitz", "durch")
 # Dranbleiben: "frage" (die Frage des Videos steht oben, bis sie aufgelöst ist, dann ein Haken: offene Schleife),
 # "balken" (Fortschrittsbalken oben: man sieht, es ist gleich vorbei), "beides", "ohne".
 HOLDS = ("frage", "balken", "beides", "ohne")
+# Schnitt-Rhythmus (seit 02.12.2026, Idee aus Julius' Paket „Editkin“, Schnitt-Rezepte „rhythmic_crescendo“ und
+# „reveal_ladder“, nur die Idee, kein Code): "steigernd" = bis zur Auflösung kommen die Einstellungen immer schneller
+# (erst ca. alle 3 s, zuletzt ca. alle 1 s, immer näher dran), kurz davor eine ruhige Atempause, auf der Auflösung
+# zurück auf weit und ab da ruhig stehen lassen. "gleich" = wie bisher (ein Bild je Satz). Nur bei Tempo "normal".
+# Startet erst am 06.12.2026, damit die Auswertung am 05.12. (Beat gegen Phonk, Gewinner-Nachbau) sauber bleibt.
+RHYTHMS = ("gleich", "steigernd")
+RHYTHM_START = dt.date(2026, 12, 6)
+# Kino-Look der Blockwelt (seit 06.12.2026, Julius: „so müssen unsere Videos immer aussehen“): goldener Himmel, Berge im Dunst,
+# Gegenlicht, Staub, Filmfarben, Kamerabögen. Gelernt gegen den bisherigen Look, erst ab KINO_START (Auswertung 05.12. bleibt sauber).
+KINO_LOOKS = ("normal", "kino", "neon", "comic", "retro", "hell")
+KINO_START = dt.date(2026, 12, 6)
+# Stil-Test (Julius 05.12.2026: „zu jedem Stil ein Testvideo, eine Woche laufen lassen, dann sehen wir, welcher am besten ist“):
+# bis STIL_TEST_END laufen alle 6 Stile reihum (gleiche Tage, gleiche Themen-Mischung, fairer als ein Stil pro Woche),
+# danach lernt die App wie sonst (Thompson) und nimmt meist den besten.
+STIL_TEST_END = dt.date(2026, 12, 13)
+STIL_FEST = "comic"   # fester Stil seit 05.12.2026 (Julius), andere Stile bleiben im Code
+STIL_NAMES = {"normal": "Blockwelt normal", "kino": "Kino (goldene Stunde)", "neon": "Neon-Nacht", "comic": "Comic (Tinten-Kanten)",
+              "retro": "Retro-Pixel", "hell": "Hell & clean"}
+# Stadt-Woche (Julius 06.12.2026: „für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert“):
+# vom 07. bis 13.12. kommen Skripte mit "format": "stadt" (nur lustige, kein Horror) zuerst dran, im Vorrat und in der Warteschlange.
+# Fehlen sie, läuft der normale Mix weiter, damit kein Sendeplatz leer bleibt. Danach wieder normal (Auswertung ca. 14.12.).
+STADT_WOCHE = (dt.date(2026, 12, 7), dt.date(2026, 12, 13))
+
+
+def stadt_woche(today=None):
+    day = today or dt.date.today()
+    return STADT_WOCHE[0] <= day <= STADT_WOCHE[1]
+
+
+# Julius 06.12. 23 Uhr: „die ganze Woche 10 Videos am Tag bis Sonntag 20 Uhr, dann schauen wir, wie es läuft“.
+# In der Stadt-Woche jeden Tag 10 Sendeplätze von 11 bis 20 Uhr (der letzte am Sonntag 13.12. um 20 Uhr), alle Blockwelt.
+# Mehr als 10 nicht: Uploads ab dem 11. am Tag bekamen im November kaum Testpublikum. Danach gelten wieder die Zeiten aus der Config.
+STADT_HOURS = list(range(11, 21))
+STADT_PER_DAY = len(STADT_HOURS)
+
+
+def is_stadt(spec):
+    return isinstance(spec, dict) and spec.get("format") == "stadt" and str(spec.get("niche", "")).lower() != "horror"
+
+
+# Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“). Nur ehrliche Mittel, gelernt gegen "aus":
+# "an" = Aha-Zähler oben rechts (ein Punkt je *Schlüsselwort* füllt sich mit kurzem Ton: kleine Belohnung alle paar Sekunden)
+# und bei Loop-Shorts eine unsichtbare Naht (die letzten 0,3 s zoomen ins Bild, die ersten 0,3 s kommen aus demselben Zoom).
+DOPAMIN = ("an", "aus")
+DOPAMIN_START = dt.date(2026, 12, 6)
 
 
 def choose_music(fscores, step, spec):
@@ -314,6 +383,31 @@ def choose_transition(fscores, step):
 def choose_hold(fscores, step):
     """Dranbleib-Element (Frage oben, Fortschrittsbalken, beides, ohne), gelernt."""
     return choose(HOLDS, fscores.get("halten", {}), step + 7)
+
+
+def choose_kino(fscores, step, today=None):
+    """Kino-Look für einen Blockwelt-Short, vor KINO_START None: dann läuft alles wie bisher.
+    Seit 05.12.2026 (Julius: „unsere Videos sollen wie kleine Filme werden“) bekommen 4 von 5 den Kino-Look,
+    jedes 5. bleibt "normal" als Gegentest. Liegt "normal" klar vorn, Julius sagen."""
+    day = today or dt.date.today()
+    if day < KINO_START:
+        return None
+    # Julius 05.12.2026 abends: „Benutze einfach den Comic-Stil.“ Der Stil-Test ist damit beendet, alle Blockwelt-Shorts sind Comic.
+    return STIL_FEST
+
+
+def choose_dopamin(fscores, step, today=None):
+    """Dopamin-Loop für einen Cartoon-Short (gelernt), vor DOPAMIN_START None: dann läuft alles wie bisher."""
+    if (today or dt.date.today()) < DOPAMIN_START:
+        return None
+    return choose(DOPAMIN, fscores.get("dopamin", {}), step + 10)
+
+
+def choose_rhythm(fscores, step, today=None):
+    """Schnitt-Rhythmus eines Cartoon-Shorts (gelernt), vor RHYTHM_START None: dann läuft alles wie bisher."""
+    if (today or dt.date.today()) < RHYTHM_START:
+        return None
+    return choose(RHYTHMS, fscores.get("rhythmus", {}), step + 8)
 
 
 def day_slot(n):
@@ -352,7 +446,7 @@ ABO_LINES = {
 def abo_lines(spec):
     """Die passenden Abo-Sätze für den Video-Typ (Erklärvideos teilen sich eine Liste)."""
     typ = video_type(spec)
-    return ABO_LINES["Erklärvideo" if typ.startswith("Erklär") else typ if typ in ABO_LINES else "Mystery"]
+    return ABO_LINES["Erklärvideo" if typ.startswith("Erklär") or typ in ("Fakten-Short", "Trend-Witz") else typ if typ in ABO_LINES else "Mystery"]
 
 
 def abo_ok(spec):
@@ -396,17 +490,31 @@ def video_type(spec):
     title = str(spec.get("title", "")).lower()
     if spec.get("serie") or "(teil " in title:
         return "Serie"
+    if str(spec.get("format", "")).lower() == "wahr":   # Rezept „Wahre Geschichte“: wirkt dumm, ist richtig (seit 08.12.2026)
+        return "Wahre Geschichte (wirkt dumm, ist richtig)"
+    if str(spec.get("format", "")).lower() == "technik":   # Technik-Warum mit 3D-Modell (seit 04.12.2026, Vorbild Segment Zero)
+        return "Erklärvideo: Technik-Warum (3D-Modell)"
     if niche.startswith("erkl"):
         return "Erklärvideo: Was passiert, wenn" if title.startswith("was passiert") else "Erklärvideo: Warum/Rätsel"
     if niche == "mystery":
         return "Mystery"
     if niche == "horror":
         return "Horror"
+    if niche == "witz":   # Trend-Witz, z. B. „In dieser Stadt …“ lustig wie das Original-Meme (seit 03.12.2026)
+        return "Trend-Witz"
+    if niche == "fakten" and spec.get("stil") == "cartoon":   # Fakten-Short statt Mystery (seit 03.12.2026)
+        return "Fakten-Short"
     if niche == "erzählung":   # nicht "Geschichte": so heißt die alte Nische für echte Geschichte (History)
         return "Erzählte Geschichte"   # ausgedachte Ich-Geschichte mit Wendung, warme Stimme (Test seit 16.11.2026)
     if spec.get("stil") == "cartoon":
         return "Mystery"  # alte Cartoons wie die Tanzwut
     return "Normal (Fakten)"
+
+
+def talk_label(spec):
+    """Wie viel die Figuren selbst sagen (Feld "sagt"): ohne, 1 Satz oder ein kleines Gespräch ab 2 Sätzen."""
+    n = sum(1 for s in spec.get("segments", []) if s.get("sagt"))
+    return "ohne" if n == 0 else "1 Satz" if n == 1 else "Gespräch (2+ Sätze)"
 
 
 def world(spec):
@@ -468,17 +576,30 @@ def features(spec, look):
         "welt_typ": world_by_type(spec),
         # Test „In dieser Stadt …“ (seit 28.11.2026, Julius' Trend-Reel): Regel-Storytime in der Blockwelt gegen die übrigen Blockwelt-Shorts
         "stadt": "In dieser Stadt" if spec.get("format") == "stadt" else "anderes Format",
+        # Rezept „Wahre Geschichte“ (seit 08.12.2026, Julius): welche Länge (30, 45, 60 s) bei uns am besten läuft
+        "wahr_dauer": f"{spec.get('dauer')} s" if spec.get("format") == "wahr" and spec.get("dauer") in WAHR_DAUER else None,
         "ende": ending(spec),
         "effekte": look.get("effekte") if spec.get("stil") == "cartoon" else None,
         "aufbau": look.get("aufbau") if spec.get("stil") == "cartoon" else None,
         "tempo": look.get("tempo") if spec.get("stil") == "cartoon" else None,
         "aktuell": ("aktuell" if spec.get("aktuell") else "zeitlos") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        "trend": ("Trend-Idee" if spec.get("trend") else "ohne") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "abo": look.get("abo") if abo_ok(spec) else None,   # nur neue Shorts haben den Wert, alte zählen nicht mit
         "abo_text": look.get("abo_text") if abo_ok(spec) and look.get("abo") in ("gesprochen", "eingeblendet") else None,
         # Vorbild-Taktiken (seit 25.11.2026): nur neue Shorts haben die Werte, alte zählen nicht mit
         "musik": look.get("musik") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "uebergang": look.get("uebergang") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
         "halten": look.get("halten") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        # Schnitt-Rhythmus (seit 06.12.2026, Editkin): nur neue Shorts mit Tempo "normal" haben den Wert
+        "rhythmus": look.get("rhythmus") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        # Dopamin-Loop (seit 06.12.2026): nur neue Cartoon-Shorts haben den Wert
+        "dopamin": look.get("dopamin") if spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" else None,
+        # Kino-Look (seit 06.12.2026): nur neue Blockwelt-Shorts haben den Wert
+        "kino": look.get("kino") if world(spec) == "Blockwelt 3D" else None,
+        # Kleine Gespräche und 3D-Modelle (seit 04.12.2026): aus dem Skript berechnet, nur Blockwelt-Shorts
+        "gespraech": talk_label(spec) if world(spec) == "Blockwelt 3D" else None,
+        "modell": ("mit 3D-Modell" if any((s.get("szene") or {}).get("typ") == "modell" for s in spec.get("segments", []))
+                   else "ohne") if world(spec) == "Blockwelt 3D" else None,
         # Nischen-Kompass: nur Shorts (lange Videos laufen anders und würden den Vergleich verzerren)
         "themenfeld": nische.topic_field(spec) if spec.get("laenge") != "lang" else None,
         "titel_muster": nische.title_pattern(spec.get("title"), spec.get("niche", "")) if spec.get("laenge") != "lang" else None,

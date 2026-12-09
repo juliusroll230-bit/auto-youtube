@@ -21,7 +21,9 @@ SPEED = 0.88      # Sprechtempo der Stimme (kleiner = schneller)
 TAIL = 0.35       # Stille nach dem letzten Satz: kurz, damit das Video sofort wieder von vorn läuft (Schleife)
 # Ton: Brummen weg, Stimme gleichmäßiger (Kompressor), Lautheit auf YouTube-Standard (-14 LUFS).
 # Seit 25.11.2026 angenehmer (Julius): etwas mehr Wärme (170 Hz), weniger schrille Höhen (3,2 kHz), weichere S-Laute (De-Esser).
-AUDIO_FILTER = ("highpass=f=75,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.4:g=-3,deesser=i=0.5:m=0.5:f=0.5,"
+# Seit 08.12.2026 (Julius mochte „Klang mit Wärme“ am besten): etwas mehr Tiefe (110 Hz), weniger scharfe Höhen (5,5 kHz).
+AUDIO_FILTER = ("highpass=f=75,equalizer=f=110:t=q:w=1:g=1.5,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.4:g=-3,"
+                "equalizer=f=5500:t=q:w=1.2:g=-1.5,deesser=i=0.5:m=0.5:f=0.5,"
                 "lowpass=f=12000,acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.5,"
                 "loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000,apad")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +48,10 @@ VOICES = {
     "sanft": (0.98, 1.08, 0.0),       # Thorsten-high, ruhiger und wärmer
     "ruhig": (1.0, 1.08, 0.0),        # Thorsten-emotional, Sprecher „neutral“: ruhiger, freundlicher Ton
     "english": (1.0, 0.95, 0.0),      # EN-Kanal: englische Piper-Stimme (en_GB), etwas flotter
+    # Kleine Gespräche (seit 04.12.2026): Sätze, die eine Figur selbst sagt ("sagt" im Segment), klar anders als die Erzählstimme
+    "held": (1.12, 0.93, 0.0),        # Held: Thorsten, deutlich heller und etwas flotter (Figur, nicht Erzähler)
+    "zweite": (1.03, 0.96, 0.0),      # zweite Figur: Kerstin
+    "zweite_tief": (0.91, 0.98, 0.0),  # zweite Figur, wenn schon Kerstin erzählt: Thorsten ruhig und tiefer
 }
 
 # Stimmen mit eigenem Piper-Modell (alle CC0): Ordner, Datei, Sprecher-Nummer im Modell.
@@ -55,6 +61,8 @@ VOICE_MODELS = {
     "erzaehlerin": ("vits-piper-de_DE-kerstin-low", "de_DE-kerstin-low.onnx", None),
     "aufgeregt": ("vits-piper-de_DE-thorsten_emotional-medium", "de_DE-thorsten_emotional-medium.onnx", 0),  # 0 = amused
     "ruhig": ("vits-piper-de_DE-thorsten_emotional-medium", "de_DE-thorsten_emotional-medium.onnx", 4),  # 4 = neutral
+    "zweite": ("vits-piper-de_DE-kerstin-low", "de_DE-kerstin-low.onnx", None),
+    "zweite_tief": ("vits-piper-de_DE-thorsten_emotional-medium", "de_DE-thorsten_emotional-medium.onnx", 4),
     # Englischer Kanal (seit 26.11.2026): dieselbe englische Stimme wie die Einschlaf-Geschichten von Quiet Corner
     "english": ("vits-piper-en_GB-northern_english_male-medium", "en_GB-northern_english_male-medium.onnx", None),
 }
@@ -78,8 +86,37 @@ def voice_model(voice):
     return _voice_models[voice]
 
 
+CLAUSE_PAUSE = 0.09   # Atempause an Komma, Doppelpunkt und Semikolon (Sekunden), seit 08.12.2026
+
+
 def speak_piper(tts, text, voice=None, length_scale=1.0):
-    """Ein Satz mit Piper, mit dem Modell der Stimme (falls eigenes), immer in der Abtastrate von tts."""
+    """Ein Satz mit Piper, an Kommas und Doppelpunkten mit kurzer Atempause (klingt weniger wie vorgelesen).
+    Kurze Teile (unter 3 Wörter) bleiben am Nachbarn, damit es nicht zerhackt klingt. Das Tempo bleibt gleich."""
+    parts = []
+    for piece in re.split(r"(?<=[,:;])\s+", text.strip()):
+        if parts and (len(piece.split()) < 3 or len(parts[-1].split()) < 3):
+            parts[-1] += " " + piece
+        else:
+            parts.append(piece)
+    if len(parts) < 2:
+        return _speak_piper_one(tts, text, voice, length_scale)
+    rate = tts.config.sample_rate
+    gap = np.zeros(int(CLAUSE_PAUSE * rate), np.float32)
+    out = []
+    for i, part in enumerate(parts):
+        x = _speak_piper_one(tts, part, voice, length_scale).astype(np.float32)
+        f = min(len(x) // 4, int(0.006 * rate))   # winziges Ein-/Ausblenden gegen Knacken an der Naht
+        if f:
+            x[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+            x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+        out.append(x)
+        if i < len(parts) - 1:
+            out.append(gap)
+    return np.concatenate(out)
+
+
+def _speak_piper_one(tts, text, voice=None, length_scale=1.0):
+    """Ein Satzteil mit Piper, mit dem Modell der Stimme (falls eigenes), immer in der Abtastrate von tts."""
     rate = tts.config.sample_rate
     model = voice_model(voice)
     if model:
@@ -94,6 +131,16 @@ def speak_piper(tts, text, voice=None, length_scale=1.0):
     ns, nw = VOICE_NOISE.get(voice, (None, None))
     cfg = SynthesisConfig(length_scale=length_scale, noise_scale=ns, noise_w_scale=nw)
     return np.concatenate([c.audio_float_array for c in tts.synthesize(text, syn_config=cfg)])
+
+
+def dialog_voice(who, narrator):
+    """Stimme für einen Satz: die Erzählstimme, oder eine eigene, wenn eine Figur ihn selbst sagt ("sagt": "held"/"zweite").
+    Die Figuren-Stimme ist immer eine andere als die des Erzählers (erzählt Kerstin, spricht die zweite Figur tief)."""
+    if who == "held":
+        return "held" if narrator != "held" else "zweite_tief"
+    if who == "zweite":
+        return "zweite_tief" if narrator in ("erzaehlerin", "zweite") else "zweite"
+    return narrator
 
 
 LIVELY = ("aufgeregt",)   # Stimmen mit Satzmelodie: Satzteile, Betonung auf Schlüsselwörtern (gegen "trocken")
@@ -138,7 +185,7 @@ def load_tts():
 
 
 def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=None, pause=PAUSE, effects=None,
-               layout=None, tempo=None, cta=None, badge=False, music=None):
+               layout=None, tempo=None, cta=None, badge=False, music=None, rewards=False):
     """Spricht alle Sätze ein, legt Musik und Effekte darunter und gibt Start/Ende jedes Satzes zurück.
 
     voice: Stimme aus VOICES (nur Cartoons), mood: Stimmung für die Musik (siehe audio.mix),
@@ -149,6 +196,7 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
     Satz-Zeiten (die Auflösung bleibt der vorletzte Satz), beginnt bei timings[-1][1] + pause und endet bei t - pause.
     badge: Abo-Knopf nur im Bild (ohne Satz), Klick und Glocke zur Zeit badge_time.
     music: Musik-Stil (learn.MUSIC_FOR_MOOD, Test seit 25.11.2026), None = wie bisher nach Stimmung.
+    rewards: Dopamin-Loop (seit 06.12.2026): kurzer steigender Ton auf jedem *Schlüsselwort* (der Aha-Zähler füllt sich).
     """
     import audio
 
@@ -158,28 +206,30 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
     import fishtts
     if cta:
         segments = list(segments) + [{"text": cta}]
-    if isinstance(tts, fishtts.Voice):  # Fish Audio ist eingerichtet
+    if isinstance(tts, fishtts.Voice):  # Fish Audio oder ElevenLabs ist eingerichtet
         try:
-            # Fish-Stimmen nicht verstellen, nur Tempo und Hall übernehmen
-            spoken = [fishtts.speak(seg["text"].replace("*", ""), tts.key, tts.pick(mood, voice), rate,
-                                    speed=SPEED / (speed * slower)) for seg in segments]
+            # Fremd-Stimmen nicht verstellen, nur Tempo und Hall übernehmen
+            spoken = [tts.say(seg["text"].replace("*", ""), mood, voice, rate,
+                              speed=SPEED / (speed * slower)) for seg in segments]
             if echo:
                 spoken = [voice_color(x, rate, voice, pitch=1.0) for x in spoken]
             tts.error = None
         except Exception as e:  # Schlüssel, Guthaben oder Netz: dann spricht Piper
             tts.error = str(e)
-            print("Fish Audio nicht erreichbar, nehme Piper:", e)
+            print(tts.name, "nicht erreichbar, nehme Piper:", e)
             spoken = None
     if spoken is None:
         spoken = []
         for seg in segments:
             # tiefer heißt beim Strecken auch länger, darum vorher entsprechend schneller sprechen
             text = seg["text"].replace("*", "")
-            if voice in LIVELY:
-                samples = speak_lively(tts, seg["text"], voice, length_scale=speed * slower * pitch)
+            v = dialog_voice(seg.get("sagt"), voice)   # sagt eine Figur den Satz selbst, spricht sie mit eigener Stimme
+            p, sl = (pitch, slower) if v == voice else VOICES[v][:2]
+            if v in LIVELY:
+                samples = speak_lively(tts, seg["text"], v, length_scale=speed * sl * p)
             else:
-                samples = speak_piper(tts, text, voice, length_scale=speed * slower * pitch)
-            spoken.append(voice_color(samples, rate, voice) if voice else samples)
+                samples = speak_piper(tts, text, v, length_scale=speed * sl * p)
+            spoken.append(voice_color(samples, rate, v) if v else samples)
 
     chunks, timings, t = [], [], 0.0
     for samples in spoken:
@@ -192,9 +242,15 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
         segments = segments[:-1]
     tail = np.zeros(int(TAIL * rate), dtype=np.float32)  # kurzer Ausklang
     voice_track = np.concatenate(chunks + [tail])
+    # Musik und Effekte in voller Bandbreite (seit 05.12.2026): die Stimme kommt mit 22 kHz, darüber fehlt sonst alles über 11 kHz
+    # (Becken, Whoosh, Glanz klingen dumpf). Stimme darum auf 44,1 kHz hochrechnen, Musik und Effekte entstehen gleich in 44,1 kHz.
+    if rate < HI_RATE:
+        voice_track = upsample(voice_track, rate, HI_RATE)
+        rate = HI_RATE
     track = audio.mix(voice_track, rate, [s for s, _ in timings[1:]], seed, pops=number_hits(segments, timings), mood=mood,
                       accent=accent_time(timings) if effects in ("stark", "voll") else None,
-                      keys=key_hits(segments, timings) if effects == "voll" else (), sticker=effects == "voll",
+                      keys=key_hits(segments, timings) if effects == "voll" else
+                      aha_hits(segments, timings) if rewards else (), sticker=effects == "voll",
                       beats=audio.tension_beats(accent_time(timings)) if layout == "spannung" else (),
                       snaps=fast_cuts(timings, t + TAIL) if tempo == "schnell" else (),
                       bell=cta_at if cta else badge_time(timings, t + TAIL) if badge else None,
@@ -206,6 +262,15 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
         f.setframerate(rate)
         f.writeframes(pcm.tobytes())
     return timings, t
+
+
+HI_RATE = 44100
+
+
+def upsample(x, rate, to):
+    """Hochrechnen ohne scipy: lineare Zwischenwerte (die Stimme hat ohnehin nichts über rate/2, es entsteht kein neues Rauschen)."""
+    n = int(round(len(x) * to / rate))
+    return np.interp(np.arange(n) * (rate / to), np.arange(len(x)), x).astype(np.float32)
 
 
 FAST_SHOT = 1.3   # Tempo "schnell": so lange (s) bleibt eine Einstellung ungefähr stehen
@@ -223,6 +288,28 @@ def fast_cuts(timings, total, every=FAST_SHOT):
         step = (end - s) / (n + 1)
         cuts += [round(s + step * k, 3) for k in range(1, n + 1)]
     return cuts
+
+
+# Schnitt-Rhythmus "steigernd" (seit 06.12.2026, Idee aus Editkin „rhythmic_crescendo“): die Abstände der Zwischenschnitte
+# schrumpfen bis zur Auflösung von RISE_SLOW auf RISE_FAST, davor RISE_PAUSE ohne Schnitt (Atempause), danach keiner mehr.
+RISE_SLOW, RISE_FAST, RISE_GROW, RISE_PAUSE = 3.0, 1.0, 1.3, 0.7
+
+
+def crescendo_cuts(timings, total, slow=RISE_SLOW, fast=RISE_FAST, grow=RISE_GROW, pause=RISE_PAUSE):
+    """Zwischenschnitte für den Rhythmus "steigernd": von der Auflösung rückwärts, erst kurze, dann immer längere Abstände.
+    Nie in den ersten 1,2 s (der Einstieg bleibt weit), nie knapp an einem Satzanfang (der bringt selbst einen Schnitt).
+    Ohne Auflösung (kurze Videos) gibt es keine."""
+    accent = accent_time(timings)
+    if accent is None or not timings:
+        return []
+    starts = [round(s, 3) for s, _ in timings]
+    cuts, t, gap = [], accent - pause, fast
+    while t > timings[0][0] + 1.2:
+        if all(abs(t - s) >= 0.45 for s in starts):
+            cuts.append(round(t, 3))
+        t -= gap
+        gap = min(slow, gap * grow)
+    return sorted(cuts)
 
 
 BADGE_SHOW = 2.6   # Abo-Knopf ohne Satz: so viele Sekunden vor Schluss erscheint er (während des letzten Satzes)
@@ -247,6 +334,12 @@ def key_hits(segments, timings, gap=0.9, limit=5):
                 if key and ws - s > 0.25 and (not hits or ws - hits[-1] >= gap):
                     hits.append(round(ws, 3))
     return hits[:limit]
+
+
+def aha_hits(segments, timings):
+    """Dopamin-Loop: 2 bis 4 *Schlüsselwörter* als kleine Belohnungen (Aha-Zähler + Ton), sonst keine."""
+    hits = key_hits(segments, timings, gap=1.2, limit=4)
+    return hits if len(hits) >= 2 else []
 
 
 def number_hits(segments, timings, gap=0.6):

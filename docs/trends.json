@@ -1,0 +1,557 @@
+{
+ "updated": "2026-12-03T21:09+00:00",
+ "woche": "2026-W49",
+ "aktiv_ab": "2026-12-06",
+ "kanaele": {
+  "pool": 14,
+  "gelesen": 14,
+  "neu_gefunden": 0,
+  "entfernt": 0,
+  "suche": false,
+  "ziel": 1000
+ },
+ "videos": 61,
+ "kanaele_mit_videos": 11,
+ "top_videos": [
+  {
+   "title": "How A Cat’s Tongue Cleans Its Fur 😮",
+   "channel": "Zack D. Films",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "per_day": 4834741,
+   "views": 5369647,
+   "short": true,
+   "muster": "Wie …? / So funktioniert …",
+   "url": "https://www.youtube.com/shorts/tXK6u5fXots"
+  },
+  {
+   "title": "How To Make A Cardboard Jerboa 🤔",
+   "channel": "Zack D. Films",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "per_day": 4256150,
+   "views": 5613739,
+   "short": true,
+   "muster": "Wie …? / So funktioniert …",
+   "url": "https://www.youtube.com/shorts/zmQ88EdHdQw"
+  },
+  {
+   "title": "Hansa: Wie das Darknet infiltriert wurde",
+   "channel": "Simplicissimus",
+   "lang": "de",
+   "nische": "Erklärvideo (DE)",
+   "per_day": 570992,
+   "views": 1227892,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=4Pb4fk6oWrE"
+  },
+  {
+   "title": "Fireworks Mistakes Parents Should Know 😱⚠️",
+   "channel": "Zeck Felms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "per_day": 319015,
+   "views": 1341826,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/xa4dJSxk2Ug"
+  },
+  {
+   "title": "Kannst du das lösen?",
+   "channel": "Schliingeel Facts",
+   "lang": "de",
+   "nische": "Fakten-Shorts (DE)",
+   "per_day": 282173,
+   "views": 356325,
+   "short": true,
+   "muster": "Mitmachen/Wahl",
+   "url": "https://www.youtube.com/shorts/LGYO4eBV25I"
+  },
+  {
+   "title": "Diese Frau überlebte alles",
+   "channel": "Schliingeel Facts",
+   "lang": "de",
+   "nische": "Fakten-Shorts (DE)",
+   "per_day": 271915,
+   "views": 329345,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/65IgcKeAdJA"
+  },
+  {
+   "title": "The Babysitter 🎀",
+   "channel": "Unlucky Guy",
+   "lang": "en",
+   "nische": "Blockwelt-Horror",
+   "per_day": 212350,
+   "views": 1371606,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/Pi-ihvGNFlA"
+  },
+  {
+   "title": "How to Deal With Seat Blockers 😈",
+   "channel": "NYKentertain",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "per_day": 113249,
+   "views": 150540,
+   "short": true,
+   "muster": "Wie …? / So funktioniert …",
+   "url": "https://www.youtube.com/shorts/oWpWN7K5QM0"
+  },
+  {
+   "title": "Basement Family 😱",
+   "channel": "Unlucky Guy",
+   "lang": "en",
+   "nische": "Blockwelt-Horror",
+   "per_day": 85306,
+   "views": 124948,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/IfhAHwdUPm0"
+  },
+  {
+   "title": "3 BLACK FRIDAY True Horror Stories ANIMATED",
+   "channel": "Horror Shorts Party",
+   "lang": "en",
+   "nische": "Horror",
+   "per_day": 67812,
+   "views": 406215,
+   "short": false,
+   "muster": "Zahl/Liste",
+   "url": "https://www.youtube.com/watch?v=PC4YAgt074c"
+  },
+  {
+   "title": "What If Earth Gradually Came to a Standstill?",
+   "channel": "What If",
+   "lang": "en",
+   "nische": "Was passiert, wenn …",
+   "per_day": 58957,
+   "views": 189517,
+   "short": true,
+   "muster": "Was wäre, wenn …?",
+   "url": "https://www.youtube.com/shorts/WOYNV4hu2Uk"
+  },
+  {
+   "title": "The Ultimate ATM Privacy Shield 🛡️",
+   "channel": "NYKentertain",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "per_day": 57045,
+   "views": 132869,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/7KkHlrnNP9Y"
+  },
+  {
+   "title": "What If Earth Collided With Mars?",
+   "channel": "What If",
+   "lang": "en",
+   "nische": "Was passiert, wenn …",
+   "per_day": 55622,
+   "views": 290062,
+   "short": true,
+   "muster": "Was wäre, wenn …?",
+   "url": "https://www.youtube.com/shorts/Wls_mDPcW9M"
+  },
+  {
+   "title": "Serial Killers Caught Because of One TINY Mistake",
+   "channel": "The Paint Explainer",
+   "lang": "en",
+   "nische": "Strichmännchen",
+   "per_day": 28199,
+   "views": 31917,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=4cjR90xjd3o"
+  },
+  {
+   "title": "Everytime the subtitles guy FREAKS OUT for no reason",
+   "channel": "Zeck Felms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "per_day": 19178,
+   "views": 61494,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=Pq6HQINWt-g"
+  },
+  {
+   "title": "Die Mordwaffe, die fast übersehen wurde",
+   "channel": "Doktor Whatson",
+   "lang": "de",
+   "nische": "Erklärvideo (DE)",
+   "per_day": 18696,
+   "views": 65557,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=oGZ7yhyioBc"
+  },
+  {
+   "title": "The Darkest Secrets Revealed When the Soviet Union Fell",
+   "channel": "The Paint Explainer",
+   "lang": "en",
+   "nische": "Strichmännchen",
+   "per_day": 16033,
+   "views": 97998,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=G_Nhqv2A-vk"
+  },
+  {
+   "title": "Italien droht eine Supervulkan-Katastrophe – Neapel ist in Gefahr",
+   "channel": "SONNENSEITE",
+   "lang": "de",
+   "nische": "Alltags-Erklärvideo (DE)",
+   "per_day": 3699,
+   "views": 6197,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=CNBcsCdN1io"
+  },
+  {
+   "title": "POPEYES CHICKEN FIGHT 🍗",
+   "channel": "Horror Shorts Party",
+   "lang": "en",
+   "nische": "Horror",
+   "per_day": 1665,
+   "views": 4976,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/yWKqvUwHmZQ"
+  },
+  {
+   "title": "Wissenschaftler entdecken antike Stadt, die von RIESEN erbaut wurde!",
+   "channel": "SONNENSEITE",
+   "lang": "de",
+   "nische": "Alltags-Erklärvideo (DE)",
+   "per_day": 1474,
+   "views": 3902,
+   "short": false,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/watch?v=EUD-tKRNbXk"
+  },
+  {
+   "title": "Werbung | Antizyklisch in günstigen Strom investieren",
+   "channel": "Doktor Whatson",
+   "lang": "de",
+   "nische": "Erklärvideo (DE)",
+   "per_day": 442,
+   "views": 2818,
+   "short": true,
+   "muster": "Aussage/Fakt",
+   "url": "https://www.youtube.com/shorts/GA4e3hLnpIA"
+  }
+ ],
+ "je_nische": {
+  "3D-Erklärvideo": [
+   {
+    "title": "How A Cat’s Tongue Cleans Its Fur 😮",
+    "channel": "Zack D. Films",
+    "lang": "en",
+    "nische": "3D-Erklärvideo",
+    "per_day": 4834741,
+    "views": 5369647,
+    "short": true,
+    "muster": "Wie …? / So funktioniert …",
+    "url": "https://www.youtube.com/shorts/tXK6u5fXots"
+   },
+   {
+    "title": "How To Make A Cardboard Jerboa 🤔",
+    "channel": "Zack D. Films",
+    "lang": "en",
+    "nische": "3D-Erklärvideo",
+    "per_day": 4256150,
+    "views": 5613739,
+    "short": true,
+    "muster": "Wie …? / So funktioniert …",
+    "url": "https://www.youtube.com/shorts/zmQ88EdHdQw"
+   },
+   {
+    "title": "Fireworks Mistakes Parents Should Know 😱⚠️",
+    "channel": "Zeck Felms",
+    "lang": "en",
+    "nische": "3D-Erklärvideo",
+    "per_day": 319015,
+    "views": 1341826,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/xa4dJSxk2Ug"
+   },
+   {
+    "title": "How to Deal With Seat Blockers 😈",
+    "channel": "NYKentertain",
+    "lang": "en",
+    "nische": "3D-Erklärvideo",
+    "per_day": 113249,
+    "views": 150540,
+    "short": true,
+    "muster": "Wie …? / So funktioniert …",
+    "url": "https://www.youtube.com/shorts/oWpWN7K5QM0"
+   },
+   {
+    "title": "The Ultimate ATM Privacy Shield 🛡️",
+    "channel": "NYKentertain",
+    "lang": "en",
+    "nische": "3D-Erklärvideo",
+    "per_day": 57045,
+    "views": 132869,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/7KkHlrnNP9Y"
+   }
+  ],
+  "Erklärvideo (DE)": [
+   {
+    "title": "Hansa: Wie das Darknet infiltriert wurde",
+    "channel": "Simplicissimus",
+    "lang": "de",
+    "nische": "Erklärvideo (DE)",
+    "per_day": 570992,
+    "views": 1227892,
+    "short": false,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/watch?v=4Pb4fk6oWrE"
+   },
+   {
+    "title": "Die Mordwaffe, die fast übersehen wurde",
+    "channel": "Doktor Whatson",
+    "lang": "de",
+    "nische": "Erklärvideo (DE)",
+    "per_day": 18696,
+    "views": 65557,
+    "short": false,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/watch?v=oGZ7yhyioBc"
+   },
+   {
+    "title": "Werbung | Antizyklisch in günstigen Strom investieren",
+    "channel": "Doktor Whatson",
+    "lang": "de",
+    "nische": "Erklärvideo (DE)",
+    "per_day": 442,
+    "views": 2818,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/GA4e3hLnpIA"
+   }
+  ],
+  "Fakten-Shorts (DE)": [
+   {
+    "title": "Kannst du das lösen?",
+    "channel": "Schliingeel Facts",
+    "lang": "de",
+    "nische": "Fakten-Shorts (DE)",
+    "per_day": 282173,
+    "views": 356325,
+    "short": true,
+    "muster": "Mitmachen/Wahl",
+    "url": "https://www.youtube.com/shorts/LGYO4eBV25I"
+   },
+   {
+    "title": "Diese Frau überlebte alles",
+    "channel": "Schliingeel Facts",
+    "lang": "de",
+    "nische": "Fakten-Shorts (DE)",
+    "per_day": 271915,
+    "views": 329345,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/65IgcKeAdJA"
+   }
+  ],
+  "Blockwelt-Horror": [
+   {
+    "title": "The Babysitter 🎀",
+    "channel": "Unlucky Guy",
+    "lang": "en",
+    "nische": "Blockwelt-Horror",
+    "per_day": 212350,
+    "views": 1371606,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/Pi-ihvGNFlA"
+   },
+   {
+    "title": "Basement Family 😱",
+    "channel": "Unlucky Guy",
+    "lang": "en",
+    "nische": "Blockwelt-Horror",
+    "per_day": 85306,
+    "views": 124948,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/IfhAHwdUPm0"
+   }
+  ],
+  "Horror": [
+   {
+    "title": "3 BLACK FRIDAY True Horror Stories ANIMATED",
+    "channel": "Horror Shorts Party",
+    "lang": "en",
+    "nische": "Horror",
+    "per_day": 67812,
+    "views": 406215,
+    "short": false,
+    "muster": "Zahl/Liste",
+    "url": "https://www.youtube.com/watch?v=PC4YAgt074c"
+   },
+   {
+    "title": "POPEYES CHICKEN FIGHT 🍗",
+    "channel": "Horror Shorts Party",
+    "lang": "en",
+    "nische": "Horror",
+    "per_day": 1665,
+    "views": 4976,
+    "short": true,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/shorts/yWKqvUwHmZQ"
+   }
+  ],
+  "Was passiert, wenn …": [
+   {
+    "title": "What If Earth Gradually Came to a Standstill?",
+    "channel": "What If",
+    "lang": "en",
+    "nische": "Was passiert, wenn …",
+    "per_day": 58957,
+    "views": 189517,
+    "short": true,
+    "muster": "Was wäre, wenn …?",
+    "url": "https://www.youtube.com/shorts/WOYNV4hu2Uk"
+   },
+   {
+    "title": "What If Earth Collided With Mars?",
+    "channel": "What If",
+    "lang": "en",
+    "nische": "Was passiert, wenn …",
+    "per_day": 55622,
+    "views": 290062,
+    "short": true,
+    "muster": "Was wäre, wenn …?",
+    "url": "https://www.youtube.com/shorts/Wls_mDPcW9M"
+   }
+  ],
+  "Strichmännchen": [
+   {
+    "title": "Serial Killers Caught Because of One TINY Mistake",
+    "channel": "The Paint Explainer",
+    "lang": "en",
+    "nische": "Strichmännchen",
+    "per_day": 28199,
+    "views": 31917,
+    "short": false,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/watch?v=4cjR90xjd3o"
+   },
+   {
+    "title": "The Darkest Secrets Revealed When the Soviet Union Fell",
+    "channel": "The Paint Explainer",
+    "lang": "en",
+    "nische": "Strichmännchen",
+    "per_day": 16033,
+    "views": 97998,
+    "short": false,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/watch?v=G_Nhqv2A-vk"
+   }
+  ],
+  "Alltags-Erklärvideo (DE)": [
+   {
+    "title": "Italien droht eine Supervulkan-Katastrophe – Neapel ist in Gefahr",
+    "channel": "SONNENSEITE",
+    "lang": "de",
+    "nische": "Alltags-Erklärvideo (DE)",
+    "per_day": 3699,
+    "views": 6197,
+    "short": false,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/watch?v=CNBcsCdN1io"
+   },
+   {
+    "title": "Wissenschaftler entdecken antike Stadt, die von RIESEN erbaut wurde!",
+    "channel": "SONNENSEITE",
+    "lang": "de",
+    "nische": "Alltags-Erklärvideo (DE)",
+    "per_day": 1474,
+    "views": 3902,
+    "short": false,
+    "muster": "Aussage/Fakt",
+    "url": "https://www.youtube.com/watch?v=EUD-tKRNbXk"
+   }
+  ]
+ },
+ "muster": [
+  {
+   "name": "Aussage/Fakt",
+   "n": 45,
+   "kanaele": 10,
+   "faktor": 0.62
+  }
+ ],
+ "woerter": [
+  {
+   "wort": "wurde",
+   "n": 3,
+   "kanaele": 3,
+   "faktor": 0.84,
+   "steigt": false,
+   "beispiel": "Hansa: Wie das Darknet infiltriert wurde"
+  }
+ ],
+ "steigend": [],
+ "memes": [],
+ "titelbau": {
+  "top": {
+   "n": 10,
+   "words": 6.1,
+   "question": 0,
+   "you": 0,
+   "emoji": 100,
+   "starts_q": 50
+  },
+  "alle": {
+   "n": 61,
+   "words": 6.3,
+   "question": 10,
+   "you": 7,
+   "emoji": 48,
+   "starts_q": 20
+  }
+ },
+ "vergleich": {
+  "shorts": 62651,
+  "lang": 2476,
+  "de": 1995,
+  "en": 55622
+ },
+ "hinweise": [
+  "„Aussage/Fakt“ läuft diese Woche schwach (0.6×), seltener nehmen.",
+  "Top-Videos enden öfter mit Emoji (100 % gegen 48 %)."
+ ],
+ "verlauf": [
+  {
+   "woche": "2026-W49",
+   "videos": 61,
+   "woerter": {
+    "wurde": 3,
+    "world": 3,
+    "parents": 2,
+    "überlebte": 2,
+    "earth": 2,
+    "dinge": 2,
+    "leben": 2,
+    "part": 2,
+    "antike": 2,
+    "viel": 2
+   },
+   "phrasen": {
+    "this world": 3,
+    "dinge die": 2
+   }
+  }
+ ],
+ "regel": "Nur Art und Muster lernen (Titelbau, Art der Frage, Themenfeld). Keine Themen, Titel, Texte, Bilder oder Videos 1:1 übernehmen, keine fremden Videos clippen, keine Marken oder Figuren."
+}

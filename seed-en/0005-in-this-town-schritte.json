@@ -1,0 +1,288 @@
+{
+  "slug": "en-in-this-town-schritte",
+  "quelle": "witz-block-stadt-schritte",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#ffd45c"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, you only get 1000 steps a day 👣",
+  "description": "In this town, everyone only gets a thousand steps a day. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "steps",
+    "grandma",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "What would you spend your 1000 steps on?",
+  "thumb_text": [
+    "GRANDMA | 12 steps left",
+    "Hops don't count"
+  ],
+  "segments": [
+    {
+      "text": "In this town, everyone only gets a thousand steps a day.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "👣",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Use them up, and you freeze. Until midnight.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "steht",
+        "objekt": "🕛"
+      }
+    },
+    {
+      "text": "The mailman delivers on a skateboard.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "🛹"
+      }
+    },
+    {
+      "text": "And the mayor gets *carried*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "cool",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Me? I hop everywhere. Both feet.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🦘"
+      }
+    },
+    {
+      "text": "Hops don't count as steps. Grandma taught me that.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "The neighbors shake their heads. Grandma *claps*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "denken",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Until one afternoon, Grandma got stuck in the park. Three kilometers away.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪑",
+        "text": "3 km"
+      }
+    },
+    {
+      "text": "I only have twelve steps left!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "And a *storm* was rolling in.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⛈️",
+        "text": "Storm"
+      }
+    },
+    {
+      "text": "We grabbed the wagon. A wheel snapped off.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🛞"
+      }
+    },
+    {
+      "text": "Dad wanted to carry her. He had only *forty* steps.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "figur": {
+          "farbe": "navy"
+        },
+        "gefuehl": "traurig",
+        "aktion": "haende",
+        "objekt": "👣"
+      }
+    },
+    {
+      "text": "The rain started. Ten minutes until the storm.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "10 min",
+        "wetter": "regen"
+      }
+    },
+    {
+      "text": "That's when I realized: Grandma taught me to hop.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I took her hand. We hopped.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "Past the bakery. Over the bridge. All the way.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "At our door, Grandma stopped. Twelve steps left.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🏠",
+        "text": "12 left"
+      }
+    },
+    {
+      "text": "Let's save those for tomorrow.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Now even the mayor hops to *work*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🦘"
+      }
+    },
+    {
+      "text": "In this town, only hops count now.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

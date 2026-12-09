@@ -1,0 +1,117 @@
+{
+  "slug": "natur-block-oktopus-drei-herzen",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Drei Herzen im Oktopus 🐙",
+  "description": "Erklärt in der Blockwelt: Warum ein Oktopus drei Herzen hat und warum sein Blut blau ist.\n\n#wissen #natur #tiere #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "natur",
+    "tiere",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Oktopus | blaues Blut",
+    "Kupfer im Körper"
+  ],
+  "segments": [
+    {
+      "text": "Ein Oktopus hat *drei* Herzen, du nur eines.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐙"
+      }
+    },
+    {
+      "text": "Zwei davon pumpen Blut an die Kiemen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🫁",
+        "text": "Zwei für die Kiemen"
+      }
+    },
+    {
+      "text": "Das dritte versorgt den ganzen restlichen Körper.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "❤️",
+        "text": "Eins für den Körper"
+      }
+    },
+    {
+      "text": "Doch beim Schwimmen steht das dritte Herz still.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Kriechen ist leichter, Schwimmen strengt mehr an.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "🪸",
+          "text": "Kriechen: leicht"
+        },
+        "rechts": {
+          "objekt": "🌊",
+          "text": "Schwimmen: Stress"
+        }
+      }
+    },
+    {
+      "text": "Sein Blut ist *blau*, weil es Kupfer statt Eisen nutzt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "text": "Kupfer macht es blau"
+      }
+    },
+    {
+      "text": "Darum kriecht er lieber, als dass er schwimmt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Das Meer hat also noch mehr Überraschungen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌊",
+        "text": "Mehr Überraschungen"
+      }
+    }
+  ],
+  "frage": "Welches Tier würdest du gern mal sehen?"
+}

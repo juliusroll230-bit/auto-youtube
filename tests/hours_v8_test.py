@@ -16,7 +16,7 @@ store.init()
 cfg = store.config()
 assert cfg["post_hours"] == store.DEFAULT_CONFIG["post_hours"], cfg["post_hours"]   # seit 25.11. (hours_v10): 15 Shorts am Tag
 assert cfg["post_hours_weekend"] == store.DEFAULT_CONFIG["post_hours_weekend"]
-assert len(cfg["post_hours"]) == 8 and cfg["block_per_day"] == 8   # seit 28.11. (hours_v12: Test nur 3D) (hours_v11): 8 Shorts am Tag
+assert len(cfg["post_hours"]) == 5 and cfg["block_per_day"] == 5 and cfg["max_shorts_day"] == 5   # seit 04.12. (hours_v13): 5 Shorts am Tag, alle 3D
 # Danach bleiben eigene Zeiten wieder stehen
 store.save_config(post_hours=[9, 12])
 store.init()

@@ -106,7 +106,7 @@ print("Clipi-Warteschlange ok")
 
 # Tagestopf: Clipi lässt dem Hauptkanal seine Plätze frei
 import datetime as _dt
-cfg_t = {"post_hours": [7, 9, 11, 13, 14, 15, 17, 18, 19, 21]}
+cfg_t = {"post_hours": [7, 9, 11, 13, 14, 15, 17, 18, 19, 21], "firma_on": True, "firma_hour": 20}   # Firmen-Spiel an: + 1 Platz
 now_t = store.now()
 st_t = {"uploads": [{"channel": "clips", "posted_at": now_t.isoformat(timespec="seconds")} for _ in range(50)]}
 assert store.clipi_room(cfg_t, st_t, now_t) == 100 - 12 - 50
@@ -124,7 +124,7 @@ store.write("config.json", {"post_hours": [7, 9, 11, 13, 14, 15, 17, 18, 19, 21]
 store.init()
 assert store.config()["post_hours"] == store.DEFAULT_CONFIG["post_hours"]
 assert store.config()["post_hours_weekend"] == store.DEFAULT_CONFIG["post_hours_weekend"]
-store.write("config.json", {"post_hours": [9, 12], "hours_v2": True, "hours_v4": True, "hours_v8": True, "hours_v9": True, "hours_v10": True})
+store.write("config.json", {"post_hours": [9, 12], "hours_v2": True, "hours_v4": True, "hours_v8": True, "hours_v9": True, "hours_v10": True, "hours_v11": True, "hours_v12": True, "hours_v13": True})
 store.init()
 assert store.config()["post_hours"] == [9, 12]
 assert store.config()["post_hours_weekend"] == [9, 12]  # eigene Zeiten gelten auch am Wochenende
@@ -149,7 +149,8 @@ store.write("config.json", {"post_hours": [12, 15, 16, 17, 18], "post_hours_week
 store.init()
 assert store.config()["post_hours"] == store.DEFAULT_CONFIG["post_hours"] and store.config()["post_hours_weekend"] == store.DEFAULT_CONFIG["post_hours_weekend"]
 store.write("config.json", {"post_hours": [9, 12], "post_hours_weekend": [10], "hours_v2": True, "hours_v4": True,
-                            "hours_v5": True, "hours_v6": True, "hours_v7": True, "hours_v8": True, "hours_v9": True, "hours_v10": True})
+                            "hours_v5": True, "hours_v6": True, "hours_v7": True, "hours_v8": True, "hours_v9": True, "hours_v10": True,
+                            "hours_v11": True, "hours_v12": True, "hours_v13": True})
 store.init()
 assert store.config()["post_hours"] == [9, 12] and store.config()["post_hours_weekend"] == [10]  # eigene bleiben
 # 19.11. (hours_v8) , 23.11. (hours_v9) und 25.11. (hours_v10): alte Zeiten werden einmal auf die 15 Standardzeiten umgestellt

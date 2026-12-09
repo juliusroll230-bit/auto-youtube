@@ -1,0 +1,106 @@
+{
+  "slug": "erklaert-block-lippen-winter-rissig",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum werden deine Lippen im Winter rissig? 👄",
+  "description": "Erklärt in der Blockwelt: Warum deine Lippen im Winter schneller austrocknen als der Rest deiner Haut.\n\n#wissen #körper #winter #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "winter",
+    "erklärt",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "thumb_text": [
+    "Lippen | Winter",
+    "Ohne Schutzfilm"
+  ],
+  "segments": [
+    {
+      "text": "Warum platzen deine *Lippen* im Winter auf?",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "👄"
+      }
+    },
+    {
+      "text": "Lippenhaut ist viel dünner als die Haut am Arm.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🔬",
+        "text": "Dünne Haut"
+      }
+    },
+    {
+      "text": "Doch außerdem hat sie fast keine Talgdrüsen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "schule",
+        "objekt": "💧",
+        "text": "Kaum Fettfilm"
+      }
+    },
+    {
+      "text": "Kalte, trockene Luft zieht die Feuchtigkeit raus.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "haende"
+        }
+      }
+    },
+    {
+      "text": "Lecken fühlt sich gut an, trocknet aber aus.",
+      "szene": {
+        "typ": "vergleich",
+        "links": {
+          "objekt": "👅",
+          "text": "Lecken: kurz nass"
+        },
+        "rechts": {
+          "objekt": "🏜️",
+          "text": "Danach trockener"
+        }
+      }
+    },
+    {
+      "text": "Darum hilft ein *Fettstift* mehr als dein Speichel.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Probier es im Winter einfach mal aus.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🧴",
+        "text": "Fettstift gegen Risse"
+      }
+    }
+  ],
+  "frage": "Hast du immer einen Lippenpflegestift dabei?"
+}

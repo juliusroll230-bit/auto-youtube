@@ -18,7 +18,9 @@ function grade(c) {
 const TOTAL_FRAMES = Math.round(DUR * FPS);
 const grains = [];
 for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.width = g.height = 256; const gc = g.getContext('2d'); const id = gc.createImageData(256, 256); const R = rng(k + 11); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 120; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); }
-const WORDS = PLAN.words;
+// Sätze, die eine Figur selbst sagt (PLAN.rede, seit 04.12.2026), stehen in der Sprechblase der 3D-Blockwelt statt im Untertitel
+const REDE = new Set(window.B3 ? PLAN.rede || [] : []);
+const WORDS = PLAN.words.filter(w => !REDE.has(w.line));
 // Test Tempo "schnell" (seit 21.11.2026, nach Julius' Vorbild-Reels): Schnitt alle ca. 1,3 s (PLAN.cuts, gleiche Zeiten wie die Snaps im Ton),
 // jede Einstellung anders gerahmt (nah, halbnah, schräg), Stoß-Zoom auf jedem Schnitt, Wort-für-Wort-Untertitel, Fortschrittsbalken.
 const FAST = PLAN.tempo === 'schnell' && !WIDE;
@@ -36,28 +38,52 @@ function fastCam(t) {
   const d = t - last, kick = last > 0 && d < .5 ? .09 * Math.exp(-d * 11) : 0;   // Stoß-Zoom direkt nach dem Schnitt
   return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: last > 0 && d < .07 ? .22 * (1 - d / .07) : 0 };
 }
+// Schnitt-Rhythmus "steigernd" (seit 06.12.2026, Idee aus Editkin): bis zur Auflösung kommen die Einstellungen immer
+// schneller (PLAN.rcuts) und immer näher dran (Stufenleiter), kurz davor eine ruhige Atempause, auf der Auflösung zurück
+// auf weit (man sieht alles) und ab da ruhig. Kleiner Stoß auf jedem Schnitt, kein Blitz, kein Ton (der Ton bleibt wie er ist).
+const RISE = PLAN.rhythmus === 'steigernd' && !FAST && !WIDE && (PLAN.rcuts || []).length > 0;
+const RCUTS = RISE ? PLAN.rcuts : [];
+const RISE_END = PLAN.aufloesung || DUR;
+const RISE_X = [-60, 45, -30, 70, -45, 30];
+function riseCam(t) {
+  if (t >= RISE_END) return { z: 1, x: 0, y: .47, r: 0, flash: 0 };
+  const sc = PLAN.scenes.filter(s => t >= s.start).pop(); const si = sc ? PLAN.scenes.indexOf(sc) : 0;
+  let j = -1, last = sc ? sc.start : 0;
+  RCUTS.forEach((c, k) => { if (c <= t && (!sc || c > sc.start)) { j = k; last = c; } });
+  const prog = clamp(last / RISE_END);
+  let f = j < 0 ? { z: 1 + .1 * prog, x: 0, y: .46, r: 0 }
+    : { z: 1.08 + .34 * prog, x: RISE_X[(j + si) % RISE_X.length] * (.5 + prog), y: .45 - .06 * prog, r: ((j + si) % 2 ? .015 : -.015) * prog };
+  if (sc && (TEXTY.has(sc.typ) || sc.text || sc.rede)) f = { z: j < 0 ? 1 : 1.05, x: 0, y: .47, r: 0 };   // Schrift und Sprechblasen nie abschneiden
+  const mx = (f.z - 1) * W * .45; f.x = Math.max(-mx, Math.min(mx, f.x));   // nie über den Bildrand hinaus schieben
+  const d = t - last, kick = j >= 0 && d < .45 ? .05 * Math.exp(-d * 11) : 0;
+  return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: 0 };
+}
 let CAM = { z: 1, x: 0, y: .47, r: 0, flash: 0 };
+// Film-Look (seit 05.12.2026): ein Wort je Untertitel, groß, Schlüsselwörter gelb (wie im Vorbild-Reel, nur der Stil)
+const FILMCAP = !!PLAN.kino && PLAN.kino !== 'normal' && PLAN.welt === 'block' && !WIDE;   // alle Test-Stile außer "normal": Ein-Wort-Untertitel
 const CHUNKS = (() => {
   const ch = []; let cur = null;
   WORDS.forEach((w, i) => {
     const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= (FAST ? 1 + (w.w.length <= 3 || cur.text.length <= 3 ? 1 : 0) : 2) || (cur.text + ' ' + w.w).length > 13 || /[.,?!:;]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
+    const glue = cur && prev && prev.line === w.line && ((/\d$/.test(prev.w) && /^(zu|von|:)$/i.test(w.w)) || (/^(zu|von|:)$/i.test(prev.w) && /^\d/.test(w.w)));   // „1 zu 20“ bleibt zusammen
+    const brk = !glue && (!cur || cur.words.length >= (FAST || FILMCAP ? 1 + (w.w.length <= 3 || cur.text.length <= 3 ? 1 : 0) : 2) || (cur.text + ' ' + w.w).length > 13 || /[.,?!:;]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line));
     if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
   return ch;
 })();
-const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').replace(/\s+/g, ' ').trim();
+// Apostroph bleibt (englisch „I'm“, „that's“), allein stehendes englisches „i“ wird groß
+const capText = s => s.toLowerCase().replace(/[’`]/g, "'").replace(/[-–—]/g, ' ').replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/(^|\s)'+|'+(?=\s|$)/g, '$1').replace(/\s+/g, ' ').trim().replace(/(^|\s)i(?=$|\s|')/g, '$1I');
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, WIDE ? H - 130 : FAST ? 1400 : 1345); ctx.scale(sc, sc);   // Shorts: über YouTubes Textbereich (unten 450 px), max. 800 breit, rechts frei für die Knöpfe
-  const key = FAST && c.words.some(w => w.k);   // Schlüsselwort gelb wie in den schnellen Reels
+  const key = (FAST || FILMCAP) && c.words.some(w => w.k);   // Schlüsselwort gelb wie in den schnellen Reels
   if (FAST) ctx.rotate(Math.sin(c.s * 13) * .05 * (1 - k));
-  const str = capText(c.text); const FS = WIDE ? 66 : FAST ? 112 : 78, MW = WIDE ? 1500 : 800; ctx.font = `700 ${FS}px Poppins`; const wd = ctx.measureText(str).width; const fs = wd > MW ? FS * MW / wd : FS;
+  const str = capText(c.text); const FS = WIDE ? 66 : FAST ? 112 : FILMCAP ? 100 : 78, MW = WIDE ? 1500 : 800; ctx.font = `700 ${FS}px Poppins`; const wd = ctx.measureText(str).width; const fs = wd > MW ? FS * MW / wd : FS;
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
   const col = key ? '#ffd23a' : '#fff';
-  text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', FAST ? 18 : 14, 'Poppins', 700);
+  text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', FAST || FILMCAP ? 18 : 14, 'Poppins', 700);
   ctx.shadowColor = 'transparent'; text(ctx, FAST ? str.toUpperCase() : str, 0, 0, fs, col, '#111', 0, 'Poppins', 700);
   ctx.restore();
 }
@@ -97,7 +123,7 @@ let ZOOM = 1;   // Stoß auf der Auflösung (PLAN.punch), sonst 1
 function blit(src, dx, blur) {
   const n = blur > 2 ? 7 : 1;
   out.save(); out.setTransform(ZOOM, 0, 0, ZOOM, W / 2 * (1 - ZOOM), H * .47 * (1 - ZOOM));
-  if (FAST) { out.translate(W / 2, H * .47); out.rotate(CAM.r); out.scale(CAM.z, CAM.z); out.translate(-(W / 2 + CAM.x), -H * CAM.y); }
+  if (FAST || RISE) { out.translate(W / 2, H * .47); out.rotate(CAM.r); out.scale(CAM.z, CAM.z); out.translate(-(W / 2 + CAM.x), -H * CAM.y); }
   for (let k = 0; k < n; k++) { const off = n > 1 ? (k / (n - 1) - .5) * blur : 0; out.globalAlpha = 1 / (k + 1); const x = dx + off; out.drawImage(src, x, 0); if (x > 0) out.drawImage(src, x - W, 0); if (x < 0) out.drawImage(src, x + W, 0); }
   out.restore();
 }
@@ -137,6 +163,7 @@ function trPhase(t, i) {   // -1..0 kurz vor dem Schnitt (raus), 0..1 kurz danac
 }
 function trZoom(ph) {   // Zoom durchs Bild: raus ins Bild hinein, rein aus der Nähe zurück
   if (!ph) return 1;
+  if (ph.k === 'durch') return ph.p < 0 ? 1 + 1.6 * easeIn(1 + ph.p) : 1 + .9 * (1 - easeOut(ph.p));   // Push-through: tief hinein, neue Szene zieht sich auf
   if (ph.k === 'zoom') return ph.p < 0 ? 1 + .7 * easeIn(1 + ph.p) : 1 + .35 * (1 - easeOut(ph.p));
   if (ph.k === 'blitz') return ph.p >= 0 ? 1 + .1 * Math.exp(-ph.p * 4) : 1;
   return 1;
@@ -144,7 +171,12 @@ function trZoom(ph) {   // Zoom durchs Bild: raus ins Bild hinein, rein aus der 
 function trOverlay(ph) {
   if (!ph) return;
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over';
-  if (ph.k === 'zoom') {   // Zoom mit kurzem Aufhellen genau auf dem Schnitt
+  if (ph.k === 'durch') {   // Push-through: dunkler Tunnel-Rand, der auf dem Schnitt am stärksten ist
+    const a = ph.p < 0 ? easeIn(1 + ph.p) : 1 - easeOut(ph.p);
+    const g = out.createRadialGradient(W / 2, H * .45, 120, W / 2, H * .45, Math.hypot(W, H) * .6);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)');
+    out.globalAlpha = a; out.fillStyle = g; out.fillRect(0, 0, W, H);
+  } else if (ph.k === 'zoom') {   // Zoom mit kurzem Aufhellen genau auf dem Schnitt
     const a = ph.p < 0 ? .5 * easeIn(1 + ph.p) : .5 * (1 - easeOut(ph.p));
     out.globalAlpha = a; out.fillStyle = '#fff'; out.fillRect(0, 0, W, H);
   } else if (ph.k === 'blitz') {
@@ -208,6 +240,43 @@ function holdUI(t) {
   }
   out.restore();
 }
+// Dopamin-Loop (seit 06.12.2026, Julius: „so süchtig machend wie es geht“, gelernt gegen "aus"): ehrliche kleine Belohnungen.
+// Aha-Zähler oben rechts: je *Schlüsselwort* füllt sich ein Punkt (Ton kommt aus make_short.aha_hits, gleiche Zeiten).
+// Loop-Naht: bei Loop-Shorts zoomen die letzten 0,3 s ins Bild und die ersten 0,3 s kommen aus demselben Zoom, so fällt der Neustart kaum auf.
+const DOPA = PLAN.dopamin === 'an' && !WIDE;
+const AHA = DOPA ? (PLAN.aha || []) : [];
+const SEAM = DOPA && PLAN.loop;
+const SEAM_OUT = .32, SEAM_IN = .3;
+function seamZoom(t) {
+  if (!SEAM) return 1;
+  if (t > DUR - SEAM_OUT) return 1 + .22 * easeIn(clamp((t - (DUR - SEAM_OUT)) / SEAM_OUT));
+  if (t < SEAM_IN) return 1 + .22 * (1 - easeOut(clamp(t / SEAM_IN)));
+  return 1;
+}
+function seamFlash(t) {
+  if (!SEAM) return 0;
+  if (t > DUR - SEAM_OUT) return .28 * easeIn(clamp((t - (DUR - SEAM_OUT)) / SEAM_OUT));
+  if (t < SEAM_IN) return .28 * (1 - easeOut(clamp(t / SEAM_IN)));
+  return 0;
+}
+function ahaUI(t) {
+  if (!AHA.length) return;
+  const n = AHA.length, r = 21, gap = 58, cy = 50, x0 = W - 64 - (n - 1) * gap;
+  const fade = SEAM ? 1 - clamp((t - (DUR - SEAM_OUT)) / .2) : 1;   // vor der Loop-Naht ausblenden, am Anfang sind alle leer
+  if (fade <= 0 || t < .4) return;
+  out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = fade * clamp((t - .4) / .25);
+  rrect(out, x0 - 44, cy - 32, (n - 1) * gap + 88, 64, 32); out.fillStyle = 'rgba(12,10,18,.55)'; out.fill();
+  AHA.forEach((h, k) => {
+    const x = x0 + k * gap, d = t - h, on = d >= 0;
+    const pop = on ? 1 + .45 * Math.exp(-d * 7) * (1 - Math.exp(-d * 50)) : 1;
+    out.lineWidth = 4; out.strokeStyle = on ? '#ffd23a' : 'rgba(255,255,255,.45)';
+    out.fillStyle = on ? '#ffd23a' : 'rgba(255,255,255,.08)';
+    circle(out, x, cy, r * pop); out.fill(); out.stroke();
+    if (on) text(out, '✓', x, cy + 2, 28 * pop, '#111', '#111', 0, 'Poppins', 700);
+    if (on && d < .5) { out.save(); out.globalAlpha *= 1 - d / .5; out.lineWidth = 3; out.strokeStyle = '#fff6c2'; circle(out, x, cy, r + 40 * d / .5 * 1.4); out.stroke(); out.restore(); }
+  });
+  out.restore();
+}
 function renderFrame(f) {
   const t = Math.min(f / FPS, DUR - 1e-3);
   let i = SHOTS.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = SHOTS.length - 1;
@@ -225,8 +294,9 @@ function renderFrame(f) {
     for (const h of PLAN.hits || []) { const d = t - h; if (d >= 0 && d < .5) ZOOM *= 1 + .05 * Math.exp(-d * 9) * (1 - Math.exp(-d * 60)); }
   }
   if (FAST) CAM = fastCam(t);
+  else if (RISE) CAM = riseCam(t);
   const ph = trPhase(t, i);
-  ZOOM *= trZoom(ph);
+  ZOOM *= trZoom(ph) * seamZoom(t);
   blit(buf, dx, blur);
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
   const VK = WIDE ? .75 : 1; const g = out.createRadialGradient(W / 2, H * .47, (DARK ? 380 : 500) * VK, W / 2, H / 2, 1250 * VK * (WIDE ? 1.15 : 1)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, DARK ? 'rgba(4,2,14,.62)' : 'rgba(10,5,20,.2)'); out.fillStyle = g; out.fillRect(0, 0, W, H);
@@ -238,7 +308,8 @@ function renderFrame(f) {
   if (PLAN.sticker && pt >= .12 && pt < 1.9) {   // Reaktions-Sticker (selbst gezeichnet, Emoji-Schrift): springt rein, wackelt, blendet aus
     const q = pt - .12, k = backOut(clamp(q / .25)), fade = 1 - clamp((q - 1.4) / .35);
     out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
-    emoji(out, PLAN.sticker, W * .8, H * .27, 300 * k, Math.sin(q * 9) * .14 * Math.exp(-q * 1.5), fade);
+    const vs = s.typ === 'vergleich';   // beim Vergleich nicht über das rechte Bild, sondern mittig darüber
+    emoji(out, PLAN.sticker, vs ? W * .5 : W * .8, vs ? H * .2 : H * .27, 300 * k, Math.sin(q * 9) * .14 * Math.exp(-q * 1.5), fade);
     out.restore();
   }
   trOverlay(ph);
@@ -250,7 +321,10 @@ function renderFrame(f) {
     out.fillStyle = '#ffd23a'; out.fillRect(0, 0, W * clamp(t / DUR), 14);
     out.restore();
   }
+  const sf = seamFlash(t);
+  if (sf > 0) { out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = sf; out.fillStyle = '#fff'; out.fillRect(0, 0, W, H); out.restore(); }
   holdUI(t);
+  ahaUI(t);
   aboBadge(t);
   drawCaption(out, t);
 }

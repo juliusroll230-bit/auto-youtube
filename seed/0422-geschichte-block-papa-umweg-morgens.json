@@ -1,0 +1,123 @@
+{
+  "slug": "geschichte-block-papa-umweg-morgens",
+  "stil": "cartoon",
+  "welt": "block",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Papa jeden Morgen den Umweg fährt 🚗",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa fährt jeden Morgen einen Umweg zur Arbeit, und ich wollte wissen warum.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "thumb_text": [
+    "Umweg | wofür",
+    "Zweimal hupen"
+  ],
+  "segments": [
+    {
+      "text": "*Zehn* Minuten länger fährt Papa jeden Morgen zur Arbeit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🚗"
+      }
+    },
+    {
+      "text": "Es gäbe eine kürzere Straße, die er nie nimmt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🗺️",
+        "text": "Die kürzere Straße"
+      }
+    },
+    {
+      "text": "Ich frage, doch er zuckt nur und dreht das Radio an.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch eines Morgens darf ich mit ins Auto steigen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🚘"
+      }
+    },
+    {
+      "text": "Vor einem alten Haus hupt er zweimal kurz.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📯",
+        "text": "Zweimal hupen"
+      }
+    },
+    {
+      "text": "Oben geht ein Fenster auf, und jemand winkt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🪟",
+        "text": "Jemand winkt"
+      }
+    },
+    {
+      "text": "Es ist Herr Brandt, der nicht mehr gut laufen kann.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "text": "Herr Brandt winkt"
+      }
+    },
+    {
+      "text": "Papa hupt, damit er *weiß*, dass jemand an ihn denkt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Seitdem winke ich mit, jeden Morgen um acht.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "👋",
+        "text": "Wir winken mit"
+      }
+    }
+  ],
+  "frage": "Wem würdest du jeden Morgen zuwinken?",
+  "nachbau": "geschichte-zwei-brote"
+}

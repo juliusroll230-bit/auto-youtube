@@ -33,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import abgabe
 import agents
+import mia
 import push
 import videocheck
 import vorschlaege
@@ -150,8 +151,11 @@ def tts():
 
 
 def video_voice():
-    """Stimme für die Videos: Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme."""
+    """Stimme für die Videos: ElevenLabs oder Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme."""
     cfg = store.config()
+    if cfg.get("eleven_key") and cfg.get("eleven_voice"):
+        import elevenlabs
+        return elevenlabs.Voice(tts(), cfg["eleven_key"], cfg["eleven_voice"], "", cfg.get("eleven_voice_warm", ""))
     if cfg.get("fish_key") and cfg.get("fish_voice"):
         import fishtts
         return fishtts.Voice(tts(), cfg["fish_key"], cfg["fish_voice"], cfg.get("fish_voice_dark", ""),
@@ -168,7 +172,7 @@ def post_next(slot, manual=False, long=False, firma=False):
     Liegt schon ein fertig gerenderter Short im Vorrat, wird nur der hochgeladen (dauert wenige Minuten).
     """
     if not long and not firma and not manual:
-        cap = int(store.config().get("max_shorts_day") or 0)   # Schutz: ab dem ca. 11. Upload am Tag sieht niemand das Video mehr
+        cap = store.shorts_cap(store.config())   # Schutz: ab dem ca. 11. Upload am Tag sieht niemand das Video mehr
         if cap and store.shorts_today() >= cap:
             store.log("warn", f"Sendeplatz ausgelassen: heute sind schon {cap} Shorts online, weitere würden kaum Aufrufe bekommen.")
             if slot:
@@ -245,10 +249,13 @@ def render_short(spec):
                     look["stimme"] = cartoon.FAST_VOICE   # schnell geschnitten, aber klar gesprochen (Julius, 21.11.2026)
                 # Vorbild-Taktiken (Test seit 25.11.2026): Musik-Stil, Übergang, Dranbleiben (Frage oben / Balken), gelernt
                 ex = store.next_extras(spec)
-                for k in ("musik", "uebergang", "halten"):
-                    look[k] = spec.get(k) or ex[k]
+                for k in ("musik", "uebergang", "halten", "rhythmus", "kino", "dopamin"):
+                    look[k] = spec.get(k) or ex.get(k)
+                if spec.get("welt") != "block":
+                    look["kino"] = None        # Kino-Look gibt es nur in der 3D-Blockwelt
                 if look["tempo"] == "schnell":
                     look["uebergang"] = None   # schnell hat eigene harte Schnitte, der Übergang zählt dort nicht
+                    look["rhythmus"] = None    # ... und eigene Zwischenschnitte, der Rhythmus zählt dort nicht
             if learn.abo_ok(spec):  # Test Abo-Aufruf am Ende (gesprochen / nur eingeblendet / ohne)
                 mode, line = store.next_abo(spec)
                 if spec.get("abo") in learn.ABO_MODES:   # zum Ausprobieren fest im Skript
@@ -401,11 +408,11 @@ def prerender():
     ag = agents.settings(cfg)
     if not cfg["refresh_token"] or not ag["publisher"]["on"] or status["busy"]:
         return
-    if store.due_long(ag["publisher"].get("long_per_week", 0)) or store.due_firma(store.firma_hour(cfg)):
+    if store.due_long(store.long_per_week(cfg, ag["publisher"])) or store.due_firma(store.firma_hour(cfg)):
         return
     if en.wants_render(cfg):   # englischer Kanal hat keinen fertigen Short: der kommt zuerst dran
         return
-    if len(store.ready_items()) >= store.READY_MAX:
+    if store.ready_full():
         return
     if relax_waiting.is_set() or not work_lock.acquire(blocking=False):
         return
@@ -760,6 +767,17 @@ def push_worker():
         except Exception:  # noqa: BLE001
             traceback.print_exc()
         time.sleep(60)
+
+
+def mia_worker():
+    """Eigener Faden: jede Minute Mia-PC und Twitch prüfen (Sendezeit mitzählen, Push wenn Mia ausfällt)."""
+    while True:
+        try:
+            if mia.settings()["host"] or mia.settings()["twitch"]:
+                mia.refresh()
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        time.sleep(mia.EVERY)
 
 
 def clipi_worker():
@@ -2107,7 +2125,7 @@ def scheduler():
                 slot = store.due_slot() if ag["publisher"]["on"] else None
                 if slot and post_abgabe(slot):
                     pass  # Platz ab Nr. X ging an Clipi (Content-Rewards-Clip)
-                elif slot and ganze.cut_due() and post_ganze_cut(slot):
+                elif slot and store.long_on(cfg) and ganze.cut_due() and post_ganze_cut(slot):
                     pass  # Ausschnitt aus der ganzen Geschichte (1 pro Tag)
                 elif slot and store.ready_items():
                     post_ready(slot)  # fertiger Short aus dem Vorrat: nur hochladen, auch wenn gerade etwas rendert
@@ -2117,10 +2135,11 @@ def scheduler():
                 fslot = store.due_firma(store.firma_hour(cfg)) if ag["publisher"]["on"] else None
                 if fslot and not status["busy"] and not work_lock.locked():
                     background(post_next, fslot, False, False, True)  # Firmen-Spiel: zusätzlich zu den normalen
-                lslot = store.due_long(ag["publisher"].get("long_per_week", 0)) if ag["publisher"]["on"] else None
-                if ag["publisher"]["on"] and zusammenschnitt.due():
+                lslot = store.due_long(store.long_per_week(cfg, ag["publisher"])) if ag["publisher"]["on"] else None
+                long_ok = ag["publisher"]["on"] and store.long_on(cfg)   # seit 05.12. pausiert (Schalter lang_on)
+                if long_ok and zusammenschnitt.due():
                     background(run_wochenschnitt)  # Sonntag: Zusammenschnitt der besten Shorts statt des langen Videos
-                if ag["publisher"]["on"] and ganze.due():
+                if long_ok and ganze.due():
                     background(run_ganze)  # Samstag: die ganze Geschichte statt des normalen langen Videos
                 if lslot and ganze.active():
                     lslot = None   # gehört heute der ganzen Geschichte (klappt sie nicht, kommt das normale lange Video)
@@ -2261,7 +2280,8 @@ class Handler(BaseHTTPRequestHandler):
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
-                                                   "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary()},
+                                                   "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary(),
+                                                   "mia": store._safe(mia.summary, {})},
                                                   working=tasks_now(), repo=bool(SCRIPTS_REPO)))
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
@@ -2383,7 +2403,20 @@ class Handler(BaseHTTPRequestHandler):
         text = "Hallo! So klingt die Stimme deiner Shorts mit diesem Sprechtempo."
         conf = store.config()
         which = q.get("fish", [""])[0]
-        if which and conf.get("fish_key"):  # Hörprobe der Fish-Audio-Stimme (normal oder dunkel)
+        eleven = q.get("eleven", [""])[0]
+        if eleven and conf.get("eleven_key"):  # Hörprobe der ElevenLabs-Stimme (normal oder warm)
+            import elevenlabs
+            vid = (conf.get("eleven_voice_warm") if eleven == "warm" else "") or conf.get("eleven_voice")
+            if not vid:
+                return self.send(400, {"error": "Bitte zuerst eine Stimme eintragen."})
+            try:
+                with working("sprecher", task="Spricht eine Hörprobe mit ElevenLabs"):
+                    audio = elevenlabs.speak("Vor hundertfünfzig Jahren hämmert ein Golfer absichtlich Dellen in seinen "
+                                             "neuen Ball. Siehst du, genau deshalb fliegt er weiter.", conf["eleven_key"],
+                                             vid, voice.config.sample_rate)
+            except Exception as e:
+                return self.send(502, {"error": str(e)})
+        elif which and conf.get("fish_key"):  # Hörprobe der Fish-Audio-Stimme (normal oder dunkel)
             import fishtts
             vid = {"dark": conf.get("fish_voice_dark"), "warm": conf.get("fish_voice_warm")}.get(which) or conf.get("fish_voice")
             if not vid:
@@ -2561,6 +2594,16 @@ class Handler(BaseHTTPRequestHandler):
                 changes["stock_key"] = data["stock_key"].strip()  # leer = Clips ausschalten
             if isinstance(data.get("fish_key"), str):
                 changes["fish_key"] = data["fish_key"].strip()  # leer = eingebaute Stimme
+            if isinstance(data.get("eleven_key"), str):
+                changes["eleven_key"] = data["eleven_key"].strip()  # leer = ElevenLabs aus
+            for k in ("eleven_voice", "eleven_voice_warm"):
+                if isinstance(data.get(k), str):
+                    import elevenlabs
+                    vid = elevenlabs.voice_id(data[k])
+                    if data[k].strip() and not vid:
+                        return self.send(400, {"error": "Das ist keine ElevenLabs-Stimme. Bitte die Voice ID "
+                                                        "(„Copy voice ID“ in der Voice Library) einfügen."})
+                    changes[k] = vid
             for k in ("fish_voice", "fish_voice_dark", "fish_voice_warm"):
                 if isinstance(data.get(k), str):
                     import fishtts
@@ -2590,6 +2633,10 @@ class Handler(BaseHTTPRequestHandler):
                 changes["privacy"] = data["privacy"]
             if isinstance(data.get("firma_on"), bool):
                 changes["firma_on"] = data["firma_on"]  # Firmen-Spiel an/aus (Daten und Code bleiben)
+            if isinstance(data.get("lang_on"), bool):
+                changes["lang_on"] = data["lang_on"]  # lange Videos des Hauptkanals an/aus (seit 05.12. aus)
+            if isinstance(data.get("horror_on"), bool):
+                changes["horror_on"] = data["horror_on"]  # Horror-Skripte senden oder liegen lassen (seit 03.12. aus)
             store.save_config(**changes)
             return self.send(200, {"ok": True})
         if p == "/api/connect":
@@ -2632,6 +2679,15 @@ class Handler(BaseHTTPRequestHandler):
             status["connect_en"] = {"status": "idle"}
             store.log("warn", "Englischer Kanal getrennt.")
             return self.send(200, {"ok": True})
+        if p == "/api/mia/settings":
+            try:
+                ms = mia.save(data.get("host"), data.get("twitch"))
+            except ValueError as e:
+                return self.send(400, {"error": str(e)})
+            background(mia.refresh)
+            return self.send(200, {"ok": True, **ms})
+        if p == "/api/mia/check":
+            return self.send(200, mia.refresh())
         if p == "/api/en/settings":
             store.save_config(en_on=bool(data.get("on")))
             return self.send(200, {"ok": True})
@@ -3228,6 +3284,7 @@ def main():
     threading.Thread(target=push_worker, daemon=True).start()
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
+    threading.Thread(target=mia_worker, daemon=True).start()
     threading.Thread(target=ready_worker, daemon=True).start()
     background(warm_thumbs)
     print(f"Shorts-Zentrale läuft auf Port {PORT}", flush=True)

@@ -1,0 +1,255 @@
+{
+  "slug": "witz-block-stadt-treppe",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#43c59e"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt geht man Treppen nur rückwärts 🪜",
+  "description": "In dieser Stadt darf man Treppen nur rückwärts gehen. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "treppe",
+    "opa"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie viele Stufen schaffst du rückwärts?",
+  "thumb_text": [
+    "Treppen | rückwärts",
+    "Opa gewinnt"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt darf man Treppen nur rückwärts gehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🪜",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Vorwärts gehen macht die Stufen *traurig*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪜",
+        "text": "Traurige Stufen"
+      }
+    },
+    {
+      "text": "Der Bürgermeister übt jeden Morgen vor dem Spiegel.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "cool",
+        "aktion": "steht",
+        "objekt": "🪞"
+      }
+    },
+    {
+      "text": "Ich bin die Schnellste. Rückwärts, zwei Stufen auf einmal.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🏃"
+      }
+    },
+    {
+      "text": "Ich? Ich zähle dabei laut mit.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Opa schafft nur sieben Stufen. Dann braucht er Pause.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "traurig",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Bis die Aufzüge der Stadt ausfallen. Alle.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🛗",
+        "text": "Außer Betrieb"
+      }
+    },
+    {
+      "text": "Opa wohnt im zwölften Stock. Heute ist sein Geburtstag.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "12. Stock"
+      }
+    },
+    {
+      "text": "Ich zähle: Zehn Stufen. Zwanzig. Hundert.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🔢"
+      }
+    },
+    {
+      "text": "Meine Beine zittern. Noch *vierzig* Stufen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪜",
+        "text": "40 Stufen"
+      }
+    },
+    {
+      "text": "Gib auf. Du schaffst es nicht rückwärts.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Da wurde mir klar: Opa wohnt oben. Wir gehen *hoch*, wie er.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich kehre um. Und gehe die Stufen rückwärts hinauf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "🪜"
+      }
+    },
+    {
+      "text": "Rückwärts hoch ist das gleiche wie vorwärts runter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧠",
+        "text": "Rückwärts hoch"
+      }
+    },
+    {
+      "text": "Ich komme oben an. Mit einem Kuchen in der Hand.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "Der ganze Hausflur singt für ihn. Rückwärts.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Jetzt gehen alle Gäste rückwärts die Treppe hinauf.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "In dieser Stadt ist Rückwärtsgehen jetzt ein Sport.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

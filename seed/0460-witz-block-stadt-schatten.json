@@ -1,0 +1,249 @@
+{
+  "slug": "witz-block-stadt-schatten",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#8f7cf0"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wird dein Schatten nachts zum Haustier 🐕",
+  "description": "In dieser Stadt wird dein Schatten nachts zum Haustier. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "schatten",
+    "haustier"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie würde dein Schatten heißen?",
+  "thumb_text": [
+    "Toni | frisst Bananen",
+    "Meiner ist ein Elefant"
+  ],
+  "segments": [
+    {
+      "text": "In dieser Stadt wird dein Schatten nachts zum Haustier.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐕",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Er wedelt, er bellt, er schläft am Fußende.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐕",
+        "text": "Wuff"
+      }
+    },
+    {
+      "text": "Bei Tanten-Walter wird er ein *Dackel*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌭"
+      }
+    },
+    {
+      "text": "Bei mir wird er ein Elefant. Größer als das Haus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🐘"
+      }
+    },
+    {
+      "text": "Ich? Ich nenne ihn Toni und gebe ihm jeden Abend Bananen.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die Nachbarn halten Abstand. Toni schnuppert *freundlich*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Bis der Strom ausfällt. Die ganze Stadt wird dunkel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌑",
+        "text": "Stromausfall"
+      }
+    },
+    {
+      "text": "Ohne Licht gibt es keine Schatten. Alle Haustiere verschwinden.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "traurig",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Wo ist mein Dackel?",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "traurig",
+        "aktion": "haende"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Toni ist weg. Auch bei mir.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "objekt": "🍌"
+      }
+    },
+    {
+      "text": "Eine Stunde dunkel. Zwei. *Drei*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🕓",
+        "text": "3 Std"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Schatten brauchen Licht. Nur ein bisschen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ich hole meine Taschenlampe. Und rufe jeden Nachbarn.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "Alle leuchten gleichzeitig an die Hauswand.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "Toni erscheint zuerst. Dann der Dackel. Dann alle.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐘",
+        "text": "Toni!"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Tanten-Walter drückt seinen Dackel an sich.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Jetzt hat jeder bei Stromausfall eine Taschenlampe.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "In dieser Stadt füttern wir jetzt auch unsere Schatten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ]
+}

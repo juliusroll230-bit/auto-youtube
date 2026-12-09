@@ -1380,6 +1380,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#ruhe" data-tab="ruhe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 20c3-4 6-7 10-10"/></svg><span>Quiet Corner</span></a>
       <a href="#en" data-tab="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
+      <a href="#mia" data-tab="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
     </div>
     <div class="ng" data-g="geld"><div class="ng-h">Geld</div>
       <a href="#kampagnen" data-tab="kampagnen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Kampagnen</span></a>
@@ -1684,24 +1685,24 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
             <span class="muted" id="cqDropS">oder tippen und gleich mehrere auswählen</span>
           </label>
           <div class="cq-mode" role="radiogroup" aria-label="Was soll mit den Videos passieren?">
-            <label><input type="radio" name="cqMode" value="kurz" checked><span><b>Kurz und viral schneiden</b><span class="muted">Der Clipper sucht die stärksten Stellen und macht daraus Clips mit ca. 20 Sekunden, Hook oben, Untertiteln und YouTube-sicherer Musik. Aus 5 Minuten werden etwa 10 Clips.</span></span></label>
-            <label><input type="radio" name="cqMode" value="musik"><span><b>Ganz posten, mit Musik darunter</b><span class="muted">Bild bleibt wie es ist. Clipi legt YouTube-sichere Musik leise unter die Sprache und lernt, welcher Stil am besten läuft.</span></span></label>
+            <label><input type="radio" name="cqMode" value="kurz" checked><span><b>Kurz und viral schneiden</b><span class="muted">Der Clipper sucht die stärksten Stellen und macht daraus Clips mit ca. 20 Sekunden, Hook oben, Untertiteln und deiner Musik. Aus 5 Minuten werden etwa 10 Clips.</span></span></label>
+            <label><input type="radio" name="cqMode" value="musik"><span><b>Ganz posten, mit Musik darunter</b><span class="muted">Bild bleibt wie es ist. Clipi legt deine Musik (Feld „Deine Musik für Clipi“ unten) leise unter die Sprache.</span></span></label>
             <label><input type="radio" name="cqMode" value="ganz"><span><b>Ganz posten, wie es ist</b><span class="muted">Für Videos, die schon fertig sind. Nichts wird verändert.</span></span></label>
           </div>
           <label class="check"><input type="checkbox" id="cqRights"><span><b>Ich darf diese Videos posten.</b> <span class="muted">Eigene Videos oder mit Erlaubnis. Fremde Videos ohne Erlaubnis bringen Strikes und können den Kanal kosten.</span></span></label>
           <div class="field cq-per"><label for="cqPer">Videos pro Tag auf Clipi: <b id="cqPerV">10</b></label><input type="range" id="cqPer" min="1" max="100" step="1" value="10"><span class="label" id="cqTimes"></span></div>
           <div class="row"><button class="btn primary" type="submit" id="cqGo" disabled>Videos auswählen</button><span class="msg" id="cqMsg"></span></div>
           <div class="cq-list" id="cqList"></div>
-          <div class="cq-learn"><b>Was Clipi lernt</b><span class="label">Clipi testet bei geschnittenen Clips verschiedene Hooks, Längen, Untertitel und Musik-Stile (Phonk, Beat, Lo-Fi, Spannung, ohne). Alle Musik ist selbst erzeugt oder lizenziert, also ohne Copyright-Sperren. Nach ein paar Tagen nimmt er 3 von 4 Mal das, was die meisten Aufrufe bringt, und testet weiter.</span><div id="cqLearn"></div></div>
-          <details class="cq-q" id="muBox"><summary id="muSum">Deine Musik für Clipi</summary>
-            <p class="label">Lade Musik hoch, die Clipi unter die Clips legen soll: eine Musik-Datei oder ein Video, in dem die Musik läuft (Clipi nimmt nur den Ton). Deine Tracks kommen 3 von 4 Mal dran. <b>Nur Musik mit Erlaubnis:</b> YouTube Audio Library (in YouTube Studio links „Audio-Mediathek“), CC0, CC BY oder selbst gemacht. Charts-Songs ohne Lizenz bringen Copyright-Ansprüche, dann bekommst du kein Geld oder das Video wird gesperrt.</p>
-            <div class="field"><label for="muFile">Datei</label><input type="file" id="muFile" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov"></div>
+          <div class="cq-learn"><b>Was Clipi lernt</b><span class="label">Clipi testet bei geschnittenen Clips verschiedene Hooks, Längen, Untertitel und welchen deiner Musik-Tracks. Nach ein paar Tagen nimmt er 3 von 4 Mal das, was die meisten Aufrufe bringt, und testet weiter.</span><div id="cqLearn"></div></div>
+          <div class="cq-learn" id="muBox"><b id="muSum">Deine Musik für Clipi</b>
+            <p class="label">Lade hier Videos oder Musik-Dateien hoch. Clipi nimmt davon nur die Musik und legt sie leise unter die Clips (das Bild aus diesen Videos wird nicht gepostet). Clipi wechselt zwischen deinen Tracks und lernt, welcher die meisten Aufrufe bringt. Ohne hochgeladene Musik laufen die Clips ohne Musik. <b>Nur Musik mit Erlaubnis:</b> YouTube Audio Library (in YouTube Studio links „Audio-Mediathek“), CC0, CC BY oder selbst gemacht. Charts-Songs ohne Lizenz bringen Copyright-Ansprüche, dann bekommst du kein Geld oder das Video wird gesperrt.</p>
+            <div class="field"><label for="muFile">Video oder Musik-Datei</label><input type="file" id="muFile" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a"></div>
             <div class="field"><label for="muTitle">Name des Tracks</label><input type="text" id="muTitle" maxlength="80" placeholder="z. B. Night Drive"></div>
             <div class="field"><label for="muLic">Woher ist die Musik?</label><select id="muLic"><option value="youtube">YouTube Audio Library (ohne Namensnennung)</option><option value="youtube-by">YouTube Audio Library (mit Namensnennung)</option><option value="cc0">CC0 / gemeinfrei</option><option value="ccby">CC BY (Namensnennung)</option><option value="eigen">Selbst gemacht</option></select></div>
             <div class="field"><label for="muSrc">Quelle (Link oder „YouTube Audio Library“)</label><input type="text" id="muSrc" maxlength="300" placeholder="YouTube Audio Library"></div>
             <div class="row"><button class="btn" type="button" id="muGo">Musik hochladen</button><span class="msg" id="muMsg"></span></div>
             <div class="cq-list" id="muList"></div>
-          </details>
+          </div>
           <details class="cq-q" id="cqQ"><summary id="cqQSum">Warteschlange ansehen</summary><div class="cq-list" id="cqQueue"></div></details>
           <p class="label">Warum nicht unbegrenzt? YouTube erlaubt pro Kanal nur eine bestimmte Zahl Uploads am Tag. Wird es zu viel, stuft YouTube den Kanal als Spam ein und zeigt die Videos kaum noch. 10 bis 15 am Tag ist ein guter Wert. Der Regler geht bis 100, aber so viel lässt YouTube einem neuen Kanal meist nicht zu. Sagt YouTube „Limit erreicht“, wartet Clipi einfach bis zum nächsten Morgen. Clips aus Content-Rewards-Kampagnen postet Clipi nie von selbst.</p>
         </form>
@@ -2165,6 +2166,34 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       </div>
     </section>
 
+    <section class="view" id="v-mia" hidden>
+      <div class="head">
+        <div>
+          <h1>Mia auf Twitch</h1>
+        </div>
+      </div>
+      <div class="mia-hero" id="miaHero"></div>
+      <div class="mg-k" id="miaK"></div>
+      <div class="grid g-11">
+        <div class="card" id="miaChecks">
+          <div class="card-h"><div><h2>Läuft alles?</h2><div class="sub" id="miaChecksSub">Wird jede Minute geprüft</div></div></div>
+          <div class="card-b" id="miaCheckList"></div>
+        </div>
+        <div class="card" id="miaShowCard">
+          <div class="card-h"><div><h2>Gerade in der Show</h2><div class="sub" id="miaShowSub"></div></div></div>
+          <div class="card-b" id="miaShow"></div>
+        </div>
+      </div>
+      <div class="card" id="miaAff">
+        <div class="card-h"><div><h2>Weg zu Twitch-Affiliate</h2><div class="sub">Ab hier kann Twitch Werbung schalten und du verdienst mit. Gezählt werden die letzten 30 Tage.</div></div></div>
+        <div class="card-b" id="miaAffList"></div>
+      </div>
+      <div class="card" id="miaSetup">
+        <div class="card-h"><div><h2>Einrichten</h2><div class="sub">Die Adresse zeigt dir der Mia-PC am Ende der Installation an.</div></div></div>
+        <div class="card-b" id="miaSetupBox"></div>
+      </div>
+    </section>
+
     <section class="view" id="v-kanal" hidden>
       <h1 class="sr-only">Kanal</h1>
       <div class="card show" id="showroom">
@@ -2379,6 +2408,20 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                   <option value="1">An</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="langOn">Lange Videos auf dem Hauptkanal (19 Uhr, Zusammenschnitt, ganze Geschichte; seit 5.12. pausiert)</label>
+                <select id="langOn">
+                  <option value="0">Pausiert</option>
+                  <option value="1">An</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="horrorOn">Horror-Shorts (seit 3.12. pausiert, Skripte bleiben liegen)</label>
+                <select id="horrorOn">
+                  <option value="0">Pausiert</option>
+                  <option value="1">An</option>
+                </select>
+              </div>
               <div class="row"><button class="btn primary" type="submit" id="planSave">Speichern</button><span class="msg" id="planMsg"></span></div>
             </form>
           </div>
@@ -2395,6 +2438,22 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
               </ol>
               <div class="field"><label for="pxKey">Schlüssel</label><input id="pxKey" type="password" autocomplete="off" spellcheck="false" placeholder="Schlüssel einfügen"></div>
               <div class="row"><button class="btn primary" type="submit">Speichern</button><span class="msg" id="pxMsg"></span></div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-h"><div><h2>Stimme von ElevenLabs</h2><div class="sub">Sehr echte Sprecher-Stimme, geht vor Fish Audio</div></div><span class="pill" id="elStatus"></span></div>
+            <form class="card-b form" id="elForm">
+              <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), spricht automatisch wieder die eingebaute Stimme.</p>
+              <ol class="steps">
+                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen (Rechte: Text to Speech) und kopieren.</div></li>
+                <li><div>In der <a href="https://elevenlabs.io/app/voice-library" target="_blank" rel="noopener">Voice Library</a> eine Stimme aussuchen, zu „My Voices“ hinzufügen und mit „Copy voice ID“ die ID kopieren.</div></li>
+                <li><div>Optional eine zweite, warme Stimme für Geschichten. Leer lassen, dann gilt die erste.</div></li>
+              </ol>
+              <div class="field"><label for="elKey">API-Schlüssel</label><input id="elKey" type="password" autocomplete="off" spellcheck="false" placeholder="Schlüssel einfügen (leer lassen = bleibt wie er ist)"></div>
+              <div class="field"><label for="elVoice">Stimme</label><input id="elVoice" autocomplete="off" spellcheck="false" placeholder="Voice ID"></div>
+              <div class="field"><label for="elWarm">Stimme für Geschichten</label><input id="elWarm" autocomplete="off" spellcheck="false" placeholder="optional, warm und freundlich"></div>
+              <div class="row"><button class="btn primary" type="submit">Speichern</button><button class="btn" type="button" id="elTest">Probe hören</button><button class="btn" type="button" id="elOff">Ausschalten</button><span class="msg" id="elMsg"></span></div>
+              <div id="elAudio"></div>
             </form>
           </div>
           <div class="card">
@@ -6049,9 +6108,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   function renderMusik(m) {
     var own = ((m && m.tracks) || []).filter(function (t) { return t.key === "bibliothek"; });
-    $("muSum").textContent = "Deine Musik für Clipi (" + own.length + ")";
+    $("muSum").textContent = "Deine Musik für Clipi (" + own.length + (own.length === 1 ? " Track)" : " Tracks)");
     var box = clear($("muList"));
-    if (!own.length) box.appendChild(h("span", { cls: "label", text: "Noch keine eigene Musik. Bis dahin nimmt Clipi selbst gemachte Stile (Phonk, Beat, Lo-Fi, Spannung)." }));
+    if (!own.length) box.appendChild(h("span", { cls: "label", text: "Noch keine Musik hochgeladen. Bis dahin laufen die Clips ohne Musik." }));
     own.forEach(function (t) {
       var del = h("button", { type: "button", text: "Raus", "aria-label": t.name + " löschen" });
       del.addEventListener("click", function () {
@@ -6183,6 +6242,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     cqCheck();
     pill($("credStatus"), d.has_client ? "ok" : "warn", d.has_client ? "Gespeichert" : "Fehlt");
     pill($("pxStatus"), d.has_stock ? "ok" : "warn", d.has_stock ? "Aktiv" : "Aus");
+    var el = d.eleven || {}; var elOn = el.has_key && el.voice;
+    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : (el.has_key ? "Stimme fehlt" : "Aus"));
+    if (document.activeElement !== $("elVoice")) $("elVoice").value = el.voice || "";
+    if (document.activeElement !== $("elWarm")) $("elWarm").value = el.voice_warm || "";
     var fi = d.fish || {}; var fishOn = fi.has_key && fi.voice;
     pill($("fishStatus"), fishOn ? "ok" : "warn", fishOn ? "Aktiv" : (fi.has_key ? "Stimme fehlt" : "Aus"));
     if (document.activeElement !== $("fishVoice")) $("fishVoice").value = fi.voice || "";
@@ -6258,6 +6321,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     $("privacy").value = d.privacy || "public";
     if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
+    if ($("horrorOn")) $("horrorOn").value = d.horror_on ? "1" : "0";
+    if ($("langOn")) $("langOn").value = d.lang_on ? "1" : "0";
   }
 
   function render() {
@@ -6279,6 +6344,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     renderSocialView(d);
     if (pg === "ruhe") renderQuiet(d);
     if (pg === "en") renderEn(d);
+    if (pg === "mia") renderMia(d);
     if (pg === "hauptkanal") { if (NAV.sub === "videos") renderVideos(d); else { renderPlan(d, sch); renderAbgabe(d); renderWochenschnitt(d); renderGanze(d); } }
     renderChannel(d);
     renderHours(d);
@@ -6617,6 +6683,63 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     into.appendChild(h("div", { cls: "acts" }, [go]));
   }
+  // Mia (seit 08.12.2026): KI-VTuberin auf Julius' eigenem PC, Status kommt aus mia.py (Mia-PC /status + DecAPI)
+  function renderMia(d) {
+    if (!$("miaHero")) return;
+    var M = d.mia || {}, nfm = function (x) { return x == null ? "–" : nf.format(x); };
+    var hero = clear($("miaHero"));
+    hero.className = "mia-hero " + (M.ampel || "off");
+    hero.appendChild(h("span", { cls: "big", "aria-hidden": "true" }));
+    var titel = { ok: M.live ? "Mia ist live" : "Alles bereit", warn: "Fast alles läuft", err: "Mia hat ein Problem", off: M.configured ? "Mia schläft" : "Noch nicht eingerichtet" }[M.ampel || "off"];
+    hero.appendChild(h("div", { style: "min-width:0" }, [h("h2", { text: titel }), h("p", { text: M.satz || "" })]));
+    var acts = [];
+    if (M.twitch) acts.push(h("a", { cls: "btn sm primary", href: "https://www.twitch.tv/" + M.twitch, target: "_blank", rel: "noopener", text: "Stream ansehen" }));
+    if (M.configured) acts.push(actBtn("Jetzt prüfen", "sm", function () { return api("api/mia/check", {}).then(soon); }));
+    hero.appendChild(h("div", { cls: "acts" }, acts));
+
+    var k = clear($("miaK"));
+    var z = M.sendezeit || [16, 22];
+    [[M.live ? nfm(M.zuschauer) : "–", M.live ? "Zuschauer jetzt" : "Zuschauer (offline)"], [nfm(M.follower), "Follower"],
+     [M.spiel || "–", "Spiel gerade"], [z[0] + " bis " + z[1] + " Uhr", M.in_sendezeit ? "Sendezeit (jetzt)" : "Sendezeit"]
+    ].forEach(function (x) { k.appendChild(h("div", null, [h("b", { text: String(x[0]) }), h("span", { text: x[1] })])); });
+
+    var cl = clear($("miaCheckList"));
+    if (!(M.checks || []).length) cl.appendChild(h("p", { cls: "sub", text: "Trag unten die Adresse vom Mia-PC und deinen Twitch-Namen ein, dann prüft die Zentrale alles von selbst." }));
+    (M.checks || []).forEach(function (c) {
+      cl.appendChild(h("div", { cls: "mia-row" }, [h("i", { cls: "d" + (c.ok ? " ok" : c.soft ? " soft" : "") }), h("b", { text: c.name }), h("span", { text: c.info || (c.ok ? "ok" : "") })]));
+    });
+    if (M.geprueft) $("miaChecksSub").textContent = "Zuletzt geprüft " + fTime.format(new Date(M.geprueft)) + " Uhr, jede Minute neu";
+
+    var sh = clear($("miaShow"));
+    $("miaShowSub").textContent = M.spiel ? M.spiel + (M.naechstes_in ? " · nächstes Spiel in " + Math.ceil(M.naechstes_in / 60) + " Min" : "") : "Die Show läuft gerade nicht";
+    if ((M.top || []).length) {
+      M.top.slice(0, 5).forEach(function (t, i) {
+        sh.appendChild(h("div", { cls: "mia-row" }, [h("b", { text: (i + 1) + ". " + (t.name || t[0] || "") }), h("span", { text: nf.format(t.punkte != null ? t.punkte : (t[1] || 0)) + " Punkte" })]));
+      });
+    } else sh.appendChild(h("p", { cls: "sub", text: "Noch keine Bestenliste. Sobald der Chat mitspielt, stehen hier die Besten." }));
+
+    var al = clear($("miaAffList")), box = h("div", { cls: "mia-aff" });
+    var names = { follower: ["Follower", ""], tage: ["Sendetage", ""], stunden: ["Stunden live", " h"], zuschauer: ["Ø Zuschauer", ""] };
+    (M.affiliate || []).forEach(function (a) {
+      var n = names[a.key] || [a.key, ""], frac = Math.max(0, Math.min(1, a.ziel ? a.ist / a.ziel : 0));
+      box.appendChild(h("div", null, [h("small", { text: n[0] + (a.ok ? " ✓" : "") }), h("b", { text: nf.format(a.ist) + n[1] + " / " + a.ziel + n[1] }),
+        h("div", { cls: "mia-bar" }, [h("i", { cls: a.ok ? "ok" : "", style: "transform:scaleX(" + frac + ")" })])]));
+    });
+    al.appendChild(box);
+
+    var sb = clear($("miaSetupBox"));
+    var hi = h("input", { cls: "tin", name: "host", autocomplete: "off", placeholder: "z. B. 192.168.178.50", value: M.host ? M.host.replace(/:12400$/, "") : "" });
+    var ti = h("input", { cls: "tin", name: "twitch", autocomplete: "off", placeholder: "dein Twitch-Name", value: M.twitch || "" });
+    var f = h("form", { cls: "mia-form" }, [h("label", null, ["Adresse vom Mia-PC", hi]), h("label", null, ["Twitch-Name", ti]), h("button", { cls: "btn sm primary", type: "submit", text: "Speichern" })]);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      api("api/mia/settings", { host: hi.value, twitch: ti.value }).then(function () { toast("Gespeichert. Ich prüfe gleich, ob Mia antwortet."); soon(); }, function (er) { toast(er.message); });
+    });
+    f.querySelectorAll("input,button").forEach(function (e) { e.disabled = !S.live; });
+    sb.appendChild(f);
+    $("miaSetup").classList.toggle("mia-done", !!(M.host && M.twitch));
+  }
+
   function renderEn(d) {
     if (!$("enK")) return;
     var E = d.en || {}, ch = E.channel || {}, ups = E.uploads || [];
@@ -6866,6 +6989,25 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     api("api/settings", { stock_key: v })
       .then(function () { $("pxKey").value = ""; flash("pxMsg", "ok", v ? "Gespeichert. Die nächsten Videos testen Clips." : "Clips ausgeschaltet"); load(); }, function (err) { flash("pxMsg", "err", err.message); });
   });
+  $("elForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var body = { eleven_voice: $("elVoice").value, eleven_voice_warm: $("elWarm").value };
+    if ($("elKey").value.trim()) body.eleven_key = $("elKey").value.trim();
+    api("api/settings", body)
+      .then(function () { $("elKey").value = ""; flash("elMsg", "ok", "Gespeichert. Mit „Probe hören“ testen."); load(); }, function (err) { flash("elMsg", "err", err.message); });
+  });
+  $("elOff").addEventListener("click", function () {
+    api("api/settings", { eleven_key: "" }).then(function () { flash("elMsg", "ok", "Ausgeschaltet."); load(); }, function (err) { flash("elMsg", "err", err.message); });
+  });
+  $("elTest").addEventListener("click", function () {
+    flash("elMsg", "ok", "Spricht …");
+    fetch("api/voice-sample.wav?eleven=1&t=" + Date.now(), { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || "Fehler"); });
+      return r.blob();
+    }).then(function (b) {
+      var box = $("elAudio"); box.innerHTML = ""; box.appendChild(h("audio", { controls: "", autoplay: "", src: URL.createObjectURL(b) })); flash("elMsg", "ok", "So klingt die Stimme.");
+    }, function (err) { flash("elMsg", "err", err.message); });
+  });
   $("fishForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var body = { fish_voice: $("fishVoice").value, fish_voice_dark: $("fishDark").value, fish_voice_warm: $("fishWarm").value };
@@ -6895,7 +7037,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1" })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1", lang_on: $("langOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {
@@ -6912,7 +7054,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // weil viele Karten ihr hidden selbst setzen). Treffer: "#id", ".klasse" oder "@Überschrift" (erste h2 der Karte).
   var GROUPS = [
     { id: "start", name: "Start", pages: ["zentrale"] },
-    { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "social"] },
+    { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "social", "mia"] },
     { id: "geld", name: "Geld", pages: ["kampagnen", "geld"] },
     { id: "auswertung", name: "Auswertung", pages: ["uebersicht", "zuschauer"] },
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
@@ -6924,6 +7066,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     en: { name: "Englisch (EN)" },
     ruhe: { name: "Quiet Corner", subs: [["plan", "Als Nächstes", ["@Als Nächstes"]], ["hoch", "Hochgeladen", ["@Hochgeladen"]], ["lernen", "Was am besten läuft", ["@Was am besten läuft"]], ["look", "Kanal-Look", ["@Kanal-Look"]]] },
     social: { name: "Insta & TikTok" },
+    mia: { name: "Mia (Twitch)" },
     kampagnen: { name: "Kampagnen", subs: [["kampagnen", "Kampagnen", [".newc", ".wpc", ".vsc", ".more"]], ["freigabe", "Freigabe", ["#camps"]], ["einreichen", "Einreichen", ["#erCard"]], ["statistik", "Statistik", ["#erStats", "#erCr"]]] },
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
@@ -7174,6 +7317,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "ruhe/lernen": "Hier siehst du, welche Szenen und Längen bei Quiet Corner die meisten Aufrufe bringen.",
     "ruhe/look": "Hier siehst du Banner und Profilbild von Quiet Corner.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
+    "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
     "social": "Hier siehst du, was auf Instagram und TikTok läuft und wie weit dein Profil eingerichtet ist.",
     "kampagnen/kampagnen": "Hier verknüpfst du Kampagnen und gibst Videos ab, aus denen der Clipper Clips macht.",
     "kampagnen/freigabe": "Hier siehst du alle Clips je Video. Neue Clips gibst du frei oder lehnst sie ab.",
@@ -7207,6 +7351,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   };
   // Fachbegriffe: bekommen eine kleine Erklärung (antippen oder mit der Maus drauf)
   var TERMS = [
+    [/Schnitt-Rhythmus/, "Ob die Bilder bis zur Auflösung immer schneller wechseln (steigernd) oder wie bisher je Satz (gleich). Läuft ab 6.12."],
+    [/Kino-Look/, "Blockwelt-Shorts mit goldenem Himmel, Bergen im Dunst, Gegenlicht, Staub und Filmfarben (kino) gegen den bisherigen Look (normal). Läuft ab 6.12."],
+    [/Dopamin-Loop/, "Kleine Belohnungen im Video: oben rechts füllt sich bei jedem wichtigen Wort ein Punkt mit kurzem Ton, und bei Loop-Shorts merkt man den Neustart kaum (an) gegen ohne (aus). Läuft ab 6.12."],
+    [/Figuren sprechen/, "Ob eine Figur im Video selbst etwas sagt (Sprechblase, eigene Stimme) oder nur der Erzähler spricht."],
+    [/3D-Modell \(Technik\)/, "Blockwelt-Shorts mit einem gebauten 3D-Ding (Flugzeug, Kran, Rakete …) gegen Shorts ohne."],
     [/\d+(?:,\d+)?× Schnitt/, "So viel mehr Aufrufe als die Videos aus denselben Tagen. 1,3× heißt 30 % mehr."],
     [/\d+ % sicher/, "Wie sicher die App ist, dass dieser Wert wirklich vorn liegt. Je sicherer, desto öfter nimmt sie ihn."],
     [/Thompson(?:-Verfahren)?/, "Rechenweg, mit dem die App abwägt: meistens den Gewinner nehmen, knappe Rennen weiter testen."],
@@ -7276,6 +7425,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function stAgent(id) { var a = agentById(id); if (!a) return null; var s = effState(a); return s === "fehler" ? "err" : s === "aus" ? "off" : s === "wartet" ? "warn" : "ok"; }
   var STW = { ok: "Läuft", warn: "Wartet", err: "Fehler", todo: "Zu tun", off: "Aus", done: "Erledigt" };
   var UI_CARDS = [
+    // Mia (Twitch)
+    { q: "#miaChecks", what: "Prüft jede Minute, ob der Mia-PC antwortet, Mia verbunden ist, ihr Gehirn läuft und der Stream live ist.",
+      st: function (d) { var M = d.mia || {}; if (!M.configured) return ["todo", "Einrichten", "Adresse fehlt"];
+        return [M.ampel === "ok" ? "ok" : M.ampel === "off" ? "off" : M.ampel, { ok: "Läuft", warn: "Prüfen", err: "Fehler", off: "Aus" }[M.ampel] || "Aus", M.live ? stNum(M.zuschauer || 0, "Zuschauer", "Zuschauer") : "offline"]; } },
+    { q: "#miaShowCard", what: "Welches Spiel Mia gerade gegen den Chat spielt und wer in der Bestenliste vorn liegt." },
+    { q: "#miaAff", what: "Wie weit Mia vom Twitch-Affiliate-Status weg ist. Erst dann kann Twitch Werbung schalten. Die Auszahlung läuft über das Konto eines Elternteils.",
+      st: function (d) { var A = (d.mia || {}).affiliate || []; var ok = A.filter(function (a) { return a.ok; }).length; return [ok === 4 ? "done" : "todo", ok === 4 ? "Geschafft" : "Unterwegs", ok + " von 4 erfüllt"]; } },
+    { q: "#miaSetup", what: "Hier trägst du einmal die Adresse vom Mia-PC und deinen Twitch-Namen ein." },
     // Zentrale
     { q: "#vsCard", what: "Sucht alle 6 Stunden in der öffentlichen Übersicht von Content Rewards nach Kampagnen, die zu dir passen. Beitreten machst du selbst.",
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
@@ -7960,6 +8117,30 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   .tl li::before { left: 56px; }
   .tl a b, .best a b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
+.mia-hero { display: flex; align-items: center; gap: 18px; padding: 22px 24px; margin-bottom: 18px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
+.mia-hero .big { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--muted); box-shadow: 0 0 0 6px rgba(255, 255, 255, .05); }
+.mia-hero.ok .big { background: #30d158; box-shadow: 0 0 0 6px rgba(48, 209, 88, .18), 0 0 24px rgba(48, 209, 88, .6); animation: miaPulse 2.4s ease-in-out infinite; }
+.mia-hero.warn .big { background: #ffd60a; box-shadow: 0 0 0 6px rgba(255, 214, 10, .18); }
+.mia-hero.err .big { background: #ff453a; box-shadow: 0 0 0 6px rgba(255, 69, 58, .2), 0 0 24px rgba(255, 69, 58, .5); }
+.mia-hero h2 { margin: 0; font: 650 24px/1.2 var(--f-display); letter-spacing: -.01em; }
+.mia-hero p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.mia-hero .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+@keyframes miaPulse { 50% { box-shadow: 0 0 0 10px rgba(48, 209, 88, .08), 0 0 30px rgba(48, 209, 88, .7); } }
+@media (prefers-reduced-motion: reduce) { .mia-hero.ok .big { animation: none; } }
+.mia-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.mia-row:last-child { border-bottom: 0; }
+.mia-row .d { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #ff453a; }
+.mia-row .d.ok { background: #30d158; } .mia-row .d.soft { background: #8e8e93; }
+.mia-row b { font-weight: 600; } .mia-row span { margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; overflow-wrap: anywhere; }
+.mia-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; margin-top: 8px; }
+.mia-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.mia-bar i.ok { background: #30d158; }
+.mia-aff { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.mia-aff small { color: var(--muted); font-size: 12px; }
+.mia-aff b { display: block; font: 650 20px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.mia-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.mia-form label { font-size: 12px; color: var(--muted); display: grid; gap: 6px; min-width: 0; }
+@media (max-width: 860px) { .mia-aff { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mia-form { grid-template-columns: minmax(0, 1fr); } .mia-hero { flex-wrap: wrap; } .mia-hero .acts { margin-left: 0; } }
 .qc-state { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 18px; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
 .qc-state .msg { flex: 1 1 260px; }
 .qc-connect { flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
