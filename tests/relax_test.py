@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import entspannung
 
-cfg = {"relax_token": "t", "relax_on": True, "relax_hour": 17, "relax_per_day": 1}
+cfg = {"relax_token": "t", "relax_on": True, "relax_hour": 17, "relax_per_day": 1, "relax_mode": "alt"}
 at = lambda h, d=20: dt.datetime(2026, 11, d, h, 30)
 assert not entspannung.is_due(cfg, None, at(16))                      # zu früh
 assert entspannung.is_due(cfg, None, at(17))                          # ab der Uhrzeit

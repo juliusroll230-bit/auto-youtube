@@ -270,7 +270,7 @@ def set_branding(cfg, banner_path, description, keywords, language="de", country
     # Beim Speichern ersetzt YouTube alle brandingSettings, darum die bestehenden übernehmen
     branding = ch.get("brandingSettings", {})
     channel_settings = {**branding.get("channel", {}), "description": description, "keywords": keywords}
-    channel_settings.setdefault("defaultLanguage", language)
+    channel_settings["defaultLanguage"] = language   # Quiet Corner wechselt am 30.11.2026 von Englisch auf Deutsch
     channel_settings.setdefault("country", country)
     body = {"id": ch["id"], "brandingSettings": {"channel": channel_settings,
                                                  "image": {"bannerExternalUrl": banner_url}}}

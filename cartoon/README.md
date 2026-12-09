@@ -110,3 +110,10 @@ Szene `firma` ist ein 3D-Diorama (three.js r149 in `cartoon/web/vendor`, MIT; `f
 mit SwiftShader (ca. 8 Minuten für 30 Sekunden). Ohne WebGL zeichnet `firma.js` die 2D-Fabrik.
 Felder: `thema`, `level`, `stufe_label`, `icon`, `mitarbeiter`, `neu`, `geld`, `geld_neu`, `pro_tag`, `stufe`, `name`, `namen` (neueste zuerst), `text`, `chef`.
 Test: `python firma.py 41 ausgabe/ '{}' burger` (Beispielvideo) und `python tests/firma_test.py`.
+
+## Flache Welt (Flat-Vektor-Wissen, `"welt": "flach"`, seit 09.12.2026)
+
+Für Quiet Corner „Wissen“ (`wissen/`, `wissen.py`). Alle Szenen zeichnet `flach.js` im eigenen Flat-Look (Farbverläufe,
+leuchtende Planeten mit Nachtseite, Bohnen-Figur, Farb-Schilder). Eigene Typen: `planet`, `koerper`, `teilchen`, `welle`, `skala`;
+dazu die üblichen (`zahl`, `jahr`, `liste`, `vergleich`, `karte`, `raetsel`, `objekt`, `figur`, `zwei`, `gruppe`). Felder siehe CLAUDE.md.
+Rendert schnell (ca. 1,5 Minuten für 40 s). Test: `tests/wissen_test.py`.

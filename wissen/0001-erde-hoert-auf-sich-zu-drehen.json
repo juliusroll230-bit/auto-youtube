@@ -1,0 +1,158 @@
+{
+ "slug": "wissen-erde-stoppt",
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "title": "Was, wenn die Erde aufhört, sich zu drehen? 🌍",
+ "frage": "Was würdest du als Erstes festhalten?",
+ "description": "Was passiert, wenn die Erde stehen bleibt? Erklärt mit eigener Animation.\n\n#wissen #erde #weltall #shorts",
+ "tags": [
+  "wissen",
+  "erde",
+  "weltall",
+  "physik",
+  "shorts"
+ ],
+ "thumb_text": [
+  "Erde | bleibt stehen",
+  "Ein Tag wird ein Jahr"
+ ],
+ "figur": {
+  "farbe": "gelb"
+ },
+ "segments": [
+  {
+   "text": "Was passiert, wenn die Erde plötzlich aufhört, sich zu drehen?",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "erde"
+     }
+    ],
+    "text": "Die Erde bremst"
+   }
+  },
+  {
+   "text": "Viele denken: Dann wird es eben ein bisschen ruhiger.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Aber am Äquator rast der Boden mit rund *eintausendsechshundertsiebzig* Kilometern pro Stunde.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "erde",
+    "zahl": 1670,
+    "einheit": "km/h am Äquator",
+    "objekt": "🌍"
+   }
+  },
+  {
+   "text": "Stoppt die Erde, fliegt alles weiter, was nicht festgewachsen ist.",
+   "szene": {
+    "typ": "welle",
+    "ort": "weltall",
+    "objekt": "erde",
+    "text": "Alles fliegt weiter"
+   }
+  },
+  {
+   "text": "Auch die Luft: Ein Sturm, schneller als ein Düsenjet, fegt um den Planeten.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🌪️",
+    "text": "Sturm um die Welt"
+   }
+  },
+  {
+   "text": "Selbst wenn sie ganz langsam bremst, fließen die *Meere* zu den Polen.",
+   "szene": {
+    "typ": "karte",
+    "objekt": "🌊",
+    "text": "Meere wandern"
+   }
+  },
+  {
+   "text": "Und in der Mitte taucht ein riesiger Kontinent rund um die Erde auf.",
+   "szene": {
+    "typ": "teilchen",
+    "ort": "meer",
+    "art": "wasser",
+    "text": "Neues Land"
+   }
+  },
+  {
+   "text": "Das Seltsamste: Ein Tag dauert plötzlich ein ganzes Jahr.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "sonne",
+      "groesse": 3,
+      "text": "Sonne"
+     },
+     {
+      "name": "erde",
+      "groesse": 1,
+      "text": "Erde"
+     }
+    ],
+    "text": "1 Tag = 1 Jahr"
+   }
+  },
+  {
+   "text": "Sechs Monate Sonne, sechs Monate *Dunkelheit*.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "weltall",
+    "links": {
+     "objekt": "sonne",
+     "text": "6 Monate Tag",
+     "wert": 1
+    },
+    "rechts": {
+     "objekt": "mond",
+     "text": "6 Monate Nacht",
+     "wert": 1
+    }
+   }
+  },
+  {
+   "text": "Zum Glück bremst die Erde nur winzig: knapp zwei Millisekunden pro Jahrhundert.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "weltall",
+    "zahl": 2,
+    "einheit": "ms pro Jahrhundert",
+    "objekt": "⏱️"
+   }
+  },
+  {
+   "text": "Du kannst also ruhig liegen bleiben, während du mit über tausend Sachen durchs All fliegst.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "jubelt",
+    "objekt": "mond"
+   }
+  }
+ ],
+ "quellen": [
+  "https://doi.org/10.1098/rspa.2016.0404 (Morrison u. a. 2016: Tag wird ca. 1,8 ms pro Jahrhundert länger)",
+  "https://www.esri.com/news/arcnews/winter0809articles/if-earth-stood-still.html (Fraczek: Meere wandern zu den Polen)"
+ ]
+}
