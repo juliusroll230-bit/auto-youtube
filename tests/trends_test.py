@@ -1,6 +1,7 @@
 """Trend-Radar: Kanäle finden (YouTube-Suche nachgebaut), per RSS lesen, Muster und Wörter auswerten, Pool pflegen. Kein Netz."""
 import datetime as dt
 import json
+import urllib.parse
 import os
 import sys
 
@@ -122,3 +123,43 @@ def test_memes_repeated_and_shared():
     m = res["memes"][0]
     assert m["phrase"] == "huss huss" and m["wiederholung"] and m["kanaele"] == 4
     assert any("huss huss" in h for h in trends.hints(res))
+
+
+def test_formats_from_video_details():
+    """Julius 09.12.2026: Formate der Top-Shorts lernen (Länge, Kommentare), nur Zahlen über videos.list."""
+    pool = fake_pool(6)
+    feeds = fake_feeds(pool)
+    lens = {"What Happens": "PT28S", "Warum": "PT45S", "This Bridge": "PT1M10S", "Der Turm": "PT1M10S"}
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        if "/search?" in url:
+            return json.dumps({"items": []}).encode()
+        if "/videos?" in url:
+            ids = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["id"][0].split(",")
+            items = []
+            for cid, vids in feeds.items():
+                for v in vids:
+                    if v["id"] in ids:
+                        d = next(x for k, x in lens.items() if v["title"].startswith(k)) if not v["title"].startswith(("Brand", "Old")) else "PT30S"
+                        items.append({"id": v["id"], "contentDetails": {"duration": d},
+                                      "statistics": {"likeCount": str(v["views"] // 20), "commentCount": str(v["views"] // 200)},
+                                      "snippet": {"tags": ["a", "b"], "description": "x"}})
+            return json.dumps({"items": items}).encode()
+        return json.dumps({"items": []}).encode()
+    _, data = trends.run(pool, {}, "KEY", NOW, fetch=lambda cid: feeds[cid], get=get)
+    fm = data["format"]
+    assert data["kanaele"]["details"] == 24 and sum("/videos?" in u for u in calls) == 1
+    assert fm["sekunden"]["top"] < fm["sekunden"]["alle"], fm["sekunden"]
+    assert {g["name"] for g in fm["laengen"]} == {"21-35 s", "36-50 s", "61-90 s"}
+    assert any("Top-Shorts dauern" in h for h in data["hinweise"])
+    assert all("sek" in v for v in data["top_videos"])
+
+
+def test_due_runs_at_once_when_key_is_new():
+    fresh = {"updated": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).isoformat(), "kanaele": {"suche": False}}
+    assert not trends.due(fresh) and trends.due(fresh, key="KEY")
+    fresh["kanaele"]["suche"] = True
+    assert not trends.due(fresh, key="KEY")
+    assert trends.seconds("PT1M5S") == 65 and trends.seconds("") is None

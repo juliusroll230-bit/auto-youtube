@@ -27,11 +27,11 @@ def load(path, default):
 
 def main():
     old = load(OUT, {})
-    if not trends.due(old) and "--force" not in sys.argv:
+    key = os.environ.get("YT_API_KEY", "").strip() or None
+    if not trends.due(old, key=key) and "--force" not in sys.argv:
         print("Trend-Radar ist noch frisch (einmal pro Woche), nichts zu tun.")
         return
     pool = {c["id"]: c for c in load(POOL, {}).get("kanaele", [])}
-    key = os.environ.get("YT_API_KEY", "").strip() or None
     if not key:
         print("Kein YT_API_KEY: keine neuen Kanäle, nur die bekannten lesen.")
     pool, data = trends.run(pool, old, key)
