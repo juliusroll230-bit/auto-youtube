@@ -153,6 +153,8 @@ def test_formats_from_video_details():
     assert data["kanaele"]["details"] == 24 and sum("/videos?" in u for u in calls) == 1
     assert fm["sekunden"]["top"] < fm["sekunden"]["alle"], fm["sekunden"]
     assert {g["name"] for g in fm["laengen"]} == {"21-35 s", "36-50 s", "61-90 s"}
+    fs = [g["faktor"] for g in fm["laengen"]]
+    assert min(fs) <= 1 <= max(fs), fs  # gegen die Shorts selbst, nicht gegen alle Videos
     assert any("Top-Shorts dauern" in h for h in data["hinweise"])
     assert all("sek" in v for v in data["top_videos"])
 
