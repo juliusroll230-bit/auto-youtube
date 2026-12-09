@@ -1062,7 +1062,7 @@ def relax_overview(cfg, st):
         sent = {u.get("wissen") for u in ups if u.get("wissen")}
         hrs = entspannung.slots(cfg)
         nxt = wissen.pending(sent)[:8]
-        plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short",
+        plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short", "art": wissen.art(x),
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
     variants, prefix, extra = entspannung.BRAND_VARIANTS, "quiet-corner", {}
     if mode == "wissen":   # Lernsystem der Formate, Gewinner und neuer Auftritt (seit 09.12.2026)

@@ -70,6 +70,16 @@ VERSION = {"sha": os.environ.get("APP_VERSION", "dev")[:7], "built": os.environ.
 
 work_lock = threading.Lock()   # es läuft immer nur ein Upload gleichzeitig
 thumb_lock = threading.Lock()  # Thumbnails nacheinander bauen (Chromium)
+
+
+def _qn(cfg):
+    """Name des dritten Kanals für Meldungen (seit 09.12.2026 Wissen-Kanal, Standard „Bohne erklärt“)."""
+    if (cfg.get("relax_mode") or "wissen") != "wissen":
+        return "Quiet Corner"
+    import wissen
+    return cfg.get("relax_name") or wissen.NAME
+
+
 relax_waiting = threading.Event()  # Quiet Corner wartet auf den Renderer: andere Aufgaben lassen ihn frei
 relax_lock = threading.Lock()  # Entspannungskanal: baut und lädt ein langes Video, unabhängig vom Hauptkanal
 clipi_lock = threading.Lock()  # Clipi lädt auf den eigenen Clip-Kanal hoch, unabhängig vom Hauptkanal
@@ -1567,8 +1577,8 @@ def post_relax_wissen(manual=False):
             relax_phase("Baut das Wissen-Video" + (" (lang, ca. 30 bis 60 Minuten)" if long else " (ca. 2 Minuten)"))
             shutil.rmtree(folder, ignore_errors=True)
             os.makedirs(folder, exist_ok=True)
-            status["busy"] = f"Baut Quiet-Corner-Wissen: {spec['title']}"
-            with working("studio", task="Baut ein Wissen-Video für Quiet Corner"):
+            status["busy"] = f"Baut {_qn(cfg)}: {spec['title']}"
+            with working("studio", task=f"Baut ein Wissen-Video für {_qn(cfg)}"):
                 mp4, dur, _ = cartoon.build_video(spec, folder, video_voice())
                 thumb_path = os.path.join(folder, "thumb.jpg")
                 try:
@@ -1584,7 +1594,7 @@ def post_relax_wissen(manual=False):
         if long:
             up["chunksize"] = 64 * 1024 * 1024
         relax_phase("Lädt das Wissen-Video hoch")
-        with working("publisher", task="Lädt ein Wissen-Video auf Quiet Corner hoch"):
+        with working("publisher", task=f"Lädt ein Wissen-Video auf {_qn(cfg)} hoch"):
             video_id = yt.upload(rcfg, mp4, up)
         thumb = False
         if thumb_path:
@@ -1607,7 +1617,7 @@ def post_relax_wissen(manual=False):
             "short": not long, "lang": "de", "art": wissen.art(spec), "nachbau": spec.get("nachbau")}]
         store.write("relax.json", info)
         relax_phase("")
-        store.log("ok", f"Quiet Corner: Wissen-Video hochgeladen: {spec['title']}")
+        store.log("ok", f"{_qn(cfg)}: Wissen-Video hochgeladen: {spec['title']}")
         br = info.get("branded") or {}
         if br.get("mode") != "wissen" or br.get("name") != cfg.get("relax_name"):
             relax_apply_branding()   # Kanalbeschreibung, Banner und Wasserzeichen auf das neue Format umstellen
@@ -1621,7 +1631,7 @@ def post_relax_wissen(manual=False):
         _relax_tried()
         if yt.is_expired(e):
             relax_connection_expired()
-        store.log("error", f"Wissen-Video für Quiet Corner fehlgeschlagen: {e}", kind="error")
+        store.log("error", f"Wissen-Video für {_qn(cfg)} fehlgeschlagen: {e}", kind="error")
         return False
     finally:
         shutil.rmtree(folder, ignore_errors=True)
