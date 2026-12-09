@@ -168,6 +168,43 @@ def graph(speech_in, music_in, out="a", has_speech=True):
             f"[sp][mu]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[{out}]")
 
 
+QUIET_DB = -35.0    # Fenster so viel leiser als die lauten Stellen gilt als „Pause“
+QUIET_SHARE = 0.06  # Sprache allein hat viele Pausen; mit Musik darunter fast keine
+
+
+def has_music(path, start=0.0, dur=None, rate=16000):
+    """Erkennt, ob unter dem Ton schon Musik liegt (Clipi legt dann keine zweite darunter).
+
+    Sprache allein hat zwischen Wörtern und Sätzen viele leise Stellen. Liegt ein Musikteppich darunter,
+    fällt der Ton fast nie ab. Gemessen in 50-ms-Fenstern: weniger als QUIET_SHARE leise Fenster = Musik.
+    Kein Ton, zu kurz oder Fehler beim Lesen: False (dann verhält sich Clipi wie bisher)."""
+    args = ["ffmpeg", "-v", "error"]
+    if start:
+        args += ["-ss", f"{float(start):.2f}"]
+    args += ["-i", path]
+    if dur:
+        args += ["-t", f"{float(dur):.2f}"]
+    args += ["-vn", "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"]
+    try:
+        out = subprocess.run(args, capture_output=True, timeout=300)
+    except Exception:  # noqa: BLE001
+        return False
+    if out.returncode or not out.stdout:
+        return False
+    data = np.frombuffer(out.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    win = rate // 20
+    n = len(data) // win
+    if n < 80:  # unter 4 s: zu wenig zum Urteilen
+        return False
+    rms = np.sqrt(np.mean(data[:n * win].reshape(n, win) ** 2, axis=1)) + 1e-9
+    db = 20 * np.log10(rms)
+    top = np.percentile(db, 95)
+    if top < -60:  # praktisch stumm
+        return False
+    quiet = float(np.mean(db < top + QUIET_DB))
+    return quiet < QUIET_SHARE
+
+
 def add_to_file(src, dst, style, seed, duration, has_audio):
     """Fertiges Video (Clipi „ganz, mit Musik“): Bild bleibt unverändert (kopiert), nur der Ton wird neu gemischt."""
     folder = os.path.dirname(dst)

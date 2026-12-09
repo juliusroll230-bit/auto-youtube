@@ -110,7 +110,7 @@ assert "music" not in c2["clips"][0] and not c2["clips"][0].get("variant")
 # 5. Schnellschnitt: Musik-Stil wird gelernt, im Clip vermerkt, Namensnennung landet in der Beschreibung
 long_src = os.path.join(tmp, "lang.mp4")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=640x360:d=40:r=30", "-f", "lavfi", "-i",
-                "sine=f=200:d=40", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", long_src], check=True)
+                "aevalsrc='if(between(mod(t,1),0.1,0.8),0.5*sin(2*PI*200*t),0)':d=40:s=48000", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", long_src], check=True)
 words = []
 for k in range(36):
     words.append({"w": ["Warum", "ist", "das", "so?"][k % 4], "s": k * 1.0 + 0.1, "e": k * 1.0 + 0.8})
@@ -130,9 +130,24 @@ assert "Night Drive" in clips.caption(cc, {"title": "T", "music": {"credit": "Mu
 row = next(r for r in clips.learn_summary() if r["key"] == "musik")
 assert row["label"] == "Musik"
 # Bibliothek leer → keine Musik mehr
+lib_items = json.load(open(os.path.join(lib, "musik.json")))
 os.remove(os.path.join(lib, "musik.json"))
 assert clips.pick_music(3) == "ohne"
 print("Musik unter Clipi ok")
+
+# 5b. Video hat schon Musik (durchgehender Ton ohne Pausen): Clipi legt keine zweite darunter, lernt nichts daraus
+json.dump(lib_items, open(os.path.join(lib, "musik.json"), "w"))
+song_src = os.path.join(tmp, "song.mp4")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=640x360:d=40:r=30", "-f", "lavfi", "-i",
+                "sine=f=200:d=40", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", song_src], check=True)
+data = open(song_src, "rb").read()
+c4 = clips.add_stream(io.BytesIO(data), len(data), "song.mp4", "clipi", True, quick=True)
+c4 = clips.process(c4["id"], agents.settings({})["clipper"])
+assert c4["status"] == "fertig" and c4["clips"], c4.get("error")
+for x in c4["clips"]:
+    assert "music" not in x and x.get("music_skip") and "musik" not in x["variant"], x
+os.remove(os.path.join(lib, "musik.json"))
+print("Schon Musik im Video: keine zweite ok")
 
 # 6. Upload über die Zentrale: Video mit Musik → nur der Ton landet als MP3 in der Bibliothek
 data = open(src, "rb").read()

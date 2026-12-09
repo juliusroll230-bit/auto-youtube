@@ -274,6 +274,9 @@ def formate(week, det, base):
         vs = [x for x in (f(v, d) for v, d in rows) if x is not None]
         return round(statistics.median(vs), 1) if vs else None
     per_k = lambda key: (lambda v, d: d[key] * 1000 / v["views"] if d.get(key) is not None and v["views"] else None)  # noqa: E731
+    # Vergleich nur unter den Shorts mit Details (das sind die meistgesehenen der Woche); gegen den Schnitt aller
+    # Videos lägen sonst alle Längen-Gruppen weit vorn (09.12.: jede Gruppe 12× bis 22×).
+    base = statistics.mean(_log(v["per_day"]) for v, _ in shorts)
     groups = {}
     for v, d in shorts:
         groups.setdefault(laenge_gruppe(d["sek"]), []).append(v)
