@@ -77,7 +77,7 @@ import server  # noqa: E402
 import store  # noqa: E402
 import yt  # noqa: E402
 
-store.save_config(relax_token="x")
+store.save_config(relax_token="x", relax_mode="doku")
 built = []
 entspannung_build = entspannung.build
 entspannung.build = lambda *a, **k: built.append(k) or {}

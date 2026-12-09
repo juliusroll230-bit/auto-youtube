@@ -124,7 +124,7 @@ IDEA = {i["id"]: i for i in IDEAS}
 # Was man bei der Doku zum Einschlafen im Hintergrund hört (doku.meta, Deutsch)
 KLANG_DE = {"regenzimmer": "leisen Regen am Fenster", "kamin": "ein knisterndes Kaminfeuer", "cafe": "Regen vor einem stillen Café",
             "bibliothek": "die Stille einer alten Bibliothek", "lagerfeuer": "ein Lagerfeuer im Wald"}
-MODES = {"doku": "Doku zum Einschlafen (Deutsch, 1 am Tag)", "alt": "Alte Mischung (Klang-Videos und englische Geschichten)"}
+MODES = {"wissen": "Wissen (animierte Erklärvideos auf Deutsch, 2 am Tag)", "doku": "Doku zum Einschlafen (Deutsch, 1 am Tag)", "alt": "Alte Mischung (Klang-Videos und englische Geschichten)"}
 USES = ["for Sleeping, Studying & Relaxing", "for Deep Sleep & Relaxation", "for Reading, Studying & Focus", "for Sleep & Stress Relief"]
 
 CHANNEL_DESCRIPTION = (
@@ -173,7 +173,11 @@ window.READY = true;
 def slots(cfg):
     """Uhrzeiten der langen Videos: so viele wie relax_per_day (1 bis 3), die erste ab relax_hour.
     Doku zum Einschlafen (Standard seit 30.11.2026): genau 1 am Tag ab relax_doku_hour (18 Uhr, vor dem Schlafengehen)."""
-    if cfg.get("relax_mode", "doku") == "doku":
+    mode = cfg.get("relax_mode", "wissen")
+    if mode == "wissen":   # seit 09.12.2026: animierte Erklärvideos, 2 am Tag
+        import wissen
+        return sorted(set(int(h) for h in (cfg.get("relax_wissen_hours") or wissen.HOURS)))
+    if mode == "doku":
         return [int(cfg.get("relax_doku_hour", 18))]
     n = max(1, min(3, int(cfg.get("relax_per_day", len(SLOTS)))))
     first = int(cfg.get("relax_hour", 17))

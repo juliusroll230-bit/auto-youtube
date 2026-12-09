@@ -717,6 +717,41 @@ Jedes neue Skript in `seed/` (vor allem das lange Video) bekommt dafür das Feld
 
 Fehlt das Feld, baut die App den Text aus dem Titel (Thema + Neugier-Zeile je Video-Typ).
 
+## Quiet Corner neu: „Wissen“, animierte Erklärvideos (seit 09.12.2026, Julius: „umbauen zu einem Zack-D-Films- oder Kurzgesagt-Kanal“)
+
+**Gilt vor allen älteren Quiet-Corner-Abschnitten darunter (auch vor „Doku zum Einschlafen“).** Julius war mit Quiet Corner weiter
+unzufrieden (PR #118 Doku war nicht gemergt, Kanal nicht bestätigt). Neu: kurze, bunte **Wissens-Animationen auf Deutsch** im
+Genre von Kurzgesagt und Zack D. Films, aber mit **eigenem Look** (`cartoon/web/flach.js`, `"welt": "flach"`): tiefe Farbverläufe,
+leuchtende flache Planeten mit Nachtseite, eigene Bohnen-Figur mit großen Augen, runde Farb-Schilder, schwebende Teilchen.
+Nie Figuren, Vögel, Logos, Namen, Musik oder Bilder dieser Kanäle, nie „Kurzgesagt“ oder „Zack“ in Titel, Tags oder Text.
+Idee und Farbwerte aus Julius' Paket claude-animation-skills (MIT). Die App (`wissen.py`, `relax_mode` „wissen“, Standard,
+`server.post_relax_wissen`) lädt **2 am Tag um 13 und 19 Uhr** (`relax_wissen_hours`) das nächste Skript aus `wissen/` hoch.
+Shorts und lange Videos bis ca. 13 Minuten gehen auch **ohne Telefon-Bestätigung** (15-Minuten-Grenze); ohne Bestätigung
+überspringt sie nur lange Skripte über 2.200 Wörter. Doku und alte Mischung bleiben im Code (`relax_mode` „doku“/„alt“).
+
+Für die tägliche Skript-Aufgabe: **2 Skripte am Tag** nach `wissen/NNNN-kurzer-name.json` (nächste freie Nummer), nur solange
+höchstens 8 ungesendete in `wissen/` liegen. Davon **1 pro Woche (Samstag) ein langes** (`"laenge": "lang"`, 1.200 bis 2.200 Wörter,
+40 bis 140 Segmente, Kapitel-artig, gleiches Muster im Großen). Keine `doku/`-Skripte mehr schreiben (pausiert).
+Vorbilder `wissen/0001` (Erde hört auf, sich zu drehen) und `wissen/0002` (Zellen pro Sekunde). Prüfen: `python3 tests/wissen_test.py`.
+
+- **Pflichtfelder:** `"stil": "cartoon"`, `"welt": "flach"`, `"format": "wissen"` (Shorts) oder `"laenge": "lang"`, `"niche": "Wissen"`,
+  `"stimmung": "neugierig"`, `title` (Frage, höchstens ca. 55 Zeichen, 1 Emoji am Ende, kein Gedankenstrich), `frage`, `thumb_text`,
+  `quellen` (mind. 2 echte, per Web-Suche geprüft, jede Zahl belegt), `description` (ohne Quellen, die hängt die App an), `tags`.
+- **Shorts:** 70 bis 160 Wörter (ca. 30 bis 60 s), 8 bis 12 Segmente, ein Satz je Segment, Zahlen im Text als Wörter.
+- **Aufbau (Erklär-Muster):** 1. Frage oder krasse Lage als Haken („Was passiert, wenn …?“, „Wie viele … pro Sekunde?“),
+  2. was die meisten denken, 3. „Aber …“-Wendung mit echter Zahl, 4. Beispiele, die sich steigern, 5. der Mechanismus,
+  6. „Das Seltsamste: …“, 7. Auflösung im vorletzten Satz, 8. letzter Satz bezieht es auf „dich“. 2 bis 4 `*Schlüsselwörter*`.
+- **Themen:** Weltall, dein Körper, Erde und Natur, Physik im Alltag, „Was wäre, wenn …?“. Breit streuen, jedes Thema einmal
+  (vorher `wissen/` und `seed/` durchsuchen), keine Gesundheits-, Geld- oder Rechtsratschläge, nichts Brutales.
+- **Szenen der flachen Welt** (Wortschatz in `cartoon.py`, `FLAT_*`): `planet` (`koerper`: 1 bis 4 aus erde, mond, sonne, mars, venus,
+  merkur, jupiter, saturn, uranus, neptun, stern, schwarzes_loch, zelle, atom, je `{"name", "groesse", "text"}`), `koerper` (`organ`:
+  gehirn, herz, lunge, magen, darm, haut, muskeln, knochen, augen, blut), `teilchen` (`art`: zellen, viren, blut, wasser, atome, sterne),
+  `welle` (Aufprall, `objekt`), `skala` (2 bis 5 `punkte` „Emoji Wort“, Kamera zoomt heraus), dazu `zahl`, `jahr`, `liste`,
+  `vergleich` (`wert` = Größe), `karte` (Erdkugel mit Nadel), `raetsel`, `objekt` (Emoji oder Körper-Name), `figur`/`zwei`/`gruppe`
+  (eigene Bohnen-Figur, `ort` färbt den Hintergrund: weltall, koerper, meer, natur, labor, stadt, wueste, erde). `text` höchstens 28 Zeichen.
+  Mindestens 4 verschiedene Szenen je Short, nie zweimal dieselbe hintereinander.
+- Ca. 23.12. mit Julius Aufrufe pro Video (Shorts gegen lange) ansehen.
+
 ## Quiet Corner neu: „Doku zum Einschlafen“ auf Deutsch (seit 30.11.2026, Julius: „komplett umbauen“)
 
 **Gilt vor den älteren Quiet-Corner-Abschnitten weiter unten.** Auf Quiet Corner kam kaum etwas an: reine Klang-Videos

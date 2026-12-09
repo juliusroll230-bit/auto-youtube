@@ -1,0 +1,145 @@
+{
+ "slug": "wissen-zellen-neu",
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "title": "Wie viele Zellen baut dein Körper pro Sekunde? 🔬",
+ "frage": "Hättest du die Zahl richtig geschätzt?",
+ "description": "Dein Körper baut jeden Tag Milliarden Zellen neu. Erklärt mit eigener Animation.\n\n#wissen #körper #biologie #shorts",
+ "tags": [
+  "wissen",
+  "körper",
+  "zellen",
+  "biologie",
+  "shorts"
+ ],
+ "thumb_text": [
+  "Zellen | 4 Mio. pro Sekunde",
+  "Du bist jeden Tag neu"
+ ],
+ "quellen": [
+  "https://doi.org/10.1371/journal.pbio.1002533",
+  "https://doi.org/10.1038/s41591-020-01182-9",
+  "https://doi.org/10.3109/03014460.2013.807878"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "segments": [
+  {
+   "text": "In dir stecken gerade rund *dreißig Billionen* Zellen.",
+   "szene": {
+    "typ": "teilchen",
+    "ort": "koerper",
+    "art": "zellen",
+    "text": "30 Billionen Zellen"
+   }
+  },
+  {
+   "text": "Das sind mehr, als unsere Milchstraße Sterne hat.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "weltall",
+    "links": {
+     "objekt": "zelle",
+     "text": "30 Billionen Zellen",
+     "wert": 30000
+    },
+    "rechts": {
+     "objekt": "stern",
+     "text": "bis 400 Mrd. Sterne",
+     "wert": 400
+    }
+   }
+  },
+  {
+   "text": "Aber die meisten davon sind gar keine Muskeln oder Nerven.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🧠"
+   }
+  },
+  {
+   "text": "Mehr als vier von fünf sind rote Blutkörperchen.",
+   "szene": {
+    "typ": "teilchen",
+    "ort": "koerper",
+    "art": "blut",
+    "text": "Rote Blutkörperchen"
+   }
+  },
+  {
+   "text": "Sie schleppen Sauerstoff von der Lunge in jede Ecke deines Körpers.",
+   "szene": {
+    "typ": "koerper",
+    "organ": "lunge",
+    "text": "Sauerstoff-Taxi"
+   }
+  },
+  {
+   "text": "Und sie halten nur etwa hundertzwanzig Tage.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "koerper",
+    "zahl": 120,
+    "einheit": "Tage",
+    "objekt": "🩸"
+   }
+  },
+  {
+   "text": "Darum baut dein Körper jeden Tag rund *dreihundertdreißig Milliarden* Zellen neu.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "labor",
+    "zahl": 330,
+    "einheit": "Milliarden pro Tag",
+    "objekt": "🔬"
+   }
+  },
+  {
+   "text": "Das sind fast vier Millionen pro Sekunde.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "labor",
+    "zahl": 3800000,
+    "einheit": "neue Zellen pro Sekunde",
+    "objekt": "⏱️"
+   }
+  },
+  {
+   "text": "Die meisten entstehen tief in deinen *Knochen*, im Knochenmark.",
+   "szene": {
+    "typ": "koerper",
+    "organ": "knochen",
+    "farbcode": "#ffcf3f",
+    "text": "Knochenmark"
+   }
+  },
+  {
+   "text": "Während du dieses Video schaust, hast du schon über hundert Millionen Zellen ersetzt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "zelle",
+    "text": "100 Millionen neu"
+   }
+  },
+  {
+   "text": "Morgen bist du also wieder ein kleines bisschen neu.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  }
+ ]
+}

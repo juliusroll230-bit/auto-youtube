@@ -1445,8 +1445,11 @@ def relax_apply_branding(variant=None):
     variant = variant or cfg.get("relax_banner", "A")
     try:
         files = relax_brand_files()
-        de = cfg.get("relax_mode", "doku") == "doku"   # seit 30.11.2026: Doku zum Einschlafen auf Deutsch
-        if de:
+        mode = cfg.get("relax_mode", "wissen")
+        if mode == "wissen":   # seit 09.12.2026: animierte Erklärvideos auf Deutsch
+            import wissen
+            desc, keys, lang = wissen.CHANNEL_DESCRIPTION, wissen.CHANNEL_KEYWORDS, "de"
+        elif mode == "doku":   # seit 30.11.2026: Doku zum Einschlafen auf Deutsch
             import doku
             desc, keys, lang = doku.CHANNEL_DESCRIPTION, doku.CHANNEL_KEYWORDS, "de"
         else:
@@ -1459,7 +1462,7 @@ def relax_apply_branding(variant=None):
         except Exception as e:
             store.log("warn", f"Quiet Corner: Wasserzeichen nicht gesetzt: {e}")
         info = store.read("relax.json", {}) or {}
-        info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds"), "lang": lang}
+        info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds"), "lang": lang, "mode": mode}
         store.write("relax.json", info)
         store.log("ok", f"Quiet Corner: Banner {variant} und Kanalbeschreibung gesetzt.")
         return True
@@ -1483,8 +1486,11 @@ RELAX_DOKU_WAIT = ("Quiet Corner macht jetzt „Doku zum Einschlafen“ (ca. 1 S
 
 
 def post_relax(manual=False):
-    """Quiet Corner: seit 30.11.2026 Standard „Doku zum Einschlafen“ (doku.py, relax_mode doku), sonst die alte Mischung."""
-    if store.config().get("relax_mode", "doku") == "doku":
+    """Quiet Corner: seit 09.12.2026 Standard „Wissen“ (wissen.py, animierte Erklärvideos), sonst Doku oder die alte Mischung."""
+    mode = store.config().get("relax_mode", "wissen")
+    if mode == "wissen":
+        return post_relax_wissen(manual)
+    if mode == "doku":
         return post_relax_doku(manual)
     return post_relax_mixed(manual)
 
@@ -1498,6 +1504,108 @@ def _relax_tried(note=None):
         info = store.read("relax.json", {}) or {}
         info["notice"] = note
         store.write("relax.json", info)
+
+
+def post_relax_wissen(manual=False):
+    """Wissen (seit 09.12.2026, Julius: „zu einem Erklär-Kanal umbauen“): nächstes ungesendetes Skript aus wissen/ mit der
+    flachen Welt (cartoon/web/flach.js) bauen und hochladen. Shorts und lange Videos bis ca. 13 Minuten, also auch ohne
+    Telefon-Bestätigung des Kanals (dann werden nur zu lange Skripte übersprungen)."""
+    import shutil
+    import cartoon
+    import wissen
+    if not relax_lock.acquire(blocking=False):
+        return False
+    folder = store.path("relax")
+    try:
+        cfg = store.config()
+        if not cfg["relax_token"]:
+            return False
+        try:
+            relax_check_uploads(cfg)
+        except Exception:
+            traceback.print_exc()
+        try:
+            verified = yt.long_uploads_status({**cfg, "refresh_token": cfg["relax_token"]}) == "allowed"
+        except Exception:
+            verified = False
+        ups = (store.read("relax.json", {}) or {}).get("uploads") or []
+        spec = wissen.pick([u.get("wissen") for u in ups if u.get("wissen")], verified)
+        if not spec:
+            _relax_tried("Kein neues Wissen-Video da. Die tägliche Skript-Aufgabe legt jeden Tag zwei in wissen/ an.")
+            relax_phase("")
+            return False
+        spec = {**spec, "stimme": spec.get("stimme") or "klar", "effekte": spec.get("effekte") or "stark"}
+        relax_phase("Wartet, bis der Server frei ist (ein laufender Short wird noch fertig)")
+        relax_waiting.set()
+        try:
+            got = work_lock.acquire(timeout=4 * 3600 if not manual else 30 * 60)
+        finally:
+            relax_waiting.clear()
+        if not got:
+            raise RuntimeError("Der Server rendert gerade einen anderen Short, später noch einmal.")
+        long = cartoon.is_long(spec)
+        try:
+            relax_phase("Baut das Wissen-Video" + (" (lang, ca. 30 bis 60 Minuten)" if long else " (ca. 2 Minuten)"))
+            shutil.rmtree(folder, ignore_errors=True)
+            os.makedirs(folder, exist_ok=True)
+            status["busy"] = f"Baut Quiet-Corner-Wissen: {spec['title']}"
+            with working("studio", task="Baut ein Wissen-Video für Quiet Corner"):
+                mp4, dur, _ = cartoon.build_video(spec, folder, video_voice())
+                thumb_path = os.path.join(folder, "thumb.jpg")
+                try:
+                    cartoon.render_thumbnail(spec, thumb_path, width=1280 if long else 720)
+                except Exception:
+                    traceback.print_exc()
+                    thumb_path = None
+        finally:
+            status["busy"] = ""
+            work_lock.release()
+        rcfg = {**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}
+        up = {k: v for k, v in wissen.meta(spec).items() if v is not None}
+        if long:
+            up["chunksize"] = 64 * 1024 * 1024
+        relax_phase("Lädt das Wissen-Video hoch")
+        with working("publisher", task="Lädt ein Wissen-Video auf Quiet Corner hoch"):
+            video_id = yt.upload(rcfg, mp4, up)
+        thumb = False
+        if thumb_path:
+            try:
+                yt.set_thumbnail(rcfg, video_id, thumb_path)
+                thumb = True
+            except Exception as e:
+                store.log("warn", f"Thumbnail für das Wissen-Video nicht gesetzt: {e}")
+        day = store.now().date().isoformat()
+        with store.LOCK:
+            st = store.state()
+            st["relax_today_n"] = (int(st.get("relax_today_n", 1)) + 1) if st.get("relax_last") == day else 1
+            st["relax_last"], st["relax_n"] = day, int(st.get("relax_n", 0)) + 1
+            store.write("state.json", st)
+        info = store.read("relax.json", {}) or {}
+        info["error"], info["notice"] = None, ""
+        info["uploads"] = (info.get("uploads") or [])[-200:] + [{
+            "video_id": video_id, "title": spec["title"], "idea": None, "scene": "wissen", "minutes": round(dur / 60, 1),
+            "at": day, "hour": store.now().hour, "thumb": thumb, "teaser_id": None, "views": 0, "wissen": spec["slug"],
+            "short": not long, "lang": "de"}]
+        store.write("relax.json", info)
+        relax_phase("")
+        store.log("ok", f"Quiet Corner: Wissen-Video hochgeladen: {spec['title']}")
+        if (info.get("branded") or {}).get("mode") != "wissen":
+            relax_apply_branding()   # Kanalbeschreibung auf das neue Format umstellen
+        return True
+    except Exception as e:
+        traceback.print_exc()
+        relax_phase("")
+        info = store.read("relax.json", {}) or {}
+        info["error"] = str(e)[:300]
+        store.write("relax.json", info)
+        _relax_tried()
+        if yt.is_expired(e):
+            relax_connection_expired()
+        store.log("error", f"Wissen-Video für Quiet Corner fehlgeschlagen: {e}", kind="error")
+        return False
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+        relax_lock.release()
 
 
 def post_relax_doku(manual=False):
@@ -2728,7 +2836,7 @@ class Handler(BaseHTTPRequestHandler):
                 ch["relax_shorts"] = bool(data["shorts"])
             if "mode" in data:   # „doku“ (Doku zum Einschlafen, Standard seit 30.11.2026) oder „alt“ (alte Mischung)
                 if data["mode"] not in entspannung.MODES:
-                    return self.send(400, {"error": "Modus doku oder alt."})
+                    return self.send(400, {"error": "Modus wissen, doku oder alt."})
                 ch["relax_mode"] = data["mode"]
             if "doku_hour" in data:
                 if int(data["doku_hour"]) not in entspannung.HOURS:

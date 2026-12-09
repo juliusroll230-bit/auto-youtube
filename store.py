@@ -72,7 +72,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "relax_token": "", "relax_expired": False, "relax_on": True, "relax_minutes": 120, "relax_hour": 17,
                   # Quiet Corner (21.11.): Länge "auto" (Lernmodus, 1 bis 3 Std.) oder Minuten, Teaser-Short an/aus, Banner-Variante A/B/C
                   "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_per_day": 2,
-                  "relax_mode": "doku", "relax_doku_hour": 18,
+                  "relax_mode": "wissen", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus
@@ -1048,7 +1048,7 @@ def relax_overview(cfg, st):
         if u.get("idea"):
             used[u["idea"]] = used.get(u["idea"], 0) + 1
     length = cfg.get("relax_length", "auto")
-    mode = cfg.get("relax_mode", "doku")
+    mode = cfg.get("relax_mode", "wissen")
     plan = entspannung.plan(ups, length, today, int(st.get("relax_n", 0)), 7, entspannung.slots(cfg), st.get("relax_cap"))
     if mode == "doku":   # seit 30.11.2026: der Plan sind die nächsten ungesendeten Dokus zum Einschlafen
         import doku
@@ -1057,15 +1057,22 @@ def relax_overview(cfg, st):
         nxt = [x for x in doku.scripts() if x["id"] not in sent][:7]
         plan = [{"title": doku.title(x), "scene": x.get("scene"), "scene_name": entspannung.SCENES.get(x.get("scene"), ""),
                  "minutes": 60, "day": (today + _dt_days(k)).isoformat(), "hour": hour} for k, x in enumerate(nxt)]
+    if mode == "wissen":   # seit 09.12.2026: die nächsten ungesendeten Erklärvideos, reihum auf die Sendeplätze verteilt
+        import wissen
+        sent = {u.get("wissen") for u in ups if u.get("wissen")}
+        hrs = entspannung.slots(cfg)
+        nxt = wissen.pending(sent)[:8]
+        plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short",
+                 "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
     return {"mode": mode, "mode_name": entspannung.MODES.get(mode, mode),
-            "doku_open": len(plan) if mode == "doku" else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
+            "doku_open": len(plan) if mode in ("doku", "wissen") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
             "channel": read("relaxchannel.json", None) if cfg["relax_token"] else None,
-            "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode == "doku" else cfg["relax_hour"],
+            "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode in ("doku", "wissen") else cfg["relax_hour"],
             "length": length, "shorts": bool(cfg.get("relax_shorts", True)), "banner": cfg.get("relax_banner", "A"),
             "branded": info.get("branded"), "last": st.get("relax_last"), "error": info.get("error"),
             "error_text": relax_error_text(info.get("error")), "phase": st.get("relax_phase") or "", "cap": st.get("relax_cap"), "notice": info.get("notice") or "", "verify": bool(info.get("verify")), "stats_at": info.get("stats_at"),
             "uploads": ups[-60:][::-1], "learn": learnt,
-            "plan": plan, "per_day": 1 if mode == "doku" else int(cfg.get("relax_per_day", 2)), "slots": entspannung.slots(cfg),
+            "plan": plan, "per_day": len(entspannung.slots(cfg)) if mode in ("doku", "wissen") else int(cfg.get("relax_per_day", 2)), "slots": entspannung.slots(cfg),
             "ideas": [{"id": i["id"], "scene": entspannung.SCENES[i["scene"]], "title": i["title"], "thumb": i["thumb"],
                        "layers": i["layers"], "used": used.get(i["id"], 0)} for i in entspannung.IDEAS],
             "variants": entspannung.BRAND_VARIANTS}

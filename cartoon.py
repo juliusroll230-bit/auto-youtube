@@ -29,10 +29,15 @@ CHROME = os.environ.get("CHROME_PATH", "")
 
 TYPES = {"figur", "zwei", "gruppe", "objekt", "zahl", "jahr", "liste", "vergleich", "horror", "monster", "titel",
          "akte", "raetsel", "karte", "firma", "modell"}
+FLAT_TYPES = {"planet", "koerper", "teilchen", "welle", "skala"}   # nur in der flachen Welt ("welt": "flach", seit 09.12.2026)
+FLAT_BODIES = {"erde", "mond", "sonne", "mars", "venus", "merkur", "jupiter", "saturn", "uranus", "neptun", "stern",
+               "schwarzes_loch", "zelle", "atom"}
+FLAT_ORGANS = {"gehirn", "herz", "lunge", "magen", "darm", "haut", "muskeln", "knochen", "augen", "blut"}
+FLAT_PARTICLES = {"zellen", "viren", "blut", "wasser", "atome", "sterne"}
 MOODS_VIDEO = set(learn.VOICES_FOR_MOOD)  # Stimmung des ganzen Videos: Musik, Licht, Stimme
 PLACES = {"strand", "meer", "stadt", "wald", "feld", "nacht", "haus", "kinderzimmer", "keller", "schule", "buero",
           "labor", "weltall", "wueste", "burg", "dorf", "farbe", "friedhof", "spukhaus", "krankenhaus", "strasse",
-          "dunkelwald"}
+          "dunkelwald", "koerper", "natur", "erde"}
 MOODS = {"freude", "angst", "staunen", "wut", "traurig", "denken", "cool", "neutral", "k_o"}
 ACTIONS = {"steht", "zeigt", "winkt", "jubelt", "rennt", "zittert", "denkt", "faellt", "schockiert", "haende",
            "schlurft", "versteckt", "tanzt", "schlaegt"}
@@ -40,7 +45,7 @@ BLOCK_ACTIONS = {"tanzt", "schlaegt"}   # nur in der Blockwelt (3D), seit 28.11.
 WEATHER = {"regen", "nebel", "blitz", "schnee"}
 MONSTERS = {"zombie", "geist", "schatten"}
 COLORS = {"rot", "blau", "gelb", "gruen", "lila", "navy"}
-WORLDS = {"strich", "block"}  # block: 3D-Blockfiguren (cartoon/web/block3d.js)
+WORLDS = {"strich", "block", "flach"}  # block: 3D-Blockfiguren (block3d.js), flach: Flat-Vektor-Wissen (flach.js)
 HATS = {"keiner", "bandana", "matrose", "kapitaen", "krone", "zylinder", "helm", "muetze", "hexe", "ritter"}
 # Szene "modell" (seit 04.12.2026, nach dem Vorbild von 3D-Technik-Shorts): fertige Modelle aus cartoon/web/modelle.js
 # oder eigene Teile ("modell": {"teile": [{"form": "kiste", "pos": [x, y, z], "groesse": [b, h, t], "farbe": "rot"}, ...]}).
@@ -79,6 +84,28 @@ def model_errors(m, where):
     return errs
 
 
+def flat_errors(sc, i):
+    """Felder der flachen Szenen (cartoon/web/flach.js) prüfen."""
+    errs, typ = [], sc.get("typ")
+    names = [b if isinstance(b, str) else (b or {}).get("name") for b in sc.get("koerper") or []]
+    if typ == "planet" and not (names or sc.get("objekt") in FLAT_BODIES):
+        errs.append(f"Segment {i}: planet braucht koerper (1 bis 4) oder objekt")
+    for n in names:
+        if n not in FLAT_BODIES:
+            errs.append(f"Segment {i}: Körper {n}, erlaubt: {', '.join(sorted(FLAT_BODIES))}")
+    if len(names) > 4:
+        errs.append(f"Segment {i}: höchstens 4 koerper")
+    if typ == "koerper" and sc.get("organ") not in FLAT_ORGANS:
+        errs.append(f"Segment {i}: organ {sc.get('organ')}, erlaubt: {', '.join(sorted(FLAT_ORGANS))}")
+    if typ == "teilchen" and sc.get("art", "zellen") not in FLAT_PARTICLES:
+        errs.append(f"Segment {i}: art {sc.get('art')}, erlaubt: {', '.join(sorted(FLAT_PARTICLES))}")
+    if typ == "skala" and not 2 <= len(sc.get("punkte") or []) <= 5:
+        errs.append(f"Segment {i}: skala braucht 2 bis 5 punkte")
+    if sc.get("text") and len(str(sc["text"])) > 28:
+        errs.append(f"Segment {i}: text länger als 28 Zeichen")
+    return errs
+
+
 def is_long(spec):
     """Langes Video (Querformat, ab 8 Minuten) statt Short."""
     return spec.get("laenge") == "lang"
@@ -99,6 +126,11 @@ def validate(spec):
             errs.append(f"{len(segs)} Segmente, erlaubt sind 40 bis 140 (lange Videos)")
         if not 1200 <= words <= 2600:
             errs.append(f"{words} Wörter, ein langes Video braucht 1200 bis 2600 (ca. 7 bis 14 Minuten)")
+    elif spec.get("format") == "wissen":   # Quiet Corner Wissen (seit 09.12.2026): Erklär-Shorts 30 bis 60 s
+        if not 6 <= len(segs) <= 16:
+            errs.append(f"{len(segs)} Segmente, erlaubt sind 6 bis 16 (Wissen-Short)")
+        if not 70 <= words <= 160:
+            errs.append(f"{words} Wörter, ein Wissen-Short braucht 70 bis 160 (ca. 30 bis 60 s)")
     elif spec.get("format") == "stadt":   # Stadt-Geschichten (seit 06.12.2026): die Hits dauern 50 bis 180 s, zu kurze Kopien floppen
         if not 6 <= len(segs) <= 26:
             errs.append(f"{len(segs)} Segmente, erlaubt sind 6 bis 26 (Stadt-Geschichte)")
@@ -163,8 +195,11 @@ def validate(spec):
             errs.append(f"Segment {i}: Feld szene fehlt")
             continue
         typ = sc.get("typ")
-        if typ not in TYPES:
-            errs.append(f"Segment {i}: Typ {typ}")
+        flat = spec.get("welt") == "flach"
+        if typ not in TYPES and not (flat and typ in FLAT_TYPES):
+            errs.append(f"Segment {i}: Typ {typ}" + (" (gibt es nur in der flachen Welt)" if typ in FLAT_TYPES else ""))
+        if flat:
+            errs += flat_errors(sc, i)
         if sc.get("ort") and sc["ort"] not in PLACES:
             errs.append(f"Segment {i}: Ort {sc['ort']}")
         if sc.get("gefuehl") and sc["gefuehl"] not in MOODS:
