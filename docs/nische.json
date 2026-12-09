@@ -1,18 +1,18 @@
 {
- "videos": 86,
- "median": 839,
+ "videos": 92,
+ "median": 836,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
    "videos": 11,
    "median": 893,
-   "faktor": 1.06
+   "faktor": 1.07
   },
   {
    "value": "Warum …?",
    "videos": 23,
    "median": 885,
-   "faktor": 1.05
+   "faktor": 1.06
   },
   {
    "value": "Ich-Geschichte",
@@ -24,17 +24,17 @@
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 0.93
+   "faktor": 0.94
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 27,
+   "videos": 32,
    "median": 531,
-   "faktor": 0.63
+   "faktor": 0.64
   },
   {
    "value": "Frage",
-   "videos": 10,
+   "videos": 11,
    "median": 266,
    "faktor": 0.32
   },
@@ -50,7 +50,7 @@
    "value": "Körper & Sinne",
    "videos": 24,
    "median": 868,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
@@ -60,9 +60,9 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 13,
-   "median": 857,
-   "faktor": 1.02
+   "videos": 18,
+   "median": 837,
+   "faktor": 1.0
   },
   {
    "value": "Natur & Erde",
@@ -81,13 +81,19 @@
    "videos": 9,
    "median": 21,
    "faktor": 0.03
+  },
+  {
+   "value": "Technik & Alltag",
+   "videos": 3,
+   "median": 4,
+   "faktor": 0.0
   }
  ],
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 39,
-   "median": 870,
+   "videos": 45,
+   "median": 868,
    "faktor": 1.04
   },
   {
@@ -100,21 +106,15 @@
  "hook_art": [
   {
    "value": "Zahl/Rekord",
-   "videos": 8,
-   "median": 948,
-   "faktor": 1.13
+   "videos": 9,
+   "median": 899,
+   "faktor": 1.08
   },
   {
    "value": "Frage an dich",
-   "videos": 28,
-   "median": 885,
-   "faktor": 1.05
-  },
-  {
-   "value": "Regel/Countdown",
-   "videos": 20,
-   "median": 857,
-   "faktor": 1.02
+   "videos": 29,
+   "median": 868,
+   "faktor": 1.04
   },
   {
    "value": "Ich-Moment",
@@ -126,6 +126,12 @@
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
+   "faktor": 1.0
+  },
+  {
+   "value": "Regel/Countdown",
+   "videos": 24,
+   "median": 839,
    "faktor": 1.0
   },
   {
@@ -144,15 +150,15 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 63,
+   "videos": 68,
    "median": 868,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 10,
-   "median": 722,
-   "faktor": 0.86
+   "videos": 11,
+   "median": 484,
+   "faktor": 0.58
   }
  ],
  "gewinner": [
@@ -250,6 +256,6 @@
    "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-08T20:49:53+00:00",
+ "updated_at": "2026-12-09T11:24:18+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
