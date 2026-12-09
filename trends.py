@@ -224,6 +224,70 @@ def discover(key, now=None, get=None, queries=QUERIES):
     return [c for c in seen.values() if (c.get("subs") or 0) >= MIN_SUBS]
 
 
+DUR = re.compile(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
+# Längen-Gruppen für Shorts (seit 10/2024 bis 3 Minuten erlaubt)
+LAENGEN = [("bis 20 s", 0, 20), ("21-35 s", 21, 35), ("36-50 s", 36, 50), ("51-60 s", 51, 60), ("61-90 s", 61, 90), ("über 90 s", 91, 10 ** 6)]
+
+
+def seconds(iso):
+    m = DUR.fullmatch(iso or "")
+    if not m or not any(m.groups()):
+        return None
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + s
+
+
+def details(ids, key, get=None, limit=1000):
+    """Format-Daten der Videos (Länge, Likes, Kommentare, Tags) über videos.list, 1 Einheit je 50 Videos.
+    Julius 09.12.2026: „die Formate und alles, was das Video macht, für unsere Videos lernen“. Nur Zahlen, kein Video wird geladen."""
+    out, ids = {}, list(dict.fromkeys(ids))[:limit]
+    for i in range(0, len(ids), 50):
+        try:
+            res = _api("videos", {"part": "contentDetails,statistics,snippet", "id": ",".join(ids[i:i + 50]), "maxResults": 50}, key, get)
+        except Exception as e:  # ein Block darf die anderen nicht stoppen
+            print("Video-Details fehlgeschlagen:", e)
+            continue
+        for it in res.get("items", []):
+            st, sn = it.get("statistics") or {}, it.get("snippet") or {}
+            out[it["id"]] = {"sek": seconds((it.get("contentDetails") or {}).get("duration")),
+                             "likes": int(st["likeCount"]) if "likeCount" in st else None,
+                             "kommentare": int(st["commentCount"]) if "commentCount" in st else None,
+                             "tags": len(sn.get("tags") or []), "beschreibung": len(sn.get("description") or "")}
+    return out
+
+
+def laenge_gruppe(sek):
+    for name, lo, hi in LAENGEN:
+        if lo <= sek <= hi:
+            return name
+    return None
+
+
+def formate(week, det, base):
+    """Was die Top-Shorts der Woche anders machen als alle: Länge, Kommentare und Likes pro 1.000 Aufrufe, Tags."""
+    shorts = [(v, det[v["id"]]) for v in week if v["short"] and v["id"] in det and det[v["id"]]["sek"]]
+    if len(shorts) < 10:
+        return {}
+    top = shorts[:max(10, len(shorts) // 10)]
+
+    def med(rows, f):
+        vs = [x for x in (f(v, d) for v, d in rows) if x is not None]
+        return round(statistics.median(vs), 1) if vs else None
+    per_k = lambda key: (lambda v, d: d[key] * 1000 / v["views"] if d.get(key) is not None and v["views"] else None)  # noqa: E731
+    groups = {}
+    for v, d in shorts:
+        groups.setdefault(laenge_gruppe(d["sek"]), []).append(v)
+    laengen = sorted(({"name": k, "n": len(vs), "kanaele": len({v["cid"] for v in vs}),
+                       "faktor": _ratio([_log(v["per_day"]) for v in vs], base)} for k, vs in groups.items() if k),
+                     key=lambda g: [n for n, _, _ in LAENGEN].index(g["name"]))
+    return {"shorts": len(shorts),
+            "sekunden": {"top": med(top, lambda v, d: d["sek"]), "alle": med(shorts, lambda v, d: d["sek"])},
+            "kommentare_pro_1000": {"top": med(top, per_k("kommentare")), "alle": med(shorts, per_k("kommentare"))},
+            "likes_pro_1000": {"top": med(top, per_k("likes")), "alle": med(shorts, per_k("likes"))},
+            "tags": {"top": med(top, lambda v, d: d["tags"]), "alle": med(shorts, lambda v, d: d["tags"])},
+            "laengen": laengen}
+
+
 # --- Kanäle lesen (RSS, ohne Schlüssel) ----------------------------------------------------------
 
 def scan(pool, fetch=None, workers=8):
@@ -241,7 +305,7 @@ def scan(pool, fetch=None, workers=8):
 
 # --- Auswerten -----------------------------------------------------------------------------------
 
-def analyze(pool, feeds, history=(), now=None):
+def analyze(pool, feeds, history=(), now=None, det=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     week, last_scan = [], {}
     for cid, vids in feeds.items():
@@ -326,7 +390,10 @@ def analyze(pool, feeds, history=(), now=None):
     for v in week:
         je_nische.setdefault(v["nische"] or "Sonstiges", []).append(v)
     je_nische = {k: [_slim(v) for v in _spread(vs, 5)] for k, vs in je_nische.items()}
-    return {"videos": len(week), "kanaele_mit_videos": len({v["cid"] for v in week}),
+    for v in week:   # Länge je Video in den Listen (nur mit Schlüssel)
+        if det and v["id"] in det and det[v["id"]]["sek"]:
+            v["sek"] = det[v["id"]]["sek"]
+    return {"videos": len(week), "kanaele_mit_videos": len({v["cid"] for v in week}), "format": formate(week, det or {}, base),
             "top_videos": [_slim(v) for v in _spread(week, 25)], "je_nische": je_nische,
             "muster": muster, "woerter": woerter[:30], "steigend": [w for w in woerter if w["steigt"]][:12], "memes": memes[:12],
             "titelbau": titelbau, "vergleich": vergleich,
@@ -347,7 +414,7 @@ def _spread(vids, n, per_channel=2):
 
 
 def _slim(v):
-    return {k: v[k] for k in ("title", "channel", "lang", "nische", "per_day", "views", "short", "muster")} | {
+    return {k: v[k] for k in ("title", "channel", "lang", "nische", "per_day", "views", "short", "muster", "sek") if k in v} | {
         "url": ("https://www.youtube.com/shorts/" if v["short"] else "https://www.youtube.com/watch?v=") + v["id"]}
 
 
@@ -377,11 +444,26 @@ def hints(res):
             out.append(f"Top-Videos haben kürzere Titel ({top['words']:.0f} gegen {alle['words']:.0f} Wörter).")
         if top["emoji"] - alle["emoji"] >= 20:
             out.append(f"Top-Videos enden öfter mit Emoji ({top['emoji']} % gegen {alle['emoji']} %).")
-    return out[:7]
+    fm = res.get("format") or {}
+    sek = fm.get("sekunden") or {}
+    if sek.get("top") and sek.get("alle"):
+        out.append(f"Top-Shorts dauern im Mittel {sek['top']:.0f} s (alle {sek['alle']:.0f} s). Skripte auf diese Länge bauen.")
+    best = [g for g in fm.get("laengen", []) if g["n"] >= 10 and g["kanaele"] >= 3 and (g["faktor"] or 0) >= 1.2]
+    if best:
+        g = max(best, key=lambda g: g["faktor"])
+        out.append(f"Länge {g['name']} läuft diese Woche {g['faktor']:.1f}× über dem Schnitt ({g['n']} Shorts, {g['kanaele']} Kanäle).")
+    km = fm.get("kommentare_pro_1000") or {}
+    if km.get("top") and km.get("alle") and km["top"] >= 1.5 * km["alle"]:
+        out.append(f"Top-Shorts bekommen {km['top']:.1f} Kommentare pro 1.000 Aufrufe (alle {km['alle']:.1f}): "
+                   "eine echte Frage zum Mitreden im Video oder im Feld frage hilft.")
+    return out[:9]
 
 
-def due(old, now=None):
+def due(old, now=None, key=None):
+    """Höchstens einmal pro Woche. Ausnahme: Der Schlüssel ist neu da (letzter Lauf ohne Suche), dann sofort."""
     now = now or dt.datetime.now(dt.timezone.utc)
+    if key and not (old.get("kanaele") or {}).get("suche"):
+        return True
     try:
         t = dt.datetime.fromisoformat(old["updated"])
     except (KeyError, TypeError, ValueError):
@@ -399,7 +481,13 @@ def run(pool, old=None, key=None, now=None, fetch=None, get=None):
     today = now.date().isoformat()
     new = merge_pool(pool, discover(key, now, get), today) if key else 0
     feeds = scan(pool, fetch)
-    res, last_scan = analyze(pool, feeds, old.get("verlauf", []), now)
+    det = {}
+    if key:   # Länge, Kommentare, Likes der Videos dieser Woche (die besten zuerst, höchstens 1.000 = 20 Einheiten)
+        week = [v for vids in feeds.values() if vids for v in vids
+                if (a := _age(v.get("published"), now)) is not None and MIN_AGE_DAYS <= a <= WEEK_DAYS]
+        week.sort(key=lambda v: v["views"] / max(_age(v.get("published"), now), 1), reverse=True)
+        det = details([v["id"] for v in week], key, get)
+    res, last_scan = analyze(pool, feeds, old.get("verlauf", []), now, det)
     for cid, info in last_scan.items():
         pool[cid].update(info)
     for cid, vids in feeds.items():   # Feed 3 Wochen hintereinander kaputt (Kanal gelöscht) -> raus
@@ -412,7 +500,8 @@ def run(pool, old=None, key=None, now=None, fetch=None, get=None):
                                           "phrasen": dict(sorted(phrasen.items(), key=lambda kv: -kv[1])[:200])}])
     trends = {"updated": now.isoformat(timespec="minutes"), "woche": now.strftime("%G-W%V"), "aktiv_ab": AKTIV_AB,
               "kanaele": {"pool": len(pool), "gelesen": sum(1 for v in feeds.values() if v is not None),
-                          "neu_gefunden": new, "entfernt": removed, "suche": bool(key), "ziel": MAX_POOL},
+                          "neu_gefunden": new, "entfernt": removed, "suche": bool(key), "ziel": MAX_POOL,
+                          "details": len(det)},
               **res, "hinweise": hints(res), "verlauf": verlauf[-HISTORY_WEEKS:],
               "regel": "Nur Art und Muster lernen (Titelbau, Art der Frage, Themenfeld). Keine Themen, Titel, Texte, "
                        "Bilder oder Videos 1:1 übernehmen, keine fremden Videos clippen, keine Marken oder Figuren."}
