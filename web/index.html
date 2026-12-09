@@ -1377,7 +1377,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#hauptkanal" data-tab="hauptkanal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10 9 5 3-5 3z"/></svg><span>Hauptkanal</span></a>
       <a href="#hauptkanal/community" data-tab="hauptkanal" data-sub="community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 12.5v-2M12 12.5V7.5M15.5 12.5V9.5"/></svg><span>Community-Posts</span></a>
       <a href="#clipi" data-tab="clipi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3.5"/><path d="m10.5 9 4 3-4 3z"/><path d="M9 5.5h6"/></svg><span>Clipi</span></a>
-      <a href="#ruhe" data-tab="ruhe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 20c3-4 6-7 10-10"/></svg><span>Quiet Corner</span></a>
+      <a href="#ruhe" data-tab="ruhe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span id="qcNav">Bohne erklärt</span></a>
       <a href="#en" data-tab="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
       <a href="#mia" data-tab="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
@@ -2105,8 +2105,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     <section class="view" id="v-ruhe" hidden>
       <div class="head">
         <div>
-          <h1>Quiet Corner</h1>
-          <p>Dein dritter Kanal, seit 09.12. mit animierten Wissensvideos auf Deutsch. Die Zentrale zeichnet und vertont sie, lernt, welches Format am besten läuft, und lädt täglich zwei hoch. Du musst nichts tun.</p>
+          <h1 id="qcH1">Bohne erklärt</h1>
+          <p id="qcIntro">Dein dritter Kanal, seit 09.12. mit animierten Wissensvideos auf Deutsch. Die Zentrale zeichnet und vertont sie, lernt, welches Format am besten läuft, und lädt täglich zwei hoch. Du musst nichts tun.</p>
         </div>
       </div>
       <div class="qc-state" id="qcState"></div>
@@ -5947,12 +5947,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       b.appendChild(h("div", { cls: "acts" }, [go2]));
     }
     g.appendChild(b);
-    // Entspannungskanal: lange Videos (Lagerfeuer, Regen, Pendel), täglich eins
+    // Dritter Kanal: seit 09.12.2026 Wissen-Videos (vorher Entspannung)
     var RC = d.relax_channel || {}, rl = d.connect_relax || { status: "idle" }, rch = RC.channel || {};
-    var r = h("div", { cls: "chc" }, [chTop("yt", RC.connected && rch.thumbnail, "YouTube · Quiet Corner", RC.connected ? (rch.title || "Entspannungskanal") : "Nicht verbunden")]);
+    var r = h("div", { cls: "chc" }, [chTop("yt", RC.connected && rch.thumbnail, "YouTube · " + qcName(d), RC.connected ? (rch.title || qcName(d)) : "Nicht verbunden")]);
     if (RC.connected) {
       r.appendChild(chNums([[nf.format(rch.subscribers || 0), "Abonnenten"], [nf.format(rch.views || 0), "Aufrufe"], [nf.format(rch.videos || 0), "Videos"]]));
-      r.appendChild(h("span", { cls: "role" + (RC.on ? "" : " off"), text: RC.on ? "Täglich lange Videos · 3 bis 10 Std." : "Pausiert" }));
+      r.appendChild(h("span", { cls: "role" + (RC.on ? "" : " off"), text: RC.on ? (qcIsWissen(d) ? "Täglich 2 Wissen-Videos · " + (RC.slots || [13, 19]).join(" und ") + " Uhr" : "Täglich lange Videos") : "Pausiert" }));
       if (RC.error) r.appendChild(h("p", { cls: "msg err", text: "Letzter Versuch fehlgeschlagen: " + RC.error }));
       var tg = h("button", { cls: "btn sm", type: "button", text: RC.on ? "Pausieren" : "Wieder starten" });
       tg.disabled = preview;
@@ -5964,7 +5964,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       offr.disabled = preview;
       offr.addEventListener("click", function () { if (offr.dataset.sure) api("api/relax/disconnect").then(soon); else { offr.dataset.sure = "1"; offr.textContent = "Wirklich trennen?"; } });
       nw.classList.remove("primary");
-      r.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm", href: "#ruhe", text: "Übersicht" }), uiDots("ch-relax", [nw, tg, offr], "Mehr zu Quiet Corner")]));
+      r.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm", href: "#ruhe", text: "Übersicht" }), uiDots("ch-relax", [nw, tg, offr], "Mehr zu " + qcName(d))]));
       (RC.uploads || []).forEach(function (u) {
         r.appendChild(h("p", { text: u.at + " · " }, [h("a", { href: "https://youtu.be/" + u.video_id, target: "_blank", rel: "noopener", text: u.title })]));
       });
@@ -6331,6 +6331,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     S.sch = sch;
     renderHeader(d);
     renderBadges(d);
+    qcBrandName(d);
     // Nur der sichtbare Reiter zeichnet (Diagramme, Agenten-Dorf, Galerie); beim Reiterwechsel kommt render() erneut
     var pg = NAV.page;
     if (pg === "zentrale") renderCenter(d, sch);
@@ -6792,7 +6793,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function relaxConnectUI(d, into) {
     var rl = d.connect_relax || { status: "idle" }, RC = d.relax_channel || {}, preview = !S.live;
     if (rl.status === "code") {
-      into.appendChild(h("p", { text: "Schritt 1: Google-Seite öffnen und anmelden. Schritt 2: Diesen Code eingeben und bei Google deinen neuen Kanal Quiet Corner wählen:" }));
+      into.appendChild(h("p", { text: "Schritt 1: Google-Seite öffnen und anmelden. Schritt 2: Diesen Code eingeben und bei Google deinen dritten Kanal (" + qcName(d) + ", früher Quiet Corner) wählen:" }));
       into.appendChild(h("div", { cls: "code", text: rl.user_code }));
       into.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm primary", href: rl.verification_url || "https://www.google.com/device", target: "_blank", rel: "noopener", text: "google.com/device öffnen" })]));
       into.appendChild(h("p", { cls: "msg", text: "Die Zentrale wartet jetzt und verbindet sich von selbst, sobald du bei Google bestätigt hast." }));
@@ -6802,11 +6803,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     else if (RC.expired) into.appendChild(h("p", { cls: "msg err", text: "Die Verbindung ist abgelaufen. Einfach neu verbinden." }));
     if (!d.connected) into.appendChild(h("p", { cls: "msg err", text: "Zuerst muss der Hauptkanal verbunden sein (Reiter Kanäle, oben). Danach geht dieser Knopf." }));
     if (preview) into.appendChild(h("p", { cls: "msg err", text: "Die Zentrale ist gerade nicht erreichbar. Seite neu laden oder die App auf dem Server neu starten." }));
-    var go = h("button", { cls: "btn sm primary", type: "button", text: rl.status === "start" ? "Startet …" : "Entspannungskanal verbinden" });
+    var go = h("button", { cls: "btn sm primary", type: "button", text: rl.status === "start" ? "Startet …" : "Dritten Kanal verbinden" });
     go.disabled = preview || !d.connected || rl.status === "start";
     go.addEventListener("click", function () {
       go.disabled = true; go.textContent = "Startet …"; toast("Code wird bei Google geholt, einen Moment …");
-      api("api/relax/connect").then(function () { poll(1500); soon(); }, function (e) { toast(e.message); go.disabled = false; go.textContent = "Entspannungskanal verbinden"; });
+      api("api/relax/connect").then(function () { poll(1500); soon(); }, function (e) { toast(e.message); go.disabled = false; go.textContent = "Dritten Kanal verbinden"; });
     });
     into.appendChild(h("div", { cls: "acts" }, [go]));
   }
@@ -6817,11 +6818,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var st = clear($("qcState"));
     if (!Q.connected) {
       st.appendChild(h("span", { cls: "dot", style: "background:var(--err)" }));
-      st.appendChild(h("p", { cls: "msg", text: Q.expired ? "Die Verbindung zum Kanal ist abgelaufen. Einmal neu verbinden, dann läuft alles weiter." : "Noch nicht verbunden. Unten auf „Entspannungskanal verbinden“ klicken und bei Google den Kanal Quiet Corner wählen." }));
+      st.appendChild(h("p", { cls: "msg", text: Q.expired ? "Die Verbindung zum Kanal ist abgelaufen. Einmal neu verbinden, dann läuft alles weiter." : "Noch nicht verbunden. Unten auf „Dritten Kanal verbinden“ klicken und bei Google den Kanal " + qcName(d) + " (früher Quiet Corner) wählen." }));
       var cw = h("div", { cls: "qc-connect" }); st.appendChild(cw); relaxConnectUI(d, cw);
     } else {
       st.appendChild(h("span", { cls: "dot", style: "background:" + (Q.error_text ? "var(--warn, #e7c98f)" : "var(--ok)") }));
-      st.appendChild(h("p", { cls: "msg" + (Q.error_text ? " err" : ""), text: Q.phase ? "Gerade: " + Q.phase : Q.error_text ? Q.error_text : (Q.on ? "Läuft. Verbunden mit " + (ch.title || "Quiet Corner") + ", täglich ab " + Q.hour + " Uhr ein neues Video." : "Pausiert. Es wird nichts hochgeladen.") }));
+      st.appendChild(h("p", { cls: "msg" + (Q.error_text ? " err" : ""), text: Q.phase ? "Gerade: " + Q.phase : Q.error_text ? Q.error_text : (Q.on ? "Läuft. Verbunden mit " + (ch.title || qcName(d)) + (qcIsWissen(d) ? ", täglich um " + (Q.slots || [13, 19]).join(" und ") + " Uhr ein Wissen-Video." : ", täglich ab " + Q.hour + " Uhr ein neues Video.") : "Pausiert. Es wird nichts hochgeladen.") }));
       if (ch.id) st.appendChild(h("a", { cls: "btn sm", href: "https://www.youtube.com/channel/" + ch.id, target: "_blank", rel: "noopener", text: "Kanal ansehen" }));
     }
     if (Q.connected && Q.notice) st.appendChild(h("p", { cls: "msg err", style: "flex-basis:100%" }, [h("span", { text: Q.notice + " " }), Q.verify ? h("a", { href: "https://www.youtube.com/verify", target: "_blank", rel: "noopener", text: "Jetzt bestätigen" }) : null]));
@@ -6836,7 +6837,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var n = clear($("qcNext"));
     $("qcNextSub").textContent = (Q.per_day || 1) + (Q.per_day === 1 ? " Video" : " Videos") + " am Tag, ab " + (Q.slots || [Q.hour]).join(" und ") + " Uhr";
     if (nx) {
-      n.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: nx.title }), h("span", { text: nx.scene_name + " · " + (nx.minutes / 60) + " Std." + (Q.shorts ? " · dazu ein Teaser-Short" : "") })])]));
+      n.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: nx.title }), h("span", { text: qcIsWissen(d) ? qcKind(d, nx) + (nx.hour != null ? " · " + nx.hour + " Uhr" : "") : nx.scene_name + " · " + (nx.minutes / 60) + " Std." + (Q.shorts ? " · dazu ein Teaser-Short" : "") })])]));
     }
     var pd = h("select", { "aria-label": "Videos am Tag" }, [1, 2, 3].map(function (x) { return h("option", { value: x, text: x + (x === 1 ? " Video am Tag" : " Videos am Tag") }); }));
     pd.value = String(Q.per_day || 2);
@@ -6848,17 +6849,18 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var now = h("button", { cls: "btn sm", type: "button", text: "Jetzt bauen und hochladen" });
     now.addEventListener("click", function () { api("api/relax/now").then(function () { toast("Wird gebaut, dauert ca. 10 bis 20 Minuten"); soon(); }, function (e) { toast(e.message); }); });
     [pd, sh, on, now].forEach(function (e) { e.disabled = !live || !Q.connected; });
-    if (Q.mode === "doku" || Q.mode === "wissen") pd.hidden = true;   // Doku zum Einschlafen: immer 1 am Tag
+    if (Q.mode === "doku" || Q.mode === "wissen") pd.hidden = true;
+    if (Q.mode === "wissen") sh.hidden = true;   // Wissen-Videos sind selbst Shorts, kein Teaser nötig   // Doku zum Einschlafen: immer 1 am Tag
     // Länge und Uhrzeit regelt die App selbst (Lernmodus): hier nur anzeigen, ändern unter Kanäle > Erweitert
     if (Q.mode === "wissen") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Wissen: animierte Erklärvideos auf Deutsch, " + (Q.slots || []).map(x => x + " Uhr").join(" und ") + " · " + (Q.doku_open ? Q.doku_open + " Video" + (Q.doku_open === 1 ? "" : "s") + " bereit" : "wartet auf neue Skripte") }));
     if (Q.mode === "doku") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Doku zum Einschlafen auf Deutsch, ca. 1 Stunde · " + (Q.doku_open ? Q.doku_open + " Doku" + (Q.doku_open === 1 ? "" : "s") + " bereit" : "wartet auf die nächste Doku") }));
-    else n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Länge " + (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "wählt der Lernmodus") + " · letztes Video ab " + Q.hour + " Uhr" }));
-    n.appendChild(uiFold("qc-set", "Einstellungen", [h("div", { cls: "qc-set" }, [pd, sh, on, now]), h("p", { cls: "label" }, [h("span", { text: "Länge und Uhrzeit: " }), h("a", { href: "#kanal/erweitert", text: "Kanäle > Erweitert" })])], (Q.per_day || 1) + " am Tag · " + (Q.on ? "an" : "pausiert")));
+    else if (Q.mode !== "wissen") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Länge " + (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "wählt der Lernmodus") + " · letztes Video ab " + Q.hour + " Uhr" }));
+    n.appendChild(uiFold("qc-set", "Einstellungen", [h("div", { cls: "qc-set" }, [pd, sh, on, now]), Q.mode === "wissen" ? h("p", { cls: "label", text: "Uhrzeit und Format wählt die App selbst." }) : h("p", { cls: "label" }, [h("span", { text: "Länge und Uhrzeit: " }), h("a", { href: "#kanal/erweitert", text: "Kanäle > Erweitert" })])], (Q.per_day || 1) + " am Tag · " + (Q.on ? "an" : "pausiert")));
 
     var pl = clear($("qcPlan"));
     plan.forEach(function (p, i) {
-      pl.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: p.title }), h("span", { text: (i === 0 ? "Als Nächstes" : fDayS.format(new Date(p.day + "T12:00:00"))) + (p.hour != null ? ", ab " + p.hour + " Uhr" : "") + " · " + p.scene_name })]),
-        h("div", { cls: "n" }, [h("span", { text: (p.minutes / 60) + " Std." })])]));
+      pl.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: p.title }), h("span", { text: (i === 0 ? "Als Nächstes" : fDayS.format(new Date(p.day + "T12:00:00"))) + (p.hour != null ? ", ab " + p.hour + " Uhr" : "") + (qcIsWissen(d) ? "" : " · " + p.scene_name) })]),
+        h("div", { cls: "n" }, [h("span", { text: qcIsWissen(d) ? qcKind(d, p) : (p.minutes / 60) + " Std." })])]));
     });
 
     var up = clear($("qcUps"));
@@ -6868,7 +6870,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       up.appendChild(h("div", { cls: "qc-row" }, [
         h("img", { src: "https://i.ytimg.com/vi/" + u.video_id + "/mqdefault.jpg", alt: "", loading: "lazy" }),
         h("div", null, [h("a", { href: "https://youtu.be/" + u.video_id, target: "_blank", rel: "noopener" }, [h("b", { text: u.title })]),
-          h("span", { text: fDayS.format(new Date(u.at + "T12:00:00")) + " · " + ((u.minutes || 0) / 60) + " Std." + (u.teaser_id ? " · Teaser: " + nf.format(u.teaser_views || 0) + " Aufrufe" : "") })]),
+          h("span", { text: fDayS.format(new Date(u.at + "T12:00:00")) + " · " + (u.wissen ? qcKind(d, u) : ((u.minutes || 0) / 60) + " Std.") + (u.teaser_id ? " · Teaser: " + nf.format(u.teaser_views || 0) + " Aufrufe" : "") })]),
         h("div", { cls: "n" }, [h("b", { text: nf.format(u.views || 0) }), h("span", { text: u.per_day != null ? nf.format(Math.round(u.per_day)) + " pro Tag" : "Aufrufe" })])]));
     });
 
@@ -7098,7 +7100,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
-    ruhe: { name: "Quiet Corner", subs: [["plan", "Als Nächstes", ["@Als Nächstes"]], ["hoch", "Hochgeladen", ["@Hochgeladen"]], ["lernen", "Was am besten läuft", ["@Was am besten läuft"]], ["look", "Kanal-Look", ["@Kanal-Look"]]] },
+    ruhe: { name: "Bohne erklärt", subs: [["plan", "Als Nächstes", ["@Als Nächstes"]], ["hoch", "Hochgeladen", ["@Hochgeladen"]], ["lernen", "Was am besten läuft", ["@Was am besten läuft"]], ["look", "Kanal-Look", ["@Kanal-Look"]]] },
     social: { name: "Insta & TikTok" },
     mia: { name: "Mia (Twitch)" },
     kampagnen: { name: "Kampagnen", subs: [["kampagnen", "Kampagnen", [".newc", ".wpc", ".vsc", ".more"]], ["freigabe", "Freigabe", ["#camps"]], ["einreichen", "Einreichen", ["#erCard"]], ["statistik", "Statistik", ["#erStats", "#erCr"]]] },
@@ -7307,7 +7309,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var rc = d.relax_channel || {};
       return [kpTile("Hauptkanal", st(d.connected), "60 Sekunden Wissen", cl(d.connected)),
         kpTile("Clipi", st((d.clip_channel || {}).connected), "Clip-Kanal", cl((d.clip_channel || {}).connected)),
-        kpTile("Quiet Corner", st(rc.connected), "Entspannungskanal", cl(rc.connected)),
+        kpTile(qcName(d), st(rc.connected), qcIsWissen(d) ? "Wissen-Kanal" : "Dritter Kanal", cl(rc.connected)),
         kpTile("Zuschauer-Daten", st((d.analytics || {}).connected), "YouTube Analytics", cl((d.analytics || {}).connected))];
     }
     return [];
@@ -7346,9 +7348,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "hauptkanal/videos": "Hier siehst du alle Videos, die schon online sind, mit ihren Aufrufen.",
     "hauptkanal/community": "Hier siehst du die Community-Posts für heute: Text kopieren, in YouTube posten, hier abhaken.",
     "clipi": "Hier siehst du deinen Clip-Kanal. Du ziehst Videos rein, Clipi schneidet und postet sie von selbst.",
-    "ruhe/plan": "Hier siehst du, welches lange Entspannungsvideo als Nächstes auf Quiet Corner kommt. Das läuft von selbst.",
-    "ruhe/hoch": "Hier siehst du alle Videos, die Quiet Corner schon hochgeladen hat.",
-    "ruhe/lernen": "Hier siehst du, welche Szenen und Längen bei Quiet Corner die meisten Aufrufe bringen.",
+    "ruhe/plan": "Hier siehst du, welche Wissen-Videos als Nächstes kommen. Das läuft von selbst.",
+    "ruhe/hoch": "Hier siehst du alle Videos, die der dritte Kanal schon hochgeladen hat.",
+    "ruhe/lernen": "Hier siehst du, welches Format die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden.",
     "ruhe/look": "Hier siehst du Name, Banner, Profilbild und Wasserzeichen des Kanals.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
     "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
@@ -7521,12 +7523,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         if (!CC.connected) return ["warn", "Wartet", "Clip-Kanal nicht verbunden"];
         return [q.waiting ? "ok" : "warn", q.waiting ? "Läuft automatisch" : "Wartet", stNum(q.waiting, "Clip wartet", "Clips warten"), q.next && q.waiting ? "nächster " + whenTxt(new Date(q.next)) : nf.format(q.per_day || 0) + " pro Tag"]; } },
     // Quiet Corner
-    { q: "v-ruhe@Als Nächstes", what: "Das nächste lange Video. Szene, Länge und Uhrzeit wählt die App selbst.", st: stQuiet },
+    { q: "v-ruhe@Als Nächstes", what: "Das nächste Video. Format und Uhrzeit wählt die App selbst.", st: stQuiet },
     { q: "v-ruhe@Plan für 7 Tage", what: "Was in den nächsten Tagen kommt. Die App wählt nach dem, was am besten läuft." },
-    { q: "v-ruhe@Hochgeladen", what: "Alle langen Videos auf Quiet Corner mit ihren Aufrufen.",
+    { q: "v-ruhe@Hochgeladen", what: "Alle Videos auf dem dritten Kanal mit ihren Aufrufen.",
       st: function (d) { var u = (d.relax_channel || {}).uploads || []; return [u.length ? "ok" : "warn", u.length ? "Läuft" : "Wartet", stNum(u.length, "Video", "Videos"), nf.format(u.reduce(function (a, x) { return a + (x.views || 0); }, 0)) + " Aufrufe"]; } },
-    { q: "v-ruhe@Was am besten läuft", what: "Welche Szene, Länge und Uhrzeit die meisten Aufrufe pro Tag bringt. Die App nimmt davon öfter." },
-    { q: "v-ruhe@Ideenliste", what: "Alle Video-Ideen für Quiet Corner, selbst gezeichnet und vertont." },
+    { q: "v-ruhe@Was am besten läuft", what: "Welches Format und welche Uhrzeit die meisten Aufrufe pro Tag bringt. Die App nimmt davon öfter und baut Gewinner mit neuem Thema nach." },
+    { q: "v-ruhe@Ideenliste", what: "Wie viele fertige Skripte je Format bereitliegen." },
     { q: "v-ruhe@Kanal-Look", what: "Name, Banner, Profilbild und Wasserzeichen. Die App setzt Banner und Wasserzeichen selbst, Name und Profilbild änderst du einmal von Hand.", fold: "Banner und Profilbild ansehen",
       st: function (d) { var Q = d.relax_channel || {}; return Q.branded ? ["done", "Erledigt", "Banner " + Q.branded.variant + " ist gesetzt"] : ["warn", "Wartet", "setzt die App nach dem Verbinden"]; } },
     // Instagram & TikTok
@@ -7615,12 +7617,33 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var due = P.filter(function (p) { return !p.done && p.hour <= new Date().getHours(); }).length;
     return [due ? "todo" : done >= P.length ? "done" : "ok", due ? "Zu tun" : done >= P.length ? "Erledigt" : "Läuft", done + " von " + P.length + " gepostet", due ? stNum(due, "Post ist dran", "Posts sind dran") : null];
   }
+  // Dritter Kanal: seit 09.12.2026 Wissen-Kanal mit eigenem Namen (relax_name, Standard „Bohne erklärt“)
+  function qcIsWissen(d) { var Q = (d && d.relax_channel) || {}; return !Q.mode || Q.mode === "wissen"; }
+  function qcName(d) { var Q = (d && d.relax_channel) || {}; return qcIsWissen(d) ? (Q.name || "Bohne erklärt") : "Quiet Corner"; }
+  function qcBrandName(d) {
+    var nm = qcName(d);
+    PAGES.ruhe.name = nm;
+    if ($("qcNav")) $("qcNav").textContent = nm;
+    if ($("qcH1")) $("qcH1").textContent = nm;
+    if ($("qcIntro")) $("qcIntro").textContent = qcIsWissen(d)
+      ? "Dein dritter Kanal mit animierten Wissensvideos auf Deutsch: Erklärung, Was wäre wenn, wahre Geschichte und Wissenschaft hinter Serien. Die Zentrale zeichnet und vertont sie, lernt, welches Format am besten läuft, baut Gewinner mit neuem Thema nach und lädt täglich zwei hoch. Du musst nichts tun."
+      : "Dein dritter Kanal. Die Zentrale baut die Videos und lädt sie von selbst hoch. Du musst nichts tun.";
+    INTRO["ruhe/plan"] = qcIsWissen(d) ? "Hier siehst du, welche Wissen-Videos als Nächstes auf " + nm + " kommen. Das läuft von selbst." : "Hier siehst du, welches lange Video als Nächstes auf " + nm + " kommt. Das läuft von selbst.";
+    INTRO["ruhe/hoch"] = "Hier siehst du alle Videos, die " + nm + " schon hochgeladen hat.";
+    INTRO["ruhe/lernen"] = qcIsWissen(d) ? "Hier siehst du, welches Format (Erklärung, Was wäre wenn, Geschichte, Serien) die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden." : "Hier siehst du, welche Szenen und Längen die meisten Aufrufe bringen.";
+  }
+  function qcKind(d, x) {   // kurze Zeile je Video: Format und Short/lang statt Stunden
+    var Q = (d && d.relax_channel) || {};
+    if (!qcIsWissen(d)) return ((x.minutes || 0) / 60) + " Std.";
+    var a = x.art && String((Q.arten || {})[x.art] || "").replace(/\s*\(.*\)$/, "");
+    return (a ? a + " · " : "") + (x.short === false || x.scene_name === "Langes Video" ? "langes Video" : "Short");
+  }
   function stQuiet(d) {
     var Q = d.relax_channel || {}, nx = (Q.plan || [])[0];
     if (!Q.connected) return ["warn", "Wartet", "Kanal nicht verbunden"];
     if (Q.error_text) return ["err", "Fehler", Q.error_text.slice(0, 60)];
     if (!Q.on) return ["off", "Aus", "pausiert"];
-    return ["ok", Q.phase ? "Arbeitet" : "Läuft automatisch", "nächstes ab " + (Q.slots || [Q.hour]).join(" und ") + " Uhr", nx ? (nx.minutes / 60) + " Std. " + (nx.scene_name || "") : null];
+    return ["ok", Q.phase ? "Arbeitet" : "Läuft automatisch", "nächstes ab " + (Q.slots || [Q.hour]).join(" und ") + " Uhr", nx ? (qcIsWissen(d) ? qcKind(d, nx) : (nx.minutes / 60) + " Std. " + (nx.scene_name || "")) : null];
   }
   function stPlat(d, plat) {
     var x = ((d.social_view || {})[plat]) || {}, so = (d.social || {})[plat] || {};
@@ -7645,7 +7668,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var plan = $("planForm") && $("planForm").closest(".card"), more = document.querySelector("details.more-set"), acts = $("postNow") && $("postNow").closest(".card");
       if (plan) adv.appendChild(uiFold("adv-hours", "Sendezeiten und Sichtbarkeit", [plan], "Wann hochgeladen wird", "adv")).id = "advHours";
       adv.appendChild(uiFold("adv-agents", "Agenten-Einstellungen", [h("div", { cls: "adv-ag", id: "advAgents" })], "Lernmodus, Abfrage-Intervalle, Clipper, Stimme", "adv"));
-      adv.appendChild(uiFold("adv-relax", "Quiet Corner: Länge und Uhrzeit", [h("div", { cls: "qc-set", id: "advRelax" })], "Länge automatisch", "adv"));
+      adv.appendChild(uiFold("adv-relax", "Dritter Kanal: Länge und Uhrzeit", [h("div", { cls: "qc-set", id: "advRelax" })], "Länge automatisch", "adv"));
       if (more) adv.appendChild(more);
       if (acts) adv.appendChild(uiFold("adv-acts", "Von Hand anstoßen", [acts], "Jetzt ein Video posten, alles aktualisieren", "adv"));
     }
@@ -7772,7 +7795,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     hr.addEventListener("change", function () { save({ hour: Number(hr.value) }); });
     len.disabled = hr.disabled = !S.live || !Q.connected;
     box.appendChild(len); box.appendChild(hr);
-    if (!Q.connected) box.appendChild(h("p", { cls: "label", text: "Erst Quiet Corner verbinden." }));
+    if (!Q.connected) box.appendChild(h("p", { cls: "label", text: "Erst den dritten Kanal verbinden." }));
+    if (Q.mode === "wissen") { len.hidden = hr.hidden = true; box.appendChild(h("p", { cls: "label", text: "Wissen-Videos: täglich um " + (Q.slots || [13, 19]).join(" und ") + " Uhr, Länge und Format wählt die App." })); }
     var sm = box.closest("details") && box.closest("details").querySelector("summary small");
     if (sm) sm.textContent = (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "Länge automatisch") + " · ab " + (Q.hour || 17) + " Uhr";
   }

@@ -778,6 +778,9 @@ bau es nach und verbessere es mit einem neuen Thema; dazu neuer Name, Banner und
   „Planet Warum“, „Kopfkino Wissen“ gibt es schon). `wissen.branding` baut Banner A/B/C (Weltall, Körper, Meer), Profilbilder und das Wasserzeichen
   (Bohnen-Kopf im weißen Ring) im Flat-Look; die App setzt Banner, Wasserzeichen und deutsche Beschreibung selbst (`server.relax_apply_branding`),
   Name und Profilbild ändert Julius von Hand in YouTube Studio. Zentrale: Reiter Quiet Corner, Karte Banner (Feld Kanalname).
+- **Zentrale zeigt den neuen Namen** (Julius 09.12.: „alles in der Zentrale passend anpassen“): Reiter, Überschrift, Kanäle-Karte, Kennzahlen,
+  Meldungen und Texte nehmen `relax_name` (`qcName` in web/index.html, `server._qn`), Videos zeigen Format und Short/lang statt Stunden,
+  Teaser-Knopf und Länge/Uhrzeit sind im Wissen-Modus aus. Adresse bleibt `#ruhe`. Im Code heißt der Kanal weiter „relax“/„Quiet Corner“.
 - Test: `tests/wissen_test.py`.
 
 ## Quiet Corner neu: „Doku zum Einschlafen“ auf Deutsch (seit 30.11.2026, Julius: „komplett umbauen“)
