@@ -506,7 +506,8 @@ def main(args):
             for tip in g["fixes"]:
                 if tip not in r["tips"]:
                     print("      · " + tip)
-            for tip in viral.template_tips(spec, recent) + viral.still_tips(spec) + viral.dopamin_tips(spec):
+            for tip in viral.template_tips(spec, recent) + viral.still_tips(spec) + viral.dopamin_tips(spec) \
+                    + viral.schleifen_tips(spec):
                 print("      · " + tip)
         specs.append(spec)
     for tip in viral.batch_tips(specs):
