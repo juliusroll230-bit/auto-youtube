@@ -216,6 +216,54 @@ def dopamin_tips(spec):
     return tips
 
 
+
+# --- Offene Schleifen (Idee „open loops“, 11.12.2026, Julius: „dass die Leute nicht wegdrücken können“) ----------
+# Eine offene Schleife ist eine Frage oder ein Versprechen, das erst später eingelöst wird. Solange eine offen ist,
+# will man bleiben. Darum: vorn eine öffnen, vor ihrer Auflösung schon die nächste öffnen, Antwort erst hinten.
+# Nur ehrliche Schleifen: was versprochen wird, kommt im selben Video (kein „Teil 2“, kein Clickbait).
+LOOP_OPEN = re.compile(r"\?|\b(aber warum|aber wie|aber was|doch warum|doch was|das seltsamste|das beste|der trick"
+                       r"|das schlimmste|das verrückteste|das komische\w*|absichtlich|in dieser stadt|in this town|niemand|keiner|verboten|plötzlich|seltsam\w*"
+                       r"|gleich|am ende|zum schluss|erst später|bis heute|niemand weiß|keiner weiß|und dann|bis \w+"
+                       r"|eines tages|aber dann|doch dann|da wurde mir klar|siehst du)\b", re.I)
+EARLY_ANSWER = re.compile(r"\b(weil|denn|deshalb|deswegen|darum|der grund|die antwort|die lösung)\b", re.I)
+FALSE_PROMISE = re.compile(r"\b(teil ?(2|zwei)|im nächsten video|folge \d|link in der bio|kommentier\w* .{0,20}für)\b", re.I)
+
+
+def loop_marks(spec):
+    """Sätze (ab 1), die eine Schleife öffnen."""
+    return [i + 1 for i, t in enumerate(_texts(spec)) if LOOP_OPEN.search(t)]
+
+
+def schleifen_tips(spec):
+    """Tipps, damit niemand wegwischt: offene Schleifen öffnen, stapeln und spät schließen (zählen nicht zur Note)."""
+    if str(spec.get("laenge", "")).lower() == "lang":
+        return []
+    texts = _texts(spec)
+    n = len(texts)
+    if n < 5:
+        return []
+    tips = []
+    marks = loop_marks(spec)
+    if not marks or marks[0] > 2:
+        tips.append("Offene Schleife: Die ersten 2 Sätze öffnen keine Frage. Satz 1 oder 2 muss etwas offenlassen, "
+                    "das erst hinten aufgelöst wird (Frage, „Aber warum …?“, „Bis heute …“).")
+    mid = [m for m in marks if 2 < m <= max(3, round(n * 0.65))]
+    if not mid:
+        tips.append("Offene Schleife: In der Mitte öffnet sich keine zweite Frage. Bevor die erste aufgelöst ist, "
+                    "eine neue öffnen („Aber dann …“, „Doch das Seltsamste …“), dann gibt es keinen Moment zum Wegwischen.")
+    cut = max(2, round(n * 0.4))
+    for i, t in enumerate(texts[1:cut], start=2):
+        if EARLY_ANSWER.search(t):
+            tips.append(f"Offene Schleife: Satz {i} verrät mit „{EARLY_ANSWER.search(t).group(0)}“ schon den Grund. "
+                        "Die Auflösung gehört nach hinten (ab ca. 60 %), vorn nur zeigen, was passiert.")
+            break
+    for t in texts + [str(spec.get("title", ""))]:
+        m = FALSE_PROMISE.search(t)
+        if m:
+            tips.append(f"Offene Schleife: „{m.group(0)}“ verspricht etwas außerhalb des Videos. Jede Schleife wird im selben Short geschlossen.")
+            break
+    return tips
+
 # --- Viral-Note (post-grader, auf Shorts umgebaut) -----------------------------------------------
 EMOTION = re.compile(r"\b(angst|gruse\w*|gänsehaut|schreck\w*|schreit|weint|tränen|lacht|lächel\w*|herz\w*|stolz|wütend"
                      r"|staun\w*|ekel\w*|schmerz\w*|weh\b|tut weh|panik|zitter\w*|allein\w*|einsam\w*|vermiss\w*|liebe\w*"

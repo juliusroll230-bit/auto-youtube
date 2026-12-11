@@ -18,6 +18,20 @@ Paket von Artem Novitckii (MIT), nur Ideen übernommen, kein Code (zach-d-films 
 - **Von anderen lernen:** `docs/vorbilder.json` und `docs/trends.json` vor dem Schreiben lesen. Julius hat am 09.12. abends das GitHub-Secret `YT_API_KEY` angelegt, der Radar wächst damit bis 1.000 Kanäle (läuft sofort, sobald der Schlüssel neu ist: `trends.due(..., key)`).
   **Format der Top-Shorts** (seit 09.12., Julius: „die Formate und alles, was das Video macht, für unsere Videos lernen“): `trends.details` holt über videos.list Länge, Likes, Kommentare und Tags der Videos der Woche (nur Zahlen, nichts heruntergeladen), `trends.json` → `format` (Sekunden Top gegen alle, Längen-Gruppen mit Faktor, Kommentare/Likes pro 1.000 Aufrufe) und Hinweise. **Für die tägliche Aufgabe:** Wortzahl der Skripte an `format.sekunden.top` ausrichten (ca. 2,5 bis 3 Wörter pro Sekunde, Stadt/Wahr ca. 4), wenn eine Längen-Gruppe mit Faktor ≥ 1,2 vorn liegt, diese Länge bevorzugen. Schnitt- und Bildstil fremder Videos lernen wir nur, indem Julius ein Video nennt und Claude es beschreibt (keine fremden Videos laden). Bisheriger Befund: Vorbild-Titel im Schnitt 6 Wörter (wir 8), Top-Videos enden öfter mit Emoji (100 % gegen 48 %), „Aussage/Fakt“ läuft schwach (0,6×).
 
+## Offene Schleifen: niemand soll wegwischen (seit 11.12.2026, Julius' Wunsch)
+
+Julius 11.12.: „kannst du beim Skript schreiben das mit rein packen, dass die Leute nicht wegdrücken können“ (Paket claude-open-loops:
+das ist ein Aufgaben-Merker für Claude, kein Video-Skill; übernommen ist nur das Prinzip „offene Schleife“). **Gilt für jedes neue Skript
+in `seed/`, `seed-en/` und `wissen/`.**
+
+- **Satz 1 oder 2 öffnet eine Schleife:** eine Frage oder Lage, deren Antwort erst hinten kommt (Frage, Paradox, Regel, „Bis heute …“).
+- **Stapeln:** Bevor die erste Schleife zu ist, öffnet sich in der Mitte (bis ca. 65 %) die zweite („Aber dann …“, „Doch das Seltsamste …“,
+  „Das Schlimmste kommt erst …“). So gibt es keinen Satz, nach dem man „fertig“ ist.
+- **Antwort spät:** In den ersten ca. 40 % kein „weil“, „denn“, „deshalb“, „der Grund“: vorn zeigen, was passiert, warum erst ab ca. 60 %.
+- **Nur ehrliche Schleifen:** Alles, was versprochen wird, kommt im selben Short. Kein „Teil 2“, kein „im nächsten Video“, kein Clickbait.
+- **Letzte Schleife bleibt offen:** Loop-Ende (siehe Dopamin-Loop), der letzte Satz führt in den ersten zurück.
+- `hookcheck.py` meldet das mit „· Offene Schleife: …“ (`viral.schleifen_tips`, zählt nicht zur Note). Vor dem Commit beheben. Test: `tests/schleifen_test.py`.
+
 ## Stadt-Woche: 07. bis 13.12.2026 nur „In dieser Stadt …“ (Julius' Entscheidung vom 06.12.2026)
 
 Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Videos umsteigen und schauen, ob es funktioniert.“
