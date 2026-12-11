@@ -1,0 +1,149 @@
+{
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "figur": {
+  "farbe": "gelb"
+ },
+ "slug": "wissen-blitz-heiss",
+ "art": "erklaerung",
+ "title": "Wie heiß ist ein Blitz wirklich? ⚡",
+ "frage": "Wie viele Sekunden zählst du zwischen Blitz und Donner?",
+ "description": "Ein Blitz ist heißer als die Oberfläche der Sonne. Erklärt mit eigener Animation.\n\n#wissen #wetter #blitz #shorts",
+ "tags": [
+  "wissen",
+  "blitz",
+  "gewitter",
+  "physik",
+  "shorts"
+ ],
+ "thumb_text": [
+  "Blitz | 5x heißer als die Sonne",
+  "Warum Donner knallt"
+ ],
+ "quellen": [
+  "https://www.britannica.com/science/How-Hot-Can-Lightning-Get",
+  "https://www.weather.gov/safety/lightning-science-overview"
+ ],
+ "segments": [
+  {
+   "text": "Wie heiß ist ein Blitz wirklich?",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "⚡",
+    "text": "Blitz"
+   }
+  },
+  {
+   "text": "Die Sonne hat an ihrer Oberfläche rund fünftausendfünfhundert Grad.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "sonne",
+      "groesse": 2,
+      "text": "5.500 °C"
+     }
+    ],
+    "text": "Sonnenoberfläche"
+   }
+  },
+  {
+   "text": "Ein Blitz heizt die Luft auf bis zu siebenundzwanzigtausend Grad.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "natur",
+    "zahl": 27760,
+    "einheit": "°C im Blitzkanal",
+    "objekt": "⚡"
+   }
+  },
+  {
+   "text": "Das ist fast *fünfmal* heißer als die Sonnenoberfläche.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "weltall",
+    "links": {
+     "objekt": "sonne",
+     "text": "Sonne: 5.500 °C",
+     "wert": 5500
+    },
+    "rechts": {
+     "objekt": "⚡",
+     "text": "Blitz: 27.760 °C",
+     "wert": 27760
+    }
+   }
+  },
+  {
+   "text": "Aber dann passiert etwas Seltsames: Die Luft wird zu Plasma.",
+   "szene": {
+    "typ": "teilchen",
+    "ort": "natur",
+    "art": "atome",
+    "text": "Luft wird Plasma"
+   }
+  },
+  {
+   "text": "Sie dehnt sich schlagartig aus.",
+   "szene": {
+    "typ": "welle",
+    "ort": "natur",
+    "objekt": "⚡",
+    "text": "Luft explodiert"
+   }
+  },
+  {
+   "text": "Diese Druckwelle hörst du als *Donner*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🔊",
+    "text": "Donner"
+   }
+  },
+  {
+   "text": "Der Schall braucht für einen Kilometer etwa drei Sekunden.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "natur",
+    "zahl": 3,
+    "einheit": "Sekunden pro Kilometer",
+    "objekt": "🔊"
+   }
+  },
+  {
+   "text": "Zähl die Sekunden zwischen Blitz und Donner.",
+   "szene": {
+    "typ": "liste",
+    "ort": "natur",
+    "text": "Entfernung messen",
+    "punkte": [
+     "⚡ Blitz sehen",
+     "⏱️ Sekunden zählen",
+     "➗ durch drei teilen"
+    ]
+   }
+  },
+  {
+   "text": "Hörst du Donner, bist du schon in *Reichweite*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🏠",
+    "text": "Geh ins Haus"
+   }
+  }
+ ]
+}

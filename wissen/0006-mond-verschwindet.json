@@ -1,0 +1,170 @@
+{
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "figur": {
+  "farbe": "lila"
+ },
+ "slug": "wissen-mond-weg",
+ "art": "whatif",
+ "title": "Was, wenn der Mond verschwindet? 🌙",
+ "frage": "Was würdest du am Mond am meisten vermissen?",
+ "description": "Was passiert mit Nacht, Meer und Klima, wenn der Mond plötzlich fehlt? Erklärt mit eigener Animation.\n\n#wissen #mond #weltall #shorts",
+ "tags": [
+  "wissen",
+  "mond",
+  "erde",
+  "weltall",
+  "shorts"
+ ],
+ "thumb_text": [
+  "Mond | weg",
+  "Dunkle Nächte, kippende Erde"
+ ],
+ "quellen": [
+  "https://www.scienceabc.com/nature/universe/what-would-happen-if-we-had-no-moon",
+  "https://www.nature.com/articles/361615a0 (Laskar, Joutel, Robutel 1993: Mond stabilisiert die Erdachse)",
+  "https://science.nasa.gov/moon/tides/"
+ ],
+ "segments": [
+  {
+   "text": "Was passiert, wenn der *Mond* plötzlich verschwindet?",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "erde",
+      "groesse": 2
+     },
+     {
+      "name": "mond",
+      "groesse": 1
+     }
+    ],
+    "text": "Mond weg"
+   }
+  },
+  {
+   "text": "Als Erstes werden die Nächte dunkel.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🌑",
+    "text": "Viel dunkler"
+   }
+  },
+  {
+   "text": "Die Venus, das nächsthelle Licht, strahlt weniger als ein *Tausendstel* des Vollmonds.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "weltall",
+    "links": {
+     "objekt": "mond",
+     "text": "Vollmond",
+     "wert": 1000
+    },
+    "rechts": {
+     "objekt": "venus",
+     "text": "Venus: unter 1/1000",
+     "wert": 1
+    }
+   }
+  },
+  {
+   "text": "Auch Ebbe und Flut schrumpfen auf etwa ein *Drittel*.",
+   "szene": {
+    "typ": "karte",
+    "objekt": "🌊",
+    "text": "Gezeiten schrumpfen"
+   }
+  },
+  {
+   "text": "Denn nur die Sonne zieht dann noch an den Meeren, und das schwächer.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "sonne",
+      "groesse": 3
+     },
+     {
+      "name": "erde",
+      "groesse": 1
+     }
+    ],
+    "text": "Nur Sonne zieht"
+   }
+  },
+  {
+   "text": "Doch das Schlimmste kommt langsam.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🌍"
+   }
+  },
+  {
+   "text": "Der Mond hält die Erdachse bei etwa dreiundzwanzig Grad schief.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "erde",
+      "groesse": 2,
+      "text": "23,4° Neigung"
+     }
+    ],
+    "text": "Stabile Achse"
+   }
+  },
+  {
+   "text": "Ohne ihn könnte sie über Jahrmillionen *chaotisch* kippen, bis zu fünfundachtzig Grad.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "weltall",
+    "zahl": 85,
+    "einheit": "Grad Kippen möglich",
+    "objekt": "🌍"
+   }
+  },
+  {
+   "text": "Dann würde sich das Klima ständig dramatisch ändern.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "natur",
+    "objekt": "🌡️",
+    "text": "Klima kippt"
+   }
+  },
+  {
+   "text": "Keine Sorge: Der Mond bleibt, er entfernt sich nur knapp vier Zentimeter im Jahr.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "weltall",
+    "zahl": 3.8,
+    "einheit": "cm pro Jahr",
+    "objekt": "mond"
+   }
+  },
+  {
+   "text": "Du kannst also weiter nachts zu ihm hochschauen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "mond"
+   }
+  }
+ ]
+}
