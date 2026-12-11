@@ -1,42 +1,42 @@
 {
- "videos": 102,
- "median": 805,
+ "videos": 107,
+ "median": 828,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
-   "videos": 11,
-   "median": 893,
-   "faktor": 1.11
+   "videos": 12,
+   "median": 899,
+   "faktor": 1.09
   },
   {
    "value": "Warum …?",
-   "videos": 24,
-   "median": 896,
-   "faktor": 1.11
+   "videos": 26,
+   "median": 885,
+   "faktor": 1.07
   },
   {
    "value": "Ich-Geschichte",
    "videos": 7,
    "median": 854,
-   "faktor": 1.06
+   "faktor": 1.03
   },
   {
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 0.97
-  },
-  {
-   "value": "Aussage/Fakt",
-   "videos": 41,
-   "median": 527,
-   "faktor": 0.65
+   "faktor": 0.94
   },
   {
    "value": "Frage",
-   "videos": 11,
-   "median": 266,
-   "faktor": 0.33
+   "videos": 12,
+   "median": 628,
+   "faktor": 0.76
+  },
+  {
+   "value": "Aussage/Fakt",
+   "videos": 42,
+   "median": 552,
+   "faktor": 0.67
   },
   {
    "value": "Das X, das niemand …",
@@ -48,39 +48,39 @@
  "themenfeld": [
   {
    "value": "Körper & Sinne",
-   "videos": 26,
+   "videos": 30,
    "median": 868,
-   "faktor": 1.08
+   "faktor": 1.05
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 14,
    "median": 854,
-   "faktor": 1.06
+   "faktor": 1.03
   },
   {
    "value": "Natur & Erde",
    "videos": 8,
    "median": 828,
-   "faktor": 1.03
+   "faktor": 1.0
   },
   {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
-   "faktor": 0.89
+   "faktor": 0.87
   },
   {
    "value": "Sonstiges",
    "videos": 25,
    "median": 628,
-   "faktor": 0.78
+   "faktor": 0.76
   },
   {
    "value": "Technik & Alltag",
    "videos": 4,
    "median": 484,
-   "faktor": 0.6
+   "faktor": 0.58
   },
   {
    "value": "Echte Rätsel & Geschichte",
@@ -92,15 +92,15 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 54,
+   "videos": 58,
    "median": 854,
-   "faktor": 1.06
+   "faktor": 1.03
   },
   {
    "value": "ohne",
-   "videos": 37,
+   "videos": 38,
    "median": 836,
-   "faktor": 1.04
+   "faktor": 1.01
   }
  ],
  "hook_art": [
@@ -108,57 +108,57 @@
    "value": "Zahl/Rekord",
    "videos": 9,
    "median": 899,
-   "faktor": 1.12
+   "faktor": 1.09
   },
   {
    "value": "Frage an dich",
-   "videos": 29,
-   "median": 868,
-   "faktor": 1.08
+   "videos": 33,
+   "median": 866,
+   "faktor": 1.05
   },
   {
    "value": "Ich-Moment",
    "videos": 4,
    "median": 854,
-   "faktor": 1.06
+   "faktor": 1.03
   },
   {
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
-   "faktor": 1.04
+   "faktor": 1.01
   },
   {
    "value": "Aussage",
-   "videos": 4,
+   "videos": 5,
    "median": 837,
-   "faktor": 1.04
+   "faktor": 1.01
   },
   {
    "value": "Regel/Countdown",
    "videos": 33,
    "median": 718,
-   "faktor": 0.89
+   "faktor": 0.87
   },
   {
    "value": "Neugier-Lücke",
    "videos": 3,
    "median": 434,
-   "faktor": 0.54
+   "faktor": 0.52
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 78,
-   "median": 856,
-   "faktor": 1.06
+   "videos": 82,
+   "median": 855,
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
-   "videos": 11,
-   "median": 484,
-   "faktor": 0.6
+   "videos": 12,
+   "median": 722,
+   "faktor": 0.87
   }
  ],
  "gewinner": [
@@ -174,6 +174,13 @@
    "views": 1103,
    "typ": "Horror",
    "skript": "seed/0305-horror-block-schule-sechzig-sekunden.json",
+   "welt": "Blockwelt"
+  },
+  {
+   "title": "Drei Herzen im Oktopus 🐙",
+   "views": 1097,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0426-natur-block-oktopus-drei-herzen.json",
    "welt": "Blockwelt"
   },
   {
@@ -210,16 +217,16 @@
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0317-erklaert-block-regentropfen-kopf.json",
    "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
-   "views": 999,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json",
-   "welt": "Blockwelt"
   }
  ],
  "en_quellen": [
+  {
+   "slug": "natur-block-oktopus-drei-herzen",
+   "title": "Drei Herzen im Oktopus 🐙",
+   "views": 1097,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0426-natur-block-oktopus-drei-herzen.json"
+  },
   {
    "slug": "stadt-block-nicht-nach-oben",
    "title": "In dieser Stadt schaut niemand nach oben 👀",
@@ -263,6 +270,6 @@
    "skript": "seed/0325-erklaert-block-nie-wieder-friseur.json"
   }
  ],
- "updated_at": "2026-12-10T09:44:44+00:00",
+ "updated_at": "2026-12-11T05:55:44+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

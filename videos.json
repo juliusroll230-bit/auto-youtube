@@ -6,11 +6,56 @@
  },
  "videos": [
   {
+   "id": "rGcINv5Uw00",
+   "title": "Warum kippt ein Kran nicht um? 🏗️",
+   "text": "Technik in der Blockwelt erklärt: Vorne hängt die Last, hinten scheinbar nichts. Warum fällt ein Turmkran trotzdem nicht um? Szene nachgespielt, die Fakten sind echt.",
+   "niche": "Wissen",
+   "views": 425,
+   "published": "2026-12-10T16:35:39+00:00",
+   "thumb": "thumbs/rGcINv5Uw00.jpg"
+  },
+  {
+   "id": "BoR046n7Q00",
+   "title": "Was passiert, wenn du keine Tränen hast? 😢",
+   "text": "Erklärt in der Blockwelt: Wozu der dünne Tränenfilm auf deinen Augen da ist und was ohne ihn passiert.",
+   "niche": "Wissen",
+   "views": 925,
+   "published": "2026-12-10T15:35:50+00:00",
+   "thumb": "thumbs/BoR046n7Q00.jpg"
+  },
+  {
+   "id": "WFx6v1huPDQ",
+   "title": "Warum sind Flugzeugfenster rund? ✈️",
+   "text": "Technik in der Blockwelt erklärt: Warum haben Passagierflugzeuge runde Fenster? Die Antwort steckt im ersten Düsenjet für Passagiere, der Comet. Szene nachgespielt, die Fakten sind echt.",
+   "niche": "Wissen",
+   "views": 995,
+   "published": "2026-12-10T14:35:59+00:00",
+   "thumb": "thumbs/WFx6v1huPDQ.jpg"
+  },
+  {
+   "id": "-K-VFlJ7Fus",
+   "title": "Warum fliegt die Jupiter-Sonde erst zur Erde? 🚀",
+   "text": "Aktuell in der Blockwelt: Am 3. Dezember 2026 flog die NASA-Sonde Europa Clipper an der Erde vorbei und nutzte unsere Schwerkraft als Schwung für die Reise zum Jupitermond Europa (Quellen: NASA Science und NASA JPL).",
+   "niche": "Wissen",
+   "views": 340,
+   "published": "2026-12-10T13:35:52+00:00",
+   "thumb": "thumbs/-K-VFlJ7Fus.jpg"
+  },
+  {
+   "id": "BJ11uKwv8DA",
+   "title": "Die Cheops-Pyramide war einst weiß 🏜️",
+   "text": "Erklärt in der Blockwelt: Die Cheops-Pyramide war früher mit glattem, weißem Kalkstein verkleidet. Was ist davon übrig?",
+   "niche": "Geschichte",
+   "views": 321,
+   "published": "2026-12-10T10:36:06+00:00",
+   "thumb": "thumbs/BJ11uKwv8DA.jpg"
+  },
+  {
    "id": "uHpe8uWDpRg",
    "title": "Warum tun Muskeln erst am Tag danach weh? 💪",
    "text": "Erklärt in der Blockwelt: Warum der Muskelkater erst am nächsten Tag kommt und was wirklich dahintersteckt.",
    "niche": "Wissen",
-   "views": 3,
+   "views": 4,
    "published": "2026-12-09T18:35:53+00:00",
    "thumb": "thumbs/uHpe8uWDpRg.jpg"
   },
@@ -19,7 +64,7 @@
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
    "text": "Erklärt in der Blockwelt: Was mit deiner Haut und deiner Nase passiert, wenn du dich nie wieder duschst.",
    "niche": "Wissen",
-   "views": 888,
+   "views": 910,
    "published": "2026-12-09T17:35:41+00:00",
    "thumb": "thumbs/rntszfEIrpM.jpg"
   },
@@ -28,7 +73,7 @@
    "title": "Siehst du bald 150 Sternschnuppen pro Stunde? 🌠",
    "text": "Aktuell in der Blockwelt: In der Nacht zum 14. Dezember erreichen die Geminiden ihr Maximum, laut NASA und Starwalk sind bis zu 150 Sternschnuppen pro Stunde möglich.",
    "niche": "Wissen",
-   "views": 834,
+   "views": 839,
    "published": "2026-12-09T16:36:17+00:00",
    "thumb": "thumbs/iHOXXKgzpro.jpg"
   },
@@ -37,7 +82,7 @@
    "title": "Drei Herzen im Oktopus 🐙",
    "text": "Erklärt in der Blockwelt: Warum ein Oktopus drei Herzen hat und warum sein Blut blau ist.",
    "niche": "Wissen",
-   "views": 1039,
+   "views": 1097,
    "published": "2026-12-09T15:36:08+00:00",
    "thumb": "thumbs/0IfV3AmFviI.jpg"
   },
@@ -46,7 +91,7 @@
    "title": "Warum werden deine Lippen im Winter rissig? 👄",
    "text": "Erklärt in der Blockwelt: Warum deine Lippen im Winter schneller austrocknen als der Rest deiner Haut.",
    "niche": "Wissen",
-   "views": 839,
+   "views": 852,
    "published": "2026-12-09T14:36:11+00:00",
    "thumb": "thumbs/MXKvXErtb5Q.jpg"
   },
@@ -55,7 +100,7 @@
    "title": "Warum tut kaltes Wasser an den Zähnen weh? 🦷",
    "text": "Erklärt in der Blockwelt: Warum ein Schluck Eiswasser manchmal wie ein Blitz im Zahn zieht.",
    "niche": "Wissen",
-   "views": 898,
+   "views": 901,
    "published": "2026-12-09T13:35:45+00:00",
    "thumb": "thumbs/3qHbrNOtxCE.jpg"
   },
@@ -64,7 +109,7 @@
    "title": "In dieser Stadt ist jede Pfütze ein Tor zu etwas Neuem 🌧️",
    "text": "In dieser Stadt führt jede Pfütze zu einem anderen Ort. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 395,
+   "views": 562,
    "published": "2026-12-09T12:36:12+00:00",
    "thumb": "thumbs/pjgayNJN_cA.jpg"
   },
@@ -73,7 +118,7 @@
    "title": "In dieser Stadt wird dein Hut jeden Tag größer 🎩",
    "text": "In dieser Stadt wird dein Hut jeden Tag ein bisschen größer. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 841,
+   "views": 847,
    "published": "2026-12-09T11:36:32+00:00",
    "thumb": "thumbs/RW4oNhSX16w.jpg"
   },
@@ -82,7 +127,7 @@
    "title": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist 🌷",
    "text": "In dieser Stadt wächst eine Blume, wenn du ehrlich bist. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 278,
+   "views": 440,
    "published": "2026-12-09T10:36:20+00:00",
    "thumb": "thumbs/5B1fe94BreA.jpg"
   },
@@ -91,54 +136,9 @@
    "title": "In dieser Stadt fährt die Bahn nur, wenn alle singen 🚋",
    "text": "In dieser Stadt fährt die Straßenbahn nur, wenn alle singen. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 361,
+   "views": 364,
    "published": "2026-12-09T10:13:11+00:00",
    "thumb": "thumbs/CGEiwOW_HuM.jpg"
-  },
-  {
-   "id": "zyqEDxvvApE",
-   "title": "In dieser Stadt fährt die Bahn nur, wenn alle singen 🚋",
-   "text": "In dieser Stadt fährt die Straßenbahn nur, wenn alle singen. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 347,
-   "published": "2026-12-09T10:12:29+00:00",
-   "thumb": "thumbs/zyqEDxvvApE.jpg"
-  },
-  {
-   "id": "m8Me6OUQ0C4",
-   "title": "In dieser Stadt kostet jedes Wort einen Cent 💰",
-   "text": "In dieser Stadt kostet jedes Wort einen Cent. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 909,
-   "published": "2026-12-08T18:35:54+00:00",
-   "thumb": "thumbs/m8Me6OUQ0C4.jpg"
-  },
-  {
-   "id": "3W6Hm7eLw3E",
-   "title": "In dieser Stadt gibt es keine Uhren, nur einen Hahn 🐓",
-   "text": "In dieser Stadt gibt es keine Uhren. Man fragt den Hahn. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 721,
-   "published": "2026-12-08T17:35:47+00:00",
-   "thumb": "thumbs/3W6Hm7eLw3E.jpg"
-  },
-  {
-   "id": "1kCReKYAZpY",
-   "title": "In dieser Stadt geht man Treppen nur rückwärts 🪜",
-   "text": "In dieser Stadt darf man Treppen nur rückwärts gehen. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 552,
-   "published": "2026-12-08T16:36:14+00:00",
-   "thumb": "thumbs/1kCReKYAZpY.jpg"
-  },
-  {
-   "id": "HB_wiHmI8Gw",
-   "title": "In dieser Stadt wird dein Schatten nachts zum Haustier 🐕",
-   "text": "In dieser Stadt wird dein Schatten nachts zum Haustier. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 381,
-   "published": "2026-12-08T15:36:18+00:00",
-   "thumb": "thumbs/HB_wiHmI8Gw.jpg"
   }
  ]
 }
