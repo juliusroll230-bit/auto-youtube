@@ -56,8 +56,40 @@ window.HATS = {
 const HATMAP = { bandana: 'bandana', matrose: 'sailor', kapitaen: 'captain', keiner: 'keiner', krone: 'krone', zylinder: 'zylinder', helm: 'helm', muetze: 'muetze', hexe: 'hexe', ritter: 'ritter' };
 
 // ---------- kleine Helfer ----------
+// Gemalte Sticker (Wahre Geschichte, 12.12.2026, Julius: „die Sticker und Bilder sollten auch alle den Stil haben“):
+// Emoji einmal groß zeichnen, Farben etwas gedämpft und in wenige Stufen gebracht, weiche Pinselstriche und Licht von oben links
+// darüber, dicke dunkle Kontur rundherum. Selbst gezeichnet aus unserer Emoji-Schrift, keine fremden Bilder.
+const PAINTED = typeof PLAN !== 'undefined' && PLAN.kopf === 'rund';
+const PAINT_CACHE = {};
+function paintedEmoji(ch) {
+  if (PAINT_CACHE[ch]) return PAINT_CACHE[ch];
+  const S = 512, E = 360, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  const a = document.createElement('canvas'); a.width = a.height = S; const ag = a.getContext('2d');
+  ag.font = `${E}px ${EMOJI_FONT}`; ag.textAlign = 'center'; ag.textBaseline = 'middle'; ag.fillText(ch, S / 2, S / 2);
+  // Farben: etwas weniger grell, 6 Stufen je Kanal (wie mit wenigen Farben gemalt)
+  const im = ag.getImageData(0, 0, S, S), d = im.data, st = 255 / 5;
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const l = (d[i] + d[i + 1] + d[i + 2]) / 3;
+    for (let k = 0; k < 3; k++) { const v = l + (d[i + k] - l) * .82; d[i + k] = Math.round(Math.min(255, v * .97 + 4) / st) * st * .7 + v * .3; } }
+  ag.putImageData(im, 0, 0);
+  // Pinselstriche und Licht nur auf dem Bild selbst
+  let seed = 0; for (const q of ch) seed += q.codePointAt(0); const rr = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  ag.save(); ag.globalCompositeOperation = 'source-atop'; ag.lineCap = 'round';
+  for (let i = 0; i < 520; i++) { const x = rr() * S, y = rr() * S, an = -.7 + (rr() - .5) * .6, l = 8 + rr() * 22;
+    ag.strokeStyle = rr() > .5 ? 'rgba(255,248,230,.16)' : 'rgba(40,25,20,.12)'; ag.lineWidth = 3 + rr() * 5; ag.beginPath(); ag.moveTo(x, y); ag.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); ag.stroke(); }
+  const lg = ag.createLinearGradient(S * .2, S * .15, S * .8, S * .9); lg.addColorStop(0, 'rgba(255,245,215,.22)'); lg.addColorStop(.55, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(30,20,40,.28)');
+  ag.fillStyle = lg; ag.fillRect(0, 0, S, S); ag.restore();
+  // Kontur: Umriss in Tinte, rundherum ca. 12 px breit, dazu ein weicher Schatten nach unten
+  const ink = document.createElement('canvas'); ink.width = ink.height = S; const ig = ink.getContext('2d');
+  ig.drawImage(a, 0, 0); ig.globalCompositeOperation = 'source-in'; ig.fillStyle = '#15111a'; ig.fillRect(0, 0, S, S);
+  g.save(); g.globalAlpha = .3; g.filter = 'blur(10px)'; g.drawImage(ink, 0, 18); g.restore();
+  for (let k = 0; k < 24; k++) { const w = k / 24 * Math.PI * 2; g.drawImage(ink, Math.cos(w) * 12, Math.sin(w) * 12); }
+  g.drawImage(a, 0, 0);
+  return (PAINT_CACHE[ch] = { c, k: E / S });
+}
 function emoji(ctx, ch, x, y, size, rot = 0, alpha = 1) {
   if (!ch) return;
+  if (PAINTED && size > 1) { const p = paintedEmoji(ch), w = size / p.k;
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.drawImage(p.c, -w / 2, -w / 2, w, w); ctx.restore(); return; }
   ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(rot);
   ctx.font = `${size}px ${EMOJI_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.shadowColor = 'rgba(20,10,30,.35)'; ctx.shadowBlur = size * .06; ctx.shadowOffsetY = size * .04;
