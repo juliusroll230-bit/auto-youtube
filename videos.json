@@ -6,11 +6,38 @@
  },
  "videos": [
   {
+   "id": "6aVTIwJpegQ",
+   "title": "Was passiert, wenn du nie Salz isst? 🧂",
+   "text": "Was passiert, wenn du lange kein Salz isst? Warum der Körper Natrium braucht und wie ein Mangel sich anfühlt.",
+   "niche": "Wissen",
+   "views": 183,
+   "published": "2026-12-12T13:35:47+00:00",
+   "thumb": "thumbs/6aVTIwJpegQ.jpg"
+  },
+  {
+   "id": "knOhHY9JJzI",
+   "title": "Was passiert, wenn du nie schwitzt? 🥵",
+   "text": "Was passiert, wenn dein Körper nicht mehr schwitzen kann? Wie Schweiß kühlt und warum Überhitzung gefährlich wird.",
+   "niche": "Wissen",
+   "views": 650,
+   "published": "2026-12-12T11:36:07+00:00",
+   "thumb": "thumbs/knOhHY9JJzI.jpg"
+  },
+  {
+   "id": "Lfo5V7EC0wE",
+   "title": "Was passiert, wenn du keine Tränen hast? 😢",
+   "text": "Was passiert, wenn dein Körper keine Tränen mehr macht? Wozu der dünne Film auf dem Auge gut ist und was ohne ihn geschieht.",
+   "niche": "Wissen",
+   "views": 522,
+   "published": "2026-12-12T09:35:44+00:00",
+   "thumb": "thumbs/Lfo5V7EC0wE.jpg"
+  },
+  {
    "id": "1P2OwNZU0-Y",
    "title": "Warum macht Essen müde? 😴",
    "text": "Warum du nach dem Mittagessen schläfrig wirst: Verdauung, Insulin und das Mittagstief der inneren Uhr.",
    "niche": "Wissen",
-   "views": 581,
+   "views": 631,
    "published": "2026-12-11T16:35:59+00:00",
    "thumb": "thumbs/1P2OwNZU0-Y.jpg"
   },
@@ -19,7 +46,7 @@
    "title": "Warum bekommst du Muskelkater? 💪",
    "text": "Nicht Milchsäure, sondern winzige Risse in den Muskelfasern: Warum Muskelkater erst später kommt und was er mit Kraft zu tun hat.",
    "niche": "Wissen",
-   "views": 884,
+   "views": 894,
    "published": "2026-12-11T15:35:53+00:00",
    "thumb": "thumbs/gCZdyMOPVm8.jpg"
   },
@@ -28,7 +55,7 @@
    "title": "Warum sind Zugräder schief? 🚆",
    "text": "Technik in der Blockwelt erklärt: Jedes Zugrad ist ein kleiner Kegel. Warum fällt der Zug dann nicht aus den Schienen? Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 641,
+   "views": 876,
    "published": "2026-12-11T14:35:35+00:00",
    "thumb": "thumbs/r8K4fMA3cdE.jpg"
   },
@@ -37,7 +64,7 @@
    "title": "Warum filmte die erste Webcam eine Kaffeekanne? ☕",
    "text": "Erklärt in der Blockwelt: 1991 beobachtete die erste Webcam der Welt eine Kaffeekanne in einem Labor der Universität Cambridge. Wie daraus ein Internet-Star wurde.",
    "niche": "Geschichte",
-   "views": 219,
+   "views": 405,
    "published": "2026-12-11T13:36:07+00:00",
    "thumb": "thumbs/B8MyN0nWucY.jpg"
   },
@@ -46,7 +73,7 @@
    "title": "Warum wirst du rot, wenn es peinlich ist? 😳",
    "text": "Erklärt in der Blockwelt: Warum dein Gesicht rot wird, wenn dir etwas peinlich ist, und was Darwin darüber schrieb.",
    "niche": "Wissen",
-   "views": 955,
+   "views": 956,
    "published": "2026-12-11T10:35:48+00:00",
    "thumb": "thumbs/CKhVgANuqss.jpg"
   },
@@ -55,7 +82,7 @@
    "title": "Warum kippt ein Kran nicht um? 🏗️",
    "text": "Technik in der Blockwelt erklärt: Vorne hängt die Last, hinten scheinbar nichts. Warum fällt ein Turmkran trotzdem nicht um? Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 510,
+   "views": 609,
    "published": "2026-12-10T16:35:39+00:00",
    "thumb": "thumbs/rGcINv5Uw00.jpg"
   },
@@ -64,7 +91,7 @@
    "title": "Was passiert, wenn du keine Tränen hast? 😢",
    "text": "Erklärt in der Blockwelt: Wozu der dünne Tränenfilm auf deinen Augen da ist und was ohne ihn passiert.",
    "niche": "Wissen",
-   "views": 974,
+   "views": 975,
    "published": "2026-12-10T15:35:50+00:00",
    "thumb": "thumbs/BoR046n7Q00.jpg"
   },
@@ -82,7 +109,7 @@
    "title": "Warum fliegt die Jupiter-Sonde erst zur Erde? 🚀",
    "text": "Aktuell in der Blockwelt: Am 3. Dezember 2026 flog die NASA-Sonde Europa Clipper an der Erde vorbei und nutzte unsere Schwerkraft als Schwung für die Reise zum Jupitermond Europa (Quellen: NASA Science und NASA JPL).",
    "niche": "Wissen",
-   "views": 434,
+   "views": 466,
    "published": "2026-12-10T13:35:52+00:00",
    "thumb": "thumbs/-K-VFlJ7Fus.jpg"
   },
@@ -91,7 +118,7 @@
    "title": "Die Cheops-Pyramide war einst weiß 🏜️",
    "text": "Erklärt in der Blockwelt: Die Cheops-Pyramide war früher mit glattem, weißem Kalkstein verkleidet. Was ist davon übrig?",
    "niche": "Geschichte",
-   "views": 370,
+   "views": 393,
    "published": "2026-12-10T10:36:06+00:00",
    "thumb": "thumbs/BJ11uKwv8DA.jpg"
   },
@@ -109,36 +136,9 @@
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
    "text": "Erklärt in der Blockwelt: Was mit deiner Haut und deiner Nase passiert, wenn du dich nie wieder duschst.",
    "niche": "Wissen",
-   "views": 1067,
+   "views": 1071,
    "published": "2026-12-09T17:35:41+00:00",
    "thumb": "thumbs/rntszfEIrpM.jpg"
-  },
-  {
-   "id": "iHOXXKgzpro",
-   "title": "Siehst du bald 150 Sternschnuppen pro Stunde? 🌠",
-   "text": "Aktuell in der Blockwelt: In der Nacht zum 14. Dezember erreichen die Geminiden ihr Maximum, laut NASA und Starwalk sind bis zu 150 Sternschnuppen pro Stunde möglich.",
-   "niche": "Wissen",
-   "views": 920,
-   "published": "2026-12-09T16:36:17+00:00",
-   "thumb": "thumbs/iHOXXKgzpro.jpg"
-  },
-  {
-   "id": "0IfV3AmFviI",
-   "title": "Drei Herzen im Oktopus 🐙",
-   "text": "Erklärt in der Blockwelt: Warum ein Oktopus drei Herzen hat und warum sein Blut blau ist.",
-   "niche": "Wissen",
-   "views": 1099,
-   "published": "2026-12-09T15:36:08+00:00",
-   "thumb": "thumbs/0IfV3AmFviI.jpg"
-  },
-  {
-   "id": "MXKvXErtb5Q",
-   "title": "Warum werden deine Lippen im Winter rissig? 👄",
-   "text": "Erklärt in der Blockwelt: Warum deine Lippen im Winter schneller austrocknen als der Rest deiner Haut.",
-   "niche": "Wissen",
-   "views": 890,
-   "published": "2026-12-09T14:36:11+00:00",
-   "thumb": "thumbs/MXKvXErtb5Q.jpg"
   }
  ]
 }
