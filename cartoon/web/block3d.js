@@ -534,6 +534,13 @@ const B3 = (() => {
     if (t < .32) { const q = (t - .1) / .22; return -.12 + 1.4 * (1 - Math.pow(1 - q, 3)); }
     return 1 + .28 * Math.exp(-(t - .32) * 7) * Math.cos((t - .32) * 14);
   }
+  const ROLL = 4.5 * Math.PI / 180;   // Kipp-Winkel bei Stürzen (Vorbilder: 4 bis 5 Grad)
+  const BLINK_MIN = .9, BLINK_STEP = .35, BLINK_LEN = 4 / 30;
+  // Aufprall-Stoß (Idee aus mromidev/claude-animated-shorts, MIT): Kamera springt jedes Bild auf die andere Seite und beruhigt sich in ca. 7 Bildern
+  function kick(lt, at, amp) {
+    const t = lt - at; if (t < 0 || t > 7 / 30) return 0;
+    return amp * (Math.floor(t * 30) % 2 ? -1 : 1) * (1 - t * 30 / 7);
+  }
   function acting(fig, act, lt, d, seed, idx, talks, vis) {
     const u = fig.userData; if (!u.faceL) return;
     if (!['faellt', 'rennt', 'schlurft', 'versteckt'].includes(act)) {   // Pose mit Schwung einnehmen, wer später im Bild steht, reagiert etwas später
@@ -542,9 +549,10 @@ const B3 = (() => {
     }
     const b = Math.sin(lt * 2.3 + seed * 1.7);   // atmen: nie ganz still
     u.torso.scale.y = u.torsoSY * (1 + .022 * b); u.head.position.y = u.headY + .04 * b;
-    const p = 2.7 + (seed % 5) * .37, ph = (lt + seed * 1.31 + .4) % p;
+    // blinzeln alle 0,9 bis 2,3 s, je Figur anders, ca. 4 Bilder lang (gemessene Werte aus mromidev/claude-animated-shorts, MIT; eigener Code)
+    const p = BLINK_MIN + (seed % 5) * BLINK_STEP, ph = (lt + seed * 1.31 + .4) % p;
     const open = talks && vis ? vis : talks && lt < d * .92 ? clamp(Math.sin(lt * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(lt * 4.3 + seed))) : 0;
-    setFace(fig, ph < .12, open);
+    setFace(fig, ph < BLINK_LEN, open);
   }
   // Staubwolken: unter den Füßen beim Rennen und beim Aufprall nach dem Fallen (nur draußen)
   const PUFF = canvasTex(96, 96, (g, w, h) => {   // gemalte Staubwolke: feste runde Ballen, unten etwas dunkler, weicher Rand
@@ -1084,13 +1092,17 @@ const B3 = (() => {
     }
     if (KINO) {
       if (sc.i === 0 && !sc.rede && !PLAN.stadt) { const c = 1 - ease(clamp(lt / 1.8)); cp = [cp[0], cp[1] + c * 7, cp[2] + c * 4]; }   // Einstieg: Kran fährt von oben herunter
-      lk = [lk[0] + Math.sin(lt * .7 + sc.i) * .09, lk[1] + Math.sin(lt * .93 + sc.i * 2) * .06, lk[2]];   // ruhige Handkamera, nie ganz still
+      if (!ROUND) lk = [lk[0] + Math.sin(lt * .7 + sc.i) * .09, lk[1] + Math.sin(lt * .93 + sc.i * 2) * .06, lk[2]];   // ruhige Handkamera, nie ganz still (Rundkopf: ohne, die Vorbilder haben kein Wackeln)
       // Ankommen wie nach einem Schwenk (Shot-Plan aus claude-3d-animated-shorts, nur die Idee): die ersten 0,4 s schwingt der Blick aus und setzt sich
       if (sc.i > 0) { const k = 1 - ease(clamp(lt / .4)); lk = [lk[0] + k * (sc.i % 2 ? 1.6 : -1.6), lk[1] + k * .4, lk[2]]; }
       // Langsamer Zoom in jeder Einstellung (Brennweite wird länger): zusammen mit der Fahrt wirkt das wie eine Filmkamera
       const fov = 54 - 8 * ease(prog); if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     }
-    camera.position.set(cp[0] + sh[0], cp[1] + sh[1], cp[2]); camera.lookAt(lk[0], lk[1], lk[2]);
+    let kk = 0, roll = 0;
+    if (ROUND && anchor && anchor.act === 'faellt' && !orbit) { kk = kick(lt, 1.45 / 2.2, .28); roll = ROLL * ease(clamp(lt * 2.2 / 1.45)); }   // Sturz: Stoß beim Aufprall, Bild kippt leicht
+    if (ROUND && world.cut) kk += kick(lt, .55, .2);   // Gegenstand landet auf dem Stumpf
+    camera.position.set(cp[0] + sh[0], cp[1] + sh[1] + kk, cp[2]); camera.lookAt(lk[0], lk[1] + kk * .5, lk[2]);
+    if (roll) camera.rotateZ(roll * (sc.i % 2 ? 1 : -1));
     if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : COMIC ? .78 : .95; }
     renderer.render(scene, camera);
     world.talkAt = null;
