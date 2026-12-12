@@ -1,0 +1,596 @@
+{
+ "stil": "cartoon",
+ "welt": "flach",
+ "laenge": "lang",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "figur": {
+  "farbe": "blau"
+ },
+ "slug": "wissen-laengengrad-uhr",
+ "art": "geschichte",
+ "title": "Wie ein Tischler das größte Rätsel der Seefahrt löste ⌚",
+ "frage": "Hättest du auf die Uhr oder auf den Mond gesetzt?",
+ "description": "Jahrhundertelang wussten Seeleute nicht, wie weit östlich oder westlich sie waren. Die Lösung kam von einem Tischler aus Yorkshire und seiner Uhr. Die ganze wahre Geschichte, erklärt mit eigener Animation.\n\n#wissen #geschichte #seefahrt #uhr",
+ "tags": [
+  "wissen",
+  "geschichte",
+  "seefahrt",
+  "längengrad",
+  "john harrison",
+  "uhr"
+ ],
+ "thumb_text": [
+  "Längengrad | Ein Tischler löst es",
+  "5 Sekunden nach 81 Tagen"
+ ],
+ "quellen": [
+  "https://en.wikipedia.org/wiki/John_Harrison",
+  "https://en.wikipedia.org/wiki/Longitude_Act",
+  "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+ ],
+ "segments": [
+  {
+   "text": "Stell dir vor, du stehst auf einem Schiff mitten im Ozean, rundherum nur Wasser, und niemand an Bord weiß genau, wo ihr gerade seid.",
+   "szene": {
+    "typ": "figur",
+    "ort": "meer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🚢",
+    "text": "Wo sind wir?"
+   }
+  },
+  {
+   "text": "Genau so ging es Seeleuten noch vor rund dreihundert Jahren, und es kostete Tausende das Leben. Die Lösung kam am Ende nicht von einem berühmten Gelehrten, sondern von einem Tischler aus einem kleinen Dorf in England.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "meer",
+    "objekt": "🧭",
+    "text": "Wer löst das Rätsel?"
+   }
+  },
+  {
+   "text": "Wie konnte ausgerechnet ein Tischler das größte Problem der Seefahrt lösen? Und warum bekam er dafür nie den Preis, den er eigentlich gewonnen hatte? Um das zu verstehen, müssen wir zuerst klären, was auf See eigentlich so schwierig war.",
+   "szene": {
+    "typ": "figur",
+    "ort": "meer",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🤔"
+   }
+  },
+  {
+   "text": "Jeder Ort auf der Erde hat zwei Zahlen: die Breite und die Länge. Die Breite sagt dir, wie weit nördlich oder südlich vom Äquator du bist.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "erde",
+      "groesse": 2,
+      "text": "Breite und Länge"
+     }
+    ],
+    "text": "Zwei Zahlen"
+   }
+  },
+  {
+   "text": "Die Breite konnten Seeleute schon lange messen. Sie schauten einfach, wie hoch die Sonne am Mittag steht oder wie hoch der Polarstern in der Nacht über dem Horizont leuchtet.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "⭐",
+    "text": "Polarstern = Breite"
+   }
+  },
+  {
+   "text": "Die Länge dagegen sagt dir, wie weit östlich oder westlich du bist. Und genau hier lag das Problem, denn dafür gibt es am Himmel keinen festen Punkt, an dem man sie einfach ablesen kann.",
+   "szene": {
+    "typ": "karte",
+    "objekt": "❓",
+    "text": "Länge: kein Zeichen"
+   }
+  },
+  {
+   "text": "Die Erde dreht sich nämlich jeden Tag einmal um sich selbst. Dreihundertsechzig Grad in vierundzwanzig Stunden, das sind genau fünfzehn Grad in jeder Stunde.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "weltall",
+    "zahl": 15,
+    "einheit": "Grad pro Stunde",
+    "objekt": "🌍"
+   }
+  },
+  {
+   "text": "Und hier kommt der Trick, den man schon lange kannte: Wenn du weißt, wie spät es gerade zu Hause ist, und wie spät es dort ist, wo du bist, dann kennst du deine Länge.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "meer",
+    "links": {
+     "objekt": "🏠",
+     "text": "Uhrzeit zu Hause",
+     "wert": 12
+    },
+    "rechts": {
+     "objekt": "🚢",
+     "text": "Uhrzeit auf dem Schiff",
+     "wert": 15
+    }
+   }
+  },
+  {
+   "text": "Ein Beispiel: Auf deinem Schiff steht die Sonne gerade am höchsten, also ist es Mittag. Deine Uhr aus dem Heimathafen zeigt aber schon drei Uhr am Nachmittag.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "meer",
+    "objekt": "🕒",
+    "text": "Hier 12, daheim 15"
+   }
+  },
+  {
+   "text": "Drei Stunden Unterschied mal fünfzehn Grad, das sind fünfundvierzig Grad. Du bist also fünfundvierzig Grad westlich von zu Hause. So einfach ist die Rechnung.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "meer",
+    "zahl": 45,
+    "einheit": "Grad westlich",
+    "objekt": "🧮"
+   }
+  },
+  {
+   "text": "Aber dann kam der Haken. Für diese Rechnung brauchst du eine Uhr, die auf einem schaukelnden Schiff wochenlang genau die Zeit vom Heimathafen behält.",
+   "szene": {
+    "typ": "figur",
+    "ort": "meer",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "⏱️",
+    "text": "Die Uhr muss stimmen"
+   }
+  },
+  {
+   "text": "Und so eine Uhr gab es nicht. Die besten Uhren damals waren Pendeluhren. An Land liefen sie gut, aber auf einem Schiff, das hin und her rollt, schwang das Pendel völlig durcheinander.",
+   "szene": {
+    "typ": "welle",
+    "ort": "meer",
+    "objekt": "🌊",
+    "text": "Pendel im Sturm"
+   }
+  },
+  {
+   "text": "Dazu kamen Hitze und Kälte, Feuchtigkeit und Salz. Das Metall dehnte sich aus und zog sich wieder zusammen, und jede Uhr ging nach kurzer Zeit falsch.",
+   "szene": {
+    "typ": "liste",
+    "ort": "meer",
+    "text": "Feinde der Uhr",
+    "punkte": [
+     "🌊 Wellen",
+     "🔥 Hitze",
+     "❄️ Kälte",
+     "💧 Salzwasser"
+    ]
+   }
+  },
+  {
+   "text": "Wie groß der Fehler werden konnte, zeigt eine kleine Rechnung. Geht die Uhr nur vier Minuten falsch, liegt deine Länge schon um ein ganzes Grad daneben.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "meer",
+    "zahl": 4,
+    "einheit": "Minuten = 1 Grad falsch",
+    "objekt": "⏱️"
+   }
+  },
+  {
+   "text": "Ein Grad am Äquator, das sind rund hundertzehn Kilometer. Vier Minuten Fehler, und dein Schiff ist in Wahrheit über hundert Kilometer woanders, als du glaubst.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "erde",
+    "links": {
+     "objekt": "⏱️",
+     "text": "4 Minuten",
+     "wert": 4
+    },
+    "rechts": {
+     "objekt": "🚢",
+     "text": "110 Kilometer",
+     "wert": 110
+    }
+   }
+  },
+  {
+   "text": "Was das bedeutete, zeigte sich im Herbst siebzehnhundertsieben. Eine britische Flotte war auf dem Heimweg, und die Seeleute glaubten, sie seien noch sicher weit draußen auf dem Meer.",
+   "szene": {
+    "typ": "jahr",
+    "ort": "meer",
+    "jahr": 1707,
+    "objekt": "⛵",
+    "text": "Heimweg der Flotte"
+   }
+  },
+  {
+   "text": "Doch ihre Position stimmte nicht. In einer dunklen Nacht liefen mehrere Schiffe vor der Südwestspitze Englands auf die Felsen der Scilly-Inseln.",
+   "szene": {
+    "typ": "karte",
+    "objekt": "🪨",
+    "text": "Scilly-Inseln"
+   }
+  },
+  {
+   "text": "Fast zweitausend Seeleute kamen in dieser einen Nacht ums Leben. Es war eines der schwersten Unglücke in der Geschichte der britischen Marine.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "nacht",
+    "zahl": 2000,
+    "einheit": "Seeleute",
+    "objekt": "⚓"
+   }
+  },
+  {
+   "text": "In England war man erschüttert. Wenn selbst die große Flotte nicht wusste, wo sie war, wie sollte dann ein einfaches Handelsschiff sicher nach Hause kommen?",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "📰"
+   }
+  },
+  {
+   "text": "Sieben Jahre später, im Juli siebzehnhundertvierzehn, beschloss das britische Parlament etwas Ungewöhnliches. Es setzte einen Preis aus für jeden, der die Länge auf See zuverlässig bestimmen kann.",
+   "szene": {
+    "typ": "jahr",
+    "ort": "stadt",
+    "jahr": 1714,
+    "objekt": "📜",
+    "text": "Preis für die Länge"
+   }
+  },
+  {
+   "text": "Je genauer die Methode, desto höher der Preis. Zehntausend Pfund für ein Grad Genauigkeit, fünfzehntausend für vierzig Bogenminuten und zwanzigtausend Pfund für ein halbes Grad.",
+   "szene": {
+    "typ": "skala",
+    "ort": "stadt",
+    "punkte": [
+     "💰 10.000 Pfund",
+     "💰 15.000 Pfund",
+     "💰 20.000 Pfund"
+    ],
+    "text": "Je genauer, desto mehr"
+   }
+  },
+  {
+   "text": "Zwanzigtausend Pfund waren damals ein riesiges Vermögen. Heute entspräche das etwa vier Millionen Pfund.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "stadt",
+    "zahl": 20000,
+    "einheit": "Pfund Preisgeld",
+    "objekt": "💰"
+   }
+  },
+  {
+   "text": "Für die Entscheidung wurde eigens eine Kommission gegründet, der Längengrad-Ausschuss. Darin saßen vor allem Astronomen, Mathematiker und Offiziere der Marine.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🔭",
+    "text": "Der Ausschuss"
+   }
+  },
+  {
+   "text": "Und die meisten Gelehrten waren sicher: Die Lösung liegt am Himmel. Man müsse nur den Mond genau genug beobachten, denn er wandert wie ein Uhrzeiger zwischen den Sternen.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "mond",
+      "groesse": 2,
+      "text": "Mond als Uhr?"
+     },
+     {
+      "name": "stern",
+      "groesse": 1
+     }
+    ],
+    "text": "Die Idee der Gelehrten"
+   }
+  },
+  {
+   "text": "Doch diese Methode war mühsam. Man brauchte klare Nächte, ruhige Hände, lange Tabellen und stundenlanges Rechnen. Auf einem schaukelnden Deck war das alles andere als leicht.",
+   "szene": {
+    "typ": "liste",
+    "ort": "nacht",
+    "text": "Die Mond-Methode",
+    "punkte": [
+     "🌙 klare Nacht",
+     "📏 genaues Messen",
+     "📚 dicke Tabellen",
+     "🧮 lange Rechnung"
+    ]
+   }
+  },
+  {
+   "text": "Und hier kommt der Mann ins Spiel, an den damals niemand dachte. John Harrison wurde sechzehnhundertdreiundneunzig in Yorkshire geboren, im Norden Englands. Er arbeitete als Tischler.",
+   "szene": {
+    "typ": "figur",
+    "ort": "natur",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "🪚",
+    "text": "Ein Tischler"
+   }
+  },
+  {
+   "text": "Eine richtige Ausbildung als Uhrmacher hatte er nie. Er brachte sich alles selbst bei. Und weil er Tischler war, baute er seine ersten Uhrwerke aus Holz, aus Eiche und Pockholz, einem Holz aus den Tropen.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "natur",
+    "objekt": "🪵",
+    "text": "Uhren aus Holz"
+   }
+  },
+  {
+   "text": "Damit seine Uhren genau liefen, erfand er immer neue Teile. Zum Beispiel ein Pendel aus zwei verschiedenen Metallen, das bei Hitze und Kälte gleich lang bleibt.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⚙️",
+    "text": "Zwei-Metall-Pendel"
+   }
+  },
+  {
+   "text": "Seine Pendeluhren gingen so genau, dass sie Uhrmacher in ganz England überraschten. Und dann hörte er vom Preis für die Länge.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Harrison hatte eine verrückte Idee. Während die Gelehrten in den Himmel schauten, wollte er einfach eine Uhr bauen, die auf See nicht falsch geht.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "meer",
+    "objekt": "⏱️",
+    "text": "Eine Uhr für das Meer?"
+   }
+  },
+  {
+   "text": "Fünf Jahre arbeitete er an seiner ersten Seeuhr. Später nannte man sie H eins. Statt eines Pendels hatte sie zwei schwere Waagebalken, die sich gegenseitig ausglichen, wenn das Schiff schaukelte.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⚖️",
+    "text": "H1: kein Pendel"
+   }
+  },
+  {
+   "text": "Siebzehnhundertsechsunddreißig durfte H eins auf ein Schiff nach Lissabon. Auf dem Hinweg ging sie noch falsch. Doch auf dem Rückweg verschätzte sich der Steuermann um rund sechzig Meilen, und die Uhr lag richtig.",
+   "szene": {
+    "typ": "jahr",
+    "ort": "meer",
+    "jahr": 1736,
+    "objekt": "⛵",
+    "text": "Erste Fahrt"
+   }
+  },
+  {
+   "text": "Die Uhr funktionierte also. Aber Harrison war nicht zufrieden. Er baute eine zweite Uhr, H zwei, und fand dabei einen Fehler, bevor sie überhaupt aufs Meer kam.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🔧"
+   }
+  },
+  {
+   "text": "Also begann er noch einmal von vorn. Die dritte Uhr, H drei, beschäftigte ihn viele Jahre lang. Sie wurde immer genauer, aber nie ganz so gut, wie er es wollte.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⏳",
+    "text": "Viele Jahre an H3"
+   }
+  },
+  {
+   "text": "Doch das Seltsamste kommt erst jetzt. Nach all den großen, schweren Maschinen kam Harrison zu einer Erkenntnis, die alles auf den Kopf stellte.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🤯",
+    "text": "Die Wende"
+   }
+  },
+  {
+   "text": "Die Lösung war nicht größer. Sie war kleiner. Statt einer großen Maschine baute er eine Uhr mit einer schnell schwingenden Unruh, die sich vom Schaukeln des Schiffs weniger stören ließ.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "labor",
+    "links": {
+     "objekt": "⏰",
+     "text": "groß und schwer",
+     "wert": 30
+    },
+    "rechts": {
+     "objekt": "⌚",
+     "text": "klein und schnell",
+     "wert": 12
+    }
+   }
+  },
+  {
+   "text": "So entstand seine berühmteste Uhr, H vier. Sie sah aus wie eine große Taschenuhr, nur etwa dreizehn Zentimeter breit, und sie passte in eine Hand.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⌚",
+    "text": "H4"
+   }
+  },
+  {
+   "text": "Siebzehnhunderteinundsechzig kam der große Test. H vier ging an Bord eines Kriegsschiffs, das von Portsmouth in England bis nach Jamaika in der Karibik fuhr.",
+   "szene": {
+    "typ": "karte",
+    "objekt": "🚢",
+    "text": "England nach Jamaika"
+   }
+  },
+  {
+   "text": "Die Reise dauerte einundachtzig Tage und fünf Stunden. Wochenlang Wellen, Sturm, Hitze und salzige Luft. Genau die Dinge, die jede andere Uhr ruiniert hätten.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "meer",
+    "zahl": 81,
+    "einheit": "Tage auf See",
+    "objekt": "🌊"
+   }
+  },
+  {
+   "text": "Als das Schiff ankam, prüfte man die Uhr. Nach dem Abzug ihres bekannten täglichen Gangs lag sie nur fünf Sekunden daneben. Fünf Sekunden nach fast drei Monaten auf See.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "meer",
+    "zahl": 5,
+    "einheit": "Sekunden Fehler",
+    "objekt": "⌚"
+   }
+  },
+  {
+   "text": "Rechnet man das um, liegt die Länge damit nur gut eine Bogenminute daneben. Das ist ungefähr eine Seemeile, also knapp zwei Kilometer, viel genauer als das halbe Grad, das der große Preis verlangte.",
+   "szene": {
+    "typ": "vergleich",
+    "ort": "meer",
+    "links": {
+     "objekt": "🎯",
+     "text": "Preis: 55 km",
+     "wert": 55
+    },
+    "rechts": {
+     "objekt": "⌚",
+     "text": "H4: knapp 2 km",
+     "wert": 2
+    }
+   }
+  },
+  {
+   "text": "Man könnte meinen, jetzt sei alles klar gewesen. Aber der Ausschuss zahlte nicht. Viele dort glaubten weiter an die Mond-Methode und hielten das Ergebnis für Glück.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "📜",
+    "text": "Kein Preis"
+   }
+  },
+  {
+   "text": "Es folgten neue Tests, neue Bedingungen und neue Forderungen. Harrison sollte seine Uhr genau erklären und Nachbauten liefern. Jahr um Jahr verging.",
+   "szene": {
+    "typ": "liste",
+    "ort": "stadt",
+    "text": "Immer neue Forderungen",
+    "punkte": [
+     "🔍 neuer Test",
+     "📝 alles erklären",
+     "⌚ Nachbauten bauen"
+    ]
+   }
+  },
+  {
+   "text": "Schließlich wandte sich Harrison an König Georg den Dritten. Der König war verärgert über den Ausschuss und unterstützte den alten Uhrmacher.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "burg",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "👑"
+   }
+  },
+  {
+   "text": "Siebzehnhundertdreiundsiebzig, Harrison war inzwischen achtzig Jahre alt, bekam er vom Parlament achttausendsiebenhundertfünfzig Pfund. Den offiziellen Preis bekam er nie, denn den hat überhaupt niemand je erhalten.",
+   "szene": {
+    "typ": "jahr",
+    "ort": "stadt",
+    "jahr": 1773,
+    "objekt": "💰",
+    "text": "Endlich Geld"
+   }
+  },
+  {
+   "text": "Insgesamt erhielt er über die Jahre mehr als dreiundzwanzigtausend Pfund. Drei Jahre nach der Zahlung starb er.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "stadt",
+    "zahl": 23065,
+    "einheit": "Pfund insgesamt",
+    "objekt": "💷"
+   }
+  },
+  {
+   "text": "Seine Idee aber setzte sich durch. Andere Uhrmacher bauten einfachere und billigere Seeuhren nach seinem Vorbild. Man nannte sie Chronometer.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⏱️",
+    "text": "Der Chronometer"
+   }
+  },
+  {
+   "text": "Nach und nach bekam fast jedes große Schiff so eine Uhr an Bord. Die Seefahrt wurde dadurch viel sicherer, und Karten der ganzen Welt wurden immer genauer.",
+   "szene": {
+    "typ": "karte",
+    "objekt": "🗺️",
+    "text": "Genaue Karten"
+   }
+  },
+  {
+   "text": "Und das Prinzip lebt bis heute in deiner Hosentasche weiter. Auch die Satelliten für dein Handy-Navi bestimmen deinen Ort über die Zeit, nur mit Atomuhren im All.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "erde",
+      "groesse": 2
+     },
+     {
+      "name": "stern",
+      "groesse": 1,
+      "text": "Satellit"
+     }
+    ],
+    "text": "Zeit = Ort"
+   }
+  },
+  {
+   "text": "Wer also die genaue Zeit kennt, weiß, wo er ist. Das hat ein Tischler aus Yorkshire bewiesen, als die klügsten Köpfe seiner Zeit noch in den Himmel schauten.",
+   "szene": {
+    "typ": "figur",
+    "ort": "meer",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "⌚"
+   }
+  },
+  {
+   "text": "Und wenn dein Handy dir das nächste Mal zeigt, wo du gerade bist, dann denk kurz an ihn. Es fing alles mit einer Uhr aus Holz an.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "📱"
+   }
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "stil": "cartoon",
+ "welt": "flach",
+ "format": "wissen",
+ "niche": "Wissen",
+ "stimmung": "neugierig",
+ "effekte": "stark",
+ "figur": {
+  "farbe": "blau"
+ },
+ "slug": "wissen-zeit-schwarzes-loch",
+ "art": "serie",
+ "title": "Kann man neben einem Schwarzen Loch Jahre verlieren? 🕳️",
+ "frage": "Würdest du eine Stunde für sieben Jahre auf der Erde tauschen?",
+ "description": "Inspiriert von Filmen wie Interstellar: Kann eine Stunde neben einem Schwarzen Loch wirklich Jahre auf der Erde kosten? Echte Physik und Zahlen, alles selbst gezeichnet, keine Ausschnitte aus dem Film.\n\n#wissen #interstellar #weltall #shorts",
+ "tags": [
+  "wissen",
+  "interstellar",
+  "schwarzes loch",
+  "zeitdehnung",
+  "relativität",
+  "shorts"
+ ],
+ "thumb_text": [
+  "1 Stunde | = 7 Jahre?",
+  "Die Zeit läuft langsamer"
+ ],
+ "quellen": [
+  "https://arxiv.org/html/2606.01921v2",
+  "https://en.wikipedia.org/wiki/Global_Positioning_System",
+  "https://en.wikipedia.org/wiki/Gravitational_time_dilation"
+ ],
+ "segments": [
+  {
+   "text": "Kostet dich eine Stunde im All *sieben Jahre* auf der Erde?",
+   "szene": {
+    "typ": "figur",
+    "ort": "weltall",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🕳️"
+   }
+  },
+  {
+   "text": "So zeigt es ein bekannter Weltraumfilm.",
+   "szene": {
+    "typ": "planet",
+    "ort": "weltall",
+    "koerper": [
+     {
+      "name": "schwarzes_loch",
+      "groesse": 3,
+      "text": "1 Stunde"
+     },
+     {
+      "name": "erde",
+      "groesse": 1,
+      "text": "7 Jahre"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Doch das Seltsamste: Du merkst davon nichts.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "weltall",
+    "text": "Du merkst nichts"
+   }
+  },
+  {
+   "text": "Deine Uhr tickt normal, dein Herz auch.",
+   "szene": {
+    "typ": "koerper",
+    "ort": "koerper",
+    "organ": "herz"
+   }
+  },
+  {
+   "text": "Aber Schwerkraft *bremst die Zeit*.",
+   "szene": {
+    "typ": "welle",
+    "ort": "weltall",
+    "objekt": "⏳"
+   }
+  },
+  {
+   "text": "Das passiert sogar über deinem Kopf.",
+   "szene": {
+    "typ": "figur",
+    "ort": "erde",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🛰️"
+   }
+  },
+  {
+   "text": "Uhren in GPS-Satelliten gehen pro Tag achtunddreißig Millionstel Sekunden vor.",
+   "szene": {
+    "typ": "zahl",
+    "ort": "erde",
+    "zahl": 38,
+    "einheit": "Mikrosekunden pro Tag"
+   }
+  },
+  {
+   "text": "Ohne Korrektur läge dein Handy täglich rund zehn Kilometer daneben.",
+   "szene": {
+    "typ": "karte",
+    "ort": "erde",
+    "text": "10 km daneben"
+   }
+  },
+  {
+   "text": "Für sieben Jahre bräuchtest du ein riesiges, rasend drehendes *Schwarzes Loch*.",
+   "szene": {
+    "typ": "skala",
+    "ort": "weltall",
+    "punkte": [
+     "🛰️ GPS",
+     "☀️ Sonne",
+     "🕳️ Schwarzes Loch"
+    ]
+   }
+  },
+  {
+   "text": "Es geht also wirklich, und jetzt frag dich noch mal:",
+   "szene": {
+    "typ": "figur",
+    "ort": "weltall",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "objekt": "⌚"
+   }
+  }
+ ],
+ "ende": "loop"
+}
