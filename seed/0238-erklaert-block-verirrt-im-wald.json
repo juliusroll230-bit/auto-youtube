@@ -38,7 +38,7 @@
       }
     },
     {
-      "text": "Der erste Instinkt ist weiterzulaufen, und genau das ist falsch.",
+      "text": "Dein erster Instinkt: weiterlaufen. Genau das ist *falsch*.",
       "szene": {
         "typ": "raetsel",
         "ort": "wald",
@@ -56,7 +56,7 @@
       }
     },
     {
-      "text": "Die Regel heißt: Stehen bleiben, denken, umsehen, planen.",
+      "text": "Die Regel: *Stehen bleiben*, denken, umsehen, planen.",
       "szene": {
         "typ": "objekt",
         "ort": "wald",
@@ -65,7 +65,7 @@
       }
     },
     {
-      "text": "Wer bleibt, wird von Suchtrupps viel leichter gefunden.",
+      "text": "Doch das Überraschende: Wer bleibt, wird viel leichter gefunden.",
       "szene": {
         "typ": "gruppe",
         "ort": "wald",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "text": "Dreimal Pfeifen oder Rufen ist ein bekanntes Notsignal.",
+      "text": "Dreimal *Pfeifen* oder Rufen ist ein bekanntes Notsignal.",
       "szene": {
         "typ": "objekt",
         "ort": "wald",
@@ -99,7 +99,7 @@
       }
     },
     {
-      "text": "Sag vor jedem Ausflug jemandem, wohin du gehst.",
+      "text": "Sag vor jedem Ausflug jemandem, wohin du gehst, denn vielleicht",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -109,5 +109,7 @@
         "chat": "Du: Bescheid gesagt"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Hättest du gewusst, dass Stehenbleiben besser ist?"
 }

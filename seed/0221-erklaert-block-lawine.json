@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Du fährst Ski, und plötzlich rutscht der ganze Hang.",
+      "text": "Du fährst Ski, und plötzlich rutscht der ganze *Hang*.",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "text": "Wenn sie stoppt, wird der Schnee hart wie Beton.",
+      "text": "Doch das Gefährlichste kommt erst, wenn sie stoppt.",
       "szene": {
         "typ": "raetsel",
         "ort": "feld",
@@ -57,7 +57,7 @@
       }
     },
     {
-      "text": "Ohne Hilfe kommst du dann nicht mehr heraus.",
+      "text": "Dann wird der Schnee hart wie *Beton*, und du kommst allein nicht heraus.",
       "szene": {
         "typ": "zwei",
         "ort": "feld",
@@ -71,7 +71,7 @@
       }
     },
     {
-      "text": "Deine Rettung ist die Atemhöhle vor deinem Gesicht.",
+      "text": "Deine Rettung ist die *Atemhöhle* vor deinem Gesicht.",
       "szene": {
         "typ": "objekt",
         "ort": "feld",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "text": "Darum sucht die Gruppe sofort mit Piepsern und Sonden.",
+      "text": "Darum sucht die Gruppe sofort mit Piepsern, und wer schnell gefunden wird, überlebt meistens.",
       "szene": {
         "typ": "gruppe",
         "ort": "feld",
@@ -101,7 +101,7 @@
       }
     },
     {
-      "text": "Wer schnell gefunden wird, überlebt meistens.",
+      "text": "Und genau dann, wenn du am wenigsten damit rechnest:",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -111,5 +111,7 @@
         "chat": "Spieler: gerettet!"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Wüsstest du, was du bei einer Lawine zuerst tun musst?"
 }

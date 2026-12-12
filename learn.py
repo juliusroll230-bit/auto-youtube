@@ -277,7 +277,7 @@ FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "
                  # Trend-Radar (seit 06.12.2026, trends.py): Skript nach einem Wochentrend aus bis zu 1.000 Kanälen gebaut
                  "trend": "Trend-Idee (Radar)",
                  # contentskills (seit 28.11.2026, viral.py): aus dem Skript berechnet, gilt auch für alte Videos
-                 "hook_art": "Hook-Art (erster Satz)", "viral_note": "Viral-Note", "drei_woerter": "3-Wörter-Test",
+                 "hook_art": "Hook-Art (erster Satz)", "scrolltest": "Scroll-Test (Panel)", "viral_note": "Viral-Note", "drei_woerter": "3-Wörter-Test",
                  "abwechslung": "Szenen-Abwechslung",
                  # lange Videos (seit 26.11.2026): Sonntags-Zusammenschnitt der besten Shorts gegen eigene lange Videos
                  "zusammenschnitt": "Zusammenschnitt (lange Videos)",
@@ -619,7 +619,8 @@ def _viral_features(spec):
         if spec.get("format") == "firma":
             return {}
         return {"hook_art": viral.hook_type(spec), "viral_note": viral.note_label(spec),
-                "drei_woerter": viral.three_label(spec), "abwechslung": viral.variety(spec)}
+                "drei_woerter": viral.three_label(spec), "abwechslung": viral.variety(spec),
+                "scrolltest": __import__("scrolltest").label(spec)}
     except Exception:  # noqa: BLE001
         return {}
 

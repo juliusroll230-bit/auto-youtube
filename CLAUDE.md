@@ -18,6 +18,28 @@ Paket von Artem Novitckii (MIT), nur Ideen übernommen, kein Code (zach-d-films 
 - **Von anderen lernen:** `docs/vorbilder.json` und `docs/trends.json` vor dem Schreiben lesen. Julius hat am 09.12. abends das GitHub-Secret `YT_API_KEY` angelegt, der Radar wächst damit bis 1.000 Kanäle (läuft sofort, sobald der Schlüssel neu ist: `trends.due(..., key)`).
   **Format der Top-Shorts** (seit 09.12., Julius: „die Formate und alles, was das Video macht, für unsere Videos lernen“): `trends.details` holt über videos.list Länge, Likes, Kommentare und Tags der Videos der Woche (nur Zahlen, nichts heruntergeladen), `trends.json` → `format` (Sekunden Top gegen alle, Längen-Gruppen mit Faktor, Kommentare/Likes pro 1.000 Aufrufe) und Hinweise. **Für die tägliche Aufgabe:** Wortzahl der Skripte an `format.sekunden.top` ausrichten (ca. 2,5 bis 3 Wörter pro Sekunde, Stadt/Wahr ca. 4), wenn eine Längen-Gruppe mit Faktor ≥ 1,2 vorn liegt, diese Länge bevorzugen. Schnitt- und Bildstil fremder Videos lernen wir nur, indem Julius ein Video nennt und Claude es beschreibt (keine fremden Videos laden). Bisheriger Befund: Vorbild-Titel im Schnitt 6 Wörter (wir 8), Top-Videos enden öfter mit Emoji (100 % gegen 48 %), „Aussage/Fakt“ läuft schwach (0,6×).
 
+## Scroll-Test: zehn Zuschauer vor dem Posten (seit 12.12.2026, Julius' Wunsch)
+
+Julius 12.12.: „kannst du das mit einbauen und die Videos besser machen“ (Skill „scroll-test“: Skript Sekunde für Sekunde an zehn
+gedachten Zuschauern testen, jeder sagt, wann er wegwischt und warum). Nur das Vorgehen übernommen. **Gilt für jedes neue Short-Skript
+in `seed/`, `seed-en/` und `wissen/`** (lange Videos nicht).
+
+- `scrolltest.py` spielt das Panel mit festen Faustregeln: 3 ideale, 3 aus der Nähe, 2 zufällige Wischer, 1 Skeptiker, 1 Fan,
+  Zeitleiste ca. 2,7 Wörter pro Sekunde (Stadt/Wahr 4). Ausgabe: weg bis 3 s, bis 10 s, bis zum Ende, Median, Gründe (3+ Zuschauer = Befund) mit Fix.
+  `hookcheck.py` zeigt die Kopfzeile und die Befunde mit „· Scroll-Test: …“ (zählt nicht zur Note).
+- **Ziel je Skript: höchstens 2 von 10 weg bis 3 s, mindestens 6 von 10 bis zum Ende.** Sonst umschreiben und neu prüfen.
+- **Dazu spielt Claude die zehn selbst** (wie im Skill): `python3 scrolltest.py --rollen seed/X.json` gibt Zeitleiste und Rollen.
+  Jede Rolle allein und nicht nett (wer bei Sekunde 2 gehen würde, sagt 2), dann als Moderator zählen und die Top 3 Fixes einbauen.
+  Die Faustregeln sehen nur Muster, die Rollen sehen den Inhalt (langweiliges Thema, unklares Bild, Witz zündet nicht).
+- **Ehrlich:** Probe mit gedachten Zuschauern, keine Vorhersage der Aufrufe. Gegenprobe am 12.12. mit 127 gesendeten Shorts:
+  Panel „7 bis 10 bleiben“ Median 890 Aufrufe, „4 bis 6“ 758, „0 bis 3“ 698 (schwacher, aber gleich gerichteter Zusammenhang, r ≈ 0,18).
+  Am deutlichsten trafen die Haken-Gründe: schwache erste Wörter 518 gegen 847, Einstieg als bloße Feststellung 604 gegen 843.
+- **Nach dem Posten** (Schritt aus dem Skill): Lernmerkmal „Scroll-Test (Panel)“ unter „Was am besten funktioniert“ vergleicht
+  die Gruppen mit echten Aufrufen. Ca. 28.12. ansehen: Passt das Panel nicht (schwach läuft besser), die Regeln in `scrolltest.PANEL`
+  nachstellen und Julius sagen. Test: `tests/scrolltest_test.py`.
+- 12.12. damit schon verbessert: die 14 schwächsten ungesendeten Blockwelt-Skripte und `wissen/0001`, `0004`
+  (vorher im Schnitt 1,6 weg bis 3 s und 2,1 bis zum Ende, nachher 0 und 6,3; gleiche Fakten, nur Haken, Schleifen, Schlüsselwörter, Loop, `frage`).
+
 ## Offene Schleifen: niemand soll wegwischen (seit 11.12.2026, Julius' Wunsch)
 
 Julius 11.12.: „kannst du beim Skript schreiben das mit rein packen, dass die Leute nicht wegdrücken können“ (Paket claude-open-loops:

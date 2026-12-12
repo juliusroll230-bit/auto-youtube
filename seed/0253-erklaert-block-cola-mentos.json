@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Du wirfst plötzlich Mentos in eine Colaflasche, und sie schießt hoch.",
+      "text": "Du wirfst plötzlich Mentos in eine *Colaflasche*, und sie schießt hoch.",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -38,7 +38,7 @@
       }
     },
     {
-      "text": "Das ist keine chemische Reaktion, sondern reine Physik.",
+      "text": "Viele denken an *Chemie*, doch es ist reine Physik.",
       "szene": {
         "typ": "raetsel",
         "ort": "feld",
@@ -56,7 +56,7 @@
       }
     },
     {
-      "text": "Die Oberfläche der Mentos ist winzig rau und voller Löcher.",
+      "text": "Das Seltsamste: Die Oberfläche der Mentos ist voller winziger *Löcher*.",
       "szene": {
         "typ": "gruppe",
         "ort": "feld",
@@ -86,7 +86,7 @@
       }
     },
     {
-      "text": "Ungefährlich ist es trotzdem nicht, denn es spritzt klebrig.",
+      "text": "Ungefährlich ist es trotzdem nicht, es spritzt klebrig.",
       "szene": {
         "typ": "zwei",
         "ort": "feld",
@@ -100,7 +100,7 @@
       }
     },
     {
-      "text": "Mach es draußen und halte Abstand.",
+      "text": "Mach es also draußen, mit Abstand, wenn",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -109,5 +109,7 @@
         "objekt": "🏃"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Hast du Cola und Mentos schon mal ausprobiert?"
 }

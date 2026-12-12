@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Hier steht ein Tempel, älter als jede Stadt, und niemand weiß warum.",
+      "text": "Niemand weiß, wer diesen Tempel vor allen Städten baute.",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "text": "Später wurde der Tempel *absichtlich* mit Erde zugeschüttet.",
+      "text": "Doch das Seltsamste: Irgendwann lag der Tempel unter Erde begraben.",
       "szene": {
         "typ": "objekt",
         "ort": "feld",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "text": "Warum, das weiß bis heute niemand.",
+      "text": "Ob *absichtlich* oder nicht, darüber streiten Forscher, und noch immer gilt:",
       "szene": {
         "typ": "raetsel",
         "ort": "feld",
@@ -98,5 +98,7 @@
         "text": "Warum?"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Was glaubst du, wer hat Göbekli Tepe gebaut?"
 }

@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Unter einem Haus in der Türkei liegt plötzlich eine ganze Stadt.",
+      "text": "Was, wenn hinter deiner Hauswand eine ganze *Stadt* liegt?",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -38,7 +38,7 @@
       }
     },
     {
-      "text": "Das ist Derinkuyu in Kappadokien, entdeckt im Jahr neunzehnhundertdreiundsechzig.",
+      "text": "Das ist Derinkuyu in Kappadokien, entdeckt neunzehnhundertdreiundsechzig.",
       "szene": {
         "typ": "karte",
         "objekt": "🗺️",
@@ -46,7 +46,7 @@
       }
     },
     {
-      "text": "Beim Umbau fand ein Bewohner hinter einer Wand einen Gang.",
+      "text": "Ein Bewohner fand beim Umbau hinter einer Wand einen Gang.",
       "szene": {
         "typ": "objekt",
         "ort": "haus",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "text": "Dahinter gab es Räume, Ställe und sogar eine Kirche.",
+      "text": "Und es wird immer seltsamer: Räume, Ställe, sogar eine *Kirche*.",
       "szene": {
         "typ": "gruppe",
         "ort": "keller",
@@ -75,7 +75,7 @@
       }
     },
     {
-      "text": "Luftschächte und Brunnen versorgten tausende Menschen.",
+      "text": "Doch das Seltsamste: Luftschächte und Brunnen versorgten tausende Menschen.",
       "szene": {
         "typ": "raetsel",
         "ort": "keller",
@@ -84,7 +84,7 @@
       }
     },
     {
-      "text": "Mit schweren Steintüren schlossen sie die Gänge von innen.",
+      "text": "Mit schweren *Steintüren* schlossen sie die Gänge von innen.",
       "szene": {
         "typ": "zwei",
         "ort": "keller",
@@ -98,7 +98,7 @@
       }
     },
     {
-      "text": "Wer sie zuerst baute und wann, ist bis heute unklar.",
+      "text": "Wer sie zuerst baute, ist bis heute unklar, also stell dir vor:",
       "szene": {
         "typ": "figur",
         "ort": "keller",
@@ -108,5 +108,7 @@
         "chat": "Spieler: wer war das?"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Würdest du in einer Stadt unter der Erde wohnen?"
 }

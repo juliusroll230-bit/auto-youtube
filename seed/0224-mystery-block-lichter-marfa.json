@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Nachts tanzen Lichter über der Wüste, und niemand weiß warum.",
+      "text": "Nachts tanzen *Lichter* über der Wüste, und niemand weiß warum.",
       "szene": {
         "typ": "figur",
         "ort": "wueste",
@@ -57,7 +57,7 @@
       }
     },
     {
-      "text": "Sie schweben, leuchten und verschwinden wieder.",
+      "text": "Sie schweben, leuchten und *verschwinden* wieder.",
       "szene": {
         "typ": "raetsel",
         "ort": "wueste",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "text": "Studenten verglichen die Lichter mit Autoscheinwerfern.",
+      "text": "Doch dann verglichen Studenten die Lichter mit Autoscheinwerfern.",
       "szene": {
         "typ": "objekt",
         "ort": "wueste",
@@ -85,7 +85,7 @@
       }
     },
     {
-      "text": "Viele Lichter waren Autos auf einer weit entfernten Straße.",
+      "text": "Viele Lichter waren *Autos* auf einer weit entfernten Straße.",
       "szene": {
         "typ": "zwei",
         "ort": "wueste",
@@ -99,7 +99,7 @@
       }
     },
     {
-      "text": "Ob wirklich alle Lichter Autos sind, bleibt umstritten.",
+      "text": "Ob wirklich alle Autos sind, ist umstritten, und so gilt weiter:",
       "szene": {
         "typ": "figur",
         "ort": "wueste",
@@ -109,5 +109,7 @@
         "chat": "Spieler: und der Rest?"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Was glaubst du, sind wirklich alle Lichter Autos?"
 }
