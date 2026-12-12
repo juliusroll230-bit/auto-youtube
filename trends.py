@@ -32,6 +32,8 @@ MAX_POOL = 1000
 MIN_SUBS = 1000
 INACTIVE_DAYS = 60
 WEEK_DAYS = 7
+AUSREISSER_MIN = 4          # Kanal braucht mind. 4 Videos, sonst ist sein Median nichts wert
+AUSREISSER_FAKTOR = 3.0     # ab 3× über dem eigenen Kanal-Median zählt ein Video als Ausreißer
 MIN_AGE_DAYS = 1.0          # jüngere Videos haben ihre Aufrufe noch nicht gesammelt (der erste Tag bläst „pro Tag“ auf)
 REFRESH_DAYS = 6.5          # GitHub Actions läuft öfter, gerechnet wird höchstens einmal pro Woche
 AKTIV_AB = "2026-12-06"     # Julius: bis zur Auswertung am 05.12. nichts Neues im Sendeplan, bis dahin nur sammeln
@@ -316,7 +318,7 @@ def analyze(pool, feeds, history=(), now=None, det=None):
         if not vids:
             continue
         ages = [a for a in (_age(v.get("published"), now) for v in vids) if a is not None]
-        rates = []
+        rates, start = [], len(week)
         for v in vids:
             age = _age(v.get("published"), now)
             if age is None or age < MIN_AGE_DAYS:
@@ -327,6 +329,13 @@ def analyze(pool, feeds, history=(), now=None, det=None):
                 week.append({"id": v["id"], "title": v["title"], "views": v["views"], "per_day": round(per_day),
                              "short": v.get("short"), "channel": c.get("name", ""), "cid": cid,
                              "lang": c.get("lang", ""), "nische": c.get("nische", "")})
+        # Ausreißer (Idee aus youtube-agent-skill, MIT): wie weit liegt ein Video über dem eigenen Kanal?
+        # So zählt ein kleiner Kanal mit einem 8×-Hit mehr als ein Riesenkanal, der immer viel hat.
+        if len(rates) >= AUSREISSER_MIN:
+            kmed = statistics.median(rates)
+            for w in week[start:]:
+                if kmed > 0:
+                    w["faktor_kanal"] = round(w["per_day"] / kmed, 1)
         last_scan[cid] = {"last_video": round(min(ages), 1) if ages else None,
                           "score": round(_log(statistics.median(rates)), 3) if rates else -1}
     week.sort(key=lambda v: v["per_day"], reverse=True)
@@ -389,6 +398,10 @@ def analyze(pool, feeds, history=(), now=None, det=None):
     vergleich = {"shorts": med([v for v in week if v["short"]]), "lang": med([v for v in week if not v["short"]]),
                  "de": med([v for v in week if v["lang"] == "de"]), "en": med([v for v in week if v["lang"] == "en"])}
 
+    aus = sorted((v for v in week if (v.get("faktor_kanal") or 0) >= AUSREISSER_FAKTOR),
+                 key=lambda v: v["faktor_kanal"], reverse=True)
+    ausreisser = [_slim(v) for v in _spread(aus, 15, 1)]
+
     je_nische = {}
     for v in week:
         je_nische.setdefault(v["nische"] or "Sonstiges", []).append(v)
@@ -397,7 +410,7 @@ def analyze(pool, feeds, history=(), now=None, det=None):
         if det and v["id"] in det and det[v["id"]]["sek"]:
             v["sek"] = det[v["id"]]["sek"]
     return {"videos": len(week), "kanaele_mit_videos": len({v["cid"] for v in week}), "format": formate(week, det or {}, base),
-            "top_videos": [_slim(v) for v in _spread(week, 25)], "je_nische": je_nische,
+            "top_videos": [_slim(v) for v in _spread(week, 25)], "je_nische": je_nische, "ausreisser": ausreisser,
             "muster": muster, "woerter": woerter[:30], "steigend": [w for w in woerter if w["steigt"]][:12], "memes": memes[:12],
             "titelbau": titelbau, "vergleich": vergleich,
             "_counts": {w: len(vs) for w, vs in by_word.items() if len(vs) >= 2},
@@ -417,7 +430,7 @@ def _spread(vids, n, per_channel=2):
 
 
 def _slim(v):
-    return {k: v[k] for k in ("title", "channel", "lang", "nische", "per_day", "views", "short", "muster", "sek") if k in v} | {
+    return {k: v[k] for k in ("title", "channel", "lang", "nische", "per_day", "views", "short", "muster", "sek", "faktor_kanal") if k in v} | {
         "url": ("https://www.youtube.com/shorts/" if v["short"] else "https://www.youtube.com/watch?v=") + v["id"]}
 
 
@@ -431,6 +444,11 @@ def hints(res):
     weak = [m for m in res.get("muster", []) if m["n"] >= 10 and (m["faktor"] or 9) <= 0.75]
     for m in weak[:1]:
         out.append(f"„{m['name']}“ läuft diese Woche schwach ({m['faktor']:.1f}×), seltener nehmen.")
+    aus = res.get("ausreisser") or []
+    if len(aus) >= 3:
+        out.append("Ausreißer der Woche (weit über dem eigenen Kanal): "
+                   + "; ".join(f"„{v['title'][:50]}“ {v['faktor_kanal']:.0f}×" for v in aus[:3])
+                   + ". Diese Art Thema zieht auch ohne großen Kanal: daraus ein eigenes Thema bauen, nie kopieren.")
     memes = [m["phrase"] for m in res.get("memes", []) if m["neu"] or m["wiederholung"]][:4]
     if memes:
         out.append("Meme-/Sound-Trends dieser Woche: " + ", ".join(f"„{m}“" for m in memes)
