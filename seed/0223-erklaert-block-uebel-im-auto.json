@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Warum wird dir im Auto auf einmal richtig übel?",
+      "text": "Warum wird dir im Auto auf einmal *übel*?",
       "szene": {
         "typ": "figur",
         "ort": "strasse",
@@ -38,7 +38,7 @@
       }
     },
     {
-      "text": "Dein Körper bekommt zwei Meldungen, die sich widersprechen.",
+      "text": "Dein Körper bekommt zwei *Meldungen*, die sich widersprechen.",
       "szene": {
         "typ": "vergleich",
         "links": {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "text": "Dein Gleichgewichtsorgan im Ohr spürt jedes Schaukeln.",
+      "text": "Doch dein *Gleichgewichtsorgan* im Ohr spürt jedes Schaukeln.",
       "szene": {
         "typ": "raetsel",
         "ort": "strasse",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "text": "Das Gehirn versteht nichts mehr und schlägt Alarm.",
+      "text": "Das Gehirn versteht nichts mehr und schlägt *Alarm*.",
       "szene": {
         "typ": "figur",
         "ort": "strasse",
@@ -80,7 +80,7 @@
       }
     },
     {
-      "text": "Besonders auf der Rückbank wird vielen schnell schlecht.",
+      "text": "Das Seltsamste: Auf der Rückbank wird vielen besonders schnell schlecht.",
       "szene": {
         "typ": "gruppe",
         "ort": "strasse",
@@ -105,7 +105,7 @@
       }
     },
     {
-      "text": "So passen Augen und Ohr wieder zusammen.",
+      "text": "So passen Augen und Ohr wieder zusammen, und du fragst dich nie wieder:",
       "szene": {
         "typ": "figur",
         "ort": "strasse",
@@ -114,5 +114,7 @@
         "objekt": "😌"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Wird dir im Auto auch schlecht, wenn du hinten sitzt?"
 }

@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "In der Cheops-Pyramide steckt eine Kammer, die niemand je betreten hat.",
+      "text": "Niemand hat diese *Kammer* in der Cheops-Pyramide je betreten.",
       "szene": {
         "typ": "figur",
         "ort": "wueste",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "text": "Man will die Pyramide nicht beschädigen, also bleibt er zu.",
+      "text": "Doch öffnen will ihn niemand, um die Pyramide nicht zu beschädigen.",
       "szene": {
         "typ": "raetsel",
         "ort": "wueste",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "text": "Eine Idee: Er half beim Bau, das Gewicht zu *verteilen*.",
+      "text": "Eine Idee: Er half beim Bau, das Gewicht zu verteilen.",
       "szene": {
         "typ": "objekt",
         "ort": "wueste",
@@ -99,7 +99,7 @@
       }
     },
     {
-      "text": "Was dort wirklich liegt, bleibt bis heute ein Rätsel.",
+      "text": "Was dort liegt, weiß keiner, und darum gilt bis heute:",
       "szene": {
         "typ": "figur",
         "ort": "wueste",
@@ -108,5 +108,7 @@
         "objekt": "❓"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Was glaubst du, liegt in der Kammer?"
 }

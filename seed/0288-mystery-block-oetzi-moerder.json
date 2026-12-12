@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Im Eis der Alpen liegt ein Mordopfer, und niemand kennt den Täter.",
+      "text": "Niemand kennt den Täter dieses *Mordes* im Alpen-Eis.",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -82,7 +82,7 @@
       }
     },
     {
-      "text": "Sein wertvolles Kupferbeil lag noch bei ihm, also wohl kein Raub.",
+      "text": "Doch das Seltsamste: Sein wertvolles Kupferbeil lag noch neben ihm.",
       "szene": {
         "typ": "raetsel",
         "ort": "feld",
@@ -91,7 +91,7 @@
       }
     },
     {
-      "text": "Er wurde vermutlich von hinten getroffen und blieb im *Eis* liegen.",
+      "text": "Also wohl kein Raub, er wurde vermutlich von hinten getroffen.",
       "szene": {
         "typ": "figur",
         "ort": "feld",
@@ -102,7 +102,7 @@
       }
     },
     {
-      "text": "Wer den Bogen spannte, weiß bis heute niemand.",
+      "text": "Wer den Bogen spannte? Bis heute gilt:",
       "szene": {
         "typ": "objekt",
         "ort": "feld",
@@ -110,5 +110,7 @@
         "text": "Täter unbekannt"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Was glaubst du, warum wurde Ötzi getötet?"
 }

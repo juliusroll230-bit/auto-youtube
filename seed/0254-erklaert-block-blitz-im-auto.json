@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Plötzlich schlägt der Blitz direkt in dein Auto ein, während du drinsitzt.",
+      "text": "Was passiert, wenn ein *Blitz* dein Auto trifft?",
       "szene": {
         "typ": "figur",
         "ort": "strasse",
@@ -39,16 +39,16 @@
       }
     },
     {
-      "text": "Du bleibst meistens unverletzt, denn der Strom fließt außen entlang.",
+      "text": "Viele denken, die Gummireifen retten dich.",
       "szene": {
         "typ": "raetsel",
         "ort": "strasse",
         "objekt": "🚗",
-        "text": "Strom außen"
+        "text": "Gummireifen?"
       }
     },
     {
-      "text": "Die Metallkarosserie leitet ihn um dich herum.",
+      "text": "Aber was schützt dich dann wirklich?",
       "szene": {
         "typ": "objekt",
         "ort": "strasse",
@@ -57,7 +57,7 @@
       }
     },
     {
-      "text": "Nicht die Gummireifen schützen dich, sondern das Metall.",
+      "text": "Ein *Käfig* aus Metall, die Reifen sind ein Mythos.",
       "szene": {
         "typ": "vergleich",
         "links": {
@@ -71,7 +71,7 @@
       }
     },
     {
-      "text": "Berühre trotzdem keine Metallteile innen im Auto.",
+      "text": "Der Strom fließt außen herum, darum innen kein Metall berühren.",
       "szene": {
         "typ": "figur",
         "ort": "strasse",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "text": "Die Elektronik kann dabei Schäden nehmen.",
+      "text": "Die Elektronik kann trotzdem Schaden nehmen.",
       "szene": {
         "typ": "objekt",
         "ort": "strasse",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "text": "Bei Cabrios mit offenem Dach gilt der Schutz nicht.",
+      "text": "Und im Cabrio mit offenem Dach gilt der Schutz nicht.",
       "szene": {
         "typ": "zwei",
         "ort": "strasse",
@@ -104,7 +104,7 @@
       }
     },
     {
-      "text": "Bleib also im Auto und warte, bis das Gewitter vorbei ist.",
+      "text": "Bleib also im Auto, bis das Gewitter vorbei ist, und frag dich nie wieder:",
       "szene": {
         "typ": "figur",
         "ort": "strasse",
@@ -113,5 +113,7 @@
         "objekt": "😌"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Hättest du auch gedacht, dass die Reifen schützen?"
 }

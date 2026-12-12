@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "In deiner Stadt geht plötzlich überall das Licht aus.",
+      "text": "In deiner Stadt geht plötzlich überall das *Licht* aus.",
       "szene": {
         "typ": "figur",
         "ort": "stadt",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "text": "Handys halten nur, solange der Akku hält.",
+      "text": "Dein Handy hält nur noch, solange der Akku hält.",
       "szene": {
         "typ": "zwei",
         "ort": "stadt",
@@ -61,7 +61,7 @@
       }
     },
     {
-      "text": "Im Kühlschrank bleibt das Essen nur etwa vier Stunden kalt.",
+      "text": "Im Kühlschrank bleibt das Essen nur etwa *vier Stunden* kalt.",
       "szene": {
         "typ": "zahl",
         "zahl": 4,
@@ -71,7 +71,7 @@
       }
     },
     {
-      "text": "Auch Pumpen für Wasser und Heizung brauchen Strom.",
+      "text": "Doch dann merkst du: Auch Pumpen für *Wasser* und Heizung brauchen Strom.",
       "szene": {
         "typ": "raetsel",
         "ort": "stadt",
@@ -101,7 +101,7 @@
       }
     },
     {
-      "text": "Darum raten Behörden zu einem kleinen Notvorrat.",
+      "text": "Darum raten Behörden zu einem kleinen *Notvorrat*, denn eines Abends",
       "szene": {
         "typ": "objekt",
         "ort": "haus",
@@ -109,5 +109,7 @@
         "text": "Notvorrat"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Was würdest du bei einem Stromausfall als Erstes vermissen?"
 }

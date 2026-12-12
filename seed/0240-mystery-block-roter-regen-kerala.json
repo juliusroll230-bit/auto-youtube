@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Plötzlich fällt Regen vom Himmel, und er ist blutrot.",
+      "text": "Plötzlich fällt Regen vom Himmel, und er ist *blutrot*.",
       "szene": {
         "typ": "figur",
         "ort": "dorf",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "text": "Forscher sammeln Proben und schauen unter das Mikroskop.",
+      "text": "Forscher sammeln Proben und schauen unter das *Mikroskop*.",
       "szene": {
         "typ": "objekt",
         "ort": "labor",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "text": "Sie finden winzige rote Teilchen, die wie Zellen aussehen.",
+      "text": "Doch was sie sehen, ist seltsam: winzige rote Teilchen wie Zellen.",
       "szene": {
         "typ": "raetsel",
         "ort": "labor",
@@ -85,7 +85,7 @@
       }
     },
     {
-      "text": "Die Behörden sagen: Es sind Sporen einer Alge.",
+      "text": "Die Behörden sagen: Es sind *Sporen* einer Alge.",
       "szene": {
         "typ": "zwei",
         "ort": "labor",
@@ -99,7 +99,7 @@
       }
     },
     {
-      "text": "Einige Forscher glauben bis heute an Zellen aus dem All.",
+      "text": "Einige Forscher glauben bis heute an Zellen aus dem *All*.",
       "szene": {
         "typ": "figur",
         "ort": "labor",
@@ -109,5 +109,6 @@
         "chat": "Spieler: aus dem All?"
       }
     }
-  ]
+  ],
+  "frage": "Algen oder etwas aus dem All, was glaubst du?"
 }

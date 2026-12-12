@@ -29,6 +29,7 @@ import sys
 
 import learn
 import nische
+import scrolltest
 import viral
 
 # --- Humanizer ---------------------------------------------------------------------
@@ -507,7 +508,7 @@ def main(args):
                 if tip not in r["tips"]:
                     print("      · " + tip)
             for tip in viral.template_tips(spec, recent) + viral.still_tips(spec) + viral.dopamin_tips(spec) \
-                    + viral.schleifen_tips(spec):
+                    + viral.schleifen_tips(spec) + scrolltest.tips(spec):
                 print("      · " + tip)
         specs.append(spec)
     for tip in viral.batch_tips(specs):

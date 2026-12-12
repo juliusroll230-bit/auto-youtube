@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Warum musst du beim Zwiebelschneiden weinen, obwohl dir nichts wehtut?",
+      "text": "Warum weinst du beim *Zwiebelschneiden*, obwohl nichts wehtut?",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "text": "Dabei entsteht ein reizendes Gas, das zu deinen Augen steigt.",
+      "text": "Dabei entsteht ein reizendes *Gas*, das zu deinen Augen steigt.",
       "szene": {
         "typ": "raetsel",
         "ort": "haus",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "text": "Die Tränen spülen das Gas wieder weg.",
+      "text": "Doch der beste Trick kommt erst noch.",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "text": "Ein scharfes Messer hilft auch, weil weniger Zellen zerquetscht werden.",
+      "text": "Ein scharfes *Messer* zerquetscht weniger Zellen.",
       "szene": {
         "typ": "vergleich",
         "links": {
@@ -103,7 +103,7 @@
       }
     },
     {
-      "text": "Schneidest du unter Wasser, passiert fast nichts.",
+      "text": "Und unter Wasser passiert fast nichts, also frag dich beim nächsten Kochen:",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -112,5 +112,7 @@
         "objekt": "😅"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Welcher Trick hilft dir beim Zwiebelschneiden?"
 }

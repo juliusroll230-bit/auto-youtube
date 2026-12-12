@@ -100,7 +100,7 @@
    }
   },
   {
-   "text": "Das fühlt sich an wie Leben auf einem hohen Berg.",
+   "text": "Das fühlt sich an wie Leben auf einem hohen *Berg*.",
    "szene": {
     "typ": "figur",
     "ort": "natur",
@@ -110,7 +110,7 @@
    }
   },
   {
-   "text": "Der Beton der Kuppel hatte einen Teil davon geschluckt.",
+   "text": "Und der Dieb? Der Beton der Kuppel hatte einen Teil geschluckt.",
    "szene": {
     "typ": "welle",
     "ort": "labor",

@@ -62,7 +62,7 @@
    }
   },
   {
-   "text": "Stoppt die Erde, fliegt alles weiter, was nicht festgewachsen ist.",
+   "text": "Stoppt die Erde, fliegt alles *weiter*, was nicht festgewachsen ist.",
    "szene": {
     "typ": "welle",
     "ort": "weltall",
@@ -71,7 +71,7 @@
    }
   },
   {
-   "text": "Auch die Luft: Ein Sturm, schneller als ein Düsenjet, fegt um den Planeten.",
+   "text": "Doch dann kommt die Luft: ein Sturm, schneller als ein Düsenjet.",
    "szene": {
     "typ": "figur",
     "ort": "natur",
@@ -90,7 +90,7 @@
    }
   },
   {
-   "text": "Und in der Mitte taucht ein riesiger Kontinent rund um die Erde auf.",
+   "text": "Und plötzlich taucht ein riesiger Kontinent rund um die Erde auf.",
    "szene": {
     "typ": "teilchen",
     "ort": "meer",

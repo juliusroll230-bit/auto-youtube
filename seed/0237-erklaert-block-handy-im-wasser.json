@@ -27,7 +27,7 @@
   ],
   "segments": [
     {
-      "text": "Dein Handy fällt ins Wasser, und du hast zwei Sekunden.",
+      "text": "Dein Handy fällt ins *Wasser*: Was tust du jetzt?",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -38,7 +38,7 @@
       }
     },
     {
-      "text": "Nicht das Wasser zerstört es, sondern der Strom darin.",
+      "text": "Das Gefährlichste ist gar nicht das Wasser selbst.",
       "szene": {
         "typ": "objekt",
         "ort": "haus",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "text": "Darum zuerst ausschalten und den Akku nicht laden.",
+      "text": "Also bloß nicht laden, sondern sofort ausschalten.",
       "szene": {
         "typ": "raetsel",
         "ort": "haus",
@@ -56,7 +56,7 @@
       }
     },
     {
-      "text": "Reis aus dem Küchenschrank hilft kaum, das ist ein Mythos.",
+      "text": "Und der Reis aus dem Küchenschrank? Hilft kaum, ein *Mythos*.",
       "szene": {
         "typ": "gruppe",
         "ort": "haus",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "text": "Besser ist es, das Handy sanft abzutrocknen und lange liegen zu lassen.",
+      "text": "Besser: sanft abtrocknen und lange liegen lassen.",
       "szene": {
         "typ": "zwei",
         "ort": "haus",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "text": "Salzwasser ist am schlimmsten, denn Salz leitet Strom.",
+      "text": "Am schlimmsten ist Salzwasser, denn den Schaden macht der *Strom*, und Salz leitet ihn.",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -91,7 +91,7 @@
       }
     },
     {
-      "text": "Neue Geräte schützt oft eine Dichtung gegen Spritzwasser.",
+      "text": "Neue Geräte schützt oft eine *Dichtung*, aber nur gegen Spritzer.",
       "szene": {
         "typ": "vergleich",
         "links": {
@@ -105,7 +105,7 @@
       }
     },
     {
-      "text": "Aber dauerhaft wasserdicht ist kaum ein Handy.",
+      "text": "Dauerhaft wasserdicht ist kaum ein Handy, also wenn es wieder passiert:",
       "szene": {
         "typ": "figur",
         "ort": "haus",
@@ -114,5 +114,7 @@
         "objekt": "🛡️"
       }
     }
-  ]
+  ],
+  "ende": "loop",
+  "frage": "Ist dein Handy schon mal ins Wasser gefallen?"
 }
