@@ -39,6 +39,54 @@ const B3 = (() => {
       for (let j = 0; j < 3; j++) { const h = .15 + rr() * .3, m = new THREE.Mesh(geo, mat); m.scale.set(.2, h, .2); m.position.set(x + (rr() - .5) * .5, h / 2, z + (rr() - .5) * .5); m.rotation.y = rr() * 3; scene.add(m); }
       if (rr() > .7) { const fl = new THREE.Mesh(geo, flowers[Math.floor(rr() * 4)]); fl.scale.set(.24, .18, .24); fl.position.set(x, .42, z); scene.add(fl); } } }
 
+  // ---------- Gemalte Welt für die „Wahre Geschichte“ (seit 12.12.2026, Julius: 3D-Technik-Shorts nachbauen, Vorbild Segment Zero) ----------
+  // Nur die Art übernommen (gemalter Boden mit Erde und Gras, viele kleine Dinge im Bild, runde Bäume, schlanke Figuren mit Kleidung),
+  // alles selbst mit three.js gezeichnet, keine fremden Bilder, Figuren oder Texturen.
+  function paintTex(base, dirt, seed = 7) {
+    const rr = R(seed), b = new THREE.Color(base), dt = new THREE.Color(dirt);
+    const t = canvasTex(1024, 1024, (g, w, h) => {
+      g.fillStyle = '#' + b.getHexString(); g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 70; i++) {   // große Flecken: Erde und hellere Wiese, weich gemalt
+        const x = rr() * w, y = rr() * h, r = 40 + rr() * 150, c = (rr() > .55 ? dt : b).clone().offsetHSL((rr() - .5) * .03, (rr() - .5) * .12, (rr() - .5) * .16);
+        const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},.55)`); q.addColorStop(1, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},0)`);
+        g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      for (let i = 0; i < 2600; i++) {   // Pinselstriche: kurze Halme und Erdkrumen in drei Tönen
+        const x = rr() * w, y = rr() * h, a = (rr() - .5) * 1.2 - Math.PI / 2, l = 5 + rr() * 10, c = (rr() > .85 ? dt : b).clone().offsetHSL((rr() - .5) * .03, -.05, (rr() - .5) * .14);
+        g.strokeStyle = '#' + c.getHexString(); g.lineWidth = 1.5 + rr() * 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+      }
+      for (let i = 0; i < 260; i++) { const x = rr() * w, y = rr() * h, r = 2 + rr() * 6, c = new THREE.Color('#9a8f80').offsetHSL(0, 0, (rr() - .5) * .3); g.fillStyle = '#' + c.getHexString(); g.beginPath(); g.ellipse(x, y, r, r * .7, rr() * 3, 0, 7); g.fill(); }
+    });
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); t.anisotropy = 8; return t;
+  }
+  function szProps(scene, ort, night) {
+    const rr = R(ort.length * 31 + 5), keep = (x, z) => Math.abs(x) < 3.2 && z > -4 && z < 9;   // Platz für die Figuren lassen
+    const rockM = ['#8d8a84', '#a39d92', '#7a746c', '#b3a58e'].map(c => mat(c, { flatShading: true, roughness: 1 }));
+    for (let k = 0; k < 46; k++) {   // Steine in allen Größen
+      const x = (rr() - .5) * 34, z = 10 - rr() * 46; if (keep(x, z)) continue;
+      const r = .18 + rr() * rr() * 1.1, m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), rockM[k % 4]); m.scale.y = .55 + rr() * .3; m.rotation.set(rr(), rr() * 6, rr()); at(m, x, r * .3, z); m.castShadow = m.receiveShadow = true; scene.add(m);
+    }
+    const grassM = ['#4f8f2f', '#6aa83a', '#3f7a2a'].map(c => mat(night ? '#2c4a2a' : c, { roughness: 1 }));
+    const blade = new THREE.ConeGeometry(.07, 1, 4);
+    for (let k = 0; k < 90; k++) {   // Grasbüschel aus schmalen Spitzen
+      const x = (rr() - .5) * 30, z = 9 - rr() * 40; if (keep(x, z)) continue;
+      const tuft = new THREE.Group(); for (let j = 0; j < 6; j++) { const b = new THREE.Mesh(blade, grassM[j % 3]); const hh = .45 + rr() * .7; b.scale.set(1, hh, 1); b.rotation.set((rr() - .5) * .7, 0, (rr() - .5) * .7); at(b, (rr() - .5) * .35, hh / 2, (rr() - .5) * .35); tuft.add(b); }
+      at(tuft, x, 0, z); scene.add(tuft);
+    }
+    if (!night) { const petal = ['#e8443a', '#f2c230', '#ffffff', '#e86aa0'];   // Blumen
+      for (let k = 0; k < 40; k++) { const x = (rr() - .5) * 30, z = 8 - rr() * 36; if (keep(x, z)) continue; const st = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .5, 4), grassM[0]); at(st, x, .25, z); scene.add(st); const fl = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), mat(petal[k % 4])); at(fl, x, .52, z); scene.add(fl); } }
+    const wood = mat('#7a5634', { roughness: 1 });
+    for (let k = 0; k < 7; k++) {   // alter Holzzaun im Hintergrund
+      const x = -14 + k * 3.2 + (rr() - .5), z = -16 - rr() * 1.5, post = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, 2.2, 6), wood); post.rotation.z = (rr() - .5) * .25; at(post, x, 1.1, z); post.castShadow = true; scene.add(post);
+      if (k < 6) { const rail = new THREE.Mesh(new THREE.BoxGeometry(3.3, .18, .14), wood); rail.rotation.z = (rr() - .5) * .12; at(rail, x + 1.6, 1.5 - rr() * .3, z); rail.castShadow = true; scene.add(rail); }
+    }
+    const crownC = night ? ['#1f3d22', '#24452a'] : ['#3f8f3a', '#56a843', '#2f7a34'];
+    for (let k = 0; k < 16; k++) {   // runde, gemalte Bäume statt Klötze
+      const x = (rr() - .5) * 70, z = -20 - rr() * 45; if (Math.abs(x) < 4 && z > -26) continue;
+      const h = 3 + rr() * 3, tr = new THREE.Mesh(new THREE.CylinderGeometry(.25, .4, h, 7), wood); at(tr, x, h / 2, z); tr.castShadow = true; scene.add(tr);
+      for (let j = 0; j < 3; j++) { const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6 + rr() * 1.2, 1), mat(crownC[(k + j) % crownC.length], { flatShading: true, roughness: 1 })); at(cr, x + (rr() - .5) * 1.6, h + .8 + j * .9, z + (rr() - .5) * 1.2); cr.castShadow = true; scene.add(cr); }
+    }
+  }
   // ---------- Kino-Look (Test ab 06.12.2026, Julius: „so müssen unsere Videos immer aussehen“) ----------
   // Goldener Himmel mit Sonne (nachts Mond und Sterne), Berge im Dunst, warmes Gegenlicht mit langen Schatten,
   // Staub im Licht, Lichtstrahl durchs Fenster, Filmfarben, Vignette, Körnung und ruhige Kamerabögen.
@@ -248,9 +296,15 @@ const B3 = (() => {
     const g = new THREE.Group();
     const shirt = o.shirt || '#d63a2f', pants = o.pants || '#2b3550', skin = o.skin || SKIN;
     const thin = ROUND && !o.glow && !o.matOpts, lw = thin ? .32 : .95;   // „Wahre Geschichte“: dünne Arme und Beine
-    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
+    const rod = (h, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.15, .13, h, 10), mat(col)); m.castShadow = m.receiveShadow = true; return m; };
+    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = thin ? rod(h, col) : box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
     const legL = limb(thin ? -.3 : -.5, 2, 2, pants), legR = limb(thin ? .3 : .5, 2, 2, pants);
-    const torso = box(thin ? 1.2 : 2, 2, thin ? .7 : 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso);
+    let torso;
+    if (thin) {   // schlanker Oberkörper wie eine Jacke (oben schmaler), Gürtel, Schuhe
+      torso = new THREE.Mesh(new THREE.CylinderGeometry(.5, .62, 2.05, 14), mat(shirt)); torso.scale.z = .72; torso.castShadow = torso.receiveShadow = true; at(torso, 0, 3, 0); g.add(torso);
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(.63, .63, .2, 14), mat('#4a3424')); belt.scale.z = .74; at(belt, 0, 2.12, 0); g.add(belt);
+      [legL, legR].forEach(l => { const shoe = new THREE.Mesh(new THREE.SphereGeometry(.24, 12, 8), mat('#2b2420')); shoe.scale.set(1, .55, 1.6); at(shoe, 0, -2, .12); shoe.castShadow = true; l.add(shoe); });
+    } else { torso = box(2, 2, 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso); }
     const armL = limb(thin ? -.8 : -1.5, 3.9, 1.9, o.arms || shirt), armR = limb(thin ? .8 : 1.5, 3.9, 1.9, o.arms || shirt);
     [armL, armR].forEach(a => { const hand = thin ? new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), mat(skin)) : box(.96, .45, .96, skin, o.matOpts); at(hand, 0, -1.75, 0); a.add(hand); });
     if (thin) {   // „Wahre Geschichte“ (seit 08.12.2026): großer weißer runder Kopf, Gesicht als Kappe vorn, dicke Comic-Kontur
@@ -261,6 +315,8 @@ const B3 = (() => {
         new THREE.MeshBasicMaterial({ map: faceTex('rgba(0,0,0,0)', o.mood || 'neutral'), transparent: true, depthWrite: false }));
       head.add(face);
       if (o.hat === 'muetze') { const cap = new THREE.Mesh(new THREE.SphereGeometry(.86, 24, 12, 0, Math.PI * 2, 0, 1.05), mat(shirt)); head.add(cap); }
+      if (o.hat === 'helm') { const hm = new THREE.Mesh(new THREE.SphereGeometry(.9, 24, 12, 0, Math.PI * 2, 0, 1.2), mat('#6b6a4a')); at(hm, 0, .05, 0); head.add(hm); const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, .08, 24), mat('#5d5c40')); at(brim, 0, .38, 0); head.add(brim); }
+      if (o.hat === 'zylinder') { const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .07, 24), mat('#3d2f24')); at(brim, 0, .6, 0); head.add(brim); const crown = new THREE.Mesh(new THREE.CylinderGeometry(.62, .7, .6, 20), mat('#3d2f24')); at(crown, 0, .92, 0); head.add(crown); }
       g.userData = { legL, legR, armL, armR, head, torso };
       return g;
     }
@@ -359,8 +415,10 @@ const B3 = (() => {
     // draußen
     const night = dark || NIGHT.has(ort);
     const grassCol = NEON ? '#1d2f3a' : HELL && !night ? '#e6e1d8' : { friedhof: '#2f3a2c', dunkelwald: '#1d2a1c', strasse: '#3a3a40', stadt: '#555a60', wueste: '#d9b46a', strand: '#e4cc8a', meer: '#2d6e96' }[ort] || (night ? '#2f4a2c' : COMIC ? '#2c7a1e' : '#5fae4f');
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(COMIC ? 640 : 200, COMIC ? 640 : 200), new THREE.MeshStandardMaterial(COMIC ? { color: grassCol, roughness: 1 } : { map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
-    if (KINO && !night && !NEON && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
+    const PAINT = ROUND && !['stadt', 'strasse', 'meer'].includes(ort);   // Wahre Geschichte: gemalter Boden mit Erde und Gras
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(COMIC ? 640 : 200, COMIC ? 640 : 200), new THREE.MeshStandardMaterial(PAINT ? { map: paintTex(night ? '#3a5a34' : ort === 'wueste' || ort === 'strand' ? '#d9b46a' : '#7fa94a', night ? '#3e3428' : '#9a7a52'), roughness: 1 } : COMIC ? { color: grassCol, roughness: 1 } : { map: KINO ? pixTex(grassCol, 70) : tileTex(grassCol, 'rgba(0,0,0,.18)', 50), roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+    if (PAINT) szProps(scene, ort, night);
+    else if (KINO && !night && !NEON && !['stadt', 'strasse', 'wueste', 'strand', 'meer'].includes(ort)) kinoTufts(scene, grassCol);
     const houses = ort === 'strasse' || ort === 'stadt' || ort === 'dorf' || ort === 'nacht' || ort === 'spukhaus';
     if (ort === 'strasse' || ort === 'stadt' || ort === 'nacht') {
       const sunny = COMIC && !night;   // Comic-Stadt am Tag: hellere Straße mit Gehweg statt schwarzem Band (Stadt-Woche 12/2026)
@@ -391,7 +449,7 @@ const B3 = (() => {
       for (let k2 = 0; k2 < 2; k2++) { const lit = night && rnd() > .7; const wn = box(.2, 1.6, 1.6, lit ? '#ffcf7a' : '#151821', { emissive: lit ? '#ffb347' : '#000000', emissiveIntensity: lit ? 1.4 : 0 }); at(wn, s * 10.95, h * .6, z - 2 + k2 * 4); scene.add(wn); }
     });
     if (ort === 'spukhaus') { const hs = box(14, 12, 10, '#2a2533'); at(hs, 0, 6, -26); scene.add(hs); const roof = box(15, 1.5, 11, '#17121c'); at(roof, 0, 12.75, -26); scene.add(roof); const top = box(6, 4, 6, '#2a2533'); at(top, 3, 15, -26); scene.add(top); [[-4, 8], [4, 8], [-4, 3.5]].forEach(([x, y], k) => { const wn = box(2.2, 2.6, .3, k === 1 ? '#ffcf7a' : '#0c0a10', { emissive: k === 1 ? '#ffb347' : '#000000', emissiveIntensity: k === 1 ? 1.6 : 0 }); at(wn, x, y, -20.9); scene.add(wn); }); const door = box(2.6, 4.4, .3, '#120c10'); at(door, 3.5, 2.2, -20.9); scene.add(door); world.door = door; }
-    if (ort === 'wald' || ort === 'dunkelwald' || ort === 'feld' || ort === 'friedhof' || ort === 'dorf') {
+    if (!PAINT && (ort === 'wald' || ort === 'dunkelwald' || ort === 'feld' || ort === 'friedhof' || ort === 'dorf')) {
       const n = ort === 'feld' ? 10 : 40;
       for (let k = 0; k < n; k++) { const x = (rnd() - .5) * 70, z = -rnd() * 70 + 8; if ((Math.abs(x) < 5 && z > -30) || (KINO && z > -4)) continue; const h = 6 + rnd() * 6, trunk = box(1, h, 1, ort === 'dunkelwald' || ort === 'friedhof' ? '#1c1418' : '#6b4428'); at(trunk, x, h / 2, z); scene.add(trunk);
         if (ort !== 'friedhof' && ort !== 'dunkelwald') { const lv = box(4, 3.5, 4, night ? '#1f3d22' : '#3f9a48'); at(lv, x, h + 1, z); scene.add(lv); const lv2 = box(2.6, 2, 2.6, night ? '#1f3d22' : '#4fb558'); at(lv2, x, h + 3.5, z); scene.add(lv2); }
@@ -463,8 +521,8 @@ const B3 = (() => {
       const wp = o.getWorldPosition(new THREE.Vector3()), ws = o.getWorldScale(new THREE.Vector3()), th = .1 * Math.max(1, Math.hypot(wp.x, wp.z) / 22);
       const hull = new THREE.Mesh(o.geometry, INK_HULL); hull.scale.set(1 + th / Math.max(sz.x * ws.x, .05), 1 + th / Math.max(sz.y * ws.y, .05), 1 + th / Math.max(sz.z * ws.z, .05));
       const ct = o.geometry.boundingBox.getCenter(new THREE.Vector3()); hull.position.set(-ct.x * (hull.scale.x - 1), -ct.y * (hull.scale.y - 1), -ct.z * (hull.scale.z - 1));
-      const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), INK_MAT); l.raycast = hull.raycast = () => {}; add.push([o, l, hull]); });
-    add.slice(0, 1500).forEach(([o, l, hull]) => o.add(l, hull));
+      const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), INK_MAT); l.raycast = hull.raycast = () => {}; add.push([o, ['CylinderGeometry', 'SphereGeometry', 'ConeGeometry'].includes(o.geometry.type) ? null : l, hull]); });   // runde Formen: nur die Hülle, sonst Streifen
+    add.slice(0, 1500).forEach(([o, l, hull]) => l ? o.add(l, hull) : o.add(hull));
   }
   // Stil "retro": Bild in grobe Pixel, wenige Farben mit Raster-Dithering (wie alte Konsolen-Spiele)
   const RET = RETRO ? (() => { const c = document.createElement('canvas'); c.width = Math.round(RW / 5); c.height = Math.round(RH / 5); return { c, x: c.getContext('2d', { willReadFrequently: true }) }; })() : null;
@@ -514,9 +572,15 @@ const B3 = (() => {
     const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
     if (KINO && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && !world.indoor) {   // Sockel aus Blöcken: das Bild steht im Raum statt zu schweben
+      if (ROUND) {   // Wahre Geschichte: alter Baumstumpf statt Pixel-Sockel (passt zur gemalten Welt)
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.5, 3, 12), mat(dark ? '#4a3a2c' : '#7a5634', { roughness: 1 })); at(st, 0, 1.5, 0); st.castShadow = st.receiveShadow = true; scene.add(st);
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, .1, 12), mat(dark ? '#8a7458' : '#d9b886', { roughness: 1 })); at(ring, 0, 3.02, 0); scene.add(ring);
+        world.pedTop = new THREE.Vector3(0, 3.1, 0);
+      } else {
       const stone = box(2.6, 3, 2.6, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#3a3846' : '#8c8a86', 1), roughness: .95 })); at(stone, 0, 1.5, 0); stone.castShadow = stone.receiveShadow = true; scene.add(stone);
       const top = box(3, .35, 3, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#4a4858' : '#aeaaa2', 1), roughness: .9 })); at(top, 0, 3.17, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
       world.pedTop = new THREE.Vector3(0, 3.35, 0);
+      }
     }
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
@@ -632,6 +696,7 @@ const B3 = (() => {
         lk = [ck === 'nah' ? c.x : c.x * .85, ty, c.z]; cp = [lk[0] + Math.sin(a) * fit, ty + fit * (KINO ? .1 : .2), lk[2] + Math.cos(a) * fit];
       }
     }
+    if (ROUND && !runs && !orbit) { const g = (push - .5) * 2.6 * (sc.i % 2 ? 1 : -1); cp = [cp[0] + g, cp[1], cp[2]]; lk = [lk[0] + g * .4, lk[1], lk[2]]; }   // Wahre Geschichte: Kamera gleitet seitlich (Dolly) statt still zu stehen
     if (KINO && !runs && !orbit) { // Kino-Look: ruhiger Kamerabogen um das Ziel und etwas tiefer (Untersicht wirkt filmischer)
       const a = (push - .5) * .1 * (sc.i % 2 ? 1 : -1), dx = cp[0] - lk[0], dz = cp[2] - lk[2];
       const low = ck === 'schulter' ? cp[1] - .8 : ck === 'weit' ? 4.6 : ck === 'nah' ? 3.4 : sc.rede ? 4.2 : 2.5;   // beim Sprechen auf Augenhöhe (Hand verdeckt sonst das Gesicht)

@@ -130,6 +130,11 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
   (`cartoon.head_style` → `PLAN.kopf`, `block3d.js` ROUND), dicke schwarze Comic-Kontur auf der 3D-Welt, Hintergrund oben und unten weich
   (Blick geht zur Figur). Gelernt aus den Videos, aber noch nicht eingebaut (größere Umbauten, erst nach den ersten Zahlen): Kamera gleitet
   statt zu schneiden, sprechende Münder, gemalte Holz-/Stein-Texturen, mehr Häuser und Dinge im Hintergrund.
+- **Gemalte Welt im Stil der 3D-Technik-Shorts (seit 12.12.2026, Julius: „kannst du diese Videos selbst nachbauen“, Vorbild Segment Zero,
+  Kauf des Pakets abgeraten):** Für Figuren mit Rundkopf (`ROUND` in `block3d.js`) draußen gemalter Boden aus Erde und Gras (`paintTex`),
+  viele kleine Dinge im Bild (Steine, Grasbüschel, Blumen, alter Holzzaun, runde Bäume, `szProps`), schlanke Figuren mit Jacke, Gürtel und Schuhen,
+  Hüte `helm` und `zylinder`, Baumstumpf statt Pixel-Sockel, Kamera gleitet seitlich. Nur die Art übernommen, alles selbst gebaut.
+  Für Kriegs- und Arbeitsgeschichten passt `"figur": {"hut": "helm"}`. Noch offen: sprechende Münder, Gräben und Häuser als eigene Orte.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
   keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
   nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).
