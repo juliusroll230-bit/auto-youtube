@@ -764,6 +764,8 @@ const B3 = (() => {
         if (sc.sitzt && pl) {   // Held sitzt im Fahrzeug (seit 12.12.2026): hängt am Modell und fährt/fliegt mit
           scene.remove(f0.obj); world.model.body.add(f0.obj); f0.seat = pl;
           if (pl.dach) world.model.body.traverse(m => { if (m.userData.part && m.userData.part.n === 'dach') m.visible = false; });
+          f0.obj.position.set(...pl.p); f0.obj.rotation.y = Math.PI / 2 * (pl.ry || 1); world.model.grp.updateMatrixWorld(true);
+          world.model.wbb = new THREE.Box3().setFromObject(world.model.body); world.model.size = world.model.wbb.getSize(new THREE.Vector3());   // Kamera fasst Fahrzeug und Fahrer (Fahrrad ist sonst zu klein)
         }
         if (sc.zweite) { const z2 = sc.zweite; const o = other(z2, 2, z2.gefuehl || 'staunen', SHIRTS.blau); scene.add(o); world.figs.push({ obj: o, act: z2.aktion || 'zeigt', x: f0.seat ? b.min.x - .6 : f0.x - 3, z: f0.seat ? clamp(b.max.z + 1, 2, 9) : f0.z - 1.2, seed: 2, ry: .8 }); }
         if (sc.rede) {   // Figur spricht: vor das Modell, zur Kamera gedreht; das Modell steht groß dahinter
@@ -904,6 +906,7 @@ const B3 = (() => {
     const orbit = !!world.model;
     if (orbit) {
       const mb = world.model.wbb.clone(); mb.min.y += world.model.grp.position.y; mb.max.y += world.model.grp.position.y;
+      if (world.figs[0] && world.figs[0].seat) mb.translate(new THREE.Vector3(world.model.grp.position.x, 0, world.model.grp.position.z));   // mit Fahrer: Kamera fährt mit
       const mc = mb.getCenter(new THREE.Vector3()), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect;
       if (talker) {   // Figur spricht: vorn links im Bild, das Modell dahinter (Aufstellung in build)
         const t = wp(talker), up = Math.max(0, world.model.size.y - 8) * .15;
