@@ -166,7 +166,10 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
   **Mundformen nach den Lauten** (Idee Rhubarb Lip Sync / lipsync-engine): wenn eine Figur selbst spricht (`"sagt"`), formt der Mund die Laute aus dem Text
   (M/B/P zu, F/W mit Zähnen, E/I breit, A weit, O/U rund, zwischen den Wörtern Ruhe; `visemeAt`, `mouthShape` in `block3d.js`).
   **Warme Lichtstrahlen** von der Sonne draußen am Tag (`kinoPost`, aus bei `"licht": "nacht"` und drinnen).
-  **Gegenstände fliegen herein** (Szene `objekt`/`raetsel`): im Bogen von der Seite, drehen sich, federn beim Landen, dann erst der Strahlenkranz.
+  **Keine Sticker mehr (12.12.2026 abends, Julius: „diese Sticker … mag ich nicht ganz, wir brauchen da eine Alternative“):** Gegenstände (`objekt`) sind in Rundkopf-Videos
+  eine gemalte 3D-Figur aus dicken Holzschichten (`cutout` in `block3d.js`), kein 2D-Bild mit Strahlenkranz mehr. Szene `objekt`/`raetsel`: der Gegenstand fällt im Bogen auf den Baumstumpf
+  (drinnen auf einen Holztisch), federt, Staub, dreht sich langsam, die Hauptfigur steht daneben und zeigt darauf (`aktion` im Segment geht vor), bei `raetsel` ein gemaltes Fragezeichen darüber.
+  In allen anderen Szenen hält die Hauptfigur den Gegenstand in der rechten Hand (gut mit `zeigt` oder `schlaegt`). Im Skript nichts nötig.
   Darum in Wahre-Geschichte-Skripten Figurensätze mit `"sagt"` schreiben, wo es passt. Test: `tests/repo_ideen_test.py`.
   Musik und Stimme aus der Liste: bisher nichts übernommen (eigene Musik in `audio.py`, Stimme Piper); Musik nur mit Lizenz je Titel.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,

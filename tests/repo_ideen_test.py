@@ -23,6 +23,9 @@ assert out[7] == "X", out          # anderer Satz: nichts
 
 assert "function mouthShape(g, s)" in src and "visemeAt((sc.start || 0) + lt, sc.i)" in src
 assert "if (ROUND && world.sunDir && !world.indoor && !night)" in src   # Lichtstrahlen nur draußen am Tag
-assert "fliegt im Bogen herein" in src
+# Gegenstände als gemalte 3D-Figur statt Sticker (Julius 12.12.: „diese Sticker … wir brauchen da eine Alternative“)
+assert "function cutout(ch, size)" in src and "world.cut = c" in src and "world.held = hold" in src
+assert "if (ROUND) { /* Rundkopf-Videos: Gegenstände stehen als gemalte 3D-Figur" in src   # kein Sticker über dem Bild
+assert "alphaTest: m.alphaTest" in src   # Comic-Zellschattierung behält die Form des Ausschnitts
 subprocess.run(["node", "--check", os.path.join(HERE, "cartoon", "web", "block3d.js")], check=True)
 print("OK")

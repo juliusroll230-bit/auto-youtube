@@ -552,10 +552,31 @@ const B3 = (() => {
     B.forEach(([x, y, r]) => { const gr = g.createRadialGradient(x - r * .3, y - r * .4, 1, x, y, r); gr.addColorStop(0, 'rgba(250,244,232,1)'); gr.addColorStop(.75, 'rgba(226,212,188,1)'); gr.addColorStop(1, 'rgba(206,190,164,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
   });
   PUFF.magFilter = THREE.LinearFilter;
+  // ---------- Gegenstände als gemalte 3D-Figur statt Sticker (seit 12.12.2026, Julius: „diese Sticker … wir brauchen da eine Alternative“) ----------
+  // Nur Rundkopf-Videos: das gemalte Emoji wird eine dicke Holzfigur aus 9 Schichten (Seiten dunkler wie Holzkante). Sie steht im Licht der Szene,
+  // wirft Schatten, dreht sich leicht (man sieht die Dicke) und liegt auf dem Baumstumpf oder in der Hand der Figur. Kein Strahlenkranz, nichts schwebt über dem Bild.
+  const CUT_TEX = {};
+  function qCanvas() {   // Fragezeichen für Rätsel-Szenen, gemalt wie die Gegenstände
+    const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+    g.font = '900 380px Poppins, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = 34; g.strokeStyle = '#15111a'; g.strokeText('?', S / 2, S / 2 + 20); g.fillStyle = '#f2c94c'; g.fillText('?', S / 2, S / 2 + 20);
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(255,248,220,.35)'; g.fillRect(0, 0, S * .45, S); return c;
+  }
+  function cutout(ch, size) {
+    const t = CUT_TEX[ch] || (CUT_TEX[ch] = (() => { const tx = new THREE.CanvasTexture(ch === '?' ? qCanvas() : paintedEmoji(ch).c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4; return tx; })());
+    const g = new THREE.Group(), P = size / .7, geo = new THREE.PlaneGeometry(P, P), N = 9, th = size * .11;
+    const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .5 });
+    const face = new THREE.MeshStandardMaterial({ map: t, alphaTest: .5, side: THREE.DoubleSide, roughness: .85 }), edge = new THREE.MeshStandardMaterial({ map: t, alphaTest: .5, side: THREE.DoubleSide, roughness: 1, color: '#5e4a3c' });
+    for (let i = 0; i < N; i++) { const p = new THREE.Mesh(geo, i === 0 || i === N - 1 ? face : edge); p.position.z = th / 2 - i * th / (N - 1); p.castShadow = i === 0; p.customDepthMaterial = depth; g.add(p); }
+    g.userData.lift = size * .48;   // Mitte über der Unterkante (das Emoji füllt ca. 70 % des Bildes)
+    return g;
+  }
+
   function puffs(world, lt) {
     if (!world.puffs) { world.puffs = Array.from({ length: 12 }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false })); sp.visible = false; world.scene.add(sp); return sp; }); }
     let n = 0; const put = (x, y, z, age, life, sz) => { if (n >= world.puffs.length || age < 0 || age > life) return; const sp = world.puffs[n++]; const q = age / life; sp.visible = true; sp.position.set(x, y + .35 + q * .6, z); sp.scale.setScalar(sz * (.6 + q * 1.2)); sp.material.opacity = .95 * (1 - q * q); };
     world.puffs.forEach(sp => { sp.visible = false; });
+    if (world.cut && world.pedTop) [-1, -.35, .35, 1].forEach((dx, j) => put(world.pedTop.x + dx * 1.1, world.pedTop.y - .2, world.pedTop.z + (j % 2 ? .5 : -.4), lt - .55 - j * .03, .9, 1.4));   // Staub, wenn der Gegenstand landet
     world.figs.forEach(f => {
       if (f.seat || f.extra) return;
       if (f.act === 'rennt') { const T = Math.PI / 10; for (let j = 0; j < 4; j++) { const s = Math.floor(lt / T) - j; if (s < 0) continue; put(f.x + (s % 2 ? .35 : -.35), .2, f.z + s * T * 7 - .4, lt - s * T, .9, 1.5); } }
@@ -771,7 +792,7 @@ const B3 = (() => {
   const TOONS = new Map();
   function toon(m) {
     if (TOONS.has(m)) return TOONS.get(m);
-    const t = new THREE.MeshToonMaterial({ color: m.color, map: m.map, gradientMap: TOON_GRAD, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap, side: m.side, vertexColors: m.vertexColors });
+    const t = new THREE.MeshToonMaterial({ color: m.color, map: m.map, gradientMap: TOON_GRAD, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap, side: m.side, vertexColors: m.vertexColors, alphaTest: m.alphaTest });
     TOONS.set(m, t); return t;
   }
   function inkLines(scene) {
@@ -839,9 +860,14 @@ const B3 = (() => {
     }
     const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
+    if (ROUND && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && world.indoor) {   // drinnen: kleiner Holztisch statt Baumstumpf
+      const top = new THREE.Mesh(new THREE.BoxGeometry(3.2, .3, 2.4), cloth('#8a5a36')); at(top, 0, 2.6, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
+      [[-1.3, -.9], [1.3, -.9], [-1.3, .9], [1.3, .9]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.25, 2.45, .25), cloth('#6a4428')); at(l, x, 1.25, z); l.castShadow = true; scene.add(l); });
+      world.pedTop = new THREE.Vector3(0, 2.75, 0);
+    }
     if (KINO && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && !world.indoor) {   // Sockel aus Blöcken: das Bild steht im Raum statt zu schweben
       if (ROUND) {   // Wahre Geschichte: alter Baumstumpf statt Pixel-Sockel (passt zur gemalten Welt)
-        const st = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.5, 3, 12), mat(dark ? '#4a3a2c' : '#7a5634', { roughness: 1 })); at(st, 0, 1.5, 0); st.castShadow = st.receiveShadow = true; scene.add(st);
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.5, 3, 12), mat(dark ? '#4a3a2c' : '#634631', { roughness: 1 })); at(st, 0, 1.5, 0); st.castShadow = st.receiveShadow = true; scene.add(st);
         const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, .1, 12), mat(dark ? '#8a7458' : '#d9b886', { roughness: 1 })); at(ring, 0, 3.02, 0); scene.add(ring);
         world.pedTop = new THREE.Vector3(0, 3.1, 0);
       } else {
@@ -849,6 +875,12 @@ const B3 = (() => {
       const top = box(3, .35, 3, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#4a4858' : '#aeaaa2', 1), roughness: .9 })); at(top, 0, 3.17, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
       world.pedTop = new THREE.Vector3(0, 3.35, 0);
       }
+    }
+    if (ROUND && (typ === 'objekt' || typ === 'raetsel') && sc.objekt) {   // Gegenstand als gemalte 3D-Figur auf Stumpf/Tisch, die Hauptfigur steht daneben und zeigt darauf
+      if (!world.pedTop) world.pedTop = new THREE.Vector3(0, 0, 0);
+      const c = cutout(sc.objekt, 2.7); c.position.copy(world.pedTop); scene.add(c); world.cut = c;
+      if (typ === 'raetsel') { const q = cutout('?', 1.5); scene.add(q); world.qcut = q; }
+      const h = hero(sc, {}); scene.add(h); world.figs.push({ obj: h, act: sc.aktion || 'zeigt', x: -3.4, z: 1.2, seed: 0, ry: .7 }); world.midX = -.9; if (!world.indoor) world.groupW = 5.6;
     }
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
@@ -912,6 +944,10 @@ const B3 = (() => {
     if (typ === 'horror' || (dark && !mk && typ !== 'objekt')) { // nur Augen im Dunkeln
       const eyes = new THREE.Group(); [-.5, .5].forEach(x => { const e = box(.45, .3, .1, sc.augen || '#ff2a1f', { emissive: sc.augen || '#ff2a1f', emissiveIntensity: 3 }); e.castShadow = false; at(e, x, 0, 0); eyes.add(e); });
       at(eyes, 4.5, 4.6, -8.5); eyes.visible = typ === 'horror'; scene.add(eyes); world.eyes = eyes;
+    }
+    if (ROUND && sc.objekt && typ !== 'objekt' && typ !== 'raetsel' && world.figs[0] && !world.figs[0].seat) {   // die Figur hält den Gegenstand in der rechten Hand
+      const hold = new THREE.Group(); at(hold, 0, -1.75, 0); world.figs[0].obj.userData.armR.add(hold);
+      const c = cutout(sc.objekt, 1.35); at(c, 0, .35, .45); hold.add(c); world.held = hold;
     }
     if (COMIC) inkLines(scene);
     const cam = new THREE.PerspectiveCamera(WIDE ? 42 : 50, RW / RH, .3, KINO ? 1100 : 300); world.camera = cam;
@@ -991,6 +1027,16 @@ const B3 = (() => {
     if (world.flicker) { const off = world.dark && (Math.sin(lt * 37) > .9 || (lt % 2.3) < .06); world.flicker.lamp.intensity = off ? .05 : world.flicker.base; world.flicker.bulb.material.emissiveIntensity = off ? .1 : 2; }
     if (world.spot) { const f = world.figs[0].obj; const back = world.camKind === 'schulter' ? -1 : 1; world.spot.position.set(f.position.x + 1.5, 3.1, f.position.z + .6 * back); world.spot.target.position.set(f.position.x + Math.sin(lt * .9) * 5, 1.5, f.position.z + (world.camKind === 'schulter' || world.act === 'rennt' ? -14 : 9)); if (world.act === 'rennt' && world.camKind !== 'schulter') world.spot.target.position.z = f.position.z + 14; world.spot.intensity = world.flicker && world.flicker.lamp.intensity < .1 ? 1.2 : 3.2; }
     if (world.door) world.door.rotation.y = sc.tuer ? -ease(clamp((lt - d * .3) / (d * .5))) * 1.2 : 0;
+    if (world.cut) {   // Gegenstand fällt im Bogen auf den Stumpf, federt nach und dreht sich langsam (man sieht die Holzkante)
+      const T = .55, q = clamp(lt / T), e = q * q, side = sc.i % 2 ? 1 : -1, t2 = lt - T, p = world.pedTop;
+      const bounce = q < 1 ? 0 : Math.abs(Math.sin(t2 * 9)) * .55 * Math.exp(-t2 * 5);
+      world.cut.position.set(p.x + (1 - e) * side * 3, p.y + world.cut.userData.lift + (1 - e) * 9 + bounce, p.z);
+      world.cut.rotation.set(0, Math.sin(lt * .9) * .38 + (1 - e) * side * 3, (1 - e) * side * .6);
+      const sq = q < 1 ? 1 : 1 - .12 * Math.exp(-t2 * 8) * Math.cos(t2 * 18); world.cut.scale.set(2 - sq, sq, 1);
+      if (world.qcut) { const k = clamp((lt - .7) / .3), pk = k * (1 + .25 * Math.sin(k * Math.PI)); world.qcut.scale.setScalar(Math.max(.001, pk));
+        world.qcut.position.set(p.x + 1.1, p.y + world.cut.userData.lift * 2 + .9 + Math.sin(lt * 2.2) * .18, p.z + .3); world.qcut.rotation.y = Math.sin(lt * 1.3) * .3 - .25; }
+    }
+    if (world.held) { const a = world.held.parent; world.held.rotation.set(-a.rotation.x, Math.sin(lt * 1.2) * .25, -a.rotation.z, 'ZYX'); }   // bleibt aufrecht, egal wie der Arm steht
     if (ROUND && !world.indoor) puffs(world, lt);
     // Kamera
     const sh = world.dark ? shake(lt, .06, 1, sc.i) : [0, 0];
@@ -1071,23 +1117,17 @@ const B3 = (() => {
   function overlay(ctx, sc, lt, d, world) {
     base(ctx);
     if (world.emojiMonster) emoji(ctx, world.emojiMonster, lerp(900, 700, ease(clamp(lt / d))), 820, 360, Math.sin(lt * 3) * .1, .95);
-    if (sc.objekt && (sc.typ === 'objekt' || sc.typ === 'raetsel')) {
-      let k = popIn(lt, .05, .4); const oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
-      // Rundkopf-Videos: der Gegenstand fliegt im Bogen herein, dreht sich und federt beim Landen (Idee aus fahniazz/claude-shorts-skills, MIT; eigener Code)
-      let fx = ox, fy = y, rot = Math.sin(lt * 1.6) * .06, ks = 1;
-      if (ROUND) {
-        const T = .55, q = clamp(lt / T), e = 1 - Math.pow(1 - q, 3), side = sc.i % 2 ? 1 : -1;
-        fx = lerp(ox + side * 760, ox, e); fy = lerp(y - 420, y, e) - Math.sin(e * Math.PI) * 170; rot += (1 - e) * side * -1.7;
-        const t2 = lt - T; ks = q < 1 ? .8 + .2 * e : 1 + .14 * Math.exp(-t2 * 7) * Math.cos(t2 * 17);
-        k = clamp((lt - T + .08) / .25);   // Strahlenkranz und Schatten erst, wenn er gelandet ist
-      }
+    if (ROUND) { /* Rundkopf-Videos: Gegenstände stehen als gemalte 3D-Figur in der Szene (cutout), keine Sticker darüber */ }
+    else if (sc.objekt && (sc.typ === 'objekt' || sc.typ === 'raetsel')) {
+      const k = popIn(lt, .05, .4); const oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
+      const fx = ox, fy = y, rot = Math.sin(lt * 1.6) * .06;
       if (oa) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(ox, y + sz * .5, sz * .36 * (1 - .06 * Math.sin(lt * 2)), 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }   // Schatten auf dem Sockel
       if (COMIC) {   // Comic: Strahlenkranz hinter dem Gegenstand statt weichem Leuchten (wie ein Aha-Bild im Heft)
         ctx.save(); ctx.translate(ox, y); ctx.rotate(lt * .25); ctx.globalAlpha = .5 * k; const n = 14, r = sz * 1.05;
         for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a, a + Math.PI / n); ctx.closePath(); ctx.fillStyle = world.dark ? 'rgba(255,90,60,.55)' : 'rgba(255,236,120,.75)'; ctx.fill(); }
         ctx.globalAlpha = k; ctx.lineWidth = 9; ctx.strokeStyle = '#15161c'; ctx.fillStyle = '#fff6c8'; ctx.beginPath(); ctx.arc(0, 0, sz * .42, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
       } else { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(ox, y, 40, ox, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore(); }
-      emoji(ctx, sc.objekt, fx, fy, sz * (ROUND ? ks : k), rot);
+      emoji(ctx, sc.objekt, fx, fy, sz * k, rot);
       if (sc.typ === 'raetsel') text(ctx, '?', ox + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
     } else if (sc.objekt) emoji(ctx, sc.objekt, 820, 1040, 190 * clamp((lt - d * .4) / .3), 0, .95);
     weather(ctx, sc, lt);
