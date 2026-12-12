@@ -1,0 +1,66 @@
+"""Ablauf-Übersicht wie n8n (ablauf.py): Bahnen, Status je Station, „Hier hakt es“, Video-Spur. Ohne Netz."""
+import datetime as dt
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+os.environ["DATA_DIR"] = tempfile.mkdtemp()
+
+import ablauf  # noqa: E402
+import store  # noqa: E402
+
+now = dt.datetime(2026, 12, 12, 14, 0)
+
+# 1. Leeres Dashboard: nichts stürzt ab, alle Bahnen da, fehlende Skripte und Verbindung haken
+empty = ablauf.build({}, now)
+names = [l["id"] for l in empty["lanes"]]
+assert names[:2] == ["haupt", "clipi"] and "mia" in names, names
+assert any(h["station"] == "Skripte" and h["status"] == "err" for h in empty["haken"]), empty["haken"]
+assert empty["haken"][0]["status"] == "err", "Fehler stehen vor Warnungen"
+
+# 2. Gesunder Hauptkanal
+agents = [{"id": "autor", "state": "aktiv"}, {"id": "studio", "state": "arbeitet", "task": "Rendert Video #12"},
+          {"id": "publisher", "state": "aktiv", "next_run": "2026-12-12T15:00:00"}, {"id": "analyst", "state": "aktiv"}]
+posted = [{"title": "A", "posted_at": "2026-12-12T12:00:00", "video_id": "a", "look": {"pruefung": {"status": "ok", "issues": []}}},
+          {"title": "B", "posted_at": "2026-12-12T13:00:00", "video_id": "b", "look": {"pruefung": {"status": "fehler", "issues": ["Ton fehlt"]}}}]
+d = {"agents": agents, "queue": [{"title": "Q%d" % i, "ready": i < 2} for i in range(8)], "slots": [12, 15, 16, 17, 18],
+     "connected": True, "channel": {"title": "60 Sekunden Wissen", "subscribers": 250}, "posted": posted,
+     "stats_updated_at": "2026-12-12T13:40:00",
+     "mia": {"configured": True, "in_sendezeit": True, "checks": [{"name": "Mia-PC erreichbar", "ok": False, "info": "keine Antwort"}]},
+     "relax_channel": {"connected": True, "on": True, "doku_open": 5, "slots": [13, 19], "uploads": [], "name": "Bohne erklärt"},
+     "en": {"connected": False, "on": True, "waiting": 3}}
+a = ablauf.build(d, now)
+main = {n["id"]: n for n in a["lanes"][0]["nodes"]}
+assert main["skript"]["status"] == "ok", main["skript"]
+assert main["render"]["status"] == "work" and "Rendert" in main["render"]["info"], main["render"]
+assert main["pruefung"]["status"] == "err" and "Ton fehlt" in main["pruefung"]["info"], main["pruefung"]
+assert main["upload"]["status"] == "ok" and main["upload"]["value"] == "2 von 5 heute", main["upload"]
+assert "15:00" in main["upload"]["info"], main["upload"]
+assert main["kanal"]["value"] == "250 Abos", main["kanal"]
+assert main["lernen"]["status"] == "ok", main["lernen"]
+mia = {n["id"]: n for n in next(l for l in a["lanes"] if l["id"] == "mia")["nodes"]}
+assert mia["pc"]["status"] == "err", mia["pc"]
+assert any(h["lane"] == "Mia" for h in a["haken"]), a["haken"]
+wissen = next(l for l in a["lanes"] if l["id"] == "wissen")
+assert wissen["name"] == "Bohne erklärt" and wissen["status"] in ("ok", "work"), wissen
+
+# 3. Video-Spur: letzte Uploads oben, dann die nächsten; das erste nicht fertige wird gerade gerendert
+tr = a["track"]
+assert tr[0]["title"] == "B" and tr[0]["steps"][2] == "err", tr[0]
+first_q = next(r for r in tr if not r["done"])
+assert first_q["steps"][1] == "ok", first_q   # Q0 ist schon fertig
+assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"])
+
+# 4. Eine kaputte Bahn macht die Übersicht nicht leer
+bad = ablauf.build({"clipi": "kaputt"}, now)
+assert len(bad["lanes"]) == 3 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+
+# 5. Echtes store.dashboard mit leerem Datenordner
+store.init()
+dash = store.dashboard({"mia": {}})
+out = ablauf.build(dash, store.now())
+assert out["lanes"] and out["total"] > 10, out
+print("ablauf_test ok")

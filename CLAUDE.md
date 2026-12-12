@@ -954,6 +954,14 @@ Klappt der Upload nicht, gibt es 3 Versuche, danach liegt er in `relax-teasers/`
   keine Browser-Automatisierung, keine inoffizielle API. Stand je Clip in `einreichen.json` (`eingereicht_at`, `skip`), Clips von vor dem
   26.11. ohne Eintrag zählen nicht als offen. Test: `tests/einreichen_test.py`.
 
+## Ablauf-Übersicht wie n8n (seit 12.12.2026, Julius' Wunsch)
+
+Julius 12.12.: „eine schöne Übersicht wie bei n8n, auch mit Mia, dass man sieht, wie jedes Video zur nächsten Station geht und wo es hakt.“
+Zentrale > **Ablauf** (`#zentrale/ablauf`, Karten `#flowCard`, `#flowTrackCard`). `ablauf.py` baut aus den Dashboard-Daten (`/api/dashboard` → `ablauf`)
+je Kanal eine Bahn mit Stationen: Hauptkanal (Skripte → Rendern → Prüfung → Upload → Kanal → Lernen), Clipi, Wissen, Englisch, Mia (PC → Figur → Gehirn → Show → Twitch).
+Status je Station: ok (grün), work (blau, arbeitet), warn (orange), err (rot, hakt), off (grau). Oben „Hier hakt es“ mit Link zur Stelle, unten „Jedes Video auf seinem Weg“.
+Liest nur, was das Dashboard schon hat (keine Dateien, kein Netz). Neue Kanäle oder Stationen: eine `*_lane`-Funktion in `ablauf.py`, Symbol in `FLOW_ICON` (web/index.html). Test: `tests/ablauf_test.py`.
+
 ## Oberfläche: wenige Knöpfe, jeder Teil erklärt sich in einem Satz (seit 26.11.2026, Julius' Wunsch)
 
 Liste aller Knöpfe mit Gruppe: `docs/ui-knoepfe.md` (bei neuen Knöpfen dort nachtragen). Sichtbar waren 268, jetzt 121.
