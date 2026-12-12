@@ -1,5 +1,5 @@
 {
- "videos": 112,
+ "videos": 117,
  "median": 828,
  "titel_muster": [
   {
@@ -10,7 +10,7 @@
   },
   {
    "value": "Warum …?",
-   "videos": 29,
+   "videos": 34,
    "median": 885,
    "faktor": 1.07
   },
@@ -54,7 +54,7 @@
   },
   {
    "value": "Körper & Sinne",
-   "videos": 31,
+   "videos": 34,
    "median": 890,
    "faktor": 1.07
   },
@@ -78,7 +78,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 26,
+   "videos": 28,
    "median": 628,
    "faktor": 0.76
   },
@@ -98,13 +98,13 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 62,
+   "videos": 65,
    "median": 868,
    "faktor": 1.05
   },
   {
    "value": "ohne",
-   "videos": 39,
+   "videos": 41,
    "median": 828,
    "faktor": 1.0
   }
@@ -118,7 +118,7 @@
   },
   {
    "value": "Frage an dich",
-   "videos": 37,
+   "videos": 41,
    "median": 885,
    "faktor": 1.07
   },
@@ -135,12 +135,6 @@
    "faktor": 1.01
   },
   {
-   "value": "Aussage",
-   "videos": 6,
-   "median": 837,
-   "faktor": 1.01
-  },
-  {
    "value": "Regel/Countdown",
    "videos": 33,
    "median": 718,
@@ -151,12 +145,18 @@
    "videos": 3,
    "median": 434,
    "faktor": 0.52
+  },
+  {
+   "value": "Aussage",
+   "videos": 7,
+   "median": 405,
+   "faktor": 0.49
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 86,
+   "videos": 91,
    "median": 862,
    "faktor": 1.04
   },
@@ -198,7 +198,7 @@
   },
   {
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
-   "views": 1067,
+   "views": 1071,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json",
    "welt": "Blockwelt"
@@ -243,7 +243,7 @@
   {
    "slug": "erklaert-block-nie-wieder-duschen",
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
-   "views": 1067,
+   "views": 1071,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json"
   },
@@ -274,8 +274,15 @@
    "views": 999,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json"
+  },
+  {
+   "slug": "erklaert-block-heisshunger-suesses",
+   "title": "Warum hast du Heißhunger auf Süßes? 🍫",
+   "views": 998,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-11T23:38:50+00:00",
+ "updated_at": "2026-12-12T14:52:42+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
