@@ -312,6 +312,63 @@ const B3 = (() => {
     });
   }
 
+
+  // ---------- Verschiedene Figuren (seit 12.12.2026, Julius: „Figuren unterschiedlich, auch Typen“) ----------
+  // Nur für Rundkopf-Figuren (Wahre Geschichte): Haare, Bart, Brille, Statur, Kleid und Berufe mit eigener Kleidung und Kopfbedeckung.
+  const HAIR_COL = { braun: '#5a3a24', schwarz: '#231c1c', blond: '#d6b25e', rot: '#b0532a', grau: '#9c9a94', weiss: '#e6e4dc' };
+  const BERUFE = {   // Kleidung (gedämpft, gemalt) und Kopfbedeckung je Beruf
+    pilot: { shirt: '#6b4a30', pants: '#4a3a2c', hut: 'pilot' }, arzt: { shirt: '#eceae2', pants: '#55607a', brille: true },
+    koch: { shirt: '#f1eee4', pants: '#3a3a40', hut: 'koch' }, bauer: { shirt: '#4f6f9a', pants: '#4f6f9a', hut: 'stroh' },
+    soldat: { shirt: '#5f6a42', pants: '#4f5838', hut: 'helm' }, matrose: { shirt: '#eef0f2', pants: '#2a3f6f', hut: 'matrose' },
+    kapitaen: { shirt: '#24365e', pants: '#24365e', hut: 'kapitaen' }, forscher: { shirt: '#b8a274', pants: '#7a6a4a', hut: 'tropenhelm' },
+    arbeiter: { shirt: '#d9772e', pants: '#3f4f6a', hut: 'bauhelm' }, lehrer: { shirt: '#7a5a6a', pants: '#3f3f48', brille: true },
+    sportler: { shirt: '#c9402f', pants: '#2c2c34' }, koenig: { shirt: '#6a2a5a', pants: '#3a2a3a', hut: 'krone' },
+    erfinder: { shirt: '#eceae2', pants: '#4a4440', brille: true, haare: 'locken', haarfarbe: 'weiss' },
+  };
+  const MUTED = ['#8a5a44', '#5a6f8a', '#7a8a4f', '#a07a4a', '#6a5a7a', '#9a4a3f', '#4f7a6f', '#8a7a5a', '#b0785a', '#5a7a9a'];
+  function randLook(seed) {   // Leute im Bild sehen alle anders aus (fest je Szene, damit nichts flackert)
+    const r = R(seed * 7919 + 31), pick = a => a[Math.floor(r() * a.length)];
+    const haare = pick(['kurz', 'kurz', 'lang', 'dutt', 'locken', 'zopf', 'keine']);
+    return { haare, haarfarbe: pick(Object.keys(HAIR_COL)), bart: haare !== 'lang' && haare !== 'zopf' && r() < .3 ? pick(['schnurrbart', 'vollbart']) : null,
+      brille: r() < .22, statur: pick(['schlank', 'schlank', 'kraeftig', 'gross', 'klein']), kleid: ['lang', 'zopf', 'dutt'].includes(haare) && r() < .45,
+      shirt: pick(MUTED), pants: pick(['#3a3a44', '#4a3a2c', '#2f3f5a', '#5a4a3a']), hat: r() < .22 ? pick(['muetze', 'stroh', 'zylinder']) : null };
+  }
+  function roundLook(g, head, torso, o, shirt) {
+    const add = (geo, m, x, y, z, par = head) => { const me = new THREE.Mesh(geo, m); at(me, x, y, z); me.castShadow = true; par.add(me); return me; };
+    const hc = HAIR_COL[o.haarfarbe] || o.haarfarbe || '#5a3a24', hm = cloth(hc), hat = o.hat;
+    // Haare (unter der Kopfbedeckung): Kappe nach hinten gekippt, Stirn und Gesicht bleiben frei
+    if (o.haare && o.haare !== 'keine') {
+      if (o.haare === 'locken') for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, up = k % 2 ? .55 : .25; add(new THREE.SphereGeometry(.3, 10, 8), hm, Math.sin(a) * .7 * Math.cos(up), .35 + up * .6, Math.cos(a) * .7 * Math.cos(up) - .15).scale.set(1, .85, 1); }
+      else { const cap = add(new THREE.SphereGeometry(.875, 24, 12, 0, Math.PI * 2, 0, 1.18), hm, 0, 0, 0); cap.rotation.x = -.48; }
+      if (o.haare === 'lang') { const bk = add(new THREE.CylinderGeometry(.8, .9, 1.3, 18, 1, false, Math.PI / 2, Math.PI), hm, 0, -.5, -.08); bk.scale.z = .9; }
+      if (o.haare === 'dutt') add(new THREE.SphereGeometry(.36, 14, 10), hm, 0, .62, -.6);
+      if (o.haare === 'zopf') { add(new THREE.SphereGeometry(.22, 10, 8), hm, 0, .1, -.86); const br = add(new THREE.CylinderGeometry(.14, .09, 1.1, 8), hm, 0, -.45, -.92); br.rotation.x = .15; }
+    }
+    // Bart und Brille vorn auf dem Gesicht (Augen ca. y +0,1, Mund ca. y -0,25)
+    const dark = mat('#2b2420');
+    if (o.bart === 'vollbart') { const b = add(new THREE.SphereGeometry(.86, 20, 10, Math.PI / 2 - 1, 2, Math.PI / 2 + .42, .9), hm, 0, 0, 0); b.scale.set(1, 1.05, 1); }
+    if (o.bart) [-1, 1].forEach(sx => { const m = add(new THREE.SphereGeometry(.16, 10, 8), hm, sx * .16, -.16, .8); m.scale.set(1.5, .55, .6); m.rotation.z = sx * .25; });
+    if (o.brille) { [-1, 1].forEach(sx => add(new THREE.TorusGeometry(.17, .035, 6, 18), dark, sx * .27, .1, .82)); add(new THREE.BoxGeometry(.2, .04, .04), dark, 0, .12, .86); }
+    // Statur und Kleid
+    if (o.statur === 'kraeftig') { torso.scale.x = 1.3; torso.scale.z = .86; }
+    if (o.statur === 'gross') g.scale.setScalar(1.1);
+    if (o.statur === 'klein') { g.scale.setScalar(.8); head.scale.setScalar(1.06); }
+    if (o.statur === 'kind') { g.scale.setScalar(.68); head.scale.setScalar(1.14); }
+    if (o.kleid) { const sk = add(new THREE.CylinderGeometry(.6, 1.05, 1.45, 18), cloth(shirt, { fold: true }), 0, 1.5, 0, g); sk.scale.z = .8; }
+    // Kopfbedeckungen
+    const cap = (col, h = 1.05) => add(new THREE.SphereGeometry(.88, 24, 12, 0, Math.PI * 2, 0, h), cloth(col), 0, 0, 0);
+    const brim = (r, y, col, z = 0) => add(new THREE.CylinderGeometry(r, r, .07, 24), mat(col), 0, y, z);
+    if (hat === 'muetze') { cap(shirt); const rim = add(new THREE.TorusGeometry(.8, .07, 8, 28), cloth(shirt), 0, .42, 0); rim.rotation.x = Math.PI / 2; }
+    if (hat === 'helm') { add(new THREE.SphereGeometry(.9, 24, 12, 0, Math.PI * 2, 0, 1.2), mat('#6b6a4a'), 0, .05, 0); brim(1.25, .38, '#5d5c40'); }
+    if (hat === 'zylinder') { brim(1.15, .6, '#3d2f24'); add(new THREE.CylinderGeometry(.62, .7, .6, 20), mat('#3d2f24'), 0, .92, 0); }
+    if (hat === 'pilot') { cap('#6b4a30', 1.25); [-1, 1].forEach(sx => add(new THREE.TorusGeometry(.17, .06, 8, 16), mat('#c9a45a', { metalness: .4 }), sx * .27, .42, .72)); add(new THREE.BoxGeometry(.24, .08, .06), mat('#c9a45a'), 0, .43, .8); }
+    if (hat === 'koch') { add(new THREE.CylinderGeometry(.7, .66, .14, 20), mat('#c9c2b0'), 0, .6, 0); add(new THREE.CylinderGeometry(.62, .66, .7, 18), cloth('#fbfaf4'), 0, .98, 0); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; add(new THREE.SphereGeometry(.42, 14, 10), cloth('#fbfaf4'), Math.sin(a) * .38, 1.42, Math.cos(a) * .38); } }
+    if (hat === 'stroh') { brim(1.35, .5, '#d9bb6a'); add(new THREE.CylinderGeometry(.55, .66, .45, 18), mat('#d9bb6a'), 0, .74, 0); add(new THREE.CylinderGeometry(.665, .665, .1, 18), mat('#8a3a2a'), 0, .58, 0); }
+    if (hat === 'bauhelm' || hat === 'tropenhelm') { const col = hat === 'bauhelm' ? '#f2b52a' : '#d9cba4'; add(new THREE.SphereGeometry(.93, 24, 12, 0, Math.PI * 2, 0, 1.25), mat(col), 0, .08, 0); brim(hat === 'bauhelm' ? 1.02 : 1.22, .42, col, hat === 'bauhelm' ? .12 : 0); }
+    if (hat === 'matrose') { add(new THREE.CylinderGeometry(.8, .72, .32, 22), mat('#f2f2f5'), 0, .66, 0); add(new THREE.CylinderGeometry(.735, .735, .1, 22), mat('#2a3f6f'), 0, .55, 0); }
+    if (hat === 'kapitaen') { add(new THREE.CylinderGeometry(.92, .74, .4, 22), mat('#f2f2f5'), 0, .72, 0); add(new THREE.CylinderGeometry(.76, .76, .16, 22), mat('#24365e'), 0, .5, 0); add(new THREE.BoxGeometry(.9, .06, .45), mat('#1a1a20'), 0, .46, .7).rotation.x = .25; }
+    if (hat === 'krone') { add(new THREE.CylinderGeometry(.6, .6, .3, 16, 1, true), mat('#d9b13b', { metalness: .5, side: THREE.DoubleSide }), 0, .78, 0); for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; add(new THREE.ConeGeometry(.12, .3, 6), mat('#d9b13b', { metalness: .5 }), Math.sin(a) * .58, 1.06, Math.cos(a) * .58); } }
+  }
   // ---------- Blockfigur ----------
   const SHIRTS = { rot: '#d63a2f', blau: '#2f6fd6', gelb: '#f2b52a', gruen: '#3c9e57', lila: '#7a4bc4', navy: '#2a3f8f' };
   const SKIN = '#f1c7a1';
@@ -344,9 +401,7 @@ const B3 = (() => {
       const face = new THREE.Mesh(new THREE.SphereGeometry(.84, 24, 16, Math.PI / 2 - .62, 1.24, Math.PI / 2 - .62, 1.24),
         new THREE.MeshBasicMaterial({ map: faceTex('rgba(0,0,0,0)', o.mood || 'neutral'), transparent: true, depthWrite: false }));
       head.add(face);
-      if (o.hat === 'muetze') { const cap = new THREE.Mesh(new THREE.SphereGeometry(.86, 24, 12, 0, Math.PI * 2, 0, 1.05), cloth(shirt)); head.add(cap); const rim = new THREE.Mesh(new THREE.TorusGeometry(.8, .07, 8, 28), cloth(shirt)); rim.rotation.x = Math.PI / 2; at(rim, 0, .42, 0); head.add(rim); }
-      if (o.hat === 'helm') { const hm = new THREE.Mesh(new THREE.SphereGeometry(.9, 24, 12, 0, Math.PI * 2, 0, 1.2), mat('#6b6a4a')); at(hm, 0, .05, 0); head.add(hm); const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, .08, 24), mat('#5d5c40')); at(brim, 0, .38, 0); head.add(brim); }
-      if (o.hat === 'zylinder') { const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .07, 24), mat('#3d2f24')); at(brim, 0, .6, 0); head.add(brim); const crown = new THREE.Mesh(new THREE.CylinderGeometry(.62, .7, .6, 20), mat('#3d2f24')); at(crown, 0, .92, 0); head.add(crown); }
+      roundLook(g, head, torso, o, shirt);
       g.userData = { legL, legR, armL, armR, head, torso };
       return g;
     }
@@ -360,9 +415,19 @@ const B3 = (() => {
   }
   function hero(sc, extra = {}) {
     const f = { ...(PLAN.figur || {}), ...(sc.figur || {}), ...extra };
-    const art = f.art || sc.art;
-    return blocky({ shirt: SHIRTS[f.farbe] || SHIRTS.rot, mood: extra.mood || sc.gefuehl || 'neutral', hair: f.haare === 'keine' ? null : (['#3b2a20', '#1b1b22', '#c9873b', '#7a3b1f'][(f.farbe || 'rot').length % 4]),
-      skin: art === 'zombie' ? '#8fbf6a' : art === 'blass' ? '#e2e8ee' : SKIN, hat: f.hut, lamp: extra.lamp });
+    const art = f.art || sc.art, B = BERUFE[f.beruf] || {}, own = sc.figur || {};   // Beruf bestimmt Kleidung und Hut, Farbe/Hut im Segment gehen vor
+    return blocky({ shirt: SHIRTS[own.farbe] || B.shirt || SHIRTS[f.farbe] || SHIRTS.rot, pants: B.pants, mood: extra.mood || sc.gefuehl || 'neutral', hair: f.haare === 'keine' ? null : (['#3b2a20', '#1b1b22', '#c9873b', '#7a3b1f'][(f.farbe || 'rot').length % 4]),
+      skin: art === 'zombie' ? '#8fbf6a' : art === 'blass' ? '#e2e8ee' : SKIN, hat: own.hut || B.hut || f.hut, lamp: extra.lamp,
+      haare: f.haare || B.haare, haarfarbe: f.haarfarbe || B.haarfarbe, bart: f.bart, brille: f.brille ?? B.brille, statur: f.statur, kleid: f.kleid });
+  }
+  // Nebenfiguren: im Rundkopf-Stil jede anders (Haare, Bart, Brille, Statur), sonst wie bisher; Skript-Angaben (zweite) gehen vor
+  function other(spec, seed, mood, fallbackShirt) {
+    spec = spec || {};
+    if (!ROUND) return blocky({ shirt: SHIRTS[spec.farbe] || fallbackShirt, mood, hair: ['#3b2a20', '#1b1b22', '#c9873b'][seed % 3] });
+    const L = randLook(seed + (PLAN.slug || '').length), B = BERUFE[spec.beruf] || {};
+    return blocky({ ...L, shirt: SHIRTS[spec.farbe] || B.shirt || L.shirt, pants: B.pants || L.pants, mood, hat: spec.hut || B.hut || L.hat,
+      haare: spec.haare || B.haare || L.haare, haarfarbe: spec.haarfarbe || B.haarfarbe || L.haarfarbe, bart: spec.bart ?? L.bart,
+      brille: spec.brille ?? B.brille ?? L.brille, statur: spec.statur || L.statur, kleid: spec.kleid ?? L.kleid });
   }
   // Pose je Aktion (Winkel in Bogenmaß um die Schulter/Hüfte)
   function animate(fig, act, lt, seed = 0) {
@@ -401,6 +466,82 @@ const B3 = (() => {
     return y;
   }
 
+
+  // ---------- Tiere (seit 12.12.2026, Julius: „Tiere dann auch, ein bisschen voller“) ----------
+  // Aus einfachen Formen mit gemaltem Fell (cloth), Nase nach +x wie die Modelle. Etwa so groß wie neben einer 5,6 hohen Figur.
+  const TIERE = {
+    hund: { col: '#a8743e', len: 2, dick: .9, bein: .9, kopf: .46, ohr: 'haengend', schwanz: 'hoch' },
+    katze: { col: '#d98a3d', len: 1.5, dick: .62, bein: .62, kopf: .36, ohr: 'spitz', schwanz: 'lang' },
+    kuh: { col: '#f2efe8', fleck: '#2b2622', len: 3.6, dick: 1.75, bein: 1.4, kopf: .62, ohr: 'seite', horn: 1, schnauze: '#e8b8a8', schwanz: 'haengt' },
+    schaf: { col: '#f4f1e8', haut: '#3a302a', len: 2.2, dick: 1.4, bein: .85, kopf: .42, ohr: 'seite', wolle: 1, schwanz: 'kurz' },
+    pferd: { col: '#7a4a2a', maehne: '#2b1e16', len: 3.6, dick: 1.45, bein: 2.1, kopf: .52, hals: 1, ohr: 'spitz', schwanz: 'haengt', schnauze: '#5a3420' },
+    schwein: { col: '#eea6a0', len: 2.2, dick: 1.3, bein: .55, kopf: .55, ohr: 'spitz', schnauze: '#e0868a', ruessel: 1, schwanz: 'kurz' },
+    ziege: { col: '#e8e2d4', len: 2, dick: 1, bein: 1.1, kopf: .42, ohr: 'seite', horn: 1, bart: 1, schwanz: 'kurz' },
+    huhn: { vogel: 1, col: '#f4f1e8', kamm: '#c8382e', schnabel: '#e8a838', gr: .5 },
+    ente: { vogel: 1, col: '#f2e6a0', schnabel: '#e8902e', gr: .55, flach: 1 },
+    vogel: { flieger: 1, col: '#4a4a5a' },
+  };
+  function animal(kind, seed = 1) {
+    const T = TIERE[kind] || TIERE.hund, g = new THREE.Group(), u = { kind, legs: [], wings: [] };
+    const add = (geo, m, x, y, z, par = g) => { const me = new THREE.Mesh(geo, m); at(me, x, y, z); me.castShadow = true; par.add(me); return me; };
+    const fur = cloth(T.col), ink = mat('#1a1416');
+    if (T.flieger) {   // Vogel am Himmel: Körper und zwei Flügel, die schlagen
+      add(new THREE.SphereGeometry(.35, 10, 8), mat(T.col), 0, 0, 0).scale.set(1.6, .8, .8);
+      [-1, 1].forEach(sz => { const w = new THREE.Group(); at(w, 0, 0, sz * .2); g.add(w); add(new THREE.BoxGeometry(.7, .06, 1.3), mat(T.col), 0, 0, sz * .65, w); w.userData.s = sz; u.wings.push(w); });
+      g.userData = u; return g;
+    }
+    if (T.vogel) {   // Huhn, Ente: runder Körper auf zwei dünnen Beinen
+      const k = T.gr, body = add(new THREE.SphereGeometry(k, 16, 12), fur, 0, k * 1.5, 0); body.scale.set(1.25, 1, .95);
+      const head = new THREE.Group(); at(head, k * .95, k * 2.3, 0); g.add(head); u.head = head;
+      add(new THREE.SphereGeometry(k * .48, 14, 10), fur, 0, 0, 0, head);
+      add(new THREE.ConeGeometry(k * .16, k * .5, 8), mat(T.schnabel), k * .55, -.04, 0, head).rotation.z = -Math.PI / 2;
+      if (T.flach) head.children[1].scale.set(1.4, 1, 1.8);
+      if (T.kamm) add(new THREE.SphereGeometry(k * .2, 8, 6), mat(T.kamm), 0, k * .45, 0, head).scale.set(1.3, 1, .5);
+      [-1, 1].forEach(sz => add(new THREE.SphereGeometry(.05, 6, 4), ink, k * .3, k * .12, sz * k * .36, head));
+      add(new THREE.SphereGeometry(k * .4, 10, 8), fur, -k * 1.15, k * 1.8, 0).scale.set(1, 1.2, .6);
+      if (!T.flach) [-1, 1].forEach(sz => { const p = new THREE.Group(); at(p, 0, k * .9, sz * k * .35); g.add(p); add(new THREE.CylinderGeometry(.04, .04, k * .9, 6), mat(T.schnabel), 0, -k * .45, 0, p); u.legs.push(p); });
+      g.userData = u; return g;
+    }
+    // Vierbeiner: Körper, vier Beine (Drehpunkt an der Hüfte), Hals und Kopf, Ohren, Schwanz
+    const L = T.len, D = T.dick, H = T.bein, by = H + D * .38;
+    const body = add(new THREE.SphereGeometry(.5, 20, 14), fur, 0, by, 0); body.scale.set(L, D, D * .85);
+    if (T.wolle) for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; add(new THREE.SphereGeometry(D * .28, 10, 8), fur, Math.cos(a) * L * .32, by + D * .22 + (k % 2) * .1, Math.sin(a) * D * .3); }
+    if (T.fleck) for (let k = 0; k < 4; k++) { const r = R(seed * 13 + k + 3); add(new THREE.SphereGeometry(D * .22, 10, 8), cloth(T.fleck), (r() - .5) * L * .6, by + D * .25, (k % 2 ? 1 : -1) * D * .3).scale.set(1.4, 1, .55); }
+    const legM = T.haut ? mat(T.haut) : fur;
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sz]) => {
+      const p = new THREE.Group(); at(p, sx * L * .3, H + .1, sz * D * .26); g.add(p);
+      add(new THREE.CylinderGeometry(D * .13, D * .11, H + .1, 8), legM, 0, -(H + .1) / 2, 0, p);
+      add(new THREE.SphereGeometry(D * .13, 8, 6), mat('#2b2420'), 0, -H, .02, p).scale.y = .6; u.legs.push(p);
+    });
+    const neck = new THREE.Group(); at(neck, L * .42, by + D * .15, 0); g.add(neck); u.head = neck;
+    let hx = T.kopf * .9, hy = D * .3;
+    if (T.hals) { const n = add(new THREE.CylinderGeometry(D * .22, D * .3, D * 1.1, 12), fur, D * .25, D * .45, 0, neck); n.rotation.z = -.55; hx = D * .55; hy = D * 1; if (T.maehne) { const m = add(new THREE.BoxGeometry(D * .16, D * 1.1, D * .12), mat(T.maehne), D * .1, D * .55, 0, neck); m.rotation.z = -.55; } }
+    const hd = add(new THREE.SphereGeometry(T.kopf, 16, 12), T.haut ? mat(T.haut) : fur, hx, hy, 0, neck); hd.scale.set(T.hals ? 1.7 : 1.15, 1, .9);
+    if (T.schnauze) { const sn = add(new THREE.SphereGeometry(T.kopf * .5, 12, 10), mat(T.schnauze), hx + T.kopf * (T.hals ? 1.35 : .95), hy - T.kopf * .2, 0, neck); sn.scale.set(T.ruessel ? .5 : .9, .8, 1); }
+    else add(new THREE.SphereGeometry(T.kopf * .22, 8, 6), ink, hx + T.kopf * 1.12, hy, 0, neck);
+    [-1, 1].forEach(sz => add(new THREE.SphereGeometry(T.kopf * .13, 8, 6), ink, hx + T.kopf * (T.hals ? .95 : .7), hy + T.kopf * .3, sz * T.kopf * .55, neck));
+    [-1, 1].forEach(sz => {
+      if (T.ohr === 'spitz') add(new THREE.ConeGeometry(T.kopf * .28, T.kopf * .6, 6), T.haut ? mat(T.haut) : fur, hx - T.kopf * .1, hy + T.kopf * .95, sz * T.kopf * .45, neck);
+      else { const e = add(new THREE.SphereGeometry(T.kopf * .3, 10, 8), T.haut ? mat(T.haut) : fur, hx - T.kopf * .15, hy + (T.ohr === 'haengend' ? -.05 : T.kopf * .4), sz * T.kopf * (T.ohr === 'haengend' ? .85 : 1.05), neck); e.scale.set(.6, T.ohr === 'haengend' ? 1.5 : .6, 1); }
+      if (T.horn) add(new THREE.ConeGeometry(T.kopf * .13, T.kopf * .55, 6), mat('#e8dcc0'), hx - T.kopf * .05, hy + T.kopf * 1.05, sz * T.kopf * .4, neck).rotation.x = sz * .5;
+    });
+    if (T.bart) add(new THREE.ConeGeometry(T.kopf * .15, T.kopf * .5, 6), fur, hx + T.kopf * .8, hy - T.kopf * .8, 0, neck).rotation.z = Math.PI;
+    const tail = new THREE.Group(); at(tail, -L * .48, by + D * .2, 0); g.add(tail); u.tail = tail;
+    const tl = T.schwanz === 'lang' ? D * 1.3 : T.schwanz === 'kurz' ? D * .3 : D * .9, tm = T.maehne ? mat(T.maehne) : fur;
+    const tt = add(new THREE.CylinderGeometry(D * .06, D * .1, tl, 8), tm, 0, T.schwanz === 'haengt' ? -tl / 2 : tl / 2, 0, tail);
+    tail.rotation.z = T.schwanz === 'haengt' ? -.25 : T.schwanz === 'kurz' ? .9 : .6;
+    if (T.schwanz === 'haengt' && T.fleck) add(new THREE.SphereGeometry(D * .09, 8, 6), cloth(T.fleck), 0, -tl, 0, tail);
+    tt.userData.keep = 1;
+    g.userData = u; return g;
+  }
+  // Bewegung je Tier: läuft (Beine im Kreuzgang), grast (Kopf runter), sonst ruhig mit Schwanzwedeln; Vögel flattern
+  function animTier(a, lt) {
+    const o = a.obj, u = o.userData, s = lt * (a.act === 'laeuft' ? 9 : 2) + a.seed;
+    if (u.wings.length) { u.wings.forEach(w => { w.rotation.x = w.userData.s * Math.sin(lt * 14 + a.seed) * .7; }); return; }
+    u.legs.forEach((p, k) => { p.rotation.z = a.act === 'laeuft' ? Math.sin(s + (k === 0 || k === 3 ? 0 : Math.PI)) * .5 : 0; });
+    if (u.head) u.head.rotation.z = a.act === 'grast' ? -.7 - Math.max(0, Math.sin(lt * 1.3 + a.seed)) * .25 : a.act === 'pickt' ? -Math.max(0, Math.sin(lt * 5 + a.seed)) * .9 : Math.sin(lt * .8 + a.seed) * .08;
+    if (u.tail) u.tail.rotation.x = Math.sin(lt * (u.kind === 'hund' ? 14 : 3) + a.seed) * (u.kind === 'hund' ? .5 : .2);
+  }
   // ---------- Monster ----------
   function monster(kind, sc) {
     if (kind === 'zombie') return blocky({ shirt: '#4d6b8a', pants: '#3a3a2e', skin: '#7fae5c', mood: 'wut', arms: '#7fae5c' });
@@ -524,7 +665,8 @@ const B3 = (() => {
       if (t.n === 'flamme') flames.push(m);
     });
     (def.boden || []).slice(0, 80).map(partOf).forEach(t => ground.add(meshOf(t)));
-    return { grp, body, ground, pivots: Object.values(pivots), wheels, flames, hoch: !!def.hoch, blick: def.blick };
+    const animals = (def.tiere || []).map((t, k) => { const a = animal(t.art, k + 2); a.position.set(...t.p); body.add(a); return { obj: a, act: 'steht', seed: k + 2, inModel: true }; });
+    return { grp, body, ground, pivots: Object.values(pivots), wheels, flames, hoch: !!def.hoch, blick: def.blick, platz: def.platz, animals };
   }
 
   // Stil "comic": dünne schwarze Tinten-Kanten auf allen Blöcken (wie gezeichnet), Boden, Himmel und Licht-Sprites bleiben ohne
@@ -615,17 +757,54 @@ const B3 = (() => {
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
       if (dark) { const spot = new THREE.SpotLight('#fff1cc', 3.2, 34, .42, .55, 1.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); at(spot, 1.5, 3, .6); scene.add(spot); scene.add(spot.target); world.spot = spot; }
-      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; if (COMIC && !world.model) { world.figs[0].x = -1.7; world.figs[1].x = 2.5; world.midX = .4; world.groupW = 3.9; } }
+      if (typ === 'zwei') { const z2 = sc.zweite || {}; const b = other(z2, 1, z2.gefuehl || 'staunen', SHIRTS.blau); scene.add(b); world.figs.push({ obj: b, act: z2.aktion || 'zeigt', x: 3.4, z: 0, seed: 2, ry: -.5 }); world.figs[0].x = -2.2; world.figs[0].ry = .5; if (COMIC && !world.model) { world.figs[0].x = -1.7; world.figs[1].x = 2.5; world.midX = .4; world.groupW = 3.9; } }
       if (world.model) {   // Held vorn links neben dem Modell (näher an der Kamera), zweite Figur daneben, beide schauen zum Modell
         const b = world.model.wbb, f0 = world.figs[0]; f0.x = clamp(b.min.x - .6, -12, -3); f0.z = clamp(b.max.z - .5, 1.5, 8); f0.ry = .55;
-        if (sc.zweite) { const z2 = sc.zweite; const o = blocky({ shirt: SHIRTS[z2.farbe] || SHIRTS.blau, mood: z2.gefuehl || 'staunen', hair: '#1b1b22' }); scene.add(o); world.figs.push({ obj: o, act: z2.aktion || 'zeigt', x: f0.x - 3, z: f0.z - 1.2, seed: 2, ry: .8 }); }
+        const pl = world.model.platz;
+        if (sc.sitzt && pl) {   // Held sitzt im Fahrzeug (seit 12.12.2026): hängt am Modell und fährt/fliegt mit
+          scene.remove(f0.obj); world.model.body.add(f0.obj); f0.seat = pl;
+          if (pl.dach) world.model.body.traverse(m => { if (m.userData.part && m.userData.part.n === 'dach') m.visible = false; });
+        }
+        if (sc.zweite) { const z2 = sc.zweite; const o = other(z2, 2, z2.gefuehl || 'staunen', SHIRTS.blau); scene.add(o); world.figs.push({ obj: o, act: z2.aktion || 'zeigt', x: f0.seat ? b.min.x - .6 : f0.x - 3, z: f0.seat ? clamp(b.max.z + 1, 2, 9) : f0.z - 1.2, seed: 2, ry: .8 }); }
         if (sc.rede) {   // Figur spricht: vor das Modell, zur Kamera gedreht; das Modell steht groß dahinter
           const tk = world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || f0, other = world.figs.find(f => f !== tk);
-          tk.x = clamp((b.min.x + b.max.x) / 2 - 2.5, -12, 6); tk.z = clamp(b.max.z + 2.5, 3, 14); tk.ry = .25;
-          if (other) { other.x = tk.x + 3.2; other.z = tk.z - 1.4; other.ry = -.45; }
+          if (!tk.seat) { tk.x = clamp((b.min.x + b.max.x) / 2 - 2.5, -12, 6); tk.z = clamp(b.max.z + 2.5, 3, 14); tk.ry = .25; }
+          if (other && !other.seat && !tk.seat) { other.x = tk.x + 3.2; other.z = tk.z - 1.4; other.ry = -.45; }
         }
       }
-      if (typ === 'gruppe') { const n = clamp(sc.anzahl || 4, 3, 7); world.figs[0].x = 0; for (let k = 1; k < n; k++) { const b = blocky({ shirt: Object.values(SHIRTS)[k % 6], mood: sc.gefuehl || 'staunen', hair: ['#3b2a20', '#1b1b22', '#c9873b'][k % 3] }); scene.add(b); const side = k % 2 ? 1 : -1; const row = Math.ceil(k / 2), inQ = COMIC && world.indoor; world.figs.push({ obj: b, act, x: side * row * (inQ ? 1.5 : COMIC ? 2.3 : 2.8), z: -row * (inQ ? 2.4 : COMIC ? 2 : 1.6), seed: k, ry: -side * .25 }); } world.groupW = Math.max(...world.figs.map(f => Math.abs(f.x))) + 1.4; }
+      if (typ === 'gruppe') { const n = clamp(sc.anzahl || 4, 3, 7); world.figs[0].x = 0; for (let k = 1; k < n; k++) { const b = other({}, k + 3, sc.gefuehl || 'staunen', Object.values(SHIRTS)[k % 6]); scene.add(b); const side = k % 2 ? 1 : -1; const row = Math.ceil(k / 2), inQ = COMIC && world.indoor; world.figs.push({ obj: b, act, x: side * row * (inQ ? 1.5 : COMIC ? 2.3 : 2.8), z: -row * (inQ ? 2.4 : COMIC ? 2 : 1.6), seed: k, ry: -side * .25 }); } world.groupW = Math.max(...world.figs.map(f => Math.abs(f.x))) + 1.4; }
+    }
+    // Tiere und Leute (seit 12.12.2026): "tiere": ["hund", {"art": "kuh", "aktion": "grast"}] stellt sie neben die Figuren.
+    // Rundkopf-Welt draußen bekommt von selbst Tiere hinter dem Zaun, Vögel, ein paar Leute und einen Hof im Hintergrund ("tiere": [] / "leute": 0 schaltet ab).
+    world.animals = world.model ? world.model.animals.map(a => ({ ...a, act: sc.bewegung === 'faehrt' ? 'laeuft' : 'steht' })) : [];
+    const putAnimal = (kind, x, z, ry, act, y = 0) => { const o = animal(kind, world.animals.length + sc.i * 7 + 1); o.position.set(x, y, z); o.rotation.y = ry; scene.add(o); world.animals.push({ obj: o, act, seed: world.animals.length * 1.7 + sc.i, x, y, z, ry }); };
+    const f0 = world.figs[0], fx = f0 && !f0.seat ? f0.x : world.model ? world.model.wbb.min.x - 1 : 0, fz = f0 && !f0.seat ? f0.z : world.model ? world.model.wbb.max.z + 1 : 0;
+    const SLOTS = [[3.1, -.6], [-3.3, -1.2], [5.6, -3.4], [-5.8, -3.8], [.8, -6]];   // neben und hinter die Figuren, nie vor die Kamera
+    (Array.isArray(sc.tiere) ? sc.tiere : []).slice(0, 5).forEach((t, k) => {
+      const kind = typeof t === 'string' ? t : t.art, [dx, dz] = SLOTS[k], big = ['kuh', 'pferd'].includes(kind); let x = fx + dx * (big ? 1.5 : 1), z = fz + dz - (big ? 3 : 0);
+      if (world.figs.some(f => !f.seat && Math.abs(f.x - x) < 1.8 && Math.abs(f.z - z) < 1.8)) z -= 2.6;
+      const fly = TIERE[kind] && TIERE[kind].flieger;
+      putAnimal(kind, x, z, dx > 0 ? -2.4 : -.7, (typeof t === 'object' && t.aktion) || (fly ? 'fliegt' : 'steht'), fly ? 7 + k : 0);
+    });
+    const OUT = ROUND && !world.indoor && !['stadt', 'strasse', 'meer', 'wueste', 'strand'].includes(ort) && !world.model;
+    if (OUT && sc.tiere === undefined) {
+      const rr = R(sc.i * 53 + 11), farm = ['feld', 'dorf', 'wiese'].includes(ort) || !['wald', 'dunkelwald', 'friedhof'].includes(ort);
+      if (farm) { putAnimal('schaf', 7 + rr() * 3, -21 - rr() * 3, rr() * 3, 'grast'); putAnimal('schaf', 11 + rr() * 3, -24 - rr() * 3, rr() * 3, 'grast'); putAnimal('kuh', -9 - rr() * 3, -23 - rr() * 3, .4 + rr(), 'grast'); }
+      putAnimal(rr() < .5 ? 'huhn' : 'ente', 4.3 + rr(), 1.5 - rr() * 2, -1.2, 'pickt'); if (farm) putAnimal('huhn', -4.6 - rr(), -1 - rr() * 2, .8, 'pickt');
+      if (!dark) [0, 1].forEach(k => putAnimal('vogel', -14 + k * 5, -30 - k * 4, 0, 'fliegt', 17 + k * 3));
+    }
+    if (OUT && sc.leute !== 0 && typ !== 'gruppe') {   // ein paar Leute weiter hinten, jeder sieht anders aus
+      const rr = R(sc.i * 29 + 5), n = sc.leute || 2;
+      for (let k = 0; k < Math.min(4, n); k++) { const side = k % 2 ? 1 : -1, o = other({}, 40 + sc.i * 5 + k, 'neutral', '#7a6a5a'); scene.add(o);
+        world.figs.push({ obj: o, act: ['steht', 'zeigt', 'denkt', 'winkt'][Math.floor(rr() * 4)], x: side * (8 + rr() * 4), z: -10 - rr() * 4 - k, seed: 5 + k, ry: -side * (.3 + rr() * .4), extra: true }); }
+    }
+    if (OUT && ['feld', 'dorf', 'wiese'].includes(ort) && !(COMIC && ort === 'dorf')) {   // Hof im Hintergrund: rote Scheune und kleines Haus
+      const barn = new THREE.Mesh(new THREE.BoxGeometry(9, 6, 7), cloth('#a8483a')); at(barn, -19, 3, -46); scene.add(barn);
+      const roof = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 7.4, 3), cloth('#5a3a2a')); roof.rotation.set(-Math.PI / 2, 0, 0); roof.scale.set(1, 1, .5); at(roof, -19, 7.35, -46); scene.add(roof);
+      const door = new THREE.Mesh(new THREE.BoxGeometry(3, 3.6, .2), cloth('#efe6d2')); at(door, -19, 1.8, -42.45); scene.add(door);
+      const hs = new THREE.Mesh(new THREE.BoxGeometry(6, 4.4, 5), cloth('#e6d6b4')); at(hs, 21, 2.2, -50); scene.add(hs);
+      const hr = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 5.4, 3), cloth('#8a3a2a')); hr.rotation.set(-Math.PI / 2, 0, 0); hr.scale.set(1, 1, .5); at(hr, 21, 5.35, -50); scene.add(hr);
+      [-1.4, 1.4].forEach(x => { const w = new THREE.Mesh(new THREE.BoxGeometry(1, 1, .1), mat('#3d6fa6')); at(w, 21 + x, 2.6, -47.45); scene.add(w); });
     }
     const mk = sc.monster || (typ === 'monster' ? 'schatten' : null);
     if (mk && ['zombie', 'geist', 'schatten'].includes(mk)) {
@@ -652,22 +831,7 @@ const B3 = (() => {
     const world = cache[sc.i] || (cache[sc.i] = build(sc));
     const { scene, camera } = world;
     const prog = clamp(lt / Math.max(.5, d));
-    // Figuren
-    let runZ = 0;
-    const tIdx = sc.rede ? (sc.rede.wer === 'zweite' && world.figs[1] ? 1 : 0) : -1;
-    world.figs.forEach((f, k) => {
-      const o = f.obj; o.position.set(f.x, 0, f.z);
-      if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
-      // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
-      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
-      o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
-      if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
-    });
-    const talker = sc.rede ? world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || world.figs[0] : null;
-    if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = Math.sin(lt * 13) * .07;   // nickt beim Sprechen
-    const anchor = talker || world.figs[0];
-    const hx = world.midX != null && (!talker || COMIC) ? (talker ? world.midX + (talker.obj.position.x - world.midX) * .35 : world.midX) : anchor ? anchor.obj.position.x : 0, hz = anchor ? anchor.obj.position.z : 0;
-    if (world.model) {   // Bewegung des Modells
+    if (world.model) {   // Bewegung des Modells (vor den Figuren: wer drin sitzt, fährt mit)
       const md = world.model, mv = sc.bewegung || 'steht';
       const fx = Math.cos(md.ry), fz = -Math.sin(md.ry);   // Modell-Nase (+x) in der Welt
       let off = 0;
@@ -682,6 +846,35 @@ const B3 = (() => {
       md.flames.forEach(f => { f.visible = mv === 'hebt_ab' && lt > d * .2; f.scale.set(1, 1 + Math.sin(lt * 31) * .12, 1); });
       md.pivots.forEach(p => { p.obj.rotation[p.spin] = -lt * p.tempo; });
     }
+    // Figuren
+    let runZ = 0;
+    const tIdx = sc.rede ? (sc.rede.wer === 'zweite' && world.figs[1] ? 1 : 0) : -1;
+    world.figs.forEach((f, k) => {
+      const o = f.obj;
+      if (f.seat) {   // sitzt im Fahrzeug: fester Platz im Modell, Beine nach vorn (radelt: treten, rudert: Arme ziehen)
+        const pl = f.seat, pose = pl.pose || 'sitzt', u = o.userData;
+        o.position.set(...pl.p); animate(o, k === tIdx ? 'redet' : pose === 'steht' ? f.act : ['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act) ? f.act : 'steht', lt, f.seed);
+        o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0;
+        if (pose === 'sitzt') { u.legL.rotation.x = u.legR.rotation.x = -1.45; if (k !== tIdx && !['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act)) u.armL.rotation.x = u.armR.rotation.x = -1.05; }
+        if (pose === 'radelt') { const c = lt * 7; u.legL.rotation.x = -1 + Math.sin(c) * .45; u.legR.rotation.x = -1 - Math.sin(c) * .45; if (k !== tIdx) u.armL.rotation.x = u.armR.rotation.x = -1.15; o.rotation.x = 0; }
+        if (pose === 'rudert') { const c = Math.sin(lt * 3.2); u.legL.rotation.x = u.legR.rotation.x = -1.45; u.armL.rotation.x = u.armR.rotation.x = -1.2 + c * .55; u.torso.rotation.x = c * .12; }
+        return;
+      }
+      o.position.set(f.x, 0, f.z);
+      if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
+      // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
+      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
+      o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
+      if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
+    });
+    const talker = sc.rede ? world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || world.figs[0] : null;
+    if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = Math.sin(lt * 13) * .07;   // nickt beim Sprechen
+    const anchor = talker || world.figs[0];
+    const wp = f => f.obj.getWorldPosition(new THREE.Vector3());   // auch für Figuren, die im Fahrzeug sitzen
+    const ap = anchor ? wp(anchor) : null;
+    const hx = world.midX != null && (!talker || COMIC) ? (talker ? world.midX + (ap.x - world.midX) * .35 : world.midX) : ap ? ap.x : 0, hz = ap ? ap.z : 0;
+    (world.animals || []).forEach(a => { animTier(a, lt); if (a.act === 'fliegt') { a.obj.position.x = a.x + ((lt * 3.2 + a.seed * 4) % 40) - 20; a.obj.position.y = a.y + Math.sin(lt * 1.4 + a.seed) * .6; }
+      else if (a.act === 'laeuft' && !a.inModel) { a.obj.position.x = a.x + Math.cos(a.ry) * lt * 1.6; a.obj.position.z = a.z - Math.sin(a.ry) * lt * 1.6; } });
     if (world.monsters) world.monsters.forEach(m => {
       const o = m.obj, near = ease(prog), off = (m.k - (world.monsters.length - 1) / 2) * 3.2;
       const startZ = world.indoor ? -8.5 + m.k * .4 : hz - 18 - m.k * 2, endZ = hz - (world.act === 'rennt' ? 7 : 5) - m.k * 1.5; // drinnen steht die Rückwand bei z -10
@@ -713,10 +906,10 @@ const B3 = (() => {
       const mb = world.model.wbb.clone(); mb.min.y += world.model.grp.position.y; mb.max.y += world.model.grp.position.y;
       const mc = mb.getCenter(new THREE.Vector3()), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect;
       if (talker) {   // Figur spricht: vorn links im Bild, das Modell dahinter (Aufstellung in build)
-        const t = talker.obj.position, up = Math.max(0, world.model.size.y - 8) * .15;
+        const t = wp(talker), up = Math.max(0, world.model.size.y - 8) * .15;
         cp = [t.x - 1.2 + push * .6, 5.2, t.z + 17 - push * 2]; lk = [t.x + 3, 6.2 + up, t.z - 6];
       } else if (ck === 'vorne') {   // hinter der Figur auf das Modell: Figur groß vorn links, Modell dahinter (Blick leicht nach oben)
-        const f = world.figs[0].obj.position;
+        const f = wp(world.figs[0]);
         const back = 9.5 + Math.max(0, world.model.size.y - 8) * .6;   // hohe Modelle (Kran, Windrad): weiter zurück
         cp = [f.x - 2.6 + push * .8, KINO ? 3.1 : 3.8, f.z + back - push * 1.5]; lk = [(f.x + mc.x) / 2 + 1, Math.min(Math.max(3.2, mc.y * .8), 9), mc.z];
       } else {   // weit: ruhiger Bogen um Modell und Figur; nah: nur das Modell, von der anderen Seite

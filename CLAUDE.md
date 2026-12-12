@@ -139,6 +139,21 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
   Kleidung aus gemaltem Stoff (`cloth` in `block3d.js`: gedämpfte Farbe, Pinselstriche, Falten), Jacke mit Kragen, Knopfleiste, drei Knöpfen und Gürtelschnalle,
   Mütze mit Krempe, runde Haufenwolken statt Block-Wolken. Alle Emoji im Video (Gegenstände, Sticker, 2D-Szenen) zeichnet `scenes.js` `paintedEmoji`
   gemalt: weniger grelle Farben, Pinselstriche, Licht von oben links, dicke dunkle Kontur. Gilt nur für Rundkopf-Videos (`PLAN.kopf === 'rund'`), im Skript ist nichts nötig.
+- **Mehr Szenarien, verschiedene Figuren, Tiere (seit 12.12.2026, Julius: „Figuren unterschiedlich, auch Typen, Flugzeug mit einem Sitzen drin, Tiere, ein bisschen voller“):**
+  Nur Rundkopf-Videos. **Bitte in jedem Wahre-Geschichte-Skript nutzen**, damit nicht jede Szene gleich aussieht:
+  - `"figur"` (oben oder im Segment, auch `zweite`): `"beruf"` (pilot, arzt, koch, bauer, soldat, matrose, kapitaen, forscher, arbeiter, lehrer,
+    sportler, koenig, erfinder: setzt Kleidung und Hut), `"haare"` (keine, kurz, lang, locken, zopf, dutt), `"haarfarbe"` (braun, schwarz, blond,
+    rot, grau, weiss), `"bart"` (schnurrbart, vollbart), `"brille": true`, `"statur"` (schlank, kraeftig, gross, klein, kind), `"kleid": true`.
+    Neue Hüte: pilot, koch, stroh, bauhelm, tropenhelm (dazu matrose, kapitaen, krone). Farbe/Hut im Segment gehen vor dem Beruf.
+    Die Hauptfigur bleibt im ganzen Video gleich (`figur_text`); Nebenfiguren in `zwei`/`gruppe` sehen von selbst alle anders aus.
+  - **Sitzen im Fahrzeug:** Szene `modell` mit `"sitzt": true`, Modelle `doppeldecker` (offenes Cockpit, Propeller dreht), `auto` (wird zum Cabrio),
+    `traktor`, `kutsche` (mit Pferd), `fahrrad` (tritt), `ruderboot` (rudert, `"ort": "meer"`), `schiff` (steht an Deck). Mit `"bewegung": "faehrt"`
+    oder `"hebt_ab"` fährt/fliegt die Figur mit. Das große Passagierflugzeug `flugzeug` hat keinen Sitzplatz.
+  - **Tiere:** `"tiere": ["hund", {"art": "kuh", "aktion": "grast"}]` (höchstens 5: hund, katze, kuh, schaf, pferd, schwein, ziege, huhn, ente, vogel;
+    Aktion steht, laeuft, grast, pickt, fliegt) stellt sie neben die Figuren. Draußen (feld, dorf, wiese, wald …) stellt die App von selbst Schafe,
+    eine Kuh, Hühner, Vögel, 2 Leute und einen Hof in den Hintergrund; `"tiere": []` bzw. `"leute": 0` schaltet das für die Szene ab.
+  - Gut: je Video 2 bis 3 verschiedene Orte und mindestens eine Szene mit Fahrzeug, Tier oder Beruf, die zur Geschichte gehört (Pilot im Doppeldecker,
+    Bauer mit Kuh, Koch in der Küche). Nichts Erfundenes als Fakt ausgeben. Test: `tests/szenarien_test.py`.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
   keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
   nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).

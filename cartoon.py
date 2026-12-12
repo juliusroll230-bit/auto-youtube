@@ -46,10 +46,21 @@ WEATHER = {"regen", "nebel", "blitz", "schnee"}
 MONSTERS = {"zombie", "geist", "schatten"}
 COLORS = {"rot", "blau", "gelb", "gruen", "lila", "navy"}
 WORLDS = {"strich", "block", "flach"}  # block: 3D-Blockfiguren (block3d.js), flach: Flat-Vektor-Wissen (flach.js)
-HATS = {"keiner", "bandana", "matrose", "kapitaen", "krone", "zylinder", "helm", "muetze", "hexe", "ritter"}
+HATS = {"keiner", "bandana", "matrose", "kapitaen", "krone", "zylinder", "helm", "muetze", "hexe", "ritter",
+        "pilot", "koch", "stroh", "bauhelm", "tropenhelm"}   # die letzten fünf: Rundkopf-Figuren (seit 12.12.2026)
+# Aussehen der Rundkopf-Figuren (Wahre Geschichte, seit 12.12.2026, Julius: „Figuren unterschiedlich, auch Typen“)
+HAIRS = {"keine", "kurz", "lang", "locken", "zopf", "dutt"}
+HAIR_COLORS = {"braun", "schwarz", "blond", "rot", "grau", "weiss"}
+BEARDS = {"schnurrbart", "vollbart"}
+BUILDS = {"schlank", "kraeftig", "gross", "klein", "kind"}
+JOBS = {"pilot", "arzt", "koch", "bauer", "soldat", "matrose", "kapitaen", "forscher", "arbeiter", "lehrer", "sportler", "koenig", "erfinder"}
+ANIMALS = {"hund", "katze", "kuh", "schaf", "pferd", "schwein", "ziege", "huhn", "ente", "vogel"}
+ANIMAL_ACTS = {"steht", "laeuft", "grast", "pickt", "fliegt"}
 # Szene "modell" (seit 04.12.2026, nach dem Vorbild von 3D-Technik-Shorts): fertige Modelle aus cartoon/web/modelle.js
 # oder eigene Teile ("modell": {"teile": [{"form": "kiste", "pos": [x, y, z], "groesse": [b, h, t], "farbe": "rot"}, ...]}).
-MODELS = {"zug", "auto", "flugzeug", "rakete", "schiff", "kran", "windrad", "ampel", "bruecke", "ballon"}
+MODELS = {"zug", "auto", "flugzeug", "rakete", "schiff", "kran", "windrad", "ampel", "bruecke", "ballon",
+          "doppeldecker", "fahrrad", "ruderboot", "traktor", "kutsche"}
+SEAT_MODELS = {"auto", "schiff", "doppeldecker", "fahrrad", "ruderboot", "traktor", "kutsche"}   # "sitzt": true geht hier
 MODEL_FORMS = {"kiste", "rolle", "rad", "kugel", "kegel"}
 MODEL_COLORS = {"rot", "blau", "gelb", "gruen", "lila", "navy", "weiss", "schwarz", "grau", "braun", "orange", "silber", "holz", "glas"}
 MOVES = {"steht", "faehrt", "dreht", "hebt_ab", "kippt", "wackelt", "schwebt"}
@@ -161,6 +172,9 @@ def validate(spec):
             errs.append(f"{where}: Farbe {f['farbe']}")
         if f.get("hut") and f["hut"] not in HATS:
             errs.append(f"{where}: Hut {f['hut']}")
+        for key, ok in (("haare", HAIRS), ("haarfarbe", HAIR_COLORS), ("bart", BEARDS), ("statur", BUILDS), ("beruf", JOBS)):
+            if f.get(key) and f[key] not in ok:
+                errs.append(f"{where}: {key} {f[key]}, erlaubt: {', '.join(sorted(ok))}")
 
     fig(spec.get("figur"), "figur")
     if spec.get("stimmung") and spec["stimmung"] not in MOODS_VIDEO:
@@ -232,6 +246,19 @@ def validate(spec):
             errs.append(f"Segment {i}: vergleich braucht links und rechts")
         if typ == "objekt" and not sc.get("objekt"):
             errs.append(f"Segment {i}: objekt (Emoji) fehlt")
+        tiere = sc.get("tiere")
+        if tiere is not None:
+            if not isinstance(tiere, list) or len(tiere) > 5:
+                errs.append(f"Segment {i}: tiere braucht eine Liste mit höchstens 5 Tieren")
+            else:
+                for t in tiere:
+                    art, akt = (t, None) if isinstance(t, str) else ((t or {}).get("art"), (t or {}).get("aktion"))
+                    if art not in ANIMALS:
+                        errs.append(f"Segment {i}: Tier {art}, erlaubt: {', '.join(sorted(ANIMALS))}")
+                    if akt and akt not in ANIMAL_ACTS:
+                        errs.append(f"Segment {i}: Tier-Aktion {akt}, erlaubt: {', '.join(sorted(ANIMAL_ACTS))}")
+        if sc.get("sitzt") and (typ != "modell" or sc.get("modell") not in SEAT_MODELS):
+            errs.append(f"Segment {i}: sitzt geht nur in Szene modell mit {', '.join(sorted(SEAT_MODELS))}")
         if typ == "modell":
             if spec.get("welt") != "block":
                 errs.append(f"Segment {i}: modell gibt es nur in der Blockwelt")
