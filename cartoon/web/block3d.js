@@ -291,25 +291,40 @@ const B3 = (() => {
   const FACES = {};
   function faceTex(skin, mood, glow) {
     const k = skin + mood + (glow || ''); if (FACES[k]) return FACES[k];
-    return FACES[k] = canvasTex(128, 128, (g, w, h) => {
-      g.fillStyle = skin; g.fillRect(0, 0, w, h);
+    return FACES[k] = canvasTex(128, 128, (g, w, h) => drawFace(g, w, h, skin, mood, glow, 0, 0));
+  }
+  // blink 1 = Augen zu (Strich), open 0..1 = Mund offen beim Sprechen (nur Rundkopf-Figuren, siehe faceLive)
+  function drawFace(g, w, h, skin, mood, glow, blink, open) {
+    {
+      g.clearRect(0, 0, w, h); g.fillStyle = skin; g.fillRect(0, 0, w, h);
       const ink = glow || '#141018';
       g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 7; g.lineCap = 'round';
       const eye = (x, y, rw, rh) => { g.beginPath(); g.ellipse(x, y, rw, rh, 0, 0, Math.PI * 2); g.fill(); };
       const wide = mood === 'angst' || mood === 'staunen';
       if (glow) { eye(42, 56, 11, 9); eye(86, 56, 11, 9); return; }
-      if (mood === 'k_o') { [[42, 54], [86, 54]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }); }
+      if (blink && mood !== 'k_o') { g.lineWidth = 6; [42, 86].forEach(x => { g.beginPath(); g.arc(x, 50, 10, .2 * Math.PI, .8 * Math.PI); g.stroke(); }); g.lineWidth = 7; }
+      else if (mood === 'k_o') { [[42, 54], [86, 54]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }); }
       else if (wide) { g.fillStyle = '#fff'; eye(42, 54, 14, 17); eye(86, 54, 14, 17); g.fillStyle = ink; eye(42, 56, 6, 7); eye(86, 56, 6, 7); }
       else eye(42, 54, 7, 11), eye(86, 54, 7, 11);
       if (mood === 'wut') { g.beginPath(); g.moveTo(30, 34); g.lineTo(54, 42); g.moveTo(98, 34); g.lineTo(74, 42); g.stroke(); }
       if (mood === 'traurig' || mood === 'angst') { g.beginPath(); g.moveTo(30, 40); g.lineTo(52, 34); g.moveTo(98, 40); g.lineTo(76, 34); g.stroke(); }
       g.beginPath();
+      if (open > .05) { g.fillStyle = '#5a1a22'; g.ellipse(64, 90, 10 + open * 5, 3 + open * 13, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(64, 93 + open * 8, 6 + open * 3, 1.5 + open * 4, 0, 0, Math.PI * 2); g.fill(); return; }
       if (mood === 'freude' || mood === 'cool' || mood === 'neutral') { g.arc(64, 80, 22, .15 * Math.PI, .85 * Math.PI); g.stroke(); }
       else if (mood === 'traurig') { g.arc(64, 104, 18, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
       else if (mood === 'staunen' || mood === 'k_o') { g.ellipse(64, 92, 9, 12, 0, 0, Math.PI * 2); g.fill(); }
       else if (mood === 'angst') { g.ellipse(64, 94, 15, 11, 0, 0, Math.PI * 2); g.fill(); }
       else { g.moveTo(48, 92); g.lineTo(80, 92); g.stroke(); }
-    });
+    }
+  }
+  function faceLive(mood) {   // eigenes Gesicht je Rundkopf-Figur, damit jede für sich blinzelt und spricht
+    const c = document.createElement('canvas'); c.width = c.height = 128; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    drawFace(c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', mood, null, 0, 0); return { c, t, mood, key: '00' };
+  }
+  function setFace(fig, blink, open) {
+    const F = fig.userData.faceL; if (!F) return;
+    const key = (blink ? 1 : 0) + '' + Math.round(open * 4); if (key === F.key) return;
+    F.key = key; drawFace(F.c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', F.mood, null, blink, Math.round(open * 4) / 4); F.t.needsUpdate = true;
   }
 
 
@@ -398,11 +413,12 @@ const B3 = (() => {
       const W = '#f7f6f1';
       [armL, armR].forEach(a => a.children.forEach(c => { if (c !== a.children[0]) c.material = mat(W); }));
       const head = new THREE.Mesh(new THREE.SphereGeometry(.82, 32, 24), mat(W)); head.castShadow = true; at(head, 0, 4.78, 0); g.add(head);
+      const faceL = faceLive(o.mood || 'neutral');
       const face = new THREE.Mesh(new THREE.SphereGeometry(.84, 24, 16, Math.PI / 2 - .62, 1.24, Math.PI / 2 - .62, 1.24),
-        new THREE.MeshBasicMaterial({ map: faceTex('rgba(0,0,0,0)', o.mood || 'neutral'), transparent: true, depthWrite: false }));
+        new THREE.MeshBasicMaterial({ map: faceL.t, transparent: true, depthWrite: false }));
       head.add(face);
       roundLook(g, head, torso, o, shirt);
-      g.userData = { legL, legR, armL, armR, head, torso };
+      g.userData = { legL, legR, armL, armR, head, torso, faceL, headY: head.position.y, torsoSY: torso.scale.y };
       return g;
     }
     const headMats = Array.from({ length: 6 }, (_, k) => k === 4 ? new THREE.MeshStandardMaterial({ map: faceTex(skin, o.mood || 'neutral', o.glow), roughness: .8, ...(o.glow ? { emissive: '#ffffff', emissiveMap: faceTex(skin, o.mood || 'neutral', o.glow), emissiveIntensity: .9 } : {}), ...(o.matOpts || {}) }) : mat(skin, o.matOpts));
@@ -466,6 +482,44 @@ const B3 = (() => {
     return y;
   }
 
+
+  // ---------- Schauspiel der Rundkopf-Figuren (seit 12.12.2026, Julius: „GitHub nach Repos durchsuchen, die die Videos besser machen“) ----------
+  // Ideen (kein Code) aus den MIT-Repos fahniazz/claude-shorts-skills (cartoon-3d-short: „nobody is ever frozen“, Ausholen 3 bis 6 Bilder,
+  // ca. 28 % Überschwingen, dann halten) und luispablovillasenor-afk/shorts-animados-claude (Kamera: kurze Bewegung, die schnell abbremst, dann ruhig).
+  function popK(t) {   // Ausholen (kurz in die Gegenrichtung), schnell in die Pose, 28 % darüber hinaus, ausschwingen
+    if (t <= 0) return 0;
+    if (t < .1) return -.12 * Math.sin(t / .1 * Math.PI / 2);
+    if (t < .32) { const q = (t - .1) / .22; return -.12 + 1.4 * (1 - Math.pow(1 - q, 3)); }
+    return 1 + .28 * Math.exp(-(t - .32) * 7) * Math.cos((t - .32) * 14);
+  }
+  function acting(fig, act, lt, d, seed, idx, talks) {
+    const u = fig.userData; if (!u.faceL) return;
+    if (!['faellt', 'rennt', 'schlurft', 'versteckt'].includes(act)) {   // Pose mit Schwung einnehmen, wer später im Bild steht, reagiert etwas später
+      const k = popK(lt - idx * .06);
+      [u.armL, u.armR].forEach(a => { a.rotation.x *= k; a.rotation.z *= k; });
+    }
+    const b = Math.sin(lt * 2.3 + seed * 1.7);   // atmen: nie ganz still
+    u.torso.scale.y = u.torsoSY * (1 + .022 * b); u.head.position.y = u.headY + .04 * b;
+    const p = 2.7 + (seed % 5) * .37, ph = (lt + seed * 1.31 + .4) % p;
+    const open = talks && lt < d * .92 ? clamp(Math.sin(lt * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(lt * 4.3 + seed))) : 0;
+    setFace(fig, ph < .12, open);
+  }
+  // Staubwolken: unter den Füßen beim Rennen und beim Aufprall nach dem Fallen (nur draußen)
+  const PUFF = canvasTex(96, 96, (g, w, h) => {   // gemalte Staubwolke: feste runde Ballen, unten etwas dunkler, weicher Rand
+    const B = [[48, 58, 22], [28, 62, 15], [68, 62, 16], [40, 40, 15], [60, 42, 13]];
+    B.forEach(([x, y, r]) => { const gr = g.createRadialGradient(x - r * .3, y - r * .4, 1, x, y, r); gr.addColorStop(0, 'rgba(250,244,232,1)'); gr.addColorStop(.75, 'rgba(226,212,188,1)'); gr.addColorStop(1, 'rgba(206,190,164,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
+  });
+  PUFF.magFilter = THREE.LinearFilter;
+  function puffs(world, lt) {
+    if (!world.puffs) { world.puffs = Array.from({ length: 12 }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false })); sp.visible = false; world.scene.add(sp); return sp; }); }
+    let n = 0; const put = (x, y, z, age, life, sz) => { if (n >= world.puffs.length || age < 0 || age > life) return; const sp = world.puffs[n++]; const q = age / life; sp.visible = true; sp.position.set(x, y + .35 + q * .6, z); sp.scale.setScalar(sz * (.6 + q * 1.2)); sp.material.opacity = .95 * (1 - q * q); };
+    world.puffs.forEach(sp => { sp.visible = false; });
+    world.figs.forEach(f => {
+      if (f.seat || f.extra) return;
+      if (f.act === 'rennt') { const T = Math.PI / 10; for (let j = 0; j < 4; j++) { const s = Math.floor(lt / T) - j; if (s < 0) continue; put(f.x + (s % 2 ? .35 : -.35), .2, f.z + s * T * 7 - .4, lt - s * T, .9, 1.5); } }
+      if (f.act === 'faellt') { const t0 = 1.45 / 2.2; [-1.6, -.6, .5, 1.4].forEach((dx, j) => put(f.x + 2.6 + dx * .9, .15, f.z + (j % 2 ? .5 : -.4), lt - t0 - j * .03, 1.1, 2.2)); }
+    });
+  }
 
   // ---------- Tiere (seit 12.12.2026, Julius: „Tiere dann auch, ein bisschen voller“) ----------
   // Aus einfachen Formen mit gemaltem Fell (cloth), Nase nach +x wie die Modelle. Etwa so groß wie neben einer 5,6 hohen Figur.
@@ -859,13 +913,15 @@ const B3 = (() => {
         o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0;
         if (pose === 'sitzt') { u.legL.rotation.x = u.legR.rotation.x = -1.45; if (k !== tIdx && !['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act)) u.armL.rotation.x = u.armR.rotation.x = -1.05; }
         if (pose === 'radelt') { const c = lt * 7; u.legL.rotation.x = -1 + Math.sin(c) * .45; u.legR.rotation.x = -1 - Math.sin(c) * .45; if (k !== tIdx) u.armL.rotation.x = u.armR.rotation.x = -1.15; o.rotation.x = 0; }
+        acting(o, 'sitzt', lt, d, f.seed + k, k, k === tIdx);
         if (pose === 'rudert') { const c = Math.sin(lt * 3.2); u.legL.rotation.x = u.legR.rotation.x = -1.45; u.armL.rotation.x = u.armR.rotation.x = -1.2 + c * .55; u.torso.rotation.x = c * .12; }
         return;
       }
       o.position.set(f.x, 0, f.z);
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
       // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
-      const y = animate(o, k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act, lt, f.seed); o.position.y = y;
+      const act = k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act;
+      const y = animate(o, act, lt, f.seed); o.position.y = y; acting(o, act, lt, d, f.seed + k, f.extra ? 2 : k, k === tIdx);
       o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });
@@ -892,6 +948,7 @@ const B3 = (() => {
     if (world.flicker) { const off = world.dark && (Math.sin(lt * 37) > .9 || (lt % 2.3) < .06); world.flicker.lamp.intensity = off ? .05 : world.flicker.base; world.flicker.bulb.material.emissiveIntensity = off ? .1 : 2; }
     if (world.spot) { const f = world.figs[0].obj; const back = world.camKind === 'schulter' ? -1 : 1; world.spot.position.set(f.position.x + 1.5, 3.1, f.position.z + .6 * back); world.spot.target.position.set(f.position.x + Math.sin(lt * .9) * 5, 1.5, f.position.z + (world.camKind === 'schulter' || world.act === 'rennt' ? -14 : 9)); if (world.act === 'rennt' && world.camKind !== 'schulter') world.spot.target.position.z = f.position.z + 14; world.spot.intensity = world.flicker && world.flicker.lamp.intensity < .1 ? 1.2 : 3.2; }
     if (world.door) world.door.rotation.y = sc.tuer ? -ease(clamp((lt - d * .3) / (d * .5))) * 1.2 : 0;
+    if (ROUND && !world.indoor) puffs(world, lt);
     // Kamera
     const sh = world.dark ? shake(lt, .06, 1, sc.i) : [0, 0];
     const push = ease(prog);
@@ -922,7 +979,9 @@ const B3 = (() => {
         lk = [ck === 'nah' ? c.x : c.x * .85, ty, c.z]; cp = [lk[0] + Math.sin(a) * fit, ty + fit * (KINO ? .1 : .2), lk[2] + Math.cos(a) * fit];
       }
     }
-    if (ROUND && !runs && !orbit) { const g = (push - .5) * 2.6 * (sc.i % 2 ? 1 : -1); cp = [cp[0] + g, cp[1], cp[2]]; lk = [lk[0] + g * .4, lk[1], lk[2]]; }   // Wahre Geschichte: Kamera gleitet seitlich (Dolly) statt still zu stehen
+    if (ROUND && anchor && anchor.act === 'faellt' && !orbit) { const fo = 2.4 * clamp(lt * 2.2 / 1.45); cp = [cp[0] + fo, cp[1], cp[2]]; lk = [lk[0] + fo, lk[1], lk[2]]; }   // Kamera folgt dem Sturz, die Figur bleibt im Bild
+    if (ROUND && !runs && !orbit) { const burst = 1 - Math.pow(1 - clamp(lt / .9), 3), g = (burst * .7 + prog * .3 - .5) * 2.6 * (sc.i % 2 ? 1 : -1);   // kurze Fahrt, die schnell abbremst, dann fast still (gemessen bei den Vorbildern: ca. 80 % der Bilder ruhig)
+      cp = [cp[0] + g, cp[1], cp[2]]; lk = [lk[0] + g * .4, lk[1], lk[2]]; }   // Wahre Geschichte: Kamera gleitet seitlich (Dolly) statt still zu stehen
     if (KINO && !runs && !orbit) { // Kino-Look: ruhiger Kamerabogen um das Ziel und etwas tiefer (Untersicht wirkt filmischer)
       const a = (push - .5) * .1 * (sc.i % 2 ? 1 : -1), dx = cp[0] - lk[0], dz = cp[2] - lk[2];
       const low = ck === 'schulter' ? cp[1] - .8 : ck === 'weit' ? 4.6 : ck === 'nah' ? 3.4 : sc.rede ? 4.2 : 2.5;   // beim Sprechen auf Augenhöhe (Hand verdeckt sonst das Gesicht)

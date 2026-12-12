@@ -154,6 +154,13 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
     eine Kuh, Hühner, Vögel, 2 Leute und einen Hof in den Hintergrund; `"tiere": []` bzw. `"leute": 0` schaltet das für die Szene ab.
   - Gut: je Video 2 bis 3 verschiedene Orte und mindestens eine Szene mit Fahrzeug, Tier oder Beruf, die zur Geschichte gehört (Pilot im Doppeldecker,
     Bauer mit Kuh, Koch in der Küche). Nichts Erfundenes als Fakt ausgeben. Test: `tests/szenarien_test.py`.
+- **Schauspiel der Figuren (seit 12.12.2026, Julius: „GitHub nach Repos durchsuchen, die die Videos besser machen“):** Ideen (kein Code) aus den
+  MIT-Repos `fahniazz/claude-shorts-skills` (cartoon-3d-short) und `luispablovillasenor-afk/shorts-animados-claude`. Nur Rundkopf-Videos, im Skript nichts nötig:
+  jede Figur blinzelt für sich (alle ca. 3 s), der Mund bewegt sich, wenn die Figur selbst spricht (`"sagt"`), alle atmen (nie ganz still),
+  Posen kommen mit kurzem Ausholen und ca. 28 % Überschwingen (`popK`), Nebenfiguren reagieren etwas später, Staubwolken beim Rennen und nach dem
+  Sturz (`puffs`, nur draußen), Kamera bei `faellt` folgt dem Sturz, die seitliche Kamerafahrt bremst nach ca. 0,9 s ab und steht dann fast still
+  (Vorbilder: ca. 80 % der Bilder ruhig). Darum in Wahre-Geschichte-Skripten gern `"sagt"` für Figurensätze und `rennt`/`faellt` nutzen, wo es passt.
+  Noch nicht gebaut (größer): Blick führt (Augen zuerst), Gesichtsausdrücke wechseln weich, Gegenstände fliegen herein statt aufzutauchen.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
   keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
   nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).
