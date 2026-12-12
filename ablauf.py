@@ -1,0 +1,308 @@
+"""Ablauf-Übersicht wie n8n (seit 12.12.2026, Julius' Wunsch).
+
+Baut aus den Dashboard-Daten (store.dashboard + Extras aus server.py) eine Landkarte: je Kanal eine Bahn mit
+Stationen (Skript → Rendern → Prüfung → Upload → Kanal → Lernen), dazu Mia. Jede Station hat einen Status
+(ok, work, warn, err, off), eine Kennzahl und einen Satz. Oben steht, wo es gerade hakt.
+Liest nur, was das Dashboard schon hat (keine Dateien, kein Netz), damit /api/dashboard schnell bleibt.
+"""
+import datetime as dt
+
+ORDER = {"err": 0, "warn": 1, "work": 2, "ok": 3, "off": 4}
+
+
+def _node(id, name, icon, status, value, info, link, agent=None):
+    return {"id": id, "name": name, "icon": icon, "status": status, "value": value, "info": info,
+            "link": link, "agent": agent}
+
+
+def _agent(d, aid):
+    return next((a for a in d.get("agents") or [] if a.get("id") == aid), {}) or {}
+
+
+def _agent_status(a, fallback="ok"):
+    s = a.get("state")
+    return {"arbeitet": "work", "fehler": "err", "aus": "off", "wartet": "warn"}.get(s, fallback)
+
+
+def _hhmm(iso):
+    try:
+        return dt.datetime.fromisoformat(iso).strftime("%H:%M")
+    except (TypeError, ValueError):
+        return None
+
+
+def _age_h(iso, now):
+    try:
+        t = dt.datetime.fromisoformat(iso)
+        if t.tzinfo is None and now.tzinfo is not None:
+            t = t.replace(tzinfo=now.tzinfo)
+        return (now - t).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return None
+
+
+def _when(iso, now):
+    """"heute 18:00" / "morgen 12:00" / "Fr 12:00"."""
+    try:
+        t = dt.datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return None
+    days = (t.date() - now.date()).days
+    pre = "heute" if days == 0 else "morgen" if days == 1 else ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][t.weekday()]
+    return f"{pre} {t:%H:%M}"
+
+
+def main_lane(d, now):
+    q = d.get("queue") or []
+    ready = sum(1 for x in q if x.get("ready"))
+    posted = [p for p in d.get("posted") or [] if p.get("kind") != "clip" and p.get("channel") not in ("clips",)]
+    autor, studio, pub = _agent(d, "autor"), _agent(d, "studio"), _agent(d, "publisher")
+    analyst = _agent(d, "analyst")
+    nodes = []
+
+    # 1. Skripte
+    st = "err" if not q else "warn" if len(q) < 5 else "ok"
+    if _agent_status(autor) in ("err", "work"):
+        st = _agent_status(autor) if st == "ok" or _agent_status(autor) == "err" else st
+    info = ("Keine Skripte mehr. Die tägliche Aufgabe muss neue schreiben." if not q else
+            f"Reicht für ca. {max(1, len(q) // max(1, len(d.get('slots') or [5])))} Tage." if len(q) >= 5 else
+            "Nur noch wenige Skripte, morgen früh kommen neue.")
+    if autor.get("error"):
+        info = "Abholen klappt nicht: " + str(autor["error"])[:120]
+    nodes.append(_node("skript", "Skripte", "doc", st, f"{len(q)} warten", info, "hauptkanal/plan", "autor"))
+
+    # 2. Rendern (Vorrat)
+    rs = _agent_status(studio)
+    st = rs if rs in ("work", "err", "off") else ("ok" if ready else "warn" if q else "off")
+    task = studio.get("task")
+    info = (task + "." if task else f"{ready} fertig im Vorrat, die App rendert rund um die Uhr vor." if ready else
+            "Noch nichts vorgerendert. Zum Sendeplatz wird direkt gerendert (dauert länger)." if q else "Nichts zu rendern.")
+    if studio.get("error"):
+        info = "Rendern hakt: " + str(studio["error"])[:120]
+    nodes.append(_node("render", "Rendern", "film", st, f"{ready} fertig", info, "hauptkanal/plan", "studio"))
+
+    # 3. Prüfung (letzte geprüfte Uploads)
+    checked = [p for p in posted if (p.get("look") or {}).get("pruefung")][-5:]
+    bad = [p for p in checked if p["look"]["pruefung"].get("status") == "fehler"]
+    hint = [p for p in checked if p["look"]["pruefung"].get("status") == "hinweis"]
+    if not checked:
+        st, val, info = "off", "–", "Noch kein geprüftes Video."
+    elif checked[-1]["look"]["pruefung"].get("status") == "fehler":
+        last = checked[-1]
+        st, val = "err", "Fehler"
+        info = f"„{last.get('title', '')[:40]}“: " + "; ".join(last["look"]["pruefung"].get("issues") or [])[:120]
+    elif bad or hint:
+        st, val = "warn", f"{len(checked) - len(bad) - len(hint)} von {len(checked)} ok"
+        p = (bad or hint)[-1]
+        info = f"Zuletzt Hinweis bei „{p.get('title', '')[:40]}“: " + "; ".join(p["look"]["pruefung"].get("issues") or [])[:100]
+    else:
+        st, val, info = "ok", f"{len(checked)} von {len(checked)} ok", "Bild, Ton und Lautstärke der letzten Videos stimmen."
+    nodes.append(_node("pruefung", "Prüfung", "check", st, val, info, "zuschauer/hook", "studio"))
+
+    # 4. Upload
+    today = now.date().isoformat()
+    done = sum(1 for p in posted if str(p.get("posted_at") or "")[:10] == today and not p.get("lang"))
+    slots = d.get("slots") or []
+    ps = _agent_status(pub)
+    nxt = _when(pub.get("next_run"), now) if pub.get("next_run") else None
+    if not d.get("connected"):
+        st, info = "err", "Hauptkanal nicht verbunden. Unter Kanäle verbinden neu anmelden."
+    elif ps in ("err", "off", "work"):
+        st = ps
+        info = {"err": "Upload hakt: " + str(pub.get("error") or "")[:120], "off": "Der Publisher ist ausgeschaltet.",
+                "work": (pub.get("task") or "Lädt gerade hoch") + "."}[ps]
+    else:
+        st, info = "ok", (f"Nächster Upload {nxt} Uhr." if nxt else "Heute ist alles hochgeladen.")
+    nodes.append(_node("upload", "Upload", "up", st, f"{done} von {len(slots)} heute", info, "hauptkanal/plan", "publisher"))
+
+    # 5. Kanal
+    ch = d.get("channel") or {}
+    if d.get("expired"):
+        st, info = "err", "Verbindung abgelaufen. Unter Kanäle verbinden neu anmelden."
+    elif not d.get("connected"):
+        st, info = "err", "Nicht verbunden."
+    else:
+        st, info = "ok", (ch.get("title") or "60 Sekunden Wissen") + " ist verbunden."
+    subs = ch.get("subscribers") if ch.get("subscribers") is not None else ch.get("subs")
+    nodes.append(_node("kanal", "Hauptkanal", "yt", st, (f"{subs} Abos" if subs is not None else "verbunden" if st == "ok" else "getrennt"),
+                       info, "hauptkanal/videos"))
+
+    # 6. Lernen (Zahlen holen)
+    age = _age_h(d.get("stats_updated_at"), now)
+    an = _agent_status(analyst)
+    if an in ("err", "off"):
+        st, info = an, ("Zahlen holen hakt: " + str(analyst.get("error") or "")[:120]) if an == "err" else "Der Analyst ist aus."
+    elif age is None:
+        st, info = "warn", "Noch keine Aufrufe geholt."
+    elif age > 6:
+        st, info = "warn", f"Zahlen sind {int(age)} Stunden alt."
+    else:
+        st, info = ("work" if an == "work" else "ok"), "Aufrufe sind frisch, der Lernmodus nimmt öfter, was läuft."
+    nodes.append(_node("lernen", "Lernen", "brain", st, f"{len(posted)} Videos", info, "zuschauer/best", "analyst"))
+    return {"id": "haupt", "name": "Hauptkanal", "sub": "60 Sekunden Wissen", "nodes": nodes}
+
+
+def clipi_lane(d, now):
+    c = d.get("clipi") or {}
+    cc = d.get("clip_channel") or {}
+    clipper = _agent(d, "clipper")
+    totals = d.get("clip_totals") or {}
+    nodes = []
+    inbox = int(totals.get("inbox") or 0)
+    nodes.append(_node("eingang", "Eingang", "inbox", "work" if c.get("busy") else "ok" if (inbox or c.get("waiting")) else "off",
+                       f"{inbox} Videos", "Videos, die du reingezogen hast." if inbox else "Zieh Videos in den Reiter Clipi.", "clipi"))
+    cs = _agent_status(clipper)
+    failed = c.get("failed") or []
+    st = "err" if failed else cs if cs in ("work", "off", "err") else "ok"
+    info = (f"„{failed[0].get('name', '')[:40]}“ hakt: {str(failed[0].get('error') or '')[:100]}" if failed else
+            (clipper.get("task") or "Schneidet") + "." if cs == "work" else "Schneidet Clips mit Untertiteln von selbst.")
+    nodes.append(_node("schnitt", "Schneiden", "cut", st, f"{c.get('waiting', 0)} fertig", info, "clipi", "clipper"))
+    why = c.get("why")
+    st = "ok" if not why else "err" if not cc.get("connected") else "warn"
+    nxt = _hhmm(c.get("next")) if c.get("next") else None
+    info = why or (f"Nächster Clip {nxt} Uhr." if nxt else "Läuft.")
+    if not c.get("waiting") and not why and cc.get("connected"):
+        st, info = "warn", "Keine fertigen Clips. Zieh neue Videos rein."
+    nodes.append(_node("upload", "Upload", "up", st, f"{c.get('today', 0)} von {c.get('per_day', 0)} heute", info, "clipi"))
+    st = "err" if cc.get("expired") or not cc.get("connected") else "ok"
+    nodes.append(_node("kanal", "Clipi", "yt", st, "verbunden" if st == "ok" else "getrennt",
+                       "Clip-Kanal ist verbunden." if st == "ok" else "Clip-Kanal neu verbinden (Kanäle verbinden).", "kanal/kanaele"))
+    return {"id": "clipi", "name": "Clipi", "sub": "Clip-Kanal", "nodes": nodes}
+
+
+def en_lane(d, now):
+    e = d.get("en") or {}
+    if not e:
+        return None
+    nodes = []
+    w = int(e.get("waiting") or 0)
+    nodes.append(_node("skript", "Skripte", "doc", "ok" if w >= 2 else "warn" if w else "err", f"{w} warten",
+                       "Englische Fassungen der besten deutschen Shorts." if w else "Keine englischen Skripte mehr.", "en"))
+    nodes.append(_node("render", "Rendern", "film", "ok" if e.get("ready") else "off" if not w else "warn",
+                       "1 fertig" if e.get("ready") else "0 fertig",
+                       ("Fertig: „" + str(e["ready"])[:50] + "“") if e.get("ready") else "Wird vor dem Sendeplatz gerendert.", "en"))
+    if e.get("error"):
+        st, info = "err", "Upload hakt: " + str(e["error"])[:120]
+    elif not e.get("on"):
+        st, info = "off", "Der englische Kanal ist ausgeschaltet."
+    elif not e.get("connected"):
+        st, info = "off", "Noch nicht verbunden, darum wird nichts hochgeladen."
+    else:
+        st, info = "ok", (f"Nächster Upload {_when(e['next'], now)} Uhr." if e.get("next") else "Läuft.")
+    nodes.append(_node("upload", "Upload", "up", st, f"{e.get('total', 0)} online", info, "en"))
+    st = "err" if e.get("expired") else "ok" if e.get("connected") else "off"
+    if not (e.get("on") and e.get("connected")):   # Kanal aus oder nicht verbunden: Wartendes ist kein Haken
+        for n in nodes[:2]:
+            if n["status"] == "warn":
+                n["status"] = "off"
+    nodes.append(_node("kanal", "EN-Kanal", "yt", st, "verbunden" if st == "ok" else "getrennt" if st == "err" else "nicht verbunden",
+                       "Englischer Kanal." if st == "ok" else "Unter Kanäle verbinden > Englisch anmelden.", "kanal/kanaele"))
+    return {"id": "en", "name": "Englisch", "sub": "In this town …", "nodes": nodes}
+
+
+def wissen_lane(d, now):
+    r = d.get("relax_channel") or {}
+    if not r:
+        return None
+    name = r.get("name") or "Wissen"
+    nodes = []
+    open_ = r.get("doku_open")
+    open_ = len(r.get("plan") or []) if open_ is None else open_
+    nodes.append(_node("skript", "Skripte", "doc", "ok" if open_ >= 3 else "warn" if open_ else "err", f"{open_} warten",
+                       "Erklärvideos in 4 Formaten." if open_ else "Keine Wissen-Skripte mehr.", "ruhe/plan"))
+    phase = r.get("phase") or ""
+    nodes.append(_node("render", "Rendern", "film", "work" if phase else "ok", phase or "bereit",
+                       (phase + ".") if phase else "Rendert kurz vor dem Sendeplatz.", "ruhe/plan"))
+    if r.get("error"):
+        st, info = "err", r.get("error_text") or str(r["error"])[:120]
+    elif r.get("notice"):
+        st, info = "warn", str(r["notice"])[:140]
+    elif not r.get("on"):
+        st, info = "off", "Der Kanal ist ausgeschaltet."
+    elif not r.get("connected"):
+        st, info = "off", "Noch nicht verbunden."
+    else:
+        hrs = ", ".join(str(h) for h in (r.get("slots") or [])[:3])
+        st, info = "ok", (f"Lädt um {hrs} Uhr hoch." if hrs else "Läuft.")
+    today = now.date().isoformat()
+    done = sum(1 for u in r.get("uploads") or [] if str(u.get("posted_at") or u.get("at") or "")[:10] == today)
+    nodes.append(_node("upload", "Upload", "up", st, f"{done} heute", info, "ruhe/hoch"))
+    st = "err" if r.get("expired") else "ok" if r.get("connected") else "off"
+    nodes.append(_node("kanal", name, "yt", st, "verbunden" if st == "ok" else "getrennt" if st == "err" else "nicht verbunden",
+                       f"{name} ist verbunden." if st == "ok" else "Unter Kanäle verbinden anmelden.", "ruhe/look"))
+    return {"id": "wissen", "name": name, "sub": "Wissens-Animationen", "nodes": nodes}
+
+
+def mia_lane(d, now):
+    m = d.get("mia") or {}
+    if not m.get("configured"):
+        return {"id": "mia", "name": "Mia", "sub": "Twitch", "nodes": [
+            _node("pc", "Mia-PC", "pc", "off", "–", "Noch nicht eingerichtet. Adresse im Reiter Mia eintragen.", "mia")]}
+    checks = {c["name"]: c for c in m.get("checks") or []}
+    sende = m.get("in_sendezeit")
+
+    def st(c, soft=False):
+        if c is None:
+            return "off"
+        if c.get("ok"):
+            return "ok"
+        if not sende:
+            return "off"
+        return "warn" if soft else "err"
+    pc = checks.get("Mia-PC erreichbar")
+    fig = checks.get("Mia (Figur und Stimme)")
+    brain = checks.get("Gehirn (KI)")
+    live = checks.get("Live auf Twitch")
+    z = m.get("sendezeit") or [16, 22]
+    nodes = [
+        _node("pc", "Mia-PC", "pc", st(pc), "an" if pc and pc.get("ok") else "aus", (pc or {}).get("info") or "keine Adresse", "mia"),
+        _node("figur", "Figur & Stimme", "face", st(fig), "ok" if fig and fig.get("ok") else "–", (fig or {}).get("info") or "wartet auf den PC", "mia"),
+        _node("gehirn", "Gehirn (KI)", "brain", st(brain), "ok" if brain and brain.get("ok") else "–", (brain or {}).get("info") or "wartet auf den PC", "mia"),
+        _node("show", "Show", "game", "ok" if m.get("spiel") else "off", m.get("spiel") or "–",
+              "Spielt gerade gegen den Chat." if m.get("spiel") else f"Sendezeit {z[0]} bis {z[1]} Uhr.", "mia"),
+        _node("twitch", "Twitch", "live", st(live, soft=True), (f"{m.get('zuschauer') or 0} schauen" if m.get("live") else "offline"),
+              (live or {}).get("info") or "kein Twitch-Name", "mia"),
+    ]
+    return {"id": "mia", "name": "Mia", "sub": "Twitch", "nodes": nodes}
+
+
+def video_track(d, now, n_next=5, n_done=3):
+    """Jedes Video auf seinem Weg: die nächsten Skripte und die letzten Uploads mit Schritt-Punkten."""
+    rows = []
+    posted = [p for p in d.get("posted") or [] if p.get("kind") != "clip" and p.get("channel") != "clips" and not p.get("lang")]
+    for p in posted[-n_done:][::-1]:
+        pr = ((p.get("look") or {}).get("pruefung") or {}).get("status")
+        rows.append({"title": p.get("title"), "steps": ["ok", "ok", {"ok": "ok", "hinweis": "warn", "fehler": "err"}.get(pr, "ok"), "ok"],
+                     "where": "Online seit " + (_hhmm(p.get("posted_at")) or "") + " Uhr" if str(p.get("posted_at") or "")[:10] == now.date().isoformat()
+                     else "Online", "done": True, "video_id": p.get("video_id")})
+    studio = _agent(d, "studio")
+    for i, x in enumerate((d.get("queue") or [])[:n_next]):
+        rendering = i == 0 and studio.get("state") == "arbeitet" and not x.get("ready")
+        steps = ["ok", "ok" if x.get("ready") else "work" if rendering else "wait", "ok" if x.get("ready") else "wait", "wait"]
+        rows.append({"title": x.get("title"), "steps": steps, "done": False,
+                     "where": "Fertig, wartet auf den Sendeplatz" if x.get("ready") else "Wird gerade gerendert" if rendering else "Skript wartet"})
+    return rows
+
+
+def build(d, now=None):
+    now = now or dt.datetime.now()
+    lanes = []
+    for fn in (main_lane, clipi_lane, wissen_lane, en_lane, mia_lane):
+        try:
+            lane = fn(d, now)
+        except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
+            lane = {"id": fn.__name__, "name": fn.__name__.replace("_lane", "").capitalize(), "sub": "",
+                    "nodes": [_node("x", "Übersicht", "x", "warn", "?", f"Konnte nicht gelesen werden: {e}", "zentrale/heute")]}
+        if lane:
+            lane["status"] = min((n["status"] for n in lane["nodes"]), key=lambda s: ORDER.get(s, 9)) if lane["nodes"] else "off"
+            lanes.append(lane)
+    haken = [{"lane": l["name"], "station": n["name"], "status": n["status"], "info": n["info"], "link": n["link"]}
+             for l in lanes for n in l["nodes"] if n["status"] in ("err", "warn")]
+    haken.sort(key=lambda h: ORDER[h["status"]])
+    try:
+        track = video_track(d, now)
+    except Exception:  # noqa: BLE001
+        track = []
+    return {"lanes": lanes, "haken": haken, "track": track,
+            "ok": sum(1 for l in lanes for n in l["nodes"] if n["status"] in ("ok", "work")),
+            "total": sum(len(l["nodes"]) for l in lanes), "at": now.isoformat(timespec="seconds")}

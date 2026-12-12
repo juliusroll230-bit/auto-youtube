@@ -19,6 +19,7 @@ Die Zahlen gelten für den PC (1366 px). Auf dem Handy (390 px) sind sie gleich.
 | Reiter | vorher | nachher |
 |---|---:|---:|
 | Zentrale > Heute | 1 | 1 |
+| Zentrale > Ablauf (neu 12.12.) | – | 23 Stationen (A, zum Antippen) + Links bei „Hier hakt es“ |
 | Zentrale > Agenten | 15 | 16 |
 | Zentrale > Geld | 2 | 2 |
 | Hauptkanal > Sendeplan | 10 | 5 |

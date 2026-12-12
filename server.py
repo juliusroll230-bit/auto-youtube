@@ -33,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import abgabe
 import agents
+import ablauf
 import mia
 import push
 import videocheck
@@ -2416,13 +2417,15 @@ class Handler(BaseHTTPRequestHandler):
             if time.time() - _last_refresh[0] > 5 * 60:  # Website offen: Aufrufe frisch holen
                 _last_refresh[0] = time.time()
                 background(refresh_stats)
-            return self.send(200, store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"],
+            dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"],
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
                                                    "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary(),
                                                    "mia": store._safe(mia.summary, {})},
-                                                  working=tasks_now(), repo=bool(SCRIPTS_REPO)))
+                                                  working=tasks_now(), repo=bool(SCRIPTS_REPO))
+            dash["ablauf"] = store._safe(lambda: ablauf.build(dash, store.now()), {})  # Ablauf-Übersicht wie n8n (12.12.2026)
+            return self.send(200, dash)
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             try:
