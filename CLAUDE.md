@@ -614,6 +614,10 @@ Julius: „Schau dir jede Woche 1.000 Kanäle an und pass unseren Content an das
   - Ca. 20.12. „Trend-Idee (Radar)“ unter „Was am besten funktioniert“ ansehen: klar vorn (mind. 5 Videos je Seite), Julius vorschlagen,
     auf 4 von 5 zu gehen; klar hinten, zurück auf 1 von 5.
   - Hat `trends.json` noch keine Muster mit genug Videos (z. B. ohne `YT_API_KEY`), wie bisher schreiben und nur `titelbau` beachten.
+- **Ausreißer (seit 12.12.2026, Julius fragte nach dem Paket youtube-agent-skill, MIT, nur die Idee aus „yt-viral“):** `trends.json` → `ausreisser`
+  listet Videos der Woche, die mind. 3× über dem Median ihres **eigenen** Kanals liegen (Kanal mit mind. 4 Videos, Feld `faktor_kanal`, 1 je Kanal).
+  So fallen Themen auf, die auch bei kleinen Kanälen zünden, statt nur der Riesenkanäle. Für die tägliche Aufgabe: bei Trend-Ideen gern die Art
+  eines Ausreißers als Anstoß nehmen (eigenes Thema). Nichts heruntergeladen, kein yt-dlp.
 - Wie bei den Vorbildern: nur Art und Muster lernen, nie Thema, Titel, Text, Bild oder Video 1:1 übernehmen, keine Marken, keine fremden Figuren,
   Fakten selbst prüfen. Neue Suchbegriffe nur in `trends.QUERIES`. Test: `tests/trends_test.py`.
 

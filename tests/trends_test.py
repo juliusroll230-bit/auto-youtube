@@ -165,3 +165,25 @@ def test_due_runs_at_once_when_key_is_new():
     fresh["kanaele"]["suche"] = True
     assert not trends.due(fresh, key="KEY")
     assert trends.seconds("PT1M5S") == 65 and trends.seconds("") is None
+
+
+def test_ausreisser_against_own_channel():
+    """Kleiner Kanal mit einem Hit weit über seinem eigenen Schnitt kommt in „ausreisser“, der Riesenkanal ohne Hit nicht."""
+    pool = fake_pool(4)
+    ids = list(pool)
+    feeds = {
+        ids[0]: [vid(100 + i, f"Big channel video {i}", 2000000, 2 + i) for i in range(5)],    # groß, aber gleichmäßig
+        ids[1]: [vid(200, "Why Do Bridges Sing In The Wind?", 400000, 2)]
+                + [vid(201 + i, f"Small video {i}", 10000, 3 + i) for i in range(4)],           # Hit ca. 40× über Kanal
+        ids[2]: [vid(300 + i, f"Tiny {i}", 500, 2 + i) for i in range(2)],                       # zu wenige Videos
+        ids[3]: [vid(400, "Warum knackt Eis?", 90000, 2)] + [vid(401 + i, f"Normal {i}", 9000, 3 + i) for i in range(4)],
+    }
+    res, _ = trends.analyze(pool, feeds, now=NOW)
+    titles = [v["title"] for v in res["ausreisser"]]
+    assert titles[0] == "Why Do Bridges Sing In The Wind?", titles
+    assert "Warum knackt Eis?" in titles
+    assert not any(t.startswith(("Big channel", "Tiny")) for t in titles)
+    assert res["ausreisser"][0]["faktor_kanal"] >= 3
+    assert res["top_videos"][0]["title"].startswith("Big channel")   # die normale Liste bleibt nach Aufrufen
+    res["ausreisser"] = res["ausreisser"] * 3
+    assert any(h.startswith("Ausreißer der Woche") for h in trends.hints(res))
