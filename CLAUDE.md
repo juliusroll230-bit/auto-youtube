@@ -970,7 +970,7 @@ Julius 12.12.: „eine schöne Übersicht wie bei n8n, auch mit Mia, dass man si
 Zentrale > **Ablauf** (`#zentrale/ablauf`, Karten `#flowCard`, `#flowTrackCard`). `ablauf.py` baut aus den Dashboard-Daten (`/api/dashboard` → `ablauf`)
 je Kanal eine Bahn mit Stationen: Hauptkanal (Skripte → Rendern → Prüfung → Upload → Kanal → Lernen), Clipi, Wissen, Englisch, Mia (PC → Figur → Gehirn → Show → Twitch).
 Status je Station: ok (grün), work (blau, arbeitet), warn (orange), err (rot, hakt), off (grau). Oben „Hier hakt es“ mit Link zur Stelle, unten „Jedes Video auf seinem Weg“.
-Liest nur, was das Dashboard schon hat (keine Dateien, kein Netz). Neue Kanäle oder Stationen: eine `*_lane`-Funktion in `ablauf.py`, Symbol in `FLOW_ICON` (web/index.html). Test: `tests/ablauf_test.py`.
+Liest nur, was das Dashboard schon hat (keine Dateien, kein Netz). **Board (Julius 12.12.: „großes Board, Module ein- und ausstecken, verschieben, aber nichts verändern“):** Umschalter Board/Liste (`flowMode`, Handy-Standard Liste), Module ziehen, Kabel antippen = ausstecken, vom rechten Punkt zum Modul ziehen = einstecken. Nur Anzeige, gespeichert im Browser (`localStorage` `flowBoard`), ändert nichts an der App. „Zurücksetzen“ stellt den Standard her. Neue Kanäle oder Stationen: eine `*_lane`-Funktion in `ablauf.py`, Symbol in `FLOW_ICON` (web/index.html). Test: `tests/ablauf_test.py`.
 
 ## Oberfläche: wenige Knöpfe, jeder Teil erklärt sich in einem Satz (seit 26.11.2026, Julius' Wunsch)
 
