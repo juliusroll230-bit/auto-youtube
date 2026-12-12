@@ -172,6 +172,10 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
   In allen anderen Szenen hält die Hauptfigur den Gegenstand in der rechten Hand (gut mit `zeigt` oder `schlaegt`). Im Skript nichts nötig.
   Darum in Wahre-Geschichte-Skripten Figurensätze mit `"sagt"` schreiben, wo es passt. Test: `tests/repo_ideen_test.py`.
   Musik und Stimme aus der Liste: bisher nichts übernommen (eigene Musik in `audio.py`, Stimme Piper); Musik nur mit Lizenz je Titel.
+- **Gemessene Werte aus `mromidev/claude-animated-shorts` (MIT, seit 12.12.2026, Julius: Repo-Nachschlag „einbauen“):** Repo von Mr omi zum Vorbild-Stil.
+  Nur Zahlen übernommen, eigener Code, nur Rundkopf-Videos: blinzeln alle 0,9 bis 2,3 s, je ca. 4 Bilder (`BLINK_*`), kein Handkamera-Wackeln,
+  Aufprall-Stoß (Kamera springt jedes Bild zur anderen Seite, ca. 7 Bilder, `kick`) beim Sturz (`faellt`) und wenn der Gegenstand auf dem Stumpf landet,
+  Bild kippt beim Sturz um ca. 4,5 Grad (`ROLL`). Noch offen aus dem Repo: Tiefenunschärfe je Einstellung (nah stärker, weit scharf), Vordergrund-Dinge in ca. 1/3 der Shots.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
   keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
   nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).
