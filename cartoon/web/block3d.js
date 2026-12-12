@@ -59,6 +59,25 @@ const B3 = (() => {
     });
     t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); t.anisotropy = 8; return t;
   }
+  // Stoff wie gemalt (Wahre Geschichte, 12.12.2026, Julius: „die Figuren an den Stil anpassen“): Grundfarbe etwas gedämpft,
+  // darauf weiche Pinselstriche in helleren und dunkleren Tönen und ein paar Falten, damit Jacke und Hose zur gemalten Welt passen
+  const CLOTH = {};
+  function cloth(col, o = {}) {
+    const k = col + (o.fold ? 'f' : ''); if (CLOTH[k]) return CLOTH[k];
+    const hsl = new THREE.Color(col).getHSL({}), b = new THREE.Color(col).offsetHSL(0, -.16, hsl.l < .3 ? .07 : -.03), rr = R(col.length * 13 + 3);   // dunkle Hosen etwas heller, sonst wirken sie im Comic-Licht schwarz
+    const t = canvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#' + b.getHexString(); g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i++) { const x = rr() * w, y = rr() * h, r = 30 + rr() * 60, c = b.clone().offsetHSL(0, (rr() - .5) * .08, (rr() - .5) * .1);
+        const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},.5)`); q.addColorStop(1, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+      for (let i = 0; i < 420; i++) { const x = rr() * w, y = rr() * h, a = Math.PI / 2 + (rr() - .5) * .5, l = 6 + rr() * 16, c = b.clone().offsetHSL(0, -.03, (rr() - .5) * .11);
+        g.strokeStyle = '#' + c.getHexString(); g.globalAlpha = .55; g.lineWidth = 2 + rr() * 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+      g.globalAlpha = .28; g.strokeStyle = '#' + b.clone().offsetHSL(0, 0, -.2).getHexString(); g.lineWidth = 4;   // Falten
+      for (let i = 0; i < (o.fold ? 9 : 4); i++) { const x = rr() * w, y = rr() * h * .8; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (rr() - .5) * 30, y + 30, x + (rr() - .5) * 20, y + 50 + rr() * 30); g.stroke(); }
+      g.globalAlpha = 1;
+    });
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
+    return (CLOTH[k] = new THREE.MeshStandardMaterial({ color: '#ffffff', map: t, roughness: .95 }));
+  }
   function szProps(scene, ort, night) {
     const rr = R(ort.length * 31 + 5), keep = (x, z) => Math.abs(x) < 3.2 && z > -4 && z < 9;   // Platz für die Figuren lassen
     const rockM = ['#8d8a84', '#a39d92', '#7a746c', '#b3a58e'].map(c => mat(c, { flatShading: true, roughness: 1 }));
@@ -175,8 +194,13 @@ const B3 = (() => {
       const cw = new THREE.MeshToonMaterial({ color: '#ffffff', gradientMap: TOON_GRAD, emissive: '#c8dcff', emissiveIntensity: .55, fog: false }), cr = R(ort.length * 7 + 3);
       for (let k = 0; k < 11; k++) { const g = new THREE.Group(), a = -Math.PI / 2 + (k / 10 - .5) * 2.6 + (cr() - .5) * .2, r = 200 + cr() * 80, n = 3 + Math.floor(cr() * 3);
         // Haufenwolke aus Blöcken: breite Basis, darauf 1 bis 2 kleinere Blöcke (liest sich als Wolke, nicht als Brett)
+        if (ROUND) {   // gemalte Welt: weiche, runde Haufenwolken statt Blöcke (passt zu Bäumen und Steinen)
+          for (let j = 0; j < n + 2; j++) { const r0 = 6 + cr() * 5, b = new THREE.Mesh(new THREE.SphereGeometry(r0, 16, 12), cw); b.scale.y = .7; b.position.set((j - (n + 1) / 2) * 8, (j % 2) * 3 + cr() * 2, cr() * 3); g.add(b); }
+          const top = new THREE.Mesh(new THREE.SphereGeometry(9 + cr() * 3, 16, 12), cw); top.position.set((cr() - .5) * 8, 6, 1); g.add(top);
+        } else {
         for (let j = 0; j < n; j++) { const w = 16 + cr() * 14, b = new THREE.Mesh(new THREE.BoxGeometry(w, 7 + cr() * 3, 10), cw); b.position.set((j - (n - 1) / 2) * 13, 0, cr() * 3); g.add(b); }
         for (let j = 0; j < n - 1; j++) { const w = 12 + cr() * 8, b = new THREE.Mesh(new THREE.BoxGeometry(w, 6 + cr() * 4, 9), cw); b.position.set((j - (n - 2) / 2) * 13 + (cr() - .5) * 5, 6 + cr() * 2, 1); g.add(b); }
+        }
         g.position.set(Math.cos(a) * r, 16 + cr() * 16, Math.sin(a) * r); g.lookAt(0, g.position.y, 0); scene.add(g); }
     }
     // Licht: Sonne tief von hinten (Gegenlicht, lange Schatten), Himmel, Aufhelllicht von vorn
@@ -296,13 +320,19 @@ const B3 = (() => {
     const g = new THREE.Group();
     const shirt = o.shirt || '#d63a2f', pants = o.pants || '#2b3550', skin = o.skin || SKIN;
     const thin = ROUND && !o.glow && !o.matOpts, lw = thin ? .32 : .95;   // „Wahre Geschichte“: dünne Arme und Beine
-    const rod = (h, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.15, .13, h, 10), mat(col)); m.castShadow = m.receiveShadow = true; return m; };
+    const rod = (h, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.15, .13, h, 10), cloth(col)); m.castShadow = m.receiveShadow = true; return m; };
     const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = thin ? rod(h, col) : box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
     const legL = limb(thin ? -.3 : -.5, 2, 2, pants), legR = limb(thin ? .3 : .5, 2, 2, pants);
     let torso;
     if (thin) {   // schlanker Oberkörper wie eine Jacke (oben schmaler), Gürtel, Schuhe
-      torso = new THREE.Mesh(new THREE.CylinderGeometry(.5, .62, 2.05, 14), mat(shirt)); torso.scale.z = .72; torso.castShadow = torso.receiveShadow = true; at(torso, 0, 3, 0); g.add(torso);
-      const belt = new THREE.Mesh(new THREE.CylinderGeometry(.63, .63, .2, 14), mat('#4a3424')); belt.scale.z = .74; at(belt, 0, 2.12, 0); g.add(belt);
+      torso = new THREE.Mesh(new THREE.CylinderGeometry(.5, .62, 2.05, 18), cloth(shirt, { fold: true })); torso.scale.z = .72; torso.castShadow = torso.receiveShadow = true; at(torso, 0, 3, 0); g.add(torso);
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(.63, .63, .2, 18), mat('#4a3424')); belt.scale.z = .74; at(belt, 0, 2.12, 0); g.add(belt);
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(.2, .16, .06), mat('#c9a45a', { metalness: .4 })); at(buckle, 0, 2.12, .47); g.add(buckle);
+      // Kragen und Knopfleiste: helle Linie vorn, drei Knöpfe, Kragen in dunklerem Ton (liest sich als Jacke, nicht als Röhre)
+      const dk = '#' + new THREE.Color(shirt).offsetHSL(0, -.1, -.08).getHexString();
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(.4, .1, 8, 20), cloth(dk)); collar.rotation.x = Math.PI / 2; collar.scale.y = .78; at(collar, 0, 4.02, 0); g.add(collar);
+      const placket = new THREE.Mesh(new THREE.BoxGeometry(.07, 1.7, .02), mat(dk)); at(placket, 0, 3.05, .425); placket.rotation.x = -.06; g.add(placket);
+      [3.6, 3.1, 2.6].forEach(y => { const bt = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), mat('#efe6d2')); at(bt, .1, y, .43 + (3.6 - y) * .05); g.add(bt); });
       [legL, legR].forEach(l => { const shoe = new THREE.Mesh(new THREE.SphereGeometry(.24, 12, 8), mat('#2b2420')); shoe.scale.set(1, .55, 1.6); at(shoe, 0, -2, .12); shoe.castShadow = true; l.add(shoe); });
     } else { torso = box(2, 2, 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso); }
     const armL = limb(thin ? -.8 : -1.5, 3.9, 1.9, o.arms || shirt), armR = limb(thin ? .8 : 1.5, 3.9, 1.9, o.arms || shirt);
@@ -314,7 +344,7 @@ const B3 = (() => {
       const face = new THREE.Mesh(new THREE.SphereGeometry(.84, 24, 16, Math.PI / 2 - .62, 1.24, Math.PI / 2 - .62, 1.24),
         new THREE.MeshBasicMaterial({ map: faceTex('rgba(0,0,0,0)', o.mood || 'neutral'), transparent: true, depthWrite: false }));
       head.add(face);
-      if (o.hat === 'muetze') { const cap = new THREE.Mesh(new THREE.SphereGeometry(.86, 24, 12, 0, Math.PI * 2, 0, 1.05), mat(shirt)); head.add(cap); }
+      if (o.hat === 'muetze') { const cap = new THREE.Mesh(new THREE.SphereGeometry(.86, 24, 12, 0, Math.PI * 2, 0, 1.05), cloth(shirt)); head.add(cap); const rim = new THREE.Mesh(new THREE.TorusGeometry(.8, .07, 8, 28), cloth(shirt)); rim.rotation.x = Math.PI / 2; at(rim, 0, .42, 0); head.add(rim); }
       if (o.hat === 'helm') { const hm = new THREE.Mesh(new THREE.SphereGeometry(.9, 24, 12, 0, Math.PI * 2, 0, 1.2), mat('#6b6a4a')); at(hm, 0, .05, 0); head.add(hm); const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, .08, 24), mat('#5d5c40')); at(brim, 0, .38, 0); head.add(brim); }
       if (o.hat === 'zylinder') { const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .07, 24), mat('#3d2f24')); at(brim, 0, .6, 0); head.add(brim); const crown = new THREE.Mesh(new THREE.CylinderGeometry(.62, .7, .6, 20), mat('#3d2f24')); at(crown, 0, .92, 0); head.add(crown); }
       g.userData = { legL, legR, armL, armR, head, torso };

@@ -135,6 +135,10 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
   viele kleine Dinge im Bild (Steine, Grasbüschel, Blumen, alter Holzzaun, runde Bäume, `szProps`), schlanke Figuren mit Jacke, Gürtel und Schuhen,
   Hüte `helm` und `zylinder`, Baumstumpf statt Pixel-Sockel, Kamera gleitet seitlich. Nur die Art übernommen, alles selbst gebaut.
   Für Kriegs- und Arbeitsgeschichten passt `"figur": {"hut": "helm"}`. Noch offen: sprechende Münder, Gräben und Häuser als eigene Orte.
+  **Figuren und Bilder im selben Stil (12.12.2026, Julius: „die Figuren an den Stil anpassen, die Sticker und Bilder sollten auch alle den Stil haben“):**
+  Kleidung aus gemaltem Stoff (`cloth` in `block3d.js`: gedämpfte Farbe, Pinselstriche, Falten), Jacke mit Kragen, Knopfleiste, drei Knöpfen und Gürtelschnalle,
+  Mütze mit Krempe, runde Haufenwolken statt Block-Wolken. Alle Emoji im Video (Gegenstände, Sticker, 2D-Szenen) zeichnet `scenes.js` `paintedEmoji`
+  gemalt: weniger grelle Farben, Pinselstriche, Licht von oben links, dicke dunkle Kontur. Gilt nur für Rundkopf-Videos (`PLAN.kopf === 'rund'`), im Skript ist nichts nötig.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
   keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
   nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).
