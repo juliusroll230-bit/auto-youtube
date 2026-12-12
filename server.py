@@ -275,6 +275,8 @@ def render_short(spec):
                     mode = "eingeblendet"   # ein gesprochener Satz nach dem offenen Schluss würde den Loop zerstören
                 look["abo"] = mode
                 look["abo_text"] = line if mode != "ohne" else None
+    if spec.get("welt") == "block" and store.rundkopf_on(store.config()):
+        look["kopf"] = "rund"   # seit 12.12.2026 alle Blockwelt-Videos im Rundkopf-Look (gemalte Welt, Schauspiel)
     key = store.config().get("stock_key", "")
     if not key:
         look["hintergrund"] = "animation"
@@ -2775,6 +2777,8 @@ class Handler(BaseHTTPRequestHandler):
                 changes["firma_on"] = data["firma_on"]  # Firmen-Spiel an/aus (Daten und Code bleiben)
             if isinstance(data.get("lang_on"), bool):
                 changes["lang_on"] = data["lang_on"]  # lange Videos des Hauptkanals an/aus (seit 05.12. aus)
+            if isinstance(data.get("rundkopf_alle"), bool):
+                changes["rundkopf_alle"] = data["rundkopf_alle"]  # alle Blockwelt-Videos mit Rundköpfen (seit 12.12. an)
             if isinstance(data.get("horror_on"), bool):
                 changes["horror_on"] = data["horror_on"]  # Horror-Skripte senden oder liegen lassen (seit 03.12. aus)
             store.save_config(**changes)
