@@ -2433,6 +2433,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                   <option value="1">An</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="rundkopfAlle">Look der 3D-Videos (Hauptkanal und Englisch)</label>
+                <select id="rundkopfAlle">
+                  <option value="1">Rundköpfe in der gemalten Welt (seit 12.12.)</option>
+                  <option value="0">Alte Würfelköpfe</option>
+                </select>
+                <p class="muted" id="lookInfo">Rundköpfe heißt: gemalter Boden mit Gras, Bäumen und Tieren, Figuren mit Berufen und eigenem Aussehen, sie blinzeln, atmen und bewegen beim Sprechen den Mund nach den Lauten, Gegenstände stehen als gemalte Holzfiguren auf einem Baumstumpf (keine Sticker), warme Sonnenstrahlen, Stoß und Kippen beim Sturz. Die Stimme spricht mit Energie und hebt die Schlüsselwörter an.</p>
+              </div>
               <div class="row"><button class="btn primary" type="submit" id="planSave">Speichern</button><span class="msg" id="planMsg"></span></div>
             </form>
           </div>
@@ -6333,6 +6341,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     $("privacy").value = d.privacy || "public";
     if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
     if ($("horrorOn")) $("horrorOn").value = d.horror_on ? "1" : "0";
+    if ($("rundkopfAlle")) $("rundkopfAlle").value = d.rundkopf_alle === false ? "0" : "1";
     if ($("langOn")) $("langOn").value = d.lang_on ? "1" : "0";
   }
 
@@ -7159,7 +7168,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1", lang_on: $("langOn").value === "1" })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1", rundkopf_alle: $("rundkopfAlle").value === "1", lang_on: $("langOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {

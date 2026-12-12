@@ -321,8 +321,17 @@ STADT_SPEED = 0.8
 
 
 def head_style(spec):
-    """„rund“ = große weiße Rundköpfe mit dicker Kontur (Rezept „Wahre Geschichte“), sonst Würfelkopf."""
-    if spec.get("format") == "wahr" or (spec.get("figur") or {}).get("kopf") == "rund":
+    """„rund“ = große weiße Rundköpfe mit dicker Kontur in der gemalten Welt, sonst Würfelkopf.
+
+    Seit 12.12.2026 (Julius: „jedes unserer Videos, die wir posten, soll so aussehen“) bekommen alle Blockwelt-Shorts
+    den Rundkopf-Look, wenn die App ihn setzt (`"kopf": "rund"` aus dem Look, Schalter `rundkopf_alle`).
+    `"figur": {"kopf": "wuerfel"}` im Skript behält den alten Würfelkopf."""
+    fig = spec.get("figur") if isinstance(spec.get("figur"), dict) else {}
+    if fig.get("kopf") == "wuerfel":
+        return None
+    if spec.get("format") == "wahr" or fig.get("kopf") == "rund":
+        return "rund"
+    if spec.get("kopf") == "rund" and spec.get("welt") == "block":
         return "rund"
     return None
 

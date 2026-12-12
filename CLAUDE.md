@@ -176,6 +176,12 @@ Vor dem 14.12. sendet die App solche Skripte nicht (`learn.WAHR_START`, `store.p
   Nur Zahlen übernommen, eigener Code, nur Rundkopf-Videos: blinzeln alle 0,9 bis 2,3 s, je ca. 4 Bilder (`BLINK_*`), kein Handkamera-Wackeln,
   Aufprall-Stoß (Kamera springt jedes Bild zur anderen Seite, ca. 7 Bilder, `kick`) beim Sturz (`faellt`) und wenn der Gegenstand auf dem Stumpf landet,
   Bild kippt beim Sturz um ca. 4,5 Grad (`ROLL`). Noch offen aus dem Repo: Tiefenunschärfe je Einstellung (nah stärker, weit scharf), Vordergrund-Dinge in ca. 1/3 der Shots.
+- **Alle Blockwelt-Videos im Rundkopf-Look (seit 12.12.2026, Julius: „jedes unserer Videos, die wir posten, soll so aussehen“):** Die App setzt
+  vor dem Rendern `look["kopf"] = "rund"` für jedes Skript mit `"welt": "block"` (Hauptkanal `server.py`, Englisch `en.block_look`), solange
+  `rundkopf_alle` an ist (Standard, Schalter in Kanäle > Erweitert > „Look der 3D-Videos“, `store.rundkopf_on`). Damit gilt alles oben (gemalte Welt,
+  Schauspiel, Holzfiguren statt Sticker, Mundformen) auch für Stadt-Shorts und alle anderen 3D-Videos; in der Stadt bleibt der Boden ungemalt (`PAINT`).
+  Im Skript nichts nötig, `"figur": {"kopf": "wuerfel"}` behält den alten Würfelkopf. 2D-Strichmännchen und der Wissen-Kanal (flach) bleiben, wie sie sind.
+  Darum gelten die Figuren-Felder (`beruf`, `haare`, `tiere`, `sitzt` …) jetzt für alle Blockwelt-Skripte. Test: `tests/rundkopf_alle_test.py`.
 - **Themen:** wahre, belegte Geschichten aus Physik, Technik, Sport, Handel, Militär- und Alltagsgeschichte (nie Gewalt im Bild, kein Horror,
   keine echten lebenden Personen beim Namen), am besten eine, über die es noch keinen Short gibt (vorher per Web-Suche prüfen). Jedes Thema
   nur einmal (vorher `seed/` nach `"format": "wahr"` durchsuchen). Vorbild `seed/0468` (Golfball, 30 s).

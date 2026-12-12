@@ -82,6 +82,9 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # 03.12.: Horror pausiert (Julius: „bringt nichts, lieber Erklärvideos oder Fakten“). Skripte mit
                   # "niche": "Horror" bleiben in der Warteschlange liegen, auch schon gerenderte im Vorrat. Schalter in Kanäle > Erweitert.
                   "horror_on": False,
+                  # 12.12.: alle Blockwelt-Videos im Rundkopf-Look (gemalte Welt, Schauspiel, Holzfiguren statt Sticker).
+                  # Julius: „jedes unserer Videos, die wir posten, soll so aussehen“. Aus = alte Würfelköpfe. Kanäle > Erweitert.
+                  "rundkopf_alle": True,
                   # 05.12.: lange Videos des Hauptkanals pausiert (Auswertung: lange Videos und Götter-Ausschnitte 1 bis 310 Aufrufe).
                   # Aus = kein langes Video um 19 Uhr, kein Sonntags-Zusammenschnitt, keine ganze Geschichte samt Ausschnitten.
                   # Quiet Corner und der englische Kanal laufen weiter. Schalter in Kanäle > Erweitert.
@@ -318,6 +321,11 @@ def add_scripts(files):
         st["known"] = sorted(known)
         write("state.json", st)
     return added
+
+
+def rundkopf_on(cfg):
+    """True: Blockwelt-Videos bekommen Rundköpfe in der gemalten Welt (Standard seit 12.12.2026)."""
+    return cfg.get("rundkopf_alle", True) is not False
 
 
 def paused(spec, cfg=None):
@@ -1209,6 +1217,7 @@ def dashboard(extra=None, working=None, repo=True):
         "privacy": cfg["privacy"],
         "firma_on": bool(cfg.get("firma_on")),
         "horror_on": bool(cfg.get("horror_on")),
+        "rundkopf_alle": rundkopf_on(cfg),
         "lang_on": bool(cfg.get("lang_on")),
         "has_client": bool(cfg["client_id"] and cfg["client_secret"]),
         "has_stock": bool(cfg.get("stock_key")),

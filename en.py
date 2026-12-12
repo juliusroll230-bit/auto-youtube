@@ -169,7 +169,8 @@ def block_look(spec, fs, n):
     """Blockwelt-Shorts bekommen auf Englisch denselben Look wie auf dem Hauptkanal (seit 06.12.2026 Comic, Dopamin-Loop)."""
     if (spec or {}).get("welt") != "block":
         return {}
-    out = {"kino": learn.choose_kino(fs, n), "dopamin": learn.choose_dopamin(fs, n)}
+    out = {"kino": learn.choose_kino(fs, n), "dopamin": learn.choose_dopamin(fs, n),
+           "kopf": "rund" if store.rundkopf_on(store.config()) else None}   # gleicher Rundkopf-Look wie deutsch
     return {k: v for k, v in out.items() if v}
 
 
