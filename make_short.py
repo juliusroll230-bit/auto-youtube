@@ -17,15 +17,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 PAUSE = 0.18      # Sekunden Stille nach jedem Satz (kurz halten: Pausen kosten Zuschauer)
-SPEED = 0.88      # Sprechtempo der Stimme (kleiner = schneller)
+SPEED = 0.82      # Sprechtempo der Stimme (kleiner = schneller); seit 12.12.2026 ca. 7 % flotter (vorher 0.88)
 TAIL = 0.35       # Stille nach dem letzten Satz: kurz, damit das Video sofort wieder von vorn läuft (Schleife)
 # Ton: Brummen weg, Stimme gleichmäßiger (Kompressor), Lautheit auf YouTube-Standard (-14 LUFS).
 # Seit 25.11.2026 angenehmer (Julius): etwas mehr Wärme (170 Hz), weniger schrille Höhen (3,2 kHz), weichere S-Laute (De-Esser).
 # Seit 08.12.2026 (Julius mochte „Klang mit Wärme“ am besten): etwas mehr Tiefe (110 Hz), weniger scharfe Höhen (5,5 kHz).
-AUDIO_FILTER = ("highpass=f=75,equalizer=f=110:t=q:w=1:g=1.5,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.4:g=-3,"
+# Seit 12.12.2026 (Julius wählte „Energie und Betonung“): Präsenz bei 2,8 kHz statt Senke bei 3,2 kHz, etwas dichter komprimiert.
+AUDIO_FILTER = ("highpass=f=80,equalizer=f=110:t=q:w=1:g=1,equalizer=f=170:t=q:w=1:g=1.5,equalizer=f=2800:t=q:w=1.2:g=2,"
                 "equalizer=f=5500:t=q:w=1.2:g=-1.5,deesser=i=0.5:m=0.5:f=0.5,"
-                "lowpass=f=12000,acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.5,"
-                "loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000,apad")
+                "lowpass=f=12000,acompressor=threshold=0.08:ratio=3.5:attack=4:release=90:makeup=2,"
+                "loudnorm=I=-14:TP=-1.5:LRA=6,aresample=48000,apad")
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.environ.get("TTS_MODEL_DIR", os.path.join(HERE, "models", "vits-piper-de_DE-thorsten-high"))
 FONT_BOLD = os.path.join(HERE, "fonts", "InterDisplay-Black.otf")
@@ -86,7 +87,7 @@ def voice_model(voice):
     return _voice_models[voice]
 
 
-CLAUSE_PAUSE = 0.09   # Atempause an Komma, Doppelpunkt und Semikolon (Sekunden), seit 08.12.2026
+CLAUSE_PAUSE = 0.06   # Atempause an Komma, Doppelpunkt und Semikolon (Sekunden), seit 08.12.2026 (12.12. kürzer: 0,09 -> 0,06)
 
 
 def _resample(x, n):
@@ -216,6 +217,39 @@ def voice_color(samples, rate, voice, pitch=None):
     return samples.astype(np.float32)
 
 
+KEY_GAIN_DB = 2.5   # Schlüsselwörter (*Sternchen*) etwas lauter (seit 12.12.2026)
+ARC_START, ARC_PAYOFF = 0.96, 1.04   # Sprechbogen: erster Satz zügig, Auflösung etwas ruhiger
+
+
+def emphasize(x, text, rate, gain_db=KEY_GAIN_DB):
+    """Schlüsselwörter in *Sternchen* sanft lauter (Lage im Satz nach Buchstaben geschätzt, 40 ms Übergang)."""
+    words = text.split()
+    if not any("*" in w for w in words) or len(x) < 2:
+        return x
+    w = np.array([len(re.sub(r"\W", "", t)) + 1.5 for t in words], float)
+    edges = (np.concatenate([[0], np.cumsum(w)]) / w.sum() * len(x)).astype(int)
+    g = 10 ** (gain_db / 20)
+    fade = int(0.04 * rate)
+    env = np.ones(len(x), np.float32)
+    for i, t in enumerate(words):
+        if "*" in t:
+            a, b = max(0, edges[i] - fade // 2), min(len(x), edges[i + 1] + fade // 2)
+            seg = np.full(b - a, g, np.float32)
+            f = min(fade, (b - a) // 2)
+            if f:
+                seg[:f] = np.linspace(1, g, f)
+                seg[-f:] = np.linspace(g, 1, f)
+            env[a:b] = np.maximum(env[a:b], seg)
+    return (x * env).astype(np.float32)
+
+
+def arc_factor(i, n):
+    """Tempo-Faktor für Satz i von n: erster Satz zügig, vorletzter (Auflösung) etwas ruhiger."""
+    if n >= 3 and i == n - 2:
+        return ARC_PAYOFF
+    return ARC_START if i == 0 else 1.0
+
+
 def load_tts():
     return PiperVoice.load(f"{MODEL_DIR}/de_DE-thorsten-high.onnx")
 
@@ -256,15 +290,17 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
             spoken = None
     if spoken is None:
         spoken = []
-        for seg in segments:
+        for si, seg in enumerate(segments):
             # tiefer heißt beim Strecken auch länger, darum vorher entsprechend schneller sprechen
             text = seg["text"].replace("*", "")
             v = dialog_voice(seg.get("sagt"), voice)   # sagt eine Figur den Satz selbst, spricht sie mit eigener Stimme
             p, sl = (pitch, slower) if v == voice else VOICES[v][:2]
+            arc = arc_factor(si, len(segments) - (1 if cta else 0))
             if v in LIVELY:
-                samples = speak_lively(tts, seg["text"], v, length_scale=speed * sl * p)
+                samples = speak_lively(tts, seg["text"], v, length_scale=speed * sl * p * arc)
             else:
-                samples = speak_piper(tts, text, v, length_scale=speed * sl * p)
+                samples = speak_piper(tts, text, v, length_scale=speed * sl * p * arc)
+            samples = emphasize(samples, seg["text"], rate)
             spoken.append(voice_color(samples, rate, v) if v else samples)
 
     chunks, timings, t = [], [], 0.0

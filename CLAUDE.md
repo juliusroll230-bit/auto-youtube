@@ -1158,3 +1158,8 @@ Vorher lineare Zwischenwerte: bei 8 kHz ca. 3,5 dB leiser und Klirren nur ca. 10
 außer vor einem großgeschriebenen Wort („1600 Meter“). Kein fremder Code, keine neue Stimme, nur unsere Piper-Kette.
 Hörproben vorher/nachher: `/mnt/project-files/auto-youtube/stimmen-test/klang-12-12/`. Klingt es zu scharf, zuerst den 5,5-kHz-Wert in `AUDIO_FILTER` senken.
 Test: `tests/stimme_klang_test.py`.
+
+**Energie und Betonung seit 12.12.2026 (Julius: „energie und betonung finde ich gut“, Hörtest C, Ordner `stimmen-test/motiviert-12-12/`):**
+`SPEED` 0,82 (ca. 7 % flotter), `CLAUSE_PAUSE` 0,06, `AUDIO_FILTER` mit Präsenz bei 2,8 kHz statt Senke bei 3,2 kHz und dichterem Kompressor.
+`make_short.emphasize` hebt `*Schlüsselwörter*` um 2,5 dB an, `arc_factor` spricht den ersten Satz 4 % zügiger und den vorletzten (Auflösung) 4 % ruhiger.
+Nur Piper-Stimmen. Ideen aus Podcast-Mastering (master_me) und ausdrucksstarker TTS, eigener Code. Klingt es zu hektisch, zuerst `SPEED` zurück Richtung 0,88. Test: `tests/stimme_energie_test.py`.
