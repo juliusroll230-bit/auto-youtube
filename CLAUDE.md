@@ -1150,3 +1150,11 @@ Julius mochte von 5 Hörproben die heutige Stimme (1) und „Pausen und Wärme�
 `make_short.speak_piper` setzt an Komma, Doppelpunkt und Semikolon eine Atempause von 0,09 s (`CLAUSE_PAUSE`, Teile unter 3 Wörtern bleiben zusammen,
 Tempo unverändert) und `AUDIO_FILTER` hat etwas mehr Tiefe (110 Hz) und weniger scharfe Höhen (5,5 kHz). Test: `tests/piper_pausen_test.py`.
 Hörproben: `/mnt/project-files/auto-youtube/stimmen-test/`. Weitere Wünsche (zu hoch, zu hektisch, zu dumpf) dort nachstellen.
+
+**Klarer seit 12.12.2026 (Julius: „die Sachen einbauen, dass sich die Stimme besser anhört“, nach der Repo-Suche zur Stimme):**
+`make_short._resample` rechnet Tonhöhe, Abtastrate und das Hochrechnen auf 44,1 kHz bandbegrenzt um (Fourier, nur numpy).
+Vorher lineare Zwischenwerte: bei 8 kHz ca. 3,5 dB leiser und Klirren nur ca. 10 dB unter dem Ton, die Stimme klang dumpf.
+`make_short.spoken` lässt Piper Jahreszahlen 1100 bis 1999 richtig lesen („neunzehnhundertneunundneunzig“ statt „eintausend neunhundert …“),
+außer vor einem großgeschriebenen Wort („1600 Meter“). Kein fremder Code, keine neue Stimme, nur unsere Piper-Kette.
+Hörproben vorher/nachher: `/mnt/project-files/auto-youtube/stimmen-test/klang-12-12/`. Klingt es zu scharf, zuerst den 5,5-kHz-Wert in `AUDIO_FILTER` senken.
+Test: `tests/stimme_klang_test.py`.

@@ -89,9 +89,46 @@ def voice_model(voice):
 CLAUSE_PAUSE = 0.09   # Atempause an Komma, Doppelpunkt und Semikolon (Sekunden), seit 08.12.2026
 
 
+def _resample(x, n):
+    """Ton auf n Abtastwerte bringen, ohne Klangverlust (seit 12.12.2026).
+    Vorher lineare Interpolation: die dämpft die Höhen (bei 8 kHz ca. 4 dB) und macht feines Klirren,
+    die Stimme klang dadurch etwas dumpf. Jetzt bandbegrenzt über die Fourier-Transformation (nur numpy)."""
+    x = np.asarray(x, np.float32)
+    if n == len(x) or len(x) < 2:
+        return x
+    pad = min(len(x), 2048)               # Ränder spiegeln, sonst knackt es am Anfang und Ende
+    y = np.concatenate([x[pad:0:-1], x, x[-2:-pad - 2:-1]])
+    m = int(round(len(y) * n / len(x)))
+    spec = np.fft.rfft(y)
+    k = min(len(spec), m // 2 + 1)
+    out = np.zeros(m // 2 + 1, np.complex128)
+    out[:k] = spec[:k]
+    z = np.fft.irfft(out, m) * (m / len(y))
+    start = int(round(pad * n / len(x)))
+    return z[start:start + n].astype(np.float32)
+
+
+def _year(m):
+    n = int(m.group(1))
+    return firma_words(n // 100) + "hundert" + (firma_words(n % 100) if n % 100 else "")
+
+
+def firma_words(n):
+    import firma
+    return firma.words(n)
+
+
+def spoken(text):
+    """Text so, wie Piper ihn richtig vorliest (seit 12.12.2026).
+    Jahreszahlen 1100 bis 1999 in Ziffern las Piper als „eintausend neunhundert …“; jetzt „neunzehnhundert …“.
+    Steht nach der Zahl ein großgeschriebenes Wort („1600 Meter“), ist es eine Menge und bleibt wie es ist."""
+    return re.sub(r"(?<![\d.,])(1[1-9]\d\d)(?!\d)(?![.,]\d)(?!\s+[A-ZÄÖÜ])", _year, text)
+
+
 def speak_piper(tts, text, voice=None, length_scale=1.0):
     """Ein Satz mit Piper, an Kommas und Doppelpunkten mit kurzer Atempause (klingt weniger wie vorgelesen).
     Kurze Teile (unter 3 Wörter) bleiben am Nachbarn, damit es nicht zerhackt klingt. Das Tempo bleibt gleich."""
+    text = spoken(text)
     parts = []
     for piece in re.split(r"(?<=[,:;])\s+", text.strip()):
         if parts and (len(piece.split()) < 3 or len(parts[-1].split()) < 3):
@@ -126,7 +163,7 @@ def _speak_piper_one(tts, text, voice=None, length_scale=1.0):
         x = np.concatenate([c.audio_float_array for c in m.synthesize(text, syn_config=cfg)])
         src = m.config.sample_rate
         if src != rate:
-            x = np.interp(np.linspace(0, len(x) - 1, int(len(x) * rate / src)), np.arange(len(x)), x).astype(np.float32)
+            x = _resample(x, int(len(x) * rate / src))
         return x
     ns, nw = VOICE_NOISE.get(voice, (None, None))
     cfg = SynthesisConfig(length_scale=length_scale, noise_scale=ns, noise_w_scale=nw)
@@ -150,7 +187,7 @@ def _repitch(x, factor):
     """Tonhöhe um factor ändern (Strecken); die Dauer ändert sich mit und wird beim Sprechen eingerechnet."""
     if abs(factor - 1) < 1e-3:
         return x
-    return np.interp(np.linspace(0, len(x) - 1, int(len(x) / factor)), np.arange(len(x)), x).astype(np.float32)
+    return _resample(x, int(len(x) / factor))
 
 
 BASE = 0.94  # Grundtonhöhe der aufgeregten Stimme: tiefer als das Modell von selbst (gegen Quietschen)
@@ -169,8 +206,7 @@ def voice_color(samples, rate, voice, pitch=None):
     p, _, echo = VOICES.get(voice or "klar", VOICES["klar"])
     pitch = p if pitch is None else pitch
     if pitch != 1.0:
-        n = int(len(samples) / pitch)
-        samples = np.interp(np.linspace(0, len(samples) - 1, n), np.arange(len(samples)), samples).astype(np.float32)
+        samples = _resample(samples, int(len(samples) / pitch))
     if echo:
         out = np.copy(samples)
         for delay, gain in ((0.09, echo), (0.19, echo * 0.55), (0.31, echo * 0.3)):
@@ -268,9 +304,9 @@ HI_RATE = 44100
 
 
 def upsample(x, rate, to):
-    """Hochrechnen ohne scipy: lineare Zwischenwerte (die Stimme hat ohnehin nichts über rate/2, es entsteht kein neues Rauschen)."""
-    n = int(round(len(x) * to / rate))
-    return np.interp(np.arange(n) * (rate / to), np.arange(len(x)), x).astype(np.float32)
+    """Hochrechnen ohne scipy, bandbegrenzt (seit 12.12.2026; vorher lineare Zwischenwerte, die ein leises Spiegel-Zischeln
+    über rate/2 erzeugten)."""
+    return _resample(x, int(round(len(x) * to / rate)))
 
 
 FAST_SHOT = 1.3   # Tempo "schnell": so lange (s) bleibt eine Einstellung ungefähr stehen
