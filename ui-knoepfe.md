@@ -152,6 +152,7 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 | YouTube-Verbindung: Kanal trennen, Zuschauer-Daten trennen, Neu verbinden | B | ⋯ an der Verbindung |
 | Client-ID, Clientschlüssel, Anleitung | B | aufklappbar „Zugangsdaten ändern“ |
 | Sendezeiten (48 Stunden-Knöpfe), Sichtbarkeit | C | Kanäle > Erweitert > „Sendezeiten und Sichtbarkeit“ |
+| Look der 3D-Videos (Rundköpfe / Würfelköpfe, seit 12.12.2026) | C | Kanäle > Erweitert > „Sendezeiten und Sichtbarkeit“ |
 | Agenten-Einstellungen | C | Kanäle > Erweitert > „Agenten-Einstellungen“ |
 | Mehr Einstellungen (echte Videoclips, Stimme von ElevenLabs, Stimme von Fish Audio) | C | Kanäle > Erweitert |
 | „Jetzt ein Video posten“, „Alles aktualisieren“ | B | Kanäle > Erweitert > „Von Hand anstoßen“ |
