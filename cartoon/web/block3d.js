@@ -279,6 +279,20 @@ const B3 = (() => {
         ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(255,214,150,${.34 * f})`); g.addColorStop(.3, `rgba(255,150,80,${.12 * f})`); g.addColorStop(1, 'rgba(255,120,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
       }
     }
+    if (ROUND && world.sunDir && !world.indoor && !night) {   // warme Lichtstrahlen von der Sonne (Idee aus God-Rays-Repos, z. B. ck42bb/procedural-clouds-threejs, MIT; eigener Code)
+      sunScr.copy(world.camera.position).addScaledVector(world.sunDir, 500).project(world.camera);
+      const sx0 = sunScr.z < 1 ? clamp((sunScr.x + 1) / 2, -.25, 1.25) * RW : RW * .15, sy0 = -RH * .12, n = 6;
+      ctx.globalCompositeOperation = 'screen';
+      for (let j = 0; j < n; j++) {
+        const a = Math.PI / 2 + (sx0 < RW / 2 ? -1 : 1) * (.18 + j * .13) + Math.sin(lt * .35 + j * 1.9) * .025, w = .035 + (j % 3) * .018, len = RH * (.78 + (j % 2) * .16);
+        const g = ctx.createLinearGradient(sx0, sy0, sx0 + Math.cos(a) * len, sy0 + Math.sin(a) * len);
+        const al = (.2 + (j % 3) * .05) * (.85 + .15 * Math.sin(lt * .8 + j));
+        g.addColorStop(0, `rgba(255,236,190,${al})`); g.addColorStop(.55, `rgba(255,214,150,${al * .5})`); g.addColorStop(1, 'rgba(255,200,140,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(sx0, sy0);
+        ctx.lineTo(sx0 + Math.cos(a - w) * len, sy0 + Math.sin(a - w) * len); ctx.lineTo(sx0 + Math.cos(a + w) * len, sy0 + Math.sin(a + w) * len); ctx.closePath(); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
     if (DOTS && !world.indoor && !night) { ctx.globalAlpha = .16; ctx.drawImage(DOTS, 0, 0); ctx.globalAlpha = 1; }
     ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = NEON ? 'rgba(200,40,170,.2)' : COMIC ? 'rgba(255,190,120,.08)' : night ? 'rgba(70,110,200,.22)' : 'rgba(255,150,70,.11)'; ctx.fillRect(0, 0, RW, RH);
     ctx.globalCompositeOperation = 'source-over';
@@ -309,6 +323,7 @@ const B3 = (() => {
       if (mood === 'wut') { g.beginPath(); g.moveTo(30, 34); g.lineTo(54, 42); g.moveTo(98, 34); g.lineTo(74, 42); g.stroke(); }
       if (mood === 'traurig' || mood === 'angst') { g.beginPath(); g.moveTo(30, 40); g.lineTo(52, 34); g.moveTo(98, 40); g.lineTo(76, 34); g.stroke(); }
       g.beginPath();
+      if (typeof open === 'string') { if (open !== 'X') { mouthShape(g, open); return; } open = 0; }
       if (open > .05) { g.fillStyle = '#5a1a22'; g.ellipse(64, 90, 10 + open * 5, 3 + open * 13, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(64, 93 + open * 8, 6 + open * 3, 1.5 + open * 4, 0, 0, Math.PI * 2); g.fill(); return; }
       if (mood === 'freude' || mood === 'cool' || mood === 'neutral') { g.arc(64, 80, 22, .15 * Math.PI, .85 * Math.PI); g.stroke(); }
       else if (mood === 'traurig') { g.arc(64, 104, 18, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
@@ -317,14 +332,41 @@ const B3 = (() => {
       else { g.moveTo(48, 92); g.lineTo(80, 92); g.stroke(); }
     }
   }
+  // ---------- Mundformen beim Sprechen (seit 12.12.2026, Julius: „füge die Repos zu den Videos hinzu, die was bringen“) ----------
+  // Idee (kein Code) aus Rhubarb Lip Sync (Mundformen A bis F) und lipsync-engine (MIT): der Mund folgt den Lauten des Satzes.
+  // Wir haben keine Lautanalyse, darum kommen die Laute aus dem Text: jedes Wort hat seine Zeit (PLAN.words), die Buchstaben teilen sie.
+  //   M = Lippen zu (m, b, p) · F = Oberzähne auf der Unterlippe (f, w, v) · C = leicht offen (Konsonanten)
+  //   E = breit (e, i) · A = weit offen (a) · O = rund (o, u) · X = Ruhe zwischen den Wörtern
+  function mouthShape(g, s) {
+    const dark = '#5a1a22', ink = '#141018', teeth = '#f6f1e6', tongue = '#d9675f';
+    const ell = (x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
+    g.lineCap = 'round'; g.strokeStyle = ink;
+    if (s === 'M') { g.lineWidth = 8; g.beginPath(); g.moveTo(51, 91); g.lineTo(77, 91); g.stroke(); return; }
+    if (s === 'C') { ell(64, 91, 9, 5, dark); return; }
+    if (s === 'F') { ell(64, 92, 12, 5, dark); g.fillStyle = teeth; g.fillRect(55, 87, 18, 4); return; }
+    if (s === 'E') { ell(64, 91, 15, 6.5, dark); g.fillStyle = teeth; g.fillRect(52, 85.5, 24, 3.5); return; }
+    if (s === 'O') { ell(64, 92, 8.5, 10.5, dark); g.lineWidth = 3.5; g.beginPath(); g.ellipse(64, 92, 9.5, 11.5, 0, 0, Math.PI * 2); g.stroke(); return; }
+    ell(64, 93, 13, 15, dark); ell(64, 102, 8, 5, tongue); g.fillStyle = teeth; g.fillRect(55, 79, 18, 3.5);   // A
+  }
+  const VIS_OF = c => /[aä]/.test(c) ? 'A' : /[oöuüy]/.test(c) ? 'O' : /[ei]/.test(c) ? 'E' : /[mbp]/.test(c) ? 'M' : /[fwv]/.test(c) ? 'F' : 'C';
+  function visemeAt(t, line) {   // Mundform zur Zeit t (Sekunden im Video) für den Satz line
+    const w = PLAN.words.find(x => x.line === line && t >= x.s && t < x.e);
+    if (!w) return 'X';
+    const L = w.w.toLowerCase().replace(/ß/g, 's').replace(/sch|ch/g, 'c').replace(/[^a-zäöüy]/g, '');
+    if (!L) return 'X';
+    const len = Math.min(w.e - w.s, .09 * L.length + .12), q = (t - w.s) / len;   // die Wörter sind gleichmäßig verteilt, gesprochen wird zügig
+    if (q >= 1) return 'X';
+    return VIS_OF(L[Math.min(L.length - 1, Math.floor(q * L.length))]);
+  }
   function faceLive(mood) {   // eigenes Gesicht je Rundkopf-Figur, damit jede für sich blinzelt und spricht
     const c = document.createElement('canvas'); c.width = c.height = 128; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
     drawFace(c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', mood, null, 0, 0); return { c, t, mood, key: '00' };
   }
   function setFace(fig, blink, open) {
     const F = fig.userData.faceL; if (!F) return;
-    const key = (blink ? 1 : 0) + '' + Math.round(open * 4); if (key === F.key) return;
-    F.key = key; drawFace(F.c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', F.mood, null, blink, Math.round(open * 4) / 4); F.t.needsUpdate = true;
+    const m = typeof open === 'string' ? open : Math.round(open * 4) / 4;
+    const key = (blink ? 1 : 0) + '' + m; if (key === F.key) return;
+    F.key = key; drawFace(F.c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', F.mood, null, blink, m); F.t.needsUpdate = true;
   }
 
 
@@ -492,7 +534,7 @@ const B3 = (() => {
     if (t < .32) { const q = (t - .1) / .22; return -.12 + 1.4 * (1 - Math.pow(1 - q, 3)); }
     return 1 + .28 * Math.exp(-(t - .32) * 7) * Math.cos((t - .32) * 14);
   }
-  function acting(fig, act, lt, d, seed, idx, talks) {
+  function acting(fig, act, lt, d, seed, idx, talks, vis) {
     const u = fig.userData; if (!u.faceL) return;
     if (!['faellt', 'rennt', 'schlurft', 'versteckt'].includes(act)) {   // Pose mit Schwung einnehmen, wer später im Bild steht, reagiert etwas später
       const k = popK(lt - idx * .06);
@@ -501,7 +543,7 @@ const B3 = (() => {
     const b = Math.sin(lt * 2.3 + seed * 1.7);   // atmen: nie ganz still
     u.torso.scale.y = u.torsoSY * (1 + .022 * b); u.head.position.y = u.headY + .04 * b;
     const p = 2.7 + (seed % 5) * .37, ph = (lt + seed * 1.31 + .4) % p;
-    const open = talks && lt < d * .92 ? clamp(Math.sin(lt * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(lt * 4.3 + seed))) : 0;
+    const open = talks && vis ? vis : talks && lt < d * .92 ? clamp(Math.sin(lt * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(lt * 4.3 + seed))) : 0;
     setFace(fig, ph < .12, open);
   }
   // Staubwolken: unter den Füßen beim Rennen und beim Aufprall nach dem Fallen (nur draußen)
@@ -905,6 +947,7 @@ const B3 = (() => {
     // Figuren
     let runZ = 0;
     const tIdx = sc.rede ? (sc.rede.wer === 'zweite' && world.figs[1] ? 1 : 0) : -1;
+    const vis = sc.rede && PLAN.words ? visemeAt((sc.start || 0) + lt, sc.i) : null;   // Mundform nach den Lauten des Satzes
     world.figs.forEach((f, k) => {
       const o = f.obj;
       if (f.seat) {   // sitzt im Fahrzeug: fester Platz im Modell, Beine nach vorn (radelt: treten, rudert: Arme ziehen)
@@ -913,7 +956,7 @@ const B3 = (() => {
         o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0;
         if (pose === 'sitzt') { u.legL.rotation.x = u.legR.rotation.x = -1.45; if (k !== tIdx && !['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act)) u.armL.rotation.x = u.armR.rotation.x = -1.05; }
         if (pose === 'radelt') { const c = lt * 7; u.legL.rotation.x = -1 + Math.sin(c) * .45; u.legR.rotation.x = -1 - Math.sin(c) * .45; if (k !== tIdx) u.armL.rotation.x = u.armR.rotation.x = -1.15; o.rotation.x = 0; }
-        acting(o, 'sitzt', lt, d, f.seed + k, k, k === tIdx);
+        acting(o, 'sitzt', lt, d, f.seed + k, k, k === tIdx, vis);
         if (pose === 'rudert') { const c = Math.sin(lt * 3.2); u.legL.rotation.x = u.legR.rotation.x = -1.45; u.armL.rotation.x = u.armR.rotation.x = -1.2 + c * .55; u.torso.rotation.x = c * .12; }
         return;
       }
@@ -921,7 +964,7 @@ const B3 = (() => {
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
       // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
       const act = k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act;
-      const y = animate(o, act, lt, f.seed); o.position.y = y; acting(o, act, lt, d, f.seed + k, f.extra ? 2 : k, k === tIdx);
+      const y = animate(o, act, lt, f.seed); o.position.y = y; acting(o, act, lt, d, f.seed + k, f.extra ? 2 : k, k === tIdx, vis);
       o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });
@@ -1029,14 +1072,22 @@ const B3 = (() => {
     base(ctx);
     if (world.emojiMonster) emoji(ctx, world.emojiMonster, lerp(900, 700, ease(clamp(lt / d))), 820, 360, Math.sin(lt * 3) * .1, .95);
     if (sc.objekt && (sc.typ === 'objekt' || sc.typ === 'raetsel')) {
-      const k = popIn(lt, .05, .4), oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
+      let k = popIn(lt, .05, .4); const oa = world.objAt, sz = oa ? 330 : 380, ox = oa ? clamp(oa[0] * 1080 / RW, 300, 780) : 540, y = (oa ? clamp(oa[1] * 1920 / RH - sz * .5, 560, 1050) : 760) + Math.sin(lt * 2) * 14;
+      // Rundkopf-Videos: der Gegenstand fliegt im Bogen herein, dreht sich und federt beim Landen (Idee aus fahniazz/claude-shorts-skills, MIT; eigener Code)
+      let fx = ox, fy = y, rot = Math.sin(lt * 1.6) * .06, ks = 1;
+      if (ROUND) {
+        const T = .55, q = clamp(lt / T), e = 1 - Math.pow(1 - q, 3), side = sc.i % 2 ? 1 : -1;
+        fx = lerp(ox + side * 760, ox, e); fy = lerp(y - 420, y, e) - Math.sin(e * Math.PI) * 170; rot += (1 - e) * side * -1.7;
+        const t2 = lt - T; ks = q < 1 ? .8 + .2 * e : 1 + .14 * Math.exp(-t2 * 7) * Math.cos(t2 * 17);
+        k = clamp((lt - T + .08) / .25);   // Strahlenkranz und Schatten erst, wenn er gelandet ist
+      }
       if (oa) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(ox, y + sz * .5, sz * .36 * (1 - .06 * Math.sin(lt * 2)), 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }   // Schatten auf dem Sockel
       if (COMIC) {   // Comic: Strahlenkranz hinter dem Gegenstand statt weichem Leuchten (wie ein Aha-Bild im Heft)
         ctx.save(); ctx.translate(ox, y); ctx.rotate(lt * .25); ctx.globalAlpha = .5 * k; const n = 14, r = sz * 1.05;
         for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a, a + Math.PI / n); ctx.closePath(); ctx.fillStyle = world.dark ? 'rgba(255,90,60,.55)' : 'rgba(255,236,120,.75)'; ctx.fill(); }
         ctx.globalAlpha = k; ctx.lineWidth = 9; ctx.strokeStyle = '#15161c'; ctx.fillStyle = '#fff6c8'; ctx.beginPath(); ctx.arc(0, 0, sz * .42, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
       } else { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(ox, y, 40, ox, y, 420); g.addColorStop(0, world.dark ? 'rgba(255,60,40,.35)' : 'rgba(255,240,170,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 450, 1080, 900); ctx.restore(); }
-      emoji(ctx, sc.objekt, ox, y, sz * k, Math.sin(lt * 1.6) * .06);
+      emoji(ctx, sc.objekt, fx, fy, sz * (ROUND ? ks : k), rot);
       if (sc.typ === 'raetsel') text(ctx, '?', ox + 230, y - 250, 200 * popIn(lt, .4, .3), '#ffe14d', INK, 18);
     } else if (sc.objekt) emoji(ctx, sc.objekt, 820, 1040, 190 * clamp((lt - d * .4) / .3), 0, .95);
     weather(ctx, sc, lt);
