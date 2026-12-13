@@ -1,27 +1,61 @@
-# Shorts-Updater (neu, 13.12.2026): hält die Shorts-Zentrale automatisch aktuell.
-# Prüft beim Start und danach alle 30 Minuten, ob es eine neue Version gibt, und tauscht nur den
-# Container "shorts-zentrale" aus. Einstellungen und Daten bleiben.
-# DOCKER_API_VERSION 1.44 passt zu neuem Docker auf ZimaOS (alte Updater scheiterten dort still).
-name: shorts-updater-neu
+# Shorts-Updater v3 (13.12.2026): ohne Watchtower, ein kleines eigenes Skript.
+# Alle 10 Minuten: neues Programm holen, und wenn es neuer ist, die Shorts-Zentrale mit
+# denselben Einstellungen (Ports, Ordner, Passwort) neu starten. Daten bleiben.
+# Das Protokoll steht in den Logs dieser App (jede Runde eine Zeile).
+name: shorts-updater-3
 services:
-  shorts-updater-neu:
-    image: nickfedor/watchtower:latest
-    container_name: shorts-updater-neu
+  shorts-updater-3:
+    image: docker:cli
+    container_name: shorts-updater-3
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Europe/Berlin
-      DOCKER_API_VERSION: "1.44"
-      WATCHTOWER_POLL_INTERVAL: "1800"
-      WATCHTOWER_CLEANUP: "true"
-      WATCHTOWER_INCLUDE_RESTARTING: "true"
-      WATCHTOWER_DEBUG: "true"
-    command: shorts-zentrale
+      NAME: shorts-zentrale
+      IMAGE: ghcr.io/juliusroll230-bit/auto-youtube:latest
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache jq >/dev/null 2>&1
+        while true; do
+          echo "$$(date '+%d.%m. %H:%M') pruefe..."
+          if docker pull -q "$$IMAGE" >/dev/null 2>&1; then
+            new=$$(docker image inspect "$$IMAGE" --format '{{.Id}}')
+            cur=$$(docker inspect "$$NAME" --format '{{.Image}}' 2>/dev/null)
+            if [ -z "$$cur" ]; then echo "Container $$NAME nicht gefunden"
+            elif [ "$$new" != "$$cur" ]; then
+              echo "Neue Version, starte $$NAME neu"
+              docker inspect "$$NAME" > /tmp/c.json
+              set -- --name "$$NAME" --restart unless-stopped
+              jq -r '.[0].Config.Env[]' /tmp/c.json > /tmp/env.txt
+              while IFS= read -r v; do
+                case "$$v" in PATH=*|HOME=*|HOSTNAME=*) ;; *) set -- "$$@" -e "$$v";; esac
+              done < /tmp/env.txt
+              jq -r '.[0].HostConfig.Binds[]?' /tmp/c.json > /tmp/binds.txt
+              while IFS= read -r b; do set -- "$$@" -v "$$b"; done < /tmp/binds.txt
+              jq -r '.[0].HostConfig.PortBindings|to_entries[]|"\(.value[0].HostPort):\(.key|split("/")[0])"' /tmp/c.json > /tmp/ports.txt
+              while IFS= read -r p; do set -- "$$@" -p "$$p"; done < /tmp/ports.txt
+              docker stop "$$NAME" >/dev/null
+              docker rename "$$NAME" "$${NAME}-alt" >/dev/null
+              if docker run -d "$$@" "$$IMAGE" >/dev/null; then
+                docker rm "$${NAME}-alt" >/dev/null
+                docker image prune -f >/dev/null
+                echo "Fertig, neue Version laeuft"
+              else
+                echo "FEHLER, alte Version wird zurueckgeholt"
+                docker rm -f "$$NAME" >/dev/null 2>&1
+                docker rename "$${NAME}-alt" "$$NAME"
+                docker start "$$NAME" >/dev/null
+              fi
+            else echo "schon aktuell"; fi
+          else echo "Holen fehlgeschlagen"; fi
+          sleep 600
+        done
 x-casaos:
   architectures:
     - amd64
-  main: shorts-updater-neu
+  main: shorts-updater-3
   title:
-    en_us: Shorts-Updater Neu
+    en_us: Shorts-Updater 3
   icon: https://raw.githubusercontent.com/juliusroll230-bit/auto-youtube/main/web/icon.png
