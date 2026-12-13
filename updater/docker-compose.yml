@@ -1,7 +1,7 @@
 # Shorts-Updater v3 (13.12.2026): ohne Watchtower, ein kleines eigenes Skript.
 # Alle 10 Minuten: neues Programm holen, und wenn es neuer ist, die Shorts-Zentrale mit
 # denselben Einstellungen (Ports, Ordner, Passwort) neu starten. Daten bleiben.
-# (Das Skript steckt als Base64 drin, weil ZimaOS sonst $-Zeichen im Text selbst ersetzt.)
+# (Das Skript steckt als Base64 drin, weil ZimaOS sonst Variablen im Text selbst ersetzt.)
 # Das Protokoll steht in den Logs dieser App (jede Runde eine Zeile).
 name: shorts-updater-3
 services:
