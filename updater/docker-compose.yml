@@ -1,6 +1,7 @@
 # Shorts-Updater v3 (13.12.2026): ohne Watchtower, ein kleines eigenes Skript.
 # Alle 10 Minuten: neues Programm holen, und wenn es neuer ist, die Shorts-Zentrale mit
 # denselben Einstellungen (Ports, Ordner, Passwort) neu starten. Daten bleiben.
+# (Das Skript steckt als Base64 drin, weil ZimaOS sonst $-Zeichen im Text selbst ersetzt.)
 # Das Protokoll steht in den Logs dieser App (jede Runde eine Zeile).
 name: shorts-updater-3
 services:
@@ -14,44 +15,7 @@ services:
       TZ: Europe/Berlin
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - |
-        NAME=shorts-zentrale
-        IMAGE=ghcr.io/juliusroll230-bit/auto-youtube:latest
-        apk add --no-cache jq >/dev/null 2>&1
-        while true; do
-          echo "$$(date '+%d.%m. %H:%M') pruefe..."
-          if docker pull ghcr.io/juliusroll230-bit/auto-youtube:latest 2>&1 | tail -3; then
-            new=$$(docker image inspect "$$IMAGE" --format '{{.Id}}')
-            cur=$$(docker inspect "$$NAME" --format '{{.Image}}' 2>/dev/null)
-            if [ -z "$$cur" ]; then echo "Container $$NAME nicht gefunden"
-            elif [ "$$new" != "$$cur" ]; then
-              echo "Neue Version, starte $$NAME neu"
-              docker inspect "$$NAME" > /tmp/c.json
-              set -- --name "$$NAME" --restart unless-stopped
-              jq -r '.[0].Config.Env[]' /tmp/c.json > /tmp/env.txt
-              while IFS= read -r v; do
-                case "$$v" in PATH=*|HOME=*|HOSTNAME=*) ;; *) set -- "$$@" -e "$$v";; esac
-              done < /tmp/env.txt
-              jq -r '.[0].HostConfig.Binds[]?' /tmp/c.json > /tmp/binds.txt
-              while IFS= read -r b; do set -- "$$@" -v "$$b"; done < /tmp/binds.txt
-              jq -r '.[0].HostConfig.PortBindings|to_entries[]|"\(.value[0].HostPort):\(.key|split("/")[0])"' /tmp/c.json > /tmp/ports.txt
-              while IFS= read -r p; do set -- "$$@" -p "$$p"; done < /tmp/ports.txt
-              docker stop "$$NAME" >/dev/null
-              docker rename "$$NAME" "$${NAME}-alt" >/dev/null
-              if docker run -d "$$@" "$$IMAGE" >/dev/null; then
-                docker rm "$${NAME}-alt" >/dev/null
-                docker image prune -f >/dev/null
-                echo "Fertig, neue Version laeuft"
-              else
-                echo "FEHLER, alte Version wird zurueckgeholt"
-                docker rm -f "$$NAME" >/dev/null 2>&1
-                docker rename "$${NAME}-alt" "$$NAME"
-                docker start "$$NAME" >/dev/null
-              fi
-            else echo "schon aktuell"; fi
-          else echo "Holen fehlgeschlagen"; fi
-          sleep 600
-        done
+      - echo TkFNRT1zaG9ydHMtemVudHJhbGUKSU1BR0U9Z2hjci5pby9qdWxpdXNyb2xsMjMwLWJpdC9hdXRvLXlvdXR1YmU6bGF0ZXN0CmFwayBhZGQgLS1uby1jYWNoZSBqcSA+L2Rldi9udWxsIDI+JjEKd2hpbGUgdHJ1ZTsgZG8KICBlY2hvICIkKGRhdGUgJyslZC4lbS4gJUg6JU0nKSBwcnVlZmUuLi4iCiAgaWYgZG9ja2VyIHB1bGwgIiRJTUFHRSIgMj4mMSB8IHRhaWwgLTM7IHRoZW4KICAgIG5ldz0kKGRvY2tlciBpbWFnZSBpbnNwZWN0ICIkSU1BR0UiIC0tZm9ybWF0ICd7ey5JZH19JykKICAgIGN1cj0kKGRvY2tlciBpbnNwZWN0ICIkTkFNRSIgLS1mb3JtYXQgJ3t7LkltYWdlfX0nIDI+L2Rldi9udWxsKQogICAgaWYgWyAteiAiJGN1ciIgXTsgdGhlbiBlY2hvICJDb250YWluZXIgJE5BTUUgbmljaHQgZ2VmdW5kZW4iCiAgICBlbGlmIFsgIiRuZXciICE9ICIkY3VyIiBdOyB0aGVuCiAgICAgIGVjaG8gIk5ldWUgVmVyc2lvbiwgc3RhcnRlICROQU1FIG5ldSIKICAgICAgZG9ja2VyIGluc3BlY3QgIiROQU1FIiA+IC90bXAvYy5qc29uCiAgICAgIHNldCAtLSAtLW5hbWUgIiROQU1FIiAtLXJlc3RhcnQgdW5sZXNzLXN0b3BwZWQKICAgICAganEgLXIgJy5bMF0uQ29uZmlnLkVudltdJyAvdG1wL2MuanNvbiA+IC90bXAvZW52LnR4dAogICAgICB3aGlsZSBJRlM9IHJlYWQgLXIgdjsgZG8KICAgICAgICBjYXNlICIkdiIgaW4gUEFUSD0qfEhPTUU9KnxIT1NUTkFNRT0qKSA7OyAqKSBzZXQgLS0gIiRAIiAtZSAiJHYiOzsgZXNhYwogICAgICBkb25lIDwgL3RtcC9lbnYudHh0CiAgICAgIGpxIC1yICcuWzBdLkhvc3RDb25maWcuQmluZHNbXT8nIC90bXAvYy5qc29uID4gL3RtcC9iaW5kcy50eHQKICAgICAgd2hpbGUgSUZTPSByZWFkIC1yIGI7IGRvIHNldCAtLSAiJEAiIC12ICIkYiI7IGRvbmUgPCAvdG1wL2JpbmRzLnR4dAogICAgICBqcSAtciAnLlswXS5Ib3N0Q29uZmlnLlBvcnRCaW5kaW5nc3x0b19lbnRyaWVzW118IlwoLnZhbHVlWzBdLkhvc3RQb3J0KTpcKC5rZXl8c3BsaXQoIi8iKVswXSkiJyAvdG1wL2MuanNvbiA+IC90bXAvcG9ydHMudHh0CiAgICAgIHdoaWxlIElGUz0gcmVhZCAtciBwOyBkbyBzZXQgLS0gIiRAIiAtcCAiJHAiOyBkb25lIDwgL3RtcC9wb3J0cy50eHQKICAgICAgZG9ja2VyIHN0b3AgIiROQU1FIiA+L2Rldi9udWxsCiAgICAgIGRvY2tlciByZW5hbWUgIiROQU1FIiAiJHtOQU1FfS1hbHQiID4vZGV2L251bGwKICAgICAgaWYgZG9ja2VyIHJ1biAtZCAiJEAiICIkSU1BR0UiID4vZGV2L251bGw7IHRoZW4KICAgICAgICBkb2NrZXIgcm0gIiR7TkFNRX0tYWx0IiA+L2Rldi9udWxsCiAgICAgICAgZG9ja2VyIGltYWdlIHBydW5lIC1mID4vZGV2L251bGwKICAgICAgICBlY2hvICJGZXJ0aWcsIG5ldWUgVmVyc2lvbiBsYWV1ZnQiCiAgICAgIGVsc2UKICAgICAgICBlY2hvICJGRUhMRVIsIGFsdGUgVmVyc2lvbiB3aXJkIHp1cnVlY2tnZWhvbHQiCiAgICAgICAgZG9ja2VyIHJtIC1mICIkTkFNRSIgPi9kZXYvbnVsbCAyPiYxCiAgICAgICAgZG9ja2VyIHJlbmFtZSAiJHtOQU1FfS1hbHQiICIkTkFNRSIKICAgICAgICBkb2NrZXIgc3RhcnQgIiROQU1FIiA+L2Rldi9udWxsCiAgICAgIGZpCiAgICBlbHNlIGVjaG8gInNjaG9uIGFrdHVlbGwiOyBmaQogIGVsc2UgZWNobyAiSG9sZW4gZmVobGdlc2NobGFnZW4iOyBmaQogIHNsZWVwIDYwMApkb25lCg== | base64 -d | sh
 x-casaos:
   architectures:
     - amd64
