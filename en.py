@@ -87,16 +87,14 @@ def next_script(d=None):
     used = {u.get("name") for u in d["uploads"]} | set(d.get("failed") or [])
     if d.get("ready"):
         used.add(d["ready"].get("name"))
-    todo = [(n, s) for n, s in scripts() if n not in used]
-    if True:   # seit 13.12.2026 immer: Tiny Town Tales sendet „In this town“-Shorts zuerst (Julius)
-        todo.sort(key=lambda x: not learn.is_stadt(x[1]))
+    todo = [(n, s) for n, s in scripts() if n not in used and learn.is_stadt(s)]   # seit 13.12.2026 nur „In this town“ (Julius)
     return todo[0] if todo else None
 
 
 def waiting(d=None):
     d = d or load()
     used = {u.get("name") for u in d["uploads"]} | set(d.get("failed") or [])
-    return [n for n, _ in scripts() if n not in used]
+    return [n for n, s in scripts() if n not in used and learn.is_stadt(s)]
 
 
 # --- Sendeplan ---------------------------------------------------------------------------------

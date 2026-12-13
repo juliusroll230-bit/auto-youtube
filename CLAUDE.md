@@ -25,7 +25,7 @@ Julius 13.12.: Der englische Kanal soll den „In this town“-Look bekommen, da
 - `en_brand.py` zeichnet Banner (2560x1440), Profilbild, Wasserzeichen und Kanaltext selbst (Pillow, bunte Stadt, Rundkopf-Figur in blauer Jacke). `server.en_apply_branding` setzt Banner, Wasserzeichen,
   Beschreibung und Stichwörter einmal von selbst, sobald der EN-Kanal verbunden ist (`en_worker`, Marker `branded` in `en.json`); Knopf/Endpunkt `POST /api/en/branding` (optional `name`) baut neu.
   **Name und Profilbild nur von Hand in YouTube Studio** (Profilbild aus `en-brand/en-profil.png` bzw. `/mnt/project-files/auto-youtube/en-kanal/`).
-- `en.next_script` nimmt **immer** zuerst `"format": "stadt"` (nicht mehr nur in der Stadt-Woche). Block-Look mit Rundkopf kommt von `en.block_look`.
+- `en.next_script` und `en.waiting` nehmen **nur noch** `"format": "stadt"` (Julius 13.12.: „nur In this town“); andere Skripte in `seed-en/` bleiben liegen. Block-Look mit Rundkopf kommt von `en.block_look`.
 - **Tägliche Aufgabe:** für den EN-Kanal bevorzugt „In this town“-Skripte nach `seed-en/` (Vorlage: noch nicht benutzte deutsche Stadt-Skripte in `seed/`, `"quelle"` setzen, neu auf Englisch schreiben). Höchstens 2 am Tag, solange weniger als 6 ungesendete da sind.
 - Test: `tests/en_brand_test.py`.
 
