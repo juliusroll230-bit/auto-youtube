@@ -12,15 +12,15 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Europe/Berlin
-      NAME: shorts-zentrale
-      IMAGE: ghcr.io/juliusroll230-bit/auto-youtube:latest
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
+        NAME=shorts-zentrale
+        IMAGE=ghcr.io/juliusroll230-bit/auto-youtube:latest
         apk add --no-cache jq >/dev/null 2>&1
         while true; do
           echo "$$(date '+%d.%m. %H:%M') pruefe..."
-          if docker pull -q "$$IMAGE" >/dev/null 2>&1; then
+          if docker pull ghcr.io/juliusroll230-bit/auto-youtube:latest 2>&1 | tail -3; then
             new=$$(docker image inspect "$$IMAGE" --format '{{.Id}}')
             cur=$$(docker inspect "$$NAME" --format '{{.Image}}' 2>/dev/null)
             if [ -z "$$cur" ]; then echo "Container $$NAME nicht gefunden"
