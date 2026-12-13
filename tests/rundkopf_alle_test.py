@@ -45,3 +45,11 @@ assert 'look["kopf"] = "rund"' in src and 'changes["rundkopf_alle"]' in src
 html = open(os.path.join(ROOT, "web", "index.html"), encoding="utf-8").read()
 assert 'id="rundkopfAlle"' in html and 'rundkopf_alle: $("rundkopfAlle").value === "1"' in html
 print("ok: rundkopf_alle")
+
+# Vorrat: alt gerenderte Würfelkopf-Shorts werden weggeworfen
+import store as _s  # noqa: E402
+assert _s._old_look({"spec": {"welt": "block"}, "look": {}}) is True
+assert _s._old_look({"spec": {"welt": "block"}, "look": {"kopf": "rund"}}) is False
+assert _s._old_look({"spec": {"welt": "block", "figur": {"kopf": "wuerfel"}}, "look": {}}) is False
+assert _s._old_look({"spec": {"welt": "2d"}, "look": {}}) is False
+print("vorrat ok")
