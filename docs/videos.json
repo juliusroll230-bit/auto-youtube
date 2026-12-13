@@ -6,11 +6,83 @@
  },
  "videos": [
   {
+   "id": "z1x4GTMrOYQ",
+   "title": "Fernster Quasar: Was siehst du dort? 🔭",
+   "text": "Aktuell: Das Weltraumteleskop Euclid hat den bisher fernsten bekannten Quasar entdeckt. Was passiert, wenn du fast bis zum Urknall zurückschaust?",
+   "niche": "Wissen",
+   "views": 171,
+   "published": "2026-12-13T19:35:45+00:00",
+   "thumb": "thumbs/z1x4GTMrOYQ.jpg"
+  },
+  {
+   "id": "T3lbVzOxsB8",
+   "title": "Warum zittern deine Hände bei Aufregung? 🤲",
+   "text": "Warum die Hände zittern, wenn du aufgeregt bist: Was Adrenalin im Körper macht und warum das normal ist.",
+   "niche": "Wissen",
+   "views": 415,
+   "published": "2026-12-13T18:36:12+00:00",
+   "thumb": "thumbs/T3lbVzOxsB8.jpg"
+  },
+  {
+   "id": "kgTCUtQ4vmU",
+   "title": "Warum riechst du dich selbst nicht? 👃",
+   "text": "Warum du den eigenen Geruch kaum bemerkst: Wie sich die Nase an Dauerreize gewöhnt und warum Neues sofort auffällt.",
+   "niche": "Wissen",
+   "views": 461,
+   "published": "2026-12-13T17:35:59+00:00",
+   "thumb": "thumbs/kgTCUtQ4vmU.jpg"
+  },
+  {
+   "id": "mCl8zyFt7xU",
+   "title": "Was passiert, wenn du stundenlang sitzt? 🪑",
+   "text": "Was passiert, wenn du stundenlang ohne Pause stillsitzt? Was mit Blut, Rücken und Beinen geschieht und warum kurze Wege helfen.",
+   "niche": "Wissen",
+   "views": 830,
+   "published": "2026-12-13T16:35:52+00:00",
+   "thumb": "thumbs/mCl8zyFt7xU.jpg"
+  },
+  {
+   "id": "ihvdKZaQlFY",
+   "title": "Merkur: Was passiert, wenn du dort stehst? 🪐",
+   "text": "Aktuell: Die Sonde BepiColombo hat am 22. November 2026 den Merkur erreicht. Was passiert, wenn du dort in der Sonne stehst?",
+   "niche": "Wissen",
+   "views": 31,
+   "published": "2026-12-13T15:35:42+00:00",
+   "thumb": "thumbs/ihvdKZaQlFY.jpg"
+  },
+  {
+   "id": "xadTpvoX2G8",
+   "title": "Was passiert, wenn du nur durch den Mund atmest? 😮",
+   "text": "Was passiert, wenn du nur noch durch den Mund atmest? Was deine Nase für die Luft tut und warum der Mund das schlechter kann.",
+   "niche": "Wissen",
+   "views": 933,
+   "published": "2026-12-13T13:36:01+00:00",
+   "thumb": "thumbs/xadTpvoX2G8.jpg"
+  },
+  {
+   "id": "HnBiDnYtq70",
+   "title": "Warum schmeckt Saft nach Zähneputzen eklig? 🍊",
+   "text": "Warum Orangensaft nach dem Zähneputzen so komisch schmeckt: Was Zahnpasta mit den Geschmackszellen auf deiner Zunge macht.",
+   "niche": "Wissen",
+   "views": 857,
+   "published": "2026-12-13T11:35:59+00:00",
+   "thumb": "thumbs/HnBiDnYtq70.jpg"
+  },
+  {
+   "id": "KrgnXzcARSM",
+   "title": "Warum knackt es in deinen Fingern? 🤞",
+   "text": "Warum Fingergelenke knacken und was dabei im Gelenk passiert. Macht Knacken wirklich kaputt?",
+   "niche": "Wissen",
+   "views": 1001,
+   "published": "2026-12-13T09:35:46+00:00",
+   "thumb": "thumbs/KrgnXzcARSM.jpg"
+  },
+  {
    "id": "XhpEhxt2f5o",
    "title": "Warum juckt eine Wunde beim Heilen? 🩹",
    "text": "Warum eine heilende Wunde juckt: Was dein Körper dort tut und warum Kratzen keine gute Idee ist.",
    "niche": "Wissen",
-   "views": 867,
+   "views": 858,
    "published": "2026-12-12T16:36:05+00:00",
    "thumb": "thumbs/XhpEhxt2f5o.jpg"
   },
@@ -19,7 +91,7 @@
    "title": "Was passiert ohne Sonnenlicht? ☀️",
    "text": "Was passiert, wenn du monatelang kein Sonnenlicht siehst? Vitamin D, Schlafrhythmus und Stimmung.",
    "niche": "Wissen",
-   "views": 883,
+   "views": 880,
    "published": "2026-12-12T15:35:53+00:00",
    "thumb": "thumbs/7a4pAA3ajvw.jpg"
   },
@@ -28,7 +100,7 @@
    "title": "Was passiert, wenn du nie Salz isst? 🧂",
    "text": "Was passiert, wenn du lange kein Salz isst? Warum der Körper Natrium braucht und wie ein Mangel sich anfühlt.",
    "niche": "Wissen",
-   "views": 686,
+   "views": 820,
    "published": "2026-12-12T13:35:47+00:00",
    "thumb": "thumbs/6aVTIwJpegQ.jpg"
   },
@@ -37,7 +109,7 @@
    "title": "Was passiert, wenn du nie schwitzt? 🥵",
    "text": "Was passiert, wenn dein Körper nicht mehr schwitzen kann? Wie Schweiß kühlt und warum Überhitzung gefährlich wird.",
    "niche": "Wissen",
-   "views": 918,
+   "views": 919,
    "published": "2026-12-12T11:36:07+00:00",
    "thumb": "thumbs/knOhHY9JJzI.jpg"
   },
@@ -46,7 +118,7 @@
    "title": "Was passiert, wenn du keine Tränen hast? 😢",
    "text": "Was passiert, wenn dein Körper keine Tränen mehr macht? Wozu der dünne Film auf dem Auge gut ist und was ohne ihn geschieht.",
    "niche": "Wissen",
-   "views": 849,
+   "views": 853,
    "published": "2026-12-12T09:35:44+00:00",
    "thumb": "thumbs/Lfo5V7EC0wE.jpg"
   },
@@ -55,7 +127,7 @@
    "title": "Warum macht Essen müde? 😴",
    "text": "Warum du nach dem Mittagessen schläfrig wirst: Verdauung, Insulin und das Mittagstief der inneren Uhr.",
    "niche": "Wissen",
-   "views": 706,
+   "views": 736,
    "published": "2026-12-11T16:35:59+00:00",
    "thumb": "thumbs/1P2OwNZU0-Y.jpg"
   },
@@ -64,81 +136,9 @@
    "title": "Warum bekommst du Muskelkater? 💪",
    "text": "Nicht Milchsäure, sondern winzige Risse in den Muskelfasern: Warum Muskelkater erst später kommt und was er mit Kraft zu tun hat.",
    "niche": "Wissen",
-   "views": 896,
+   "views": 1005,
    "published": "2026-12-11T15:35:53+00:00",
    "thumb": "thumbs/gCZdyMOPVm8.jpg"
-  },
-  {
-   "id": "r8K4fMA3cdE",
-   "title": "Warum sind Zugräder schief? 🚆",
-   "text": "Technik in der Blockwelt erklärt: Jedes Zugrad ist ein kleiner Kegel. Warum fällt der Zug dann nicht aus den Schienen? Szene nachgespielt, die Fakten sind echt.",
-   "niche": "Wissen",
-   "views": 879,
-   "published": "2026-12-11T14:35:35+00:00",
-   "thumb": "thumbs/r8K4fMA3cdE.jpg"
-  },
-  {
-   "id": "B8MyN0nWucY",
-   "title": "Warum filmte die erste Webcam eine Kaffeekanne? ☕",
-   "text": "Erklärt in der Blockwelt: 1991 beobachtete die erste Webcam der Welt eine Kaffeekanne in einem Labor der Universität Cambridge. Wie daraus ein Internet-Star wurde.",
-   "niche": "Geschichte",
-   "views": 491,
-   "published": "2026-12-11T13:36:07+00:00",
-   "thumb": "thumbs/B8MyN0nWucY.jpg"
-  },
-  {
-   "id": "CKhVgANuqss",
-   "title": "Warum wirst du rot, wenn es peinlich ist? 😳",
-   "text": "Erklärt in der Blockwelt: Warum dein Gesicht rot wird, wenn dir etwas peinlich ist, und was Darwin darüber schrieb.",
-   "niche": "Wissen",
-   "views": 965,
-   "published": "2026-12-11T10:35:48+00:00",
-   "thumb": "thumbs/CKhVgANuqss.jpg"
-  },
-  {
-   "id": "rGcINv5Uw00",
-   "title": "Warum kippt ein Kran nicht um? 🏗️",
-   "text": "Technik in der Blockwelt erklärt: Vorne hängt die Last, hinten scheinbar nichts. Warum fällt ein Turmkran trotzdem nicht um? Szene nachgespielt, die Fakten sind echt.",
-   "niche": "Wissen",
-   "views": 681,
-   "published": "2026-12-10T16:35:39+00:00",
-   "thumb": "thumbs/rGcINv5Uw00.jpg"
-  },
-  {
-   "id": "BoR046n7Q00",
-   "title": "Was passiert, wenn du keine Tränen hast? 😢",
-   "text": "Erklärt in der Blockwelt: Wozu der dünne Tränenfilm auf deinen Augen da ist und was ohne ihn passiert.",
-   "niche": "Wissen",
-   "views": 979,
-   "published": "2026-12-10T15:35:50+00:00",
-   "thumb": "thumbs/BoR046n7Q00.jpg"
-  },
-  {
-   "id": "WFx6v1huPDQ",
-   "title": "Warum sind Flugzeugfenster rund? ✈️",
-   "text": "Technik in der Blockwelt erklärt: Warum haben Passagierflugzeuge runde Fenster? Die Antwort steckt im ersten Düsenjet für Passagiere, der Comet. Szene nachgespielt, die Fakten sind echt.",
-   "niche": "Wissen",
-   "views": 1085,
-   "published": "2026-12-10T14:35:59+00:00",
-   "thumb": "thumbs/WFx6v1huPDQ.jpg"
-  },
-  {
-   "id": "-K-VFlJ7Fus",
-   "title": "Warum fliegt die Jupiter-Sonde erst zur Erde? 🚀",
-   "text": "Aktuell in der Blockwelt: Am 3. Dezember 2026 flog die NASA-Sonde Europa Clipper an der Erde vorbei und nutzte unsere Schwerkraft als Schwung für die Reise zum Jupitermond Europa (Quellen: NASA Science und NASA JPL).",
-   "niche": "Wissen",
-   "views": 487,
-   "published": "2026-12-10T13:35:52+00:00",
-   "thumb": "thumbs/-K-VFlJ7Fus.jpg"
-  },
-  {
-   "id": "BJ11uKwv8DA",
-   "title": "Die Cheops-Pyramide war einst weiß 🏜️",
-   "text": "Erklärt in der Blockwelt: Die Cheops-Pyramide war früher mit glattem, weißem Kalkstein verkleidet. Was ist davon übrig?",
-   "niche": "Geschichte",
-   "views": 399,
-   "published": "2026-12-10T10:36:06+00:00",
-   "thumb": "thumbs/BJ11uKwv8DA.jpg"
   }
  ]
 }
