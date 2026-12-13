@@ -1,24 +1,24 @@
 {
- "videos": 117,
- "median": 828,
+ "videos": 118,
+ "median": 836,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
-   "videos": 13,
+   "videos": 14,
    "median": 899,
-   "faktor": 1.09
+   "faktor": 1.08
   },
   {
    "value": "Warum …?",
    "videos": 34,
    "median": 885,
-   "faktor": 1.07
+   "faktor": 1.06
   },
   {
    "value": "Ich-Geschichte",
    "videos": 7,
    "median": 854,
-   "faktor": 1.03
+   "faktor": 1.02
   },
   {
    "value": "Regel/Countdown",
@@ -30,7 +30,7 @@
    "value": "Frage",
    "videos": 12,
    "median": 628,
-   "faktor": 0.76
+   "faktor": 0.75
   },
   {
    "value": "Aussage/Fakt",
@@ -50,37 +50,37 @@
    "value": "Weltall",
    "videos": 3,
    "median": 920,
-   "faktor": 1.11
+   "faktor": 1.1
   },
   {
    "value": "Körper & Sinne",
-   "videos": 34,
+   "videos": 35,
    "median": 890,
-   "faktor": 1.07
+   "faktor": 1.06
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 14,
    "median": 854,
-   "faktor": 1.03
+   "faktor": 1.02
   },
   {
    "value": "Natur & Erde",
    "videos": 8,
    "median": 828,
-   "faktor": 1.0
+   "faktor": 0.99
   },
   {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
-   "faktor": 0.87
+   "faktor": 0.86
   },
   {
    "value": "Sonstiges",
    "videos": 28,
    "median": 681,
-   "faktor": 0.82
+   "faktor": 0.81
   },
   {
    "value": "Technik & Alltag",
@@ -98,15 +98,15 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 65,
+   "videos": 66,
    "median": 868,
-   "faktor": 1.05
+   "faktor": 1.04
   },
   {
    "value": "ohne",
    "videos": 41,
    "median": 828,
-   "faktor": 1.0
+   "faktor": 0.99
   }
  ],
  "hook_art": [
@@ -114,51 +114,51 @@
    "value": "Zahl/Rekord",
    "videos": 9,
    "median": 899,
-   "faktor": 1.09
+   "faktor": 1.08
   },
   {
    "value": "Frage an dich",
-   "videos": 41,
+   "videos": 42,
    "median": 885,
-   "faktor": 1.07
+   "faktor": 1.06
   },
   {
    "value": "Ich-Moment",
    "videos": 4,
    "median": 854,
-   "faktor": 1.03
+   "faktor": 1.02
   },
   {
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
-   "faktor": 1.01
+   "faktor": 1.0
   },
   {
    "value": "Regel/Countdown",
    "videos": 33,
    "median": 718,
-   "faktor": 0.87
+   "faktor": 0.86
+  },
+  {
+   "value": "Aussage",
+   "videos": 7,
+   "median": 491,
+   "faktor": 0.59
   },
   {
    "value": "Neugier-Lücke",
    "videos": 3,
    "median": 434,
    "faktor": 0.52
-  },
-  {
-   "value": "Aussage",
-   "videos": 7,
-   "median": 425,
-   "faktor": 0.51
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 91,
+   "videos": 92,
    "median": 862,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -191,7 +191,7 @@
   },
   {
    "title": "Warum sind Flugzeugfenster rund? ✈️",
-   "views": 1080,
+   "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json",
    "welt": "Blockwelt"
@@ -236,7 +236,7 @@
   {
    "slug": "technik-block-flugzeugfenster-rund",
    "title": "Warum sind Flugzeugfenster rund? ✈️",
-   "views": 1080,
+   "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json"
   },
@@ -283,6 +283,6 @@
    "skript": "seed/0402-erklaert-block-heisshunger-suesses.json"
   }
  ],
- "updated_at": "2026-12-12T21:03:13+00:00",
+ "updated_at": "2026-12-13T05:58:55+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T14:52+00:00",
+ "updated": "2026-12-13T05:58+00:00",
  "channels": [
   {
    "id": "UCvz84_Q0BbvZThy75mbd-Dg",
@@ -14,10 +14,10 @@
    "url": "https://www.youtube.com/@zackdfilms",
    "ok": true,
    "best_new": {
-    "id": "QqebjGHRw7U",
-    "title": "How Street Gum Became Sneaker Soles 😮",
-    "views": 5817238,
-    "per_day": 5502056
+    "id": "9AXOjHwur_w",
+    "title": "The Chipotle Bowl Ordering Hack 😏",
+    "views": 3327322,
+    "per_day": 10677492
    },
    "new_per_week": 15
   },
@@ -36,8 +36,8 @@
    "best_new": {
     "id": "qjLfuPHP0tQ",
     "title": "Can you stuck your tongue on a frozen pole? 😱",
-    "views": 535453,
-    "per_day": 275365
+    "views": 580842,
+    "per_day": 225671
    },
    "new_per_week": 2
   },
@@ -56,8 +56,8 @@
    "best_new": {
     "id": "L9S0HUjTaMw",
     "title": "How You Invented the Bunk Bed 😯",
-    "views": 2574009,
-    "per_day": 142795
+    "views": 2576364,
+    "per_day": 138105
    },
    "new_per_week": 5
   },
@@ -76,8 +76,8 @@
    "best_new": {
     "id": "sYfeKD3DMjk",
     "title": "How Would You Survive If Earth Stopped Spinning?",
-    "views": 52230,
-    "per_day": 54810
+    "views": 81649,
+    "per_day": 51603
    },
    "new_per_week": 7
   },
@@ -96,8 +96,8 @@
    "best_new": {
     "id": "yMwWSX_cvrc",
     "title": "Most Guarded Places on Earth You Can’t Visit",
-    "views": 2452365,
-    "per_day": 25827
+    "views": 2452579,
+    "per_day": 25659
    },
    "new_per_week": 1
   },
@@ -116,10 +116,10 @@
    "best_new": {
     "id": "Q2j-j6sgbAo",
     "title": "Timmy's Christmas List II🎅",
-    "views": 1608343,
-    "per_day": 901241
+    "views": 1892905,
+    "per_day": 784165
    },
-   "new_per_week": 2
+   "new_per_week": 3
   },
   {
    "id": "UCB4H9VsgYNwHuXrcL6F_v5g",
@@ -136,8 +136,8 @@
    "best_new": {
     "id": "hnXZSXSZuD4",
     "title": "Bless You 🤧",
-    "views": 234245,
-    "per_day": 106327
+    "views": 271426,
+    "per_day": 95829
    },
    "new_per_week": 10
   },
@@ -154,10 +154,10 @@
    "url": "https://www.youtube.com/@HorrorShortsParty",
    "ok": true,
    "best_new": {
-    "id": "Hk9DesAnUCU",
-    "title": "3 SNOWMAN True Horror Stories ANIMATED",
-    "views": 95212,
-    "per_day": 36264
+    "id": "PC4YAgt074c",
+    "title": "3 BLACK FRIDAY True Horror Stories ANIMATED",
+    "views": 528112,
+    "per_day": 34387
    },
    "new_per_week": 1
   },
@@ -176,8 +176,8 @@
    "best_new": {
     "id": "6zLCZ_Ic1hI",
     "title": "The Internet's Deepest Rabbit Hole",
-    "views": 11434525,
-    "per_day": 86765
+    "views": 11448514,
+    "per_day": 86459
    },
    "new_per_week": 0
   },
@@ -196,8 +196,8 @@
    "best_new": {
     "id": "0GLmRQswZes",
     "title": "Riesiges außerirdisches Flugobjekt über den USA entdeckt – und es ist nicht „Oumuamua“",
-    "views": 3993,
-    "per_day": 12725
+    "views": 4816,
+    "per_day": 5106
    },
    "new_per_week": 15
   },
@@ -216,8 +216,8 @@
    "best_new": {
     "id": "rOPAk0hD82o",
     "title": "Das dunkle Geheimnis von McDonald's",
-    "views": 1064383,
-    "per_day": 575971
+    "views": 1223574,
+    "per_day": 493914
    },
    "new_per_week": 2
   },
@@ -236,8 +236,8 @@
    "best_new": {
     "id": "VAk-uyM8c0U",
     "title": "Das wahnsinnigste Bauprojekt der Geschichte",
-    "views": 640097,
-    "per_day": 161933
+    "views": 670419,
+    "per_day": 146310
    },
    "new_per_week": 1
   },
@@ -256,8 +256,8 @@
    "best_new": {
     "id": "B06MwGSDppY",
     "title": "Kollagen-Produkte exposed",
-    "views": 137713,
-    "per_day": 26256
+    "views": 141654,
+    "per_day": 24114
    },
    "new_per_week": 2
   },
@@ -276,18 +276,40 @@
    "best_new": {
     "id": "4tipU2WnzSg",
     "title": "Worüber weißt du mehr?",
-    "views": 190784,
-    "per_day": 203804
+    "views": 235533,
+    "per_day": 150458
    },
-   "new_per_week": 7
+   "new_per_week": 8
   }
  ],
  "trend": [
   {
+   "id": "9AXOjHwur_w",
+   "title": "The Chipotle Bowl Ordering Hack 😏",
+   "views": 3327322,
+   "per_day": 10677492,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "xgrfQMgRBw0",
+   "title": "Why Moms Are So Good At Finding Things 🤔",
+   "views": 2204623,
+   "per_day": 4607743,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
    "id": "QqebjGHRw7U",
    "title": "How Street Gum Became Sneaker Soles 😮",
-   "views": 5817238,
-   "per_day": 5502056,
+   "views": 6814155,
+   "per_day": 4040152,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -297,8 +319,8 @@
   {
    "id": "-z_6TmXdPaE",
    "title": "How Spies Hid Secrets In Chess Pieces 🧐",
-   "views": 2585456,
-   "per_day": 3789089,
+   "views": 3688334,
+   "per_day": 2811945,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -308,8 +330,30 @@
   {
    "id": "BoHBOOExqds",
    "title": "How A Man In The Middle Attack Works 😨",
-   "views": 5754499,
-   "per_day": 3420363,
+   "views": 6463948,
+   "per_day": 2796131,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "wTlLXn8WybI",
+   "title": "What If You Filled Up With Emotions? 😨",
+   "views": 1758876,
+   "per_day": 2561859,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "cvh_XNdd28s",
+   "title": "The Dinner Surprise 😓 (fiction)",
+   "views": 1329716,
+   "per_day": 2204161,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -319,8 +363,8 @@
   {
    "id": "k7IQC4fvBsw",
    "title": "Teenage Sisters Forced To Form A Band 😒",
-   "views": 2937029,
-   "per_day": 3016263,
+   "views": 3434681,
+   "per_day": 2142584,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -330,19 +374,8 @@
   {
    "id": "1WCrN4aBesg",
    "title": "How Having Four Arms Would Work 🤔",
-   "views": 2272851,
-   "per_day": 2676881,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "Gi4El225vKE",
-   "title": "The Man Who Swallowed Molten Lead 😨",
-   "views": 1597770,
-   "per_day": 2087061,
+   "views": 2741587,
+   "per_day": 1854440,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -352,8 +385,8 @@
   {
    "id": "qxI7d3qYTBw",
    "title": "Fish Gets A Fake Eye After Being Bullied 😥",
-   "views": 4040776,
-   "per_day": 2047218,
+   "views": 4326658,
+   "per_day": 1662109,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -361,10 +394,10 @@
    "short": true
   },
   {
-   "id": "qmDCsiQ7lns",
-   "title": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
-   "views": 5356845,
-   "per_day": 1997232,
+   "id": "Gi4El225vKE",
+   "title": "The Man Who Swallowed Molten Lead 😨",
+   "views": 2111675,
+   "per_day": 1513871,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -372,43 +405,10 @@
    "short": true
   },
   {
-   "id": "a2tpRF1IKq8",
-   "title": "The Plate With No Fish 😮 (parable)",
-   "views": 4560807,
-   "per_day": 1533549,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "cR9b05Eykug",
-   "title": "What Makes Tornadoes So Dangerous 😱",
-   "views": 2612341,
-   "per_day": 1412815,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "NSeZeWVJ2c8",
-   "title": "How This Tomb Can Stop Grave Robbers 😵",
-   "views": 2454770,
-   "per_day": 1193236,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "s5kZV-KTJp8",
-   "title": "She Catches Flags With Her Prosthetic Leg 😮",
-   "views": 2097662,
-   "per_day": 1188162,
+   "id": "eNvwXCSCi3k",
+   "title": "Vets Repaired An Eagle's Burned Feathers 😥",
+   "views": 481822,
+   "per_day": 1219803,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -418,17 +418,17 @@
  ],
  "muster": {
   "n": 40,
-  "words": 5.3,
-  "question": 15,
-  "you": 22,
-  "emoji": 70,
-  "starts_q": 40
+  "words": 5.2,
+  "question": 12,
+  "you": 20,
+  "emoji": 72,
+  "starts_q": 35
  },
  "unsere": {
   "n": 15,
-  "words": 6.1,
+  "words": 5.7,
   "question": 93,
-  "you": 47,
+  "you": 40,
   "emoji": 100,
   "starts_q": 93
  },
