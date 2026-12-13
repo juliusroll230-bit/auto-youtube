@@ -1,24 +1,27 @@
-# Shorts-Updater: hält die Shorts-Zentrale automatisch aktuell.
-# Prüft beim Start und dann jede Nacht um 4 Uhr, ob es eine neue Version gibt,
-# und tauscht nur den Container "shorts-zentrale" aus. Einstellungen und Daten bleiben.
-name: shorts-updater
+# Shorts-Updater (neu, 13.12.2026): hält die Shorts-Zentrale automatisch aktuell.
+# Prüft beim Start und danach alle 30 Minuten, ob es eine neue Version gibt, und tauscht nur den
+# Container "shorts-zentrale" aus. Einstellungen und Daten bleiben.
+# DOCKER_API_VERSION 1.44 passt zu neuem Docker auf ZimaOS (alte Updater scheiterten dort still).
+name: shorts-updater-neu
 services:
-  shorts-updater:
+  shorts-updater-neu:
     image: nickfedor/watchtower:latest
-    container_name: shorts-updater
+    container_name: shorts-updater-neu
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       TZ: Europe/Berlin
-      WATCHTOWER_SCHEDULE: "0 0 4 * * *"
-      WATCHTOWER_UPDATE_ON_START: "true"
+      DOCKER_API_VERSION: "1.44"
+      WATCHTOWER_POLL_INTERVAL: "1800"
       WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_INCLUDE_RESTARTING: "true"
+      WATCHTOWER_DEBUG: "true"
     command: shorts-zentrale
 x-casaos:
   architectures:
     - amd64
-  main: shorts-updater
+  main: shorts-updater-neu
   title:
-    en_us: Shorts-Updater
+    en_us: Shorts-Updater Neu
   icon: https://raw.githubusercontent.com/juliusroll230-bit/auto-youtube/main/web/icon.png
