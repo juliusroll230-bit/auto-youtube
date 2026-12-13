@@ -166,14 +166,15 @@ def posted(d=None):
 
 
 def choose_look(spec, d=None):
-    """Soundeffekte, Musik, Übergang und Dranbleiben: gelernt nur aus EN-Uploads (erst testen, dann Thompson)."""
+    """Soundeffekte, Musik, Übergang, Dranbleiben, Schnitt-Rhythmus und Thumbnail: gelernt nur aus EN-Uploads (erst testen, dann Thompson)."""
     d = d or load()
     items = posted(d)
     fs = learn.feature_scores(items, store.now())
     n = len(d["uploads"]) + (1 if d.get("ready") else 0)
     return {"stimme": VOICE, "effekte": learn.choose(learn.EFFECTS, fs.get("effekte", {}), n),
             "musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
-            "halten": learn.choose_hold(fs, n), "aufbau": "normal", "tempo": "normal", "abo": "ohne",
+            "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, store.now().date()),
+            "thumbnail": learn.choose_thumb(fs, n), "aufbau": "normal", "tempo": "normal", "abo": "ohne",
             "hintergrund": "animation", **block_look(spec, fs, n)}
 
 
@@ -186,7 +187,7 @@ def block_look(spec, fs, n):
     return {k: v for k, v in out.items() if v}
 
 
-LEARN_SHOWN = ("typ", "effekte", "musik", "uebergang", "halten", "welt")
+LEARN_SHOWN = ("typ", "effekte", "musik", "uebergang", "halten", "rhythmus", "thumbnail", "kino", "dopamin", "welt")
 
 
 def learn_rows(d=None):
@@ -241,6 +242,10 @@ def record(name, spec, video_id, slot, look, duration, thumb=None, now=None):
     now = now or store.now()
     with store.LOCK:
         d = load()
+        look = dict(look or {})
+        look.pop("thumbnail", None)   # nur zählen, was YouTube wirklich angenommen hat
+        if thumb in ("A", "B"):
+            look["thumbnail"] = learn.THUMBS["AB".index(thumb)]
         d["uploads"].append({"name": name, "slug": spec["slug"], "quelle": spec.get("quelle"), "video_id": video_id,
                              "title": spec["title"], "posted_at": now.isoformat(timespec="seconds"), "slot": slot,
                              "look": look, "duration": duration, "thumb": thumb, "channel": "en"})
