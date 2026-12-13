@@ -1,0 +1,252 @@
+{
+  "slug": "en-mailboxes",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#e85d75"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, all the mailboxes talk 📬",
+  "description": "In this town, every mailbox can talk. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "mailbox",
+    "letter",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Which mailbox would you want to talk to?",
+  "thumb_text": [
+    "MAILBOXES | all talk",
+    "Mine stays quiet"
+  ],
+  "segments": [
+    {
+      "text": "In this town, every mailbox can talk.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "📬",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "They complain about too many ads.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📬",
+        "text": "Zu viel Werbung!"
+      }
+    },
+    {
+      "text": "The baker's mailbox sings *songs*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🎵"
+      }
+    },
+    {
+      "text": "Only our mailbox never says a word.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "neutral",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "neutral",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Me? I chat with it anyway, every day.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "📮"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "The neighbors laugh. My mailbox stays *silent*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "denken",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Until a letter doesn't arrive.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "✉️",
+        "text": "Verschwunden"
+      }
+    },
+    {
+      "text": "My grandpa writes me. Every week. For months.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Today is his birthday. And no letter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🎂",
+        "text": "Kein Brief"
+      }
+    },
+    {
+      "text": "Every mailbox helps search.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "📬"
+      }
+    },
+    {
+      "text": "The letter is gone! Keep looking!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "One hour. Nothing. We look everywhere.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔎",
+        "text": "1 Std"
+      }
+    },
+    {
+      "text": "That's when I realized: my mailbox is silent because it's *waiting*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I open it. Way in the back, an envelope is stuck.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "✉️",
+        "text": "Gefunden!"
+      }
+    },
+    {
+      "text": "All the mailboxes cheer together.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🎉"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Grandpa reads me his letter over the phone.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Now my mailbox shouts: Mail for you!",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📬",
+        "text": "Post für dich!"
+      }
+    },
+    {
+      "text": "In this town, everyone listens to silence now.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quelle": "0459-witz-block-stadt-briefkasten"
+}

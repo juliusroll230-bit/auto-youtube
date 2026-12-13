@@ -1,0 +1,243 @@
+{
+  "slug": "en-rooster",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#f0a35e"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, nobody owns a clock. Just a rooster 🐓",
+  "description": "In this town, there are no clocks. You ask the rooster. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "rooster",
+    "clock",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Would you trust a rooster over a clock?",
+  "thumb_text": [
+    "ROOSTER | no clocks",
+    "The rooster lost his voice"
+  ],
+  "segments": [
+    {
+      "text": "In this town, there are no clocks. You ask the rooster.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐓",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "One crow means noon. Three means going home.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐓",
+        "text": "Kikeriki"
+      }
+    },
+    {
+      "text": "Anyone who's late just *missed* the rooster.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "denken",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Me? I hate clocks. I love the rooster.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🐓"
+      }
+    },
+    {
+      "text": "His name is Carl and he eats breakfast with me. Corn.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Carl is never early and never late.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🕰️",
+        "text": "Pünktlich"
+      }
+    },
+    {
+      "text": "Until the school show. I go on stage at twelve.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🎭",
+        "text": "12 Uhr"
+      }
+    },
+    {
+      "text": "But Carl lost his *voice* yesterday.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "objekt": "🐓"
+      }
+    },
+    {
+      "text": "All he can do is a tiny squeak.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🔇",
+        "text": "Piep"
+      }
+    },
+    {
+      "text": "What time is it? Nobody knows.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "angst",
+        "aktion": "haende"
+      }
+    },
+    {
+      "text": "Maybe it's already too late!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Ten minutes left. Or five. Or none.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "⏱️",
+        "text": "???"
+      }
+    },
+    {
+      "text": "That's when I realized: Carl isn't the point. The *sun* is.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I look up. The sun is right on top.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "☀️",
+        "text": "Mittag"
+      }
+    },
+    {
+      "text": "It's exactly twelve. I run.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "I'm on stage. Right at twelve.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Now the school has a sundial on the wall.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "☀️",
+        "text": "Sonnenuhr"
+      }
+    },
+    {
+      "text": "In this town, we look up now.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quelle": "0462-witz-block-stadt-hahn"
+}

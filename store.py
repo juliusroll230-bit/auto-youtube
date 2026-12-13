@@ -92,7 +92,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
-                  "en_token": "", "en_expired": False, "en_on": True, "en_hours": [21, 1],
+                  "en_token": "", "en_expired": False, "en_name": "Tiny Town Tales", "en_on": True, "en_hours": [21, 1],
                   # Adresse der Zentrale für Links in Nachrichten (merkt sich der Server beim Öffnen der Website)
                   "base_url": ""}
 FILE_RE = re.compile(r"\d{4}-[a-z0-9-]+\.json")

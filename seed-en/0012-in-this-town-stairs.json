@@ -1,0 +1,256 @@
+{
+  "slug": "en-stairs",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#43c59e"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, you only climb stairs backwards 🪜",
+  "description": "In this town, you may only walk stairs backwards. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "stairs",
+    "grandpa",
+    "story",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Would you climb backwards for grandpa?",
+  "thumb_text": [
+    "STAIRS | backwards only",
+    "Grandpa's birthday"
+  ],
+  "segments": [
+    {
+      "text": "In this town, you may only walk stairs backwards.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🪜",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Walking forward makes the steps *sad*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪜",
+        "text": "Traurige Stufen"
+      }
+    },
+    {
+      "text": "The mayor practices every morning in front of the mirror.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "rot"
+        },
+        "gefuehl": "cool",
+        "aktion": "steht",
+        "objekt": "🪞"
+      }
+    },
+    {
+      "text": "I'm the fastest. Backwards, two steps at a time.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🏃"
+      }
+    },
+    {
+      "text": "Me? I count out loud while I climb.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Grandpa manages seven steps. Then he needs a break.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "steht",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "traurig",
+          "aktion": "steht"
+        }
+      }
+    },
+    {
+      "text": "Until the elevators break down. All of them.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🛗",
+        "text": "Außer Betrieb"
+      }
+    },
+    {
+      "text": "Grandpa lives on the twelfth floor. Today is his birthday.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "12. Stock"
+      }
+    },
+    {
+      "text": "I count. Ten steps. Twenty. One hundred.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🔢"
+      }
+    },
+    {
+      "text": "My legs shake. Forty more *steps*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🪜",
+        "text": "40 Stufen"
+      }
+    },
+    {
+      "text": "Give up. You can't do it backwards.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "That's when I realized: Grandpa lives up there. We go *up*, like him.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I turn around. And climb the stairs backwards.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "🪜"
+      }
+    },
+    {
+      "text": "Backwards up is the same as forwards down.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧠",
+        "text": "Rückwärts hoch"
+      }
+    },
+    {
+      "text": "I reach the top. With a cake in my hand.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit",
+        "zweite": {
+          "farbe": "lila",
+          "gefuehl": "freude",
+          "aktion": "tanzt"
+        }
+      }
+    },
+    {
+      "text": "The whole hallway sings for him. Backwards.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Now every guest climbs the stairs backwards.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "In this town, walking backwards is a sport now.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quelle": "0461-witz-block-stadt-treppe"
+}

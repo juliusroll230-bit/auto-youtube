@@ -18,6 +18,17 @@ Paket von Artem Novitckii (MIT), nur Ideen übernommen, kein Code (zach-d-films 
 - **Von anderen lernen:** `docs/vorbilder.json` und `docs/trends.json` vor dem Schreiben lesen. Julius hat am 09.12. abends das GitHub-Secret `YT_API_KEY` angelegt, der Radar wächst damit bis 1.000 Kanäle (läuft sofort, sobald der Schlüssel neu ist: `trends.due(..., key)`).
   **Format der Top-Shorts** (seit 09.12., Julius: „die Formate und alles, was das Video macht, für unsere Videos lernen“): `trends.details` holt über videos.list Länge, Likes, Kommentare und Tags der Videos der Woche (nur Zahlen, nichts heruntergeladen), `trends.json` → `format` (Sekunden Top gegen alle, Längen-Gruppen mit Faktor, Kommentare/Likes pro 1.000 Aufrufe) und Hinweise. **Für die tägliche Aufgabe:** Wortzahl der Skripte an `format.sekunden.top` ausrichten (ca. 2,5 bis 3 Wörter pro Sekunde, Stadt/Wahr ca. 4), wenn eine Längen-Gruppe mit Faktor ≥ 1,2 vorn liegt, diese Länge bevorzugen. Schnitt- und Bildstil fremder Videos lernen wir nur, indem Julius ein Video nennt und Claude es beschreibt (keine fremden Videos laden). Bisheriger Befund: Vorbild-Titel im Schnitt 6 Wörter (wir 8), Top-Videos enden öfter mit Emoji (100 % gegen 48 %), „Aussage/Fakt“ läuft schwach (0,6×).
 
+## Englischer Kanal „Tiny Town Tales“ (seit 13.12.2026, Julius' Wunsch)
+
+Julius 13.12.: Der englische Kanal soll den „In this town“-Look bekommen, dazu Banner, Wasserzeichen und Beschreibung. Name: **Tiny Town Tales** (Config `en_name`).
+
+- `en_brand.py` zeichnet Banner (2560x1440), Profilbild, Wasserzeichen und Kanaltext selbst (Pillow, bunte Stadt, Rundkopf-Figur in blauer Jacke). `server.en_apply_branding` setzt Banner, Wasserzeichen,
+  Beschreibung und Stichwörter einmal von selbst, sobald der EN-Kanal verbunden ist (`en_worker`, Marker `branded` in `en.json`); Knopf/Endpunkt `POST /api/en/branding` (optional `name`) baut neu.
+  **Name und Profilbild nur von Hand in YouTube Studio** (Profilbild aus `en-brand/en-profil.png` bzw. `/mnt/project-files/auto-youtube/en-kanal/`).
+- `en.next_script` und `en.waiting` nehmen **nur noch** `"format": "stadt"` (Julius 13.12.: „nur In this town“); andere Skripte in `seed-en/` bleiben liegen. Block-Look mit Rundkopf kommt von `en.block_look`.
+- **Tägliche Aufgabe:** für den EN-Kanal bevorzugt „In this town“-Skripte nach `seed-en/` (Vorlage: noch nicht benutzte deutsche Stadt-Skripte in `seed/`, `"quelle"` setzen, neu auf Englisch schreiben). Höchstens 2 am Tag, solange weniger als 6 ungesendete da sind.
+- Test: `tests/en_brand_test.py`.
+
 ## Scroll-Test: zehn Zuschauer vor dem Posten (seit 12.12.2026, Julius' Wunsch)
 
 Julius 12.12.: „kannst du das mit einbauen und die Videos besser machen“ (Skill „scroll-test“: Skript Sekunde für Sekunde an zehn
