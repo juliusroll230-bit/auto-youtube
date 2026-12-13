@@ -102,6 +102,13 @@ Julius 06.12.: „Können wir bitte für eine Woche komplett auf In-this-town-Vi
 - **Auswertung ca. 14.12.:** Ø Aufrufe der Stadt-Woche gegen die Woche davor (gleiche 5 Plätze am Tag) und „Trend-Witz“ unter Video-Typ.
   Liegt die Stadt-Woche klar vorn, Julius vorschlagen, mehr davon im Mix zu behalten. Test: `tests/stadt_woche_test.py`.
 
+## Test „neuer Look“: 10 Shorts am Tag bis Mittwoch (seit 13.12.2026, Julius' Wunsch)
+
+Julius 13.12.: „einen Test machen bis Mittwoch, 10 dieser Videos jeden Tag in dem neuen Stil.“ Vom 13. bis 16.12. gelten `learn.TEST_LOOK`:
+10 Sendeplätze am Tag (12 bis 21 Uhr), `store.shorts_cap` 10, alle Blockwelt im Rundkopf-Look (gemalte Welt). Danach wieder die Config (5 am Tag).
+Dafür liegen genug Blockwelt-Skripte in `seed/`, die tägliche Aufgabe muss nichts Zusätzliches schreiben. Ca. 17.12. Ø Aufrufe der 3 Testtage gegen die Woche davor ansehen und Julius sagen.
+Test: `tests/test_look_test.py`.
+
 ## Rezept „Wahre Geschichte“ im Stil von Rick's Clips (ab 14.12.2026, Julius' Entscheidung vom 08.12.2026)
 
 Julius 08.12.: Beim Schreiben und Bauen immer dieses Rezept beachten (wahre Geschichte, jemand tut etwas, das dumm aussieht, Physik oder

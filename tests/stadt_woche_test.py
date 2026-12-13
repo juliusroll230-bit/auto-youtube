@@ -59,9 +59,9 @@ assert "kino" not in en.choose_look({"welt": "flach"}, empty)
 store.now = lambda: dt.datetime(2026, 12, 20, 10, tzinfo=real_now().tzinfo)
 assert not learn.is_stadt(en.next_script(empty)[1])   # danach wieder der Reihe nach
 cfg = store.config()   # seit 09.12. auch in der Woche 5 am Tag aus der Config
-assert store.hours_for(cfg, dt.datetime(2026, 12, 13, 9)) == cfg["post_hours_weekend"]
-assert store.hours_for(cfg, dt.date(2026, 12, 14)) == cfg["post_hours"]
-assert store.shorts_cap(cfg, dt.datetime(2026, 12, 9, 12)) == 5 and store.shorts_cap(cfg, dt.datetime(2026, 12, 15, 12)) == 5
+assert store.hours_for(cfg, dt.datetime(2026, 12, 12, 9)) == cfg["post_hours_weekend"]
+assert store.hours_for(cfg, dt.date(2026, 12, 11)) == cfg["post_hours"]
+assert store.shorts_cap(cfg, dt.datetime(2026, 12, 9, 12)) == 5 and store.shorts_cap(cfg, dt.datetime(2026, 12, 11, 12)) == 5
 store.now = lambda: dt.datetime(2026, 12, 9, 12)
 assert store.block_share(cfg) == 1.0
 store.now = real_now
