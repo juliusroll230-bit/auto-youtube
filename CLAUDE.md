@@ -28,6 +28,9 @@ Julius 13.12.: Der englische Kanal soll den „In this town“-Look bekommen, da
 - `en.next_script` und `en.waiting` nehmen **nur noch** `"format": "stadt"` (Julius 13.12.: „nur In this town“); andere Skripte in `seed-en/` bleiben liegen. Block-Look mit Rundkopf kommt von `en.block_look`.
 - **Tägliche Aufgabe:** für den EN-Kanal bevorzugt „In this town“-Skripte nach `seed-en/` (Vorlage: noch nicht benutzte deutsche Stadt-Skripte in `seed/`, `"quelle"` setzen, neu auf Englisch schreiben). Höchstens 2 am Tag, solange weniger als 6 ungesendete da sind.
 - Test: `tests/en_brand_test.py`.
+- **Lernsystem (seit 13.12.2026, Julius: „auch das neue Lernsystem beim englischen Kanal und den anderen Kanälen“):** `en.choose_look` lernt jetzt auch Schnitt-Rhythmus
+  und Thumbnail-Variante (A/B, `server.upload_en` setzt die gewählte, nur angenommene zählt, `en.record`), `en.learn_rows` zeigt beides plus Video-Stil und Dopamin-Loop.
+  Clipi (`clips.learn_choice`) nimmt wie alle anderen das Thompson-Verfahren (`learn.choose`) statt „3 von 4“. Wissen und Quiet Corner nutzten es schon. Test: `tests/en_lernen_test.py`.
 
 ## Scroll-Test: zehn Zuschauer vor dem Posten (seit 12.12.2026, Julius' Wunsch)
 

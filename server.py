@@ -1354,8 +1354,11 @@ def upload_en(slot):
     try:
         files = make_thumbs(spec)
         if files:
-            yt.set_thumbnail(cfg, video_id, files["A"])
-            thumb = "A"
+            import thumbnail
+            want = (r.get("look") or {}).get("thumbnail")   # vom EN-Lernsystem gewählt, zählt nur, wenn YouTube es annimmt
+            letter = "AB"[thumbnail.VARIANTS.index(want)] if want in thumbnail.VARIANTS else "A"
+            yt.set_thumbnail(cfg, video_id, files[letter])
+            thumb = letter
     except Exception as e:  # noqa: BLE001  ohne eigenes Bild nimmt YouTube eins aus dem Video
         print("EN-Thumbnail:", repr(e), flush=True)
     en.record(r["name"], spec, video_id, slot, r["look"], round(r["total"], 1), thumb)

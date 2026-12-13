@@ -1205,18 +1205,14 @@ def learn_scores(now=None):
 
 
 def learn_choice(name, step, scores=None, options=None):
-    """Bester Wert (3 von 4 Mal), sobald alle Werte bewertet sind; sonst reihum testen (am wenigsten Bewertete zuerst).
+    """Wie bei den KI-Shorts (seit 25.11.2026): erst bekommt jeder Wert ein paar Clips, danach wählt das
+    Thompson-Verfahren (sicherer Gewinner fast immer, knappe Rennen werden weiter getestet).
     options: nur aus diesen Werten wählen (Musik: „bibliothek“ nur mit lizenzierten Tracks, „ohne“ nicht bei „mit Musik“)."""
     import learn
     scores = (learn_scores() if scores is None else scores).get(name, {})
     if options is None:
         options = musik.options() if name == "musik" else LEARN_OPTIONS[name]
-    rated = {o: scores[o]["score"] for o in options if o in scores and scores[o]["videos"] >= learn.MIN_VIDEOS}
-    if len(rated) == len(options) and step % learn.EXPLORE_EVERY != learn.EXPLORE_EVERY - 1:
-        return max(rated, key=rated.get)
-    fewest = min(scores.get(o, {}).get("videos", 0) for o in options)
-    pool = [o for o in options if scores.get(o, {}).get("videos", 0) == fewest]
-    return pool[step % len(pool)]
+    return learn.choose(options, scores, step)
 
 
 def pick_music(step):
