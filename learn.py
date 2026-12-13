@@ -359,6 +359,16 @@ def stadt_woche(today=None):
 STADT_HOURS = list(range(11, 21))  # nur noch Altwert, nicht mehr benutzt
 STADT_PER_DAY = 5
 
+# Test „neuer Look“ (Julius 13.12.2026: „bis Mittwoch 10 dieser Videos jeden Tag in dem neuen Stil“): vom 13. bis 16.12. 10 Shorts am Tag,
+# alle Blockwelt im Rundkopf-Look (gemalte Welt), Sendezeiten 12 bis 21 Uhr. Danach gelten wieder die Werte aus der Config (5 am Tag).
+TEST_LOOK = (dt.date(2026, 12, 13), dt.date(2026, 12, 16))
+TEST_LOOK_HOURS = list(range(12, 22))
+
+
+def test_look(today=None):
+    day = today or dt.date.today()
+    return TEST_LOOK[0] <= day <= TEST_LOOK[1]
+
 
 def is_stadt(spec):
     return isinstance(spec, dict) and spec.get("format") == "stadt" and str(spec.get("niche", "")).lower() != "horror"

@@ -415,6 +415,8 @@ def is_weekend(day):
 
 def hours_for(cfg, day):
     """Sendezeiten (volle Stunden) für diesen Tag: Sa/So eigene Zeiten, sonst die normalen (seit 09.12. auch in der Stadt-Woche 5 am Tag)."""
+    if learn.test_look(day.date() if hasattr(day, "date") else day):   # Test neuer Look 13. bis 16.12.: 10 am Tag
+        return learn.TEST_LOOK_HOURS
     if is_weekend(day) and cfg.get("post_hours_weekend"):
         return cfg["post_hours_weekend"]
     return cfg["post_hours"]
@@ -903,12 +905,14 @@ def _worlds(posted):
 
 def shorts_cap(cfg, day=None):
     """Höchstens so viele Shorts am Tag (0 = keine Grenze). Seit 09.12. gilt die Config auch in der Stadt-Woche."""
+    if learn.test_look((day.date() if hasattr(day, "date") else day) if day else now().date()):
+        return len(learn.TEST_LOOK_HOURS)
     return int(cfg.get("max_shorts_day") or 0)
 
 
 def block_share(cfg, at=None):
     n = int(cfg.get("block_per_day") or 0)
-    if n > 0 and learn.stadt_woche((at or now()).date()):
+    if n > 0 and (learn.stadt_woche((at or now()).date()) or learn.test_look((at or now()).date())):
         return 1.0   # Stadt-Woche: alles Blockwelt
     slots = len(hours_for(cfg, at or now())) or 1
     return min(1.0, n / slots) if n > 0 else None
