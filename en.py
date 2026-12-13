@@ -88,7 +88,7 @@ def next_script(d=None):
     if d.get("ready"):
         used.add(d["ready"].get("name"))
     todo = [(n, s) for n, s in scripts() if n not in used]
-    if learn.stadt_woche(store.now().date()):   # Stadt-Woche 07. bis 13.12.: englische „In this town“-Shorts zuerst
+    if True:   # seit 13.12.2026 immer: Tiny Town Tales sendet „In this town“-Shorts zuerst (Julius)
         todo.sort(key=lambda x: not learn.is_stadt(x[1]))
     return todo[0] if todo else None
 

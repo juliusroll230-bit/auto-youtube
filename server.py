@@ -1417,12 +1417,42 @@ def en_step():
             work_lock.release()
 
 
+def en_apply_branding():
+    """Setzt Banner, Wasserzeichen, Beschreibung und Stichwörter auf dem englischen Kanal (Name und Profilbild nur von Hand in YouTube Studio)."""
+    import en_brand
+    cfg = store.config()
+    if not cfg.get("en_token"):
+        return False
+    name = cfg.get("en_name") or en_brand.NAME
+    try:
+        files = en_brand.branding(store.path("en-brand"), name)
+        c = en_cfg()
+        yt.set_branding(c, files["en-banner.jpg"], en_brand.description(name), en_brand.KEYWORDS, language="en", country="US")
+        try:
+            yt.set_watermark(c, files["en-wasserzeichen.png"])
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"Englischer Kanal: Wasserzeichen nicht gesetzt: {e}")
+        d = en.load()
+        d["branded"] = {"name": name, "at": store.now().isoformat(timespec="seconds")}
+        en.save(d)
+        store.log("ok", f"Englischer Kanal: Banner, Wasserzeichen und Beschreibung gesetzt ({name}).")
+        return True
+    except Exception as e:  # noqa: BLE001
+        store.log("warn", f"Englischer Kanal: Auftritt nicht gesetzt: {e}")
+        return False
+
+
 def en_worker():
     last_stats = 0.0
+    last_brand = 0.0
     while True:
         try:
             en_step()
             cfg = store.config()
+            if cfg.get("en_token") and not cfg.get("en_expired") and not (en.load().get("branded") or {}).get("name") == (cfg.get("en_name") or "Tiny Town Tales") \
+                    and time.time() - last_brand > 1800:
+                last_brand = time.time()   # einmal automatisch, bei Fehler alle 30 Minuten neu
+                en_apply_branding()
             if cfg.get("en_token") and time.time() - last_stats > 3600:
                 last_stats = time.time()
                 try:
@@ -2886,6 +2916,16 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(400, {"error": "Banner A, B oder C."})
                 ch["relax_banner"] = data["banner"]
             store.save_config(**ch)
+            return self.send(200, {"ok": True})
+        if p == "/api/en/branding":
+            if not store.config().get("en_token"):
+                return self.send(400, {"error": "Der englische Kanal ist nicht verbunden."})
+            if "name" in data:
+                name = re.sub(r"\s+", " ", str(data["name"] or "")).strip()
+                if not 2 <= len(name) <= 30:
+                    return self.send(400, {"error": "Name mit 2 bis 30 Zeichen."})
+                store.save_config(en_name=name)
+            background(en_apply_branding)
             return self.send(200, {"ok": True})
         if p == "/api/relax/branding":
             if not store.config()["relax_token"]:

@@ -57,7 +57,7 @@ look = en.choose_look(spec, empty)
 assert look["kino"] == learn.STIL_FEST and look["stimme"] == "english", look
 assert "kino" not in en.choose_look({"welt": "flach"}, empty)
 store.now = lambda: dt.datetime(2026, 12, 20, 10, tzinfo=real_now().tzinfo)
-assert not learn.is_stadt(en.next_script(empty)[1])   # danach wieder der Reihe nach
+assert learn.is_stadt(en.next_script(empty)[1])   # seit 13.12.2026 immer zuerst (Tiny Town Tales)
 cfg = store.config()   # seit 09.12. auch in der Woche 5 am Tag aus der Config
 assert store.hours_for(cfg, dt.datetime(2026, 12, 12, 9)) == cfg["post_hours_weekend"]
 assert store.hours_for(cfg, dt.date(2026, 12, 11)) == cfg["post_hours"]
