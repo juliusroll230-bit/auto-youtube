@@ -60,7 +60,21 @@ def used_sources():
 
 def load():
     d = store.read(FILE, {}) or {}
-    return {"uploads": [], "done": [], "ready": None, "failed": [], "stats_at": None, **d}
+    d = {"uploads": [], "done": [], "ready": None, "failed": [], "stats_at": None, **d}
+    if d.get("ready") and old_look(d["ready"]):
+        d["ready"] = None   # vor dem Rundkopf-Look gerendert: wegwerfen, wird neu gerendert (13.12.2026)
+        save(d)
+    return d
+
+
+def old_look(ready):
+    """Fertiger englischer Blockwelt-Short mit Würfelköpfen, obwohl der Rundkopf-Look an ist?"""
+    spec = next((s for n, s in scripts() if n == ready.get("name")), None) or {}
+    if spec.get("welt") != "block" or not store.rundkopf_on(store.config()):
+        return False
+    if (spec.get("figur") or {}).get("kopf") == "wuerfel":
+        return False
+    return (ready.get("look") or {}).get("kopf") != "rund"
 
 
 def save(d):

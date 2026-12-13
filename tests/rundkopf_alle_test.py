@@ -53,3 +53,11 @@ assert _s._old_look({"spec": {"welt": "block"}, "look": {"kopf": "rund"}}) is Fa
 assert _s._old_look({"spec": {"welt": "block", "figur": {"kopf": "wuerfel"}}, "look": {}}) is False
 assert _s._old_look({"spec": {"welt": "2d"}, "look": {}}) is False
 print("vorrat ok")
+
+# Englischer Vorrat: alter Look wird verworfen
+import en as _en  # noqa: E402
+_n = "0005-in-this-town-schritte.json"
+assert _en.old_look({"name": _n, "look": {}}) is True
+assert _en.old_look({"name": _n, "look": {"kopf": "rund"}}) is False
+assert _en.old_look({"name": "0001-sleep-days.json", "look": {}}) is False
+print("en vorrat ok")
