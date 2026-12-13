@@ -811,6 +811,16 @@ def due_firma(hour, at=None):
 READY_MAX = 6  # so viele fertige Shorts liegen höchstens bereit
 
 
+def _old_look(item):
+    """Blockwelt-Short im Vorrat, der noch mit Würfelköpfen gerendert wurde, obwohl der Rundkopf-Look an ist."""
+    spec = item.get("spec") or {}
+    if spec.get("welt") != "block" or not rundkopf_on(config()):
+        return False
+    if (spec.get("figur") or {}).get("kopf") == "wuerfel":
+        return False
+    return (item.get("look") or {}).get("kopf") != "rund" and spec.get("format") != "wahr"
+
+
 def ready_items():
     """Fertig gerenderte Shorts, älteste zuerst. Räumt Videos weg, deren Skript nicht mehr wartet
     (abgelehnt, gelöscht oder schon gepostet)."""
@@ -828,6 +838,9 @@ def ready_items():
                         os.remove(f)
                 except OSError:
                     pass
+            continue
+        if _old_look(item):
+            drop_ready(item)   # vor dem Rundkopf-Look gerendert: wegwerfen, wird neu gerendert (13.12.2026)
             continue
         if paused(item.get("spec")):
             continue   # bleibt im Vorrat liegen, kommt zurück, wenn der Schalter wieder an ist
