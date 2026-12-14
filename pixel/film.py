@@ -1,0 +1,393 @@
+"""Film-Motor: macht aus einem Themen-Skript (pixelkoerper/NNNN-name.json) ein Pixel-Short in Deutsch und Englisch.
+
+Ablauf in Geschichts-Schritten (ein Schritt = eine Achtelnote bei 143 BPM):
+  0 bis 10.2   Szene mit Person (Ereignis bei 8)
+  10.2 bis 16  Nahaufnahme (Kontakt bei 12, Sprung in die Haut bei 15.6)
+  ab 16        Phasen im Haut-Querschnitt, je `schritte` lang, `langsam` = halbes Tempo (Ereignisse auf Vierteln)
+  danach       8 Schritte geheilt (Schluss-Text)
+Keine Stimme: beide Sprachen haben dasselbe Bild und denselben Ton, nur die Texte sind anders.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+if __package__ in (None, ''):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pixel import basis as B  # noqa: E402
+from pixel import haut, leute  # noqa: E402
+from pixel.basis import W, H, S, FPS, BEAT, U, SR  # noqa: E402
+
+INTRO = 16          # Schritte bis zum Sprung in die Haut
+ENDE = 8            # Schritte geheilt
+ARTEN = tuple(leute.SZENEN)
+ZEITEN = {
+    'zeitlupe': ('ZEITLUPE', 'SLOW MOTION', 1), 'sekunden': ('SEKUNDEN', 'SECONDS', 2),
+    'minuten': ('MINUTEN', 'MINUTES', 2), 'stunden': ('STUNDEN', 'HOURS', 2), 'tage': ('TAGE', 'DAYS', 2),
+    'wochen': ('WOCHEN', 'WEEKS', 2), 'monate': ('MONATE SPÄTER', 'MONTHS LATER', 2),
+    'jahre': ('JAHRE', 'YEARS', 2),
+}
+GELB = (255, 226, 90)
+WEISS = (245, 245, 240)
+
+
+# ---------------- Skript prüfen ----------------
+def _zeilen_ok(lines, n, maxlen, wo, fehler):
+    if not isinstance(lines, list) or len(lines) != n:
+        fehler.append(f'{wo}: genau {n} Zeilen nötig')
+        return
+    for z in lines:
+        if not isinstance(z, str) or not z.strip():
+            fehler.append(f'{wo}: leere Zeile')
+        elif len(z) > maxlen:
+            fehler.append(f'{wo}: "{z}" ist länger als {maxlen} Zeichen')
+        else:
+            bad = sorted({c for c in z.upper() if c not in B.FONT_OK})
+            if bad:
+                fehler.append(f'{wo}: Zeichen {"".join(bad)!r} gibt es in der Pixel-Schrift nicht')
+
+
+def pruefen(sk):
+    """Liste mit Fehlern (leer = gut)."""
+    f = []
+    for k in ('id', 'titel', 'haken', 'intro', 'phasen', 'ende', 'frage', 'beschreibung', 'tags', 'quellen'):
+        if k not in sk:
+            f.append(f'Feld "{k}" fehlt')
+    if f:
+        return f
+    if sk['intro'] not in ARTEN:
+        f.append(f'intro muss eins von {ARTEN} sein')
+    for lang in ('de', 'en'):
+        for k in ('titel', 'frage', 'beschreibung'):
+            if not str(sk[k].get(lang, '')).strip():
+                f.append(f'{k}.{lang} fehlt')
+        if len(sk['titel'].get(lang, '')) > 60:
+            f.append(f'titel.{lang} länger als 60 Zeichen')
+        if '—' in sk['titel'].get(lang, '') + sk['beschreibung'].get(lang, ''):
+            f.append(f'kein Gedankenstrich in titel/beschreibung.{lang}')
+        _zeilen_ok(sk['haken'].get(lang), 2, 18, f'haken.{lang}', f)
+        _zeilen_ok(sk['ende'].get('text', {}).get(lang), 2, 28, f'ende.text.{lang}', f)
+        if not isinstance(sk['tags'].get(lang), list) or not sk['tags'][lang]:
+            f.append(f'tags.{lang} fehlt')
+    if len(sk['quellen']) < 2:
+        f.append('mindestens 2 Quellen')
+    if not 3 <= len(sk['phasen']) <= 12:
+        f.append('3 bis 12 Phasen')
+    da = set()
+    for i, p in enumerate(sk['phasen']):
+        e = p.get('ereignis')
+        if e not in haut.EREIGNISSE:
+            f.append(f'Phase {i + 1}: Ereignis "{e}" gibt es nicht ({", ".join(haut.EREIGNISSE)})')
+            continue
+        for need in haut.EREIGNISSE[e]['braucht']:
+            if need not in da:
+                f.append(f'Phase {i + 1}: "{e}" braucht vorher "{need}"')
+        da.add(e)
+        if not 2 <= int(p.get('schritte', 4)) <= 10:
+            f.append(f'Phase {i + 1}: schritte 2 bis 10')
+        if p.get('zeit') and p['zeit'] not in ZEITEN:
+            f.append(f'Phase {i + 1}: zeit eins von {", ".join(ZEITEN)}')
+        for lang in ('de', 'en'):
+            _zeilen_ok(p.get('text', {}).get(lang), 2, 28, f'Phase {i + 1} text.{lang}', f)
+            lab = p.get('label', {}).get(lang, '')
+            if lab:
+                _zeilen_ok([lab], 1, 20, f'Phase {i + 1} label.{lang}', f)
+    if sk['ende'].get('zeit') and sk['ende']['zeit'] not in ZEITEN:
+        f.append('ende.zeit unbekannt')
+    if not f:
+        sek = Film(sk).dur
+        if not 14 <= sek <= 24:
+            f.append(f'Länge {sek:.1f} s, erlaubt 14 bis 24 s (Schritte der Phasen anpassen)')
+    return f
+
+
+# ---------------- Zeitachse ----------------
+class Film:
+    def __init__(self, sk):
+        self.sk = sk
+        self.art = sk['intro']
+        # Abschnitte: (Geschichte von, Video von, Faktor Video/Geschichte, Länge Geschichte)
+        seg = [(0.0, 0.0, 1, INTRO)]
+        s = v = float(INTRO)
+        self.phasen = []
+        for p in sk['phasen']:
+            n = int(p.get('schritte', 4))
+            fac = 2 if p.get('langsam') else 1
+            seg.append((s, v, fac, n))
+            self.phasen.append(dict(p, s0=s, s1=s + n, v0=v, v1=v + n * fac, n=n))
+            s += n
+            v += n * fac
+        self.s_end = s
+        seg.append((s, v, 1, ENDE))
+        self.seg = seg
+        self.nv = v + ENDE
+        self.dur = self.nv * U
+        self.st = {p['ereignis']: p['s0'] for p in self.phasen}
+        self.punch = [p['v0'] + max(1, round((p['v1'] - p['v0']) / 2)) for p in self.phasen]
+
+    def s_of(self, v):
+        for s0, v0, fac, n in reversed(self.seg):
+            if v >= v0:
+                return s0 + (v - v0) / fac
+        return v
+
+    def v_of(self, s):
+        for s0, v0, fac, n in reversed(self.seg):
+            if s >= s0:
+                return v0 + (s - s0) * fac
+        return s
+
+    def T(self, s):
+        """Geschichts-Schritt -> Sekunden im Video."""
+        return self.v_of(s) * U
+
+    def phase_at(self, s):
+        for p in self.phasen:
+            if p['s0'] <= s < p['s1']:
+                return p
+        return None
+
+    # ---------------- Bild ----------------
+    def zoom_at(self, v, p):
+        k = (v - p['v0']) / (p['v1'] - p['v0'])
+        z = 1 + 0.25 * k * k * (3 - 2 * k)
+        i = self.phasen.index(p)
+        if v >= self.punch[i]:
+            z *= 1.45
+        return z
+
+    @staticmethod
+    def crop(im, cx, cy, z):
+        cw, ch = int(W / z), int(H / z)
+        x0 = int(min(W - cw, max(0, cx - cw / 2)))
+        y0 = int(min(H - ch, max(0, cy - ch / 2)))
+        return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.NEAREST), (x0, y0, cw, ch)
+
+    def frame(self, t, lang):
+        v = t / U
+        s = self.s_of(v)
+        view = None
+        if s < 10.2:
+            im = leute.SZENEN[self.art](s, lang)
+        elif s < INTRO:
+            im, (cx, cy) = leute.NAH[self.art](s, lang)
+            if s >= 15.6:   # in die Haut hineinfahren
+                k = (s - 15.6) / 0.4
+                im, _ = self.crop(im, cx, cy, 1 + k * 5)
+        elif s < self.s_end:
+            p = self.phase_at(s)
+            im = haut.section(s, t, self.st, lang)
+            z = self.zoom_at(v, p)
+            zc = haut.EREIGNISSE[p['ereignis']]['zc']
+            if z > 1.01:
+                im, view = self.crop(im, zc[0], zc[1], z)
+        else:
+            im, _ = leute.HEIL[self.art](s - self.s_end, lang)
+        self.overlay(im, s, v, lang, view)
+        return self.fx(im, s, v, t)
+
+    def overlay(self, im, s, v, lang, view):
+        d = ImageDraw.Draw(im)
+        L = 0 if lang == 'de' else 1
+        sk = self.sk
+        if s < 8:   # Einstiegsfrage
+            up = 3 if s < 0.25 else 0
+            B.text_c(d, sk['haken'][lang][0], 40 - up, 3)
+            B.text_c(d, sk['haken'][lang][1], 70 - up, 3, GELB)
+        zeit = None
+        p = self.phase_at(s)
+        if p:
+            zeit = p.get('zeit')
+            a = p['s0']
+            up = 3 if (v - p['v0']) < 0.25 else 0
+            l1, l2 = p['text'][lang]
+            B.text_c(d, l1, 30 - up, 2, WEISS)
+            B.text_c(d, l2, 48 - up, 2, GELB)
+            lab = p.get('label', {}).get(lang)
+            if lab:
+                tx, ty, lx, ly = haut.EREIGNISSE[p['ereignis']]['label']
+                if view:
+                    x0, y0, cw, ch = view
+                    tx, ty = (tx - x0) * W / cw, (ty - y0) * H / ch
+                    tx, ty = min(W - 4, max(4, tx)), min(H - 4, max(80, ty))
+                k = min(1, (s - a) / 0.3)
+                ex, ey = lx + (tx - lx) * k, ly + 10 + (ty - ly - 10) * k
+                d.line([lx + 10, ly + 9, ex, ey], fill=WEISS)
+                B.text(d, lab, lx, ly, 1, (255, 236, 120) if (s - a) < 0.15 else WEISS)
+        elif s >= self.s_end:
+            zeit = sk['ende'].get('zeit')
+            l1, l2 = sk['ende']['text'][lang]
+            B.text_c(d, l1, 70, 2, GELB)
+            B.text_c(d, l2, 88, 2, GELB)
+        elif 8 <= s < INTRO:
+            zeit = 'zeitlupe' if s >= 10.2 else None
+        if zeit:
+            name, n = ZEITEN[zeit][L], ZEITEN[zeit][2]
+            x = 10
+            for i in range(n):
+                B.tri(d, x, 13, WEISS)
+                x += 6
+            if p and p.get('zaehler'):   # TAG 3 ... TAG 9
+                z0, z1 = p['zaehler']
+                k = (s - p['s0']) / p['n']
+                name = ('TAG ' if lang == 'de' else 'DAY ') + str(int(z0 + (z1 - z0) * k))
+            B.text(d, name, x + 4, 12, 1)
+
+    def fx(self, im, s, v, t):
+        dx = dy = 0
+        hits = [(self.v_of(12), 7), (INTRO, 5)] + [(pv, 3) for pv in self.punch] + [(p['v0'], 2) for p in self.phasen]
+        for hv, amp in hits:
+            if 0 <= v - hv < 0.35:
+                k = 1 - (v - hv) / 0.35
+                dx, dy = int(math.sin(t * 95) * amp * k), int(math.cos(t * 81) * amp * k)
+        if INTRO <= s < self.s_end and (v % 1) < 0.07:
+            dy += 1
+        if dx or dy:
+            im = Image.fromarray(np.roll(np.array(im), (dy, dx), (0, 1)))
+        flash = (0 <= s - 8 < 0.12 or abs(s - 10.2) < 0.06 or abs(v - INTRO) < 0.035 or abs(s - self.s_end) < 0.04
+                 or any(0 <= v - pv < 0.06 for pv in self.punch) or any(0 <= v - p['v0'] < 0.05 for p in self.phasen))
+        if flash:
+            a = np.array(im).astype(np.int16)
+            im = Image.fromarray(np.clip(a + 80, 0, 255).astype(np.uint8))
+        return im
+
+    # ---------------- Ton ----------------
+    def music(self):
+        m = np.zeros(int((self.dur + 1) * SR))
+        for mb in range(int(self.nv // 2)):
+            t = mb * BEAT
+            sb = self.s_of(mb * 2)
+            ch = B.CH[B.PROG[(mb // 2) % len(B.PROG)]]
+            intro = sb < 8
+            p = self.phase_at(sb)
+            schnell = bool(p and p.get('zeit') in ('tage', 'wochen', 'monate', 'jahre'))
+            outro = sb >= self.s_end
+            still = 10 <= sb < 12          # Stille direkt vor dem Kontakt
+            root = ch[0] - 12
+            for h in ((0,) if still else (0, 1)):
+                nn = int(BEAT / 2 * SR)
+                B.add(m, t + h * BEAT / 2, B.pulse(B.note(root), nn, 0.25) * B.env(nn, 0.003, 0.11), 0.12)
+            if not still:
+                B.add(m, t, B.kick(), 0.45 if outro else 0.6)
+                if mb % 2 == 1 and not intro:
+                    B.add(m, t, B.noise(int(0.17 * SR), 18, mb), 0.22)
+                for h in range(4 if schnell else 2):
+                    B.add(m, t + h * BEAT / (4 if schnell else 2), B.noise(int(0.035 * SR), 130, h), 0.05)
+                for h in range(4):
+                    mm = ch[[0, 1, 2, 1][h]] + 12 + (12 if outro else 0)
+                    nn = int(BEAT / 4 * SR)
+                    B.add(m, t + h * BEAT / 4, B.pulse(B.note(mm), nn, 0.25 if schnell else 0.5) * B.env(nn, 0.002, 0.05), 0.04)
+            if INTRO <= sb < self.s_end:
+                mm = ch[0] + B.MEL[mb % len(B.MEL)]
+                nn = int(BEAT * SR)
+                B.add(m, t, B.trin(B.note(mm), nn) * B.env(nn, 0.01, 0.2), 0.09)
+            if mb % 2 == 0 and sb >= INTRO:
+                nn = int(2 * BEAT * SR)
+                B.add(m, t, sum(B.trin(B.note(x), nn) for x in ch) / 3 * B.env(nn, 0.04, 0.8), 0.07)
+        # Anstieg in der letzten Phase bis zur Heilung
+        last = self.phasen[-1]
+        a, e = last['v0'] * U, last['v1'] * U
+        nn = int((e - a) * SR)
+        tt = np.arange(nn) / SR
+        B.add(m, a, np.sin(2 * np.pi * np.cumsum(180 + 1500 * (tt / (e - a)) ** 2) / SR) * (tt / (e - a)) ** 1.6, 0.07)
+        return m
+
+    def sfx(self):
+        s = np.zeros(int((self.dur + 1) * SR))
+        T = self.T
+        art = self.art
+        if art == 'sturz':
+            for k in range(8):
+                B.thud(s, T(k), 0.35)
+            B.pop(s, T(8), 500, 0.35)
+            B.whoosh(s, T(8.3), 0.5)
+            nn = int((T(12) - T(8)) * SR)
+            x = np.random.default_rng(3).uniform(-1, 1, nn)
+            add_noise = np.convolve(x, np.ones(14) / 14, 'same') * np.linspace(0, 1, nn) ** 3
+            B.add(s, T(8), add_noise, 0.35)
+            B.boom(s, T(12), 1.0)
+            for k in range(8):
+                B.grind(s, T(12 + k / 4), 0.25 * (1 - k / 8))
+        elif art == 'muecke':
+            B.buzz(s, T(0), T(8) - T(0), 0.1, 300)
+            B.pop(s, T(8), 600, 0.3)
+            B.buzz(s, T(10.2), T(12) - T(10.2), 0.14, 330)
+            B.boom(s, T(12), 0.7)
+            B.zip_(s, T(12.4), 0.2)
+        else:   # sonne
+            B.sizzle(s, T(0), T(12) - T(0), 0.12)
+            B.chime(s, T(8), 0.12, 88)
+            B.boom(s, T(12), 0.7)
+            B.sizzle(s, T(12), T(15.6) - T(12), 0.2)
+        B.whoosh(s, T(10.2), 0.4)
+        for k in (14.5, 15, 15.5):
+            B.pop(s, T(k), 1400, 0.12)
+        B.whoosh(s, T(15.6), 0.45)
+        for p in self.phasen:
+            haut.EREIGNISSE[p['ereignis']]['sfx'](s, T, p['s0'], p['n'])
+            B.pop(s, p['v0'] * U, 1800, 0.07)    # Tick bei neuem Text
+        for pv in self.punch:
+            B.whoosh(s, pv * U, 0.3)
+            B.boom(s, pv * U, 0.18)
+        B.whoosh(s, T(self.s_end), 0.5)
+        B.pop(s, T(self.s_end + 4), 1600, 0.3)
+        return s
+
+    # ---------------- Rendern ----------------
+    def render(self, outs, frames=None):
+        """outs: {'de': pfad, 'en': pfad}. Bild je Sprache, Ton gleich."""
+        base = next(iter(outs.values()))
+        wav = base + '.wav'
+        B.write_wav(wav, self.music() * 0.75 + self.sfx())
+        procs = {}
+        for lang, out in outs.items():
+            procs[lang] = subprocess.Popen(
+                ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                 '-i', '-', '-i', wav, '-vf', f'scale={W * S}:{H * S}:flags=neighbor', '-c:v', 'libx264', '-crf', '15',
+                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', out],
+                stdin=subprocess.PIPE)
+        n = int(self.dur * FPS) if frames is None else frames
+        for i in range(n):
+            for lang, p in procs.items():
+                p.stdin.write(self.frame(i / FPS, lang).tobytes())
+        ok = True
+        for p in procs.values():
+            p.stdin.close()
+            ok = p.wait() == 0 and ok
+        try:
+            os.remove(wav)
+        except OSError:
+            pass
+        return ok
+
+
+def laden(path):
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def main(argv):
+    if len(argv) < 2 or argv[0] not in ('check', 'render'):
+        print('python -m pixel.film check skript.json | render skript.json ordner')
+        return 2
+    sk = laden(argv[1])
+    f = pruefen(sk)
+    if f:
+        print('\n'.join('FEHLER: ' + x for x in f))
+        return 1
+    film = Film(sk)
+    print(f'ok: {sk["id"]}, {film.dur:.1f} s, {len(film.phasen)} Phasen')
+    if argv[0] == 'render':
+        out = argv[2] if len(argv) > 2 else '.'
+        os.makedirs(out, exist_ok=True)
+        ok = film.render({l: os.path.join(out, f'{sk["id"]}-{l}.mp4') for l in ('de', 'en')})
+        return 0 if ok else 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

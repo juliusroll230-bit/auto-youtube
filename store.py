@@ -71,8 +71,10 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # dritter YouTube-Kanal nur für lange Entspannungsvideos (entspannung.py): Länge in Minuten, ab dieser Uhrzeit täglich 1
                   "relax_token": "", "relax_expired": False, "relax_on": True, "relax_minutes": 120, "relax_hour": 17,
                   # Quiet Corner (21.11.): Länge "auto" (Lernmodus, 1 bis 3 Std.) oder Minuten, Teaser-Short an/aus, Banner-Variante A/B/C
-                  "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_name": "Bohne erklärt", "relax_per_day": 2,
-                  "relax_mode": "wissen", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
+                  "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_name": "Pixelkörper", "relax_per_day": 2,
+                  "relax_mode": "pixel", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
+                  # 14.12.: Pixelkörper (pixelkoerper.py), 3 Pixel-Videos am Tag, englische Fassung auf „Pixel Body“ (eigener Token)
+                  "relax_pixel_hours": [12, 16, 19], "pxen_token": "", "pxen_expired": False, "pxen_name": "Pixel Body",
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus
@@ -193,6 +195,9 @@ def init():
             for key in ("post_hours", "post_hours_weekend", "max_shorts_day", "block_per_day"):
                 cfg[key] = DEFAULT_CONFIG[key] if not isinstance(DEFAULT_CONFIG[key], list) else list(DEFAULT_CONFIG[key])
             cfg["hours_v13"] = True
+        # 14.12.: „Bohne erklärt“ wird „Pixelkörper“ (Julius: nur Körper, Pixel-Look, 3 am Tag), einmalig umstellen.
+        if not cfg.get("pixel_v1"):
+            cfg["relax_mode"], cfg["relax_name"], cfg["pixel_v1"] = "pixel", "Pixelkörper", True
         if not cfg.get("webhook_token"):
             import secrets
             cfg["webhook_token"] = secrets.token_urlsafe(18)
@@ -1069,7 +1074,7 @@ def relax_overview(cfg, st):
         if u.get("idea"):
             used[u["idea"]] = used.get(u["idea"], 0) + 1
     length = cfg.get("relax_length", "auto")
-    mode = cfg.get("relax_mode", "wissen")
+    mode = cfg.get("relax_mode", "pixel")
     plan = entspannung.plan(ups, length, today, int(st.get("relax_n", 0)), 7, entspannung.slots(cfg), st.get("relax_cap"))
     if mode == "doku":   # seit 30.11.2026: der Plan sind die nächsten ungesendeten Dokus zum Einschlafen
         import doku
@@ -1085,6 +1090,13 @@ def relax_overview(cfg, st):
         nxt = wissen.pending(sent)[:8]
         plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short", "art": wissen.art(x),
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
+    if mode == "pixel":   # seit 14.12.2026: Pixelkörper, die nächsten ungesendeten Pixel-Videos (je Deutsch + Englisch)
+        import pixelkoerper
+        sent = {u.get("pixel") for u in ups if u.get("pixel")}
+        hrs = entspannung.slots(cfg)
+        nxt = pixelkoerper.pending(sent)[:9]
+        plan = [{"title": x["titel"]["de"], "scene": "pixel", "scene_name": "Pixel-Short", "art": x["intro"],
+                 "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
     variants, prefix, extra = entspannung.BRAND_VARIANTS, "quiet-corner", {}
     if mode == "wissen":   # Lernsystem der Formate, Gewinner und neuer Auftritt (seit 09.12.2026)
         import wissen
@@ -1093,15 +1105,21 @@ def relax_overview(cfg, st):
         extra = {"gewinner": wissen.gewinner(ups, today), "name": cfg.get("relax_name") or wissen.NAME, "names": wissen.NAMES,
                  "arten": wissen.ARTEN, "open_by_art": {a: sum(1 for x in wissen.pending(sent) if wissen.art(x) == a and x.get("laenge") != "lang")
                                                        for a in wissen.ARTEN}}
+    if mode == "pixel":
+        variants, prefix = {"A": "Pixel-Look"}, "pixel-de"
+        extra = {"name": cfg.get("relax_name") or "Pixelkörper", "names": ["Pixelkörper"],
+                 "pxen": {"connected": bool(cfg.get("pxen_token")), "expired": bool(cfg.get("pxen_expired")) and not cfg.get("pxen_token"),
+                          "name": cfg.get("pxen_name") or "Pixel Body", "channel": read("pxenchannel.json", None) if cfg.get("pxen_token") else None,
+                          "uploads": sum(1 for u in ups if u.get("en_video_id"))}}
     return {**extra, "mode": mode, "mode_name": entspannung.MODES.get(mode, mode), "brand_prefix": prefix,
-            "doku_open": len(plan) if mode in ("doku", "wissen") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
+            "doku_open": len(plan) if mode in ("doku", "wissen", "pixel") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
             "channel": read("relaxchannel.json", None) if cfg["relax_token"] else None,
-            "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode in ("doku", "wissen") else cfg["relax_hour"],
+            "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode in ("doku", "wissen", "pixel") else cfg["relax_hour"],
             "length": length, "shorts": bool(cfg.get("relax_shorts", True)), "banner": cfg.get("relax_banner", "A"),
             "branded": info.get("branded"), "last": st.get("relax_last"), "error": info.get("error"),
             "error_text": relax_error_text(info.get("error")), "phase": st.get("relax_phase") or "", "cap": st.get("relax_cap"), "notice": info.get("notice") or "", "verify": bool(info.get("verify")), "stats_at": info.get("stats_at"),
             "uploads": ups[-60:][::-1], "learn": learnt,
-            "plan": plan, "per_day": len(entspannung.slots(cfg)) if mode in ("doku", "wissen") else int(cfg.get("relax_per_day", 2)), "slots": entspannung.slots(cfg),
+            "plan": plan, "per_day": len(entspannung.slots(cfg)) if mode in ("doku", "wissen", "pixel") else int(cfg.get("relax_per_day", 2)), "slots": entspannung.slots(cfg),
             "ideas": [{"id": i["id"], "scene": entspannung.SCENES[i["scene"]], "title": i["title"], "thumb": i["thumb"],
                        "layers": i["layers"], "used": used.get(i["id"], 0)} for i in entspannung.IDEAS],
             "variants": variants}

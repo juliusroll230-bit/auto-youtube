@@ -31,7 +31,8 @@ assert any("flachen Welt" in e for e in cartoon.validate({**bad, "welt": "strich
 
 # 3. Sendeplätze und Auswahl
 assert entspannung.slots({"relax_mode": "wissen"}) == wissen.HOURS
-assert entspannung.slots({}) == wissen.HOURS, "Standard-Modus ist seit 09.12.2026 wissen"
+assert entspannung.slots({"relax_mode": "wissen"}) == wissen.HOURS
+assert entspannung.slots({}) == [12, 16, 19], "Standard-Modus ist seit 14.12.2026 pixel (Pixelkörper)"
 first = wissen.pick([])
 assert first and first["slug"] == slugs[0]
 assert wissen.pick(slugs) is None
@@ -71,7 +72,7 @@ import server  # noqa: E402
 import store  # noqa: E402
 import yt  # noqa: E402
 
-store.save_config(relax_token="x")
+store.save_config(relax_token="x", relax_mode="wissen")
 built, sent = [], []
 cartoon_build, cartoon_thumb = cartoon.build_video, cartoon.render_thumbnail
 cartoon.build_video = lambda spec, folder, voice, **k: built.append(spec) or (os.path.join(folder, "v.mp4"), 40.0, [])

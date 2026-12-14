@@ -1,5 +1,28 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Pixelkörper und Pixel Body (seit 14.12.2026, Julius' Wunsch) – gilt vor allen Abschnitten zu „Wissen“ / „Bohne erklärt“
+
+Julius 14.12.: „Bohne erklärt“ nur noch Nische Körper im Pixel-Look, ohne Stimme, Musik im Takt, **jeden Tag 3 Videos mit verschiedenen Themen**,
+neuer Name **Pixelkörper** (deutsch) und ein englischer Kanal **Pixel Body** (dasselbe Video mit englischen Texten). Der dritte Kanal (`relax_token`)
+läuft jetzt im Modus `pixel` (`relax_mode`, Standard): `pixelkoerper.py`, `pixel/` (Baukasten), `server.post_relax_pixel`, Sendeplätze 12, 16, 19 Uhr.
+Die alten Modi wissen/doku/alt bleiben im Code, laufen aber nicht mehr.
+
+- **Tägliche Aufgabe: 3 Skripte am Tag** nach `pixelkoerper/NNNN-kurzer-name.json` (nächste freie Nummer), nur solange höchstens 9 ungesendete da liegen
+  (nicht in `docs`-Verzeichnissen, sondern im Ordner `pixelkoerper/`). **Verschiedene Themen:** nie zwei Skripte am Tag mit demselben `intro`, jedes Thema einmal.
+  Vorbilder: `0001-aufschuerfen` (Sturz), `0002-mueckenstich` (Mücke), `0003-sonnenbrand` (Sonne). Prüfen: `python3 -m pixel.film check pixelkoerper/NNNN-….json`
+  (Texte, Ereignisse, Länge 14 bis 24 s), Probebild: `python3 -m pixel.film render skript.json ordner` (beide Sprachen, ca. 1 Minute).
+- **Felder:** `id` (= Dateiname), `titel` {de,en} (höchstens 60 Zeichen, 1 Emoji am Ende, kein Gedankenstrich), `haken` {de,en} (2 Zeilen, höchstens 18 Zeichen, erscheinen groß im Einstieg),
+  `intro` (`sturz`, `muecke` oder `sonne`: wer die Haut verletzt, wiederholt sich nach drei Themen, siehe unten), `phasen` (3 bis 12), `ende` {zeit, text {de,en} 2 Zeilen}, `frage` {de,en}, `beschreibung` {de,en},
+  `tags` {de,en}, `quellen` (mind. 2, jede Aussage mit zwei Quellen per Web-Suche geprüft).
+- **Phase:** `ereignis` (Wortschatz in `pixel/haut.py` `EREIGNISSE`; jedes Ereignis nennt, was vorher schon da sein muss), `schritte` (2 bis 10, Standard 4, ein Schritt = eine Achtelnote bei 143 BPM),
+  `langsam` (halbes Tempo, für Ereignisse zum Lesen), `zeit` (zeitlupe, sekunden, minuten, stunden, tage, wochen, monate, jahre), `zaehler` [von, bis] (TAG n), `text` {de,en} **2 Zeilen, je höchstens 28 Zeichen,
+  nur Zeichen der Pixel-Schrift** (A bis Z, Ä Ö Ü, Ziffern, ! ? , . : - + / % ( ) '), `label` {de,en} (höchstens 20 Zeichen, zeigt auf die Stelle im Bild).
+  Ereignisse: Wunde `abschuerfen, blut, plaettchen, fibrin, kruste, abwehr, fresszellen, neue_haut, kruste_ab`; Mücke `stich, speichel, mastzellen, schwellung, jucken, kratzen, abklingen`; Sonne `uv, dna, roetung, melanin, schaelen`.
+- **Nur Körper:** Themen aus Haut, Wunden, Sinne, Verdauung, Kreislauf usw. Das Bild kann heute nur Haut-Querschnitt (3 Intros). **Für mehr als ca. 12 Hautthemen braucht es neue Ereignisse oder Szenen in `pixel/`**
+  (Blase, Gänsehaut, Schwitzen, Blauer Fleck, Brennnessel, Splitter, Papierschnitt, Verbrennung …): nichts doppeln, lieber ein Thema weniger als ein falsches. Keine Gesundheitsratschläge, nur „vereinfacht dargestellt“.
+- **Fakten:** nur belegte Abläufe, Zeiten als grobe Wörter (Minuten, Stunden, Tage), keine erfundenen Zahlen. Keine Stimme, keine fremde Musik (Musik und Geräusche erzeugt `pixel/film.py` selbst).
+- Test: `tests/pixelkoerper_test.py`. Ca. 17.12. Aufrufe der ersten Tage ansehen, ca. 28.12. Pixel Body gegen Pixelkörper vergleichen und Julius sagen.
+
 ## Täglicher Shorts-Nachschub: Mix seit 14.11.2026 (Julius' Entscheidung)
 
 Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ihm.

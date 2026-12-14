@@ -6705,6 +6705,23 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     into.appendChild(h("div", { cls: "acts" }, [go]));
   }
+  function pxenConnectUI(d, into) {   // Pixel Body (englischer Pixel-Kanal, seit 14.12.2026)
+    var cs = d.connect_pxen || { status: "idle" }, preview = !S.live;
+    if (cs.status === "code") {
+      into.appendChild(h("p", { text: "Schritt 1: Google-Seite öffnen und anmelden. Schritt 2: Diesen Code eingeben und bei Google den Kanal „Pixel Body“ wählen:" }));
+      into.appendChild(h("div", { cls: "code", text: cs.user_code }));
+      into.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm primary", href: cs.verification_url || "https://www.google.com/device", target: "_blank", rel: "noopener", text: "google.com/device öffnen" })]));
+      return;
+    }
+    if (cs.status === "fehler") into.appendChild(h("p", { cls: "msg err", text: cs.message || "Die Verbindung hat nicht geklappt." }));
+    var go = h("button", { cls: "btn sm primary", type: "button", text: cs.status === "start" ? "Startet …" : "Pixel Body verbinden" });
+    go.disabled = preview || cs.status === "start";
+    go.addEventListener("click", function () {
+      go.disabled = true; go.textContent = "Startet …";
+      api("api/pxen/connect").then(function () { poll(1500); soon(); }, function (e) { toast(e.message); go.disabled = false; go.textContent = "Pixel Body verbinden"; });
+    });
+    into.appendChild(h("div", { cls: "acts" }, [go]));
+  }
   // Ablauf-Übersicht wie n8n (seit 12.12.2026): Daten aus ablauf.py (d.ablauf), Stationen je Kanal mit Leitungen.
   var FLOW_ICON = {
     doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
@@ -7171,15 +7188,27 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var cw = h("div", { cls: "qc-connect" }); st.appendChild(cw); relaxConnectUI(d, cw);
     } else {
       st.appendChild(h("span", { cls: "dot", style: "background:" + (Q.error_text ? "var(--warn, #e7c98f)" : "var(--ok)") }));
-      st.appendChild(h("p", { cls: "msg" + (Q.error_text ? " err" : ""), text: Q.phase ? "Gerade: " + Q.phase : Q.error_text ? Q.error_text : (Q.on ? "Läuft. Verbunden mit " + (ch.title || qcName(d)) + (qcIsWissen(d) ? ", täglich um " + (Q.slots || [13, 19]).join(" und ") + " Uhr ein Wissen-Video." : ", täglich ab " + Q.hour + " Uhr ein neues Video.") : "Pausiert. Es wird nichts hochgeladen.") }));
+      st.appendChild(h("p", { cls: "msg" + (Q.error_text ? " err" : ""), text: Q.phase ? "Gerade: " + Q.phase : Q.error_text ? Q.error_text : (Q.on ? "Läuft. Verbunden mit " + (ch.title || qcName(d)) + (qcIsPixel(d) ? ", täglich um " + (Q.slots || [12, 16, 19]).join(", ") + " Uhr ein Pixel-Video." : qcIsWissen(d) ? ", täglich um " + (Q.slots || [13, 19]).join(" und ") + " Uhr ein Wissen-Video." : ", täglich ab " + Q.hour + " Uhr ein neues Video.") : "Pausiert. Es wird nichts hochgeladen.") }));
       if (ch.id) st.appendChild(h("a", { cls: "btn sm", href: "https://www.youtube.com/channel/" + ch.id, target: "_blank", rel: "noopener", text: "Kanal ansehen" }));
+    }
+    if (Q.mode === "pixel" && Q.connected) {   // englischer Zwilling „Pixel Body“
+      var PX = Q.pxen || {}, pch = PX.channel || {};
+      var pw = h("div", { cls: "qc-connect", style: "flex-basis:100%" });
+      if (PX.connected) {
+        pw.appendChild(h("p", { cls: "msg", text: "Englisch: verbunden mit " + (pch.title || PX.name || "Pixel Body") + ". Jedes Pixel-Video kommt dort mit englischen Texten. Bisher " + nf.format(PX.uploads || 0) + "." }));
+        if (pch.id) pw.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm", href: "https://www.youtube.com/channel/" + pch.id, target: "_blank", rel: "noopener", text: "Pixel Body ansehen" })]));
+      } else {
+        pw.appendChild(h("p", { cls: "msg", text: "Englisch: Lege bei YouTube einen neuen Kanal „Pixel Body“ an und verbinde ihn hier. Dann kommt jedes Video auch auf Englisch." }));
+        pxenConnectUI(d, pw);
+      }
+      st.appendChild(pw);
     }
     if (Q.connected && Q.notice) st.appendChild(h("p", { cls: "msg err", style: "flex-basis:100%" }, [h("span", { text: Q.notice + " " }), Q.verify ? h("a", { href: "https://www.youtube.com/verify", target: "_blank", rel: "noopener", text: "Jetzt bestätigen" }) : null]));
     var views = ups.reduce(function (a, u) { return a + (u.views || 0) + (u.teaser_views || 0); }, 0);
     var k = clear($("qcK"));
     [[nf.format(ch.subscribers || 0), "Abonnenten"], [nf.format(ch.views != null ? ch.views : views), "Aufrufe gesamt"],
-     Q.mode === "wissen" ? [nf.format(ups.filter(function (u) { return u.wissen; }).length), "Wissen-Videos"] : [nf.format(ups.length), "lange Videos"],
-     Q.mode === "wissen" ? [nf.format((Q.gewinner || []).length), "Gewinner"] : [nf.format(ups.reduce(function (a, u) { return a + (u.minutes || 0); }, 0) / 60), "Stunden Ruhe online"]
+     Q.mode === "pixel" ? [nf.format(ups.filter(function (u) { return u.pixel; }).length), "Pixel-Videos"] : Q.mode === "wissen" ? [nf.format(ups.filter(function (u) { return u.wissen; }).length), "Wissen-Videos"] : [nf.format(ups.length), "lange Videos"],
+     Q.mode === "pixel" ? [nf.format(ups.reduce(function (a, u) { return a + (u.en_views || 0); }, 0)), "Aufrufe Pixel Body"] : Q.mode === "wissen" ? [nf.format((Q.gewinner || []).length), "Gewinner"] : [nf.format(ups.reduce(function (a, u) { return a + (u.minutes || 0); }, 0) / 60), "Stunden Ruhe online"]
     ].forEach(function (x) { k.appendChild(h("div", null, [h("b", { text: x[0] }), h("span", { text: x[1] })])); });
 
     var plan = Q.plan || [], nx = plan[0];
@@ -7198,13 +7227,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var now = h("button", { cls: "btn sm", type: "button", text: "Jetzt bauen und hochladen" });
     now.addEventListener("click", function () { api("api/relax/now").then(function () { toast("Wird gebaut, dauert ca. 10 bis 20 Minuten"); soon(); }, function (e) { toast(e.message); }); });
     [pd, sh, on, now].forEach(function (e) { e.disabled = !live || !Q.connected; });
-    if (Q.mode === "doku" || Q.mode === "wissen") pd.hidden = true;
-    if (Q.mode === "wissen") sh.hidden = true;   // Wissen-Videos sind selbst Shorts, kein Teaser nötig   // Doku zum Einschlafen: immer 1 am Tag
+    if (Q.mode === "doku" || Q.mode === "wissen" || Q.mode === "pixel") pd.hidden = true;
+    if (Q.mode === "wissen" || Q.mode === "pixel") sh.hidden = true;
+    if (Q.mode === "pixel") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Pixelkörper: Körper im Pixel-Look, ohne Stimme, " + (Q.slots || []).map(x => x + " Uhr").join(", ") + " · " + (Q.doku_open ? Q.doku_open + " Video" + (Q.doku_open === 1 ? "" : "s") + " bereit" : "wartet auf neue Skripte") }));   // Wissen-Videos sind selbst Shorts, kein Teaser nötig   // Doku zum Einschlafen: immer 1 am Tag
     // Länge und Uhrzeit regelt die App selbst (Lernmodus): hier nur anzeigen, ändern unter Kanäle > Erweitert
     if (Q.mode === "wissen") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Wissen: animierte Erklärvideos auf Deutsch, " + (Q.slots || []).map(x => x + " Uhr").join(" und ") + " · " + (Q.doku_open ? Q.doku_open + " Video" + (Q.doku_open === 1 ? "" : "s") + " bereit" : "wartet auf neue Skripte") }));
     if (Q.mode === "doku") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Doku zum Einschlafen auf Deutsch, ca. 1 Stunde · " + (Q.doku_open ? Q.doku_open + " Doku" + (Q.doku_open === 1 ? "" : "s") + " bereit" : "wartet auf die nächste Doku") }));
-    else if (Q.mode !== "wissen") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Länge " + (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "wählt der Lernmodus") + " · letztes Video ab " + Q.hour + " Uhr" }));
-    n.appendChild(uiFold("qc-set", "Einstellungen", [h("div", { cls: "qc-set" }, [pd, sh, on, now]), Q.mode === "wissen" ? h("p", { cls: "label", text: "Uhrzeit und Format wählt die App selbst." }) : h("p", { cls: "label" }, [h("span", { text: "Länge und Uhrzeit: " }), h("a", { href: "#kanal/erweitert", text: "Kanäle > Erweitert" })])], (Q.per_day || 1) + " am Tag · " + (Q.on ? "an" : "pausiert")));
+    else if (Q.mode !== "wissen" && Q.mode !== "pixel") n.appendChild(h("p", { cls: "label", text: "Läuft automatisch · Länge " + (Q.length && Q.length !== "auto" ? (Number(Q.length) / 60) + " Std." : "wählt der Lernmodus") + " · letztes Video ab " + Q.hour + " Uhr" }));
+    n.appendChild(uiFold("qc-set", "Einstellungen", [h("div", { cls: "qc-set" }, [pd, sh, on, now]), Q.mode === "wissen" || Q.mode === "pixel" ? h("p", { cls: "label", text: "Uhrzeit und Format wählt die App selbst." }) : h("p", { cls: "label" }, [h("span", { text: "Länge und Uhrzeit: " }), h("a", { href: "#kanal/erweitert", text: "Kanäle > Erweitert" })])], (Q.per_day || 1) + " am Tag · " + (Q.on ? "an" : "pausiert")));
 
     var pl = clear($("qcPlan"));
     plan.forEach(function (p, i) {
@@ -7224,7 +7254,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
 
     var le = clear($("qcLearn")), L = Q.learn || {};
-    var groups = Q.mode === "wissen" ? [["art", "Format (lernt mit, welches am besten läuft)"], ["nachbau_ja", "Gewinner nachbauen"], ["zeit", "Uhrzeit"]]
+    var groups = Q.mode === "pixel" ? [["zeit", "Uhrzeit"]] : Q.mode === "wissen" ? [["art", "Format (lernt mit, welches am besten läuft)"], ["nachbau_ja", "Gewinner nachbauen"], ["zeit", "Uhrzeit"]]
       : [["scene", "Szene"], ["minutes", "Länge"], ["inhalt", "Geschichte oder nur Szene"], ["zeit", "Uhrzeit"], ["title_style", "Titel-Stil"], ["thumb_style", "Vorschaubild"], ["sound", "Klang"]];
     if (Q.mode === "wissen") {
       var gw = Q.gewinner || [];
@@ -7252,12 +7282,18 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         id.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: Q.arten[a] })]), h("div", { cls: "n" }, [h("b", { text: nf.format(c) }), h("span", { text: c === 1 ? "Skript" : "Skripte" })])]));
       });
     }
-    if (Q.mode !== "wissen") (Q.ideas || []).forEach(function (i) {
+    if (Q.mode === "pixel" && idH) {
+      idH.querySelector("h2").textContent = "Bereit";
+      idH.querySelector(".sub").textContent = "Ungesendete Pixel-Skripte in pixelkoerper/, die tägliche Aufgabe legt jeden Tag drei an";
+      id.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: "Pixel-Videos" })]), h("div", { cls: "n" }, [h("b", { text: nf.format(Q.doku_open || 0) }), h("span", { text: "bereit" })])]));
+    }
+    if (Q.mode !== "wissen" && Q.mode !== "pixel") (Q.ideas || []).forEach(function (i) {
       id.appendChild(h("div", { cls: "qc-row" }, [h("div", null, [h("b", { text: i.title }), h("span", { text: i.scene + " · Ton: " + i.layers })]),
         h("div", { cls: "n" }, [h("span", { text: i.used ? i.used + "× gezeigt" : "neu" })])]));
     });
 
     var brSub = $("qcBrand").parentNode.querySelector(".sub");
+    if (brSub && Q.mode === "pixel") brSub.textContent = "Banner, Profilbild und Wasserzeichen im Pixel-Look für Pixelkörper (Deutsch) und Pixel Body (Englisch). Zum Herunterladen anklicken.";
     if (brSub && Q.mode === "wissen") brSub.textContent = "Name, Banner, Profilbild und Wasserzeichen im Wissen-Look. Zum Herunterladen anklicken.";
     var br = clear($("qcBrand")), grid = h("div", { cls: "qc-brand" }), pre = Q.brand_prefix || "quiet-corner", qn = Q.name ? "?n=" + encodeURIComponent(Q.name) : "";
     if (Q.mode === "wissen") {   // neuer Kanalname: Banner und Beschreibung werden damit gebaut, Umbenennen selbst nur in YouTube Studio
@@ -7270,6 +7306,19 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       });
       br.appendChild(h("div", { cls: "qc-set", style: "align-items:flex-end;margin:0 0 6px" }, [h("div", { cls: "field", style: "flex:1;min-width:200px;max-width:340px" }, [h("label", { for: "qcName", text: "Kanalname" }), nm]), dl, sv]));
       br.appendChild(h("p", { cls: "label", text: "Den Namen selbst ändert YouTube nur von Hand: YouTube Studio > Anpassung > Grundlegende Infos > Name." }));
+    }
+    if (Q.mode === "pixel") {   // ein Auftritt je Sprache, setzt die Zentrale selbst
+      [["pixel-de", "Pixelkörper (Deutsch)"], ["pixel-en", "Pixel Body (Englisch)"]].forEach(function (x) {
+        grid.appendChild(h("figure", null, [h("div", { cls: "ims" }, [
+          h("a", { href: "relax-brand/" + x[0] + "-banner-A.jpg", download: x[0] + "-banner.jpg" }, [h("img", { src: "relax-brand/" + x[0] + "-banner-A.jpg", alt: "Banner " + x[1], loading: "lazy" })]),
+          h("a", { href: "relax-brand/" + x[0] + "-profil-A.png", download: x[0] + "-profil.png" }, [h("img", { src: "relax-brand/" + x[0] + "-profil-A.png", alt: "Profilbild " + x[1], loading: "lazy" })])]),
+          h("figcaption", { text: x[1] }),
+          h("div", { cls: "qc-set" }, [h("a", { cls: "link", href: "relax-brand/" + x[0] + "-kanaltext.txt", target: "_blank", rel: "noopener", text: "Kanaltext" }),
+            h("a", { cls: "link", href: "relax-brand/" + x[0] + "-wasserzeichen.png", download: x[0] + "-wasserzeichen.png", text: "Wasserzeichen" })])]));
+      });
+      br.appendChild(grid);
+      br.appendChild(h("p", { cls: "label", style: "margin-top:12px", text: "Banner, Wasserzeichen und Beschreibung setzt die Zentrale auf beiden Kanälen selbst. Name und Profilbild lässt YouTube nur von Hand ändern: YouTube Studio > Anpassung." }));
+      return;
     }
     Object.keys(Q.variants || {}).forEach(function (v) {
       var set = h("button", { cls: "btn sm" + (Q.banner === v ? " primary" : ""), type: "button", text: Q.banner === v ? "Ist eingestellt" : "Diesen Banner nehmen" });
@@ -7973,23 +8022,28 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     return [due ? "todo" : done >= P.length ? "done" : "ok", due ? "Zu tun" : done >= P.length ? "Erledigt" : "Läuft", done + " von " + P.length + " gepostet", due ? stNum(due, "Post ist dran", "Posts sind dran") : null];
   }
   // Dritter Kanal: seit 09.12.2026 Wissen-Kanal mit eigenem Namen (relax_name, Standard „Bohne erklärt“)
-  function qcIsWissen(d) { var Q = (d && d.relax_channel) || {}; return !Q.mode || Q.mode === "wissen"; }
-  function qcName(d) { var Q = (d && d.relax_channel) || {}; return qcIsWissen(d) ? (Q.name || "Bohne erklärt") : "Quiet Corner"; }
+  // Seit 14.12.2026 Pixelkörper (relax_mode „pixel“): Körper im Pixel-Look, ohne Stimme, 3 am Tag, Englisch auf „Pixel Body“
+  function qcIsPixel(d) { var Q = (d && d.relax_channel) || {}; return !Q.mode || Q.mode === "pixel"; }
+  function qcIsWissen(d) { var Q = (d && d.relax_channel) || {}; return Q.mode === "wissen" || qcIsPixel(d); }
+  function qcName(d) { var Q = (d && d.relax_channel) || {}; return qcIsPixel(d) ? (Q.name || "Pixelkörper") : qcIsWissen(d) ? (Q.name || "Bohne erklärt") : "Quiet Corner"; }
   function qcBrandName(d) {
     var nm = qcName(d);
     PAGES.ruhe.name = nm;
     if ($("qcNav")) $("qcNav").textContent = nm;
     if ($("qcH1")) $("qcH1").textContent = nm;
-    if ($("qcIntro")) $("qcIntro").textContent = qcIsWissen(d)
+    if ($("qcIntro")) $("qcIntro").textContent = qcIsPixel(d)
+      ? "Dein dritter Kanal: was im Körper passiert, als Pixel-Animation ohne Stimme, im Takt der Musik. Die Zentrale baut jedes Video auf Deutsch und Englisch, lädt täglich drei hoch und schickt die englische Fassung auf Pixel Body. Du musst nichts tun."
+      : qcIsWissen(d)
       ? "Dein dritter Kanal mit animierten Wissensvideos auf Deutsch: Erklärung, Was wäre wenn, wahre Geschichte und Wissenschaft hinter Serien. Die Zentrale zeichnet und vertont sie, lernt, welches Format am besten läuft, baut Gewinner mit neuem Thema nach und lädt täglich zwei hoch. Du musst nichts tun."
       : "Dein dritter Kanal. Die Zentrale baut die Videos und lädt sie von selbst hoch. Du musst nichts tun.";
-    INTRO["ruhe/plan"] = qcIsWissen(d) ? "Hier siehst du, welche Wissen-Videos als Nächstes auf " + nm + " kommen. Das läuft von selbst." : "Hier siehst du, welches lange Video als Nächstes auf " + nm + " kommt. Das läuft von selbst.";
+    INTRO["ruhe/plan"] = qcIsPixel(d) ? "Hier siehst du, welche Pixel-Videos als Nächstes auf " + nm + " kommen. Das läuft von selbst." : qcIsWissen(d) ? "Hier siehst du, welche Wissen-Videos als Nächstes auf " + nm + " kommen. Das läuft von selbst." : "Hier siehst du, welches lange Video als Nächstes auf " + nm + " kommt. Das läuft von selbst.";
     INTRO["ruhe/hoch"] = "Hier siehst du alle Videos, die " + nm + " schon hochgeladen hat.";
-    INTRO["ruhe/lernen"] = qcIsWissen(d) ? "Hier siehst du, welches Format (Erklärung, Was wäre wenn, Geschichte, Serien) die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden." : "Hier siehst du, welche Szenen und Längen die meisten Aufrufe bringen.";
+    INTRO["ruhe/lernen"] = qcIsPixel(d) ? "Hier siehst du, zu welcher Uhrzeit die Pixel-Videos die meisten Aufrufe bringen." : qcIsWissen(d) ? "Hier siehst du, welches Format (Erklärung, Was wäre wenn, Geschichte, Serien) die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden." : "Hier siehst du, welche Szenen und Längen die meisten Aufrufe bringen.";
   }
   function qcKind(d, x) {   // kurze Zeile je Video: Format und Short/lang statt Stunden
     var Q = (d && d.relax_channel) || {};
     if (!qcIsWissen(d)) return ((x.minutes || 0) / 60) + " Std.";
+    if (qcIsPixel(d)) return "Pixel-Short" + (x.en_video_id ? " · auch auf Pixel Body" : "");
     var a = x.art && String((Q.arten || {})[x.art] || "").replace(/\s*\(.*\)$/, "");
     return (a ? a + " · " : "") + (x.short === false || x.scene_name === "Langes Video" ? "langes Video" : "Short");
   }
@@ -8224,9 +8278,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     S.timer = setTimeout(function () {
       load().then(function (d) {
         if (!S.live || !d) return;
-        var c = (d.connect || {}).status, c2 = (d.connect_clip || {}).status, c3 = (d.connect_relax || {}).status, c4 = (d.connect_en || {}).status;
+        var c = (d.connect || {}).status, c2 = (d.connect_clip || {}).status, c3 = (d.connect_relax || {}).status, c4 = (d.connect_en || {}).status, c5 = (d.connect_pxen || {}).status;
         var wait = function (x) { return x === "code" || x === "start"; };
-        poll(d.busy || wait(c) || wait(c2) || wait(c3) || wait(c4) ? 4000 : 30000);
+        poll(d.busy || wait(c) || wait(c2) || wait(c3) || wait(c4) || wait(c5) ? 4000 : 30000);
       });
     }, ms);
   }
