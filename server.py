@@ -74,8 +74,10 @@ thumb_lock = threading.Lock()  # Thumbnails nacheinander bauen (Chromium)
 
 
 def _qn(cfg):
-    """Name des dritten Kanals für Meldungen (seit 09.12.2026 Wissen-Kanal, Standard „Bohne erklärt“)."""
-    if (cfg.get("relax_mode") or "wissen") != "wissen":
+    """Name des dritten Kanals für Meldungen (seit 14.12.2026 Pixelkörper, vorher Wissen-Kanal „Bohne erklärt“)."""
+    if (cfg.get("relax_mode") or "pixel") == "pixel":
+        return cfg.get("relax_name") or "Pixelkörper"
+    if cfg.get("relax_mode") != "wissen":
         return "Quiet Corner"
     import wissen
     return cfg.get("relax_name") or wissen.NAME
@@ -84,7 +86,7 @@ def _qn(cfg):
 relax_waiting = threading.Event()  # Quiet Corner wartet auf den Renderer: andere Aufgaben lassen ihn frei
 relax_lock = threading.Lock()  # Entspannungskanal: baut und lädt ein langes Video, unabhängig vom Hauptkanal
 clipi_lock = threading.Lock()  # Clipi lädt auf den eigenen Clip-Kanal hoch, unabhängig vom Hauptkanal
-status = {"busy": "", "connect": {"status": "idle"}, "connect_clip": {"status": "idle"}, "connect_relax": {"status": "idle"}, "connect_en": {"status": "idle"}, "oauth_states": {}}
+status = {"busy": "", "connect": {"status": "idle"}, "connect_clip": {"status": "idle"}, "connect_relax": {"status": "idle"}, "connect_en": {"status": "idle"}, "connect_pxen": {"status": "idle"}, "oauth_states": {}}
 _tts = None
 _tts_lock = threading.Lock()
 
@@ -1475,6 +1477,24 @@ def relax_brand_files():
     import entspannung
     folder = store.path("relax-brand")
     cfg = store.config()
+    if cfg.get("relax_mode", "pixel") == "pixel":   # seit 14.12.2026: Pixelkörper im Pixel-Look
+        import pixelkoerper
+        out = {}
+        for lang, name in (("de", cfg.get("relax_name") or pixelkoerper.NAME), ("en", cfg.get("pxen_name") or pixelkoerper.NAME_EN)):
+            want = [f"pixel-{lang}-banner.jpg", f"pixel-{lang}-profil.png", f"pixel-{lang}-wasserzeichen.png", f"pixel-{lang}-kanaltext.txt"]
+            try:
+                with open(os.path.join(folder, f"pixel-{lang}-name.txt"), encoding="utf-8") as f:
+                    same = f.read() == name
+            except OSError:
+                same = False
+            if not same or not all(os.path.exists(os.path.join(folder, f)) for f in want):
+                pixelkoerper.branding(folder, lang, name)
+                with open(os.path.join(folder, f"pixel-{lang}-name.txt"), "w", encoding="utf-8") as f:
+                    f.write(name)
+            out.update({f: os.path.join(folder, f) for f in want})
+            # gleiche Namen wie bei den Varianten A/B/C, damit die Karte „Banner“ in der Zentrale sie zeigt
+            out[f"pixel-{lang}-banner-A.jpg"], out[f"pixel-{lang}-profil-A.png"] = out[want[0]], out[want[1]]
+        return out
     if cfg.get("relax_mode", "wissen") == "wissen":
         import wissen
         name = cfg.get("relax_name") or wissen.NAME
@@ -1506,9 +1526,13 @@ def relax_apply_branding(variant=None):
     variant = variant or cfg.get("relax_banner", "A")
     try:
         files = relax_brand_files()
-        mode = cfg.get("relax_mode", "wissen")
+        mode = cfg.get("relax_mode", "pixel")
         pre, wm = "quiet-corner", "quiet-corner-wasserzeichen.png"
-        if mode == "wissen":   # seit 09.12.2026: animierte Erklärvideos auf Deutsch, neuer Name, Banner und Wasserzeichen
+        if mode == "pixel":    # seit 14.12.2026: Pixelkörper
+            import pixelkoerper
+            desc, keys, lang = pixelkoerper.channel_description("de", cfg.get("relax_name")), pixelkoerper.KEYWORDS["de"], "de"
+            pre, wm, variant = "pixel-de", "pixel-de-wasserzeichen.png", None
+        elif mode == "wissen":   # seit 09.12.2026: animierte Erklärvideos auf Deutsch, neuer Name, Banner und Wasserzeichen
             import wissen
             desc, keys, lang = wissen.channel_description(cfg.get("relax_name") or wissen.NAME), wissen.CHANNEL_KEYWORDS, "de"
             pre, wm = "wissen", "wissen-wasserzeichen.png"
@@ -1517,7 +1541,7 @@ def relax_apply_branding(variant=None):
             desc, keys, lang = doku.CHANNEL_DESCRIPTION, doku.CHANNEL_KEYWORDS, "de"
         else:
             desc, keys, lang = entspannung.CHANNEL_DESCRIPTION, entspannung.CHANNEL_KEYWORDS, "en"
-        yt.set_branding({**cfg, "refresh_token": cfg["relax_token"]}, files[f"{pre}-banner-{variant}.jpg"],
+        yt.set_branding({**cfg, "refresh_token": cfg["relax_token"]}, files[f"{pre}-banner-{variant}.jpg" if variant else f"{pre}-banner.jpg"],
                         desc, keys, language=lang, country="DE")
         try:
             yt.set_watermark({**cfg, "refresh_token": cfg["relax_token"]}, files[wm])
@@ -1526,7 +1550,7 @@ def relax_apply_branding(variant=None):
             store.log("warn", f"Quiet Corner: Wasserzeichen nicht gesetzt: {e}")
         info = store.read("relax.json", {}) or {}
         info["branded"] = {"variant": variant, "at": store.now().isoformat(timespec="seconds"), "lang": lang, "mode": mode,
-                           "name": cfg.get("relax_name") if mode == "wissen" else None}
+                           "name": cfg.get("relax_name") if mode in ("wissen", "pixel") else None}
         store.write("relax.json", info)
         store.log("ok", f"Quiet Corner: Banner {variant} und Kanalbeschreibung gesetzt.")
         return True
@@ -1551,7 +1575,9 @@ RELAX_DOKU_WAIT = ("Quiet Corner macht jetzt „Doku zum Einschlafen“ (ca. 1 S
 
 def post_relax(manual=False):
     """Quiet Corner: seit 09.12.2026 Standard „Wissen“ (wissen.py, animierte Erklärvideos), sonst Doku oder die alte Mischung."""
-    mode = store.config().get("relax_mode", "wissen")
+    mode = store.config().get("relax_mode", "pixel")
+    if mode == "pixel":
+        return post_relax_pixel(manual)
     if mode == "wissen":
         return post_relax_wissen(manual)
     if mode == "doku":
@@ -1568,6 +1594,163 @@ def _relax_tried(note=None):
         info = store.read("relax.json", {}) or {}
         info["notice"] = note
         store.write("relax.json", info)
+
+
+def pxen_cfg():
+    cfg = store.config()
+    return {**cfg, "refresh_token": cfg["pxen_token"], "privacy": "public"}
+
+
+def pxen_connection_expired():
+    store.save_config(pxen_token="", pxen_expired=True)
+    status["connect_pxen"] = {"status": "idle"}
+    store.log("warn", "Die Verbindung zu Pixel Body (englisch) ist abgelaufen. Bitte unter Pixelkörper neu verbinden.")
+
+
+def connect_pxen_channel():
+    """Englischer Pixel-Kanal „Pixel Body“ (seit 14.12.2026): eigener Token, bekommt dieselben Pixel-Videos mit englischen Texten."""
+    cfg = store.config()
+    try:
+        code = yt.device_start(cfg["client_id"])
+        status["connect_pxen"] = {"status": "code", "user_code": code["user_code"],
+                                  "verification_url": code.get("verification_url", "https://www.google.com/device"),
+                                  "expires_at": code["expires_at"]}
+        token = yt.device_wait(cfg["client_id"], cfg["client_secret"], code)
+        ch = yt.channel({**cfg, "refresh_token": token})
+        others = [(store.read(f, {}) or {}).get("id") for f in ("channel.json", "clipchannel.json", "relaxchannel.json", "enchannel.json")]
+        if ch["id"] in [o for o in others if o]:
+            raise RuntimeError("Das ist ein Kanal, der schon verbunden ist. Wähle bei Google den neuen Kanal „Pixel Body“ aus.")
+        store.write("pxenchannel.json", ch)
+        store.save_config(pxen_token=token, pxen_expired=False)
+        status["connect_pxen"] = {"status": "verbunden"}
+        store.log("ok", f"Pixel Body verbunden: {ch.get('title', 'YouTube')}. Ab jetzt kommt jedes Pixel-Video auch auf Englisch.")
+        pxen_apply_branding()
+    except Exception as e:
+        status["connect_pxen"] = {"status": "fehler", "message": str(e)}
+        store.log("error", f"Verbindung zu Pixel Body fehlgeschlagen: {e}")
+
+
+def pxen_apply_branding():
+    """Banner, Wasserzeichen, englische Beschreibung auf Pixel Body (Name und Profilbild nur von Hand in YouTube Studio)."""
+    import pixelkoerper
+    cfg = store.config()
+    if not cfg.get("pxen_token"):
+        return False
+    name = cfg.get("pxen_name") or pixelkoerper.NAME_EN
+    try:
+        files = pixelkoerper.branding(store.path("pxen-brand"), "en", name)
+        c = pxen_cfg()
+        yt.set_branding(c, files["pixel-en-banner.jpg"], pixelkoerper.channel_description("en", name), pixelkoerper.KEYWORDS["en"],
+                        language="en", country="US")
+        try:
+            yt.set_watermark(c, files["pixel-en-wasserzeichen.png"])
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"Pixel Body: Wasserzeichen nicht gesetzt: {e}")
+        info = store.read("relax.json", {}) or {}
+        info["pxen_branded"] = {"name": name, "at": store.now().isoformat(timespec="seconds")}
+        store.write("relax.json", info)
+        store.log("ok", f"Pixel Body: Banner, Wasserzeichen und Beschreibung gesetzt ({name}).")
+        return True
+    except Exception as e:  # noqa: BLE001
+        store.log("warn", f"Pixel Body: Auftritt nicht gesetzt: {e}")
+        return False
+
+
+def _pixel_comment(rcfg, video_id, text):
+    """Frage-Kommentar unter dem Video. Klappt nur, wenn der Zugang Kommentare erlaubt, sonst still weiter."""
+    try:
+        yt.post_comment(yt.reply_client(rcfg), video_id, text)
+    except Exception as e:  # noqa: BLE001
+        store.log("info", f"Frage-Kommentar nicht gesetzt ({e})"[:200])
+
+
+def post_relax_pixel(manual=False):
+    """Pixelkörper (seit 14.12.2026, Julius: „jeden Tag 3 Videos, verschiedene Themen, dazu ein englischer Kanal“):
+    nächstes ungesendetes Skript aus pixelkoerper/ rendern (pixel/film.py, ca. 1 bis 2 Minuten, beide Sprachen auf einmal),
+    deutsch auf den dritten Kanal, englisch auf Pixel Body, wenn verbunden. Keine Stimme, kein Chromium."""
+    import shutil
+    import pixelkoerper
+    if not relax_lock.acquire(blocking=False):
+        return False
+    folder = store.path("relax")
+    try:
+        cfg = store.config()
+        if not cfg["relax_token"]:
+            return False
+        ups = (store.read("relax.json", {}) or {}).get("uploads") or []
+        sk = pixelkoerper.pick(ups)
+        if not sk:
+            _relax_tried("Kein neues Pixel-Video da. Die tägliche Skript-Aufgabe legt jeden Tag drei in pixelkoerper/ an.")
+            relax_phase("")
+            return False
+        relax_phase("Wartet, bis der Server frei ist (ein laufender Short wird noch fertig)")
+        relax_waiting.set()
+        try:
+            got = work_lock.acquire(timeout=4 * 3600 if not manual else 30 * 60)
+        finally:
+            relax_waiting.clear()
+        if not got:
+            raise RuntimeError("Der Server rendert gerade einen anderen Short, später noch einmal.")
+        try:
+            relax_phase("Baut das Pixel-Video (Deutsch und Englisch, ca. 2 Minuten)")
+            shutil.rmtree(folder, ignore_errors=True)
+            status["busy"] = f"Baut {_qn(cfg)}: {sk['titel']['de']}"
+            with working("studio", task=f"Baut ein Pixel-Video für {_qn(cfg)}"):
+                files = pixelkoerper.render(sk, folder)
+        finally:
+            status["busy"] = ""
+            work_lock.release()
+        rcfg = {**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}
+        relax_phase("Lädt das Pixel-Video hoch")
+        with working("publisher", task=f"Lädt ein Pixel-Video auf {_qn(cfg)} hoch"):
+            video_id = yt.upload(rcfg, files["de"], pixelkoerper.meta(sk, "de"))
+        _pixel_comment(rcfg, video_id, pixelkoerper.frage(sk, "de"))
+        en_id, en_err = None, None
+        if cfg.get("pxen_token") and cfg.get("pxen_on", True):
+            try:
+                ecfg = pxen_cfg()
+                en_id = yt.upload(ecfg, files["en"], pixelkoerper.meta(sk, "en"))
+                _pixel_comment(ecfg, en_id, pixelkoerper.frage(sk, "en"))
+            except Exception as e:  # noqa: BLE001
+                en_err = str(e)[:200]
+                store.log("warn", f"Pixel Body: englisches Video nicht hochgeladen: {e}")
+                if yt.is_expired(e):
+                    pxen_connection_expired()
+        day = store.now().date().isoformat()
+        with store.LOCK:
+            st = store.state()
+            st["relax_today_n"] = (int(st.get("relax_today_n", 1)) + 1) if st.get("relax_last") == day else 1
+            st["relax_last"], st["relax_n"] = day, int(st.get("relax_n", 0)) + 1
+            store.write("state.json", st)
+        info = store.read("relax.json", {}) or {}
+        info["error"], info["notice"] = None, ""
+        info["uploads"] = (info.get("uploads") or [])[-200:] + [{
+            "video_id": video_id, "title": sk["titel"]["de"], "idea": None, "scene": "pixel", "minutes": 0.3,
+            "at": day, "hour": store.now().hour, "thumb": False, "teaser_id": None, "views": 0, "pixel": sk["id"],
+            "intro": sk["intro"], "short": True, "lang": "de", "en_video_id": en_id, "en_error": en_err}]
+        store.write("relax.json", info)
+        relax_phase("")
+        store.log("ok", f"{_qn(cfg)}: Pixel-Video hochgeladen: {sk['titel']['de']}" + (" (auch auf Pixel Body)" if en_id else ""))
+        br = info.get("branded") or {}
+        if br.get("mode") != "pixel" or br.get("name") != cfg.get("relax_name"):
+            relax_apply_branding()   # Beschreibung, Banner und Wasserzeichen auf Pixelkörper umstellen
+        if cfg.get("pxen_token") and not info.get("pxen_branded"):
+            pxen_apply_branding()
+        return True
+    except Exception as e:
+        traceback.print_exc()
+        relax_phase("")
+        info = store.read("relax.json", {}) or {}
+        info["error"] = str(e)[:300]
+        store.write("relax.json", info)
+        _relax_tried()
+        if yt.is_expired(e):
+            relax_connection_expired()
+        store.log("error", f"Pixel-Video für {_qn(cfg)} fehlgeschlagen: {e}", kind="error")
+        return False
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+        relax_lock.release()
 
 
 def post_relax_wissen(manual=False):
@@ -2075,6 +2258,16 @@ def relax_refresh_stats(cfg):
             u["views"], u["likes"] = stats[u["video_id"]]["views"], stats[u["video_id"]]["likes"]
         if u.get("teaser_id") in stats:
             u["teaser_views"] = stats[u["teaser_id"]]["views"]
+    en_ids = [u["en_video_id"] for u in info.get("uploads") or [] if u.get("en_video_id")]
+    if en_ids and cfg.get("pxen_token"):   # Pixel Body: Aufrufe der englischen Fassung
+        try:
+            est = yt.video_stats({**cfg, "refresh_token": cfg["pxen_token"]}, en_ids)
+            for u in info.get("uploads") or []:
+                if u.get("en_video_id") in est:
+                    u["en_views"] = est[u["en_video_id"]]["views"]
+        except Exception as e:  # noqa: BLE001
+            if yt.is_expired(e):
+                pxen_connection_expired()
     info["stats_at"] = store.now().isoformat(timespec="seconds")
     store.write("relax.json", info)
 
@@ -2437,7 +2630,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, open(os.path.join(WEB, "icon.png"), "rb").read(), "image/png", cache="max-age=86400")
         if p.startswith("/relax-brand/"):
             name = p[len("/relax-brand/"):]
-            if not re.fullmatch(r"(quiet-corner|wissen)-(banner-[ABC]\.jpg|profil-[ABC]\.png|kanaltext\.txt|wasserzeichen\.png)", name):
+            if not re.fullmatch(r"(quiet-corner|wissen|pixel-de|pixel-en)-(banner-[ABC]\.jpg|profil-[ABC]\.png|kanaltext\.txt|wasserzeichen\.png)", name):
                 return self.send(404, {"error": "Nicht gefunden"})
             try:
                 file = relax_brand_files().get(name)
@@ -2452,7 +2645,7 @@ class Handler(BaseHTTPRequestHandler):
             if time.time() - _last_refresh[0] > 5 * 60:  # Website offen: Aufrufe frisch holen
                 _last_refresh[0] = time.time()
                 background(refresh_stats)
-            dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"],
+            dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"], "connect_pxen": status["connect_pxen"],
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
@@ -2852,6 +3045,24 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
             status["connect_en"] = {"status": "start"}
             background(connect_en_channel)
+            return self.send(200, {"ok": True})
+        if p == "/api/pxen/connect":
+            cfg = store.config()
+            if not (cfg["client_id"] and cfg["client_secret"] and cfg["refresh_token"]):
+                return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
+            status["connect_pxen"] = {"status": "start"}
+            background(connect_pxen_channel)
+            return self.send(200, {"ok": True})
+        if p == "/api/pxen/disconnect":
+            store.save_config(pxen_token="", pxen_expired=False)
+            store.write("pxenchannel.json", None)
+            status["connect_pxen"] = {"status": "idle"}
+            store.log("warn", "Pixel Body getrennt. Die Pixel-Videos laufen nur noch auf Deutsch.")
+            return self.send(200, {"ok": True})
+        if p == "/api/pxen/branding":
+            if not store.config().get("pxen_token"):
+                return self.send(400, {"error": "Pixel Body ist nicht verbunden."})
+            background(pxen_apply_branding)
             return self.send(200, {"ok": True})
         if p == "/api/en/disconnect":
             store.save_config(en_token="", en_expired=False)

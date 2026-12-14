@@ -1,0 +1,29 @@
+{
+  "id": "0003-sonnenbrand",
+  "titel": {"de": "Was macht ein Sonnenbrand in deiner Haut? ☀️", "en": "What does sunburn do to your skin? ☀️"},
+  "haken": {"de": ["WAS MACHT DIE", "SONNE MIT DIR?"], "en": ["WHAT IS THE SUN", "DOING TO YOU?"]},
+  "intro": "sonne",
+  "phasen": [
+    {"ereignis": "uv", "schritte": 6, "langsam": true, "zeit": "minuten",
+     "text": {"de": ["UV-STRAHLEN DRINGEN", "IN DIE OBERHAUT"], "en": ["UV RAYS SHOOT", "INTO YOUR SKIN"]},
+     "label": {"de": "UV-STRAHLEN", "en": "UV RAYS"}},
+    {"ereignis": "dna", "schritte": 6, "langsam": true, "zeit": "minuten",
+     "text": {"de": ["SIE BESCHÄDIGEN", "DIE DNA DER ZELLEN"], "en": ["THEY DAMAGE", "THE CELLS' DNA"]},
+     "label": {"de": "DNA-SCHADEN", "en": "DNA DAMAGE"}},
+    {"ereignis": "roetung", "schritte": 6, "langsam": true, "zeit": "stunden",
+     "text": {"de": ["ADERN WERDEN WEIT,", "DIE HAUT WIRD ROT"], "en": ["VESSELS WIDEN,", "YOUR SKIN TURNS RED"]},
+     "label": {"de": "ADERN", "en": "VESSELS"}},
+    {"ereignis": "melanin", "schritte": 8, "zeit": "tage", "zaehler": [2, 4],
+     "text": {"de": ["MELANIN BRÄUNT", "DIE HAUT ALS SCHUTZ"], "en": ["MELANIN TANS", "YOUR SKIN AS A SHIELD"]},
+     "label": {"de": "MELANIN", "en": "MELANIN"}},
+    {"ereignis": "schaelen", "schritte": 10, "zeit": "tage", "zaehler": [4, 7],
+     "text": {"de": ["KAPUTTE ZELLEN", "SCHÄLEN SICH AB"], "en": ["DAMAGED CELLS", "PEEL AWAY"]},
+     "label": {"de": "HAUTFETZEN", "en": "PEELING SKIN"}}
+  ],
+  "ende": {"zeit": "wochen", "text": {"de": ["SONNENCREME", "SPART DIR DAS!"], "en": ["SUNSCREEN", "SAVES YOU THIS!"]}},
+  "frage": {"de": "Wie oft hattest du diesen Sommer einen Sonnenbrand?", "en": "How many sunburns did you get this summer?"},
+  "beschreibung": {"de": "UV-Strahlen dringen in deine Haut, beschädigen die DNA, die Adern werden weit, Melanin bräunt und kaputte Zellen schälen sich ab. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "UV rays get into your skin, damage DNA, vessels widen, melanin tans and damaged cells peel away. Pixel animation, simplified."},
+  "tags": {"de": ["Körper", "Sonnenbrand", "Haut", "Pixel Art", "Wissen"], "en": ["body", "sunburn", "skin", "pixel art", "science"]},
+  "quellen": ["https://en.wikipedia.org/wiki/Sunburn", "https://www.melanoma.institute/sunburn-what-it-does-and-what-to-do"]
+}
