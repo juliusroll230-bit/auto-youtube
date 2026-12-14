@@ -1,17 +1,17 @@
 {
- "videos": 122,
- "median": 837,
+ "videos": 128,
+ "median": 839,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
-   "videos": 17,
-   "median": 893,
+   "videos": 19,
+   "median": 899,
    "faktor": 1.07
   },
   {
    "value": "Warum …?",
-   "videos": 35,
-   "median": 879,
+   "videos": 38,
+   "median": 882,
    "faktor": 1.05
   },
   {
@@ -27,16 +27,16 @@
    "faktor": 0.93
   },
   {
-   "value": "Frage",
-   "videos": 12,
-   "median": 628,
-   "faktor": 0.75
-  },
-  {
    "value": "Aussage/Fakt",
    "videos": 43,
    "median": 531,
    "faktor": 0.63
+  },
+  {
+   "value": "Frage",
+   "videos": 13,
+   "median": 266,
+   "faktor": 0.32
   },
   {
    "value": "Das X, das niemand …",
@@ -48,15 +48,15 @@
  "themenfeld": [
   {
    "value": "Weltall",
-   "videos": 3,
+   "videos": 4,
    "median": 920,
    "faktor": 1.1
   },
   {
    "value": "Körper & Sinne",
-   "videos": 39,
-   "median": 883,
-   "faktor": 1.05
+   "videos": 44,
+   "median": 890,
+   "faktor": 1.06
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
@@ -100,12 +100,12 @@
    "value": "mit",
    "videos": 66,
    "median": 868,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "ohne",
-   "videos": 45,
-   "median": 836,
+   "videos": 51,
+   "median": 839,
    "faktor": 1.0
   }
  ],
@@ -118,8 +118,8 @@
   },
   {
    "value": "Frage an dich",
-   "videos": 46,
-   "median": 883,
+   "videos": 52,
+   "median": 885,
    "faktor": 1.05
   },
   {
@@ -156,8 +156,8 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 96,
-   "median": 866,
+   "videos": 102,
+   "median": 867,
    "faktor": 1.03
   },
   {
@@ -211,17 +211,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum knackt es in deinen Fingern? 🤞",
+   "views": 1036,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0312-erklaert-warum-finger-knacken.json",
+   "welt": "Strichmännchen"
+  },
+  {
    "title": "Der Hund, der mittags am Schultor wartet 🐕",
    "views": 1029,
    "typ": "Erzählte Geschichte",
    "skript": "seed/0423-geschichte-block-hund-wartet-schultor.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum Papa jeden Morgen den Umweg fährt 🚗",
-   "views": 1024,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0422-geschichte-block-papa-umweg-morgens.json",
    "welt": "Blockwelt"
   }
  ],
@@ -255,6 +255,13 @@
    "skript": "seed/0390-stadt-block-nicht-nach-oben.json"
   },
   {
+   "slug": "erklaert-warum-finger-knacken",
+   "title": "Warum knackt es in deinen Fingern? 🤞",
+   "views": 1036,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0312-erklaert-warum-finger-knacken.json"
+  },
+  {
    "slug": "witz-block-stadt-zehntausend-schritte",
    "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
    "views": 1014,
@@ -283,6 +290,6 @@
    "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json"
   }
  ],
- "updated_at": "2026-12-13T21:46:33+00:00",
+ "updated_at": "2026-12-14T14:19:06+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
