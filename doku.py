@@ -15,6 +15,7 @@ kommen aus sleephistory.py (Kapitel beginnen auf vollen Minuten, nur 60 s Bild w
 Skripte: `doku/NNNN-kurzer-name.json`, eins pro Tag von der täglichen Skript-Aufgabe (Felder siehe CLAUDE.md und validate).
 """
 import glob
+import linkfrei
 import json
 import os
 import re
@@ -134,7 +135,7 @@ def meta(h, idea, minutes, chapters):
     lines += [f"{sleephistory.stamp(start * 60)} {t}" for start, t, _ in chapters]
     lines += [f"{sleephistory.stamp(end)} Nur noch {klang}", ""]
     if h.get("sources"):
-        lines += ["Quellen: " + "; ".join(h["sources"]), ""]
+        lines += ["Quellen: " + "; ".join(linkfrei.quellen(h["sources"])), ""]
     lines += [DISCLOSURE, "", "Jeden Abend eine neue Doku. Abonnieren, wenn du morgen wieder einschlafen willst.", "",
               "#dokuzumeinschlafen #einschlafen #wissen"]
     tags, total = [], 0
@@ -151,6 +152,6 @@ def teaser_meta(h, minutes, video_id):
     """Titel und Beschreibung für den Teaser-Short, verweist auf die lange Doku."""
     t = h["title"] if len(h["title"]) <= 90 else h["title"][:90]
     return {"title": f"{t} 🌙",
-            "description": f"{h.get('teaser', '')}\n\nDie ganze Doku zum Einschlafen ({stunden(minutes)}): "
-                           f"https://youtu.be/{video_id}\n\n{DISCLOSURE}",
+            "description": f"{h.get('teaser', '')}\n\nDie ganze Doku zum Einschlafen ({stunden(minutes)}) "
+                           f"findest du auf dem Kanal.\n\n{DISCLOSURE}",
             "tags": TAGS[:6], "language": "de", "category": "27"}

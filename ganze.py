@@ -17,6 +17,7 @@ Ab dem nächsten Tag geht 1 Ausschnitt pro Tag auf einen normalen Sendeplatz ab 
 Lernmerkmal „Ganze Geschichte (lange Videos)“: ganze Geschichte gegen normale lange Videos (Aufrufe, Wiedergabezeit).
 """
 import datetime as dt
+import linkfrei
 import glob
 import json
 import os
@@ -131,7 +132,7 @@ def finish_spec(spec, total, timings):
     desc = (spec.get("description") or "").rstrip()
     lines = [desc, "", "Kapitel:"] + [f"{_mmss(t)} {txt}" for t, txt in ch]
     if spec.get("quellen"):
-        lines += ["", "Geprüft mit: " + ", ".join(spec["quellen"])]
+        lines += ["", "Geprüft mit: " + ", ".join(linkfrei.quellen(spec["quellen"]))]
     lines += ["", DISCLOSURE]
     return {**spec, "title": title[:100], "description": "\n".join(lines).strip(),
             "thumb_text": [f"{thema} | in {m} Minuten", f"Alles in {m} Minuten"], "_minutes": m, "_chapter_times": ch}
@@ -177,7 +178,8 @@ def cut_spec(spec, m, long_id, k):
     return {"slug": f"{spec['slug']}-ausschnitt-{k + 1}", "title": title, "niche": spec.get("niche"), "stil": "cartoon",
             "segments": spec["segments"][m["first"]:m["last"]], "ausschnitt": True, "quelle_lang": long_id,
             "description": (f"Ausschnitt aus „{spec.get('_upload_title') or spec.get('title')}“, Kapitel „{m['chapter']}“.\n"
-                            f"Die ganze Geschichte: https://youtu.be/{long_id}\n\n{DISCLOSURE}\n\n#shorts #geschichte"),
+                            "Die ganze Geschichte findest du auf dem Kanal.\n\n"
+                            f"{DISCLOSURE}\n\n#shorts #geschichte"),
             "tags": (spec.get("tags") or [])[:8] + ["shorts"], "language": "de"}
 
 

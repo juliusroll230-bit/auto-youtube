@@ -31,7 +31,7 @@ NICHE_QUERY = {
     "Geld": "money coins",
     "Geografie": "aerial landscape",
 }
-CREDIT = {"pixabay": "Pixabay (pixabay.com)", "pexels": "Pexels (pexels.com)"}
+CREDIT = {"pixabay": "Pixabay", "pexels": "Pexels"}   # ohne Adresse: keine Links in Beschreibungen
 
 
 def provider(key):

@@ -9,6 +9,7 @@ Der deutsche Kanal ist der bisherige dritte Kanal (relax_token, relax_mode „pi
 Token (pxen_token, Kanäle > Pixel Body). Uploads stehen in relax.json (Feld "pixel", dazu "en_video_id").
 """
 import json
+import linkfrei
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -80,7 +81,7 @@ def meta(sk, lang):
     """Titel, Beschreibung und Tags für den Upload (Deutsch oder Englisch)."""
     desc = sk["beschreibung"][lang].rstrip()
     head = "Quellen" if lang == "de" else "Sources"
-    desc += f"\n\n{head}:\n" + "\n".join(f"• {q}" for q in sk["quellen"])
+    desc += f"\n\n{head}:\n" + "\n".join(f"• {q}" for q in linkfrei.quellen(sk["quellen"]))
     desc += "\n\n" + DISCLOSURE[lang]
     return {"title": sk["titel"][lang], "description": desc, "tags": list(sk["tags"][lang])[:15],
             "language": lang, "category": "27", "footer": ""}

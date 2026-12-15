@@ -12,6 +12,7 @@ Der Aufbau folgt dem bewährten Erklär-Muster: Frage als Haken, verbreiteter Ir
 steigern, der Mechanismus mit echter Zahl, die Auflösung. Fakten mit zwei Quellen (Feld "quellen").
 """
 import datetime as _dt
+import linkfrei
 import json
 import os
 import random
@@ -199,7 +200,7 @@ def meta(spec):
     src = spec.get("quellen") or []
     desc = str(spec.get("description") or "").rstrip()
     if src and "Quellen" not in desc:
-        desc += "\n\nQuellen:\n" + "\n".join(f"• {q}" for q in src)
+        desc += "\n\nQuellen:\n" + "\n".join(f"• {q}" for q in linkfrei.quellen(src))
     desc += "\n\n" + DISCLOSURE
     return {"title": spec["title"], "description": desc, "tags": (spec.get("tags") or [])[:15],
             "language": "de", "category": "27", "footer": "", "laenge": "lang" if cartoon.is_long(spec) else None}

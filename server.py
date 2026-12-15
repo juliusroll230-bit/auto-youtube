@@ -306,7 +306,7 @@ def render_short(spec):
         look["hintergrund"] = "animation"  # kein Clip gefunden, das Video ist animiert
     if info.get("stock"):  # Pixabay und Pexels bitten um einen Hinweis auf die Quelle
         import stock
-        src = stock.CREDIT.get(info["stock"][0].get("provider"), "Pixabay (pixabay.com)")
+        src = stock.CREDIT.get(info["stock"][0].get("provider"), "Pixabay")
         spec = {**spec, "description": spec.get("description", "") + f"\n\nHintergrundvideos: {src}"}
     return {"video": video, "total": total, "timings": [list(t) for t in timings], "look": look, "spec": spec}
 

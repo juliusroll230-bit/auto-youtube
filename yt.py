@@ -169,15 +169,19 @@ FOOTER = ("🔔 Abonnieren für täglich neue Fakten!\n"
 def upload(cfg, video_path, spec):
     from googleapiclient.http import MediaFileUpload
 
-    title = spec["title"]
+    import linkfrei   # Julius 15.12.: keine Links, sonst geht das Video nicht online
+
+    title = linkfrei.clean(spec["title"])
     description = spec.get("description", "").rstrip()
     footer = spec.get("footer", FOOTER)   # "" = kein Abspann (z. B. Entspannungskanal)
     if footer and footer.splitlines()[0] not in description:
         description += "\n\n" + footer
+    description = linkfrei.clean(description)
     if "#shorts" not in title.lower() and len(title) <= 90 and spec.get("laenge") != "lang":
         title += " #shorts"
     body = {
-        "snippet": {"title": title[:100], "description": description[:4900], "tags": spec.get("tags", []),
+        "snippet": {"title": title[:100], "description": description[:4900],
+                    "tags": [t for t in (linkfrei.clean(t) for t in spec.get("tags", [])) if t],
                     "categoryId": spec.get("category", "27"), "defaultLanguage": spec.get("language", "de"),
                     "defaultAudioLanguage": spec.get("language", "de")},
         "status": {"privacyStatus": cfg.get("privacy", "public"), "selfDeclaredMadeForKids": False},
@@ -262,7 +266,9 @@ def set_branding(cfg, banner_path, description, keywords, language="de", country
     Das Profilbild lässt sich über die YouTube-Schnittstelle nicht ändern, das geht nur in YouTube Studio.
     """
     from googleapiclient.http import MediaFileUpload
+    import linkfrei
 
+    description = linkfrei.clean(description)
     yt = client(cfg)
     media = MediaFileUpload(banner_path, mimetype="image/jpeg", resumable=False)
     banner_url = yt.channelBanners().insert(media_body=media).execute()["url"]
@@ -354,7 +360,8 @@ def comment_threads(yt, channel_id, own_channel):
 
 def reply(yt, parent_id, text):
     """Antwortet auf einen Kommentar (kostet 50 Einheiten API-Quote)."""
-    body = {"snippet": {"parentId": parent_id, "textOriginal": text}}
+    import linkfrei
+    body = {"snippet": {"parentId": parent_id, "textOriginal": linkfrei.clean(text)}}
     return yt.comments().insert(part="snippet", body=body).execute()["id"]
 
 
@@ -362,7 +369,8 @@ def reply(yt, parent_id, text):
 
 def create_playlist(cfg, title, description):
     """Legt eine öffentliche Playlist an (kostet 50 Einheiten). Gibt die ID zurück."""
-    body = {"snippet": {"title": title, "description": description, "defaultLanguage": "de"},
+    import linkfrei
+    body = {"snippet": {"title": linkfrei.clean(title), "description": linkfrei.clean(description), "defaultLanguage": "de"},
             "status": {"privacyStatus": "public"}}
     return client(cfg).playlists().insert(part="snippet,status", body=body).execute()["id"]
 
@@ -403,5 +411,6 @@ def add_channel_section(cfg, playlist_id):
 
 def post_comment(yt, video_id, text):
     """Eigener Kommentar unter einem Video (50 Einheiten, braucht youtube.force-ssl, siehe reply_client)."""
-    body = {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}
+    import linkfrei
+    body = {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": linkfrei.clean(text)}}}}
     return yt.commentThreads().insert(part="snippet", body=body).execute()["id"]

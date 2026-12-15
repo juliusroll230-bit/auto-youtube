@@ -477,7 +477,7 @@ def teaser_meta(idea_id, minutes, video_id):
     """Titel und Beschreibung für den Teaser-Short, verweist auf das lange Video."""
     i = IDEA[idea_id]
     return {"title": f"{i['title']} {i['emoji']}",
-            "description": f"{i['text']}\n\nFull {hours_en(minutes).lower()} version: https://youtu.be/{video_id}\n\n"
+            "description": f"{i['text']}\n\nThe full {hours_en(minutes).lower()} version is on the channel.\n\n"
                            "Drawn and made by Quiet Corner.",
             "tags": meta(idea_id, minutes)["tags"][:8]}
 

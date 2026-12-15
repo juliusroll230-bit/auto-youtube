@@ -38,7 +38,7 @@ for i in entspannung.IDEAS:
         assert "—" not in mt["title"] + mt["description"] and "!" not in mt["title"]
     a = audio.soundscape(i["recipe"], 3.0, 22050, 1)
     assert len(a) == 66150 and 0 < abs(a).max() <= 1.0
-assert "youtu.be/abc" in entspannung.teaser_meta("regen-fenster", 120, "abc")["description"]
+assert "youtu" not in entspannung.teaser_meta("regen-fenster", 120, "abc")["description"]
 # erst jede Szene und jede Länge einmal
 seen, ups = [], []
 for k in range(5):
