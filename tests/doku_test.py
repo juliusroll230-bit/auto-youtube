@@ -63,7 +63,7 @@ assert "Quellen: " in d and doku.DISCLOSURE in d and "künstlichen Stimme" in d 
 assert meta["language"] == "de" and meta["category"] == "27" and "doku zum einschlafen" in meta["tags"]
 assert sum(len(t) + 3 for t in meta["tags"]) <= 480
 tm = doku.teaser_meta(hs[0], 120, "abc")
-assert "https://youtu.be/abc" in tm["description"] and "2 Stunden" in tm["description"] and tm["language"] == "de"
+assert "youtu" not in tm["description"] and "auf dem Kanal" in tm["description"] and "2 Stunden" in tm["description"] and tm["language"] == "de"
 
 # 4. Sendeplan: Doku-Modus genau 1 am Tag ab 18 Uhr, alter Modus wie vorher
 assert entspannung.slots({"relax_mode": "doku", "relax_per_day": 3}) == [18]

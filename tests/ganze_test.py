@@ -51,7 +51,7 @@ ms = ganze.moments(spec, timings)
 assert len(ms) == 5 and len({x["chapter"] for x in ms}) == 5, ms
 assert all(18 <= x["end"] - x["start"] <= 42 for x in ms) and all(x["hook"] >= 6 for x in ms), ms
 cs = ganze.cut_spec(fin, ms[0], "LONGID", 0)
-assert "https://youtu.be/LONGID" in cs["description"] and cs["ausschnitt"] and len(cs["title"]) <= 60, cs
+assert "youtu" not in cs["description"] and "auf dem Kanal" in cs["description"] and cs["ausschnitt"] and len(cs["title"]) <= 60, cs
 
 # 4. Schneiden: echtes ffmpeg, Querformat wird 1080x1920 mit Hinweis
 tmp = tempfile.mkdtemp()
@@ -104,7 +104,7 @@ SUN = SAT + dt.timedelta(days=1)
 assert ganze.cut_due(SUN.replace(hour=11)) is None
 cut_ups = []
 assert ganze.post_cut("2026-11-29-12", lambda p, s: cut_ups.append(s) or "cut1", now=SUN.replace(hour=12, minute=2))
-assert cut_ups[0]["ausschnitt"] and "https://youtu.be/vid1" in cut_ups[0]["description"]
+assert cut_ups[0]["ausschnitt"] and "youtu" not in cut_ups[0]["description"]
 st = store.state()
 assert st["uploads"][-1]["ausschnitt"] and "2026-11-29-12" in st["done_slots"], st["uploads"][-1]
 assert ganze.cut_due(SUN.replace(hour=15)) is None, "nur 1 pro Tag"

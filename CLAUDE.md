@@ -1,5 +1,12 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Keine Links in Beschreibungen (seit 15.12.2026, Julius' Regel, gilt vor allem anderen)
+
+Julius 15.12.: „bei keiner der Videos in die Beschreibung Links rein, sonst geht das Video nicht online.“ Gilt für alle Kanäle.
+Keine Adressen (http, www., youtu.be, beispiel.de), keine E-Mails, keine @-Namen in Titel, Beschreibung, Tags, Kommentar, Playlist- oder Kanaltext.
+`yt.py` schickt alles durch `linkfrei.clean` (zentraler Filter vor jedem Upload), Quellen werden mit `linkfrei.quellen` zu Namen („Nature (Laskar 1993 …)“, „Fachartikel, DOI …“).
+In Skripten dürfen `quellen` weiter Adressen haben (zum Prüfen), im Text (`description`, `beschreibung`, `frage`) nie. Verweise aufs lange Video nur als „auf dem Kanal“. Test: `tests/linkfrei_test.py`.
+
 ## Pixelkörper und Pixel Body (seit 14.12.2026, Julius' Wunsch) – gilt vor allen Abschnitten zu „Wissen“ / „Bohne erklärt“
 
 Julius 14.12.: „Bohne erklärt“ nur noch Nische Körper im Pixel-Look, ohne Stimme, Musik im Takt, **jeden Tag 3 Videos mit verschiedenen Themen**,

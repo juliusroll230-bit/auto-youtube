@@ -15,6 +15,7 @@ Seite (gegen Einschlaf-Geschichte und reine Szene, Aufrufe pro Tag) zu 80 % sich
 Seite zu 80 % sicher vorn, nur noch einmal pro Woche.
 """
 import datetime as dt
+import linkfrei
 import glob
 import json
 import math
@@ -288,7 +289,7 @@ def meta(h, idea, minutes, chapters):
     lines += [f"{stamp(start * 60)} {t}" for start, t, _ in chapters]
     lines += [f"{stamp(end)} Quiet {i['sounds'].lower()}", ""]
     if h.get("sources"):
-        lines += ["Sources: " + "; ".join(h["sources"]), ""]
+        lines += ["Sources: " + "; ".join(linkfrei.quellen(h["sources"])), ""]
     lines += [DISCLOSURE, "", f"{entspannung.HASHTAGS[i['scene']]} #sleephistory #history #sleepstory"]
     tags, total = [], 0
     topic = h.get("topic") or h["title"].replace(PREFIX, "").strip()
