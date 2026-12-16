@@ -6,11 +6,47 @@
  },
  "videos": [
   {
+   "id": "FN-PoUzuxNo",
+   "title": "Was passiert, wenn man einen Asteroiden rammt? ☄️",
+   "text": "Aktuell: Die ESA-Sonde Hera hat erste Nahaufnahmen vom Asteroiden Dimorphos geschickt, den die NASA-Sonde DART 2022 absichtlich gerammt hat (Meldungen vom 25.11.2026).",
+   "niche": "Wissen",
+   "views": 213,
+   "published": "2026-12-15T15:35:52+00:00",
+   "thumb": "thumbs/FN-PoUzuxNo.jpg"
+  },
+  {
+   "id": "SDPzaLz5_DY",
+   "title": "Warum hörst du nachts deinen Herzschlag? ❤️",
+   "text": "Erklärt: Warum du im stillen Bett plötzlich deinen eigenen Puls im Kissen hörst.",
+   "niche": "Wissen",
+   "views": 916,
+   "published": "2026-12-15T14:36:01+00:00",
+   "thumb": "thumbs/SDPzaLz5_DY.jpg"
+  },
+  {
+   "id": "vUWUREwf0oQ",
+   "title": "Warum frierst du nach dem Schwimmen? 🥶",
+   "text": "Erklärt: Warum dir nach dem Baden kalt wird, selbst wenn die Sonne scheint.",
+   "niche": "Wissen",
+   "views": 942,
+   "published": "2026-12-15T13:35:45+00:00",
+   "thumb": "thumbs/vUWUREwf0oQ.jpg"
+  },
+  {
+   "id": "hGvqzM6a9Xg",
+   "title": "Warum bekommst du Augenringe? 😴",
+   "text": "Erklärt: Warum die dünne Haut unter den Augen Schatten zeigt, wenn du müde bist.",
+   "niche": "Wissen",
+   "views": 998,
+   "published": "2026-12-15T12:35:55+00:00",
+   "thumb": "thumbs/hGvqzM6a9Xg.jpg"
+  },
+  {
    "id": "Wv2ns8ez14I",
    "title": "Warum zuckt dein Augenlid manchmal? 👁️",
    "text": "Erklärt: Warum einzelne Muskelfasern im Augenlid zucken, und wann es meistens harmlos ist.",
    "niche": "Wissen",
-   "views": 0,
+   "views": 893,
    "published": "2026-12-15T11:36:00+00:00",
    "thumb": "thumbs/Wv2ns8ez14I.jpg"
   },
@@ -19,7 +55,7 @@
    "title": "Wespen erkennen Gesichter, trotz winzigem Gehirn 🐝",
    "text": "Aktuell: Forschende haben bei nordamerikanischen Papierwespen Nervenzellen gefunden, die auf Wespengesichter reagieren (Studie in der Fachzeitschrift Cell).",
    "niche": "Wissen",
-   "views": 8,
+   "views": 328,
    "published": "2026-12-15T10:35:55+00:00",
    "thumb": "thumbs/lUJhsCggNN8.jpg"
   },
@@ -28,7 +64,7 @@
    "title": "Warum wachsen Fingernägel schneller? 💅",
    "text": "Erklärt: Warum Fingernägel deutlich schneller wachsen als Fußnägel und was man darüber weiß.",
    "niche": "Wissen",
-   "views": 393,
+   "views": 640,
    "published": "2026-12-14T19:36:04+00:00",
    "thumb": "thumbs/0om3t6FcC0s.jpg"
   },
@@ -37,7 +73,7 @@
    "title": "Warum werden Haare eigentlich grau? 👴",
    "text": "Erklärt: Was in der Haarwurzel passiert, wenn Haare ihre Farbe verlieren.",
    "niche": "Wissen",
-   "views": 435,
+   "views": 473,
    "published": "2026-12-14T18:35:44+00:00",
    "thumb": "thumbs/8k4ToXh4_LA.jpg"
   },
@@ -46,7 +82,7 @@
    "title": "Warum wachst du vor dem Wecker auf? ⏰",
    "text": "Erklärt: Warum viele Menschen kurz vor dem Klingeln wach werden und was dein innerer Takt damit zu tun hat.",
    "niche": "Wissen",
-   "views": 513,
+   "views": 589,
    "published": "2026-12-14T17:35:42+00:00",
    "thumb": "thumbs/KwW_otNTVtQ.jpg"
   },
@@ -55,7 +91,7 @@
    "title": "Warum hämmerte er Dellen in den Golfball? ⛳",
    "text": "Wahre Geschichte in der Blockwelt: Golfer machten neue Bälle absichtlich kaputt, und die Physik gibt ihnen recht. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
    "niche": "Geschichte",
-   "views": 159,
+   "views": 207,
    "published": "2026-12-14T16:36:12+00:00",
    "thumb": "thumbs/A24EM9EpUKw.jpg"
   },
@@ -64,7 +100,7 @@
    "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
    "text": "Erklärt: Warum dein Körper beim Einschlafen manchmal plötzlich zuckt, als würdest du fallen.",
    "niche": "Wissen",
-   "views": 953,
+   "views": 1014,
    "published": "2026-12-14T15:35:39+00:00",
    "thumb": "thumbs/tmiNWOks4Q4.jpg"
   },
@@ -73,7 +109,7 @@
    "title": "Vulkanausbruch in 6.000 Metern Tiefe? 🌋",
    "text": "Aktuell: Forschende haben im Marianengraben Spuren eines explosiven Vulkanausbruchs in über 6.000 Metern Tiefe gefunden. Erklärt, wie das trotz des Drucks geht.",
    "niche": "Wissen",
-   "views": 451,
+   "views": 486,
    "published": "2026-12-14T14:36:03+00:00",
    "thumb": "thumbs/D1s_7JZXwFM.jpg"
   },
@@ -82,7 +118,7 @@
    "title": "Was ist Seitenstechen eigentlich? 🏃",
    "text": "Erklärt: Warum es beim Laufen in der Seite sticht und was dagegen hilft.",
    "niche": "Wissen",
-   "views": 857,
+   "views": 940,
    "published": "2026-12-14T13:35:53+00:00",
    "thumb": "thumbs/tAIi-qU8Rs8.jpg"
   },
@@ -91,7 +127,7 @@
    "title": "Warum musst du lachen, wenn andere lachen? 😂",
    "text": "Erklärt: Warum Lachen ansteckt, selbst wenn du den Witz nicht gehört hast.",
    "niche": "Wissen",
-   "views": 823,
+   "views": 907,
    "published": "2026-12-14T12:35:43+00:00",
    "thumb": "thumbs/BDMtgpJKa6U.jpg"
   },
@@ -100,45 +136,9 @@
    "title": "Warum dauert Warten gefühlt ewig? ⏳",
    "text": "Erklärt: Warum eine Minute im Wartezimmer länger wirkt als eine Minute beim Spielen.",
    "niche": "Wissen",
-   "views": 551,
+   "views": 597,
    "published": "2026-12-14T11:35:41+00:00",
    "thumb": "thumbs/23lK_UxQbgM.jpg"
-  },
-  {
-   "id": "wXzZvGlcklU",
-   "title": "Warum wirst du rot, wenn es peinlich ist? 😳",
-   "text": "Erklärt: Warum dir bei Peinlichkeit das Blut in die Wangen schießt und was dein Körper damit meldet.",
-   "niche": "Psychologie",
-   "views": 643,
-   "published": "2026-12-14T10:35:53+00:00",
-   "thumb": "thumbs/wXzZvGlcklU.jpg"
-  },
-  {
-   "id": "z1x4GTMrOYQ",
-   "title": "Fernster Quasar: Was siehst du dort? 🔭",
-   "text": "Aktuell: Das Weltraumteleskop Euclid hat den bisher fernsten bekannten Quasar entdeckt. Was passiert, wenn du fast bis zum Urknall zurückschaust?",
-   "niche": "Wissen",
-   "views": 383,
-   "published": "2026-12-13T19:35:45+00:00",
-   "thumb": "thumbs/z1x4GTMrOYQ.jpg"
-  },
-  {
-   "id": "T3lbVzOxsB8",
-   "title": "Warum zittern deine Hände bei Aufregung? 🤲",
-   "text": "Warum die Hände zittern, wenn du aufgeregt bist: Was Adrenalin im Körper macht und warum das normal ist.",
-   "niche": "Wissen",
-   "views": 835,
-   "published": "2026-12-13T18:36:12+00:00",
-   "thumb": "thumbs/T3lbVzOxsB8.jpg"
-  },
-  {
-   "id": "kgTCUtQ4vmU",
-   "title": "Warum riechst du dich selbst nicht? 👃",
-   "text": "Warum du den eigenen Geruch kaum bemerkst: Wie sich die Nase an Dauerreize gewöhnt und warum Neues sofort auffällt.",
-   "niche": "Wissen",
-   "views": 822,
-   "published": "2026-12-13T17:35:59+00:00",
-   "thumb": "thumbs/kgTCUtQ4vmU.jpg"
   }
  ]
 }
