@@ -35,6 +35,14 @@ SENT = []                   # nur für Tests: was zuletzt gesendet wurde
 _send_impl = None           # Tests können das HTTP ersetzen
 
 
+TOPIC_RE = re.compile(r"^[A-Za-z0-9_-]{12,64}$")
+
+
+def valid_topic(t):
+    """Eigenes Thema (z. B. dasselbe wie für Claudes Nachrichten): 12 bis 64 Zeichen, nur Buchstaben, Ziffern, - und _."""
+    return bool(TOPIC_RE.match(str(t or "").strip()))
+
+
 def new_topic():
     return "zentrale-" + re.sub(r"[^A-Za-z0-9]", "", secrets.token_urlsafe(24))[:24].lower()
 

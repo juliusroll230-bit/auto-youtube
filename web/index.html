@@ -6206,9 +6206,20 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     hr.value = String(P.hour || 19);
     hr.addEventListener("change", function () { save({ hour: Number(hr.value) }); });
     var nt = actBtn("Neues Thema erzeugen", "", function () { return api("api/push/settings", { new_topic: true }).then(function () { toast("Neues Thema. Bitte in der App neu abonnieren."); soon(); }); }, "Sicher? Dann in der App neu abonnieren");
-    [sw, hr, nt].forEach(function (e) { e.disabled = !S.live; });
+    // Eigenes Thema eintragen (17.12.2026, Julius: Claude soll ihm über dieselbe ntfy-App schreiben können)
+    var own = h("input", { cls: "tin", type: "text", maxlength: "64", placeholder: "Eigenes Thema, z. B. aus dem Chat", "aria-label": "Eigenes ntfy-Thema" });
+    var ownB = h("button", { cls: "btn sm", type: "button", text: "Thema übernehmen" });
+    ownB.addEventListener("click", function () {
+      var t = own.value.trim();
+      if (!t) { toast("Bitte erst ein Thema eintragen."); return; }
+      api("api/push/settings", { topic: t }).then(function () { own.value = ""; toast("Übernommen. In der App dieses Thema abonnieren."); soon(); }, function (e) { toast(e.message); });
+    });
+    [sw, hr, nt, own, ownB].forEach(function (e) { e.disabled = !S.live; });
     acts.appendChild(test);
-    acts.appendChild(uiFold("push-set", "Einstellungen", [h("div", { cls: "row" }, [sw, hr, nt])], P.on ? "an · " + P.hour + " Uhr" : "aus"));
+    acts.appendChild(uiFold("push-set", "Einstellungen", [h("div", { cls: "row" }, [sw, hr, nt]),
+      h("div", { cls: "row", style: "margin-top:10px" }, [own, ownB]),
+      h("p", { cls: "hint", text: "Mit einem eigenen Thema kommen die Meldungen der Zentrale und Nachrichten von Claude in derselben ntfy-App an." })],
+      P.on ? "an · " + P.hour + " Uhr" : "aus"));
   }
   function renderShareList(d, list) {
     var box = $("shList"), ae = document.activeElement;

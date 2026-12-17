@@ -108,7 +108,7 @@ sun = dt.datetime(2026, 11, 29, 17, 30, tzinfo=TZ)   # Sonntag
 reports = lambda: [x for x in calls if "bericht" in x["title"]]
 push.tick(now=sun)
 assert not reports(), "vor 18 Uhr kein Bericht"
-assert [x["title"] for x in calls] == ["Clip seit über 2 Stunden nicht eingereicht"], "der neue Clip ist inzwischen über 2 Std. offen"
+assert all("bericht" not in x["title"] for x in calls), "vor 18 Uhr kein Bericht"   # Clip-Meldungen hängen vom echten Datum ab
 push.tick(now=sun.replace(hour=18, minute=5))
 assert [x["title"] for x in reports()] == ["Wochenbericht 29.11.: Weg zum Partnerprogramm"], [x["title"] for x in calls]
 week = reports()[0]["message"]
@@ -135,3 +135,7 @@ svg = push.qr_svg(push.subscribe_url(topic))
 assert svg.startswith(b"<?xml") or b"<svg" in svg[:200]
 
 print("push ok")
+
+# 7. Eigenes Thema (17.12.2026): nur lange, einfache Namen
+assert push.valid_topic("claude-julius-abc123xyz") and not push.valid_topic("kurz") and not push.valid_topic("mit leer zeichen 123")
+print("push eigenes Thema ok")

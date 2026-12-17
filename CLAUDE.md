@@ -1074,6 +1074,8 @@ freigegebenen Content-Rewards-Clip hoch (`abgabe.py`, `server.post_abgabe`, läu
   - Tagesbericht ab `ntfy_hour` (Standard 19).
   - Wochenbericht sonntags 18 Uhr mit den Schwellen des Partnerprogramms aus `push.YPP`. Ab 01.02.2027 gelten die doppelten Werte laut blog.youtube.
 - **`ntfy_on: false` oder kein Thema:** Es wird nichts gesendet. Der Test-Knopf ist die Ausnahme.
+- **Eigenes Thema** (seit 17.12.2026, Julius: Claude soll ihm wirklich schreiben können): Einstellungen > Feld „Eigenes Thema“ (`POST /api/push/settings` mit `topic`, `push.valid_topic`).
+  So landen Zentrale und Claude-Nachrichten im selben Thema. Das Thema steht nur in der Projekt-Memory, nie im Repo.
 - **Test:** `tests/push_test.py` ersetzt HTTP über `push._send_impl`. Nie echte Nachrichten aus Tests senden.
 
 ## Kampagnen-Vorschläge aus der öffentlichen Übersicht (seit 26.11.2026, Julius' Phase F)
