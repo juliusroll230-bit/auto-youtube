@@ -179,6 +179,13 @@ def stadt_tips(spec):
         tips.append("Stadt-Geschichte: die Idee („Da wurde mir klar …“) soll bei ca. 64 % kommen" + (f", steht bei {idea} %." if idea is not None else ", fehlt."))
     if now is None or now < 80:
         tips.append("Stadt-Geschichte: zum Schluss ein Satz mit „Jetzt …“, danach die Regel noch mal mit einer Änderung.")
+    # Roter Faden (Idee aus dem Opus-5.5-Paket, 17.12.2026: „ein Gegenstand trägt die Geschichte über alle Schnitte“):
+    # das, was die Ich-Figur liebt, taucht als Gegenstand in mindestens 3 Szenen auf (Anfang, Ärger, Auszahlung)
+    objs = [str((s.get("szene") or {}).get("objekt") or "") for s in spec.get("segments") or []]
+    objs = [o for o in objs if o and o != "💡"]
+    if objs and max(objs.count(o) for o in set(objs)) < 3:
+        tips.append("Stadt-Geschichte: kein roter Faden. Das, was die Ich-Figur liebt, soll als Gegenstand in mindestens 3 Szenen auftauchen "
+                    "(Anfang, Ärger, Auszahlung), dann folgt das Auge der Geschichte auch ohne Ton.")
     if total < 120:
         tips.append(f"Stadt-Geschichte: {total} Wörter. Die Hits sind länger (ca. 160 bis 220 Wörter, 40 bis 55 s); zu kurze Kopien floppen.")
     return tips

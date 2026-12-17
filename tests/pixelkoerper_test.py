@@ -66,4 +66,14 @@ for p in outs.values():
     st = json.loads(r.stdout)["streams"]
     assert any(s["codec_type"] == "audio" for s in st)
     assert any(s.get("width") == 1080 and s.get("height") == 1920 for s in st)
+# Ideen aus dem Opus-5.5-Paket (17.12.2026): Sprite-Schritte, Funken, kein langes Standbild, gleiches Bild bei jedem Rendern
+fm = film.Film(first)
+a, b = fm.sprite_s(1.0), fm.sprite_s(1.0 + 0.5 / film.SPRITE_FPS)
+assert a == b and fm.sprite_s(1.0 + 1.0 / film.SPRITE_FPS) > a      # Pose wechselt nur 12-mal pro Sekunde
+kt = fm.T(12) + 0.05
+assert fm.funken_orte(kt / film.U, fm.s_of(kt / film.U), 100, 200), "Funken beim Kontakt fehlen"
+r = film.pruefblatt(fm, os.path.join(d, "blatt.png"))
+assert r["gleich"], "zweites Rendern gibt ein anderes Bild"
+assert r["still"] <= film.STILL_MAX, ("Bild steht zu lange", r)
+assert Image.open(os.path.join(d, "blatt.png")).size[0] == 8 * (film.W // 3)
 print("ok: pixelkoerper")

@@ -1,0 +1,255 @@
+{
+ "slug": "witz-block-stadt-papierflieger",
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "niche": "Witz",
+ "colors": [
+  "#1b2a49",
+  "#7fc8f8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In dieser Stadt kommt jeder Papierflieger zurück ✈️",
+ "description": "In dieser Stadt kommt jeder Papierflieger zu dem zurück, der ihn gefaltet hat. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+ "tags": [
+  "husshusshuss",
+  "in dieser stadt",
+  "geschichte",
+  "shorts",
+  "papierflieger",
+  "opa"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "ende": "loop",
+ "frage": "Wem würdest du einen Papierflieger schicken?",
+ "thumb_text": [
+  "Flieger | kommt immer zurück",
+  "Opa ist so weit weg"
+ ],
+ "trend": "In dieser Stadt (Regel-Welt)",
+ "segments": [
+  {
+   "text": "In dieser Stadt kommt jeder *Papierflieger* zurück.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "✈️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Du wirfst ihn weg. Nach sechzig Sekunden landet er wieder in deiner Hand.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "✈️",
+    "text": "1 Minute"
+   }
+  },
+  {
+   "text": "Hier schreibt niemand Geheimnisse auf Papier.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 3,
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Ich? Ich liebe meinen Opa Karl.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haarfarbe": "grau",
+     "bart": "schnurrbart"
+    }
+   }
+  },
+  {
+   "text": "Er wohnt am anderen Ende der Stadt. Ohne Telefon. Nur mit Tomaten.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🏡",
+    "text": "Opa"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Unter meinem Bett steht seine alte Kiste voller *Flieger*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "📦",
+    "text": "Opas Kiste"
+   }
+  },
+  {
+   "text": "Bis eines Tages ein Sturm kommt und niemand mehr raus darf.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🌧️",
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Opa sitzt allein zu Hause. Ich schreibe ihm einen Flieger.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "traurig",
+    "aktion": "zeigt",
+    "objekt": "✈️"
+   }
+  },
+  {
+   "text": "Eins. Zwei. Drei. Jeder kommt zurück in meine Hand.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "✈️",
+    "text": "Zurück"
+   }
+  },
+  {
+   "text": "Lass es! Der kommt nie bei ihm an!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Ich schaue aus dem Fenster auf sein rotes Dach.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "🏡",
+    "text": "Rotes Dach"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Der Flieger fliegt zu dem, der ihn *gefaltet* hat.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Ich hole nur einen von Opas alten Fliegern aus der Kiste.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "📦",
+    "text": "Opas Flieger"
+   }
+  },
+  {
+   "text": "Ich schreibe drauf: Ich vermisse dich. Und werfe.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "✈️"
+   }
+  },
+  {
+   "text": "Doch diesmal fliegt er durch den Regen zu Opas rotem Dach.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "✈️",
+    "text": "Zu Opa"
+   }
+  },
+  {
+   "text": "Sechzig Sekunden später landet ein Flieger bei mir. Einen, den ich Opa mal gefaltet habe.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haarfarbe": "grau",
+     "bart": "schnurrbart"
+    }
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Jetzt falten wir jeden Sonntag zehn Flieger füreinander. Für die Woche.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haarfarbe": "grau",
+     "bart": "schnurrbart"
+    }
+   }
+  },
+  {
+   "text": "In dieser Stadt kommt jeder Papierflieger an.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

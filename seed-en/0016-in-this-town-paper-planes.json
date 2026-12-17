@@ -1,0 +1,255 @@
+{
+ "slug": "en-paper-planes",
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "niche": "Witz",
+ "colors": [
+  "#1b2a49",
+  "#7fc8f8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, every paper plane comes back ✈️",
+ "description": "In this town, every paper plane flies back to the person who folded it. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+ "tags": [
+  "husshusshuss",
+  "in this town",
+  "paper plane",
+  "grandpa",
+  "story",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "ende": "loop",
+ "frage": "Who would you send a paper plane to?",
+ "thumb_text": [
+  "PAPER PLANES | always return",
+  "Grandpa is so far away"
+ ],
+ "quelle": "0470-witz-block-stadt-papierflieger",
+ "segments": [
+  {
+   "text": "In this town, every *paper plane* comes back.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "✈️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "You throw it away. Sixty seconds later it lands back in your hand.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "✈️",
+    "text": "60 seconds"
+   }
+  },
+  {
+   "text": "Nobody here writes secrets on paper.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 3,
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Me? I love my grandpa Karl.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haarfarbe": "grau",
+     "bart": "schnurrbart"
+    }
+   }
+  },
+  {
+   "text": "He lives across town. No phone. Only tomatoes.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🏡",
+    "text": "Grandpa"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Under my bed sits his old box full of *planes*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "📦",
+    "text": "Grandpa's box"
+   }
+  },
+  {
+   "text": "Until one day a storm comes and nobody can go outside.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🌧️",
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Grandpa sits home alone. I write him a plane.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "traurig",
+    "aktion": "zeigt",
+    "objekt": "✈️"
+   }
+  },
+  {
+   "text": "One. Two. Three. Every single one comes back to me.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "✈️",
+    "text": "Back again"
+   }
+  },
+  {
+   "text": "Give up! It will never reach him!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I look out the window at his red roof.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "🏡",
+    "text": "Red roof"
+   }
+  },
+  {
+   "text": "That's when I realized: a plane flies to whoever *folded* it.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "I take just one of Grandpa's old planes from the box.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "📦",
+    "text": "His planes"
+   }
+  },
+  {
+   "text": "I write: I miss you. And I throw.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "✈️"
+   }
+  },
+  {
+   "text": "But this time it flies through the rain to Grandpa's red roof.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "✈️",
+    "text": "To Grandpa"
+   }
+  },
+  {
+   "text": "Sixty seconds later a plane lands with me. One I once folded for him.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haarfarbe": "grau",
+     "bart": "schnurrbart"
+    }
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Now every Sunday we fold ten planes for each other. For the week.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haarfarbe": "grau",
+     "bart": "schnurrbart"
+    }
+   }
+  },
+  {
+   "text": "In this town, every paper plane arrives.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "kamera": "nah"
+   }
+  }
+ ]
+}
