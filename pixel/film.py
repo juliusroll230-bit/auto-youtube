@@ -33,6 +33,13 @@ ZEITEN = {
 }
 GELB = (255, 226, 90)
 WEISS = (245, 245, 240)
+# Ideen aus Julius' Paket awesome-opus5-5-videos (MIT, nur Prompt-Texte gelesen, eigener Code):
+# Figuren laufen in Sprite-Schritten (Pose 12-mal pro Sekunde, Bild weiter 30) wie echte 16-Bit-Animation,
+# jeder Treffer zeigt eine sichtbare Folge (Funken mit Farbstufen weiß > gelb > orange > dunkel, auf das Raster gesetzt).
+SPRITE_FPS = 12
+FUNKEN_DAUER = 0.45
+FUNKEN_FARBEN = ((255, 255, 250), (255, 232, 120), (255, 170, 60), (200, 70, 40), (90, 30, 30))
+_FUNKEN = np.random.default_rng(1435).uniform(0, 1, (22, 3))   # einmal gezogen: Winkel, Tempo, Größe (gleiches Bild bei jedem Rendern)
 
 
 # ---------------- Skript prüfen ----------------
@@ -167,17 +174,55 @@ class Film:
         y0 = int(min(H - ch, max(0, cy - ch / 2)))
         return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.NEAREST), (x0, y0, cw, ch)
 
+    def sprite_s(self, t):
+        """Geschichts-Schritt für Figuren: Pose nur 12-mal pro Sekunde neu (Sprite-Gefühl), Zooms und Texte bleiben flüssig."""
+        return self.s_of(math.floor(t * SPRITE_FPS + 1e-6) / SPRITE_FPS / U)
+
+    def funken_orte(self, v, s, cx=None, cy=None, view=None, zc=None):
+        """Treffer mit Funken: Kontakt (Bildmitte der Nahaufnahme) und jeder harte Zoom in der Haut. Gibt [(x, y, alter)]."""
+        out = []
+        kv = self.v_of(12)
+        if cx is not None and 0 <= (v - kv) * U < FUNKEN_DAUER:
+            out.append((cx, cy, (v - kv) * U))
+        if zc is not None:
+            for pv in self.punch:
+                if 0 <= (v - pv) * U < FUNKEN_DAUER:
+                    x, y = zc
+                    if view:
+                        x0, y0, cw, ch = view
+                        x, y = (x - x0) * W / cw, (y - y0) * H / ch
+                    out.append((x, y, (v - pv) * U))
+        return out
+
+    @staticmethod
+    def funken(im, x, y, age):
+        """Funken-Stoß: jedes Teilchen fliegt aus der Mitte, fällt leicht und wechselt seine Farbstufe mit dem Alter."""
+        d = ImageDraw.Draw(im)
+        k = age / FUNKEN_DAUER
+        stufe = FUNKEN_FARBEN[min(len(FUNKEN_FARBEN) - 1, int(k * len(FUNKEN_FARBEN)))]
+        for a, v, g in _FUNKEN:
+            ang = a * 2 * math.pi
+            r = (40 + 110 * v) * (1 - (1 - k) ** 2)       # schnell raus, dann langsamer
+            px = int(round(x + math.cos(ang) * r))
+            py = int(round(y + math.sin(ang) * r * 0.8 + 60 * k * k))
+            n = 4 if g > 0.6 and k < 0.5 else 2
+            d.rectangle([px - n // 2, py - n // 2, px + n // 2 - 1, py + n // 2 - 1], fill=stufe)
+
     def frame(self, t, lang):
         v = t / U
         s = self.s_of(v)
         view = None
+        hits = []
         if s < 10.2:
-            im = leute.SZENEN[self.art](s, lang)
+            im = leute.SZENEN[self.art](self.sprite_s(t), lang)
         elif s < INTRO:
             im, (cx, cy) = leute.NAH[self.art](s, lang)
+            hits = self.funken_orte(v, s, cx, cy)
+            z = 1 + 0.06 * min(1.0, max(0.0, (s - 12) / 3.6))   # nach dem Kontakt langsam näher, steht nie
             if s >= 15.6:   # in die Haut hineinfahren
-                k = (s - 15.6) / 0.4
-                im, _ = self.crop(im, cx, cy, 1 + k * 5)
+                z += (s - 15.6) / 0.4 * 5
+            if z > 1.001:
+                im, _ = self.crop(im, cx, cy, z)
         elif s < self.s_end:
             p = self.phase_at(s)
             im = haut.section(s, t, self.st, lang)
@@ -185,8 +230,14 @@ class Film:
             zc = haut.EREIGNISSE[p['ereignis']]['zc']
             if z > 1.01:
                 im, view = self.crop(im, zc[0], zc[1], z)
+            hits = self.funken_orte(v, s, view=view, zc=zc)
         else:
-            im, _ = leute.HEIL[self.art](s - self.s_end, lang)
+            o = max(0.0, self.sprite_s(t) - self.s_end)
+            im, (hx, hy) = leute.HEIL[self.art](o, lang)
+            k = min(1.0, (s - self.s_end) / ENDE)    # Schluss steht nie still: langsamer Zug ins Bild (Paket-Regel „kein Halt über 0,5 s“)
+            im, _ = self.crop(im, (W / 2 + hx) / 2, (H / 2 + hy) / 2, 1 + 0.12 * k * k * (3 - 2 * k))
+        for x, y, age in hits:
+            self.funken(im, x, y, age)
         self.overlay(im, s, v, lang, view)
         return self.fx(im, s, v, t)
 
@@ -244,7 +295,7 @@ class Film:
             if 0 <= v - hv < 0.35:
                 k = 1 - (v - hv) / 0.35
                 dx, dy = int(math.sin(t * 95) * amp * k), int(math.cos(t * 81) * amp * k)
-        if INTRO <= s < self.s_end and (v % 1) < 0.07:
+        if s >= INTRO and (v % 1) < 0.07:
             dy += 1
         if dx or dy:
             im = Image.fromarray(np.roll(np.array(im), (dy, dx), (0, 1)))
@@ -376,14 +427,51 @@ class Film:
         return ok
 
 
+# ---------------- Prüfblatt (Idee „Kritiker-Runde“ aus dem Opus-5.5-Paket: erst messen, dann ansehen) ----------------
+STILL_MAX = 0.6     # so lange darf das Bild höchstens stehen (Sekunden)
+
+
+def pruefblatt(film, out, lang='de', step=0.5):
+    """Kontaktbogen (ein Bild je `step` Sekunden) plus Messung: längstes stehendes Stück, gleiches Bild bei zweitem Rendern.
+    Gibt ein Dict mit 'still' (Sekunden), 'still_bei', 'gleich' (bool), 'bilder' zurück."""
+    n = int(film.dur * FPS)
+    prev, run, best, best_at = None, 0, 0, 0.0
+    shots = []
+    for i in range(n):
+        t = i / FPS
+        a = np.asarray(film.frame(t, lang), np.int16)
+        if prev is not None and np.abs(a - prev).mean() < 0.4:
+            run += 1
+            if run > best:
+                best, best_at = run, t - run / FPS
+        else:
+            run = 0
+        prev = a
+        if i % max(1, int(round(step * FPS))) == 0:
+            shots.append((t, Image.fromarray(a.astype(np.uint8))))
+    probe = [film.dur * k for k in (0.13, 0.5, 0.87)]
+    gleich = all(np.array_equal(np.asarray(film.frame(t, lang)), np.asarray(film.frame(t, lang))) for t in probe)
+    cols, tw = 8, W // 3
+    th = H // 3
+    rows = (len(shots) + cols - 1) // cols
+    sheet = Image.new('RGB', (cols * tw, rows * (th + 12)), (11, 11, 12))
+    d = ImageDraw.Draw(sheet)
+    for k, (t, im) in enumerate(shots):
+        x, y = (k % cols) * tw, (k // cols) * (th + 12)
+        sheet.paste(im.resize((tw, th), Image.NEAREST), (x, y))
+        B.text(d, f'{t:.1f}', x + 2, y + th + 2, 1)
+    sheet.save(out)
+    return {'still': best / FPS, 'still_bei': round(best_at, 2), 'gleich': gleich, 'bilder': len(shots)}
+
+
 def laden(path):
     with open(path, encoding='utf-8') as fh:
         return json.load(fh)
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ('check', 'render'):
-        print('python -m pixel.film check skript.json | render skript.json ordner')
+    if len(argv) < 2 or argv[0] not in ('check', 'render', 'blatt'):
+        print('python -m pixel.film check skript.json | render skript.json ordner | blatt skript.json bild.png')
         return 2
     sk = laden(argv[1])
     f = pruefen(sk)
@@ -392,6 +480,12 @@ def main(argv):
         return 1
     film = Film(sk)
     print(f'ok: {sk["id"]}, {film.dur:.1f} s, {len(film.phasen)} Phasen')
+    if argv[0] == 'blatt':
+        out = argv[2] if len(argv) > 2 else f'{sk["id"]}-blatt.png'
+        r = pruefblatt(film, out)
+        print(f'Prüfblatt {out}: {r["bilder"]} Bilder, längstes Standbild {r["still"]:.2f} s (bei {r["still_bei"]} s), '
+              f'gleiches Bild bei zweitem Rendern: {"ja" if r["gleich"] else "NEIN"}')
+        return 0 if r['gleich'] and r['still'] <= STILL_MAX else 1
     if argv[0] == 'render':
         out = argv[2] if len(argv) > 2 else '.'
         os.makedirs(out, exist_ok=True)

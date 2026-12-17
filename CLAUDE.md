@@ -30,6 +30,23 @@ Die alten Modi wissen/doku/alt bleiben im Code, laufen aber nicht mehr.
 - **Fakten:** nur belegte Abläufe, Zeiten als grobe Wörter (Minuten, Stunden, Tage), keine erfundenen Zahlen. Keine Stimme, keine fremde Musik (Musik und Geräusche erzeugt `pixel/film.py` selbst).
 - Test: `tests/pixelkoerper_test.py`. Ca. 17.12. Aufrufe der ersten Tage ansehen, ca. 28.12. Pixel Body gegen Pixelkörper vergleichen und Julius sagen.
 
+## Opus-5.5-Paket: Stadt- und Pixel-Videos (seit 17.12.2026, Julius' Wunsch)
+
+Julius 17.12.: „für unsere In-this-town-Videos und Pixel-Art-Videos bitte nimm einfach alles, was dir hilft“ (Paket awesome-opus5-5-videos,
+MIT, 703 Prompt-Texte zu Code-Videos, keine Videos, kein Code). Nur Ideen übernommen, eigener Code, keine fremden Figuren, Marken oder Texte.
+
+- **Pixelkörper** (`pixel/film.py`): Figuren laufen in Sprite-Schritten (Pose 12-mal pro Sekunde, `SPRITE_FPS`, Bild weiter 30 fps),
+  Funken mit Farbstufen beim Kontakt und bei jedem harten Zoom (`funken`, fest gezogen, gleiches Bild bei jedem Rendern),
+  kein Standbild über 0,6 s (Nahaufnahme und Schluss fahren langsam ins Bild). **Prüfblatt:** `python3 -m pixel.film blatt skript.json bild.png`
+  macht einen Kontaktbogen (alle 0,5 s) und misst längstes Standbild und gleiches Bild bei zweitem Rendern (Fehlercode, wenn etwas nicht passt).
+  Für die tägliche Aufgabe: nach `check` auch `blatt` laufen lassen und den Bogen ansehen.
+- **In dieser Stadt:** Ideen-Bank `docs/stadt-ideen.json` (12 neue Regeln mit Liebling und Wendung, Anstoß je aus einem Prompt).
+  **Tägliche Aufgabe:** für neue Stadt-Skripte (DE und EN) zuerst eine freie Idee von dort nehmen und danach `"skript"` / `"skript_en"` eintragen.
+  Neue Prüfung `hookcheck.stadt_tips` „roter Faden“: das, was die Ich-Figur liebt, taucht als Gegenstand in mind. 3 Szenen auf (Anfang, Ärger, Auszahlung).
+  Neu: `seed/0469` (Töne), `seed/0470` (Papierflieger), `seed-en/0015`, `0016`. Test: `tests/stadt_ideen_test.py`, `tests/pixelkoerper_test.py`.
+- **Nicht übernommen (ehrlich):** Gegenstand, der über den Schnitt an derselben Stelle bleibt, und Schnitte genau auf dem Musik-Schlag in der Blockwelt
+  (Stadt-Videos schneiden nach der Stimme, das wäre ein größerer Umbau in `cartoon/web`). Erst nach den Zahlen der neuen Stadt-Skripte.
+
 ## Täglicher Shorts-Nachschub: Mix seit 14.11.2026 (Julius' Entscheidung)
 
 Diese Regel ist neuer als der Text der täglichen Skript-Aufgabe und gilt vor ihm.

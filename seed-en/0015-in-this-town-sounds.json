@@ -1,0 +1,261 @@
+{
+ "slug": "en-sounds",
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "niche": "Witz",
+ "colors": [
+  "#1b2a49",
+  "#f2a65a"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, everything that falls plays a note 🎵",
+ "description": "In this town, everything that falls plays a note. A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+ "tags": [
+  "husshusshuss",
+  "in this town",
+  "music",
+  "grandma",
+  "story",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "ende": "loop",
+ "frage": "What song would you play with falling things?",
+ "thumb_text": [
+  "EVERYTHING | makes music",
+  "Grandma hears only boom"
+ ],
+ "quelle": "0469-witz-block-stadt-toene",
+ "segments": [
+  {
+   "text": "In this town, everything that falls plays a *note*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🎵",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "An apple goes plong. A key goes pling.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🍎",
+    "text": "Plong"
+   }
+  },
+  {
+   "text": "And if you drop a glass? You play a whole concert.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 3,
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Me? I collect sounds for my grandma Hilda.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "📓"
+   }
+  },
+  {
+   "text": "She's 92 and only hears really *deep* notes.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "My notebook already has a hundred sounds.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "📝"
+   }
+  },
+  {
+   "text": "Until the night before Grandma's birthday. I have noise, not a song.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🎂",
+    "text": "Tomorrow"
+   }
+  },
+  {
+   "text": "I drop everything. Spoons. Pens. Socks.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🥄"
+   }
+  },
+  {
+   "text": "One. Two. Three. All way too high for Grandma.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🧦",
+    "text": "Too high"
+   }
+  },
+  {
+   "text": "Stop it! They can hear you at the station!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "One hour until the party. My heart is pounding.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "⏱️",
+    "text": "1 hour"
+   }
+  },
+  {
+   "text": "That's when I realized: the *heavier* something is, the deeper it sounds.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "I run to the market and grab twelve pumpkins.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🎃"
+   }
+  },
+  {
+   "text": "And roll them down the stairs. One after another.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🎃",
+    "text": "Boom"
+   }
+  },
+  {
+   "text": "Boom. Bam. Boom. And suddenly Grandma Hilda looks up.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "staunen",
+     "aktion": "jubelt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "That's my favorite song from when I was young!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Now twelve pumpkins roll down our stairs every Sunday.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🎃"
+   }
+  },
+  {
+   "text": "In this town, everything that falls plays a song.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "kamera": "nah"
+   }
+  }
+ ]
+}
