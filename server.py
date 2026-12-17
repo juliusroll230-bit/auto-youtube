@@ -34,6 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import abgabe
 import agents
 import ablauf
+import hilfe
 import mia
 import push
 import videocheck
@@ -2660,6 +2661,8 @@ class Handler(BaseHTTPRequestHandler):
                                                    "mia": store._safe(mia.summary, {})},
                                                   working=tasks_now(), repo=bool(SCRIPTS_REPO))
             dash["ablauf"] = store._safe(lambda: ablauf.build(dash, store.now()), {})  # Ablauf-Übersicht wie n8n (12.12.2026)
+            LAST["ablauf"] = dash["ablauf"]  # für den Knopf „Beheben“ (17.12.2026)
+            dash["hilfe"] = (store.read("hilfe.json", []) or [])[-5:]
             return self.send(200, dash)
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
@@ -3360,6 +3363,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True, "settings": agents.settings(store.config())[agent]})
         if p == "/api/agent/run":
             return self.run_agent(str(data.get("id", "")))
+        if p == "/api/beheben":
+            return self.send(*beheben(str(data.get("lane", "")), str(data.get("node", ""))))
+        if p == "/api/kanalwunsch":
+            return self.send(*kanalwunsch(str(data.get("name", "")), str(data.get("idee", ""))))
         if p == "/api/approval":
             store.save_config(approval=bool(data.get("on")))
             store.log("info", "Freigabe-Pflicht eingeschaltet: Nur freigegebene Videos gehen online."
@@ -3691,6 +3698,61 @@ def _run_agent(self, agent):
 
 
 Handler.run_agent = _run_agent
+
+LAST = {"ablauf": None}
+
+
+def beheben(lane_id, node_id):
+    """Knopf „Beheben“ (17.12.2026): sicherer Schritt der App + Nachricht über ntfy + Prompt zum Kopieren.
+    Lädt nie etwas hoch und postet nichts. Gibt (Status, Antwort) zurück."""
+    lane, node = hilfe.find(LAST.get("ablauf"), lane_id, node_id)
+    if not lane or not node:
+        return 404, {"error": "Diese Station kenne ich nicht. Bitte die Seite neu laden."}
+    if hilfe.needs_connect(lane, node):
+        return 200, {"ok": True, "connect": lane["id"], "text": "Hier fehlt die Verbindung. Bitte den Kanal neu verbinden."}
+    did, agent, cfg = "", hilfe.safe_step(node), store.config()
+    if agent == "clipper":
+        background(clips.scan_inbox, agents.settings(cfg)["clipper"]["auto_start"])
+        _clip_wake.set()
+        did = hilfe.SAFE[agent]
+    elif agent and agent not in tasks_now() and (agent != "analyst" or cfg["refresh_token"]) and (agent != "autor" or SCRIPTS_REPO):
+        start_work(agent)
+
+        def job():
+            try:
+                RUNNERS[agent]()
+            finally:
+                stop_work(agent)
+        background(job)
+        did = hilfe.SAFE[agent]
+    errors = hilfe.recent_errors(store.state().get("events"))
+    text = hilfe.prompt(lane, node, errors)
+    sent = False
+    try:
+        sent = push.send(f"Beheben: {lane.get('name')}", hilfe.message(lane, node, did, errors), tags=["wrench"],
+                         click=push.link((cfg.get("base_url") or "").rstrip("/"), "#zentrale/heute"), priority=4, force=True)
+    except Exception as e:  # ntfy nicht erreichbar: dann eben nur der Prompt
+        store.log("warn", f"Beheben-Nachricht ging nicht raus: {e}")
+    hilfe.record(store, {"at": store.now().isoformat(timespec="seconds"), "lane": lane["id"], "node": node.get("id"),
+                         "name": f"{lane.get('name')} · {node.get('name')}", "did": did, "sent": sent})
+    store.log("info", f"Beheben gedrückt: {lane.get('name')} · {node.get('name')}." + (f" {did}" if did else ""))
+    return 200, {"ok": True, "did": did, "sent": sent, "prompt": text}
+
+
+def kanalwunsch(name, idee):
+    """„Ganz neuer Kanal“: braucht neuen Code, darum Nachricht an Claude (ntfy) und Prompt zum Kopieren."""
+    name = name.strip()
+    if not name:
+        return 400, {"error": "Bitte einen Namen für den Kanal eintragen."}
+    text = hilfe.wunsch_prompt(name, idee)
+    sent = False
+    try:
+        sent = push.send("Neuer Kanal gewünscht", f"{name[:60]}: {idee[:300]}\n#neuerkanal", tags=["tv"], force=True)
+    except Exception as e:
+        store.log("warn", f"Kanal-Wunsch ging nicht raus: {e}")
+    hilfe.record(store, {"at": store.now().isoformat(timespec="seconds"), "lane": "neu", "node": "", "name": f"Neuer Kanal: {name[:60]}",
+                         "did": "", "sent": sent})
+    return 200, {"ok": True, "sent": sent, "prompt": text}
 
 
 def main():
