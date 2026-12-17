@@ -35,8 +35,8 @@
   {
    "value": "Frage",
    "videos": 16,
-   "median": 486,
-   "faktor": 0.58
+   "median": 494,
+   "faktor": 0.59
   },
   {
    "value": "Das X, das niemand …",
@@ -163,8 +163,8 @@
   {
    "value": "gut (6,5 bis 7,9)",
    "videos": 15,
-   "median": 473,
-   "faktor": 0.57
+   "median": 484,
+   "faktor": 0.58
   }
  ],
  "gewinner": [
@@ -262,6 +262,13 @@
    "skript": "seed/0312-erklaert-warum-finger-knacken.json"
   },
   {
+   "slug": "erklaert-warum-einschlafzucken",
+   "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
+   "views": 1024,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
+  },
+  {
    "slug": "witz-block-stadt-zehntausend-schritte",
    "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
    "views": 1014,
@@ -269,11 +276,11 @@
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   },
   {
-   "slug": "erklaert-warum-einschlafzucken",
-   "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
-   "views": 1014,
+   "slug": "erklaert-warum-augenringe",
+   "title": "Warum bekommst du Augenringe? 😴",
+   "views": 1006,
    "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
+   "skript": "seed/0374-erklaert-warum-augenringe.json"
   },
   {
    "slug": "erklaert-warum-muskelkater",
@@ -288,15 +295,8 @@
    "views": 1004,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0317-erklaert-block-regentropfen-kopf.json"
-  },
-  {
-   "slug": "erklaert-block-magen-knurrt-obwohl-satt",
-   "title": "Warum knurrt dein Magen, obwohl du satt bist? 🍽️",
-   "views": 999,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0393-erklaert-block-magen-knurrt-obwohl-satt.json"
   }
  ],
- "updated_at": "2026-12-16T17:19:52+00:00",
+ "updated_at": "2026-12-17T00:12:53+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
