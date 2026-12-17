@@ -6,11 +6,29 @@
  },
  "videos": [
   {
+   "id": "tXSgrxpx7_c",
+   "title": "In dieser Stadt kommt jeder Papierflieger zurück ✈️",
+   "text": "In dieser Stadt kommt jeder Papierflieger zu dem zurück, der ihn gefaltet hat. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 332,
+   "published": "2026-12-17T15:36:23+00:00",
+   "thumb": "thumbs/tXSgrxpx7_c.jpg"
+  },
+  {
+   "id": "OH2UnLZOm7U",
+   "title": "In dieser Stadt spielt alles, was runterfällt, einen Ton 🎵",
+   "text": "In dieser Stadt spielt alles, was runterfällt, einen Ton. Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 350,
+   "published": "2026-12-17T14:36:27+00:00",
+   "thumb": "thumbs/OH2UnLZOm7U.jpg"
+  },
+  {
    "id": "FN-PoUzuxNo",
    "title": "Was passiert, wenn man einen Asteroiden rammt? ☄️",
    "text": "Aktuell: Die ESA-Sonde Hera hat erste Nahaufnahmen vom Asteroiden Dimorphos geschickt, den die NASA-Sonde DART 2022 absichtlich gerammt hat (Meldungen vom 25.11.2026).",
    "niche": "Wissen",
-   "views": 246,
+   "views": 254,
    "published": "2026-12-15T15:35:52+00:00",
    "thumb": "thumbs/FN-PoUzuxNo.jpg"
   },
@@ -19,7 +37,7 @@
    "title": "Warum hörst du nachts deinen Herzschlag? ❤️",
    "text": "Erklärt: Warum du im stillen Bett plötzlich deinen eigenen Puls im Kissen hörst.",
    "niche": "Wissen",
-   "views": 937,
+   "views": 998,
    "published": "2026-12-15T14:36:01+00:00",
    "thumb": "thumbs/SDPzaLz5_DY.jpg"
   },
@@ -28,7 +46,7 @@
    "title": "Warum frierst du nach dem Schwimmen? 🥶",
    "text": "Erklärt: Warum dir nach dem Baden kalt wird, selbst wenn die Sonne scheint.",
    "niche": "Wissen",
-   "views": 955,
+   "views": 1007,
    "published": "2026-12-15T13:35:45+00:00",
    "thumb": "thumbs/vUWUREwf0oQ.jpg"
   },
@@ -37,7 +55,7 @@
    "title": "Warum bekommst du Augenringe? 😴",
    "text": "Erklärt: Warum die dünne Haut unter den Augen Schatten zeigt, wenn du müde bist.",
    "niche": "Wissen",
-   "views": 1007,
+   "views": 1010,
    "published": "2026-12-15T12:35:55+00:00",
    "thumb": "thumbs/hGvqzM6a9Xg.jpg"
   },
@@ -46,7 +64,7 @@
    "title": "Warum zuckt dein Augenlid manchmal? 👁️",
    "text": "Erklärt: Warum einzelne Muskelfasern im Augenlid zucken, und wann es meistens harmlos ist.",
    "niche": "Wissen",
-   "views": 991,
+   "views": 994,
    "published": "2026-12-15T11:36:00+00:00",
    "thumb": "thumbs/Wv2ns8ez14I.jpg"
   },
@@ -55,7 +73,7 @@
    "title": "Wespen erkennen Gesichter, trotz winzigem Gehirn 🐝",
    "text": "Aktuell: Forschende haben bei nordamerikanischen Papierwespen Nervenzellen gefunden, die auf Wespengesichter reagieren (Studie in der Fachzeitschrift Cell).",
    "niche": "Wissen",
-   "views": 427,
+   "views": 431,
    "published": "2026-12-15T10:35:55+00:00",
    "thumb": "thumbs/lUJhsCggNN8.jpg"
   },
@@ -64,7 +82,7 @@
    "title": "Warum wachsen Fingernägel schneller? 💅",
    "text": "Erklärt: Warum Fingernägel deutlich schneller wachsen als Fußnägel und was man darüber weiß.",
    "niche": "Wissen",
-   "views": 755,
+   "views": 756,
    "published": "2026-12-14T19:36:04+00:00",
    "thumb": "thumbs/0om3t6FcC0s.jpg"
   },
@@ -73,7 +91,7 @@
    "title": "Warum werden Haare eigentlich grau? 👴",
    "text": "Erklärt: Was in der Haarwurzel passiert, wenn Haare ihre Farbe verlieren.",
    "niche": "Wissen",
-   "views": 537,
+   "views": 539,
    "published": "2026-12-14T18:35:44+00:00",
    "thumb": "thumbs/8k4ToXh4_LA.jpg"
   },
@@ -118,27 +136,9 @@
    "title": "Was ist Seitenstechen eigentlich? 🏃",
    "text": "Erklärt: Warum es beim Laufen in der Seite sticht und was dagegen hilft.",
    "niche": "Wissen",
-   "views": 943,
+   "views": 945,
    "published": "2026-12-14T13:35:53+00:00",
    "thumb": "thumbs/tAIi-qU8Rs8.jpg"
-  },
-  {
-   "id": "BDMtgpJKa6U",
-   "title": "Warum musst du lachen, wenn andere lachen? 😂",
-   "text": "Erklärt: Warum Lachen ansteckt, selbst wenn du den Witz nicht gehört hast.",
-   "niche": "Wissen",
-   "views": 917,
-   "published": "2026-12-14T12:35:43+00:00",
-   "thumb": "thumbs/BDMtgpJKa6U.jpg"
-  },
-  {
-   "id": "23lK_UxQbgM",
-   "title": "Warum dauert Warten gefühlt ewig? ⏳",
-   "text": "Erklärt: Warum eine Minute im Wartezimmer länger wirkt als eine Minute beim Spielen.",
-   "niche": "Wissen",
-   "views": 597,
-   "published": "2026-12-14T11:35:41+00:00",
-   "thumb": "thumbs/23lK_UxQbgM.jpg"
   }
  ]
 }
