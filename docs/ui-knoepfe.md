@@ -174,3 +174,9 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 - Dazu höchstens 2 Kennzahlen.
 - Jeder Reiter und Unterreiter beginnt mit „Hier siehst du …“.
 - Fachbegriffe (Thompson, Faktor 1,3×, % sicher, LUFS, Webhook, Token, Buffer, Hook, Loop …) sind gepunktet unterstrichen. Antippen zeigt einen Satz Erklärung.
+
+## Seit 17.12.2026: Kanal hinzufügen, Beheben, großes Board
+
+- „Kanal hinzufügen“ (Seitenleiste, Gruppe A) öffnet ein Blatt von rechts statt nur die Seite Kanäle verbinden: je Kanal „Verbinden“/„Neu verbinden“ (nur wenn nicht verbunden), darunter „Wunsch an Claude schicken“ für einen ganz neuen Kanal. Neu sichtbar nur im geöffneten Blatt.
+- „Beheben“ (A, erscheint nur bei Gelb oder Rot): im ausgeklappten Abteil des Baukastens und im Seitenfenster. Bei Grün kein Knopf, die Startseite hat also ohne Fehler keinen Knopf mehr als vorher.
+- Das Ausklappen der Abteile braucht keinen Knopf (Maus drüber, am Handy weiter Antippen = Seitenfenster).

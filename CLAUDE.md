@@ -1032,6 +1032,17 @@ Der alte Inhalt von Heute (Gruß, Plan, beste Shorts, Laufband) steht unter **Me
 **Daten:** `ablauf.channels` baut aus `ablauf.CHANNELS` die Liste `ablauf.kanaele` (Name, Bild, Aufrufe, Abos, Ampel = schlechteste Station). **Neuer Kanal:** eine `*_lane`-Funktion plus ein Eintrag in `CHANNELS`, die Startseite und die Seitenleiste nehmen ihn von selbst.
 `store.record_history(..., chans=)` speichert Aufrufe/Abos der anderen Kanäle je Stunde unter `ch`, daraus rechnet die Startseite die Summe. Test: `tests/ablauf_test.py`.
 
+## Kanal hinzufügen, großes Board, Knopf „Beheben“ (seit 17.12.2026, Julius' Wunsch)
+
+Julius 17.12.: „Kanal hinzufügen“ tat nichts (sprang nur auf Kanäle verbinden), er will ein großes Board, dessen Abteile beim Drüberfahren
+ausklappen, und einen Knopf „Beheben“, der etwas tut oder Claude eine Nachricht schickt.
+- **Kanal hinzufügen** (`zbAdd`, Blatt im Seitenfenster `#zbOv`): alle Plätze aus `ablauf.kanaele` mit „Verbinden“ (Endpunkte in `ZB_CON` / `hilfe.CONNECT`, Google-Code erscheint im Blatt),
+  darunter „Ganz neuer Kanal“ → `POST /api/kanalwunsch` (ntfy-Nachricht `#neuerkanal` + Prompt zum Kopieren). Ein neuer Kanal braucht weiter Code (`*_lane` + `CHANNELS`, Token, Sendeplan).
+- **Großes Board:** Baukasten auf der Startseite, jede Bahn ein Abteil, Maus drüber (ab 961 px, mit Hover) klappt `.zb-pop` mit allen Stationen und vollem Satz aus (nur opacity/transform, verschiebt nichts).
+- **Beheben** (`POST /api/beheben`, `server.beheben`, `hilfe.py`): fehlt die Verbindung → Blatt „Kanal hinzufügen“; sonst ein sicherer Schritt (`hilfe.SAFE`: Skripte holen, Zahlen laden, Clip-Eingang prüfen, **nie Upload oder Posten**),
+  dann `push.send(..., force=True)` mit `#beheben` (vom Nutzer ausgelöst, darum direkt und nicht über `push.alert`) und ein Prompt zum Kopieren. Zugangsdaten werden aus Texten entfernt (`hilfe._clean`). Verlauf in `hilfe.json`.
+- **Claude liest mit:** Trägt Julius bei Push sein Claude-Thema als „Eigenes Thema“ ein, landen `#beheben` und `#neuerkanal` dort, wo Claude nachsieht. Test: `tests/hilfe_test.py`.
+
 ## Oberfläche: wenige Knöpfe, jeder Teil erklärt sich in einem Satz (seit 26.11.2026, Julius' Wunsch)
 
 Liste aller Knöpfe mit Gruppe: `docs/ui-knoepfe.md` (bei neuen Knöpfen dort nachtragen). Sichtbar waren 268, jetzt 121.

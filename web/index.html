@@ -4894,7 +4894,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     svg.setAttribute("class", "zb-svg");
     board.appendChild(svg);
     if (!chans.length) {
-      board.appendChild(h("div", { cls: "zb-empty" }, [h("b", { text: "Noch kein Kanal" }), "Verbinde deinen ersten Kanal, dann erscheint er hier. ", h("a", { href: "#kanal/kanaele", cls: "lnk", text: "Kanal hinzufügen" })]));
+      board.appendChild(h("div", { cls: "zb-empty" }, [h("b", { text: "Noch kein Kanal" }), "Verbinde deinen ersten Kanal, dann erscheint er hier. ", h("a", { href: "#kanal/kanaele", cls: "lnk zb-add-go", text: "Kanal hinzufügen" })]));
       return;
     }
     if (!shown.length) {
@@ -4905,7 +4905,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     hub.innerHTML = ZB_HUB;
     var lanesBox = h("div", { cls: "zb-lanes" });
     board.append(hub, lanesBox);
-    var idx = 0;
+    var idx = 0, idxLane = 0;
     shown.forEach(function (c) {
       var lane = zbLane(d, c.id) || { nodes: [] };
       var row = h("div", { cls: "zb-lane", "data-st": c.status, "data-id": c.id });
@@ -4933,11 +4933,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       out.setAttribute("aria-label", "Ergebnis " + (c.short || c.name) + ": " + ZB_WORD[c.status]);
       row.appendChild(out);
       ZB.links.push([prev, out, c.status, c.id]);
-      row.addEventListener("mouseenter", function () { zbHot(c.id); });
-      row.addEventListener("mouseleave", function () { zbHot(null); });
-      row.addEventListener("focusin", function () { zbHot(c.id); });
-      row.addEventListener("focusout", function () { zbHot(null); });
+      row.appendChild(zbPop(c, lane, shown.length > 2 && idxLane >= shown.length - 2));
+      row.addEventListener("mouseenter", function () { zbHot(c.id); zbPopOpen(row, true); });
+      row.addEventListener("mouseleave", function () { zbHot(null); zbPopOpen(row, false); });
+      row.addEventListener("focusin", function () { zbHot(c.id); zbPopOpen(row, true, true); });
+      row.addEventListener("focusout", function (e) { if (!row.contains(e.relatedTarget)) { zbHot(null); zbPopOpen(row, false, true); } });
       lanesBox.appendChild(row);
+      idxLane++;
     });
     var animate = ZB.anim && !REDUCE;
     if (animate) { board.classList.add("zb-anim"); setTimeout(function () { board.classList.remove("zb-anim"); }, 900); }
@@ -4988,6 +4990,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   }
   // Details von rechts: Kanal oder Station, Kerninfo sofort, Technik erst nach „Details anzeigen“
   function zbOpen(x) {
+    ZB.sheet = "";
     var c = x.c, n = x.n, ov = $("zbOv"), body = clear($("zbSlB")), lane = zbLane(S.d, c.id) || { nodes: [] };
     var st = n ? n.status : c.status;
     $("zbSlD").className = "dot " + (ZB_AMP[st] || "");
@@ -5001,10 +5004,18 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         h("div", null, [h("span", { text: "Aufrufe" }), h("b", { text: c.views != null ? nf.format(c.views) : "–" })])]));
     }
     if (n && n.value) body.appendChild(h("div", { cls: "zb-nums" }, [h("div", { style: "grid-column:1/-1" }, [h("span", { text: "Stand" }), h("b", { text: n.value })])]));
-    var go = n ? n.link : c.connected || !c.youtube ? c.tab : "kanal/kanaele";
-    var a = h("a", { cls: "btn primary", href: "#" + go, text: n ? "Öffnen" : c.connected || !c.youtube ? "Zum Kanal" : "Kanal verbinden" });
-    a.addEventListener("click", function () { zbClose(true); });
-    body.appendChild(h("div", { cls: "row" }, [a]));
+    var go = n ? n.link : c.tab, acts = h("div", { cls: "row" });
+    if (st === "err" || st === "warn") acts.appendChild(zbFixBtn(c, n, true));
+    if (!n && c.youtube && !c.connected) {
+      var cb = h("button", { type: "button", cls: "btn" + (st === "err" || st === "warn" ? "" : " primary"), text: "Kanal verbinden" });
+      cb.addEventListener("click", function () { zbAdd(c.id); });
+      acts.appendChild(cb);
+    } else {
+      var a = h("a", { cls: "btn" + (st === "err" || st === "warn" ? "" : " primary"), href: "#" + go, text: n ? "Öffnen" : "Zum Kanal" });
+      a.addEventListener("click", function () { zbClose(true); });
+      acts.appendChild(a);
+    }
+    body.appendChild(acts);
     var det = h("details", null, [h("summary", { text: "Details anzeigen" })]);
     var ul = h("ul", { cls: "zb-steps" });
     lane.nodes.forEach(function (m) { ul.appendChild(h("li", null, [zbDot(m.status), h("b", { text: m.name + (m.value ? " · " + m.value : "") }), h("small", { text: m.info || "" })])); });
@@ -5015,9 +5026,126 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       c.handle ? h("span", { text: "Kanal: " + c.handle }) : null,
       c.videos != null ? h("span", { text: "Videos auf dem Kanal: " + nf.format(c.videos) }) : null]));
     body.appendChild(det);
-    ZB.lastFocus = document.activeElement;
+    zbShow();
+  }
+  function zbShow() {
+    var ov = $("zbOv");
+    if (ov.hidden) ZB.lastFocus = document.activeElement;
     ov.hidden = false;
     requestAnimationFrame(function () { ov.classList.add("open"); $("zbSlX").focus(); });
+  }
+  function zbSheet(title, kicker, st) {
+    ZB.sheet = "";
+    $("zbSlD").className = "dot " + (ZB_AMP[st] || "");
+    $("zbSlT").textContent = title;
+    $("zbSlK").textContent = kicker || "";
+    return clear($("zbSlB"));
+  }
+  // Großes Board (17.12.2026, Julius: „über ein Abteil hovern, dann klappt es aus und ich sehe genau, was es macht“)
+  function zbPop(c, lane, up) {
+    var pop = h("div", { cls: "zb-pop" + (up ? " up" : ""), role: "group", "aria-label": "Details " + (c.short || c.name) });
+    var head = h("div", { cls: "zb-pop-h" }, [zbDot(c.status), h("b", { text: (c.short || c.name) }), h("span", { text: ZB_WORD[c.status] + (c.sub ? " · " + c.sub : "") })]);
+    var acts = h("div", { cls: "zb-pop-a" });
+    if (c.status === "err" || c.status === "warn") acts.appendChild(zbFixBtn(c, null));
+    if (c.youtube && !c.connected) {
+      var cb = h("button", { type: "button", cls: "btn sm", text: "Verbinden" });
+      cb.addEventListener("click", function () { zbAdd(c.id); });
+      acts.appendChild(cb);
+    } else acts.appendChild(h("a", { cls: "btn sm ghost", href: "#" + c.tab, text: "Zum Kanal" }));
+    head.appendChild(acts);
+    var grid = h("div", { cls: "zb-pop-g" });
+    lane.nodes.forEach(function (n) {
+      var it = h("div", { cls: "zb-pop-i " + n.status }, [h("div", { cls: "t" }, [zbDot(n.status), h("span", { text: n.name }), h("em", { text: n.value || ZB_WORD[n.status] })]), h("p", { text: n.info || ZB_WORD[n.status] })]);
+      if (n.status === "err" || n.status === "warn") it.appendChild(zbFixBtn(c, n));
+      grid.appendChild(it);
+    });
+    pop.append(head, grid);
+    return pop;
+  }
+  function zbPopOpen(row, on, now) {
+    clearTimeout(row._pt);
+    if (!matchMedia("(hover: hover) and (min-width: 961px)").matches && !now) return;
+    row._pt = setTimeout(function () {
+      if (on) $("zbBoard").querySelectorAll(".zb-lane.open").forEach(function (r) { if (r !== row) r.classList.remove("open"); });
+      row.classList.toggle("open", on);
+    }, now ? 0 : on ? 200 : 160);
+  }
+  function zbFixBtn(c, n, big) {
+    var b = h("button", { type: "button", cls: "btn " + (big ? "primary" : "sm") + " zb-fix", text: "Beheben" });
+    b.disabled = !S.live;
+    if (!S.live) b.title = "Geht nur in der echten Zentrale";
+    b.addEventListener("click", function (e) { e.stopPropagation(); zbFix(c, n, b); });
+    return b;
+  }
+  function zbFix(c, n, btn) {
+    btn.disabled = true; btn.textContent = "Schaue nach …";
+    api("api/beheben", { lane: c.id, node: n ? n.id : "" }).then(function (r) {
+      btn.disabled = false; btn.textContent = "Beheben";
+      if (r.connect) { zbAdd(r.connect); return; }
+      var body = zbSheet("Beheben", (c.short || c.name) + (n ? " · " + n.name : ""), "work");
+      body.appendChild(h("p", { cls: "zb-msg", text: r.did ? r.did + " Das dauert ein paar Minuten." : "Das kann die Zentrale nicht allein reparieren." }));
+      body.appendChild(h("p", { cls: "zb-msg " + (r.sent ? "ok" : "warn"), text: r.sent ? "Nachricht ist raus (ntfy). Claude liest sie, wenn bei Push dein Claude-Thema eingetragen ist." : "Die Nachricht ging nicht raus (Push aus oder ntfy nicht erreichbar). Kopier den Text unten und schick ihn Claude." }));
+      zbPrompt(body, r.prompt);
+      zbShow();
+    }, function (e) { btn.disabled = false; btn.textContent = "Beheben"; toast(e.message); });
+  }
+  function zbPrompt(body, text) {
+    if (!text) return;
+    var cp = h("button", { type: "button", cls: "btn sm", text: "Text für Claude kopieren" });
+    cp.addEventListener("click", function () { copyText(text, cp); });
+    body.appendChild(h("div", { cls: "zb-prompt" }, [h("pre", { text: text }), h("div", { cls: "row" }, [cp])]));
+  }
+  // „Kanal hinzufügen“ (17.12.2026): vorhandene Plätze verbinden oder einen ganz neuen Kanal bei Claude bestellen
+  var ZB_CON = { haupt: ["api/connect", "connect"], clipi: ["api/clipchannel/connect", "connect_clip"], wissen: ["api/relax/connect", "connect_relax"],
+    pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"] };
+  function zbAdd(focus) {
+    var body = zbSheet("Kanal hinzufügen", "Plätze verbinden oder neuen Kanal wünschen", "ok");
+    ZB.sheet = "add"; ZB.addFocus = focus || "";
+    body.appendChild(h("div", { id: "zbAddL", cls: "zb-add" }));
+    zbAddList();
+    var nm = h("input", { type: "text", maxlength: "60", placeholder: "Name, z. B. Garten-Wissen", "aria-label": "Name des neuen Kanals" });
+    var idee = h("textarea", { rows: "3", maxlength: "500", placeholder: "Worum soll es gehen? Sprache, Stil, wie oft …", "aria-label": "Idee für den neuen Kanal" });
+    var send = h("button", { type: "button", cls: "btn primary", text: "Wunsch an Claude schicken" }), out = h("div");
+    send.disabled = !S.live;
+    send.addEventListener("click", function () {
+      send.disabled = true;
+      api("api/kanalwunsch", { name: nm.value, idee: idee.value }).then(function (r) {
+        send.disabled = false; clear(out);
+        out.appendChild(h("p", { cls: "zb-msg " + (r.sent ? "ok" : "warn"), text: r.sent ? "Gesendet. Claude baut die neue Bahn und sagt dir, was du bei YouTube anlegen musst." : "Die Nachricht ging nicht raus. Kopier den Text und schick ihn Claude." }));
+        zbPrompt(out, r.prompt);
+      }, function (e) { send.disabled = false; toast(e.message); });
+    });
+    body.appendChild(h("div", { cls: "zb-new" }, [h("b", { text: "Ganz neuer Kanal" }), h("small", { text: "Ein neuer Kanal braucht neuen Ablauf. Den baut Claude für dich." }), nm, idee, h("div", { cls: "row" }, [send]), out]));
+    zbShow();
+  }
+  function zbAddList() {
+    var box = $("zbAddL");
+    if (!box || ZB.sheet !== "add" || !S.d) return;
+    var d = S.d, chans = zbChans(d);
+    clear(box);
+    chans.forEach(function (c) {
+      var con = ZB_CON[c.id], cs = con ? d[con[1]] || {} : {}, right;
+      var row = h("div", { cls: "zb-add-r" + (ZB.addFocus === c.id ? " focus" : "") }, [zbAvatar(c), h("span", { cls: "zb-add-t" }, [h("b", { text: c.short || c.name }), h("small", { text: c.sub || "" })])]);
+      if (cs.status === "code") {
+        right = h("div", { cls: "zb-code" }, [h("small", { text: "Code bei Google eingeben:" }), h("b", { text: cs.user_code }),
+          h("a", { cls: "btn sm primary", href: cs.verification_url || "https://www.google.com/device", target: "_blank", rel: "noopener", text: "google.com/device öffnen" })]);
+      } else if (c.connected && !c.expired) {
+        right = h("span", { cls: "zb-ok" }, [zbDot("ok"), "Verbunden"]);
+      } else if (!con) {
+        right = h("a", { cls: "btn sm", href: "#" + c.tab, text: "Einrichten" });
+        right.addEventListener("click", function () { zbClose(true); });
+      } else {
+        right = h("button", { type: "button", cls: "btn sm primary", text: cs.status === "start" ? "Startet …" : c.expired ? "Neu verbinden" : "Verbinden" });
+        right.disabled = !S.live || cs.status === "start";
+        right.addEventListener("click", function () {
+          right.disabled = true; right.textContent = "Startet …";
+          api(con[0]).then(function () { poll(1500); soon(); }, function (e) { right.disabled = false; right.textContent = "Verbinden"; toast(e.message); });
+        });
+      }
+      row.appendChild(right);
+      if (cs.status === "fehler") row.appendChild(h("p", { cls: "zb-add-e", text: cs.message || "Hat nicht geklappt. Nochmal versuchen." }));
+      box.appendChild(row);
+    });
   }
   function zbClose(now) {
     var ov = $("zbOv");
@@ -5053,6 +5181,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     location.hash = "#zentrale/heute";
   });
   // Seitenleiste: Kanäle mit Ampel, neue Kanäle erscheinen von selbst
+  document.addEventListener("click", function (e) {   // „Kanal hinzufügen“ öffnet das Blatt, egal von wo
+    var a = e.target.closest && e.target.closest('a[href="#kanal/kanaele"].nav-add, a.zb-add-go');
+    if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    zbAdd("");
+  });
   function renderSideChannels(d) {
     var grp = $("ngCh"), add = grp.querySelector(".nav-add");
     zbChans(d).forEach(function (c) {
@@ -6753,6 +6887,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     renderBadges(d);
     renderSideChannels(d);
     renderErrBar(d);
+    zbAddList();
     qcBrandName(d);
     // Nur der sichtbare Reiter zeichnet (Diagramme, Agenten-Dorf, Galerie); beim Reiterwechsel kommt render() erneut
     var pg = NAV.page;
@@ -8016,6 +8151,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     NAV.lastPage[grp.id] = pg;
     closeAgent();
     closePlayer();
+    zbClose(true);
     if ($("vs").open) $("vs").close();
     var shown = P.views ? [P.views[sub]] : [pg];
     Object.keys(PAGES).forEach(function (k) { pageViews(k).forEach(function (v) { $("v-" + v).hidden = shown.indexOf(v) === -1; }); });
@@ -9601,6 +9737,55 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-steps li .dot { margin-top: 6px; }
 .zb-steps li small { grid-column: 2; color: var(--muted); }
 .zb-tech { margin-top: 10px; font-size: 12px; color: var(--muted); display: grid; gap: 3px; }
+/* Großes Board (17.12.2026): jede Bahn ein Abteil, beim Drüberfahren klappen die Details aus */
+#zbCard { overflow: visible; }
+.zb-board { gap: 0 28px; padding: 14px 20px 26px; }
+.zb-lanes { gap: 16px; }
+.zb-lane { padding: 10px 12px; border-radius: 18px; background: rgba(255, 255, 255, .022); border: 1px solid var(--line); gap: 16px; }
+.zb-lane[data-st="err"] { border-color: rgba(255, 69, 58, .35); }
+.zb-lane[data-st="warn"] { border-color: rgba(255, 214, 10, .22); }
+.zb-lane.open { z-index: 6; border-color: var(--line-2); }
+.zb-n { padding: 11px 12px; max-width: 200px; }
+.zb-n.ch { flex-basis: 196px; max-width: 196px; }
+.zb-n.out { flex-basis: 112px; max-width: 112px; }
+.zb-pop { color: var(--ink); text-align: left; position: absolute; left: -1px; right: -1px; top: calc(100% + 8px); z-index: 7; padding: 14px 16px 16px; border-radius: 18px; background: rgba(28, 28, 30, .97); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line-2); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.985); transform-origin: 50% 0; transition: opacity .22s var(--ease), transform .26s var(--ease-out), visibility 0s linear .26s; pointer-events: none; }
+.zb-pop.up { top: auto; bottom: calc(100% + 8px); transform-origin: 50% 100%; transform: translateY(6px) scale(.985); }
+.zb-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.zb-pop.up::before { top: auto; bottom: -10px; }
+.zb-lane.open .zb-pop { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .22s var(--ease), transform .26s var(--ease-out), visibility 0s; }
+.zb-pop-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.zb-pop-h b { font-size: 15px; }
+.zb-pop-h > span:not(.dot) { color: var(--muted); font-size: 12.5px; }
+.zb-pop-a { margin-left: auto; display: flex; gap: 8px; }
+.zb-pop-g { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.zb-pop-i { padding: 10px 12px; border-radius: 13px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
+.zb-pop-i.warn { border-color: rgba(255, 214, 10, .32); }
+.zb-pop-i.err { border-color: rgba(255, 69, 58, .5); background: rgba(255, 69, 58, .07); }
+.zb-pop-i .t { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; min-width: 0; }
+.zb-pop-i .t em { margin-left: auto; font-style: normal; font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.zb-pop-i p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.zb-pop-i .zb-fix { align-self: flex-start; margin-top: 2px; }
+.zb-board.hov .zb-lane.open { opacity: 1; }
+.zb-sl-b .zb-msg.ok { background: rgba(48, 209, 88, .1); }
+.zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+.zb-add { display: flex; flex-direction: column; gap: 8px; }
+.zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
+.zb-add-r.focus { border-color: rgba(10, 132, 255, .6); box-shadow: 0 0 0 3px rgba(10, 132, 255, .14); }
+.zb-add-t { flex: 1; min-width: 0; }
+.zb-add-t b { display: block; font-size: 14px; }
+.zb-add-t small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zb-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.zb-code { flex-basis: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.zb-code small { color: var(--muted); font-size: 12.5px; }
+.zb-code b { font: 700 20px/1 var(--f-display); letter-spacing: .08em; }
+.zb-add-e { flex-basis: 100%; margin: 0; font-size: 12.5px; color: #ff6961; }
+.zb-new { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.zb-new b { font-size: 15px; }
+.zb-new small { color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }
+.zb-new input, .zb-new textarea { width: 100%; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 14px; resize: vertical; }
+@media (max-width: 960px), (hover: none) { .zb-pop { display: none; } }
+@media (max-width: 960px) { .zb-lane { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .zb-pop, .zb-lane.open .zb-pop { transition: none; } }
 /* Seitenleiste: Kanäle als Akkordeon, Ampel-Punkte, einklappbar zur Icon-Leiste */
 .ng-t { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(235, 235, 245, .38); }
 .ng-t:hover { color: var(--ink-2); }
