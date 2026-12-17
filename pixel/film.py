@@ -253,7 +253,18 @@ class Film:
         if flash:
             a = np.array(im).astype(np.int16)
             im = Image.fromarray(np.clip(a + 80, 0, 255).astype(np.uint8))
-        return im
+        return self.rand_dither(im)
+
+    @staticmethod
+    def rand_dither(im):
+        """Dunkler Rand mit Bayer-Raster (Idee: Dithering-Shader aus Pixel-Repos): lenkt den Blick in die Mitte."""
+        a = np.array(im).astype(np.int16)
+        yy, xx = np.mgrid[0:H, 0:W]
+        d = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
+        stufe = np.clip((d - 0.78) / 0.5, 0, 1) * 4          # 0 bis 4 Stufen
+        bayer = np.array([[0, 2], [3, 1]])[yy % 2, xx % 2]    # 2x2-Raster
+        dunkel = (stufe > bayer).astype(np.int16)
+        return Image.fromarray(np.clip(a - dunkel[..., None] * 38, 0, 255).astype(np.uint8))
 
     # ---------------- Ton ----------------
     def music(self):
