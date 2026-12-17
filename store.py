@@ -749,16 +749,20 @@ def posted_items():
     return posted
 
 
-def record_history(views, subs, clip=None):
+def record_history(views, subs, clip=None, chans=None):
     """Merkt sich Aufrufe und Abonnenten für das Verlaufs-Diagramm, höchstens ein Punkt pro Stunde.
 
     clip: Kanaldaten des Clip-Kanals (yt.channel), dann kommen clip_views/clip_subs dazu.
+    chans: weitere Kanäle {id: Kanaldaten} (seit 17.12.2026, Summe aller Kanäle auf der Startseite), als ch {id: [Aufrufe, Abos]}.
     """
     with LOCK:
         hist = read("history.json", [])
         point = {"at": now().isoformat(timespec="minutes"), "views": views, "subs": subs}
         if clip:
             point.update(clip_views=clip.get("views", 0), clip_subs=clip.get("subscribers", 0))
+        ch = {k: [int(v.get("views") or 0), int(v.get("subscribers") or 0)] for k, v in (chans or {}).items() if v}
+        if ch:
+            point["ch"] = ch
         if hist and hist[-1]["at"][:13] == point["at"][:13]:
             hist[-1] = point
         else:

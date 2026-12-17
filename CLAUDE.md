@@ -1023,6 +1023,15 @@ je Kanal eine Bahn mit Stationen: Hauptkanal (Skripte → Rendern → Prüfung �
 Status je Station: ok (grün), work (blau, arbeitet), warn (orange), err (rot, hakt), off (grau). Oben „Hier hakt es“ mit Link zur Stelle, unten „Jedes Video auf seinem Weg“.
 Liest nur, was das Dashboard schon hat (keine Dateien, kein Netz). **Board (Julius 12.12.: „großes Board, Module ein- und ausstecken, verschieben, aber nichts verändern“):** Umschalter Board/Liste (`flowMode`, Handy-Standard Liste), Module ziehen, Kabel antippen = ausstecken, vom rechten Punkt zum Modul ziehen = einstecken. Nur Anzeige, gespeichert im Browser (`localStorage` `flowBoard`), ändert nichts an der App. „Zurücksetzen“ stellt den Standard her. Seit 12.12. abends (Julius: „jedes Abteil eigene Größe, richtige Stecker, angenehm ineinander klicken“): Module je Art eigene Größe/Form/Farbe (`FB_SIZE`, `FB_TINT`), jede Bahn ein Abteil-Rahmen, der mit den Modulen wächst, Kabel mit Steckern und Buchsen, Stecker rastet nahe einem Eingang ein (Magnet `FB.SNAP`, Klick-Ton per WebAudio, kurzes Vibrieren), Stecker herausziehen zum Umstecken; Speicher `flowBoard2`. Neue Kanäle oder Stationen: eine `*_lane`-Funktion in `ablauf.py`, Symbol in `FLOW_ICON` (web/index.html). Test: `tests/ablauf_test.py`.
 
+## Startseite „Alle Kanäle“ mit Baukasten (seit 17.12.2026, Julius' Plan)
+
+Julius 17.12.: Zentrale ruhig, klar, wenig Text, keine Agenten und kein „Was als Nächstes kommt“ auf der Startseite, für beliebig viele Kanäle.
+Zentrale > **Heute** (`#zentrale/heute`): `#zbHead` (Zeitraum 7 Tage / 30 Tage / Gesamt, `localStorage` `zbRange`), `#zbKpis` (Aufrufe und Abos aller Kanäle zusammen mit Veränderung und Kurve, Ampel je Kanal),
+`#zbCard` Baukasten (je Kanal eine Reihe: Kanal-Modul → Stationen aus `ablauf.py` → Ergebnis, SVG-Kabel grün ruhig, gelb pulsiert, rot nur die betroffene Linie; Filter Kanal und „Nur Fehler“, Antippen öffnet die Seitenleiste rechts `#zbOv`, Details eingeklappt).
+Der alte Inhalt von Heute (Gruß, Plan, beste Shorts, Laufband) steht unter **Mehr**. Fehlerleiste `#errBar` oben nur bei Rot. Seitenleiste: „Kanäle“ klappt auf (`navCh`), Ampel je Kanal (`data-ch`), „Kanal hinzufügen“, Icon-Leiste (`#railT`, `navRail`).
+**Daten:** `ablauf.channels` baut aus `ablauf.CHANNELS` die Liste `ablauf.kanaele` (Name, Bild, Aufrufe, Abos, Ampel = schlechteste Station). **Neuer Kanal:** eine `*_lane`-Funktion plus ein Eintrag in `CHANNELS`, die Startseite und die Seitenleiste nehmen ihn von selbst.
+`store.record_history(..., chans=)` speichert Aufrufe/Abos der anderen Kanäle je Stunde unter `ch`, daraus rechnet die Startseite die Summe. Test: `tests/ablauf_test.py`.
+
 ## Oberfläche: wenige Knöpfe, jeder Teil erklärt sich in einem Satz (seit 26.11.2026, Julius' Wunsch)
 
 Liste aller Knöpfe mit Gruppe: `docs/ui-knoepfe.md` (bei neuen Knöpfen dort nachtragen). Sichtbar waren 268, jetzt 121.
