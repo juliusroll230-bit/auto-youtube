@@ -1093,7 +1093,14 @@ def refresh_stats():
             except Exception as e:
                 if yt.is_expired(e):
                     relax_connection_expired()
-        store.record_history(sum(v["views"] for k, v in videos.items() if k not in own), ch.get("subscribers", 0), clip=cch)
+        if cfg.get("pxen_token"):   # Pixel Body: Abos und Aufrufe für die Startseite (17.12.2026)
+            try:
+                store.write("pxenchannel.json", yt.channel({**cfg, "refresh_token": cfg["pxen_token"]}))
+            except Exception:  # noqa: BLE001
+                pass
+        others = {k: store.read(f, None) for k, f, tok in (("wissen", "relaxchannel.json", "relax_token"), ("pxen", "pxenchannel.json", "pxen_token"),
+                                                        ("en", "enchannel.json", "en_token")) if cfg.get(tok)}
+        store.record_history(sum(v["views"] for k, v in videos.items() if k not in own), ch.get("subscribers", 0), clip=cch, chans=others)
         store.agent_done("analyst")
     except Exception as e:
         store.agent_done("analyst", error=e)

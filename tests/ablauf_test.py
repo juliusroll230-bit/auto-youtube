@@ -63,4 +63,24 @@ store.init()
 dash = store.dashboard({"mia": {}})
 out = ablauf.build(dash, store.now())
 assert out["lanes"] and out["total"] > 10, out
+
+# 6. Kanal-Liste für Startseite und Seitenleiste (17.12.2026): jeder Kanal mit Ampel und Zahlen, Pixel Body eigene Bahn
+d6 = {"connected": True, "channel": {"title": "60 Sekunden Wissen", "subscribers": 250, "views": 99, "thumbnail": "x.jpg"},
+      "history": [{"at": "2026-12-17T10:00", "views": 5000, "subs": 250}],
+      "clip_channel": {"connected": True, "channel": {"title": "Clipi", "subscribers": 40, "views": 1200}},
+      "relax_channel": {"connected": True, "name": "Pixelkörper", "channel": {"title": "Pixelkörper", "subscribers": 3, "views": 80},
+                        "pxen": {"connected": False, "expired": True, "name": "Pixel Body", "uploads": 2}},
+      "mia": {"configured": True, "follower": 12, "checks": [], "in_sendezeit": False}}
+k6 = ablauf.build(d6, now)
+ch6 = {c["id"]: c for c in k6["kanaele"]}
+assert ch6["haupt"]["views"] == 5000 and ch6["haupt"]["subs"] == 250 and ch6["haupt"]["avatar"] == "x.jpg", ch6["haupt"]
+assert ch6["clipi"]["views"] == 1200 and ch6["wissen"]["name"] == "Pixelkörper", ch6
+assert ch6["pxen"]["status"] == "err" and ch6["pxen"]["expired"] and ch6["pxen"]["info"], ch6["pxen"]
+assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
+assert [c["id"] for c in k6["kanaele"]] == ["haupt", "clipi", "wissen", "pxen", "mia"], k6["kanaele"]
+
+# 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)
+store.record_history(10, 2, clip={"views": 5, "subscribers": 1}, chans={"wissen": {"views": 7, "subscribers": 3}, "en": None})
+pt = store.read("history.json", [])[-1]
+assert pt["ch"] == {"wissen": [7, 3]} and pt["clip_views"] == 5, pt
 print("ablauf_test ok")

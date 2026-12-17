@@ -230,7 +230,26 @@ def wissen_lane(d, now):
     st = "err" if r.get("expired") else "ok" if r.get("connected") else "off"
     nodes.append(_node("kanal", name, "yt", st, "verbunden" if st == "ok" else "getrennt" if st == "err" else "nicht verbunden",
                        f"{name} ist verbunden." if st == "ok" else "Unter Kanäle verbinden anmelden.", "ruhe/look"))
-    return {"id": "wissen", "name": name, "sub": "Wissens-Animationen", "nodes": nodes}
+    return {"id": "wissen", "name": name, "sub": "Pixel-Videos über den Körper", "nodes": nodes}
+
+
+def pxen_lane(d, now):
+    """Pixel Body: dasselbe Pixel-Video mit englischen Texten auf eigenem Kanal (seit 14.12.2026)."""
+    r = d.get("relax_channel") or {}
+    px = r.get("pxen")
+    if not px:
+        return None
+    name = px.get("name") or "Pixel Body"
+    conn, exp = bool(px.get("connected")), bool(px.get("expired"))
+    st = "err" if exp else "ok" if conn else "off"
+    up_info = "Lädt das englische Video zusammen mit dem deutschen hoch." if conn else "Wartet, bis der Kanal verbunden ist."
+    nodes = [
+        _node("texte", "Englische Texte", "doc", "ok" if conn else "off", "aus dem Skript", "Jedes Pixel-Skript hat die Texte auch auf Englisch.", "ruhe/plan"),
+        _node("upload", "Upload", "up", st if conn or exp else "off", f"{int(px.get('uploads') or 0)} online", up_info, "ruhe/hoch"),
+        _node("kanal", name, "yt", st, "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
+              f"{name} ist verbunden." if conn else "Unter Kanäle verbinden anmelden.", "ruhe/look"),
+    ]
+    return {"id": "pxen", "name": name, "sub": "Pixel-Videos auf Englisch", "nodes": nodes}
 
 
 def mia_lane(d, now):
@@ -287,7 +306,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, en_lane, mia_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -303,6 +322,64 @@ def build(d, now=None):
         track = video_track(d, now)
     except Exception:  # noqa: BLE001
         track = []
-    return {"lanes": lanes, "haken": haken, "track": track,
+    try:
+        kanaele = channels(d, lanes)
+    except Exception:  # noqa: BLE001
+        kanaele = []
+    return {"lanes": lanes, "haken": haken, "track": track, "kanaele": kanaele,
             "ok": sum(1 for l in lanes for n in l["nodes"] if n["status"] in ("ok", "work")),
             "total": sum(len(l["nodes"]) for l in lanes), "at": now.isoformat(timespec="seconds")}
+
+
+# --- Kanal-Liste für Startseite und Seitenleiste (seit 17.12.2026, Julius' Plan „Zentrale überarbeiten“) -------
+# Jeder Kanal ein Eintrag, egal wie viele es werden: Name, Bild, Ampel, Zahlen, Ziel in der Zentrale.
+# Neuer Kanal: eine *_lane-Funktion oben und eine Zeile in CHANNELS.
+CHANNELS = [
+    # (Bahn-id, Reiter, Kanaldaten im Dashboard, Ersatzname)
+    ("haupt", "hauptkanal", lambda d: (bool(d.get("connected")), bool(d.get("expired")), d.get("channel")), "Hauptkanal"),
+    ("clipi", "clipi", lambda d: ((d.get("clip_channel") or {}).get("connected"), (d.get("clip_channel") or {}).get("expired"),
+                                  (d.get("clip_channel") or {}).get("channel")), "Clipi"),
+    ("wissen", "ruhe", lambda d: ((d.get("relax_channel") or {}).get("connected"), (d.get("relax_channel") or {}).get("expired"),
+                                  (d.get("relax_channel") or {}).get("channel")), "Pixelkörper"),
+    ("pxen", "ruhe/look", lambda d: (((d.get("relax_channel") or {}).get("pxen") or {}).get("connected"),
+                                     ((d.get("relax_channel") or {}).get("pxen") or {}).get("expired"),
+                                     ((d.get("relax_channel") or {}).get("pxen") or {}).get("channel")), "Pixel Body"),
+    ("en", "en", lambda d: ((d.get("en") or {}).get("connected"), (d.get("en") or {}).get("expired"), (d.get("en") or {}).get("channel")), "Englisch"),
+    ("mia", "mia", lambda d: (bool((d.get("mia") or {}).get("configured")), False, None), "Mia"),
+]
+
+
+def _num(x):
+    try:
+        return int(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def channels(d, lanes):
+    """Alle Kanäle mit Ampel (schlechteste Station), Aufrufen und Abos. Hauptkanal-Aufrufe wie überall in der Zentrale
+    (Summe der eigenen Shorts, letzter Verlaufspunkt), sonst die Aufrufe des YouTube-Kanals."""
+    by = {l["id"]: l for l in lanes}
+    hist = d.get("history") or []
+    last = hist[-1] if hist else {}
+    out = []
+    for lid, tab, get, fallback in CHANNELS:
+        lane = by.get(lid)
+        if lane is None:
+            continue
+        conn, exp, ch = get(d)
+        ch = ch or {}
+        views, subs = _num(ch.get("views")), _num(ch.get("subscribers"))
+        if lid == "haupt" and last.get("views") is not None:
+            views = _num(last.get("views"))
+        if lid == "mia":
+            m = d.get("mia") or {}
+            subs = _num(m.get("follower"))
+        worst = next((n for n in sorted(lane["nodes"], key=lambda n: ORDER.get(n["status"], 9))), None)
+        out.append({"id": lid, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
+                    "sub": lane.get("sub") or "", "tab": tab, "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
+                    "connected": bool(conn), "expired": bool(exp), "views": views, "subs": subs,
+                    "youtube": lid != "mia", "status": lane.get("status") or "off",
+                    "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
+                    "videos": _num(ch.get("videos"))})
+    return out

@@ -1373,14 +1373,16 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     <div class="ng" data-g="start"><div class="ng-h">Start</div>
       <a href="#zentrale" data-tab="zentrale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 7 18a2.5 2.5 0 0 0 5 .5V5.6A2.5 2.5 0 0 0 9 4.5z"/><path d="M15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2A3 3 0 0 1 17 18a2.5 2.5 0 0 1-5 .5"/><path d="M12 9h2.5M12 13.5h3"/></svg><span>Zentrale</span></a>
     </div>
-    <div class="ng" data-g="kanaele"><div class="ng-h">Kanäle</div>
-      <a href="#hauptkanal" data-tab="hauptkanal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10 9 5 3-5 3z"/></svg><span>Hauptkanal</span></a>
+    <div class="ng" data-g="kanaele" id="ngCh"><button type="button" class="ng-h ng-t" id="ngChT" aria-expanded="true" aria-controls="ngCh"><span>Kanäle</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a href="#hauptkanal" data-tab="hauptkanal" data-ch="haupt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10 9 5 3-5 3z"/></svg><span>Hauptkanal</span></a>
       <a href="#hauptkanal/community" data-tab="hauptkanal" data-sub="community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 12.5v-2M12 12.5V7.5M15.5 12.5V9.5"/></svg><span>Community-Posts</span></a>
-      <a href="#clipi" data-tab="clipi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3.5"/><path d="m10.5 9 4 3-4 3z"/><path d="M9 5.5h6"/></svg><span>Clipi</span></a>
-      <a href="#ruhe" data-tab="ruhe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span id="qcNav">Bohne erklärt</span></a>
-      <a href="#en" data-tab="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
+      <a href="#clipi" data-tab="clipi" data-ch="clipi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3.5"/><path d="m10.5 9 4 3-4 3z"/><path d="M9 5.5h6"/></svg><span>Clipi</span></a>
+      <a href="#ruhe" data-tab="ruhe" data-ch="wissen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span id="qcNav">Bohne erklärt</span></a>
+      <a href="#en" data-tab="en" data-ch="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
-      <a href="#mia" data-tab="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
+      <a href="#mia" data-tab="mia" data-ch="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
+      <a href="#ruhe/look" data-tab="ruhe" data-sub="look" data-ch="pxen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM13 13h3v3h-3z"/></svg><span>Pixel Body</span></a>
+      <a href="#kanal/kanaele" class="nav-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Kanal hinzufügen</span></a>
     </div>
     <div class="ng" data-g="geld"><div class="ng-h">Geld</div>
       <a href="#kampagnen" data-tab="kampagnen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Kampagnen</span></a>
@@ -1399,8 +1401,16 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     <div class="avatar js-avatar" aria-hidden="true"></div>
     <span class="nm js-whoName">Kein Kanal</span>
     <span class="dot warn js-whoDot" title="Status"></span>
+    <button type="button" class="rail-t" id="railT" aria-label="Seitenleiste einklappen" title="Seitenleiste einklappen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
   </div>
 </aside>
+<div class="zb-ov" id="zbOv" hidden>
+  <aside class="zb-slide" role="dialog" aria-modal="true" aria-labelledby="zbSlT">
+    <div class="zb-sl-h"><span class="dot" id="zbSlD" aria-hidden="true"></span><div><h2 id="zbSlT"></h2><div class="zb-sl-k" id="zbSlK"></div></div>
+      <button type="button" class="zb-x" id="zbSlX" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="zb-sl-b" id="zbSlB"></div>
+  </aside>
+</div>
 <nav class="tabbar" id="tabbar" aria-label="Bereiche"></nav>
 
 <div class="content">
@@ -1414,6 +1424,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
 
 <main class="gutter">
   <div class="inner">
+    <div class="errbar" id="errBar" role="status" hidden><span class="dot err" aria-hidden="true"></span><span id="errBarT"></span><button type="button" class="btn sm" id="errBarB">Anzeigen</button></div>
     <nav class="gbar" id="gbar" aria-label="Seiten dieser Gruppe"></nav>
 
     <!-- ZENTRALE -->
@@ -1422,6 +1433,31 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div id="ccBannerText"><b>Kanal noch nicht verbunden.</b> <span class="muted">Publisher, Analyst und Designer warten auf die Verbindung. Clips schneiden geht trotzdem schon.</span></div>
         <a class="btn primary" href="#kanal">Kanal verbinden</a>
       </div>
+      <div class="zb-head" id="zbHead">
+        <div><h1>Alle Kanäle</h1><p class="zb-sub" id="zbSub">Wird geladen …</p></div>
+        <div class="zb-range" id="zbRange" role="group" aria-label="Zeitraum">
+          <button type="button" data-r="7" aria-pressed="true">7 Tage</button><button type="button" data-r="30" aria-pressed="false">30 Tage</button><button type="button" data-r="all" aria-pressed="false">Gesamt</button>
+        </div>
+      </div>
+      <div class="zb-kpis" id="zbKpis" aria-live="polite">
+        <div class="card zb-kpi sk-c"><i class="sk" style="width:40%"></i><i class="sk sk-b"></i><i class="sk" style="width:70%"></i></div>
+        <div class="card zb-kpi sk-c"><i class="sk" style="width:40%"></i><i class="sk sk-b"></i><i class="sk" style="width:70%"></i></div>
+        <div class="card zb-kpi sk-c"><i class="sk" style="width:40%"></i><i class="sk sk-b"></i><i class="sk" style="width:70%"></i></div>
+      </div>
+      <div class="card zb-card" id="zbCard">
+        <div class="card-h"><div><h2>Baukasten</h2><div class="sub" id="zbCardSub"></div></div>
+          <div class="zb-filter">
+            <select id="zbCh" aria-label="Kanal wählen"><option value="">Alle Kanäle</option></select>
+            <button type="button" class="btn sm ghost" id="zbErr" aria-pressed="false">Nur Fehler</button>
+          </div>
+        </div>
+        <div class="zb-board" id="zbBoard">
+          <div class="zb-skel"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
+          <div class="zb-skel"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
+          <div class="zb-skel"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
+        </div>
+      </div>
+
       <div class="hello">
         <div>
           <div class="eyebrow" id="hiDate">60 Sekunden Wissen</div>
@@ -4706,6 +4742,358 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   }
 
 
+  // --- Startseite neu (17.12.2026, Julius' Plan „Zentrale überarbeiten“) ----------------------------------------
+  // Kennzahlen aller Kanäle (Summe), Baukasten: Zentrale → Kanal → Stationen → Ausgabe, Kabel mit Ampel-Farben,
+  // Details von rechts, Fehlerleiste, Kanäle in der Seitenleiste. Daten: /api/dashboard → ablauf (lanes, kanaele).
+  // Beliebig viele Kanäle: alles läuft über ablauf.kanaele, nichts ist auf einen Kanal festgelegt.
+  var ZB = { range: "7", ch: "", err: false, key: "", anim: true, links: [], kpi: {}, ro: null };
+  try { ZB.range = localStorage.getItem("zbRange") || "7"; } catch (e) { /* kein Speicher */ }
+  var ZB_AMP = { ok: "ok", work: "ok", warn: "warn", err: "err", off: "" };
+  var ZB_WORD = { ok: "Läuft", work: "Arbeitet", warn: "Prüfen", err: "Hakt", off: "Aus" };
+  var ZB_HUB = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#1f2b23" stroke="rgba(154, 212, 166,.45)" stroke-width="2.5"/><path d="M16 3a13 13 0 1 1-12.4 9" fill="none" stroke="#e9b872" stroke-width="2.5" stroke-linecap="round"/><text x="16" y="20.2" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Inter, system-ui">60</text></svg>';
+  function zbChans(d) { return ((d && d.ablauf) || {}).kanaele || []; }
+  function zbLane(d, id) { return (((d && d.ablauf) || {}).lanes || []).find(function (l) { return l.id === id; }); }
+  function zbDot(st) { return h("span", { cls: "dot " + (ZB_AMP[st] || ""), "aria-hidden": "true" }); }
+  function zbInitial(n) { return String(n || "?").trim().charAt(0).toUpperCase(); }
+  function zbAvatar(c) { var a = h("span", { cls: "zb-av", "aria-hidden": "true" }); if (c.avatar) a.appendChild(h("img", { src: c.avatar, alt: "", loading: "lazy" })); else a.textContent = zbInitial(c.short || c.name); return a; }
+  // Summen über alle YouTube-Kanäle, Verlauf aus history.json (alte Punkte: Hauptkanal + Clipi, neue: alle unter „ch“).
+  function zbPointVals(p) {
+    var o = {};
+    if (p.views != null) o.haupt = [p.views, p.subs || 0];
+    if (p.clip_views != null) o.clipi = [p.clip_views, p.clip_subs || 0];
+    Object.keys(p.ch || {}).forEach(function (k) { o[k] = p.ch[k]; });
+    return o;
+  }
+  function zbSeries(d) {
+    var chans = zbChans(d).filter(function (c) { return c.youtube && c.connected; });
+    var ids = chans.map(function (c) { return c.id; });
+    var cur = { views: 0, subs: 0, has: false };
+    chans.forEach(function (c) { if (c.views != null) { cur.views += c.views; cur.has = true; } if (c.subs != null) { cur.subs += c.subs; cur.has = true; } });
+    var hist = (d.history || []).filter(function (p) { return p.at; });
+    var first = {}, vals = hist.map(zbPointVals);
+    vals.forEach(function (o) { ids.forEach(function (k) { if (!first[k] && o[k]) first[k] = o[k]; }); });
+    chans.forEach(function (c) { if (!first[c.id]) first[c.id] = [c.views || 0, c.subs || 0]; });  // ohne Verlauf: gleichbleibend
+    var last = {}, pts = [];
+    hist.forEach(function (p, i) {
+      var o = vals[i], v = 0, sb = 0;
+      ids.forEach(function (k) { var x = o[k] || last[k] || first[k]; if (o[k]) last[k] = o[k]; v += x[0] || 0; sb += x[1] || 0; });
+      pts.push({ t: new Date(p.at).getTime(), v: v, s: sb });
+    });
+    var now = Date.now();
+    pts.push({ t: now, v: cur.views, s: cur.subs });
+    var from = ZB.range === "all" ? 0 : now - Number(ZB.range) * 864e5;
+    var inR = pts.filter(function (p) { return p.t >= from; });
+    if (inR.length > 140) { var st = inR.length / 140, ds = []; for (var i = 0; i < 140; i++) ds.push(inR[Math.floor(i * st)]); ds.push(inR[inR.length - 1]); inR = ds; }
+    return { cur: cur, pts: inR, n: chans.length };
+  }
+  function zbSpark(pts, key, color) {
+    if (pts.length < 3) return null;
+    var vs = pts.map(function (p) { return p[key]; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), rg = hi - lo || 1;
+    var t0 = pts[0].t, t1 = pts[pts.length - 1].t, tr = t1 - t0 || 1, W = 300, H = 44;
+    var line = pts.map(function (p, i) { return (i ? "L" : "M") + ((p.t - t0) / tr * W).toFixed(1) + " " + (H - 3 - (p[key] - lo) / rg * (H - 8)).toFixed(1); }).join(" ");
+    var gid = "zbg" + key;
+    var svg = s("svg", { cls: "zb-sp", viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "none", "aria-hidden": "true" });
+    svg.setAttribute("class", "zb-sp" + (REDUCE ? "" : " zb-draw"));
+    svg.appendChild(s("defs", null, [s("linearGradient", { id: gid, x1: "0", y1: "0", x2: "0", y2: "1" }, [
+      s("stop", { offset: "0", "stop-color": color, "stop-opacity": ".28" }), s("stop", { offset: "1", "stop-color": color, "stop-opacity": "0" })])]));
+    svg.appendChild(s("path", { d: line + " L" + W + " " + H + " L0 " + H + " Z", fill: "url(#" + gid + ")" }));
+    var ln = s("path", { d: line, fill: "none", stroke: color, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke", pathLength: "1" });
+    ln.setAttribute("class", "zb-l");
+    ln.style.stroke = color;
+    svg.appendChild(ln);
+    if (!REDUCE) requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add("zb-in"); }); });
+    return svg;
+  }
+  function zbCount(el, to) {
+    var from = el._v, fmt = function (x) { return nf.format(Math.round(x)); };
+    el._v = to;
+    if (from == null) from = 0;
+    if (REDUCE || from === to) { el.textContent = fmt(to); return; }
+    var t0 = performance.now(), dur = 420;
+    cancelAnimationFrame(el._raf);
+    var step = function (t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) el._raf = requestAnimationFrame(step); };
+    el._raf = requestAnimationFrame(step);
+  }
+  function zbDelta(pts, key) {
+    if (pts.length < 2) return null;
+    var a = pts[0][key], b = pts[pts.length - 1][key];
+    return { abs: b - a, pct: a ? (b - a) / a * 100 : null };
+  }
+  function zbKpis(d) {
+    var box = $("zbKpis"), S2 = zbSeries(d), chans = zbChans(d);
+    var bad = chans.filter(function (c) { return c.status === "err" || c.status === "warn"; });
+    var runs = chans.filter(function (c) { return c.status === "ok" || c.status === "work"; }).length;
+    var rangeTxt = { "7": "in 7 Tagen", "30": "in 30 Tagen", all: "insgesamt" }[ZB.range];
+    if (!ZB.kpi.built) {
+      clear(box);
+      ZB.kpi.built = true;
+      [["views", "Aufrufe aller Kanäle"], ["subs", "Abonnenten aller Kanäle"], ["state", "Kanäle ohne Probleme"]].forEach(function (x, i) {
+        var c = h("div", { cls: "card zb-kpi" + (REDUCE ? "" : " in") }, [h("span", { cls: "k", text: x[1] }), h("b", { cls: "v", text: "–" }), h("span", { cls: "dl" })]);
+        c.style.setProperty("--i", i);
+        c.appendChild(h("div", { cls: "zb-spw" }));
+        ZB.kpi[x[0]] = c;
+        box.appendChild(c);
+      });
+    }
+    [["views", "v", "#0a84ff"], ["subs", "s", "#30d158"]].forEach(function (x) {
+      var c = ZB.kpi[x[0]], val = x[1] === "v" ? S2.cur.views : S2.cur.subs;
+      if (S2.cur.has) zbCount(c.querySelector(".v"), val); else c.querySelector(".v").textContent = "–";
+      var dl = clear(c.querySelector(".dl")), del = zbDelta(S2.pts, x[1]);
+      if (!S2.cur.has) dl.textContent = "Noch kein Kanal verbunden";
+      else if (!del || S2.pts.length < 3) dl.textContent = "Verlauf kommt mit den nächsten Abrufen";
+      else {
+        var up = del.abs >= 0;
+        dl.append(h("b", { cls: up ? "up" : "dn", text: (up ? "+" : "−") + nf.format(Math.abs(del.abs)) + (del.pct != null && Math.abs(del.pct) >= 0.1 ? " (" + (up ? "+" : "−") + nf1.format(Math.abs(del.pct)) + " %)" : "") }), " " + rangeTxt);
+      }
+      var key = ZB.range + "|" + S2.pts.length + "|" + (S2.pts.length ? S2.pts[S2.pts.length - 1][x[1]] + "|" + S2.pts[0][x[1]] : "");
+      var w = c.querySelector(".zb-spw");
+      if (w.dataset.k !== key) { w.dataset.k = key; clear(w); var sp = zbSpark(S2.pts, x[1], x[2]); if (sp) w.appendChild(sp); }
+    });
+    var st = ZB.kpi.state;
+    st.querySelector(".v").textContent = chans.length ? runs + " von " + chans.length : "–";
+    clear(st.querySelector(".dl")).textContent = !chans.length ? "Noch kein Kanal" : bad.length ? (bad.length === 1 ? "1 Kanal braucht dich" : bad.length + " Kanäle brauchen dich") : "Alles läuft";
+    var w2 = clear(st.querySelector(".zb-spw"));
+    w2.className = "zb-spw zb-st";
+    chans.forEach(function (c) {
+      var chip = h("span", { title: c.name + ": " + ZB_WORD[c.status] }, [zbDot(c.status), c.short || c.name]);
+      chip.addEventListener("click", function () { zbOpen({ c: c }); });
+      w2.appendChild(chip);
+    });
+    $("zbSub").textContent = chans.length ? chans.length + (chans.length === 1 ? " Kanal" : " Kanäle") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
+  }
+  function zbFilterUi(d) {
+    var sel = $("zbCh"), chans = zbChans(d), key = chans.map(function (c) { return c.id + c.short; }).join(",");
+    if (sel.dataset.k !== key) {
+      sel.dataset.k = key;
+      clear(sel).appendChild(h("option", { value: "", text: "Alle Kanäle" }));
+      chans.forEach(function (c) { sel.appendChild(h("option", { value: c.id, text: c.short || c.name })); });
+    }
+    if (ZB.ch && !chans.some(function (c) { return c.id === ZB.ch; })) ZB.ch = "";
+    sel.value = ZB.ch;
+    $("zbErr").setAttribute("aria-pressed", String(ZB.err));
+    document.querySelectorAll("#zbRange button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.r === ZB.range)); });
+  }
+  function zbNodeEl(kind, st, kids, open, i) {
+    var el = h("div", { cls: "zb-n " + kind + " " + st, role: "button", tabindex: "0" }, kids);
+    el.style.setProperty("--i", i);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    return el;
+  }
+  function zbBoard(d) {
+    var board = $("zbBoard"), chans = zbChans(d);
+    var shown = chans.filter(function (c) { return (!ZB.ch || c.id === ZB.ch) && (!ZB.err || c.status === "err" || c.status === "warn"); });
+    var key = JSON.stringify([ZB.ch, ZB.err, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
+    var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
+    $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
+    if (board.dataset.k === key) return;
+    board.dataset.k = key;
+    clear(board);
+    ZB.links = [];
+    var svg = s("svg", { "aria-hidden": "true" });
+    svg.setAttribute("class", "zb-svg");
+    board.appendChild(svg);
+    if (!chans.length) {
+      board.appendChild(h("div", { cls: "zb-empty" }, [h("b", { text: "Noch kein Kanal" }), "Verbinde deinen ersten Kanal, dann erscheint er hier. ", h("a", { href: "#kanal/kanaele", cls: "lnk", text: "Kanal hinzufügen" })]));
+      return;
+    }
+    if (!shown.length) {
+      board.appendChild(h("div", { cls: "zb-empty" }, [h("b", { text: "Alles läuft" }), "Gerade meldet kein Kanal einen Fehler."]));
+      return;
+    }
+    var hub = h("div", { cls: "zb-hub", title: "Zentrale" });
+    hub.innerHTML = ZB_HUB;
+    var lanesBox = h("div", { cls: "zb-lanes" });
+    board.append(hub, lanesBox);
+    var idx = 0;
+    shown.forEach(function (c) {
+      var lane = zbLane(d, c.id) || { nodes: [] };
+      var row = h("div", { cls: "zb-lane", "data-st": c.status, "data-id": c.id });
+      var nums = c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : "nicht verbunden")
+        : (c.subs != null ? nf.format(c.subs) + " Follower" : c.connected ? "Twitch" : "nicht eingerichtet");
+      var chKids = [h("div", { cls: "zb-ch-r" }, [zbAvatar(c), h("span", { style: "min-width:0;flex:1" }, [h("b", { text: c.short || c.name }), h("small", { text: nums || "Noch keine Zahlen" })]), zbDot(c.status)])];
+      if (c.info && (c.status === "err" || c.status === "warn")) chKids.push(h("div", { cls: "zb-hint", text: c.info }));
+      var chEl = zbNodeEl("ch", c.status, chKids, function () { zbOpen({ c: c }); }, idx++);
+      chEl.setAttribute("aria-label", (c.short || c.name) + ", " + ZB_WORD[c.status]);
+      row.appendChild(chEl);
+      ZB.links.push([hub, chEl, c.status, c.id]);
+      var prev = chEl;
+      lane.nodes.filter(function (n) { return n.id !== "kanal"; }).forEach(function (n) {
+        var el = zbNodeEl(n.status, n.status, [h("div", { cls: "t" }, [zbDot(n.status), h("span", { text: n.name })]), h("div", { cls: "m", text: n.value || ZB_WORD[n.status] })],
+          function () { zbOpen({ c: c, n: n }); }, idx++);
+        el.title = n.info || "";
+        el.setAttribute("aria-label", n.name + ", " + ZB_WORD[n.status] + (n.value ? ", " + n.value : ""));
+        row.appendChild(el);
+        ZB.links.push([prev, el, n.status, c.id]);
+        prev = el;
+      });
+      var kn = lane.nodes.find(function (n) { return n.id === "kanal"; });
+      var out = zbNodeEl("out", c.status, [h("div", { cls: "t" }, [zbDot(c.status), h("span", { text: ZB_WORD[c.status] })]), h("div", { cls: "m", text: kn ? kn.value : c.youtube ? "Ausgabe" : "Show" })],
+        function () { zbOpen({ c: c }); }, idx++);
+      out.setAttribute("aria-label", "Ergebnis " + (c.short || c.name) + ": " + ZB_WORD[c.status]);
+      row.appendChild(out);
+      ZB.links.push([prev, out, c.status, c.id]);
+      row.addEventListener("mouseenter", function () { zbHot(c.id); });
+      row.addEventListener("mouseleave", function () { zbHot(null); });
+      row.addEventListener("focusin", function () { zbHot(c.id); });
+      row.addEventListener("focusout", function () { zbHot(null); });
+      lanesBox.appendChild(row);
+    });
+    var animate = ZB.anim && !REDUCE;
+    if (animate) { board.classList.add("zb-anim"); setTimeout(function () { board.classList.remove("zb-anim"); }, 900); }
+    requestAnimationFrame(function () { zbDraw(animate); ZB.anim = false; });
+    if (!ZB.ro && window.ResizeObserver) {
+      ZB.ro = new ResizeObserver(function () { cancelAnimationFrame(ZB.raf); ZB.raf = requestAnimationFrame(function () { zbDraw(false); }); });
+      ZB.ro.observe(board);
+    }
+  }
+  function zbHot(id) {
+    var board = $("zbBoard");
+    board.classList.toggle("hov", !!id);
+    board.querySelectorAll(".zb-lane").forEach(function (r) { r.classList.toggle("hot", r.dataset.id === id); });
+    board.querySelectorAll(".zb-svg path").forEach(function (p) { p.classList.toggle("hot", p.dataset.lane === id); });
+  }
+  function zbDraw(animate) {
+    var board = $("zbBoard"), svg = board.querySelector(".zb-svg");
+    if (!svg || !board.offsetWidth) return;
+    clear(svg);
+    if (matchMedia("(max-width: 960px)").matches) return;  // Handy: gestapelt, ohne Kabel
+    var br = board.getBoundingClientRect(), W = board.clientWidth, H = board.clientHeight;
+    svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    if (animate) svg.classList.add("zb-draw");
+    ZB.links.forEach(function (L, i) {
+      var a = L[0].getBoundingClientRect(), b = L[1].getBoundingClientRect();
+      if (!a.width || !b.width) return;
+      var x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top, x2 = b.left - br.left, y2 = b.top + b.height / 2 - br.top;
+      var dx = Math.max(14, (x2 - x1) * .5), dd = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + (x1 + dx).toFixed(1) + " " + y1.toFixed(1) + " " + (x2 - dx).toFixed(1) + " " + y2.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+      var st = L[2] || "off";
+      var g = s("path", { d: dd, pathLength: "1", "data-lane": L[3] }), p = s("path", { d: dd, pathLength: "1", "data-lane": L[3], id: "zbp" + i });
+      g.setAttribute("class", "zb-g " + st); p.setAttribute("class", "zb-l " + st);
+      if (animate) { g.style.transitionDelay = p.style.transitionDelay = Math.min(i * 22, 500) + "ms"; }
+      svg.append(g, p);
+      if (st === "work" && !REDUCE) {  // arbeitet gerade: ein Punkt läuft das Kabel entlang
+        var c = s("circle", { r: "2.6" }); c.setAttribute("class", "zb-dot");
+        var m = s("animateMotion", { dur: "2.2s", repeatCount: "indefinite" });
+        var mp = s("mpath"); mp.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#zbp" + i); mp.setAttribute("href", "#zbp" + i);
+        m.appendChild(mp); c.appendChild(m); svg.appendChild(c);
+      }
+    });
+    if (animate) requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add("zb-in"); setTimeout(function () { svg.classList.remove("zb-draw", "zb-in"); }, 1100); }); });
+  }
+  function renderZb(d) {
+    zbFilterUi(d);
+    zbKpis(d);
+    zbBoard(d);
+    if (ZB.pending) { var id = ZB.pending; ZB.pending = null; var c = zbChans(d).find(function (x) { return x.id === id; }); if (c) zbOpen({ c: c }); }
+  }
+  // Details von rechts: Kanal oder Station, Kerninfo sofort, Technik erst nach „Details anzeigen“
+  function zbOpen(x) {
+    var c = x.c, n = x.n, ov = $("zbOv"), body = clear($("zbSlB")), lane = zbLane(S.d, c.id) || { nodes: [] };
+    var st = n ? n.status : c.status;
+    $("zbSlD").className = "dot " + (ZB_AMP[st] || "");
+    $("zbSlT").textContent = n ? n.name : (c.short || c.name);
+    $("zbSlK").textContent = (n ? (c.short || c.name) + " · " : (c.sub ? c.sub + " · " : "")) + ZB_WORD[st];
+    var msg = n ? n.info : c.info || (c.status === "off" ? (c.youtube ? "Dieser Kanal ist noch nicht verbunden oder ausgeschaltet." : "Noch nicht eingerichtet.") : "Alle Stationen laufen.");
+    if (msg) body.appendChild(h("p", { cls: "zb-msg " + st, text: msg }));
+    if (!n && c.youtube) {
+      body.appendChild(h("div", { cls: "zb-nums" }, [
+        h("div", null, [h("span", { text: "Abonnenten" }), h("b", { text: c.subs != null ? nf.format(c.subs) : "–" })]),
+        h("div", null, [h("span", { text: "Aufrufe" }), h("b", { text: c.views != null ? nf.format(c.views) : "–" })])]));
+    }
+    if (n && n.value) body.appendChild(h("div", { cls: "zb-nums" }, [h("div", { style: "grid-column:1/-1" }, [h("span", { text: "Stand" }), h("b", { text: n.value })])]));
+    var go = n ? n.link : c.connected || !c.youtube ? c.tab : "kanal/kanaele";
+    var a = h("a", { cls: "btn primary", href: "#" + go, text: n ? "Öffnen" : c.connected || !c.youtube ? "Zum Kanal" : "Kanal verbinden" });
+    a.addEventListener("click", function () { zbClose(true); });
+    body.appendChild(h("div", { cls: "row" }, [a]));
+    var det = h("details", null, [h("summary", { text: "Details anzeigen" })]);
+    var ul = h("ul", { cls: "zb-steps" });
+    lane.nodes.forEach(function (m) { ul.appendChild(h("li", null, [zbDot(m.status), h("b", { text: m.name + (m.value ? " · " + m.value : "") }), h("small", { text: m.info || "" })])); });
+    det.appendChild(ul);
+    det.appendChild(h("div", { cls: "zb-tech" }, [
+      h("span", { text: "Bahn: " + c.id + (n ? " · Station: " + n.id : "") }),
+      n && n.agent ? h("span", { text: "Agent: " + n.agent }) : null,
+      c.handle ? h("span", { text: "Kanal: " + c.handle }) : null,
+      c.videos != null ? h("span", { text: "Videos auf dem Kanal: " + nf.format(c.videos) }) : null]));
+    body.appendChild(det);
+    ZB.lastFocus = document.activeElement;
+    ov.hidden = false;
+    requestAnimationFrame(function () { ov.classList.add("open"); $("zbSlX").focus(); });
+  }
+  function zbClose(now) {
+    var ov = $("zbOv");
+    if (ov.hidden) return;
+    ov.classList.remove("open");
+    setTimeout(function () { if (!ov.classList.contains("open")) ov.hidden = true; }, now || REDUCE ? 0 : 320);
+    if (!now && ZB.lastFocus && ZB.lastFocus.focus) ZB.lastFocus.focus();
+  }
+  $("zbSlX").addEventListener("click", function () { zbClose(); });
+  $("zbOv").addEventListener("click", function (e) { if (e.target === $("zbOv")) zbClose(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zbClose(); });
+  document.querySelectorAll("#zbRange button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      ZB.range = b.dataset.r;
+      try { localStorage.setItem("zbRange", ZB.range); } catch (e) { /* kein Speicher */ }
+      if (S.d) { zbFilterUi(S.d); zbKpis(S.d); }
+    });
+  });
+  $("zbCh").addEventListener("change", function () { ZB.ch = $("zbCh").value; ZB.anim = true; if (S.d) zbBoard(S.d); });
+  $("zbErr").addEventListener("click", function () { ZB.err = !ZB.err; ZB.anim = true; if (S.d) { zbFilterUi(S.d); zbBoard(S.d); } });
+  // Fehlerleiste oben: nur bei Rot, auf jeder Seite
+  function renderErrBar(d) {
+    var bad = zbChans(d).filter(function (c) { return c.status === "err"; }), bar = $("errBar");
+    bar.hidden = !bad.length;
+    if (!bad.length) return;
+    $("errBarT").textContent = (bad.length === 1 ? (bad[0].short || bad[0].name) + " meldet einen Fehler" : bad.length + " Kanäle melden einen Fehler") + (bad[0].info ? ": " + bad[0].info : "");
+    bar.dataset.id = bad[0].id;
+  }
+  $("errBarB").addEventListener("click", function () {
+    var id = $("errBar").dataset.id;
+    if (NAV.page === "zentrale" && NAV.sub === "heute" && S.d) { var c = zbChans(S.d).find(function (x) { return x.id === id; }); if (c) zbOpen({ c: c }); return; }
+    ZB.pending = id;
+    location.hash = "#zentrale/heute";
+  });
+  // Seitenleiste: Kanäle mit Ampel, neue Kanäle erscheinen von selbst
+  function renderSideChannels(d) {
+    var grp = $("ngCh"), add = grp.querySelector(".nav-add");
+    zbChans(d).forEach(function (c) {
+      var a = grp.querySelector('a[data-ch="' + c.id + '"]');
+      if (!a) {
+        a = h("a", { href: "#" + c.tab, "data-ch": c.id, "data-tab": c.tab.split("/")[0] }, [h("span", { text: c.short || c.name })]);
+        a.insertBefore(h("span", { cls: "zb-av nav-av", "aria-hidden": "true", text: zbInitial(c.short || c.name), style: "font-size:10px" }), a.firstChild);
+        grp.insertBefore(a, add);
+      }
+      if (c.avatar && !a.querySelector("img.nav-av")) {
+        var sv = a.querySelector("svg, span.nav-av");
+        var im = h("img", { cls: "nav-av", src: c.avatar, alt: "", loading: "lazy" });
+        if (sv) sv.replaceWith(im); else a.prepend(im);
+      }
+      var dot = a.querySelector(".nd");
+      if (!dot) { dot = h("span", { cls: "nd dot" }); a.appendChild(dot); }
+      dot.className = "nd dot " + (ZB_AMP[c.status] || "");
+      a.title = (c.short || c.name) + ": " + ZB_WORD[c.status];
+    });
+  }
+  (function () {
+    var grp = $("ngCh"), t = $("ngChT"), closed = false, rail = false;
+    try { closed = localStorage.getItem("navCh") === "zu"; rail = localStorage.getItem("navRail") === "1"; } catch (e) { /* kein Speicher */ }
+    var setCh = function (c, anim) {
+      grp.classList.toggle("closed", c);
+      t.setAttribute("aria-expanded", String(!c));
+      if (!c && anim && !REDUCE) { grp.classList.add("opening"); setTimeout(function () { grp.classList.remove("opening"); }, 400); }
+    };
+    setCh(closed);
+    t.addEventListener("click", function () { closed = !closed; setCh(closed, true); try { localStorage.setItem("navCh", closed ? "zu" : "auf"); } catch (e) { /* kein Speicher */ } });
+    var setRail = function (r) {
+      document.documentElement.classList.toggle("rail", r);
+      $("railT").setAttribute("aria-label", r ? "Seitenleiste ausklappen" : "Seitenleiste einklappen");
+      $("railT").title = $("railT").getAttribute("aria-label");
+      document.querySelectorAll(".nav a").forEach(function (a) { var sp = a.querySelector("span:not(.nd):not(.nb)"); if (sp && !a.dataset.ch) a.title = r ? sp.textContent : ""; });
+      if (S.d && NAV.page === "zentrale") requestAnimationFrame(function () { zbDraw(false); });
+    };
+    setRail(rail);
+    $("railT").addEventListener("click", function () { rail = !rail; setRail(rail); try { localStorage.setItem("navRail", rail ? "1" : "0"); } catch (e) { /* kein Speicher */ } });
+  })();
+
   // --- Startseite: alle Apps auf einen Blick und Laufbänder mit dem, was gerade passiert -----------
   function whenTxt(dt) {
     if (!dt) return "–";
@@ -6363,10 +6751,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     S.sch = sch;
     renderHeader(d);
     renderBadges(d);
+    renderSideChannels(d);
+    renderErrBar(d);
     qcBrandName(d);
     // Nur der sichtbare Reiter zeichnet (Diagramme, Agenten-Dorf, Galerie); beim Reiterwechsel kommt render() erneut
     var pg = NAV.page;
-    if (pg === "zentrale") { renderCenter(d, sch); renderFlow(d); }
+    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); renderCenter(d, sch); renderFlow(d); }
     renderMoney(d);
     renderCommunity(d);
     renderClipiMoney(d);
@@ -7505,7 +7895,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
   ];
   var PAGES = {
-    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#goCard", ".hm", ".hm-tick", "#tick"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]]] },
+    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#zbCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
@@ -7750,7 +8140,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // Liste aller Knöpfe: docs/ui-knoepfe.md. Regel für neue Funktionen: CLAUDE.md „Oberfläche: wenige Knöpfe …“.
   S.open = {};
   var INTRO = {
-    "zentrale/heute": "Hier siehst du auf einen Blick, was heute passiert und was als Nächstes kommt.",
+    "zentrale/heute": "Hier siehst du alle Kanäle auf einen Blick: Zahlen, Stationen und wo es hakt.",
+    "zentrale/mehr": "Hier siehst du den Plan für heute, deine besten Shorts und was gerade passiert.",
     "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle und Mia. Rot oder Orange heißt: da hakt es.",
     "zentrale/agenten": "Hier siehst du deine Agenten. Jeder erledigt eine Aufgabe der App von selbst. Tipp einen an, dann siehst du, was er gerade macht.",
     "zentrale/geld": "Hier siehst du, was deine Kampagnen-Clips ungefähr verdient haben und wie weit Clipi vom Werbegeld weg ist.",
@@ -7883,6 +8274,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#flowCard", what: "Zeigt alle Stationen von Skript bis Kanal für Hauptkanal, Clipi, Wissen, Englisch und Mia. Grün läuft, Blau arbeitet gerade, Orange wartet, Rot hakt.",
       st: function (d) { var A = d.ablauf || {}, H = A.haken || [], e = H.filter(function (x) { return x.status === "err"; }).length;
         return [e ? "err" : H.length ? "warn" : "ok", e ? "Hakt" : H.length ? "Prüfen" : "Läuft", (A.ok || 0) + " von " + (A.total || 0) + " Stationen ok"]; } },
+    { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
+      st: function (d) { var K = (d.ablauf || {}).kanaele || [], e = K.filter(function (c) { return c.status === "err"; }).length, w = K.filter(function (c) { return c.status === "warn"; }).length;
+        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.length + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
     // Zentrale
     { q: "#vsCard", what: "Sucht alle 6 Stunden in der öffentlichen Übersicht von Content Rewards nach Kampagnen, die zu dir passen. Beitreten machst du selbst.",
@@ -9091,4 +9485,182 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .fl-board-wrap + .fl-detail, .fl-board-wrap .fl-detail { margin-top: 12px; }
 @media (max-width: 760px) { .fl-board-wrap { max-height: 560px; } .fl-hint { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { .fl-w.ok .ln, .fl-plug.snap .fl-plug-in, .fl-mod.clicked .fl-ic, .fl-w.new .ln, .fl-w.new .jacket { animation: none; } .fl-plug-in, .fl-mod .fl-ic { transition: none; } }
+
+/* ===== Startseite neu (17.12.2026, Julius' Plan): Kennzahlen aller Kanäle, Baukasten mit Kabeln, Ampeln ===== */
+.zb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.zb-head h1 { font-size: 30px; line-height: 1.1; }
+.zb-sub { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.zb-range { display: inline-flex; gap: 2px; padding: 3px; border-radius: 980px; background: rgba(118, 118, 128, .16); border: 1px solid var(--line); }
+.zb-range button { height: 30px; padding: 0 14px; border: 0; border-radius: 980px; background: none; color: rgba(235, 235, 245, .62); font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), transform .18s var(--ease-out); }
+.zb-range button:hover { color: var(--ink); }
+.zb-range button[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: var(--ink); font-weight: 600; }
+.zb-range button:active { transform: scale(.97); }
+.zb-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.zb-kpi { padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; overflow: hidden; }
+.zb-kpi.in { animation: zbUp .38s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.zb-kpi .k { font-size: 12.5px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.zb-kpi .v { font: 700 36px/1.05 var(--f-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zb-kpi .dl { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.zb-kpi .dl b { font-weight: 600; }
+.zb-kpi .dl b.up { color: var(--ok); }
+.zb-kpi .dl b.dn { color: var(--err); }
+.zb-kpi svg.zb-sp { width: 100%; height: 44px; margin-top: auto; display: block; overflow: visible; }
+.zb-kpi .zb-st { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.zb-kpi .zb-st > span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 980px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); font-size: 12px; color: var(--ink-2); cursor: pointer; }
+.sk { display: block; height: 12px; border-radius: 7px; background: rgba(255, 255, 255, .07); animation: skp 1.4s ease-in-out infinite; }
+.sk-b { height: 34px; width: 60%; margin: 6px 0; }
+@keyframes skp { 50% { opacity: .45; } }
+.sk-c { gap: 10px; }
+.zb-filter { display: flex; align-items: center; gap: 8px; }
+.zb-filter select { height: 32px; padding: 0 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); color: var(--ink); font-size: 13px; }
+#zbErr[aria-pressed="true"] { background: rgba(255, 69, 58, .16); color: #ff6961; }
+.zb-board { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 30px; padding: 10px 20px 22px; }
+.zb-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.zb-hub { grid-column: 1; grid-row: 1 / span 99; align-self: center; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .05); border: 1px solid var(--line-2); z-index: 1; }
+.zb-hub svg { width: 30px; height: 30px; }
+.zb-lanes { grid-column: 2; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.zb-lane { position: relative; display: flex; align-items: center; gap: 22px; min-width: 0; transition: opacity .25s var(--ease); }
+.zb-n { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; max-width: 176px; padding: 9px 11px; border-radius: 13px; background: #161618; border: 1px solid var(--line); cursor: pointer; transition: transform .2s var(--ease-out), border-color .2s var(--ease), opacity .25s var(--ease); }
+.zb-n:hover { transform: translateY(-1px); border-color: var(--line-2); }
+.zb-n:active { transform: scale(.97); }
+.zb-n .t { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zb-n .t span { overflow: hidden; text-overflow: ellipsis; }
+.zb-n .m { margin-top: 2px; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.zb-n::before, .zb-n::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #0b0b0c; border: 1.5px solid rgba(255, 255, 255, .28); }
+.zb-n::before { left: -4.5px; }
+.zb-n::after { right: -4.5px; }
+.zb-n.ch::before, .zb-n.out::after { display: none; }
+.zb-n.ch { flex: 0 0 200px; max-width: 200px; padding: 10px 12px; }
+.zb-n.out { flex: 0 0 128px; max-width: 128px; }
+.zb-n.warn { border-color: rgba(255, 214, 10, .38); }
+.zb-n.err { border-color: rgba(255, 69, 58, .6); box-shadow: 0 0 0 3px rgba(255, 69, 58, .12); }
+.zb-n.off { opacity: .55; }
+.zb-n.ok::before, .zb-n.ok::after, .zb-n.work::before, .zb-n.work::after { border-color: rgba(48, 209, 88, .7); }
+.zb-n.warn::before, .zb-n.warn::after { border-color: rgba(255, 214, 10, .8); }
+.zb-n.err::before, .zb-n.err::after { border-color: #ff453a; }
+.zb-ch-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.zb-av { width: 30px; height: 30px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.zb-av img { width: 100%; height: 100%; object-fit: cover; }
+.zb-ch-r b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zb-ch-r small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.zb-hint { margin-top: 6px; font-size: 11.5px; line-height: 1.35; color: #ffd60a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.zb-n.err .zb-hint { color: #ff6961; }
+.zb-anim .zb-n { animation: zbUp .34s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes zbUp { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.zb-l { fill: none; stroke-width: 1.6; stroke: rgba(255, 255, 255, .16); transition: opacity .25s var(--ease); }
+.zb-g { fill: none; stroke-width: 7; stroke-linecap: round; opacity: .16; transition: opacity .25s var(--ease); }
+.zb-l.ok, .zb-l.work { stroke: rgba(48, 209, 88, .6); }
+.zb-g.ok, .zb-g.work { stroke: #30d158; }
+.zb-l.warn { stroke: #ffd60a; animation: zbPulse 2.4s ease-in-out infinite; }
+.zb-g.warn { stroke: #ffd60a; animation: zbPulse 2.4s ease-in-out infinite; }
+.zb-l.err { stroke: #ff453a; stroke-width: 2.4; }
+.zb-g.err { stroke: #ff453a; opacity: .28; }
+.zb-l.off { stroke-dasharray: 3 5; stroke: rgba(255, 255, 255, .16); }
+.zb-g.off { display: none; }
+.zb-dot { fill: #30d158; }
+.zb-draw .zb-l:not(.off), .zb-draw .zb-g { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.zb-draw.zb-in .zb-l:not(.off), .zb-draw.zb-in .zb-g { stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease-out); }
+.zb-draw.zb-in .zb-l.warn { stroke-dasharray: 1; }
+@keyframes zbPulse { 50% { opacity: .35; } }
+.zb-board.hov .zb-lane:not(.hot) { opacity: .32; }
+.zb-board.hov .zb-l:not(.hot), .zb-board.hov .zb-g:not(.hot) { opacity: .08; }
+.zb-empty { grid-column: 1 / -1; padding: 26px 6px 10px; text-align: center; color: var(--muted); font-size: 13.5px; }
+.zb-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+.zb-skel { grid-column: 1 / -1; display: flex; gap: 22px; margin-bottom: 14px; }
+.zb-skel .sk { flex: 1; height: 46px; border-radius: 13px; }
+.zb-skel .sk:first-child { flex: 0 0 200px; }
+/* Fehlerleiste (nur bei Rot) */
+.errbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 9px 10px 9px 14px; border-radius: 14px; background: rgba(255, 69, 58, .1); border: 1px solid rgba(255, 69, 58, .32); font-size: 13.5px; animation: zbUp .3s var(--ease-out) both; }
+.errbar[hidden] { display: none; }
+.errbar #errBarT { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Details von rechts */
+.zb-ov { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, .46); opacity: 0; transition: opacity .28s var(--ease); }
+.zb-ov[hidden] { display: none; }
+.zb-ov.open { opacity: 1; }
+.zb-slide { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); overflow-y: auto; padding: 22px 22px calc(28px + env(safe-area-inset-bottom, 0px)); background: rgba(28, 28, 30, .94); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-left: 1px solid var(--line-2); transform: translateX(28px); opacity: 0; transition: transform .32s var(--ease-out), opacity .28s var(--ease); }
+.zb-ov.open .zb-slide { transform: none; opacity: 1; }
+.zb-sl-h { display: flex; align-items: flex-start; gap: 12px; }
+.zb-sl-h .dot { margin-top: 10px; width: 10px; height: 10px; }
+.zb-sl-h > div { flex: 1; min-width: 0; }
+.zb-sl-h h2 { font-size: 21px; }
+.zb-sl-k { margin-top: 3px; color: var(--muted); font-size: 13px; }
+.zb-x { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: var(--ink-2); display: grid; place-items: center; cursor: pointer; }
+.zb-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.zb-sl-b { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.zb-sl-b .zb-msg { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .05); font-size: 14px; line-height: 1.45; }
+.zb-sl-b .zb-msg.err { background: rgba(255, 69, 58, .12); }
+.zb-sl-b .zb-msg.warn { background: rgba(255, 214, 10, .1); }
+.zb-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.zb-nums div { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+.zb-nums span { display: block; font-size: 12px; color: var(--muted); }
+.zb-nums b { font: 700 22px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.zb-sl-b details { border-top: 1px solid var(--line); padding-top: 12px; }
+.zb-sl-b summary { cursor: pointer; color: var(--ink-2); font-size: 13.5px; font-weight: 500; }
+.zb-steps { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.zb-steps li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 4px 10px; font-size: 13px; }
+.zb-steps li .dot { margin-top: 6px; }
+.zb-steps li small { grid-column: 2; color: var(--muted); }
+.zb-tech { margin-top: 10px; font-size: 12px; color: var(--muted); display: grid; gap: 3px; }
+/* Seitenleiste: Kanäle als Akkordeon, Ampel-Punkte, einklappbar zur Icon-Leiste */
+.ng-t { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(235, 235, 245, .38); }
+.ng-t:hover { color: var(--ink-2); }
+.ng-t svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.ng.closed .ng-t svg { transform: rotate(-90deg); }
+.ng.closed > a { display: none; }
+.ng.opening > a { animation: zbUp .26s var(--ease-out) both; }
+.nav a .nd { margin-left: auto; width: 7px; height: 7px; }
+.nav a .nd.ok, .nav a .nd.work { background: var(--ok); }
+.nav a .nb + .nd { margin-left: 8px; }
+.nav a .nav-av { width: 18px; height: 18px; flex: none; border-radius: 50%; object-fit: cover; }
+.nav a.nav-add { color: rgba(235, 235, 245, .46); font-size: 13px; }
+.nav a.nav-add:hover { color: var(--ink); }
+.rail-t { margin-left: auto; width: 28px; height: 28px; flex: none; border-radius: 8px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.rail-t:hover { background: rgba(255, 255, 255, .06); color: var(--ink); }
+.rail-t svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.side .who .dot { flex: none; }
+@media (min-width: 861px) {
+  html.rail .app { grid-template-columns: 72px minmax(0, 1fr); }
+  html.rail .side { padding-left: 10px; padding-right: 10px; }
+  html.rail .side .mark span, html.rail .nav a > span:not(.nd):not(.nb), html.rail .ng-h:not(.ng-t), html.rail .ng-t span, html.rail .side .who .nm, html.rail .side .who .avatar, html.rail .side .who .js-whoDot { display: none; }
+  html.rail .ng-t { justify-content: center; padding: 0 0 4px; }
+  html.rail .nav a { justify-content: center; padding: 9px 0; }
+  html.rail .nav a .nd { position: absolute; top: 6px; right: 12px; margin: 0; }
+  html.rail .nav a .nb { position: absolute; top: 2px; right: 4px; }
+  html.rail .side .who { justify-content: center; padding-left: 0; padding-right: 0; }
+  html.rail .rail-t { margin: 0; }
+  html.rail .rail-t svg { transform: scaleX(-1); }
+  html.rail .side .mark { justify-content: center; padding: 2px 0; }
+}
+@media (max-width: 1100px) { .zb-n.ch { flex-basis: 176px; max-width: 176px; } .zb-n.out { flex-basis: 108px; } .zb-lane { gap: 16px; } }
+@media (max-width: 960px) {
+  .zb-board { grid-template-columns: minmax(0, 1fr); padding: 6px 16px 18px; }
+  .zb-hub, .zb-svg { display: none; }
+  .zb-lanes { grid-column: 1; gap: 16px; }
+  .zb-lane { flex-direction: column; align-items: stretch; gap: 6px; padding-left: 14px; border-left: 2px solid rgba(48, 209, 88, .55); }
+  .zb-lane[data-st="warn"] { border-left-color: #ffd60a; }
+  .zb-lane[data-st="err"] { border-left-color: #ff453a; }
+  .zb-lane[data-st="off"] { border-left-color: rgba(255, 255, 255, .16); border-left-style: dashed; }
+  .zb-n, .zb-n.ch, .zb-n.out { flex: none; max-width: none; width: 100%; }
+  .zb-n::before, .zb-n::after { display: none; }
+  .zb-n:not(.ch) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 11px; }
+  .zb-n:not(.ch) .m { margin: 0; }
+  .zb-n:not(.ch) .zb-hint { display: none; }
+  .zb-skel { flex-direction: column; gap: 6px; }
+  .zb-skel .sk:first-child { flex-basis: auto; }
+}
+@media (max-width: 760px) { .zb-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .zb-kpis > :last-child { grid-column: 1 / -1; min-height: 0; } }
+@media (max-width: 560px) {
+  .zb-head h1 { font-size: 26px; }
+  .zb-kpis { grid-template-columns: minmax(0, 1fr); }
+  .zb-kpi { min-height: 0; }
+  .zb-kpi .v { font-size: 30px; }
+  .card-h .zb-filter { width: 100%; }
+  .zb-filter select { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-anim .zb-n, .zb-kpi.in, .errbar, .ng.opening > a { animation: none; }
+  .zb-l.warn, .zb-g.warn, .sk { animation: none; }
+  .zb-draw .zb-l, .zb-draw .zb-g { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .zb-slide, .zb-ov { transition: none; }
+}
 </style>
