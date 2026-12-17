@@ -3428,6 +3428,10 @@ class Handler(BaseHTTPRequestHandler):
                 changes["ntfy_hour"] = hour
             if data.get("new_topic"):
                 changes["ntfy_topic"] = push.new_topic()
+            if data.get("topic"):
+                if not push.valid_topic(data["topic"]):
+                    return self.send(400, {"error": "Das Thema braucht 12 bis 64 Zeichen: Buchstaben, Ziffern, - oder _."})
+                changes["ntfy_topic"] = str(data["topic"]).strip()
             store.save_config(**changes)
             return self.send(200, {"ok": True, "push": push.overview(store.config())})
         if p == "/api/push/test":
