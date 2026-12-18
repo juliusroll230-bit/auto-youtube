@@ -8119,7 +8119,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
 
     var le = clear($("qcLearn")), L = Q.learn || {};
-    var groups = Q.mode === "pixel" ? [["zeit", "Uhrzeit"]] : Q.mode === "wissen" ? [["art", "Format (lernt mit, welches am besten läuft)"], ["nachbau_ja", "Gewinner nachbauen"], ["zeit", "Uhrzeit"]]
+    var groups = Q.mode === "pixel" ? [["stil", "Bild-Stil (lernt mit, welcher am besten läuft)"], ["zeit", "Uhrzeit"]] : Q.mode === "wissen" ? [["art", "Format (lernt mit, welches am besten läuft)"], ["nachbau_ja", "Gewinner nachbauen"], ["zeit", "Uhrzeit"]]
       : [["scene", "Szene"], ["minutes", "Länge"], ["inhalt", "Geschichte oder nur Szene"], ["zeit", "Uhrzeit"], ["title_style", "Titel-Stil"], ["thumb_style", "Vorschaubild"], ["sound", "Klang"]];
     if (Q.mode === "wissen") {
       var gw = Q.gewinner || [];

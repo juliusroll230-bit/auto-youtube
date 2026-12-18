@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 if __package__ in (None, ''):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -26,6 +26,12 @@ INTRO = 16          # Schritte bis zum Sprung in die Haut
 ENDE = 8            # Schritte geheilt
 ARTEN = tuple(leute.SZENEN)
 BUEHNEN = ('haut', 'tier', 'schnitt')
+# Bild-Stile (Julius 18.12.2026: „dass man es besser erkennen kann, mehrere Stile als Lern-Ding“). Gleicher Inhalt, andere Optik:
+#   klassisch  wie bisher
+#   klar       dunkle Kontur um alle Formen, kräftigere Farben, Text auf dunklem Balken, größere Beschriftung
+#   hell       helle, weiche Farben, feine blaue Kontur, Text auf Balken
+#   neon       dunkles Bild, leuchtende Konturen in Cyan und Magenta, Text auf Balken
+STILE = ('klassisch', 'klar', 'hell', 'neon')
 
 
 def _buehne_mod(buehne):
@@ -79,6 +85,8 @@ def pruefen(sk):
     if buehne not in BUEHNEN:
         f.append(f'bühne muss eins von {BUEHNEN} sein')
         return f
+    if sk.get('stil', 'klassisch') not in STILE:
+        f.append(f'stil muss eins von {STILE} sein')
     szenen_mod, schnitt_mod = _buehne_mod(buehne)
     arten = tuple(szenen_mod.SZENEN)
     if sk['intro'] not in arten:
@@ -132,6 +140,47 @@ def pruefen(sk):
     return f
 
 
+# ---------------- Bild-Stile ----------------
+def _kanten(a, schwelle):
+    """Maske: wo sich Farbe zu einem Nachbarpixel stark ändert (rechts und unten)."""
+    m = np.zeros(a.shape[:2], bool)
+    m[:, :-1] |= np.abs(a[:, 1:] - a[:, :-1]).sum(2) > schwelle
+    m[:-1, :] |= np.abs(a[1:, :] - a[:-1, :]).sum(2) > schwelle
+    return m
+
+
+def _sat(a, k):
+    g = a.mean(2, keepdims=True)
+    return g + (a - g) * k
+
+
+def stil_bild(im, stil):
+    """Bild im gewählten Stil (gleicher Inhalt, andere Optik, bei jedem Rendern gleich)."""
+    a = np.asarray(im, np.float32)
+    if stil == 'klar':
+        out = np.clip((_sat(a, 1.3) - 128) * 1.12 + 128, 0, 255)
+        out[_kanten(a, 70)] = (10, 12, 18)
+    elif stil == 'hell':
+        out = np.clip(_sat(a, 0.8) * 0.7 + 255 * 0.3, 0, 255)
+        out[_kanten(a, 90)] = (52, 78, 128)
+    else:   # neon
+        out = np.clip(_sat(a, 1.7) * 0.42, 0, 255)
+        m = _kanten(a, 70)
+        yy, xx = np.mgrid[0:H, 0:W]
+        farbe = np.where(((xx // 24 + yy // 24) % 2)[..., None] == 0, np.array([70, 250, 240], np.float32), np.array([255, 80, 220], np.float32))
+        glow = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2)), np.float32)[..., None] / 255
+        out = np.clip(out + farbe * glow * 0.85, 0, 255)
+        out[m] = farbe[m]
+    return Image.fromarray(out.astype(np.uint8))
+
+
+def balken(im, y0, y1, k=0.5):
+    """Streifen abdunkeln (Text liegt darauf)."""
+    a = np.asarray(im, np.float32).copy()
+    a[y0:y1] *= k
+    im.paste(Image.fromarray(a.astype(np.uint8)))
+
+
 # ---------------- Zeitachse ----------------
 class Film:
     def __init__(self, sk):
@@ -139,6 +188,7 @@ class Film:
         self.buehne = sk.get('bühne', 'haut')
         self._sz, self._sc = _buehne_mod(self.buehne)
         self.art = sk['intro']
+        self.stil = sk.get('stil') or 'klassisch'
         self.teile = schnitt.teile_von(sk) if self.buehne == 'schnitt' else {}
         # Abschnitte: (Geschichte von, Video von, Faktor Video/Geschichte, Länge Geschichte)
         seg = [(0.0, 0.0, 1, INTRO)]
@@ -270,15 +320,25 @@ class Film:
             im, (hx, hy) = self._sz.HEIL[self.art](o, lang)
             k = min(1.0, (s - self.s_end) / ENDE)    # Schluss steht nie still: langsamer Zug ins Bild (Paket-Regel „kein Halt über 0,5 s“)
             im, _ = self.crop(im, (W / 2 + hx) / 2, (H / 2 + hy) / 2, 1 + 0.12 * k * k * (3 - 2 * k))
+        if self.stil != 'klassisch':
+            im = stil_bild(im, self.stil)
         for x, y, age in hits:
             self.funken(im, x, y, age)
         self.overlay(im, s, v, lang, view)
         return self.fx(im, s, v, t)
 
     def overlay(self, im, s, v, lang, view):
-        d = ImageDraw.Draw(im)
         L = 0 if lang == 'de' else 1
         sk = self.sk
+        if self.stil != 'klassisch':     # Text auf dunklem Balken: besser lesbar auf jedem Bild
+            if s < 8:
+                balken(im, 30, 88)
+            elif self.phase_at(s):
+                balken(im, 24, 62)
+            elif s >= self.s_end:
+                balken(im, 64, 106)
+        d = ImageDraw.Draw(im)
+        gross = self.stil != 'klassisch'
         if s < 8:   # Einstiegsfrage
             up = 3 if s < 0.25 else 0
             B.text_c(d, sk['haken'][lang][0], 40 - up, 3)
@@ -300,9 +360,14 @@ class Film:
                     tx, ty = (tx - x0) * W / cw, (ty - y0) * H / ch
                     tx, ty = min(W - 4, max(4, tx)), min(H - 4, max(80, ty))
                 k = min(1, (s - a) / 0.3)
-                ex, ey = lx + (tx - lx) * k, ly + 10 + (ty - ly - 10) * k
-                d.line([lx + 10, ly + 9, ex, ey], fill=WEISS)
-                B.text(d, lab, lx, ly, 1, (255, 236, 120) if (s - a) < 0.15 else WEISS)
+                sc = 2 if gross else 1
+                if gross:     # größere Beschriftung mit dunklem Kasten, bleibt im Bild
+                    lx = int(min(W - B.text_w(lab, sc) - 6, max(6, lx)))
+                    ly = int(min(H - 24, max(76, ly)))
+                    d.rectangle([lx - 4, ly - 3, lx + B.text_w(lab, sc) + 4, ly + 7 * sc + 3], fill=(14, 16, 22), outline=GELB)
+                ex, ey = lx + (tx - lx) * k, ly + (7 * sc + 3) + (ty - ly - (7 * sc + 3)) * k
+                d.line([lx + 10, ly + 7 * sc + 3, ex, ey], fill=WEISS, width=2 if gross else 1)
+                B.text(d, lab, lx, ly, sc, (255, 236, 120) if (s - a) < 0.15 else WEISS)
         elif s >= self.s_end:
             zeit = sk['ende'].get('zeit')
             l1, l2 = sk['ende']['text'][lang]
@@ -338,7 +403,7 @@ class Film:
         if flash:
             a = np.array(im).astype(np.int16)
             im = Image.fromarray(np.clip(a + 80, 0, 255).astype(np.uint8))
-        return self.rand_dither(im)
+        return im if self.stil in ('klar', 'neon') else self.rand_dither(im)
 
     @staticmethod
     def rand_dither(im):

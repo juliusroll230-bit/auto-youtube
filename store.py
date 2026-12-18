@@ -1110,6 +1110,8 @@ def relax_overview(cfg, st):
                  "arten": wissen.ARTEN, "open_by_art": {a: sum(1 for x in wissen.pending(sent) if wissen.art(x) == a and x.get("laenge") != "lang")
                                                        for a in wissen.ARTEN}}
     if mode == "pixel":
+        import pixelkoerper
+        learnt = {**learnt, **pixelkoerper.learn_rows(ups, today)}
         variants, prefix = {"A": "Pixel-Look"}, "pixel-de"
         extra = {"name": cfg.get("relax_name") or "Pixelkörper", "names": ["Pixelkörper"],
                  "pxen": {"connected": bool(cfg.get("pxen_token")), "expired": bool(cfg.get("pxen_expired")) and not cfg.get("pxen_token"),

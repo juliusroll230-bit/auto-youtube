@@ -1703,6 +1703,7 @@ def post_relax_pixel(manual=False):
             _relax_tried("Kein neues Pixel-Video da. Die tägliche Skript-Aufgabe legt jeden Tag drei in pixelkoerper/ an.")
             relax_phase("")
             return False
+        sk = {**sk, "stil": sk.get("stil") or pixelkoerper.choose_stil(ups, store.now().date(), len(ups))}   # Bild-Stil lernt mit (18.12.2026)
         relax_phase("Wartet, bis der Server frei ist (ein laufender Short wird noch fertig)")
         relax_waiting.set()
         try:
@@ -1747,7 +1748,7 @@ def post_relax_pixel(manual=False):
         info["uploads"] = (info.get("uploads") or [])[-200:] + [{
             "video_id": video_id, "title": sk["titel"]["de"], "idea": None, "scene": "pixel", "minutes": 0.3,
             "at": day, "hour": store.now().hour, "thumb": False, "teaser_id": None, "views": 0, "pixel": sk["id"],
-            "intro": sk["intro"], "short": True, "lang": "de", "en_video_id": en_id, "en_error": en_err}]
+            "intro": sk["intro"], "stil": sk["stil"], "short": True, "lang": "de", "en_video_id": en_id, "en_error": en_err}]
         store.write("relax.json", info)
         relax_phase("")
         store.log("ok", f"{_qn(cfg)}: Pixel-Video hochgeladen: {sk['titel']['de']}" + (" (auch auf Pixel Body)" if en_id else ""))
