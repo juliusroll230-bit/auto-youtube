@@ -1,0 +1,187 @@
+{
+ "id": "0004-wasser-im-baum",
+ "bühne": "schnitt",
+ "intro": "pflanze",
+ "titel": {
+  "de": "Wie kommt Wasser bis in die Baumspitze? 🌳",
+  "en": "How does water reach the top of a tree? 🌳"
+ },
+ "haken": {
+  "de": [
+   "WIE KOMMT WASSER",
+   "IN DIE SPITZE?"
+  ],
+  "en": [
+   "HOW DOES WATER",
+   "REACH THE TOP?"
+  ]
+ },
+ "leitungen": [
+  [
+   "wurzel",
+   "stengel"
+  ],
+  [
+   "stengel",
+   "blatt",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "erde",
+   "nach": "wurzel",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DIE WURZEL NIMMT",
+     "WASSER AUS DER ERDE"
+    ],
+    "en": [
+     "ROOTS TAKE UP",
+     "WATER FROM THE SOIL"
+    ]
+   },
+   "label": {
+    "de": "WURZEL",
+    "en": "ROOT"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "wurzel",
+   "nach": "blatt",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DAS WASSER STEIGT",
+     "DURCH DEN STAMM"
+    ],
+    "en": [
+     "THE WATER RISES",
+     "THROUGH THE TRUNK"
+    ]
+   },
+   "label": {
+    "de": "STAMM",
+    "en": "TRUNK"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "blatt",
+   "bewegung": "pulsiert",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "IM BLATT SIND",
+     "WINZIGE ÖFFNUNGEN"
+    ],
+    "en": [
+     "THE LEAF HAS",
+     "TINY OPENINGS"
+    ]
+   },
+   "label": {
+    "de": "BLATT",
+    "en": "LEAF"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "blatt",
+   "nach": "luft",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "WASSER VERDUNSTET",
+     "AUS DEM BLATT"
+    ],
+    "en": [
+     "WATER EVAPORATES",
+     "FROM THE LEAF"
+    ]
+   },
+   "label": {
+    "de": "VERDUNSTEN",
+    "en": "EVAPORATE"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "wurzel",
+   "nach": "blatt",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DAS ZIEHT NEUES WASSER",
+     "NACH, WIE EIN SOG"
+    ],
+    "en": [
+     "THAT PULLS MORE WATER",
+     "UP, LIKE SUCTION"
+    ]
+   },
+   "label": {
+    "de": "SOG",
+    "en": "SUCTION"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "sekunden",
+  "text": {
+   "de": [
+    "KEINE PUMPE: DIE",
+    "VERDUNSTUNG ZIEHT!"
+   ],
+   "en": [
+    "NO PUMP: EVAPORATION",
+    "DOES THE PULLING!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Wie hoch war der höchste Baum, den du gesehen hast?",
+  "en": "How tall was the tallest tree you ever saw?"
+ },
+ "beschreibung": {
+  "de": "Kein Herz, keine Pumpe: Verdunstung an den Blättern zieht das Wasser durch feine Röhren nach oben (Kohäsions-Spannungs-Theorie). Pixel-Animation, vereinfacht dargestellt.",
+  "en": "No heart, no pump: evaporation at the leaves pulls water up through thin tubes (cohesion-tension theory). Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Pflanzen",
+   "Baum",
+   "Wasser",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "plants",
+   "tree",
+   "water",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Campbell Biologie (Pearson), Kapitel Transport in Pflanzen",
+  "Spektrum Lexikon der Biologie: Kohäsionstheorie"
+ ]
+}

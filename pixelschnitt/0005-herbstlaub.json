@@ -1,0 +1,183 @@
+{
+ "id": "0005-herbstlaub",
+ "bühne": "schnitt",
+ "intro": "pflanze",
+ "titel": {
+  "de": "Warum werden Blätter im Herbst bunt? 🍂",
+  "en": "Why do leaves change color in autumn? 🍂"
+ },
+ "haken": {
+  "de": [
+   "WARUM WERDEN",
+   "BLÄTTER BUNT?"
+  ],
+  "en": [
+   "WHY DO LEAVES",
+   "CHANGE COLOR?"
+  ]
+ },
+ "leitungen": [
+  [
+   "wurzel",
+   "stengel"
+  ],
+  [
+   "stengel",
+   "blatt",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "sonne",
+   "nach": "blatt",
+   "teilchen": "licht",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "IM SOMMER BAUT",
+     "DAS BLATT ZUCKER"
+    ],
+    "en": [
+     "IN SUMMER THE LEAF",
+     "MAKES SUGAR"
+    ]
+   },
+   "label": {
+    "de": "ZUCKER",
+    "en": "SUGAR"
+   }
+  },
+  {
+   "ereignis": "zeigen",
+   "teil": "blatt",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DAS GRÜN IST DER",
+     "STOFF BLATTGRÜN"
+    ],
+    "en": [
+     "THE GREEN IS A",
+     "PIGMENT: CHLOROPHYLL"
+    ]
+   },
+   "label": {
+    "de": "BLATTGRÜN",
+    "en": "CHLOROPHYLL"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "sonne",
+   "bewegung": "schrumpft",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "wochen",
+   "text": {
+    "de": [
+     "IM HERBST WIRD",
+     "ES KÜHL UND DUNKEL"
+    ],
+    "en": [
+     "IN AUTUMN IT GETS",
+     "COOL AND DARK"
+    ]
+   },
+   "label": {
+    "de": "HERBST",
+    "en": "AUTUMN"
+   }
+  },
+  {
+   "ereignis": "wandeln",
+   "teil": "blatt",
+   "farbe": "gelb",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "wochen",
+   "text": {
+    "de": [
+     "DIE PFLANZE BAUT",
+     "DAS GRÜN AB"
+    ],
+    "en": [
+     "THE TREE BREAKS",
+     "DOWN THE GREEN"
+    ]
+   },
+   "label": {
+    "de": "ABBAU",
+    "en": "BREAKDOWN"
+   }
+  },
+  {
+   "ereignis": "wandeln",
+   "teil": "blatt",
+   "farbe": "orange",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "wochen",
+   "text": {
+    "de": [
+     "GELB UND ORANGE",
+     "WAREN SCHON DA"
+    ],
+    "en": [
+     "YELLOW AND ORANGE",
+     "WERE ALREADY THERE"
+    ]
+   },
+   "label": {
+    "de": "FARBSTOFFE",
+    "en": "PIGMENTS"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "wochen",
+  "text": {
+   "de": [
+    "DIE FARBEN WAREN",
+    "SCHON IMMER DA!"
+   ],
+   "en": [
+    "THE COLORS WERE",
+    "ALWAYS THERE!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Welche Farbe hat dein liebstes Herbstblatt?",
+  "en": "What color is your favorite autumn leaf?"
+ },
+ "beschreibung": {
+  "de": "Im Herbst baut der Baum das Blattgrün ab, dann werden Gelb und Orange sichtbar, die vorher vom Grün überdeckt waren. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "In autumn the tree breaks down chlorophyll, so yellow and orange show up that the green was covering. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Pflanzen",
+   "Herbst",
+   "Blätter",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "plants",
+   "autumn",
+   "leaves",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Campbell Biologie (Pearson), Kapitel Pflanzenhormone und Blattfall",
+  "Spektrum Lexikon der Biologie: Herbstfärbung"
+ ]
+}
