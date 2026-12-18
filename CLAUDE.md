@@ -30,6 +30,16 @@ Die alten Modi wissen/doku/alt bleiben im Code, laufen aber nicht mehr.
 - **Fakten:** nur belegte Abläufe, Zeiten als grobe Wörter (Minuten, Stunden, Tage), keine erfundenen Zahlen. Keine Stimme, keine fremde Musik (Musik und Geräusche erzeugt `pixel/film.py` selbst).
 - Test: `tests/pixelkoerper_test.py`. Ca. 17.12. Aufrufe der ersten Tage ansehen, ca. 28.12. Pixel Body gegen Pixelkörper vergleichen und Julius sagen.
 
+## Schnitt-Baukasten für neue Pixel-Welten (Stufe B, seit 18.12.2026, Julius' Plan „6 Kanäle“)
+
+`"bühne": "schnitt"` in `pixel/schnitt.py`: das Innenleben kommt ganz aus dem Skript, ein neues Thema braucht keinen neuen Code.
+`intro` wählt die Kulisse (`pflanze`, `motor`, `kuehlschrank`: Außen-Szene, Nahaufnahme, Schluss, Hintergrund und Vorlage-Teile).
+`teile` ändert oder ergänzt Teile (`id`, `form` aus `schnitt.FORMEN`, `pos` [x, y], `groesse` [b, h] im Bild 360x640, `farbe` Name oder #rrggbb),
+`teile_aus` blendet Vorlage-Teile aus, `leitungen` [[von, nach], [von, nach, "erst_hoch"]] zeichnet Rohre/Adern.
+Ereignisse je Phase: `zeigen` {teil}, `fluss` {von, nach, teilchen}, `bewegen` {teil, bewegung}, `wandeln` {teil, farbe}, `zuenden` {teil}.
+Beispiele `pixelschnitt/0001` bis `0003` (Photosynthese, Viertaktmotor, Kühlschrank). **`pixelschnitt/` wird nicht hochgeladen**, die Kanäle
+für Natur und Technik kommen erst mit Stufe D (nach dem 28.12.). Prüfen wie immer mit `python3 -m pixel.film check|blatt|render`. Test: `tests/pixel_schnitt_test.py`.
+
 ## Opus-5.5-Paket: Stadt- und Pixel-Videos (seit 17.12.2026, Julius' Wunsch)
 
 Julius 17.12.: „für unsere In-this-town-Videos und Pixel-Art-Videos bitte nimm einfach alles, was dir hilft“ (Paket awesome-opus5-5-videos,

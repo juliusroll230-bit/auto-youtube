@@ -1,0 +1,216 @@
+{
+ "id": "0003-kuehlschrank",
+ "bühne": "schnitt",
+ "intro": "kuehlschrank",
+ "titel": {
+  "de": "Warum ist der Kühlschrank hinten warm? ❄️",
+  "en": "Why is the back of a fridge warm? ❄️"
+ },
+ "haken": {
+  "de": [
+   "MACHT DER",
+   "KÜHLSCHRANK KALT?"
+  ],
+  "en": [
+   "DOES A FRIDGE",
+   "MAKE COLD?"
+  ]
+ },
+ "leitungen": [
+  [
+   "verdampfer",
+   "kompressor"
+  ],
+  [
+   "kompressor",
+   "verfluessiger"
+  ],
+  [
+   "verfluessiger",
+   "drossel",
+   "erst_hoch"
+  ],
+  [
+   "drossel",
+   "verdampfer"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "essen",
+   "nach": "verdampfer",
+   "teilchen": "waerme",
+   "schritte": 4,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "ER MACHT KEINE KÄLTE:",
+     "ER HOLT WÄRME HERAUS"
+    ],
+    "en": [
+     "IT DOES NOT MAKE COLD:",
+     "IT REMOVES HEAT"
+    ]
+   },
+   "label": {
+    "de": "WÄRME",
+    "en": "HEAT"
+   }
+  },
+  {
+   "ereignis": "zeigen",
+   "teil": "verdampfer",
+   "schritte": 4,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "KÄLTEMITTEL SIEDET UND",
+     "SAUGT DABEI WÄRME AUF"
+    ],
+    "en": [
+     "THE COOLANT BOILS",
+     "AND SOAKS UP HEAT"
+    ]
+   },
+   "label": {
+    "de": "VERDAMPFER",
+    "en": "EVAPORATOR"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "verdampfer",
+   "nach": "kompressor",
+   "teilchen": "gas",
+   "schritte": 4,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DAS GAS STRÖMT",
+     "ZUM KOMPRESSOR"
+    ],
+    "en": [
+     "THE GAS FLOWS",
+     "TO THE COMPRESSOR"
+    ]
+   },
+   "label": {
+    "de": "KÄLTEMITTEL",
+    "en": "COOLANT"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "kompressor",
+   "bewegung": "zittert",
+   "schritte": 4,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DER KOMPRESSOR PRESST",
+     "ES: JETZT IST ES HEISS"
+    ],
+    "en": [
+     "THE COMPRESSOR SQUEEZES",
+     "IT: NOW IT IS HOT"
+    ]
+   },
+   "label": {
+    "de": "KOMPRESSOR",
+    "en": "COMPRESSOR"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "verfluessiger",
+   "nach": "kueche",
+   "teilchen": "waerme",
+   "schritte": 4,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "HINTEN GIBT DAS GITTER",
+     "DIE WÄRME AN DIE KÜCHE"
+    ],
+    "en": [
+     "THE COILS AT THE BACK",
+     "GIVE THE HEAT AWAY"
+    ]
+   },
+   "label": {
+    "de": "HINTEN WARM",
+    "en": "WARM BACK"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "drossel",
+   "nach": "verdampfer",
+   "teilchen": "kaelte",
+   "schritte": 4,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DURCH EINE ENGSTELLE",
+     "WIRD ES WIEDER KALT"
+    ],
+    "en": [
+     "A NARROW VALVE",
+     "MAKES IT COLD AGAIN"
+    ]
+   },
+   "label": {
+    "de": "DROSSEL",
+    "en": "VALVE"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "minuten",
+  "text": {
+   "de": [
+    "DARUM IST ES HINTEN",
+    "WARM UND INNEN KALT!"
+   ],
+   "en": [
+    "THAT IS WHY THE BACK",
+    "IS WARM, INSIDE COLD!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Hast du schon mal hinten an deinen Kühlschrank gefasst?",
+  "en": "Have you ever touched the back of your fridge?"
+ },
+ "beschreibung": {
+  "de": "Ein Kühlschrank macht keine Kälte, er pumpt Wärme nach draußen: Verdampfer, Kompressor, Gitter hinten und Drossel im Kreislauf. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "A fridge does not make cold, it pumps heat out: evaporator, compressor, coils at the back and a valve in a loop. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Kühlschrank",
+   "Technik",
+   "Physik",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "fridge",
+   "technology",
+   "physics",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "US Department of Energy, Energy Saver: Refrigerators",
+  "Encyclopaedia Britannica: Refrigeration (Kompressions-Kältekreislauf)"
+ ]
+}

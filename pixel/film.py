@@ -19,17 +19,21 @@ from PIL import Image, ImageDraw
 if __package__ in (None, ''):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pixel import basis as B  # noqa: E402
-from pixel import haut, leute, tier  # noqa: E402
+from pixel import haut, leute, schnitt, tier  # noqa: E402
 from pixel.basis import W, H, S, FPS, BEAT, U, SR  # noqa: E402
 
 INTRO = 16          # Schritte bis zum Sprung in die Haut
 ENDE = 8            # Schritte geheilt
 ARTEN = tuple(leute.SZENEN)
-BUEHNEN = ('haut', 'tier')
+BUEHNEN = ('haut', 'tier', 'schnitt')
 
 
 def _buehne_mod(buehne):
-    return (tier, tier) if buehne == 'tier' else (leute, haut)
+    if buehne == 'tier':
+        return tier, tier
+    if buehne == 'schnitt':
+        return schnitt, schnitt
+    return leute, haut
 ZEITEN = {
     'zeitlupe': ('ZEITLUPE', 'SLOW MOTION', 1), 'sekunden': ('SEKUNDEN', 'SECONDS', 2),
     'minuten': ('MINUTEN', 'MINUTES', 2), 'stunden': ('STUNDEN', 'HOURS', 2), 'tage': ('TAGE', 'DAYS', 2),
@@ -119,6 +123,8 @@ def pruefen(sk):
                 _zeilen_ok([lab], 1, 20, f'Phase {i + 1} label.{lang}', f)
     if sk['ende'].get('zeit') and sk['ende']['zeit'] not in ZEITEN:
         f.append('ende.zeit unbekannt')
+    if hasattr(schnitt_mod, 'pruefen_extra'):
+        f += schnitt_mod.pruefen_extra(sk)
     if not f:
         sek = Film(sk).dur
         if not 14 <= sek <= 24:
@@ -133,6 +139,7 @@ class Film:
         self.buehne = sk.get('bühne', 'haut')
         self._sz, self._sc = _buehne_mod(self.buehne)
         self.art = sk['intro']
+        self.teile = schnitt.teile_von(sk) if self.buehne == 'schnitt' else {}
         # Abschnitte: (Geschichte von, Video von, Faktor Video/Geschichte, Länge Geschichte)
         seg = [(0.0, 0.0, 1, INTRO)]
         s = v = float(INTRO)
@@ -151,6 +158,12 @@ class Film:
         self.dur = self.nv * U
         self.st = {p['ereignis']: p['s0'] for p in self.phasen}
         self.punch = [p['v0'] + max(1, round((p['v1'] - p['v0']) / 2)) for p in self.phasen]
+
+    def ev(self, p):
+        """Ereignis-Daten (zc, label, sfx) einer Phase: fest aus EREIGNISSE oder beim Schnitt-Baukasten aus den Skript-Teilen."""
+        if self.buehne == 'schnitt':
+            return schnitt.ereignis_info(p, self.teile)
+        return self._sc.EREIGNISSE[p['ereignis']]
 
     def s_of(self, v):
         for s0, v0, fac, n in reversed(self.seg):
@@ -241,12 +254,14 @@ class Film:
                 im, _ = self.crop(im, cx, cy, z)
         elif s < self.s_end:
             p = self.phase_at(s)
-            if self.buehne == 'tier':
+            if self.buehne == 'schnitt':
+                im = self._sc.section(s, t, self, lang)
+            elif self.buehne == 'tier':
                 im = self._sc.section(s, t, self.st, lang, art=self.art)
             else:
                 im = self._sc.section(s, t, self.st, lang)
             z = self.zoom_at(v, p)
-            zc = self._sc.EREIGNISSE[p['ereignis']]['zc']
+            zc = self.ev(p)['zc']
             if z > 1.01:
                 im, view = self.crop(im, zc[0], zc[1], z)
             hits = self.funken_orte(v, s, view=view, zc=zc)
@@ -279,7 +294,7 @@ class Film:
             B.text_c(d, l2, 48 - up, 2, GELB)
             lab = p.get('label', {}).get(lang)
             if lab:
-                tx, ty, lx, ly = self._sc.EREIGNISSE[p['ereignis']]['label']
+                tx, ty, lx, ly = self.ev(p)['label']
                 if view:
                     x0, y0, cw, ch = view
                     tx, ty = (tx - x0) * W / cw, (ty - y0) * H / ch
@@ -381,8 +396,8 @@ class Film:
         s = np.zeros(int((self.dur + 1) * SR))
         T = self.T
         art = self.art
-        if self.buehne == 'tier':
-            tier.intro_sfx(s, T, art)
+        if self.buehne in ('tier', 'schnitt'):
+            self._sc.intro_sfx(s, T, art)
         elif art == 'sturz':
             for k in range(8):
                 B.thud(s, T(k), 0.35)
@@ -411,7 +426,7 @@ class Film:
             B.pop(s, T(k), 1400, 0.12)
         B.whoosh(s, T(15.6), 0.45)
         for p in self.phasen:
-            self._sc.EREIGNISSE[p['ereignis']]['sfx'](s, T, p['s0'], p['n'])
+            self.ev(p)['sfx'](s, T, p['s0'], p['n'])
             B.pop(s, p['v0'] * U, 1800, 0.07)    # Tick bei neuem Text
         for pv in self.punch:
             B.whoosh(s, pv * U, 0.3)
