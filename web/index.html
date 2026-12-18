@@ -7490,10 +7490,25 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function flowMode() { var m = null; try { m = localStorage.getItem("flowMode"); } catch (e) {} return m === "liste" || m === "board" ? m : (window.innerWidth < 760 ? "liste" : "board"); }
   function boardLoad() { try { return JSON.parse(localStorage.getItem("flowBoard2") || "null") || {}; } catch (e) { return {}; } }
   function boardSave(B) { try { localStorage.setItem("flowBoard2", JSON.stringify(B)); } catch (e) {} }
+  // Ansicht (Zoom und Verschiebung) und Werkzeug merkt sich der Browser (Baukasten, 18.12.2026)
+  function viewLoad() { try { var v = JSON.parse(localStorage.getItem("flowView") || "null"); if (v && isFinite(v.k) && isFinite(v.tx) && isFinite(v.ty)) return v; } catch (e) {} return null; }
+  function viewSave(v) { try { localStorage.setItem("flowView", JSON.stringify(v)); } catch (e) {} }
+  var FB_TOOLS = [
+    ["wahl", "Auswählen", "Module ziehen, Kabel aus der rechten Buchse ziehen, Modul antippen für Details.", '<path d="M5 3l14 8-6 2-3 6z"/>'],
+    ["hand", "Verschieben", "Die ganze Fläche mit der Maus oder dem Finger verschieben.", '<path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6-3 0-4.5-1.8-6-4.5L4 13.5a1.5 1.5 0 0 1 2.5-1.5L8 14"/>'],
+    ["stecken", "Stecken", "Die Buchsen leuchten. Kabel aus einer rechten Buchse an eine linke Buchse ziehen, Kabel antippen zum Ausstecken.", '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>']
+  ];
+  var FB_ZMIN = 0.25, FB_ZMAX = 2.2;
   function boardDefaults(lanes) {
-    var pos = {}, wires = [], y = FB.Y0;
+    // Bahnen auf zwei Spalten verteilen (immer in die kürzere), damit "Alles zeigen" nicht winzig wird
+    var pos = {}, wires = [], wmax = 0;
     lanes.forEach(function (L) {
-      var mh = 0, x = FB.X0;
+      var w = 0; L.nodes.forEach(function (n) { w += fbSize(n)[0] + FB.GAP; });
+      wmax = Math.max(wmax, w);
+    });
+    var colX = [FB.X0, FB.X0 + wmax + 70], colY = [FB.Y0, FB.Y0], two = lanes.length > 3;
+    lanes.forEach(function (L) {
+      var c = two && colY[1] < colY[0] ? 1 : 0, mh = 0, x = colX[c], y = colY[c];
       L.nodes.forEach(function (n) { mh = Math.max(mh, fbSize(n)[1]); });
       L.nodes.forEach(function (n, i) {
         var sz = fbSize(n);
@@ -7501,7 +7516,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         x += sz[0] + FB.GAP;
         if (i) wires.push([L.id + "/" + L.nodes[i - 1].id, L.id + "/" + n.id]);
       });
-      y += mh + FB.ROWGAP;
+      colY[c] = y + mh + FB.ROWGAP;
     });
     return { pos: pos, wires: wires };
   }
@@ -7539,23 +7554,50 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function renderBoard(lanes) {
     var wrap = clear($("flowLanes"));
     var def = boardDefaults(lanes), saved = boardLoad();
-    var B = { pos: Object.assign({}, def.pos, saved.pos || {}), wires: (saved.wires || def.wires).slice() };
+    var B = { pos: Object.assign({}, def.pos, saved.pos || {}), wires: (saved.wires || def.wires).slice(), lanes: saved.lanes || null };
+    if (saved.wires && saved.lanes) {   // neue Bahnen (z. B. „Mehr in der Zentrale“) bekommen ihre Standard-Kabel, die alten bleiben, wie du sie gesteckt hast
+      def.wires.forEach(function (w) { var id = w[0].split("/")[0]; if (saved.lanes.indexOf(id) < 0) B.wires.push(w); });
+    }
+    B.lanes = lanes.map(function (L) { return L.id; });
     var nodes = {};
     lanes.forEach(function (L) { L.nodes.forEach(function (n) { nodes[L.id + "/" + n.id] = { n: n, L: L, sz: fbSize(n) }; }); });
     B.wires = B.wires.filter(function (w) { return nodes[w[0]] && nodes[w[1]] && w[0] !== w[1]; });
-    var board = h("div", { cls: "fl-board" });
+    var board = h("div", { cls: "fl-board" + (S.flowIntroDone ? "" : " intro") });
+    var vp = h("div", { cls: "fl-vp" });   // Fenster auf das Board: darin wird gezoomt und verschoben
+    var view = viewLoad(), tool = S.flowTool || "wahl";
+    var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     var back = document.createElementNS(SVGNS, "svg"); back.setAttribute("class", "fl-frames");
     var svg = document.createElementNS(SVGNS, "svg"); svg.setAttribute("class", "fl-wires");
     board.appendChild(back); board.appendChild(svg);
-    wrap.appendChild(board);
+    vp.appendChild(board); wrap.appendChild(vp);
     var els = {}, notes = {}, fresh = null;
-    function save() { boardSave({ pos: B.pos, wires: B.wires }); }
+    function save() { boardSave({ pos: B.pos, wires: B.wires, lanes: B.lanes }); }
+    var bw = 600, bh = 300;
+    function applyView(smooth) {
+      board.classList.toggle("smooth", !!smooth && !reduced);
+      board.style.transform = "translate(" + view.tx + "px," + view.ty + "px) scale(" + view.k + ")";
+      if (zl) zl.textContent = Math.round(view.k * 100) + " %";
+    }
+    function fit(smooth) {
+      // oben Platz für die Werkzeugleiste, unten für die Zeile mit dem Hinweis
+      var top = (tb && tb.offsetHeight ? tb.offsetHeight + 24 : 70), bot = 36, vw = vp.clientWidth || 800, vh = vp.clientHeight || 520,
+        k = Math.max(FB_ZMIN, Math.min(1.1, (vw - 28) / bw, (vh - top - bot) / bh));
+      view = { k: k, tx: bw * k > vw - 28 ? 14 : Math.round((vw - bw * k) / 2), ty: Math.round(top + Math.max(0, (vh - top - bot - bh * k) / 2)) };
+      applyView(smooth); viewSave(view);
+    }
+    // um einen Punkt (in Fenster-Pixeln) herein oder heraus zoomen, der Punkt bleibt unter dem Finger
+    function zoomAt(cx, cy, k2, smooth) {
+      k2 = Math.max(FB_ZMIN, Math.min(FB_ZMAX, k2));
+      view = { k: k2, tx: cx - (cx - view.tx) * (k2 / view.k), ty: cy - (cy - view.ty) * (k2 / view.k) };
+      applyView(smooth); viewSave(view);
+    }
+    function zoomBy(f) { zoomAt((vp.clientWidth || 800) / 2, (vp.clientHeight || 520) / 2, view.k * f, true); }
     function outP(k) { var p = B.pos[k], z = nodes[k].sz; return [p[0] + z[0] + 6, p[1] + z[1] / 2]; }
     function inP(k) { var p = B.pos[k], z = nodes[k].sz; return [p[0] - 6, p[1] + z[1] / 2]; }
     function size() {
       var mx = 600, my = 300;
       Object.keys(els).forEach(function (k) { var p = B.pos[k], z = nodes[k].sz; mx = Math.max(mx, p[0] + z[0] + 90); my = Math.max(my, p[1] + z[1] + 70); });
-      board.style.width = mx + "px"; board.style.height = my + "px";
+      board.style.width = mx + "px"; board.style.height = my + "px"; bw = mx; bh = my;
       [back, svg].forEach(function (e) { e.setAttribute("width", mx); e.setAttribute("height", my); });
     }
     function place(k) { var p = B.pos[k]; els[k].style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; }
@@ -7588,6 +7630,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         var isNew = fresh && fresh[0] === w[0] && fresh[1] === w[1];
         var g = s("g", { "class": "fl-w " + wireState(w) + (isNew ? " new" : "") }, [s("path", { d: d, "class": "hit" }), s("path", { d: d, "class": "jacket" }), s("path", { d: d, "class": "ln" })]);
         g.appendChild(s("title", { text: "Antippen oder am Stecker ziehen zum Ausstecken" }));
+        dots(g, w, d, a, b);
         g.appendChild(boardPlug(a[0], a[1], -1, isNew ? "snap" : ""));
         var tip = boardPlug(b[0], b[1], 1, isNew ? "snap" : "");
         g.appendChild(tip);
@@ -7608,6 +7651,29 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         svg.appendChild(g);
       });
       fresh = null;
+    }
+    // Leuchtpunkte auf dem Kabel: jeder Punkt ist ein echtes Ding, das gerade zur nächsten Station unterwegs ist (Zahl aus ablauf.py `fluss`).
+    // Läuft die Station, wandern sie. Hakt sie, bleibt der Punkt vor dem Stecker stehen und pulsiert rot. Während des Ziehens bleiben sie weg.
+    function dots(g, w, d, a, b) {
+      var src = nodes[w[0]].n, n = S.flowDrag ? 0 : Math.min(4, src.fluss || 0), st = wireState(w);
+      if (!n || st === "off") return;
+      var tint = FB_TINT[src.icon] || FB_TINT.x, len = Math.max(60, Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.15);
+      var tip = n + " " + (src.was || "Dinge") + (st === "err" ? ", stecken fest" : st === "warn" ? ", warten" : " unterwegs");
+      var pth = s("path", { d: d, fill: "none", stroke: "none" }); g.appendChild(pth);
+      var tl = 0; try { tl = pth.getTotalLength(); } catch (e) {}
+      for (var i = 0; i < n; i++) {
+        var c = s("circle", { r: st === "err" ? 5 : 4.5, "class": "fl-dot-fx " + st, style: "fill:" + (st === "err" ? "#ff453a" : tint) });
+        c.appendChild(s("title", { text: tip }));
+        if (st === "err" || reduced) {   // steht still (Hakt oder ruhige Anzeige)
+          var f = st === "err" ? 1 - i * 0.07 - 0.08 : (i + 1) / (n + 1), pt = tl ? pth.getPointAtLength(tl * f) : { x: a[0], y: a[1] };
+          c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+        } else {
+          var dur = (len / 70) * (st === "warn" ? 2.2 : 1);
+          var am = s("animateMotion", { dur: dur.toFixed(2) + "s", begin: "-" + ((dur / n) * i).toFixed(2) + "s", repeatCount: "indefinite", path: d, keyPoints: "0;1", keyTimes: "0;1", calcMode: "linear" });
+          c.appendChild(am);
+        }
+        g.appendChild(c);
+      }
     }
     function markPorts() {
       Object.keys(nodes).forEach(function (k) {
@@ -7634,7 +7700,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       g.appendChild(s("path", { "class": "jacket" })); g.appendChild(path); g.appendChild(boardPlug(a[0], a[1], -1)); g.appendChild(plug);
       svg.appendChild(g); board.classList.add("plugging");
       function mv(ev) {
-        var x = ev.clientX - r0.left, y = ev.clientY - r0.top, t = nearestIn(x, y, k);
+        var x = (ev.clientX - r0.left) / view.k, y = (ev.clientY - r0.top) / view.k, t = nearestIn(x, y, k);
         if (t !== target) {
           if (target) els[target].classList.remove("near");
           target = t;
@@ -7661,11 +7727,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     }
     function drag(el, k, onClick) {
       el.addEventListener("pointerdown", function (e) {
-        if (e.button > 0 || e.target.closest(".fl-port")) return;
-        var sx = e.clientX, sy = e.clientY, p0 = B.pos[k].slice(), moved = false;
+        if (e.button > 0 || e.target.closest(".fl-port") || tool === "hand") return;   // „Verschieben“: das Fenster fasst an, nicht das Modul
+        var sx = e.clientX, sy = e.clientY, p0 = B.pos[k].slice(), moved = false, canMove = tool === "wahl";
+        e.stopPropagation();
         S.flowDrag = true; el.setPointerCapture(e.pointerId);
         function mv(ev) {
-          var dx = ev.clientX - sx, dy = ev.clientY - sy;
+          if (!canMove) return;
+          var dx = (ev.clientX - sx) / view.k, dy = (ev.clientY - sy) / view.k;
           if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
           moved = true; el.classList.add("drag");
           B.pos[k] = [Math.max(36, Math.round((p0[0] + dx) / 5) * 5), Math.max(52, Math.round((p0[1] + dy) / 5) * 5)];
@@ -7674,7 +7742,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         function up() {
           el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
           el.classList.remove("drag"); S.flowDrag = false;
-          if (moved) save(); else if (onClick) onClick();
+          if (moved) { save(); drawWires(); } else if (onClick) onClick();
         }
         el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
       });
@@ -7693,6 +7761,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         h("span", { cls: "fl-ic" }, [flowIcon(n.icon), h("i", { cls: "fl-dot" })]),
         h("div", { cls: "fl-mt" }, [h("b", { text: n.name }), h("small", { text: n.value })])
       ]);
+      el.style.setProperty("--i", Object.keys(els).length);
       el.style.width = z[0] + "px"; el.style.height = z[1] + "px";
       el.style.setProperty("--r", z[2] + "px"); el.style.setProperty("--tint", FB_TINT[n.icon] || FB_TINT.x);
       els[k] = el; board.appendChild(el); place(k);
@@ -7703,9 +7772,71 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       pout.addEventListener("pointerdown", function (e) { if (e.button > 0) return; e.stopPropagation(); e.preventDefault(); cable(k, e); });
     });
     size(); drawFrames(); drawWires(); markPorts();
+    // Werkzeugleiste: Auswählen, Verschieben, Stecken, Zoom, Anpassen (Baukasten, 18.12.2026)
+    var tb = h("div", { cls: "fl-tools", role: "toolbar", "aria-label": "Werkzeuge" }), cap = h("div", { cls: "fl-cap" }), zl = h("span", { cls: "fl-zl", text: "100 %" }), tbtn = {};
+    function svgIcon(path) { var e = document.createElementNS(SVGNS, "svg"); e.setAttribute("viewBox", "0 0 24 24"); e.setAttribute("aria-hidden", "true"); e.innerHTML = path; return e; }
+    function setTool(t) {
+      tool = t; S.flowTool = t;
+      FB_TOOLS.forEach(function (x) { tbtn[x[0]].classList.toggle("on", x[0] === t); tbtn[x[0]].setAttribute("aria-pressed", String(x[0] === t)); });
+      vp.className = "fl-vp tool-" + t;
+      var def2 = FB_TOOLS.filter(function (x) { return x[0] === t; })[0]; cap.textContent = def2[1] + ": " + def2[2];
+    }
+    FB_TOOLS.forEach(function (x) {
+      var b = h("button", { type: "button", cls: "fl-tb", title: x[1] + ": " + x[2], "aria-label": x[1] }, [h("span", { text: x[1] })]);
+      b.insertBefore(svgIcon(x[3]), b.firstChild);
+      b.addEventListener("click", function () { setTool(x[0]); });
+      tbtn[x[0]] = b; tb.appendChild(b);
+    });
+    tb.appendChild(h("i", { cls: "fl-sep" }));
+    var bm = h("button", { type: "button", cls: "fl-tb ic", title: "Herauszoomen (Strg + Mausrad)", "aria-label": "Herauszoomen" }, [svgIcon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8 11h6"/>')]);
+    var bp = h("button", { type: "button", cls: "fl-tb ic", title: "Hineinzoomen (Strg + Mausrad)", "aria-label": "Hineinzoomen" }, [svgIcon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8 11h6M11 8v6"/>')]);
+    var bf = h("button", { type: "button", cls: "fl-tb", title: "Alles ins Bild holen", "aria-label": "Alles anzeigen" }, [svgIcon('<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/>'), h("span", { text: "Alles zeigen" })]);
+    bm.addEventListener("click", function () { zoomBy(1 / 1.25); }); bp.addEventListener("click", function () { zoomBy(1.25); }); bf.addEventListener("click", function () { fit(true); });
+    tb.appendChild(bm); tb.appendChild(zl); tb.appendChild(bp); tb.appendChild(bf);
+    vp.appendChild(tb); vp.appendChild(cap);
+    setTool(tool);
+    if (!view) fit(false); else applyView(false);
+    // Verschieben mit Maus und Finger, Zwei-Finger-Zoom, Strg + Mausrad (auch Trackpad-Pinch)
+    var ptrs = {}, pan = null, pinch = null;
+    vp.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || e.target.closest(".fl-port, .fl-plug, .fl-w, .fl-tools")) return;
+      if (e.target.closest(".fl-mod") && tool !== "hand") return;
+      ptrs[e.pointerId] = [e.clientX, e.clientY];
+      try { vp.setPointerCapture(e.pointerId); } catch (x) {}
+      var ids = Object.keys(ptrs);
+      if (ids.length === 2) {
+        var p1 = ptrs[ids[0]], p2 = ptrs[ids[1]];
+        pinch = { d: Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) || 1, k: view.k }; pan = null;
+      } else { pan = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty }; vp.classList.add("panning"); S.flowDrag = true; }
+    });
+    vp.addEventListener("pointermove", function (e) {
+      if (!ptrs[e.pointerId]) return;
+      ptrs[e.pointerId] = [e.clientX, e.clientY];
+      var ids = Object.keys(ptrs);
+      if (ids.length === 2 && pinch) {
+        var p1 = ptrs[ids[0]], p2 = ptrs[ids[1]], r = vp.getBoundingClientRect();
+        zoomAt((p1[0] + p2[0]) / 2 - r.left, (p1[1] + p2[1]) / 2 - r.top, pinch.k * (Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) / pinch.d), false);
+      } else if (pan) {
+        view = { k: view.k, tx: pan.tx + (e.clientX - pan.x), ty: pan.ty + (e.clientY - pan.y) }; applyView(false);
+      }
+    });
+    function endPtr(e) {
+      if (!ptrs[e.pointerId]) return;
+      delete ptrs[e.pointerId];
+      if (!Object.keys(ptrs).length) { pan = null; pinch = null; vp.classList.remove("panning"); S.flowDrag = false; viewSave(view); }
+      else if (Object.keys(ptrs).length === 1) { var q = ptrs[Object.keys(ptrs)[0]]; pinch = null; pan = { x: q[0], y: q[1], tx: view.tx, ty: view.ty }; }
+    }
+    vp.addEventListener("pointerup", endPtr); vp.addEventListener("pointercancel", endPtr);
+    vp.addEventListener("wheel", function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return;   // ohne Strg scrollt die Seite wie gewohnt
+      e.preventDefault();
+      var r = vp.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, view.k * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0025)), false);
+    }, { passive: false });
+    S.flowIntroDone = true;
     var sel = S.flowOpen && nodes[S.flowOpen];
     if (sel) wrap.appendChild(h("div", { cls: "fl-detail " + sel.n.status }, [
-      h("b", { text: sel.L.name + " · " + sel.n.name + " · " + FLOW_ST[sel.n.status] }), h("span", { text: sel.n.info }),
+      h("b", { text: sel.L.name + " · " + sel.n.name + " · " + FLOW_ST[sel.n.status] }), h("span", { text: sel.n.info + (sel.n.fluss ? " Gerade unterwegs: " + sel.n.fluss + " " + (sel.n.was || "") + "." : "") }),
       h("a", { cls: "btn sm", href: "#" + sel.n.link, text: "Öffnen" })]));
   }
   function renderFlow(d) {
@@ -7737,9 +7868,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     bar.appendChild(seg);
     if (mode === "board") {
-      bar.appendChild(h("span", { cls: "fl-hint", text: "Module ziehen zum Verschieben. Kabel aus der rechten Buchse ziehen und an einem Eingang einrasten lassen. Kabel antippen oder Stecker herausziehen zum Ausstecken. Ändert noch nichts an der App." }));
+      bar.appendChild(h("span", { cls: "fl-hint", text: "Werkzeuge im Board, Strg + Mausrad oder zwei Finger zum Zoomen. Leuchtpunkte auf den Kabeln sind echte Videos und Aufgaben. Stecken ändert noch nichts an der App." }));
       var rs = h("button", { type: "button", cls: "btn sm", text: "Zurücksetzen" });
-      rs.addEventListener("click", function () { try { localStorage.removeItem("flowBoard2"); } catch (e) {} S.flowRev = (S.flowRev || 0) + 1; renderFlow(S.d); toast("Board wieder wie am Anfang."); });
+      rs.addEventListener("click", function () { try { localStorage.removeItem("flowBoard2"); localStorage.removeItem("flowView"); } catch (e) {} S.flowRev = (S.flowRev || 0) + 1; renderFlow(S.d); toast("Board wieder wie am Anfang."); });
       bar.appendChild(rs);
       $("flowLanes").className = "fl-board-wrap";
       renderBoard(lanes);
@@ -9750,8 +9881,38 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .fl-seg button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 8px; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .fl-seg button.on { background: rgba(255, 255, 255, .14); color: inherit; }
 .fl-hint { flex: 1 1 260px; color: var(--muted); font-size: 12.5px; min-width: 0; }
-.fl-board-wrap { position: relative; max-width: 100%; overflow: auto; max-height: 760px; border-radius: 18px; -webkit-overflow-scrolling: touch; }
-.fl-board-wrap .fl-board { position: relative; min-width: 100%; border-radius: 18px; border: 1px solid var(--line); background-color: rgba(255, 255, 255, .015); background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1.2px); background-size: 20px 20px; }
+.fl-board-wrap { position: relative; max-width: 100%; }
+/* Fenster auf das Board (Baukasten, 18.12.2026): darin zoomt und verschiebt sich das Board */
+.fl-vp { position: relative; overflow: hidden; height: clamp(440px, 72vh, 760px); border-radius: 18px; border: 1px solid var(--line); touch-action: none; cursor: default;
+  background-color: rgba(255, 255, 255, .015); background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1.2px); background-size: 20px 20px; }
+.fl-vp.tool-hand { cursor: grab; } .fl-vp.tool-hand .fl-mod { cursor: grab; } .fl-vp.panning { cursor: grabbing; }
+.fl-vp.tool-stecken .fl-mod { cursor: pointer; }
+.fl-board-wrap .fl-board { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1.2px); background-size: 20px 20px; }
+.fl-board.smooth { transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+.fl-tools { position: absolute; left: 12px; top: 12px; z-index: 20; display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px); flex-wrap: wrap; padding: 5px; border-radius: 14px;
+  background: rgba(28, 28, 30, .78); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 28px rgba(0, 0, 0, .4); touch-action: manipulation; }
+.fl-tb { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12.5px; padding: 7px 10px; border-radius: 9px; cursor: pointer; min-height: 34px; transition: background .18s ease, color .18s ease, transform .12s ease; }
+.fl-tb svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fl-tb:hover { background: rgba(255, 255, 255, .08); color: inherit; } .fl-tb:active { transform: scale(.95); }
+.fl-tb.on { background: rgba(10, 132, 255, .22); color: #64b5ff; }
+.fl-tb:focus-visible { outline: 2px solid rgba(10, 132, 255, .8); outline-offset: 1px; }
+.fl-tb.ic { padding: 7px; }
+.fl-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.fl-zl { min-width: 42px; text-align: center; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fl-cap { position: absolute; left: 14px; bottom: 12px; right: 14px; z-index: 19; font-size: 12px; color: var(--muted); pointer-events: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.fl-vp.tool-stecken .fl-port { transform: scale(1.3); border-color: #0a84ff; box-shadow: 0 0 12px rgba(10, 132, 255, .55); animation: flGlow 1.6s ease-in-out infinite; }
+@keyframes flGlow { 50% { box-shadow: 0 0 20px rgba(10, 132, 255, .9); } }
+/* Leuchtpunkte auf den Kabeln */
+.fl-dot-fx { pointer-events: none; filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 3px rgba(255, 255, 255, .5)); }
+.fl-dot-fx.err { animation: flDotErr 1s ease-in-out infinite; }
+@keyframes flDotErr { 50% { opacity: .35; } }
+/* Erstes Laden: Module poppen nacheinander auf */
+.fl-board.intro .fl-mod .fl-ic { animation: flIn .5s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.fl-board.intro .fl-note, .fl-board.intro .fl-frames { animation: flFade .5s ease both; }
+.fl-board.intro .fl-wires { animation: flFade .7s .35s ease both; }
+@keyframes flIn { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes flFade { from { opacity: 0; } to { opacity: 1; } }
+.fl-detail { animation: flFade .25s ease both; }
 .fl-frames, .fl-wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .fl-frame { fill: rgba(255, 255, 255, .025); stroke: rgba(255, 255, 255, .09); stroke-width: 1; }
 .fl-frame.err { fill: rgba(255, 69, 58, .04); stroke: rgba(255, 69, 58, .25); }
@@ -9824,8 +9985,8 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .fl-note.ok .fl-dot { background: #30d158; } .fl-note.work .fl-dot { background: #0a84ff; } .fl-note.warn .fl-dot { background: #ff9f0a; } .fl-note.err .fl-dot { background: #ff453a; }
 .fl-note b { font-size: 13px; } .fl-note span { font-size: 11.5px; color: var(--muted); }
 .fl-board-wrap + .fl-detail, .fl-board-wrap .fl-detail { margin-top: 12px; }
-@media (max-width: 760px) { .fl-board-wrap { max-height: 560px; } .fl-hint { flex-basis: 100%; } }
-@media (prefers-reduced-motion: reduce) { .fl-w.ok .ln, .fl-plug.snap .fl-plug-in, .fl-mod.clicked .fl-ic, .fl-w.new .ln, .fl-w.new .jacket { animation: none; } .fl-plug-in, .fl-mod .fl-ic { transition: none; } }
+@media (max-width: 760px) { .fl-vp { height: clamp(380px, 68vh, 560px); } .fl-hint { flex-basis: 100%; } .fl-tb span { display: none; } .fl-tools { flex-wrap: nowrap; } .fl-cap { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fl-board.intro .fl-mod .fl-ic, .fl-board.intro .fl-note, .fl-board.intro .fl-frames, .fl-board.intro .fl-wires, .fl-detail, .fl-vp.tool-stecken .fl-port, .fl-dot-fx.err { animation: none; } .fl-board.smooth { transition: none; } .fl-w.ok .ln, .fl-plug.snap .fl-plug-in, .fl-mod.clicked .fl-ic, .fl-w.new .ln, .fl-w.new .jacket { animation: none; } .fl-plug-in, .fl-mod .fl-ic { transition: none; } }
 
 /* ===== Startseite neu (17.12.2026, Julius' Plan): Kennzahlen aller Kanäle, Baukasten mit Kabeln, Ampeln ===== */
 .zb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }

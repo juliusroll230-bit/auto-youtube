@@ -56,7 +56,7 @@ assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"])
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 4 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 5 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -84,3 +84,17 @@ store.record_history(10, 2, clip={"views": 5, "subscribers": 1}, chans={"wissen"
 pt = store.read("history.json", [])[-1]
 assert pt["ch"] == {"wissen": [7, 3]} and pt["clip_views"] == 5, pt
 print("ablauf_test ok")
+
+# 5. Baukasten (18.12.2026): Fluss je Station und die Bahn „Mehr in der Zentrale“
+fl = {n["id"]: n for n in a["lanes"][0]["nodes"]}
+assert fl["skript"]["fluss"] == 4 and fl["skript"]["was"] == "Skripte", fl["skript"]   # 6 Skripte ohne Video, gedeckelt auf 4
+assert fl["render"]["fluss"] == 2 and fl["upload"]["fluss"] == 2, (fl["render"], fl["upload"])
+assert all(0 <= n["fluss"] <= 4 for l in a["lanes"] for n in l["nodes"]), "Fluss immer 0 bis 4"
+mehr = next(l for l in a["lanes"] if l["id"] == "mehr")
+assert [n["id"] for n in mehr["nodes"]] == ["thumbs", "kommentare", "community", "geld"], mehr
+d2 = dict(d, thumbs={"status": {"ok": False, "reason": "verify"}, "missing": 3}, community={"posts": [{"done": None}, {"done": "x"}]},
+          money={"payouts": [{}, {}]}, comments={"access": "zugang", "today": 0})
+mehr2 = {n["id"]: n for n in next(l for l in ablauf.build(d2, now)["lanes"] if l["id"] == "mehr")["nodes"]}
+assert mehr2["thumbs"]["status"] == "err" and mehr2["community"]["value"] == "1 offen" and mehr2["geld"]["value"] == "2 Zahlungen", mehr2
+assert mehr2["kommentare"]["status"] == "warn", mehr2["kommentare"]
+print("ablauf baukasten ok")

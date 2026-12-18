@@ -10,9 +10,11 @@ import datetime as dt
 ORDER = {"err": 0, "warn": 1, "work": 2, "ok": 3, "off": 4}
 
 
-def _node(id, name, icon, status, value, info, link, agent=None):
+def _node(id, name, icon, status, value, info, link, agent=None, fluss=0, was=""):
+    """`fluss` = wie viele Dinge gerade zur nächsten Station unterwegs sind (0 bis 4, nur Anzeige auf dem Board),
+    `was` = was das ist („Videos“, „Skripte“ …). Daraus laufen die Leuchtpunkte auf den Kabeln (Baukasten, 18.12.2026)."""
     return {"id": id, "name": name, "icon": icon, "status": status, "value": value, "info": info,
-            "link": link, "agent": agent}
+            "link": link, "agent": agent, "fluss": max(0, min(4, int(fluss or 0))), "was": was}
 
 
 def _agent(d, aid):
@@ -69,7 +71,8 @@ def main_lane(d, now):
             "Nur noch wenige Skripte, morgen früh kommen neue.")
     if autor.get("error"):
         info = "Abholen klappt nicht: " + str(autor["error"])[:120]
-    nodes.append(_node("skript", "Skripte", "doc", st, f"{len(q)} warten", info, "hauptkanal/plan", "autor"))
+    nodes.append(_node("skript", "Skripte", "doc", st, f"{len(q)} warten", info, "hauptkanal/plan", "autor",
+                       fluss=len(q) - ready, was="Skripte"))
 
     # 2. Rendern (Vorrat)
     rs = _agent_status(studio)
@@ -79,7 +82,8 @@ def main_lane(d, now):
             "Noch nichts vorgerendert. Zum Sendeplatz wird direkt gerendert (dauert länger)." if q else "Nichts zu rendern.")
     if studio.get("error"):
         info = "Rendern hakt: " + str(studio["error"])[:120]
-    nodes.append(_node("render", "Rendern", "film", st, f"{ready} fertig", info, "hauptkanal/plan", "studio"))
+    nodes.append(_node("render", "Rendern", "film", st, f"{ready} fertig", info, "hauptkanal/plan", "studio",
+                       fluss=ready, was="fertige Videos"))
 
     # 3. Prüfung (letzte geprüfte Uploads)
     checked = [p for p in posted if (p.get("look") or {}).get("pruefung")][-5:]
@@ -97,7 +101,7 @@ def main_lane(d, now):
         info = f"Zuletzt Hinweis bei „{p.get('title', '')[:40]}“: " + "; ".join(p["look"]["pruefung"].get("issues") or [])[:100]
     else:
         st, val, info = "ok", f"{len(checked)} von {len(checked)} ok", "Bild, Ton und Lautstärke der letzten Videos stimmen."
-    nodes.append(_node("pruefung", "Prüfung", "check", st, val, info, "zuschauer/hook", "studio"))
+    nodes.append(_node("pruefung", "Prüfung", "check", st, val, info, "zuschauer/hook", "studio", fluss=len(checked), was="geprüfte Videos"))
 
     # 4. Upload
     today = now.date().isoformat()
@@ -113,7 +117,8 @@ def main_lane(d, now):
                 "work": (pub.get("task") or "Lädt gerade hoch") + "."}[ps]
     else:
         st, info = "ok", (f"Nächster Upload {nxt} Uhr." if nxt else "Heute ist alles hochgeladen.")
-    nodes.append(_node("upload", "Upload", "up", st, f"{done} von {len(slots)} heute", info, "hauptkanal/plan", "publisher"))
+    nodes.append(_node("upload", "Upload", "up", st, f"{done} von {len(slots)} heute", info, "hauptkanal/plan", "publisher",
+                       fluss=done, was="Uploads heute"))
 
     # 5. Kanal
     ch = d.get("channel") or {}
@@ -316,6 +321,39 @@ def ki_lane(d, now):
     return {"id": "ki", "name": "KI-Team", "sub": f"{len(k.get('targets') or [])} Kanäle angesteckt", "nodes": nodes}
 
 
+def mehr_lane(d, now):
+    """Weitere Teile der Zentrale als Module (Baukasten, 18.12.2026): Thumbnails, Kommentare, Community, Geld. Nur lesen, was das Dashboard hat."""
+    th, cm, co, mo = d.get("thumbs") or {}, d.get("comments") or {}, d.get("community") or {}, d.get("money") or {}
+    nodes = []
+    ts = th.get("status") or {}
+    miss = int(th.get("missing") or 0)
+    if ts and ts.get("ok") is False:
+        st, info = "err", "YouTube nimmt die Vorschaubilder gerade nicht an: " + str(ts.get("reason") or "")[:100]
+    elif miss:
+        st, info = "warn", f"{miss} Videos ohne eigenes Vorschaubild, die App holt das nach."
+    else:
+        st, info = "ok", "Jedes Video hat sein eigenes Vorschaubild."
+    nodes.append(_node("thumbs", "Thumbnails", "doc", st, f"{miss} fehlen" if miss else "alle da", info, "zuschauer/best", fluss=2 if st == "ok" else 0, was="Vorschaubilder"))
+    acc = cm.get("access")
+    if not cm:
+        st, val, info = "off", "–", "Noch keine Daten."
+    elif acc and acc != "ok":
+        st, val, info = "warn", "wartet", "Die Kommentar-Antworten brauchen noch einen Zugang (Zuschauer-Daten neu verbinden)."
+    else:
+        n = int(cm.get("today") or 0)
+        st, val, info = "ok", f"{n} heute", "Die App antwortet selbst auf Kommentare."
+    nodes.append(_node("kommentare", "Kommentare", "inbox", st, val, info, "zuschauer/best", fluss=1 if st == "ok" else 0, was="Antworten"))
+    posts = co.get("posts") or []
+    open_n = sum(1 for p in posts if not p.get("done"))
+    nodes.append(_node("community", "Community", "game", "off" if not co else "warn" if open_n else "ok", f"{open_n} offen" if co else "–",
+                       f"{open_n} Beiträge warten darauf, dass du sie postest." if open_n else "Alles gepostet." if co else "Noch keine Daten.",
+                       "hauptkanal/community", fluss=min(open_n, 4), was="Beiträge"))
+    pay = mo.get("payouts") or []
+    nodes.append(_node("geld", "Geld", "up", "ok" if pay else "off", f"{len(pay)} Zahlungen" if pay else "–",
+                       "Eingetragene Auszahlungen und Schätzungen." if pay else "Noch nichts eingetragen.", "geld", fluss=min(len(pay), 3), was="Zahlungen"))
+    return {"id": "mehr", "name": "Mehr in der Zentrale", "sub": "Vorschaubilder, Kommentare, Community, Geld", "nodes": nodes}
+
+
 def video_track(d, now, n_next=5, n_done=3):
     """Jedes Video auf seinem Weg: die nächsten Skripte und die letzten Uploads mit Schritt-Punkten."""
     rows = []
@@ -337,7 +375,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, mehr_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen

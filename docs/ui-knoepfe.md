@@ -21,6 +21,7 @@ Die Zahlen gelten für den PC (1366 px). Auf dem Handy (390 px) sind sie gleich.
 | Zentrale > Heute (neu 17.12.) | 1 | 6 (Zeitraum 7/30/Gesamt, Kanal-Filter, Nur Fehler, Anzeigen in der Fehlerleiste) + Module zum Antippen |
 | Zentrale > Mehr (alter Inhalt von Heute, 17.12.) | 1 | 1 |
 | Zentrale > Ablauf (neu 12.12.) | – | 23 Stationen (A, zum Antippen) + Links bei „Hier hakt es“ |
+| Zentrale > Ablauf > Board (neu 18.12.) | – | Werkzeugleiste im Board (A): Auswählen, Verschieben, Stecken, Zoom −/+, Alles zeigen (7 Knöpfe, auf dem Handy nur Symbole) |
 | Zentrale > Agenten | 15 | 16 |
 | Zentrale > Geld | 2 | 2 |
 | Hauptkanal > Sendeplan | 10 | 5 |
