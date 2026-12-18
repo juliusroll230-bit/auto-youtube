@@ -91,6 +91,25 @@ EXPIRE_DAYS = 3
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 
+MAX_WAIT = 60          # Sekunden: so lange wartet die Zentrale bei „zu viele Anfragen“ höchstens, sonst springt der nächste Schlüssel ein
+_sleep = time.sleep    # Tests ersetzen das
+
+
+def _wait_hint(e, detail):
+    """Sekunden bis zum nächsten Versuch laut Anbieter (Kopfzeile Retry-After oder „try again in 7m12.5s“), sonst None."""
+    try:
+        ra = e.headers.get("retry-after") if e.headers else None
+        if ra:
+            return float(ra)
+    except (AttributeError, TypeError, ValueError):
+        pass
+    m = re.search(r"try again in\s+(?:(\d+)m)?(\d+(?:\.\d+)?)(ms|s)", detail or "")
+    if not m:
+        return None
+    sec = float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    return sec + 60 * int(m.group(1) or 0)
+
+
 def _http(req, timeout):
     """Eigene Funktion, damit Tests ohne Netz laufen."""
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -214,6 +233,10 @@ def _call(k, model, prompt, system, max_tokens, timeout):
                 body["reasoning_effort"] = "low"
         else:
             body["max_tokens"] = max_tokens
+            if "gpt-oss" in model:   # Denk-Modell: das Nachdenken frisst sonst alle Zeichen und die Antwort bleibt leer
+                body["max_tokens"] = max_tokens * 2
+                if "groq.com" in (k.get("base_url") or ""):
+                    body["reasoning_effort"] = "low"
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
             "Authorization": "Bearer " + key, "content-type": "application/json", "User-Agent": UA})
         out = _http(req, timeout)
@@ -254,21 +277,33 @@ def complete(k, prompt, system=SYSTEM, max_tokens=700, timeout=90):
                 raise KiError(_clean(str(e), [key]), e.code) from None
             except urllib.error.HTTPError as e:
                 try:
-                    detail = e.read().decode("utf-8", "replace")[:200]
+                    full = e.read().decode("utf-8", "replace")[:1500]
                 except Exception:  # noqa: BLE001
-                    detail = ""
+                    full = ""
+                detail = full[:200]
                 hint = {400: "Anfrage abgelehnt.", 401: "Schlüssel wird nicht angenommen.", 403: "Schlüssel hat keine Rechte.",
                         404: f"Modell {model} nicht gefunden.", 429: "Zu viele Anfragen oder Guthaben leer.",
                         529: "Der Anbieter ist gerade überlastet."}.get(e.code, "Der Anbieter hat gerade ein Problem." if e.code >= 500 else "")
                 err = KiError(_clean(f"Fehler {e.code}. {hint} {detail}", [key]).strip(), e.code)
                 if e.code == 404:
                     break                       # Modell gibt es nicht mehr: gleich das nächste
-                if e.code not in TRANSIENT:
+                if e.code == 429:
+                    wait = _wait_hint(e, full)
+                    if wait is not None and wait > MAX_WAIT:
+                        raise err from None     # Tagesgrenze oder lange Sperre: nicht warten, der nächste Schlüssel übernimmt
+                    if wait is not None:        # Minutengrenze: genau so lange warten, wie der Anbieter sagt
+                        if again:
+                            _sleep(wait + 1)
+                            continue
+                        break
+                elif e.code not in TRANSIENT:
                     raise err from None         # Schlüssel oder Anfrage falsch: Wiederholen hilft nicht
             except Exception as e:  # noqa: BLE001   Zeitüberschreitung, Netz weg
                 err = KiError(_clean(f"{type(e).__name__}: {e}", [key])[:200])
+                if isinstance(e, TimeoutError) or "timed out" in str(e).lower():
+                    raise err from None         # zu langsam: nicht dreimal 90 Sekunden warten, der nächste Schlüssel übernimmt
             if again:
-                time.sleep(RETRY_PAUSES[attempt])
+                _sleep(RETRY_PAUSES[attempt])
     raise err or KiError("Kein Modell gefunden.", 404)
 
 
@@ -523,8 +558,11 @@ def run(store, digest_text=None, only=None, slot="morgen"):
                     prompt += ("\n\nDiese Fragen an Julius sind noch offen, wiederhole sie nicht (auch nicht anders formuliert): "
                                + "; ".join(waiting[:8]) + ". Gibt es nichts wirklich Neues, antworte mit {\"schritte\": []}.")
             res = None
-            for j in range(len(keys)):   # erster Schlüssel reihum, bei Fehler die nächsten
-                k = keys[(i + j) % len(keys)]
+            good = [x for x in keys if (x.get("test") or {}).get("ok", True)]
+            bad = [x for x in keys if x not in good]
+            r = i % len(good) if good else 0
+            order = good[r:] + good[:r] + bad   # funktionierende Schlüssel zuerst und reihum, kaputte nur als letzte Hoffnung
+            for k in order:
                 label = k.get("label") or PROVIDERS[k["provider"]]["name"]
                 calls += 1
                 try:
@@ -541,6 +579,7 @@ def run(store, digest_text=None, only=None, slot="morgen"):
                     res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": False, "text": str(e), "key": label}
                     _update(store, k["id"], lambda x, m=str(e), c=e.code: x.update(
                         test={"ok": False, "msg": m, "code": c, "at": now.isoformat(timespec="seconds")}))
+                    k["test"] = {"ok": False, "code": e.code}
                 if used + calls >= limit:
                     break
             if res and not res["ok"] and len(keys) == 1:
