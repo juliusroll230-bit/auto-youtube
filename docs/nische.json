@@ -264,7 +264,7 @@
   {
    "slug": "erklaert-warum-einschlafzucken",
    "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
-   "views": 1024,
+   "views": 1025,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
   },
@@ -278,7 +278,7 @@
   {
    "slug": "erklaert-warum-augenringe",
    "title": "Warum bekommst du Augenringe? 😴",
-   "views": 1010,
+   "views": 1013,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0374-erklaert-warum-augenringe.json"
   },
@@ -297,6 +297,6 @@
    "skript": "seed/0295-erklaert-warum-muskelkater.json"
   }
  ],
- "updated_at": "2026-12-17T19:46:17+00:00",
+ "updated_at": "2026-12-18T00:41:15+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
