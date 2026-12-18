@@ -18,6 +18,7 @@ Video-Webhook (für Kampagnen): POST /webhook/video mit dem Schlüssel aus dem B
 import base64
 import datetime as dt
 import glob
+import http.client
 import json
 import os
 import random
@@ -2327,12 +2328,13 @@ def sync_scripts():
         # GitHub antwortet manchmal kurz mit 5xx: mehrmals mit Pause versuchen
         for wait in (3, 8, 20, None):
             try:
+                # Lesen gehört in den Versuch: bricht die Verbindung mitten im Text ab (IncompleteRead), wird es wiederholt
                 with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
-                    return json.load(r)
+                    return json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
                 if e.code < 500 or wait is None:
                     raise
-            except (urllib.error.URLError, TimeoutError, ConnectionError):
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, OSError):
                 if wait is None:
                     raise
             time.sleep(wait)

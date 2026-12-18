@@ -97,4 +97,5 @@ d2 = dict(d, thumbs={"status": {"ok": False, "reason": "verify"}, "missing": 3},
 mehr2 = {n["id"]: n for n in next(l for l in ablauf.build(d2, now)["lanes"] if l["id"] == "mehr")["nodes"]}
 assert mehr2["thumbs"]["status"] == "err" and mehr2["community"]["value"] == "1 offen" and mehr2["geld"]["value"] == "2 Zahlungen", mehr2
 assert mehr2["kommentare"]["status"] == "warn", mehr2["kommentare"]
+assert "Keine Wissen-Skripte" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ablauf.py"), encoding="utf-8").read()
 print("ablauf baukasten ok")
