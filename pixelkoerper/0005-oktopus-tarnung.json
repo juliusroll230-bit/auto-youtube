@@ -1,0 +1,30 @@
+{
+  "id": "0005-oktopus-tarnung",
+  "bühne": "tier",
+  "titel": {"de": "Wie wechselt ein Oktopus blitzschnell die Farbe?", "en": "How does an octopus change color so fast?"},
+  "haken": {"de": ["UNSICHTBAR IN", "MILLISEKUNDEN!"], "en": ["INVISIBLE IN", "MILLISECONDS!"]},
+  "intro": "oktopus",
+  "phasen": [
+    {"ereignis": "auge_scan", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["NERVEN SENDEN SIGNALE", "DIREKT IN DIE HAUT"], "en": ["NERVES SEND SIGNALS", "STRAIGHT TO THE SKIN"]},
+     "label": {"de": "NERVENSIGNAL", "en": "NERVE SIGNAL"}},
+    {"ereignis": "radialmuskel", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["BIS 25 RADIALMUSKELN", "ZIEHEN AN JEDEM SACK"], "en": ["UP TO 25 RADIAL MUSCLES", "PULL EACH PIGMENT SAC"]},
+     "label": {"de": "RADIALMUSKELN", "en": "RADIAL MUSCLES"}},
+    {"ereignis": "chromatophoren", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["CHROMATOPHOREN DEHNEN", "SICH ZU FARB-SCHEIBEN"], "en": ["CHROMATOPHORES EXPAND", "INTO WIDE COLOR DISCS"]},
+     "label": {"de": "CHROMATOPHOREN", "en": "CHROMATOPHORES"}},
+    {"ereignis": "iridophoren", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["IRIDOPHOREN SPIEGELN", "DAS LICHT VON UNTEN"], "en": ["IRIDOPHORES REFLECT", "LIGHT FROM BELOW"]},
+     "label": {"de": "IRIDOPHOREN", "en": "IRIDOPHORES"}},
+    {"ereignis": "papillen", "schritte": 6, "zeit": "sekunden",
+     "text": {"de": ["PAPILLEN FORMEN HOECKER", "WIE STEIN UND KORALLE"], "en": ["PAPILLAE RAISE BUMPS", "LIKE ROCK AND CORAL"]},
+     "label": {"de": "PAPILLEN", "en": "PAPILLAE"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["FARBE UND FORM PASSEN", "SICH SOFORT AN!"], "en": ["COLOR AND TEXTURE", "MATCH IN AN INSTANT!"]}},
+  "frage": {"de": "Würdest du den Oktopus am Felsen sofort erkennen?", "en": "Would you spot the octopus on the rock right away?"},
+  "beschreibung": {"de": "So tarnt sich ein Oktopus in Millisekunden: Nervenimpulse, Radialmuskeln, Chromatophoren, Iridophoren und Haut-Papillen. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "How an octopus camouflages in milliseconds: nerve signals, radial muscles, chromatophores, iridophores and skin papillae. Pixel animation, simplified."},
+  "tags": {"de": ["Tiere", "Oktopus", "Tarnung", "Pixel Art", "Wissen"], "en": ["animals", "octopus", "camouflage", "pixel art", "science"]},
+  "quellen": ["Current Biology (Hanlon 2007)", "Nature Education Scitable (Cephalopod Camouflage)"]
+}

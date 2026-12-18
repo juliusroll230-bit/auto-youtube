@@ -1,0 +1,30 @@
+{
+  "id": "0007-igel-winterschlaf",
+  "bühne": "tier",
+  "titel": {"de": "Was passiert im Igel beim Winterschlaf?", "en": "What happens inside a hibernating hedgehog?"},
+  "haken": {"de": ["SO UEBERLEBT ER", "DEN WINTER!"], "en": ["HOW IT SURVIVES", "ALL WINTER!"]},
+  "intro": "igel",
+  "phasen": [
+    {"ereignis": "kaelte_signal", "schritte": 6, "langsam": true, "zeit": "stunden",
+     "text": {"de": ["BEI KAELTE FAEHRT DER", "STOFFWECHSEL RUNTER"], "en": ["IN THE COLD, METABOLISM", "DROPS BY OVER 95%"]},
+     "label": {"de": "STOFFWECHSEL", "en": "METABOLISM"}},
+    {"ereignis": "temperatur_tief", "schritte": 6, "langsam": true, "zeit": "tage",
+     "text": {"de": ["VON 35 C SINKT ER AUF", "CA. 5 BIS 10 C AB"], "en": ["BODY TEMP DROPS FROM", "35 C DOWN TO 5-10 C"]},
+     "label": {"de": "TEMPERATUR", "en": "TEMPERATURE"}},
+    {"ereignis": "herz_langsam", "schritte": 6, "langsam": true, "zeit": "wochen",
+     "text": {"de": ["HERZSCHLAG FAELLT VON", "190 AUF CA. 15-20/MIN"], "en": ["HEART RATE FALLS FROM", "190 TO ABOUT 15-20/MIN"]},
+     "label": {"de": "HERZSCHLAG", "en": "HEART RATE"}},
+    {"ereignis": "fett_reserve", "schritte": 6, "langsam": true, "zeit": "monate",
+     "text": {"de": ["FETTRESERVEN REICHEN", "IM SPARMODUS MONATE"], "en": ["FAT RESERVES LAST", "FOR MONTHS ON LOW POWER"]},
+     "label": {"de": "FETT-SPEICHER", "en": "FAT RESERVES"}},
+    {"ereignis": "aufwachen", "schritte": 6, "zeit": "monate",
+     "text": {"de": ["IM FRUEHLING HEIZT", "BRAUNES FETT IHN AUF"], "en": ["IN SPRING, BROWN FAT", "WARMS THE BODY BACK UP"]},
+     "label": {"de": "AUFWACHEN", "en": "WARMING UP"}}
+  ],
+  "ende": {"zeit": "monate", "text": {"de": ["UEBER 95% ENERGIE", "IM WINTER GESPART!"], "en": ["OVER 95% ENERGY", "SAVED ALL WINTER!"]}},
+  "frage": {"de": "Hast du im Herbst schon mal einen Igel im Garten gesehen?", "en": "Have you ever spotted a hedgehog in autumn?"},
+  "beschreibung": {"de": "Was im Körper eines Igels im Winterschlaf passiert: Stoffwechsel, Körpertemperatur, langsamer Herzschlag, Fettreserven und Aufwachen. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "What happens inside a hedgehog during hibernation: metabolism drop, low body temperature, slow heart rate, fat reserves and warming up. Pixel animation, simplified."},
+  "tags": {"de": ["Tiere", "Igel", "Winterschlaf", "Pixel Art", "Wissen"], "en": ["animals", "hedgehog", "hibernation", "pixel art", "science"]},
+  "quellen": ["Journal of Thermal Biology (Fowler und Racey)", "Journal of Comparative Physiology B (Hedgehog Hibernation)"]
+}

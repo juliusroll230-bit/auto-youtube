@@ -1,0 +1,30 @@
+{
+  "id": "0006-kolibri-fluegel",
+  "bühne": "tier",
+  "titel": {"de": "Wie schwebt ein Kolibri auf der Stelle?", "en": "How does a hummingbird hover in midair?"},
+  "haken": {"de": ["WARUM KANN ER", "STEHENBLEIBEN?"], "en": ["HOW DOES IT", "HOVER STILL?"]},
+  "intro": "kolibri",
+  "phasen": [
+    {"ereignis": "brustmuskel", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["RIESIGE BRUSTMUSKELN", "TREIBEN DIE FLUEGEL AN"], "en": ["HUGE CHEST MUSCLES", "POWER EVERY WINGBEAT"]},
+     "label": {"de": "BRUSTMUSKELN", "en": "CHEST MUSCLES"}},
+    {"ereignis": "abschlag", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["DER ABSCHLAG ERZEUGT", "RUND 70% AUFTRIEB"], "en": ["THE DOWNSTROKE CREATES", "ABOUT 70% OF THE LIFT"]},
+     "label": {"de": "ABSCHLAG", "en": "DOWNSTROKE"}},
+    {"ereignis": "fluegel_dreh", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["DIE SCHULTER DREHT DEN", "FLUEGEL FAST UM 180"], "en": ["THE SHOULDER ROTATES", "THE WING NEARLY 180"]},
+     "label": {"de": "DREHUNG", "en": "ROTATION"}},
+    {"ereignis": "aufschlag", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["AUCH DER AUFSCHLAG", "GIBT CA. 30% AUFTRIEB"], "en": ["EVEN THE UPSTROKE", "ADDS ABOUT 30% LIFT"]},
+     "label": {"de": "AUFSCHLAG", "en": "UPSTROKE"}},
+    {"ereignis": "schwebeflug", "schritte": 6, "zeit": "sekunden",
+     "text": {"de": ["50 BIS 80 SCHLAEGE/S", "IN EINER LIEGENDEN 8"], "en": ["50 TO 80 BEATS/SEC", "IN A FIGURE-8 PATH"]},
+     "label": {"de": "LIEGENDE 8", "en": "FIGURE EIGHT"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["AUFTRIEB IN BEIDEN", "RICHTUNGEN HAELT IHN!"], "en": ["LIFT ON BOTH STROKES", "KEEPS IT FLOATING!"]}},
+  "frage": {"de": "Hast du schon einmal einen Kolibri in echt schweben sehen?", "en": "Have you ever seen a hummingbird hover in real life?"},
+  "beschreibung": {"de": "Warum ein Kolibri wie ein Hubschrauber schweben kann: Brustmuskeln, Abschlag, Flügel-Drehung, Aufschlag und liegende Acht. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "How a hummingbird hovers in place: chest muscles, downstroke lift, wing rotation, upstroke lift and figure-8 wingbeat. Pixel animation, simplified."},
+  "tags": {"de": ["Tiere", "Kolibri", "Fliegen", "Pixel Art", "Wissen"], "en": ["animals", "hummingbird", "flight", "pixel art", "science"]},
+  "quellen": ["Nature (Warrick et al. 2005)", "Encyclopaedia Britannica (Hummingbird Hovering)"]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "0009-giraffen-blutdruck",
+  "bühne": "tier",
+  "titel": {"de": "Warum kippt eine Giraffe beim Trinken nicht um?", "en": "Why doesn't a giraffe faint while drinking?"},
+  "haken": {"de": ["WARUM KIPPT SIE", "NICHT UM?"], "en": ["WHY DOESN'T IT", "FAINT DRINKING?"]},
+  "intro": "giraffe",
+  "phasen": [
+    {"ereignis": "starkes_herz", "schritte": 6, "langsam": true, "zeit": "sekunden",
+     "text": {"de": ["AUFRECHT PUMPT DAS HERZ", "MIT UEBER 200 MMHG HOCH"], "en": ["UPRIGHT, THE HEART PUMPS", "AT OVER 200 MMHG UPWARD"]},
+     "label": {"de": "STARKES HERZ", "en": "STRONG HEART"}},
+    {"ereignis": "kopf_senken", "schritte": 6, "langsam": true, "zeit": "sekunden",
+     "text": {"de": ["BEIM TRINKEN SINKT DER", "KOPF 3 BIS 5 METER TIEF"], "en": ["TO DRINK, THE HEAD", "DROPS 3 TO 5 METERS LOW"]},
+     "label": {"de": "KOPF TIEF", "en": "HEAD LOWERED"}},
+    {"ereignis": "venen_speicher", "schritte": 6, "langsam": true, "zeit": "sekunden",
+     "text": {"de": ["HALSVENEN DEHNEN SICH", "UND SPEICHERN UEBER 1 L"], "en": ["NECK VEINS EXPAND AND", "POOL OVER 1 L OF BLOOD"]},
+     "label": {"de": "VENEN-SPEICHER", "en": "VEIN POOLING"}},
+    {"ereignis": "druck_sinkt", "schritte": 6, "langsam": true, "zeit": "sekunden",
+     "text": {"de": ["DADURCH SINKT DER DRUCK", "AM HERZEN DEUTLICH AB"], "en": ["THAT DROPS THE BLOOD", "PRESSURE AT THE HEART"]},
+     "label": {"de": "DRUCK SINKT", "en": "PRESSURE DROPS"}},
+    {"ereignis": "hirn_schutz", "schritte": 6, "zeit": "sekunden",
+     "text": {"de": ["HIRNARTERIEN REGELN NACH", "CA. 100 MMHG IM KOPF"], "en": ["BRAIN ARTERIES ADJUST", "NEAR 100 MMHG IN HEAD"]},
+     "label": {"de": "HIRN-SCHUTZ", "en": "BRAIN CONTROL"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["HERZ, VENEN UND GEFAESSE", "SCHUETZEN DAS GEHIRN!"], "en": ["HEART, VEINS AND VESSELS", "PROTECT THE BRAIN!"]}},
+  "frage": {"de": "Wusstest du, dass Giraffen etwa doppelt so hohen Blutdruck haben wie wir?", "en": "Did you know giraffes have about twice our blood pressure?"},
+  "beschreibung": {"de": "Wie eine Giraffe beim Trinken ihr Gehirn schützt: starkes Herz mit über 200 mmHg, Venenspeicher im Hals, sinkender Herzdruck und feine Hirnarterien. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "How a giraffe protects its brain while drinking: strong heart over 200 mmHg, jugular vein pooling, lower heart pressure and brain artery control. Pixel animation, simplified."},
+  "tags": {"de": ["Tiere", "Giraffe", "Blutdruck", "Pixel Art", "Wissen"], "en": ["animals", "giraffe", "blood pressure", "pixel art", "science"]},
+  "quellen": ["Annual Review of Physiology (Aalkjaer und Wang 2021)", "Acta Physiologica (Aalkjaer et al. 2025)"]
+}
