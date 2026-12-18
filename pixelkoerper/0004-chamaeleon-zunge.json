@@ -1,0 +1,30 @@
+{
+  "id": "0004-chamaeleon-zunge",
+  "bühne": "tier",
+  "titel": {"de": "Wie schiesst ein Chamäleon seine Zunge ab?", "en": "How does a chameleon launch its tongue?"},
+  "haken": {"de": ["SO SCHIESST DIE", "ZUNGE LOS!"], "en": ["HOW THIS TONGUE", "LAUNCHES SO FAST!"]},
+  "intro": "chamaeleon",
+  "phasen": [
+    {"ereignis": "zunge_laden", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["DER RINGMUSKEL SPANNT", "UM DAS ZUNGENBEIN"], "en": ["THE RING MUSCLE TENSES", "AROUND THE TONGUE BONE"]},
+     "label": {"de": "RINGMUSKEL", "en": "RING MUSCLE"}},
+    {"ereignis": "kollagen_feder", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["KOLLAGEN-FASERN LADEN", "SICH WIE EINE FEDER"], "en": ["COLLAGEN SHEATHS STORE", "ELASTIC SPRING ENERGY"]},
+     "label": {"de": "KOLLAGEN-FEDER", "en": "COLLAGEN SPRING"}},
+    {"ereignis": "zunge_schuss", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["BIS 500 M/S2: DIE FEDER", "SCHIESST SIE VORWAERTS"], "en": ["UP TO 500 M/S2: THE", "SPRING FIRES IT FORWARD"]},
+     "label": {"de": "ABSCHUSS", "en": "LAUNCH"}},
+    {"ereignis": "klebeschleim", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["ZAEHER SCHLEIM KLEBT", "DIE BEUTE SOFORT FEST"], "en": ["STICKY MUCUS GRABS", "THE PREY ON CONTACT"]},
+     "label": {"de": "KLEBESCHLEIM", "en": "STICKY MUCUS"}},
+    {"ereignis": "zunge_zurueck", "schritte": 6, "zeit": "sekunden",
+     "text": {"de": ["DER RUECKZIEHMUSKEL", "HOLT DIE BEUTE REIN"], "en": ["THE RETRACTOR MUSCLE", "PULLS THE PREY BACK IN"]},
+     "label": {"de": "RUECKZUG", "en": "RETRACTION"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["BIS 1.5 KOERPERLAENGEN", "IN EINEM AUGENBLICK!"], "en": ["UP TO 1.5 BODY LENGTHS", "IN THE BLINK OF AN EYE!"]}},
+  "frage": {"de": "Welches Tier hat deiner Meinung nach den schnellsten Trick der Natur?", "en": "Which animal has the fastest trick in nature in your opinion?"},
+  "beschreibung": {"de": "Ein Chamäleon schiesst seine Zunge mit bis zu 500 m/s2 ab: Ringmuskel, elastische Kollagen-Feder, zäher Schleim und Rückzug. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "A chameleon launches its tongue at up to 500 m/s2: ring muscle, elastic collagen spring, viscous mucus and retraction. Pixel animation, simplified."},
+  "tags": {"de": ["Tiere", "Chamäleon", "Biologie", "Pixel Art", "Wissen"], "en": ["animals", "chameleon", "biology", "pixel art", "science"]},
+  "quellen": ["Proceedings of the Royal Society B (de Groot und van Leeuwen 2004)", "Nature Physics (Brau et al. 2016)"]
+}

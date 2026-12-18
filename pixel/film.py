@@ -19,12 +19,17 @@ from PIL import Image, ImageDraw
 if __package__ in (None, ''):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pixel import basis as B  # noqa: E402
-from pixel import haut, leute  # noqa: E402
+from pixel import haut, leute, tier  # noqa: E402
 from pixel.basis import W, H, S, FPS, BEAT, U, SR  # noqa: E402
 
 INTRO = 16          # Schritte bis zum Sprung in die Haut
 ENDE = 8            # Schritte geheilt
 ARTEN = tuple(leute.SZENEN)
+BUEHNEN = ('haut', 'tier')
+
+
+def _buehne_mod(buehne):
+    return (tier, tier) if buehne == 'tier' else (leute, haut)
 ZEITEN = {
     'zeitlupe': ('ZEITLUPE', 'SLOW MOTION', 1), 'sekunden': ('SEKUNDEN', 'SECONDS', 2),
     'minuten': ('MINUTEN', 'MINUTES', 2), 'stunden': ('STUNDEN', 'HOURS', 2), 'tage': ('TAGE', 'DAYS', 2),
@@ -66,8 +71,14 @@ def pruefen(sk):
             f.append(f'Feld "{k}" fehlt')
     if f:
         return f
-    if sk['intro'] not in ARTEN:
-        f.append(f'intro muss eins von {ARTEN} sein')
+    buehne = sk.get('bühne', 'haut')
+    if buehne not in BUEHNEN:
+        f.append(f'bühne muss eins von {BUEHNEN} sein')
+        return f
+    szenen_mod, schnitt_mod = _buehne_mod(buehne)
+    arten = tuple(szenen_mod.SZENEN)
+    if sk['intro'] not in arten:
+        f.append(f'intro muss eins von {arten} sein')
     for lang in ('de', 'en'):
         for k in ('titel', 'frage', 'beschreibung'):
             if not str(sk[k].get(lang, '')).strip():
@@ -85,12 +96,15 @@ def pruefen(sk):
     if not 3 <= len(sk['phasen']) <= 12:
         f.append('3 bis 12 Phasen')
     da = set()
+    ereignisse = schnitt_mod.EREIGNISSE
     for i, p in enumerate(sk['phasen']):
         e = p.get('ereignis')
-        if e not in haut.EREIGNISSE:
-            f.append(f'Phase {i + 1}: Ereignis "{e}" gibt es nicht ({", ".join(haut.EREIGNISSE)})')
+        if e not in ereignisse:
+            f.append(f'Phase {i + 1}: Ereignis "{e}" gibt es nicht ({", ".join(ereignisse)})')
             continue
-        for need in haut.EREIGNISSE[e]['braucht']:
+        if buehne == 'tier' and ereignisse[e].get('tier') != sk['intro']:
+            f.append(f'Phase {i + 1}: Ereignis "{e}" passt nicht zu Tier "{sk["intro"]}"')
+        for need in ereignisse[e]['braucht']:
             if need not in da:
                 f.append(f'Phase {i + 1}: "{e}" braucht vorher "{need}"')
         da.add(e)
@@ -116,6 +130,8 @@ def pruefen(sk):
 class Film:
     def __init__(self, sk):
         self.sk = sk
+        self.buehne = sk.get('bühne', 'haut')
+        self._sz, self._sc = _buehne_mod(self.buehne)
         self.art = sk['intro']
         # Abschnitte: (Geschichte von, Video von, Faktor Video/Geschichte, Länge Geschichte)
         seg = [(0.0, 0.0, 1, INTRO)]
@@ -214,9 +230,9 @@ class Film:
         view = None
         hits = []
         if s < 10.2:
-            im = leute.SZENEN[self.art](self.sprite_s(t), lang)
+            im = self._sz.SZENEN[self.art](self.sprite_s(t), lang)
         elif s < INTRO:
-            im, (cx, cy) = leute.NAH[self.art](s, lang)
+            im, (cx, cy) = self._sz.NAH[self.art](s, lang)
             hits = self.funken_orte(v, s, cx, cy)
             z = 1 + 0.06 * min(1.0, max(0.0, (s - 12) / 3.6))   # nach dem Kontakt langsam näher, steht nie
             if s >= 15.6:   # in die Haut hineinfahren
@@ -225,15 +241,18 @@ class Film:
                 im, _ = self.crop(im, cx, cy, z)
         elif s < self.s_end:
             p = self.phase_at(s)
-            im = haut.section(s, t, self.st, lang)
+            if self.buehne == 'tier':
+                im = self._sc.section(s, t, self.st, lang, art=self.art)
+            else:
+                im = self._sc.section(s, t, self.st, lang)
             z = self.zoom_at(v, p)
-            zc = haut.EREIGNISSE[p['ereignis']]['zc']
+            zc = self._sc.EREIGNISSE[p['ereignis']]['zc']
             if z > 1.01:
                 im, view = self.crop(im, zc[0], zc[1], z)
             hits = self.funken_orte(v, s, view=view, zc=zc)
         else:
             o = max(0.0, self.sprite_s(t) - self.s_end)
-            im, (hx, hy) = leute.HEIL[self.art](o, lang)
+            im, (hx, hy) = self._sz.HEIL[self.art](o, lang)
             k = min(1.0, (s - self.s_end) / ENDE)    # Schluss steht nie still: langsamer Zug ins Bild (Paket-Regel „kein Halt über 0,5 s“)
             im, _ = self.crop(im, (W / 2 + hx) / 2, (H / 2 + hy) / 2, 1 + 0.12 * k * k * (3 - 2 * k))
         for x, y, age in hits:
@@ -260,7 +279,7 @@ class Film:
             B.text_c(d, l2, 48 - up, 2, GELB)
             lab = p.get('label', {}).get(lang)
             if lab:
-                tx, ty, lx, ly = haut.EREIGNISSE[p['ereignis']]['label']
+                tx, ty, lx, ly = self._sc.EREIGNISSE[p['ereignis']]['label']
                 if view:
                     x0, y0, cw, ch = view
                     tx, ty = (tx - x0) * W / cw, (ty - y0) * H / ch
@@ -362,7 +381,9 @@ class Film:
         s = np.zeros(int((self.dur + 1) * SR))
         T = self.T
         art = self.art
-        if art == 'sturz':
+        if self.buehne == 'tier':
+            tier.intro_sfx(s, T, art)
+        elif art == 'sturz':
             for k in range(8):
                 B.thud(s, T(k), 0.35)
             B.pop(s, T(8), 500, 0.35)
@@ -390,7 +411,7 @@ class Film:
             B.pop(s, T(k), 1400, 0.12)
         B.whoosh(s, T(15.6), 0.45)
         for p in self.phasen:
-            haut.EREIGNISSE[p['ereignis']]['sfx'](s, T, p['s0'], p['n'])
+            self._sc.EREIGNISSE[p['ereignis']]['sfx'](s, T, p['s0'], p['n'])
             B.pop(s, p['v0'] * U, 1800, 0.07)    # Tick bei neuem Text
         for pv in self.punch:
             B.whoosh(s, pv * U, 0.3)

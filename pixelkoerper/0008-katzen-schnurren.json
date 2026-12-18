@@ -1,0 +1,30 @@
+{
+  "id": "0008-katzen-schnurren",
+  "bühne": "tier",
+  "titel": {"de": "Wie schnurrt eine Katze wirklich?", "en": "How does a cat really purr?"},
+  "haken": {"de": ["WOHER KOMMT", "DAS SCHNURREN?"], "en": ["HOW DO CATS", "ACTUALLY PURR?"]},
+  "intro": "katze",
+  "phasen": [
+    {"ereignis": "luftstrom", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["LUFT STROEMT BEIM EIN-", "UND AUSATMEN VORBEI"], "en": ["AIR FLOWS PAST DURING", "BOTH INHALE AND EXHALE"]},
+     "label": {"de": "LUFTSTROM", "en": "AIRFLOW"}},
+    {"ereignis": "stimmlippen", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["IM KEHLKOPF LIEGEN DIE", "STIMMLIPPEN DICHT BEI"], "en": ["INSIDE THE LARYNX THE", "VOCAL FOLDS SIT CLOSE"]},
+     "label": {"de": "STIMMLIPPEN", "en": "VOCAL FOLDS"}},
+    {"ereignis": "gewebe_polster", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["DARIN SITZEN BIS 4 MM", "GROSSE GEWEBE-POLSTER"], "en": ["EMBEDDED TISSUE PADS", "UP TO 4 MM SIT INSIDE"]},
+     "label": {"de": "GEWEBE-POLSTER", "en": "TISSUE PADS"}},
+    {"ereignis": "schwingung", "schritte": 6, "langsam": true, "zeit": "zeitlupe",
+     "text": {"de": ["DIE POLSTER SCHWINGEN", "VON SELBST BEI 20-30 HZ"], "en": ["THE PADS VIBRATE ON", "THEIR OWN AT 20-30 HZ"]},
+     "label": {"de": "20-30 HZ", "en": "20-30 HZ"}},
+    {"ereignis": "schnurr_welle", "schritte": 6, "zeit": "sekunden",
+     "text": {"de": ["DER TIEFE TON LAEUFT", "DURCH DEN GANZEN KOERPER"], "en": ["THE LOW HUM RESONATES", "THROUGH THE WHOLE BODY"]},
+     "label": {"de": "SCHALLWELLEN", "en": "SOUND WAVES"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["KLEINE POLSTER MACHEN", "DEN TIEFEN BRUMMTON!"], "en": ["TINY PADS CREATE", "THAT DEEP RUMBLE!"]}},
+  "frage": {"de": "Schnurrt deine Katze eher leise oder wie ein kleiner Motor?", "en": "Does your cat purr softly or like a tiny engine?"},
+  "beschreibung": {"de": "Neue Forschung zeigt, wie Katzen so tief schnurren: Luftstrom, Stimmlippen, kleine Bindegewebs-Polster und Schwingung bei 20 bis 30 Hz. Pixel-Animation, vereinfacht dargestellt.",
+                   "en": "Recent research shows how cats purr so low: airflow, vocal folds, embedded tissue pads and self-sustained 20 to 30 Hz vibration. Pixel animation, simplified."},
+  "tags": {"de": ["Tiere", "Katze", "Schnurren", "Pixel Art", "Wissen"], "en": ["animals", "cat", "purring", "pixel art", "science"]},
+  "quellen": ["Current Biology (Herbst et al. 2023)", "Universität Wien (Pressemitteilung 2023)"]
+}
