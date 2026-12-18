@@ -1,0 +1,207 @@
+{
+ "id": "0001-photosynthese",
+ "bühne": "schnitt",
+ "intro": "pflanze",
+ "titel": {
+  "de": "Wie macht eine Pflanze aus Licht Essen? 🌱",
+  "en": "How does a plant turn light into food? 🌱"
+ },
+ "haken": {
+  "de": [
+   "WIE ISST EINE",
+   "PFLANZE LICHT?"
+  ],
+  "en": [
+   "HOW DOES A PLANT",
+   "EAT SUNLIGHT?"
+  ]
+ },
+ "leitungen": [
+  [
+   "wurzel",
+   "stengel"
+  ],
+  [
+   "stengel",
+   "blatt",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "wurzel",
+   "nach": "blatt",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DIE WURZEL SAUGT WASSER",
+     "HOCH BIS INS BLATT"
+    ],
+    "en": [
+     "THE ROOTS PULL WATER",
+     "UP INTO THE LEAF"
+    ]
+   },
+   "label": {
+    "de": "WASSER",
+    "en": "WATER"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "luft",
+   "nach": "blatt",
+   "teilchen": "co2",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DURCH WINZIGE POREN",
+     "KOMMT CO2 INS BLATT"
+    ],
+    "en": [
+     "TINY PORES LET",
+     "CO2 INTO THE LEAF"
+    ]
+   },
+   "label": {
+    "de": "SPALTÖFFNUNG",
+    "en": "STOMATA"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "sonne",
+   "nach": "blatt",
+   "teilchen": "licht",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "SONNENLICHT GIBT DIE",
+     "ENERGIE FÜR DEN UMBAU"
+    ],
+    "en": [
+     "SUNLIGHT POWERS",
+     "THE WHOLE PROCESS"
+    ]
+   },
+   "label": {
+    "de": "LICHT",
+    "en": "LIGHT"
+   }
+  },
+  {
+   "ereignis": "zeigen",
+   "teil": "blatt",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "IM BLATTGRÜN ENTSTEHT",
+     "DARAUS ZUCKER"
+    ],
+    "en": [
+     "IN THE GREEN CHLOROPHYLL",
+     "SUGAR IS BUILT"
+    ]
+   },
+   "label": {
+    "de": "BLATTGRÜN",
+    "en": "CHLOROPHYLL"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "blatt",
+   "nach": "wurzel",
+   "teilchen": "zucker",
+   "schritte": 6,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DER ZUCKER WANDERT",
+     "BIS IN DIE WURZEL"
+    ],
+    "en": [
+     "THE SUGAR TRAVELS",
+     "DOWN TO THE ROOTS"
+    ]
+   },
+   "label": {
+    "de": "ZUCKER",
+    "en": "SUGAR"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "blatt",
+   "nach": "luft",
+   "teilchen": "sauerstoff",
+   "schritte": 6,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "ALS REST STRÖMT",
+     "SAUERSTOFF HINAUS"
+    ],
+    "en": [
+     "OXYGEN IS LEFT OVER",
+     "AND FLOWS OUT"
+    ]
+   },
+   "label": {
+    "de": "SAUERSTOFF",
+    "en": "OXYGEN"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "tage",
+  "text": {
+   "de": [
+    "SO MACHT DIE PFLANZE",
+    "IHR ESSEN SELBST!"
+   ],
+   "en": [
+    "THAT IS HOW PLANTS",
+    "MAKE THEIR OWN FOOD!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Welche Pflanze hast du zu Hause?",
+  "en": "Which plant do you have at home?"
+ },
+ "beschreibung": {
+  "de": "Wasser aus der Wurzel, CO2 durch die Spaltöffnungen, Licht als Energie: im Blattgrün entsteht Zucker, Sauerstoff bleibt übrig. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "Water from the roots, CO2 through the stomata, light as energy: chlorophyll builds sugar and oxygen is left over. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Pflanzen",
+   "Photosynthese",
+   "Biologie",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "plants",
+   "photosynthesis",
+   "biology",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Campbell Biologie (Pearson), Kapitel Photosynthese",
+  "Spektrum Lexikon der Biologie: Photosynthese"
+ ]
+}

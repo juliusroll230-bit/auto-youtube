@@ -1,0 +1,184 @@
+{
+ "id": "0002-viertaktmotor",
+ "bühne": "schnitt",
+ "intro": "motor",
+ "titel": {
+  "de": "Was passiert wirklich in einem Automotor? 🚗",
+  "en": "What really happens inside a car engine? 🚗"
+ },
+ "haken": {
+  "de": [
+   "WAS PASSIERT IM",
+   "MOTOR WIRKLICH?"
+  ],
+  "en": [
+   "WHAT HAPPENS",
+   "INSIDE AN ENGINE?"
+  ]
+ },
+ "leitungen": [
+  [
+   "tank",
+   "zylinder"
+  ],
+  [
+   "zylinder",
+   "auspuff",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "tank",
+   "nach": "zylinder",
+   "teilchen": "benzin",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "TAKT 1: ANSAUGEN",
+     "LUFT UND BENZIN STRÖMEN"
+    ],
+    "en": [
+     "STROKE 1: INTAKE",
+     "AIR AND FUEL FLOW IN"
+    ]
+   },
+   "label": {
+    "de": "ANSAUGEN",
+    "en": "INTAKE"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "kolben",
+   "bewegung": "hoch_runter",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "TAKT 2: VERDICHTEN",
+     "DER KOLBEN PRESST ES"
+    ],
+    "en": [
+     "STROKE 2: COMPRESSION",
+     "THE PISTON SQUEEZES IT"
+    ]
+   },
+   "label": {
+    "de": "KOLBEN",
+    "en": "PISTON"
+   }
+  },
+  {
+   "ereignis": "zuenden",
+   "teil": "zuendkerze",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "TAKT 3: EIN FUNKE ZÜNDET",
+     "ES VERBRENNT SCHLAGARTIG"
+    ],
+    "en": [
+     "STROKE 3: A SPARK",
+     "IGNITES THE MIX"
+    ]
+   },
+   "label": {
+    "de": "ZÜNDKERZE",
+    "en": "SPARK PLUG"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "kurbelwelle",
+   "bewegung": "dreht",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "DER DRUCK SCHIEBT DEN",
+     "KOLBEN: DIE WELLE DREHT"
+    ],
+    "en": [
+     "THE PRESSURE PUSHES",
+     "THE CRANKSHAFT AROUND"
+    ]
+   },
+   "label": {
+    "de": "KURBELWELLE",
+    "en": "CRANKSHAFT"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "zylinder",
+   "nach": "auspuff",
+   "teilchen": "abgas",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "TAKT 4: AUSSTOSSEN",
+     "ABGAS RAUS, NEUE RUNDE"
+    ],
+    "en": [
+     "STROKE 4: EXHAUST",
+     "GAS OUT, NEXT ROUND"
+    ]
+   },
+   "label": {
+    "de": "AUSPUFF",
+    "en": "EXHAUST"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "sekunden",
+  "text": {
+   "de": [
+    "VIER TAKTE, VIELE",
+    "MALE PRO SEKUNDE!"
+   ],
+   "en": [
+    "FOUR STROKES, MANY",
+    "TIMES EVERY SECOND!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Fährst du lieber Elektro oder Benziner?",
+  "en": "Would you rather drive electric or petrol?"
+ },
+ "beschreibung": {
+  "de": "Ansaugen, Verdichten, Zünden, Ausstoßen: so arbeitet ein Viertakt-Ottomotor, und die Kurbelwelle macht aus dem Druck eine Drehung. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "Intake, compression, power, exhaust: this is how a four-stroke petrol engine works, and the crankshaft turns the pressure into rotation. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Auto",
+   "Motor",
+   "Technik",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "car",
+   "engine",
+   "technology",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Bosch Kraftfahrtechnisches Taschenbuch: Ottomotor",
+  "Encyclopaedia Britannica: Gasoline engine"
+ ]
+}
