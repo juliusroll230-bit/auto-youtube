@@ -30,6 +30,26 @@ Die alten Modi wissen/doku/alt bleiben im Code, laufen aber nicht mehr.
 - **Fakten:** nur belegte Abläufe, Zeiten als grobe Wörter (Minuten, Stunden, Tage), keine erfundenen Zahlen. Keine Stimme, keine fremde Musik (Musik und Geräusche erzeugt `pixel/film.py` selbst).
 - Test: `tests/pixelkoerper_test.py`. Ca. 17.12. Aufrufe der ersten Tage ansehen, ca. 28.12. Pixel Body gegen Pixelkörper vergleichen und Julius sagen.
 
+## Schnitt-Baukasten für neue Pixel-Welten (Stufe B, seit 18.12.2026, Julius' Plan „6 Kanäle“)
+
+`"bühne": "schnitt"` in `pixel/schnitt.py`: das Innenleben kommt ganz aus dem Skript, ein neues Thema braucht keinen neuen Code.
+`intro` wählt die Kulisse (`pflanze`, `motor`, `kuehlschrank`: Außen-Szene, Nahaufnahme, Schluss, Hintergrund und Vorlage-Teile).
+`teile` ändert oder ergänzt Teile (`id`, `form` aus `schnitt.FORMEN`, `pos` [x, y], `groesse` [b, h] im Bild 360x640, `farbe` Name oder #rrggbb),
+`teile_aus` blendet Vorlage-Teile aus, `leitungen` [[von, nach], [von, nach, "erst_hoch"]] zeichnet Rohre/Adern.
+Ereignisse je Phase: `zeigen` {teil}, `fluss` {von, nach, teilchen}, `bewegen` {teil, bewegung}, `wandeln` {teil, farbe}, `zuenden` {teil}.
+Beispiele `pixelschnitt/0001` bis `0003` (Photosynthese, Viertaktmotor, Kühlschrank). **`pixelschnitt/` wird nicht hochgeladen**, die Kanäle
+für Natur und Technik kommen erst mit Stufe D (nach dem 28.12.). Prüfen wie immer mit `python3 -m pixel.film check|blatt|render`. Test: `tests/pixel_schnitt_test.py`.
+
+## Bild-Stile für Pixel-Videos als Lern-Test (seit 18.12.2026, Julius: „besser erkennen, mehrere Stile, als Lern-Ding“)
+
+Alle Pixel-Videos (Haut, Tier, Schnitt) gibt es in vier Stilen (`pixel/film.py` `STILE`, Skript-Feld `"stil"` optional): `klassisch` (wie bisher),
+`klar` (dunkle Kontur, kräftigere Farben, Text auf Balken, doppelt große Beschriftung), `hell` (weiche Farben), `neon` (leuchtende Linien).
+Gleicher Inhalt, nur andere Optik, bei jedem Rendern gleich. **Skripte schreiben sich nicht anders, `stil` nicht eintragen**: die App wählt selbst
+(`pixelkoerper.choose_stil`: erst jeder Stil einmal, dann Thompson nach Aufrufen pro Tag, jedes 8. Video testet trotzdem), speichert `stil` am Upload
+(`relax.json`) und zeigt „Bild-Stil“ mit „x % sicher“ im Reiter Pixelkörper. Alte Uploads ohne `stil` zählen als klassisch. Deutsch und Englisch
+bekommen denselben Stil, bewertet wird das deutsche Video. Ca. 5.1. ansehen: liegt ein Stil mit mind. 4 bewerteten Videos klar vorn (80 % sicher),
+Julius sagen. Test: `tests/pixel_stile_test.py`.
+
 ## Opus-5.5-Paket: Stadt- und Pixel-Videos (seit 17.12.2026, Julius' Wunsch)
 
 Julius 17.12.: „für unsere In-this-town-Videos und Pixel-Art-Videos bitte nimm einfach alles, was dir hilft“ (Paket awesome-opus5-5-videos,

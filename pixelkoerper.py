@@ -77,6 +77,42 @@ def pick(uploads):
     return rest[0]
 
 
+# ---------------- Bild-Stil lernen (Julius 18.12.2026: „mehrere Stile ausprobieren, als Lern-Ding“) ----------------
+STIL_NAMEN = {"klassisch": "Klassisch (wie bisher)", "klar": "Klar (Kontur, große Beschriftung)",
+              "hell": "Hell (weiche Farben)", "neon": "Neon (leuchtende Linien)"}
+
+
+def _rated(uploads, today):
+    import entspannung
+    return [{**u, "stil": u.get("stil") or "klassisch", "per_day": entspannung._per_day(u, today)}
+            for u in uploads or [] if u.get("pixel")]
+
+
+def choose_stil(uploads, today=None, n=0):
+    """Welcher Bild-Stil kommt als Nächstes? Erst jeder einmal, dann Thompson-Verfahren nach Aufrufen pro Tag
+    (wie Format bei Wissen): sichere Gewinner fast immer, knappe Rennen werden weiter getestet."""
+    import datetime
+    import random
+    import entspannung
+    today = today or datetime.date.today()
+    return entspannung._pick(list(STIL_NAMEN), _rated(uploads, today), "stil", today, random.Random(900 + n))
+
+
+def learn_rows(uploads, today=None):
+    """Für den Reiter Pixelkörper: Bild-Stil mit Aufrufen pro Tag und „x % sicher“."""
+    import datetime
+    import entspannung
+    today = today or datetime.date.today()
+    ups = _rated(uploads, today)
+    ch = entspannung.chances(list(STIL_NAMEN), ups, "stil", today)
+    rows = []
+    for k, name in STIL_NAMEN.items():
+        cnt, per_day, _, _ = entspannung.belief(ups, "stil", k, today)
+        rows.append({"key": k, "name": name, "n": cnt, "per_day": round(per_day, 1) if per_day is not None else None,
+                     "chance": round(100 * ch[k]) if k in ch and len(ch) > 1 else None})
+    return {"stil": rows}
+
+
 def meta(sk, lang):
     """Titel, Beschreibung und Tags für den Upload (Deutsch oder Englisch)."""
     desc = sk["beschreibung"][lang].rstrip()
