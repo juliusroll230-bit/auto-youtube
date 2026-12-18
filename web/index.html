@@ -7355,6 +7355,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       yes.disabled = no.disabled = true;
       kiPost("vorschlag", { id: v.id, ja: ja }).then(function (r) {
         if (!ja) return toast("Verworfen. Das Team merkt sich das.");
+        if (r.offen) return toast("Das ging gerade nicht (läuft schon oder ist nicht eingerichtet). Die Frage bleibt offen, bitte später noch einmal.");
         toast(r.did || (r.sent ? "Nachricht an Claude geschickt." : r.prompt ? "Der Prompt ist bereit, du findest ihn unten unter Erledigt." : "Erledigt."));
       }, function (e) { toast(e.message); yes.disabled = no.disabled = false; });
     }
@@ -7422,7 +7423,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     tgl.addEventListener("click", function () { kiPost("settings", { on: !st2.on }); });
     var safe = h("button", { cls: "btn", type: "button", text: st2.auto_sicher ? "Sichere Schritte nur nach Ja" : "Sichere Schritte selbst tun" });
     safe.addEventListener("click", function () { kiPost("settings", { auto_sicher: !st2.auto_sicher }); });
-    au.appendChild(uiDots("ki-auto", [tgl, safe], "Automatik"));
+    var lim = h("select", { "aria-label": "KI-Aufrufe pro Tag" });
+    [6, 12, 24, 48, 100].forEach(function (n) { lim.appendChild(h("option", { value: String(n), text: n + " Aufrufe pro Tag" })); });
+    if (st2.max_calls && [6, 12, 24, 48, 100].indexOf(st2.max_calls) < 0) lim.appendChild(h("option", { value: String(st2.max_calls), text: st2.max_calls + " Aufrufe pro Tag" }));
+    lim.value = String(st2.max_calls || 12);
+    lim.addEventListener("change", function () { kiPost("settings", { max_calls: +lim.value }).catch(function (e) { toast(e.message); }); });
+    au.appendChild(uiDots("ki-auto", [tgl, safe, lim], "Automatik"));
     if (st2.auto_sicher) au.appendChild(h("p", { cls: "muted", text: "Sichere Schritte (Skripte holen, Zahlen laden, Eingang prüfen) macht die App ohne Frage. Alles andere fragt dich." }));
     var rep = clear($("kiReports")), last = K.last;
     if (!last) { rep.appendChild(h("p", { cls: "muted", text: "Noch kein Bericht. Trag einen Schlüssel ein und lass das Team einmal arbeiten." })); return; }

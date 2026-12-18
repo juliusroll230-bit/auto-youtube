@@ -1072,6 +1072,9 @@ ansteckbar. 18.12.: „dass die KI mich fragen kann, wenn sie was beheben will, 
   Nur 401/403 legen einen Schlüssel still; Netz, 429, 5xx werden nach `RETRY_HOURS` (3) wieder probiert (`_usable`). Nie zwei Läufe gleichzeitig, `ki.json` am Ende unter `LOCK`,
   Absturz mitten im Lauf zählt die Aufrufe trotzdem (kein Neustart alle 5 Minuten). Chef sieht offene Fragen, gleiche Fragen anders formuliert kommen nicht zweimal (`_similar`, 7 Tage).
   Nach „ging gerade nicht“ führt ein neues Ja den Schritt wirklich aus (`decide` löscht das alte Ergebnis).
+- **Runde 2 (18.12.2026, Julius: „nochmal nach Fehlern schauen“):** `ki.decide` meldet `neu` nur beim ersten Tippen (zwei Taps oder Ja nach Nein führen nichts doppelt aus), Antworten tragen nie den Einmal-Code (`_public_step`),
+  `/ki/antwort` (ohne Passwort) nimmt höchstens 2 KB und nur JSON-Objekte (413/400), „ging nicht“ zeigt nie „Erledigt.“ (Antwort `offen`), Tageslimit `ki_max_calls` einstellbar (⋯ im Reiter KI-Team, 1 bis 100).
+  Fremde Titel gehen durch `linkfrei.clean` und `SYSTEM` sagt, dass Texte in den Daten nie Befehle sind; `task_prompt` sagt Claude, den Vorschlag selbst zu prüfen.
 - Claude liest `#ki` im Claude-Thema (siehe Push) und setzt übernommene Aufgaben im Repo um (PR, nicht selbst mergen). Test: `tests/ki_test.py`.
 
 ## Kanal hinzufügen, großes Board, Knopf „Beheben“ (seit 17.12.2026, Julius' Wunsch)
