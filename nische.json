@@ -1,6 +1,6 @@
 {
- "videos": 146,
- "median": 836,
+ "videos": 148,
+ "median": 835,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -28,9 +28,9 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 44,
-   "median": 531,
-   "faktor": 0.64
+   "videos": 46,
+   "median": 527,
+   "faktor": 0.63
   },
   {
    "value": "Frage",
@@ -48,9 +48,9 @@
  "themenfeld": [
   {
    "value": "Körper & Sinne",
-   "videos": 55,
+   "videos": 56,
    "median": 890,
-   "faktor": 1.06
+   "faktor": 1.07
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
@@ -72,9 +72,9 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 32,
-   "median": 681,
-   "faktor": 0.81
+   "videos": 33,
+   "median": 628,
+   "faktor": 0.75
   },
   {
    "value": "Technik & Alltag",
@@ -98,8 +98,8 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 70,
-   "median": 856,
+   "videos": 72,
+   "median": 854,
    "faktor": 1.02
   },
   {
@@ -132,13 +132,13 @@
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
-   "faktor": 1.0
+   "faktor": 1.01
   },
   {
    "value": "Regel/Countdown",
-   "videos": 33,
-   "median": 718,
-   "faktor": 0.86
+   "videos": 35,
+   "median": 700,
+   "faktor": 0.84
   },
   {
    "value": "Aussage",
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 118,
-   "median": 866,
-   "faktor": 1.04
+   "videos": 120,
+   "median": 862,
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -297,6 +297,6 @@
    "skript": "seed/0295-erklaert-warum-muskelkater.json"
   }
  ],
- "updated_at": "2026-12-18T09:43:54+00:00",
+ "updated_at": "2026-12-18T11:39:06+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
