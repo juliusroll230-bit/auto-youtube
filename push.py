@@ -69,7 +69,7 @@ def _http(payload):
         return r.status
 
 
-def send(title, message, tags=None, click="", priority=3, cfg=None, force=False):
+def send(title, message, tags=None, click="", priority=3, cfg=None, force=False, actions=None):
     """Schickt eine Nachricht an das Thema. Ohne Thema oder ausgeschaltet: nichts (False)."""
     s = settings(cfg)
     if not s["topic"] or (not s["on"] and not force):
@@ -79,6 +79,8 @@ def send(title, message, tags=None, click="", priority=3, cfg=None, force=False)
         payload["tags"] = list(tags)
     if click:
         payload["click"] = click
+    if actions:
+        payload["actions"] = list(actions)[:3]   # ntfy erlaubt höchstens 3 Knöpfe
     (_send_impl or _http)(payload)
     SENT.append(payload)
     del SENT[:-50]
