@@ -161,4 +161,108 @@ assert ki.by_token(store, asked[0]["token"]) == asked[0]["id"]
 assert ki.by_token(store, "falsch" * 8) is None and ki.by_token(store, "") is None
 ki.decide(store, asked[0]["id"], False)
 assert ki.by_token(store, asked[0]["token"]) is None   # beantwortet: Knopf geht nicht mehr
+
+# --- 18.12.2026: Absicherung ---------------------------------------------------------------------------------------
+import datetime as _dt  # noqa: E402
+assert ki.MAX_KEYS >= 20
+
+# Abgeschaltetes Modell (404): Ersatz-Modell probieren und merken
+def http_404(req, timeout):
+    body = json.loads(req.data.decode())
+    calls.append((req.full_url, dict(req.header_items()), body))
+    model = body.get("model") or req.full_url
+    if "gemini-flash-latest" in str(model) or body.get("model") == "claude-haiku-5-5":
+        raise urllib.error.HTTPError(req.full_url, 404, "x", {}, None)
+    if "generativelanguage" in req.full_url:   # Denk-Teile zählen nicht als Antwort
+        return {"candidates": [{"content": {"parts": [{"text": "nachdenken", "thought": True}, {"text": "bereit"}]}}]}
+    return {"content": [{"type": "text", "text": "bereit"}]}
+ki._http = http_404
+g2 = ki.add(store, "google", "AIzaSyBBBBBBBBBBBBBBBBBBBBBB")
+r = ki.test(store, g2)
+assert r["ok"] and "gemini-2.5-flash" in r["msg"], r
+kk = next(k for k in store.config()["ki_keys"] if k["id"] == g2)
+assert kk["model_ok"] == "gemini-2.5-flash"
+assert calls[-1][2]["generationConfig"]["maxOutputTokens"] >= 1024   # Platz zum Nachdenken
+assert ki.complete(kk, "x") == "bereit" and "gemini-2.5-flash" in calls[-1][0]   # gemerkt: kein Umweg mehr
+a3 = ki.add(store, "anthropic", "sk-ant-DRITTERDRITTERDRITTER55")
+assert ki.test(store, a3)["ok"] and calls[-1][2]["model"] == "claude-haiku-4-5"
+# eigenes Modell: kein stiller Wechsel
+own = {"id": "x", "provider": "anthropic", "key": "sk-ant-EIGENESMODELLEIGENES1", "model": "claude-haiku-5-5"}
+try:
+    ki.complete(own, "x")
+    raise SystemExit("eigenes Modell darf nicht still wechseln")
+except ki.KiError as e:
+    assert e.code == 404 and "claude-haiku-5-5" in str(e)
+
+# Gemini blockt: verständlicher Fehler statt KeyError
+ki._http = lambda req, timeout: {"promptFeedback": {"blockReason": "SAFETY"}}
+try:
+    ki.complete(kk, "x")
+    raise SystemExit("leere Gemini-Antwort")
+except ki.KiError as e:
+    assert "SAFETY" in str(e)
+
+# OpenAI: neue Modelle brauchen max_completion_tokens
+seen = []
+ki._http = lambda req, timeout: seen.append(json.loads(req.data.decode())) or {"choices": [{"message": {"content": "ok"}}]}
+ki.complete({"provider": "openai", "key": "sk-" + "a" * 30}, "x")
+assert "max_completion_tokens" in seen[-1] and "max_tokens" not in seen[-1]
+ki.complete({"provider": "openai", "key": "sk-" + "a" * 30, "model": "gpt-5-mini"}, "x", max_tokens=100)
+assert seen[-1]["max_completion_tokens"] == 400 and seen[-1]["reasoning_effort"] == "low"
+ki.complete({"provider": "kompatibel", "key": "a" * 30, "base_url": "https://x.test/v1", "model": "m"}, "x")
+assert "max_tokens" in seen[-1]
+
+# Vorübergehender Fehler legt den Schlüssel nicht für immer still, 401 schon
+now = store.now()
+old = (now - _dt.timedelta(hours=4)).isoformat(timespec="seconds")
+new = (now - _dt.timedelta(minutes=10)).isoformat(timespec="seconds")
+assert ki._usable({"key": "k", "test": {"ok": False, "code": 429, "at": old}}, now)
+assert not ki._usable({"key": "k", "test": {"ok": False, "code": 429, "at": new}}, now)
+assert not ki._usable({"key": "k", "test": {"ok": False, "code": 401, "at": old}}, now)
+assert not ki._usable({"key": "k", "test": {"ok": False, "msg": "Fehler 401. Schlüssel …", "at": old}}, now)   # alte Einträge
+assert ki._usable({"key": "k", "test": {"ok": False, "code": 0, "at": old}}, now)   # Zeitüberschreitung
+
+# Gleiche Frage, anders formuliert, kommt nicht zweimal
+assert ki._similar("Titel kürzer machen", ["Titel kuerzer machen!", "x"]) or ki._similar("Titel kürzer machen", ["Die Titel kürzer machen"])
+assert ki._similar("Mehr Körper-Themen auf dem Hauptkanal", ["Mehr Körper Themen für den Hauptkanal"])
+assert not ki._similar("Neue Skripte holen", ["Titel kürzer machen"])
+
+# Zweiter Lauf am selben Tag fragt nicht noch einmal dasselbe
+ki._http = fake_http
+for k in list(store.config()["ki_keys"]):
+    ki.remove(store, k["id"])
+k5 = ki.add(store, "anthropic", "sk-ant-FUENFTERFUENFTERFUENF5")
+store.write("ki.json", {"runs": [], "vorschlaege": [], "calls": {}})
+asked.clear()
+ki.run(store, digest_text="x")
+n_ask = len(asked)
+ki.run(store, digest_text="x", slot="abend")
+assert len(asked) == n_ask, "dieselben Fragen dürfen nicht noch einmal kommen"
+assert "noch offen" in calls[-1][2]["messages"][0]["content"]   # Chef weiß, was schon offen ist
+
+# Zweiter Versuch nach „ging gerade nicht“ wird wirklich ausgeführt
+vid = ki.summary(store)["offen"][0]["id"]
+ki.decide(store, vid, True)
+ki.finish(store, vid, "Das ging gerade nicht.", status="offen")
+v = ki.decide(store, vid, True)
+assert v["status"] == "umgesetzt" and not v.get("ergebnis"), v
+
+# Absturz mitten im Lauf: Aufrufe zählen trotzdem, kein Neustart alle 5 Minuten
+store.write("ki.json", {"runs": [], "vorschlaege": [], "calls": {}})
+orig = ki.parse_channels
+ki.parse_channels = lambda *a: (_ for _ in ()).throw(RuntimeError("kaputt"))
+try:
+    ki.run(store, digest_text="x")
+    raise SystemExit("Absturz erwartet")
+except RuntimeError:
+    pass
+ki.parse_channels = orig
+d = store.read("ki.json", {})
+assert d["calls"]["n"] == 6 and "morgen" in d["slots"][store.now().date().isoformat()], d
+assert not ki.RUNNING["on"] and not ki.LOCK.locked()
+
+# Zwei Läufe gleichzeitig: der zweite wartet nicht, sondern sagt Bescheid
+ki.RUNNING["on"] = True
+assert ki.run(store, digest_text="x")["ok"] is False
+ki.RUNNING["on"] = False
 print("ki_test ok")
