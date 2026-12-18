@@ -214,7 +214,7 @@ def wissen_lane(d, now):
     open_ = r.get("doku_open")
     open_ = len(r.get("plan") or []) if open_ is None else open_
     nodes.append(_node("skript", "Skripte", "doc", "ok" if open_ >= 3 else "warn" if open_ else "err", f"{open_} warten",
-                       "Erklärvideos in 4 Formaten." if open_ else "Keine Wissen-Skripte mehr.", "ruhe/plan"))
+                       "Skripte liegen bereit." if open_ else "Keine neuen Skripte mehr. Die tägliche Aufgabe muss neue schreiben.", "ruhe/plan"))
     phase = r.get("phase") or ""
     nodes.append(_node("render", "Rendern", "film", "work" if phase else "ok", phase or "bereit",
                        (phase + ".") if phase else "Rendert kurz vor dem Sendeplatz.", "ruhe/plan"))
