@@ -348,4 +348,61 @@ except ki.KiError as e:
 assert state["n"] == 1, state   # Schlüssel falsch: keine Wiederholung
 ki._http = fake_http
 ki.RETRY_PAUSES = ()
+
+# 429 (Groq-Minutengrenze): genau so lange warten wie der Anbieter sagt, lange Sperren nicht abwarten, Zeitüberschreitung nicht wiederholen
+import io  # noqa: E402
+slept = []
+ki._sleep = slept.append
+ki.RETRY_PAUSES = (0, 0)
+kc = {"provider": "kompatibel", "key": "gsk_TESTTESTTESTTEST1234", "base_url": "https://api.groq.com/openai/v1", "model": "openai/gpt-oss-120b"}
+st2 = {"n": 0, "body": None}
+
+
+def rate_limited(req, timeout):
+    st2["n"] += 1
+    st2["body"] = json.loads(req.data.decode())
+    if st2["n"] == 1:
+        raise urllib.error.HTTPError(req.full_url, 429, "x", {}, io.BytesIO(b'{"error":{"message":"Rate limit reached for model `x` in organization `org_01m70rh6qwekwa1gtxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7000, Requested 3000. Please try again in 2.25s. Need more tokens?"}}'))
+    return {"choices": [{"message": {"content": "groq ok"}}]}
+
+
+ki._http = rate_limited
+assert ki.complete(kc, "hi") == "groq ok" and st2["n"] == 2, st2
+assert slept == [3.25], slept                                    # 2,25 s + 1 s Puffer, nicht die feste Pause
+assert st2["body"].get("reasoning_effort") == "low" and st2["body"]["max_tokens"] == 1400, st2["body"]   # gpt-oss: wenig Nachdenken, mehr Platz
+slept.clear()
+
+
+def daily_limit(req, timeout):
+    raise urllib.error.HTTPError(req.full_url, 429, "x", {}, io.BytesIO(b'{"error":{"message":"Limit 200000 per day. Please try again in 7m12.5s."}}'))
+
+
+ki._http = daily_limit
+try:
+    ki.complete(kc, "hi")
+    raise AssertionError("lange Sperre hätte einen Fehler geben müssen")
+except ki.KiError as e:
+    assert e.code == 429
+assert slept == [], slept                                         # 432 s: nicht warten
+assert ki._wait_hint(urllib.error.HTTPError("u", 429, "x", {"retry-after": "5"}, None), "") == 5.0
+assert abs(ki._wait_hint(urllib.error.HTTPError("u", 429, "x", {}, None), "Please try again in 180ms.") - 0.18) < 1e-9
+
+calls_t = []
+
+
+def slow(req, timeout):
+    calls_t.append(1)
+    raise TimeoutError("The read operation timed out")
+
+
+ki._http = slow
+try:
+    ki.complete({"provider": "google", "key": "AIzaTESTTESTTESTTEST1234"}, "hi")
+    raise AssertionError("Zeitüberschreitung hätte einen Fehler geben müssen")
+except ki.KiError:
+    pass
+assert len(calls_t) == 1, calls_t                                 # nicht dreimal 90 Sekunden warten
+ki._sleep = lambda s: None
+ki._http = fake_http
+ki.RETRY_PAUSES = ()
 print("ki_test ok")
