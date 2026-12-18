@@ -18,13 +18,26 @@ import urllib.error
 import urllib.request
 
 PROVIDERS = {
-    "anthropic": {"name": "Anthropic (Claude)", "model": "claude-haiku-5-5", "url": "https://api.anthropic.com/v1/messages"},
-    "openai": {"name": "OpenAI (ChatGPT)", "model": "gpt-4o-mini", "url": "https://api.openai.com/v1/chat/completions"},
-    "google": {"name": "Google Gemini", "model": "gemini-2.0-flash",
-               "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"},
-    "kompatibel": {"name": "OpenAI-kompatibel (eigene Adresse)", "model": "", "url": ""},
+    "anthropic": {"name": "Anthropic (Claude)", "model": "claude-haiku-5-5", "url": "https://api.anthropic.com/v1/messages",
+                  "fallback": ["claude-haiku-4-5", "claude-sonnet-4-5"]},
+    "openai": {"name": "OpenAI (ChatGPT)", "model": "gpt-4.1-mini", "url": "https://api.openai.com/v1/chat/completions",
+               "fallback": ["gpt-5-mini", "gpt-4o-mini"]},
+    "google": {"name": "Google Gemini", "model": "gemini-flash-latest",
+               "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+               "fallback": ["gemini-2.5-flash", "gemini-2.5-flash-lite"]},
+    "kompatibel": {"name": "OpenAI-kompatibel (eigene Adresse)", "model": "", "url": "", "fallback": []},
 }
-MAX_KEYS = 8
+MAX_KEYS = 20          # 18.12.2026: vorher 8, Julius will viele Schlüssel eintragen
+RETRY_HOURS = 3        # ein Schlüssel mit vorübergehendem Fehler (Zeitüberschreitung, 429, 5xx) wird danach wieder probiert
+PERMANENT = (401, 403) # nur diese Fehler legen einen Schlüssel still, bis Julius ihn neu testet
+
+
+class KiError(RuntimeError):
+    """Fehler beim Aufruf, ohne Schlüssel im Text. code = HTTP-Status (0 = Netz, Zeitüberschreitung, kaputte Antwort)."""
+
+    def __init__(self, msg, code=0):
+        super().__init__(msg)
+        self.code = code
 KEEP_RUNS = 14
 LOCK = threading.Lock()
 RUNNING = {"on": False, "step": ""}
@@ -103,7 +116,7 @@ def public(k):
     """Ansicht für die Oberfläche: nie der Schlüssel selbst."""
     p = PROVIDERS.get(k.get("provider"), {})
     return {"id": k["id"], "provider": k.get("provider"), "provider_name": p.get("name", k.get("provider")),
-            "label": k.get("label") or p.get("name", ""), "model": k.get("model") or p.get("model", ""),
+            "label": k.get("label") or p.get("name", ""), "model": k.get("model") or k.get("model_ok") or p.get("model", ""),
             "base_url": k.get("base_url", ""), "tail": k["key"][-4:], "on": k.get("on", True), "test": k.get("test")}
 
 
@@ -159,47 +172,87 @@ def set_on(store, kid, on):
 
 # ---- Aufruf je Anbieter ------------------------------------------------------------------------------------------
 
-def complete(k, prompt, system=SYSTEM, max_tokens=700, timeout=60):
-    """Eine Anfrage an die KI hinter dem Schlüssel k, gibt den Text zurück. Fehler als RuntimeError ohne Schlüssel im Text."""
+def _models(k):
+    """Modelle in der Reihenfolge, in der sie probiert werden: eigenes oder zuletzt funktionierendes zuerst, dann Ersatz."""
+    p = PROVIDERS.get(k.get("provider"), {})
+    first = [k.get("model")] if k.get("model") else [k.get("model_ok") or p.get("model")]
+    rest = [] if k.get("model") else [p.get("model")] + list(p.get("fallback") or [])
+    out = []
+    for m in first + rest:
+        if m and m not in out:
+            out.append(m)
+    return out
+
+
+def _call(k, model, prompt, system, max_tokens, timeout):
     prov = k.get("provider")
-    p = PROVIDERS.get(prov)
-    if not p:
-        raise RuntimeError("Unbekannter Anbieter.")
-    model = k.get("model") or p["model"]
+    p = PROVIDERS[prov]
     key = k["key"]
-    try:
-        if prov == "anthropic":
-            body = {"model": model, "max_tokens": max_tokens, "system": system, "messages": [{"role": "user", "content": prompt}]}
-            req = urllib.request.Request(p["url"], data=json.dumps(body).encode(), method="POST", headers={
-                "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-            out = _http(req, timeout)
-            return "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text").strip()
-        if prov in ("openai", "kompatibel"):
-            url = (k.get("base_url") + "/chat/completions") if prov == "kompatibel" else p["url"]
-            body = {"model": model, "max_tokens": max_tokens,
-                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}
-            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
-                "Authorization": "Bearer " + key, "content-type": "application/json"})
-            out = _http(req, timeout)
-            return (out["choices"][0]["message"].get("content") or "").strip()
-        if prov == "google":
-            body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {"maxOutputTokens": max_tokens}}
-            req = urllib.request.Request(p["url"].format(model=model), data=json.dumps(body).encode(), method="POST", headers={
-                "x-goog-api-key": key, "content-type": "application/json"})
-            out = _http(req, timeout)
-            return "".join(x.get("text", "") for x in out["candidates"][0]["content"]["parts"]).strip()
-    except urllib.error.HTTPError as e:
+    if prov == "anthropic":
+        body = {"model": model, "max_tokens": max_tokens, "system": system, "messages": [{"role": "user", "content": prompt}]}
+        req = urllib.request.Request(p["url"], data=json.dumps(body).encode(), method="POST", headers={
+            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        out = _http(req, timeout)
+        return "".join(b.get("text", "") for b in out.get("content") or [] if b.get("type") == "text").strip()
+    if prov in ("openai", "kompatibel"):
+        url = (k.get("base_url") + "/chat/completions") if prov == "kompatibel" else p["url"]
+        body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}
+        if prov == "openai":   # neue OpenAI-Modelle kennen nur max_completion_tokens; Denk-Modelle (gpt-5, o…) brauchen Luft zum Denken
+            think = model.startswith(("gpt-5", "o1", "o3", "o4"))
+            body["max_completion_tokens"] = max_tokens * 4 if think else max_tokens
+            if think:
+                body["reasoning_effort"] = "low"
+        else:
+            body["max_tokens"] = max_tokens
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
+            "Authorization": "Bearer " + key, "content-type": "application/json"})
+        out = _http(req, timeout)
+        choices = out.get("choices") or []
+        return ((choices[0].get("message") or {}).get("content") or "").strip() if choices else ""
+    if prov == "google":   # Gemini zählt das Nachdenken mit, darum mehr Platz, sonst kommt leerer Text zurück
+        body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"maxOutputTokens": max(max_tokens * 4, 1024)}}
+        req = urllib.request.Request(p["url"].format(model=model), data=json.dumps(body).encode(), method="POST", headers={
+            "x-goog-api-key": key, "content-type": "application/json"})
+        out = _http(req, timeout)
+        cands = out.get("candidates") or []
+        if not cands:
+            why = (out.get("promptFeedback") or {}).get("blockReason")
+            raise KiError(f"Gemini hat nicht geantwortet{' (' + why + ')' if why else ''}.")
+        parts = (cands[0].get("content") or {}).get("parts") or []
+        return "".join(x.get("text", "") for x in parts if not x.get("thought")).strip()
+    raise KiError("Unbekannter Anbieter.")
+
+
+def complete(k, prompt, system=SYSTEM, max_tokens=700, timeout=60):
+    """Eine Anfrage an die KI hinter dem Schlüssel k, gibt den Text zurück. Ist das Modell abgeschaltet (404), probiert es die
+    Ersatz-Modelle und merkt sich das funktionierende (model_ok). Fehler als KiError ohne Schlüssel im Text."""
+    if k.get("provider") not in PROVIDERS:
+        raise KiError("Unbekannter Anbieter.")
+    key = k["key"]
+    err = None
+    for model in _models(k):
         try:
-            detail = e.read().decode("utf-8", "replace")[:200]
-        except Exception:  # noqa: BLE001
-            detail = ""
-        hint = {401: "Schlüssel wird nicht angenommen.", 403: "Schlüssel hat keine Rechte.", 404: "Modell nicht gefunden.",
-                429: "Zu viele Anfragen oder Guthaben leer."}.get(e.code, "")
-        raise RuntimeError(_clean(f"Fehler {e.code}. {hint} {detail}", [key])) from None
-    except Exception as e:  # noqa: BLE001
-        raise RuntimeError(_clean(f"{type(e).__name__}: {e}", [key])[:200]) from None
-    raise RuntimeError("Unbekannter Anbieter.")
+            text = _call(k, model, prompt, system, max_tokens, timeout)
+            if not k.get("model"):
+                k["model_ok"] = model
+            return text
+        except KiError as e:
+            raise KiError(_clean(str(e), [key]), e.code) from None
+        except urllib.error.HTTPError as e:
+            try:
+                detail = e.read().decode("utf-8", "replace")[:200]
+            except Exception:  # noqa: BLE001
+                detail = ""
+            hint = {400: "Anfrage abgelehnt.", 401: "Schlüssel wird nicht angenommen.", 403: "Schlüssel hat keine Rechte.",
+                    404: f"Modell {model} nicht gefunden.", 429: "Zu viele Anfragen oder Guthaben leer.",
+                    529: "Der Anbieter ist gerade überlastet."}.get(e.code, "Der Anbieter hat gerade ein Problem." if e.code >= 500 else "")
+            err = KiError(_clean(f"Fehler {e.code}. {hint} {detail}", [key]).strip(), e.code)
+            if e.code != 404:
+                raise err from None
+        except Exception as e:  # noqa: BLE001
+            raise KiError(_clean(f"{type(e).__name__}: {e}", [key])[:200]) from None
+    raise err or KiError("Kein Modell gefunden.", 404)
 
 
 def test(store, kid):
@@ -208,11 +261,12 @@ def test(store, kid):
     if not k:
         raise ValueError("Schlüssel nicht gefunden.")
     try:
-        text = complete(k, "Antworte nur mit dem Wort: bereit", max_tokens=20, timeout=30)
-        res = {"ok": bool(text), "msg": "Funktioniert." if text else "Keine Antwort.", "at": store.now().isoformat(timespec="seconds")}
-    except RuntimeError as e:
-        res = {"ok": False, "msg": str(e), "at": store.now().isoformat(timespec="seconds")}
-    _update(store, kid, lambda x: x.update(test=res))
+        text = complete(k, "Antworte nur mit dem Wort: bereit", max_tokens=200, timeout=30)
+        res = {"ok": bool(text), "msg": (f"Funktioniert ({k.get('model') or k.get('model_ok')})." if text else "Keine Antwort."),
+               "at": store.now().isoformat(timespec="seconds")}
+    except KiError as e:
+        res = {"ok": False, "msg": str(e), "code": e.code, "at": store.now().isoformat(timespec="seconds")}
+    _update(store, kid, lambda x: x.update(test=res, model_ok=k.get("model_ok")))
     return res
 
 
@@ -290,8 +344,26 @@ def channel_text(cfg):
     return "Angesteckte Kanäle:\n" + "\n".join(out) if out else ""
 
 
-def active_keys(cfg):
-    return [k for k in _cfg_keys(cfg) if k.get("on", True) and (k.get("test") or {}).get("ok", True)]
+def _usable(k, now=None):
+    """Schlüssel nutzen? Ausgeschaltet nie. Abgelehnt (401/403) erst nach neuem Test. Vorübergehende Fehler (Netz, 429, 5xx,
+    leere Antwort) nach RETRY_HOURS wieder probieren, damit ein kurzer Ausfall das Team nicht für immer stoppt."""
+    if not k.get("on", True):
+        return False
+    t = k.get("test") or {}
+    if t.get("ok", True):
+        return True
+    if t.get("code") in PERMANENT or ("code" not in t and ("401" in str(t.get("msg")) or "403" in str(t.get("msg")))):
+        return False
+    try:
+        at = dt.datetime.fromisoformat(t["at"])
+        now = now or dt.datetime.now(at.tzinfo)
+        return (now - at).total_seconds() >= RETRY_HOURS * 3600
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
+def active_keys(cfg, now=None):
+    return [k for k in _cfg_keys(cfg) if _usable(k, now)]
 
 
 def _json_block(text, opener):
@@ -348,6 +420,32 @@ def _expire(steps, now):
                 v["status"] = "alt"
 
 
+def _norm(t):
+    return re.sub(r"[^a-z0-9äöüß ]+", "", str(t).lower()).strip()
+
+
+def _similar(title, others, limit=0.72):
+    """Gleicher Vorschlag, nur anders formuliert? (verhindert, dass Julius dieselbe Frage zweimal bekommt)"""
+    import difflib
+    a = _norm(title)
+    wa = set(a.split())
+    for o in others:
+        b = _norm(o)
+        wb = set(b.split())
+        if a == b or difflib.SequenceMatcher(None, a, b).ratio() >= limit:
+            return True
+        if wa and wb and len(wa & wb) / len(wa | wb) >= 0.6:
+            return True
+    return False
+
+
+def _recent(v, now, days):
+    try:
+        return (now - dt.datetime.fromisoformat(v.get("entschieden") or v["at"])).days < days
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def _learn_text(data):
     g = data.get("gelernt") or {}
     ja, nein = g.get("ja") or [], g.get("nein") or []
@@ -360,17 +458,20 @@ def _learn_text(data):
 def run(store, digest_text=None, only=None, slot="morgen"):
     """Lässt das Team einmal arbeiten (slot morgen: alle Agenten, abend: Auswertung des Tages). Jeder Agent bekommt reihum einen
     funktionierenden Schlüssel, bei Fehlern springt der nächste ein. Nur Berichte und Vorschläge, keine Änderungen."""
-    if RUNNING["on"]:
-        return {"ok": False, "error": "Das Team arbeitet gerade."}
     cfg = store.config()
-    keys = active_keys(cfg)
+    keys = active_keys(cfg, store.now())
     if not keys:
         return {"ok": False, "error": "Kein funktionierender Schlüssel. Bitte erst einen eintragen und testen."}
-    RUNNING.update(on=True, step="Zahlen lesen")
+    with LOCK:   # nie zwei Läufe gleichzeitig (Knopf und Zeitplan)
+        if RUNNING["on"]:
+            return {"ok": False, "error": "Das Team arbeitet gerade."}
+        RUNNING.update(on=True, step="Zahlen lesen")
+    keys = [dict(k, _saved_model=k.get("model_ok")) for k in keys]
     all_keys = [k["key"] for k in _cfg_keys(cfg)]
+    now = store.now()
+    day = now.date().isoformat()
+    calls, finished, held = 0, False, False
     try:
-        now = store.now()
-        day = now.date().isoformat()
         data = store.read("ki.json", {"runs": []})
         text = digest_text or channel_text(cfg) + "\n" + digest(store, vorbilder=_small(_docs("vorbilder.json"), ["trend", "muster", "tips"]),
                                      trends=_small(_docs("trends.json"), ["hinweise", "muster", "steigend", "titelbau"]))
@@ -379,7 +480,7 @@ def run(store, digest_text=None, only=None, slot="morgen"):
         roles = TEAM + [BOSS]
         if slot == "abend":
             roles = [r for r in TEAM if r["id"] == "analyst"] + [BOSS]
-        results, calls, down = [], 0, False
+        results, down = [], False
         for i, role in enumerate(roles):
             if only and role["id"] not in only and role["id"] != "chef":
                 continue
@@ -396,6 +497,10 @@ def run(store, digest_text=None, only=None, slot="morgen"):
                 prompt += "\n\nGültige Kanal-IDs: " + ", ".join(targets(cfg))
             if role is BOSS:
                 prompt += "\n\nBerichte des Teams:\n" + "\n\n".join(f"{r['name']}:\n{r['text']}" for r in results if r["ok"]) + _learn_text(data)
+                waiting = [v["titel"] for v in data.get("vorschlaege") or [] if v.get("status") == "offen"]
+                if waiting:
+                    prompt += ("\n\nDiese Fragen an Julius sind noch offen, wiederhole sie nicht (auch nicht anders formuliert): "
+                               + "; ".join(waiting[:8]) + ". Gibt es nichts wirklich Neues, antworte mit {\"schritte\": []}.")
             res = None
             for j in range(len(keys)):   # erster Schlüssel reihum, bei Fehler die nächsten
                 k = keys[(i + j) % len(keys)]
@@ -403,26 +508,36 @@ def run(store, digest_text=None, only=None, slot="morgen"):
                 calls += 1
                 try:
                     out = _clean(complete(k, prompt, max_tokens=900 if role is BOSS or role["id"] == "kanal" else 700), all_keys)
-                    res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": bool(out), "text": out, "key": label}
-                    break
-                except RuntimeError as e:
-                    res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": False, "text": str(e), "key": label}
-                    _update(store, k["id"], lambda x, m=str(e): x.update(test={"ok": False, "msg": m, "at": now.isoformat(timespec="seconds")}))
-                    if used + calls >= limit:
+                    res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": bool(out),
+                           "text": out or "Leere Antwort.", "key": label}
+                    if out and (not (k.get("test") or {}).get("ok", True) or k.get("model_ok") != k.get("_saved_model")):
+                        _update(store, k["id"], lambda x, m=k.get("model_ok"): x.update(
+                            test={"ok": True, "msg": "Funktioniert wieder.", "at": now.isoformat(timespec="seconds")}, model_ok=m))
+                        k["test"], k["_saved_model"] = {"ok": True}, k.get("model_ok")
+                    if out:
                         break
+                except KiError as e:
+                    res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": False, "text": str(e), "key": label}
+                    _update(store, k["id"], lambda x, m=str(e), c=e.code: x.update(
+                        test={"ok": False, "msg": m, "code": c, "at": now.isoformat(timespec="seconds")}))
+                if used + calls >= limit:
+                    break
             if res and not res["ok"] and len(keys) == 1:
                 down = True
             results.append(res)
+        LOCK.acquire()
+        held = True      # ab hier lesen und schreiben wir ki.json in einem Stück (Julius kann gleichzeitig Ja/Nein drücken)
         data = store.read("ki.json", {"runs": []})
         steps = data.get("vorschlaege") or []
         _expire(steps, now)
         boss = next((r for r in results if r["agent"] == "chef" and r["ok"]), None)
         new = []
         if boss:
-            have = {v["titel"] for v in steps if v.get("status") == "offen"}
+            seen = [v["titel"] for v in steps if v.get("status") == "offen" or _recent(v, now, 7)]
             for st in parse_steps(boss["text"]):
-                if st["titel"] in have:
+                if _similar(st["titel"], seen):
                     continue
+                seen.append(st["titel"])
                 st.update(id="v" + uuid.uuid4().hex[:8], at=now.isoformat(timespec="seconds"), status="offen", slot=slot,
                           token=uuid.uuid4().hex + uuid.uuid4().hex[:8])
                 new.append(st)
@@ -441,12 +556,6 @@ def run(store, digest_text=None, only=None, slot="morgen"):
                 if did:
                     st.update(status="umgesetzt", ergebnis=did + " (automatisch)")
         steps = (new + steps)[:KEEP_STEPS]
-        for st in new:   # Julius per ntfy fragen (Knöpfe Ja/Nein antworten direkt an die Zentrale)
-            if st["status"] == "offen" and ASK:
-                try:
-                    ASK(st, cfg)
-                except Exception as e:  # noqa: BLE001
-                    store.log("warn", _clean(f"KI-Frage per ntfy ging nicht raus: {e}", all_keys)[:200])
         entry = {"at": now.isoformat(timespec="seconds"), "day": day, "slot": slot, "results": results, "kanaele": channels}
         data["runs"] = ([entry] + data.get("runs", []))[:KEEP_RUNS]
         data["vorschlaege"] = steps
@@ -455,11 +564,32 @@ def run(store, digest_text=None, only=None, slot="morgen"):
         data["last_day"] = day
         data["calls"] = {"day": day, "n": used + calls}
         store.write("ki.json", data)
+        finished = True
+        held = False
+        LOCK.release()
+        for st in new:   # Julius per ntfy fragen (Knöpfe Ja/Nein antworten direkt an die Zentrale)
+            if st["status"] == "offen" and ASK:
+                try:
+                    ASK(st, cfg)
+                except Exception as e:  # noqa: BLE001
+                    store.log("warn", _clean(f"KI-Frage per ntfy ging nicht raus: {e}", all_keys)[:200])
         store.log("info", f"KI-Team ({slot}) hat gearbeitet: {sum(1 for r in results if r['ok'])} von {len(results)} Berichten, {len(new)} neue Vorschläge.")
         if down and PUSH_ALERT:
             PUSH_ALERT("ki:down:" + day, "KI-Team: Der Schlüssel geht nicht mehr. Bitte in der Zentrale unter KI-Team prüfen.")
         return {"ok": True, "results": results, "neu": len(new)}
     finally:
+        if held:
+            LOCK.release()
+        if not finished and calls:   # Absturz mitten im Lauf: Aufrufe trotzdem zählen und den Lauf als erledigt merken,
+            try:                     # sonst startet der Zeitplan alle 5 Minuten neu und verbraucht Guthaben
+                with LOCK:
+                    d = store.read("ki.json", {"runs": []})
+                    d["calls"] = {"day": day, "n": _calls_today(d, day) + calls}
+                    sl = d.get("slots") or {}
+                    d["slots"] = {day: sorted(set((sl.get(day) or []) + [slot]))}
+                    store.write("ki.json", d)
+            except Exception:  # noqa: BLE001
+                pass
         RUNNING.update(on=False, step="")
 
 
@@ -480,6 +610,7 @@ def decide(store, vid, ja):
         g["ja" if ja else "nein"] = (g.get("ja" if ja else "nein", []) + [v["titel"][:80]])[-12:]
         v["status"] = "umgesetzt" if ja else "verworfen"
         v["entschieden"] = store.now().isoformat(timespec="seconds")
+        v.pop("ergebnis", None)   # alter Fehlversuch („ging gerade nicht“) darf einen neuen Versuch nicht blockieren
         store.write("ki.json", data)
     return v
 
@@ -525,9 +656,9 @@ def tick(store):
     """Alle paar Minuten aufgerufen: Morgen-Lauf ab der eingestellten Stunde, Abend-Lauf ab der zweiten Stunde, je einmal am Tag."""
     cfg = store.config()
     s = settings(cfg)
-    if not s["on"] or not active_keys(cfg):
-        return False
     now = store.now()
+    if not s["on"] or not active_keys(cfg, now):
+        return False
     done = (store.read("ki.json", {}).get("slots") or {}).get(now.date().isoformat(), [])
     for slot, hour in (("morgen", s["hour"]), ("abend", s["hour2"])):
         if now.hour >= hour and slot not in done:
@@ -548,7 +679,7 @@ def summary(store):
             "runs": [{"at": r["at"], "ok": sum(1 for x in r["results"] if x["ok"]), "total": len(r["results"]), "slot": r.get("slot", "morgen")}
                      for r in data.get("runs", [])],
             "team": [{"id": r["id"], "name": r["name"], "icon": r["icon"]} for r in TEAM + [BOSS]],
-            "active": len(active_keys(cfg)),
+            "active": len(active_keys(cfg, now)),
             "offen": [_public_step(v) for v in steps if v.get("status") == "offen"],
             "erledigt": [_public_step(v) for v in steps if v.get("status") in ("umgesetzt", "verworfen")][:6],
             "kanaele": (last or {}).get("kanaele") or {},

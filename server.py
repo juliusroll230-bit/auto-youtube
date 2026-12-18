@@ -3834,6 +3834,8 @@ def ki_ask(v, cfg):
                    {"action": "http", "label": "Nein", "url": url, "method": "POST", "clear": True,
                     "headers": {"Content-Type": "application/json"}, "body": json.dumps({"t": v["token"], "ja": False})},
                    {"action": "view", "label": "Ansehen", "url": push.link(base, "#zentrale/heute")}]
+    else:
+        text += "\nAntworten bitte in der Zentrale unter Heute (die Adresse der Zentrale kennt die App noch nicht)."
     return push.send("Die KI fragt: Darf ich?", text, tags=["robot"], click=push.link(base, "#zentrale/heute"), priority=4, actions=actions)
 
 

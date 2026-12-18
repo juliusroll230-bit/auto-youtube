@@ -1066,6 +1066,12 @@ ansteckbar. 18.12.: „dass die KI mich fragen kann, wenn sie was beheben will, 
   Geht nur, wenn das Handy die Zentrale erreicht (WLAN zu Hause), sonst in der Zentrale antworten.
 - Zentrale: Karte „Die KI fragt dich“ auf Heute (`#kiAskCard`, nur bei offenen Fragen), Reiter KI-Team (Schlüssel, Fragen, Erledigt, Bericht je Kanal und Agent),
   Baukasten-Stecker je Kanal (`ki_ziele`), KI-Bahn in `ablauf.ki_lane` mit Station „Fragen an dich“. `dash["ki"]` wird vor `dash["ablauf"]` gebaut.
+- **Absicherung (18.12.2026, Julius: „was kann noch fehlen, wo kann ein Fehler auftreten, behebe es“):** bis 20 Schlüssel (`MAX_KEYS`).
+  Abgeschaltetes Modell (404) → Ersatz-Modelle je Anbieter (`PROVIDERS[...]["fallback"]`), das funktionierende merkt sich der Schlüssel (`model_ok`), ein selbst eingetragenes Modell wechselt nie still.
+  OpenAI mit `max_completion_tokens` (Denk-Modelle gpt-5/o… mit mehr Platz), Gemini mit mehr `maxOutputTokens` und ohne Denk-Teile, Gemini-Sperre als klarer Fehler (`KiError` mit `code`).
+  Nur 401/403 legen einen Schlüssel still; Netz, 429, 5xx werden nach `RETRY_HOURS` (3) wieder probiert (`_usable`). Nie zwei Läufe gleichzeitig, `ki.json` am Ende unter `LOCK`,
+  Absturz mitten im Lauf zählt die Aufrufe trotzdem (kein Neustart alle 5 Minuten). Chef sieht offene Fragen, gleiche Fragen anders formuliert kommen nicht zweimal (`_similar`, 7 Tage).
+  Nach „ging gerade nicht“ führt ein neues Ja den Schritt wirklich aus (`decide` löscht das alte Ergebnis).
 - Claude liest `#ki` im Claude-Thema (siehe Push) und setzt übernommene Aufgaben im Repo um (PR, nicht selbst mergen). Test: `tests/ki_test.py`.
 
 ## Kanal hinzufügen, großes Board, Knopf „Beheben“ (seit 17.12.2026, Julius' Wunsch)

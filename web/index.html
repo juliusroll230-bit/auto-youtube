@@ -7396,7 +7396,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     pill($("kiStatus"), K.active ? "ok" : keys.length ? "warn" : "warn", K.active ? K.active + " ok" : keys.length ? "Prüfen" : "Kein Schlüssel");
     var box = clear($("kiKeys"));
     keys.forEach(function (k) {
-      var t = k.test, st = h("span", { cls: "pill" }); pill(st, !t ? "warn" : t.ok ? "ok" : "err", !t ? "Nicht getestet" : t.ok ? "Funktioniert" : "Fehler");
+      var t = k.test, st = h("span", { cls: "pill" }); var later = t && !t.ok && t.code !== 401 && t.code !== 403 && t.code !== undefined;   // vorübergehend: App probiert nach 3 Std. selbst neu
+      pill(st, !t ? "warn" : t.ok ? "ok" : later ? "warn" : "err", !t ? "Nicht getestet" : t.ok ? "Funktioniert" : later ? "Probiert später neu" : "Fehler");
       var test = h("button", { cls: "btn", type: "button", text: "Testen" });
       test.addEventListener("click", function () { test.disabled = true; test.textContent = "Testet …"; kiPost("test", { id: k.id }).then(function (r) { toast(r.test.ok ? "Der Schlüssel funktioniert." : "Fehler: " + r.test.msg); }, function (e) { toast(e.message); }); });
       var tg = h("button", { cls: "btn", type: "button", text: k.on ? "Pausieren" : "Wieder an" });
