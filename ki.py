@@ -84,6 +84,10 @@ KEEP_STEPS = 30
 EXPIRE_DAYS = 3
 
 
+# Groq und OpenRouter (Cloudflare) sperren den Standard-Agenten von urllib mit 403 „error code: 1010“.
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+
 def _http(req, timeout):
     """Eigene Funktion, damit Tests ohne Netz laufen."""
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -194,7 +198,7 @@ def _call(k, model, prompt, system, max_tokens, timeout):
     if prov == "anthropic":
         body = {"model": model, "max_tokens": max_tokens, "system": system, "messages": [{"role": "user", "content": prompt}]}
         req = urllib.request.Request(p["url"], data=json.dumps(body).encode(), method="POST", headers={
-            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json", "User-Agent": UA})
         out = _http(req, timeout)
         return "".join(b.get("text", "") for b in out.get("content") or [] if b.get("type") == "text").strip()
     if prov in ("openai", "kompatibel"):
@@ -208,7 +212,7 @@ def _call(k, model, prompt, system, max_tokens, timeout):
         else:
             body["max_tokens"] = max_tokens
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
-            "Authorization": "Bearer " + key, "content-type": "application/json"})
+            "Authorization": "Bearer " + key, "content-type": "application/json", "User-Agent": UA})
         out = _http(req, timeout)
         choices = out.get("choices") or []
         return ((choices[0].get("message") or {}).get("content") or "").strip() if choices else ""
@@ -216,7 +220,7 @@ def _call(k, model, prompt, system, max_tokens, timeout):
         body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"maxOutputTokens": max(max_tokens * 4, 1024)}}
         req = urllib.request.Request(p["url"].format(model=model), data=json.dumps(body).encode(), method="POST", headers={
-            "x-goog-api-key": key, "content-type": "application/json"})
+            "x-goog-api-key": key, "content-type": "application/json", "User-Agent": UA})
         out = _http(req, timeout)
         cands = out.get("candidates") or []
         if not cands:
