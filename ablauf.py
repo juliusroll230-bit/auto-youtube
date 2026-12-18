@@ -285,6 +285,33 @@ def mia_lane(d, now):
     return {"id": "mia", "name": "Mia", "sub": "Twitch", "nodes": nodes}
 
 
+def ki_lane(d, now):
+    """KI-Team (seit 17.12.2026): Schlüssel, vier Agenten und der Chef. Nur Berichte, nichts wird von selbst geändert."""
+    k = d.get("ki") or {}
+    keys, active, run, last = k.get("keys") or [], k.get("active", 0), k.get("running") or {}, k.get("last")
+    if not keys:
+        return {"id": "ki", "name": "KI-Team", "sub": "Berichte", "nodes": [
+            _node("schluessel", "Schlüssel", "key", "off", "–", "Noch kein Schlüssel. Im Reiter KI-Team eintragen.", "zentrale/ki")]}
+    bad = [x for x in keys if x.get("test") and not x["test"].get("ok")]
+    nodes = [_node("schluessel", "Schlüssel", "key", "ok" if active else "err", f"{active} von {len(keys)} ok",
+                   "Alle Schlüssel funktionieren." if not bad else f"{bad[0]['label']}: {bad[0]['test'].get('msg', '')}"[:160], "zentrale/ki")]
+    res = {r["agent"]: r for r in (last or {}).get("results", [])}
+    for t in k.get("team") or []:
+        r = res.get(t["id"])
+        if run.get("on") and run.get("step") == t["name"]:
+            st, val, info = "work", "arbeitet", "Arbeitet gerade."
+        elif not active:
+            st, val, info = "off", "–", "Kein funktionierender Schlüssel."
+        elif r is None:
+            st, val, info = "off", "wartet", "Noch kein Bericht."
+        elif r["ok"]:
+            st, val, info = "ok", _hhmm(last["at"]) + " Uhr", (r["text"] or "")[:160]
+        else:
+            st, val, info = "warn", "Fehler", (r["text"] or "")[:160]
+        nodes.append(_node(t["id"], t["name"], "brain" if t["id"] == "chef" else "spark", st, val, info, "zentrale/ki"))
+    return {"id": "ki", "name": "KI-Team", "sub": f"{len(k.get('targets') or [])} Kanäle angesteckt", "nodes": nodes}
+
+
 def video_track(d, now, n_next=5, n_done=3):
     """Jedes Video auf seinem Weg: die nächsten Skripte und die letzten Uploads mit Schritt-Punkten."""
     rows = []
@@ -306,7 +333,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -346,6 +373,7 @@ CHANNELS = [
                                      ((d.get("relax_channel") or {}).get("pxen") or {}).get("channel")), "Pixel Body"),
     ("en", "en", lambda d: ((d.get("en") or {}).get("connected"), (d.get("en") or {}).get("expired"), (d.get("en") or {}).get("channel")), "Englisch"),
     ("mia", "mia", lambda d: (bool((d.get("mia") or {}).get("configured")), False, None), "Mia"),
+    ("ki", "zentrale/ki", lambda d: (bool((d.get("ki") or {}).get("keys")), False, None), "KI-Team"),
 ]
 
 
@@ -379,7 +407,7 @@ def channels(d, lanes):
         out.append({"id": lid, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
                     "sub": lane.get("sub") or "", "tab": tab, "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
                     "connected": bool(conn), "expired": bool(exp), "views": views, "subs": subs,
-                    "youtube": lid != "mia", "status": lane.get("status") or "off",
+                    "youtube": lid not in ("mia", "ki"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
                     "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
                     "videos": _num(ch.get("videos"))})
     return out

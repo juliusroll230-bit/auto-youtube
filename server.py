@@ -35,6 +35,7 @@ import abgabe
 import agents
 import ablauf
 import hilfe
+import ki
 import mia
 import push
 import videocheck
@@ -783,6 +784,16 @@ def push_worker():
         except Exception:  # noqa: BLE001
             traceback.print_exc()
         time.sleep(60)
+
+
+def ki_worker():
+    """Eigener Faden: alle 5 Minuten schauen, ob das KI-Team heute schon gearbeitet hat (nur Berichte, keine Änderungen)."""
+    while True:
+        try:
+            ki.tick(store)
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        time.sleep(300)
 
 
 def mia_worker():
@@ -2663,6 +2674,7 @@ class Handler(BaseHTTPRequestHandler):
             dash["ablauf"] = store._safe(lambda: ablauf.build(dash, store.now()), {})  # Ablauf-Übersicht wie n8n (12.12.2026)
             LAST["ablauf"] = dash["ablauf"]  # für den Knopf „Beheben“ (17.12.2026)
             dash["hilfe"] = (store.read("hilfe.json", []) or [])[-5:]
+            dash["ki"] = store._safe(lambda: ki.summary(store), {})  # KI-Team (17.12.2026)
             return self.send(200, dash)
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
@@ -3428,6 +3440,44 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/vorschlaege/refresh":
             background(vorschlaege.refresh)
             return self.send(200, {"ok": True})
+        if p.startswith("/api/ki/"):
+            act = p[len("/api/ki/"):]
+            try:
+                if act == "add":
+                    kid = ki.add(store, data.get("provider", ""), data.get("key", ""), data.get("label", ""), data.get("model", ""),
+                                 data.get("base_url", ""))
+                    return self.send(200, {"ok": True, "id": kid, "test": ki.test(store, kid)})
+                if act == "test":
+                    return self.send(200, {"ok": True, "test": ki.test(store, str(data.get("id", "")))})
+                if act == "remove":
+                    ki.remove(store, str(data.get("id", "")))
+                    return self.send(200, {"ok": True})
+                if act == "toggle":
+                    ki.set_on(store, str(data.get("id", "")), bool(data.get("on")))
+                    return self.send(200, {"ok": True})
+                if act == "settings":
+                    ch = {}
+                    if "on" in data:
+                        ch["ki_on"] = bool(data["on"])
+                    if "hour" in data:
+                        hr = int(data["hour"])
+                        if not 0 <= hr <= 23:
+                            return self.send(400, {"error": "Die Uhrzeit muss zwischen 0 und 23 Uhr liegen."})
+                        ch["ki_hour"] = hr
+                    if "targets" in data:
+                        ch["ki_ziele"] = [x for x in data["targets"] if x in ki.PLUGGABLE]
+                    store.save_config(**ch)
+                    return self.send(200, {"ok": True})
+                if act == "run":
+                    if ki.RUNNING["on"]:
+                        return self.send(200, {"ok": True, "running": True})
+                    if not ki.active_keys(store.config()):
+                        return self.send(400, {"error": "Kein funktionierender Schlüssel. Bitte erst einen eintragen und testen."})
+                    background(ki.run, store)
+                    return self.send(200, {"ok": True, "running": True})
+            except (ValueError, TypeError) as e:
+                return self.send(400, {"error": str(e)})
+            return self.send(404, {"error": "Unbekannt."})
         if p == "/api/push/settings":
             changes = {}
             if "on" in data:
@@ -3757,6 +3807,7 @@ def kanalwunsch(name, idee):
 
 def main():
     store.init()
+    ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     store.LISTENERS.append(live_push)
     clips.stale_cleanup()
     threading.Thread(target=scheduler, daemon=True).start()
@@ -3766,6 +3817,7 @@ def main():
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
     threading.Thread(target=mia_worker, daemon=True).start()
+    threading.Thread(target=ki_worker, daemon=True).start()
     threading.Thread(target=ready_worker, daemon=True).start()
     background(warm_thumbs)
     print(f"Shorts-Zentrale läuft auf Port {PORT}", flush=True)
