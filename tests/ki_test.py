@@ -289,4 +289,63 @@ src = open(os.path.join(os.path.dirname(HERE), "server.py"), encoding="utf-8").r
 assert "n > 2048" in src and "isinstance(data, dict)" in src                      # /ki/antwort: klein und nur Objekte
 assert "if not ja or not v.get(\"neu\")" in src and "ki._public_step(v)" in src       # nichts doppelt, kein Einmal-Code in der Antwort
 assert "max_calls" in src and "Die Zahl der Aufrufe pro Tag" in src
+
+# Vorübergehende Fehler (503, Zeitüberschreitung): kurz wiederholen, dann nächstes Modell; Schlüsselfehler nie wiederholen
+ki.RETRY_PAUSES = ()
+state = {"n": 0, "models": []}
+
+
+def flaky(req, timeout):
+    state["n"] += 1
+    if state["n"] < 3:
+        raise urllib.error.HTTPError(req.full_url, 503, "x", {}, None)
+    return {"candidates": [{"content": {"parts": [{"text": "gemini ok"}]}}]}
+
+
+ki.RETRY_PAUSES = (0, 0)
+ki._http = flaky
+kg = {"provider": "google", "key": "AIzaTESTTESTTESTTEST1234"}
+assert ki.complete(kg, "hi") == "gemini ok" and state["n"] == 3, state   # 2 Mal 503, dritter Versuch klappt
+
+
+def always_503(req, timeout):
+    state["models"].append(req.full_url)
+    raise urllib.error.HTTPError(req.full_url, 503, "x", {}, None)
+
+
+ki._http = always_503
+try:
+    ki.complete({"provider": "google", "key": "AIzaTESTTESTTESTTEST1234"}, "hi")
+    raise AssertionError("503 hätte einen Fehler geben müssen")
+except ki.KiError as e:
+    assert e.code == 503, e
+assert len(state["models"]) == 9 and len({u for u in state["models"]}) == 3, state["models"]   # 3 Modelle je 3 Versuche
+
+
+def timeout_http(req, timeout):
+    raise TimeoutError("The read operation timed out")
+
+
+ki._http = timeout_http
+try:
+    ki.complete({"provider": "kompatibel", "key": "gsk_TESTTESTTESTTEST1234", "base_url": "https://api.example.com/v1", "model": "m"}, "hi")
+    raise AssertionError("Zeitüberschreitung hätte einen Fehler geben müssen")
+except ki.KiError as e:
+    assert "TimeoutError" in str(e), e
+state["n"] = 0
+
+
+def always_401(req, timeout):
+    state["n"] += 1
+    raise urllib.error.HTTPError(req.full_url, 401, "x", {}, None)
+
+
+ki._http = always_401
+try:
+    ki.complete(kg, "hi")
+except ki.KiError as e:
+    assert e.code == 401
+assert state["n"] == 1, state   # Schlüssel falsch: keine Wiederholung
+ki._http = fake_http
+ki.RETRY_PAUSES = ()
 print("ki_test ok")

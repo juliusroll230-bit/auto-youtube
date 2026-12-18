@@ -14,6 +14,7 @@ import json
 import re
 import threading
 import uuid
+import time
 import urllib.error
 import urllib.request
 
@@ -31,6 +32,8 @@ PROVIDERS = {
 }
 MAX_KEYS = 20          # 18.12.2026: vorher 8, Julius will viele Schlüssel eintragen
 RETRY_HOURS = 3        # ein Schlüssel mit vorübergehendem Fehler (Zeitüberschreitung, 429, 5xx) wird danach wieder probiert
+TRANSIENT = (429, 500, 502, 503, 504, 529)   # vorübergehend: kurz warten, nochmal, dann nächstes Modell
+RETRY_PAUSES = (2, 6)  # Sekunden vor Versuch 2 und 3 (Tests setzen ()) 
 PERMANENT = (401, 403) # nur diese Fehler legen einen Schlüssel still, bis Julius ihn neu testet
 
 
@@ -231,34 +234,41 @@ def _call(k, model, prompt, system, max_tokens, timeout):
     raise KiError("Unbekannter Anbieter.")
 
 
-def complete(k, prompt, system=SYSTEM, max_tokens=700, timeout=60):
-    """Eine Anfrage an die KI hinter dem Schlüssel k, gibt den Text zurück. Ist das Modell abgeschaltet (404), probiert es die
-    Ersatz-Modelle und merkt sich das funktionierende (model_ok). Fehler als KiError ohne Schlüssel im Text."""
+def complete(k, prompt, system=SYSTEM, max_tokens=700, timeout=90):
+    """Eine Anfrage an die KI hinter dem Schlüssel k, gibt den Text zurück. Ist das Modell abgeschaltet (404), überlastet (503),
+    zu langsam oder kurz nicht erreichbar, wartet es kurz und probiert es noch zweimal, danach das nächste Ersatz-Modell
+    (das funktionierende merkt sich der Schlüssel als model_ok). Fehler als KiError ohne Schlüssel im Text."""
     if k.get("provider") not in PROVIDERS:
         raise KiError("Unbekannter Anbieter.")
     key = k["key"]
     err = None
     for model in _models(k):
-        try:
-            text = _call(k, model, prompt, system, max_tokens, timeout)
-            if not k.get("model"):
-                k["model_ok"] = model
-            return text
-        except KiError as e:
-            raise KiError(_clean(str(e), [key]), e.code) from None
-        except urllib.error.HTTPError as e:
+        for attempt in range(len(RETRY_PAUSES) + 1):
+            again = attempt < len(RETRY_PAUSES)
             try:
-                detail = e.read().decode("utf-8", "replace")[:200]
-            except Exception:  # noqa: BLE001
-                detail = ""
-            hint = {400: "Anfrage abgelehnt.", 401: "Schlüssel wird nicht angenommen.", 403: "Schlüssel hat keine Rechte.",
-                    404: f"Modell {model} nicht gefunden.", 429: "Zu viele Anfragen oder Guthaben leer.",
-                    529: "Der Anbieter ist gerade überlastet."}.get(e.code, "Der Anbieter hat gerade ein Problem." if e.code >= 500 else "")
-            err = KiError(_clean(f"Fehler {e.code}. {hint} {detail}", [key]).strip(), e.code)
-            if e.code != 404:
-                raise err from None
-        except Exception as e:  # noqa: BLE001
-            raise KiError(_clean(f"{type(e).__name__}: {e}", [key])[:200]) from None
+                text = _call(k, model, prompt, system, max_tokens, timeout)
+                if not k.get("model"):
+                    k["model_ok"] = model
+                return text
+            except KiError as e:
+                raise KiError(_clean(str(e), [key]), e.code) from None
+            except urllib.error.HTTPError as e:
+                try:
+                    detail = e.read().decode("utf-8", "replace")[:200]
+                except Exception:  # noqa: BLE001
+                    detail = ""
+                hint = {400: "Anfrage abgelehnt.", 401: "Schlüssel wird nicht angenommen.", 403: "Schlüssel hat keine Rechte.",
+                        404: f"Modell {model} nicht gefunden.", 429: "Zu viele Anfragen oder Guthaben leer.",
+                        529: "Der Anbieter ist gerade überlastet."}.get(e.code, "Der Anbieter hat gerade ein Problem." if e.code >= 500 else "")
+                err = KiError(_clean(f"Fehler {e.code}. {hint} {detail}", [key]).strip(), e.code)
+                if e.code == 404:
+                    break                       # Modell gibt es nicht mehr: gleich das nächste
+                if e.code not in TRANSIENT:
+                    raise err from None         # Schlüssel oder Anfrage falsch: Wiederholen hilft nicht
+            except Exception as e:  # noqa: BLE001   Zeitüberschreitung, Netz weg
+                err = KiError(_clean(f"{type(e).__name__}: {e}", [key])[:200])
+            if again:
+                time.sleep(RETRY_PAUSES[attempt])
     raise err or KiError("Kein Modell gefunden.", 404)
 
 
@@ -268,7 +278,7 @@ def test(store, kid):
     if not k:
         raise ValueError("Schlüssel nicht gefunden.")
     try:
-        text = complete(k, "Antworte nur mit dem Wort: bereit", max_tokens=200, timeout=30)
+        text = complete(k, "Antworte nur mit dem Wort: bereit", max_tokens=200, timeout=45)
         res = {"ok": bool(text), "msg": (f"Funktioniert ({k.get('model') or k.get('model_ok')})." if text else "Keine Antwort."),
                "at": store.now().isoformat(timespec="seconds")}
     except KiError as e:
