@@ -2944,13 +2944,20 @@ class Handler(BaseHTTPRequestHandler):
             return webhook_video(self)
         if path == "/ki/antwort":   # Knopf Ja/Nein aus der ntfy-Nachricht: ohne Passwort, nur mit Einmal-Code des Vorschlags
             try:
-                data = self.body()
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > 2048:   # ohne Passwort erreichbar: nur kleine Anfragen lesen
+                    return self.send(413, {"error": "Zu groß."})
+                data = json.loads(self.rfile.read(n) or b"{}") if n else {}
+                if not isinstance(data, dict):
+                    raise ValueError("kein Objekt")
             except ValueError:
                 return self.send(400, {"error": "Kaputte Anfrage."})
             vid = ki.by_token(store, data.get("t"))
             if not vid:
                 return self.send(404, {"error": "Diese Frage ist schon beantwortet oder abgelaufen."})
             st, body = ki_vorschlag(vid, bool(data.get("ja")))
+            if body.get("offen"):
+                return self.send(st, {"ok": True, "text": "Das ging gerade nicht. Die Frage bleibt offen, bitte später noch einmal."})
             return self.send(st, {"ok": True, "text": body.get("did") or ("Nachricht an Claude geschickt." if body.get("sent") else "Erledigt.")})
         if not self.authorized():
             return
@@ -3481,6 +3488,11 @@ class Handler(BaseHTTPRequestHandler):
                         ch["ki_hour2"] = h2
                     if "auto_sicher" in data:
                         ch["ki_auto_sicher"] = bool(data["auto_sicher"])
+                    if "max_calls" in data:
+                        mc = int(data["max_calls"])
+                        if not 1 <= mc <= 100:
+                            return self.send(400, {"error": "Die Zahl der Aufrufe pro Tag muss zwischen 1 und 100 liegen."})
+                        ch["ki_max_calls"] = mc
                     if "targets" in data:
                         ch["ki_ziele"] = [x for x in data["targets"] if x in ki.PLUGGABLE]
                     store.save_config(**ch)
@@ -3796,8 +3808,9 @@ def ki_vorschlag(vid, ja):
     """Julius sagt Ja oder Nein zu einem Vorschlag des KI-Teams (seit 18.12.2026). Ja: sichere Schritte macht die App sofort, alles
     andere geht als Aufgabe an Claude (ntfy #ki) mit Prompt zum Kopieren. Gibt (Status, Antwort) zurück."""
     v = ki.decide(store, vid, ja)
-    if not ja or v.get("ergebnis"):
-        return 200, {"ok": True, "vorschlag": v}
+    pub = ki._public_step(v)   # nie den Einmal-Code zurückgeben
+    if not ja or not v.get("neu"):   # Nein, schon entschieden oder ein zweiter Tap gleichzeitig: nichts doppelt tun
+        return 200, {"ok": True, "vorschlag": pub}
     cfg = store.config()
     if v["art"] == "aktion":
         did = safe_run(v["aktion"], cfg)
@@ -3805,8 +3818,8 @@ def ki_vorschlag(vid, ja):
             ki.finish(store, vid, did)
         else:   # nichts passiert: offen lassen, damit Julius es später noch einmal versuchen kann
             ki.finish(store, vid, "Das ging gerade nicht (läuft schon oder ist nicht eingerichtet). Bitte später noch einmal.", status="offen")
-        store.log("info", f"KI-Vorschlag umgesetzt: {v['titel'][:80]}. {did}")
-        return 200, {"ok": True, "did": did, "vorschlag": v}
+        store.log("info", f"KI-Vorschlag {'umgesetzt' if did else 'nicht möglich'}: {v['titel'][:80]}. {did}")
+        return 200, {"ok": True, "did": did, "offen": not did, "vorschlag": pub}
     text = ki.task_prompt(v)
     sent = False
     try:
@@ -3816,7 +3829,7 @@ def ki_vorschlag(vid, ja):
         store.log("warn", f"KI-Nachricht ging nicht raus: {e}")
     ki.finish(store, vid, "Nachricht an Claude geschickt." if sent else "Prompt zum Kopieren ist bereit.")
     store.log("info", f"KI-Vorschlag an Claude: {v['titel'][:80]}")
-    return 200, {"ok": True, "sent": sent, "prompt": text, "vorschlag": v}
+    return 200, {"ok": True, "sent": sent, "prompt": text, "vorschlag": pub}
 
 
 def ki_ask(v, cfg):
