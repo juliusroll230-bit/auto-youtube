@@ -301,6 +301,14 @@ tr.is-next td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 30px; font-weight: 600; letter-spacing: .14em; padding: 14px; text-align: center; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(0, 0, 0, .3); }
 details summary { cursor: pointer; font-weight: 600; }
 details[open] summary { margin-bottom: 12px; }
+.ki-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.08)); }
+.ki-row b { font-weight: 650; }
+.ki-row .sub { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.ki-form { display: grid; gap: 12px; margin-top: 14px; max-width: 520px; }
+.ki-rep { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.04); }
+.ki-rep h3 { margin: 0 0 6px; font-size: 14px; }
+.ki-rep .t { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.ki-rep .k { font-size: 12px; color: var(--ink-2); }
 .msg { font-size: 13px; }
 .msg.err { color: var(--err); }
 .msg.ok { color: var(--ok); }
@@ -1481,6 +1489,30 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <div class="card fl-c" id="flowTrackCard">
         <div class="card-h"><div><h2>Jedes Video auf seinem Weg</h2><div class="sub">Die letzten Uploads und die nächsten Shorts auf dem Hauptkanal</div></div></div>
         <div class="card-b"><div class="fl-track" id="flowTrack"></div></div>
+      </div>
+      <div class="card" id="kiCard">
+        <div class="card-h"><div><h2>KI-Schlüssel</h2><div class="sub">Hier trägst du Schlüssel von KI-Anbietern ein. Die KI dahinter arbeitet dann für alle Kanäle.</div></div><span class="pill" id="kiStatus"></span></div>
+        <div class="card-b form">
+          <div id="kiKeys"></div>
+          <form id="kiForm" class="ki-form" autocomplete="off">
+            <div class="field"><label for="kiProv">Anbieter</label><select id="kiProv"></select></div>
+            <div class="field"><label for="kiKey">API-Schlüssel</label><input id="kiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Schlüssel einfügen"></div>
+            <div class="field"><label for="kiLabel">Name (optional)</label><input id="kiLabel" autocomplete="off" maxlength="40" placeholder="zum Beispiel Claude Haupt"></div>
+            <div class="field ki-more" id="kiUrlF" hidden><label for="kiUrl">Adresse des Dienstes</label><input id="kiUrl" autocomplete="off" spellcheck="false" placeholder="https://api.dienst.de/v1"></div>
+            <div class="field ki-more"><label for="kiModel">Modell (leer = Standard)</label><input id="kiModel" autocomplete="off" spellcheck="false" placeholder="Standard des Anbieters"></div>
+            <div class="row"><button class="btn primary" type="submit">Schlüssel speichern und testen</button><span class="msg" id="kiMsg"></span></div>
+          </form>
+          <p class="muted">Der Schlüssel bleibt nur auf deinem Server. Hier siehst du später nur die letzten 4 Zeichen.</p>
+        </div>
+      </div>
+      <div class="card" id="kiTeamCard">
+        <div class="card-h"><div><h2>KI-Team</h2><div class="sub" id="kiTeamSub">Analyst, Coach, Scout, Wächter und Chef</div></div><span class="pill" id="kiTeamPill"></span></div>
+        <div class="card-b">
+          <p class="muted">Das Team liest die Zahlen aller Videos, die Vorbild-Kanäle und den Trend-Radar und schreibt Vorschläge. Es lädt nichts hoch und ändert nichts von selbst.</p>
+          <div class="row"><button class="btn primary" type="button" id="kiRun">Team jetzt arbeiten lassen</button><span class="msg" id="kiRunMsg"></span></div>
+          <div id="kiAuto"></div>
+          <div id="kiReports"></div>
+        </div>
       </div>
       <div class="card go-c" id="goCard" hidden>
         <div class="card-h"><div><h2>Loslegen mit Clips</h2><div class="sub" id="goSub"></div></div><div class="go-ring" id="goRing" aria-hidden="true"></div></div>
@@ -4883,13 +4915,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function zbBoard(d) {
     var board = $("zbBoard"), chans = zbChans(d);
     var shown = chans.filter(function (c) { return (!ZB.ch || c.id === ZB.ch) && (!ZB.err || c.status === "err" || c.status === "warn"); });
-    var key = JSON.stringify([ZB.ch, ZB.err, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
+    var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
     var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
     $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
     if (board.dataset.k === key) return;
     board.dataset.k = key;
     clear(board);
-    ZB.links = [];
+    ZB.links = []; ZB.plugs = [];
     var svg = s("svg", { "aria-hidden": "true" });
     svg.setAttribute("class", "zb-svg");
     board.appendChild(svg);
@@ -4909,7 +4941,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     shown.forEach(function (c) {
       var lane = zbLane(d, c.id) || { nodes: [] };
       var row = h("div", { cls: "zb-lane", "data-st": c.status, "data-id": c.id });
-      var nums = c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : "nicht verbunden")
+      var nums = c.id === "ki" ? ((kiS.active || 0) + " Schlüssel ok") : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : "nicht verbunden")
         : (c.subs != null ? nf.format(c.subs) + " Follower" : c.connected ? "Twitch" : "nicht eingerichtet");
       var chKids = [h("div", { cls: "zb-ch-r" }, [zbAvatar(c), h("span", { style: "min-width:0;flex:1" }, [h("b", { text: c.short || c.name }), h("small", { text: nums || "Noch keine Zahlen" })]), zbDot(c.status)])];
       if (c.info && (c.status === "err" || c.status === "warn")) chKids.push(h("div", { cls: "zb-hint", text: c.info }));
@@ -4933,6 +4965,21 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       out.setAttribute("aria-label", "Ergebnis " + (c.short || c.name) + ": " + ZB_WORD[c.status]);
       row.appendChild(out);
       ZB.links.push([prev, out, c.status, c.id]);
+      if (c.youtube) {   // KI-Stecker: das KI-Team an diesen Kanal anstecken (seit 17.12.2026)
+        var on = (kiS.targets || []).indexOf(c.id) !== -1;
+        var plug = h("button", { type: "button", cls: "zb-plug" + (on ? " on" : ""), "aria-pressed": String(on), title: on ? "KI ist angesteckt. Antippen zum Abstecken." : "KI anstecken", "aria-label": "KI an " + (c.short || c.name) + (on ? " abstecken" : " anstecken") });
+        plug.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg>';
+        plug.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var t = (kiS.targets || []).slice(), i = t.indexOf(c.id);
+          if (i === -1) t.push(c.id); else t.splice(i, 1);
+          boardSound(i === -1 ? "in" : "out");
+          plug.classList.toggle("on", i === -1); plug.setAttribute("aria-pressed", String(i === -1));
+          kiPost("settings", { targets: t }).then(function () { toast(i === -1 ? "KI ist an " + (c.short || c.name) + " angesteckt." : "KI ist abgesteckt."); }, function (er) { toast(er.message); });
+        });
+        row.appendChild(plug);
+        ZB.plugs.push([c.id, plug]);
+      }
       row.appendChild(zbPop(c, lane, shown.length > 2 && idxLane >= shown.length - 2));
       row.addEventListener("mouseenter", function () { zbHot(c.id); zbPopOpen(row, true); });
       row.addEventListener("mouseleave", function () { zbHot(null); zbPopOpen(row, false); });
@@ -4941,6 +4988,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       lanesBox.appendChild(row);
       idxLane++;
     });
+    var kiOut = lanesBox.querySelector('.zb-lane[data-id="ki"] .zb-n.out');
+    if (kiOut) ZB.plugs.forEach(function (P) { if ((kiS.targets || []).indexOf(P[0]) !== -1) ZB.links.push([kiOut, P[1], (kiS.running || {}).on ? "work" : "ok", "ki", "ki"]); });
     var animate = ZB.anim && !REDUCE;
     if (animate) { board.classList.add("zb-anim"); setTimeout(function () { board.classList.remove("zb-anim"); }, 900); }
     requestAnimationFrame(function () { zbDraw(animate); ZB.anim = false; });
@@ -4968,14 +5017,19 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       if (!a.width || !b.width) return;
       var x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top, x2 = b.left - br.left, y2 = b.top + b.height / 2 - br.top;
       var dx = Math.max(14, (x2 - x1) * .5), dd = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + (x1 + dx).toFixed(1) + " " + y1.toFixed(1) + " " + (x2 - dx).toFixed(1) + " " + y2.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+      if (L[4] === "ki") {   // KI-Kabel läuft im Rand rechts neben den Reihen zum Stecker
+        x1 = a.right - br.left; x2 = b.right - br.left; y2 = b.top + b.height / 2 - br.top;
+        var gx = Math.max(x1, x2) + 20 + (i % 5) * 4;
+        dd = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + gx.toFixed(1) + " " + y1.toFixed(1) + " " + gx.toFixed(1) + " " + y2.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+      }
       var st = L[2] || "off";
       var g = s("path", { d: dd, pathLength: "1", "data-lane": L[3] }), p = s("path", { d: dd, pathLength: "1", "data-lane": L[3], id: "zbp" + i });
       g.setAttribute("class", "zb-g " + st); p.setAttribute("class", "zb-l " + st);
       if (animate) { g.style.transitionDelay = p.style.transitionDelay = Math.min(i * 22, 500) + "ms"; }
       svg.append(g, p);
-      if (st === "work" && !REDUCE) {  // arbeitet gerade: ein Punkt läuft das Kabel entlang
-        var c = s("circle", { r: "2.6" }); c.setAttribute("class", "zb-dot");
-        var m = s("animateMotion", { dur: "2.2s", repeatCount: "indefinite" });
+      if ((st === "work" || (st === "ok" && i % 2 === 0)) && !REDUCE) {  // work: heller Punkt läuft das Kabel entlang, ok: leiser, langsamer Punkt
+        var calm = st === "ok", c = s("circle", { r: calm ? "1.8" : "2.6" }); c.setAttribute("class", "zb-dot" + (calm ? " calm" : ""));
+        var m = s("animateMotion", { dur: calm ? (4 + (i % 4)) + "s" : "2.2s", repeatCount: "indefinite", begin: calm ? ((i * 0.37) % 3).toFixed(2) + "s" : "0s" });
         var mp = s("mpath"); mp.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#zbp" + i); mp.setAttribute("href", "#zbp" + i);
         m.appendChild(mp); c.appendChild(m); svg.appendChild(c);
       }
@@ -6891,7 +6945,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     qcBrandName(d);
     // Nur der sichtbare Reiter zeichnet (Diagramme, Agenten-Dorf, Galerie); beim Reiterwechsel kommt render() erneut
     var pg = NAV.page;
-    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); renderCenter(d, sch); renderFlow(d); }
+    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); renderCenter(d, sch); renderFlow(d); renderKi(d); }
     renderMoney(d);
     renderCommunity(d);
     renderClipiMoney(d);
@@ -7258,8 +7312,73 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     into.appendChild(h("div", { cls: "acts" }, [go]));
   }
+  // KI-Team (seit 17.12.2026): Schlüssel verwalten, Team starten, Berichte zeigen. Daten: d.ki aus ki.py. Nie der Schlüssel selbst.
+  function kiPost(path, body) {
+    return fetch("api/ki/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Fehler"); return j; }); })
+      .then(function (j) { load(); return j; });
+  }
+  function kiTimer() {
+    if (S.kiT) return;
+    S.kiT = setInterval(function () { if (!((S.d || {}).ki || {}).running || !S.d.ki.running.on) { clearInterval(S.kiT); S.kiT = null; return; } load(); }, 4000);
+  }
+  function renderKi(d) {
+    var K = d.ki || {}, keys = K.keys || [], prov = $("kiProv");
+    if (!prov.options.length) (K.providers || []).forEach(function (p) { prov.appendChild(h("option", { value: p.id, text: p.name })); });
+    $("kiUrlF").hidden = prov.value !== "kompatibel";
+    pill($("kiStatus"), K.active ? "ok" : keys.length ? "warn" : "warn", K.active ? K.active + " ok" : keys.length ? "Prüfen" : "Kein Schlüssel");
+    var box = clear($("kiKeys"));
+    keys.forEach(function (k) {
+      var t = k.test, st = h("span", { cls: "pill" }); pill(st, !t ? "warn" : t.ok ? "ok" : "err", !t ? "Nicht getestet" : t.ok ? "Funktioniert" : "Fehler");
+      var test = h("button", { cls: "btn", type: "button", text: "Testen" });
+      test.addEventListener("click", function () { test.disabled = true; test.textContent = "Testet …"; kiPost("test", { id: k.id }).then(function (r) { toast(r.test.ok ? "Der Schlüssel funktioniert." : "Fehler: " + r.test.msg); }, function (e) { toast(e.message); }); });
+      var tg = h("button", { cls: "btn", type: "button", text: k.on ? "Pausieren" : "Wieder an" });
+      tg.addEventListener("click", function () { kiPost("toggle", { id: k.id, on: !k.on }); });
+      var rm = h("button", { cls: "btn danger", type: "button", text: "Entfernen" });
+      rm.addEventListener("click", function () { if (rm.dataset.sure) kiPost("remove", { id: k.id }); else { rm.dataset.sure = "1"; rm.textContent = "Wirklich entfernen?"; } });
+      box.appendChild(h("div", { cls: "ki-row" }, [
+        h("b", { text: k.label }), h("span", { cls: "sub", text: k.provider_name + " · " + k.model + " · …" + k.tail + (k.on ? "" : " · pausiert") + (t && !t.ok ? " · " + t.msg : "") }),
+        st, test, uiDots("ki-" + k.id, [tg, rm], "Mehr zu diesem Schlüssel")]));
+    });
+    var run = K.running || {};
+    var hasRun = (K.active || 0) > 0;
+    $("kiRun").disabled = !S.live || !hasRun || !!run.on;
+    $("kiRun").textContent = run.on ? "Team arbeitet: " + (run.step || "…") : "Team jetzt arbeiten lassen";
+    pill($("kiTeamPill"), run.on ? "live" : hasRun ? "ok" : "warn", run.on ? "Arbeitet" : hasRun ? "Bereit" : "Schlüssel fehlt");
+    if (run.on) kiTimer();
+    var st2 = K.settings || {}, au = clear($("kiAuto"));
+    au.appendChild(h("p", { cls: "muted", text: st2.on ? "Läuft automatisch: jeden Tag ab " + st2.hour + " Uhr." : "Automatik ist aus." }));
+    var tgl = h("button", { cls: "btn", type: "button", text: st2.on ? "Automatik ausschalten" : "Automatik einschalten" });
+    tgl.addEventListener("click", function () { kiPost("settings", { on: !st2.on }); });
+    au.appendChild(uiDots("ki-auto", [tgl], "Automatik"));
+    var rep = clear($("kiReports")), last = K.last;
+    if (!last) { rep.appendChild(h("p", { cls: "muted", text: "Noch kein Bericht. Trag einen Schlüssel ein und lass das Team einmal arbeiten." })); return; }
+    rep.appendChild(h("p", { cls: "label", text: "Bericht vom " + fDayS.format(new Date(last.at)) + ", " + fTime.format(new Date(last.at)) + " Uhr" }));
+    last.results.slice().sort(function (a, b) { return (b.agent === "chef") - (a.agent === "chef"); }).forEach(function (r) {
+      rep.appendChild(h("div", { cls: "ki-rep" }, [h("h3", { text: r.icon + " " + r.name }), h("div", { cls: "k", text: "mit " + r.key + (r.ok ? "" : " · Fehler") }), h("div", { cls: "t", text: r.text })]));
+    });
+  }
+  function kiInit() {
+    $("kiProv").addEventListener("change", function () { $("kiUrlF").hidden = $("kiProv").value !== "kompatibel"; });
+    $("kiKey").addEventListener("input", function () {   // Anbieter am Anfang des Schlüssels erkennen
+      var v = $("kiKey").value.trim(), g = v.indexOf("sk-ant-") === 0 ? "anthropic" : v.indexOf("AIza") === 0 ? "google" : v.indexOf("sk-") === 0 ? "openai" : "";
+      if (g && $("kiProv").value !== g) { $("kiProv").value = g; $("kiUrlF").hidden = true; }
+    });
+    $("kiForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      kiPost("add", { provider: $("kiProv").value, key: $("kiKey").value, label: $("kiLabel").value, model: $("kiModel").value, base_url: $("kiUrl").value })
+        .then(function (r) { $("kiKey").value = ""; $("kiLabel").value = ""; flash("kiMsg", r.test.ok ? "ok" : "err", r.test.ok ? "Gespeichert, der Schlüssel funktioniert." : "Gespeichert, aber: " + r.test.msg); },
+              function (err) { flash("kiMsg", "err", err.message); });
+    });
+    $("kiRun").addEventListener("click", function () {
+      kiPost("run").then(function () { flash("kiRunMsg", "ok", "Das Team legt los. Das dauert ein paar Minuten."); kiTimer(); }, function (err) { flash("kiRunMsg", "err", err.message); });
+    });
+  }
+  kiInit();
   // Ablauf-Übersicht wie n8n (seit 12.12.2026): Daten aus ablauf.py (d.ablauf), Stationen je Kanal mit Leitungen.
   var FLOW_ICON = {
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l2.5 2.5M17.5 5.5 20 8"/>',
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
     doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
     film: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>',
     check: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
@@ -8030,7 +8149,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
   ];
   var PAGES = {
-    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#zbCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
+    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#zbCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
@@ -8279,6 +8398,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "zentrale/heute": "Hier siehst du alle Kanäle auf einen Blick: Zahlen, Stationen und wo es hakt.",
     "zentrale/mehr": "Hier siehst du den Plan für heute, deine besten Shorts und was gerade passiert.",
     "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle und Mia. Rot oder Orange heißt: da hakt es.",
+    "zentrale/ki": "Hier trägst du Schlüssel von KI-Anbietern ein. Ein Team aus KI-Agenten wertet damit jeden Tag die Videos aus und schreibt dir Vorschläge.",
     "zentrale/agenten": "Hier siehst du deine Agenten. Jeder erledigt eine Aufgabe der App von selbst. Tipp einen an, dann siehst du, was er gerade macht.",
     "zentrale/geld": "Hier siehst du, was deine Kampagnen-Clips ungefähr verdient haben und wie weit Clipi vom Werbegeld weg ist.",
     "hauptkanal/plan": "Hier siehst du, welche Shorts wann auf deinen Hauptkanal kommen. Das plant die App selbst, späte Plätze gehen an Clipi für Kampagnen-Clips.",
@@ -8398,6 +8518,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function stAgent(id) { var a = agentById(id); if (!a) return null; var s = effState(a); return s === "fehler" ? "err" : s === "aus" ? "off" : s === "wartet" ? "warn" : "ok"; }
   var STW = { ok: "Läuft", warn: "Wartet", err: "Fehler", todo: "Zu tun", off: "Aus", done: "Erledigt" };
   var UI_CARDS = [
+    // KI-Team (seit 17.12.2026)
+    { q: "#kiCard", what: "Hier trägst du API-Schlüssel von KI-Anbietern ein und testest sie. Sie bleiben nur auf deinem Server.",
+      st: function (d) { var K = d.ki || {}, n = (K.keys || []).length; if (!n) return ["todo", "Zu tun", "kein Schlüssel"];
+        return [K.active ? "ok" : "warn", K.active ? "Läuft" : "Prüfen", stNum(K.active || 0, "Schlüssel ok", "Schlüssel ok")]; } },
+    { q: "#kiTeamCard", what: "Ein Team aus KI-Agenten liest täglich die Zahlen und schreibt Vorschläge zu Titeln, Themen und Problemen. Es ändert nichts von selbst." },
     // Mia (Twitch)
     { q: "#miaChecks", what: "Prüft jede Minute, ob der Mia-PC antwortet, Mia verbunden ist, ihr Gehirn läuft und der Stream live ist.",
       st: function (d) { var M = d.mia || {}; if (!M.configured) return ["todo", "Einrichten", "Adresse fehlt"];
@@ -9686,7 +9811,9 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-l { fill: none; stroke-width: 1.6; stroke: rgba(255, 255, 255, .16); transition: opacity .25s var(--ease); }
 .zb-g { fill: none; stroke-width: 7; stroke-linecap: round; opacity: .16; transition: opacity .25s var(--ease); }
 .zb-l.ok, .zb-l.work { stroke: rgba(48, 209, 88, .6); }
-.zb-g.ok, .zb-g.work { stroke: #30d158; }
+..zb-g.ok, .zb-g.work { stroke: #30d158; }
+.zb-l[data-lane="ki"] { stroke: #0a84ff; }
+.zb-g[data-lane="ki"] { stroke: #0a84ff; }
 .zb-l.warn { stroke: #ffd60a; animation: zbPulse 2.4s ease-in-out infinite; }
 .zb-g.warn { stroke: #ffd60a; animation: zbPulse 2.4s ease-in-out infinite; }
 .zb-l.err { stroke: #ff453a; stroke-width: 2.4; }
@@ -9694,6 +9821,13 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-l.off { stroke-dasharray: 3 5; stroke: rgba(255, 255, 255, .16); }
 .zb-g.off { display: none; }
 .zb-dot { fill: #30d158; }
+.zb-dot.calm { opacity: .5; }
+.zb-lanes { padding-right: 34px; }
+.zb-plug { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #161618; border: 1px solid var(--line); color: var(--muted); cursor: pointer; transition: transform .2s var(--ease-out), color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease); }
+.zb-plug:hover { transform: translateY(-1px); border-color: var(--line-2); }
+.zb-plug:active { transform: scale(.92); }
+.zb-plug.on { color: #0a84ff; border-color: rgba(10, 132, 255, .6); background: rgba(10, 132, 255, .14); }
+.zb-lane[data-id="ki"] { border-color: rgba(10, 132, 255, .35); }
 .zb-draw .zb-l:not(.off), .zb-draw .zb-g { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .zb-draw.zb-in .zb-l:not(.off), .zb-draw.zb-in .zb-g { stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease-out); }
 .zb-draw.zb-in .zb-l.warn { stroke-dasharray: 1; }
