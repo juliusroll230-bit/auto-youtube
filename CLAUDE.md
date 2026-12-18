@@ -1049,6 +1049,25 @@ Der alte Inhalt von Heute (Gruß, Plan, beste Shorts, Laufband) steht unter **Me
 **Daten:** `ablauf.channels` baut aus `ablauf.CHANNELS` die Liste `ablauf.kanaele` (Name, Bild, Aufrufe, Abos, Ampel = schlechteste Station). **Neuer Kanal:** eine `*_lane`-Funktion plus ein Eintrag in `CHANNELS`, die Startseite und die Seitenleiste nehmen ihn von selbst.
 `store.record_history(..., chans=)` speichert Aufrufe/Abos der anderen Kanäle je Stunde unter `ch`, daraus rechnet die Startseite die Summe. Test: `tests/ablauf_test.py`.
 
+## KI-Team: Schlüssel, Agenten, Fragen per ntfy (seit 17./18.12.2026, Julius' Wunsch)
+
+Julius 17.12.: mehrere API-Schlüssel eintragen, ein Team aus KI-Agenten soll dauerhaft alle Kanäle analysieren und besser machen, im Baukasten
+ansteckbar. 18.12.: „dass die KI mich fragen kann, wenn sie was beheben will, und es dann direkt umsetzt“, „über ntfy nach Erlaubnis fragen“.
+
+- `ki.py`: Schlüssel nur in der Config (`ki_keys`), Oberfläche sieht nur die letzten 4 Zeichen, Fehlertexte über `ki._clean`. Team: Analyst, Titel-Coach,
+  Scout, Wächter, Kanal-Betreuer (Bericht je angestecktem Kanal, JSON), Chef (3 Schritte als JSON, `parse_steps`). Lauf morgens ab `ki_hour` (7)
+  und abends ab `ki_hour2` (18, nur Analyst + Chef), Tageslimit `ki_max_calls` (12), bei Fehler springt der nächste Schlüssel ein.
+- **Vorschläge** (`ki.json` → `vorschlaege`): `art` „aktion“ nur für `SAFE_ACTIONS` (autor = Skripte holen, analyst = Zahlen laden, clipper = Eingang prüfen),
+  alles andere „aufgabe“ für Claude. Ja (`/api/ki/vorschlag`, `server.ki_vorschlag`): aktion macht `server.safe_run` sofort, aufgabe geht per ntfy `#ki`
+  an Claude plus Prompt zum Kopieren. Nein wird gemerkt (`gelernt`), der Chef bekommt das im nächsten Lauf. Offene Vorschläge verfallen nach 3 Tagen.
+  `ki_auto_sicher` (Standard aus): sichere Schritte ohne Frage tun. **Nie hochladen, posten oder Einstellungen ändern.**
+- **Fragen per ntfy** (`server.ki_ask`): je neuem Vorschlag eine Nachricht mit Knöpfen „Ja, umsetzen“ / „Nein“ (HTTP-Aktion vom Handy an `base_url/ki/antwort`)
+  und „Ansehen“. Der Knopf trägt nur einen Einmal-Code (`token`, nie in `/api/dashboard`), `/ki/antwort` läuft ohne Passwort, nimmt nur offene Vorschläge.
+  Geht nur, wenn das Handy die Zentrale erreicht (WLAN zu Hause), sonst in der Zentrale antworten.
+- Zentrale: Karte „Die KI fragt dich“ auf Heute (`#kiAskCard`, nur bei offenen Fragen), Reiter KI-Team (Schlüssel, Fragen, Erledigt, Bericht je Kanal und Agent),
+  Baukasten-Stecker je Kanal (`ki_ziele`), KI-Bahn in `ablauf.ki_lane` mit Station „Fragen an dich“. `dash["ki"]` wird vor `dash["ablauf"]` gebaut.
+- Claude liest `#ki` im Claude-Thema (siehe Push) und setzt übernommene Aufgaben im Repo um (PR, nicht selbst mergen). Test: `tests/ki_test.py`.
+
 ## Kanal hinzufügen, großes Board, Knopf „Beheben“ (seit 17.12.2026, Julius' Wunsch)
 
 Julius 17.12.: „Kanal hinzufügen“ tat nichts (sprang nur auf Kanäle verbinden), er will ein großes Board, dessen Abteile beim Drüberfahren

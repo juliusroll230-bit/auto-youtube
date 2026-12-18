@@ -309,6 +309,10 @@ def ki_lane(d, now):
         else:
             st, val, info = "warn", "Fehler", (r["text"] or "")[:160]
         nodes.append(_node(t["id"], t["name"], "brain" if t["id"] == "chef" else "spark", st, val, info, "zentrale/ki"))
+    offen = len(k.get("offen") or [])
+    if active:
+        nodes.append(_node("fragen", "Fragen an dich", "spark", "warn" if offen else "ok", f"{offen} offen" if offen else "keine",
+                           "Das Team wartet auf dein Ja oder Nein." if offen else "Nichts offen.", "zentrale/ki"))
     return {"id": "ki", "name": "KI-Team", "sub": f"{len(k.get('targets') or [])} Kanäle angesteckt", "nodes": nodes}
 
 

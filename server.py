@@ -2671,10 +2671,10 @@ class Handler(BaseHTTPRequestHandler):
                                                    "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary(),
                                                    "mia": store._safe(mia.summary, {})},
                                                   working=tasks_now(), repo=bool(SCRIPTS_REPO))
+            dash["ki"] = store._safe(lambda: ki.summary(store), {})  # KI-Team (17.12.2026), vor dem Ablauf, damit die KI-Bahn stimmt
             dash["ablauf"] = store._safe(lambda: ablauf.build(dash, store.now()), {})  # Ablauf-Übersicht wie n8n (12.12.2026)
             LAST["ablauf"] = dash["ablauf"]  # für den Knopf „Beheben“ (17.12.2026)
             dash["hilfe"] = (store.read("hilfe.json", []) or [])[-5:]
-            dash["ki"] = store._safe(lambda: ki.summary(store), {})  # KI-Team (17.12.2026)
             return self.send(200, dash)
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
@@ -2942,6 +2942,16 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/webhook/video":
             return webhook_video(self)
+        if path == "/ki/antwort":   # Knopf Ja/Nein aus der ntfy-Nachricht: ohne Passwort, nur mit Einmal-Code des Vorschlags
+            try:
+                data = self.body()
+            except ValueError:
+                return self.send(400, {"error": "Kaputte Anfrage."})
+            vid = ki.by_token(store, data.get("t"))
+            if not vid:
+                return self.send(404, {"error": "Diese Frage ist schon beantwortet oder abgelaufen."})
+            st, body = ki_vorschlag(vid, bool(data.get("ja")))
+            return self.send(st, {"ok": True, "text": body.get("did") or ("Nachricht an Claude geschickt." if body.get("sent") else "Erledigt.")})
         if not self.authorized():
             return
         if path == "/api/campaign/upload":
@@ -3464,10 +3474,20 @@ class Handler(BaseHTTPRequestHandler):
                         if not 0 <= hr <= 23:
                             return self.send(400, {"error": "Die Uhrzeit muss zwischen 0 und 23 Uhr liegen."})
                         ch["ki_hour"] = hr
+                    if "hour2" in data:
+                        h2 = int(data["hour2"])
+                        if not 0 <= h2 <= 23:
+                            return self.send(400, {"error": "Die Uhrzeit muss zwischen 0 und 23 Uhr liegen."})
+                        ch["ki_hour2"] = h2
+                    if "auto_sicher" in data:
+                        ch["ki_auto_sicher"] = bool(data["auto_sicher"])
                     if "targets" in data:
                         ch["ki_ziele"] = [x for x in data["targets"] if x in ki.PLUGGABLE]
                     store.save_config(**ch)
                     return self.send(200, {"ok": True})
+                if act == "vorschlag":
+                    st, body = ki_vorschlag(str(data.get("id", "")), bool(data.get("ja")))
+                    return self.send(st, body)
                 if act == "run":
                     if ki.RUNNING["on"]:
                         return self.send(200, {"ok": True, "running": True})
@@ -3752,20 +3772,14 @@ Handler.run_agent = _run_agent
 LAST = {"ablauf": None}
 
 
-def beheben(lane_id, node_id):
-    """Knopf „Beheben“ (17.12.2026): sicherer Schritt der App + Nachricht über ntfy + Prompt zum Kopieren.
-    Lädt nie etwas hoch und postet nichts. Gibt (Status, Antwort) zurück."""
-    lane, node = hilfe.find(LAST.get("ablauf"), lane_id, node_id)
-    if not lane or not node:
-        return 404, {"error": "Diese Station kenne ich nicht. Bitte die Seite neu laden."}
-    if hilfe.needs_connect(lane, node):
-        return 200, {"ok": True, "connect": lane["id"], "text": "Hier fehlt die Verbindung. Bitte den Kanal neu verbinden."}
-    did, agent, cfg = "", hilfe.safe_step(node), store.config()
+def safe_run(agent, cfg):
+    """Ein sicherer Schritt, den die App selbst tun darf (Skripte holen, Zahlen laden, Eingang prüfen). Nie hochladen oder posten.
+    Gibt den Satz zurück, was getan wurde (leer, wenn gerade nichts möglich ist). Für „Beheben“ und die Vorschläge des KI-Teams."""
     if agent == "clipper":
         background(clips.scan_inbox, agents.settings(cfg)["clipper"]["auto_start"])
         _clip_wake.set()
-        did = hilfe.SAFE[agent]
-    elif agent and agent not in tasks_now() and (agent != "analyst" or cfg["refresh_token"]) and (agent != "autor" or SCRIPTS_REPO):
+        return hilfe.SAFE[agent]
+    if agent in hilfe.SAFE and agent not in tasks_now() and (agent != "analyst" or cfg["refresh_token"]) and (agent != "autor" or SCRIPTS_REPO):
         start_work(agent)
 
         def job():
@@ -3774,7 +3788,65 @@ def beheben(lane_id, node_id):
             finally:
                 stop_work(agent)
         background(job)
-        did = hilfe.SAFE[agent]
+        return hilfe.SAFE[agent]
+    return ""
+
+
+def ki_vorschlag(vid, ja):
+    """Julius sagt Ja oder Nein zu einem Vorschlag des KI-Teams (seit 18.12.2026). Ja: sichere Schritte macht die App sofort, alles
+    andere geht als Aufgabe an Claude (ntfy #ki) mit Prompt zum Kopieren. Gibt (Status, Antwort) zurück."""
+    v = ki.decide(store, vid, ja)
+    if not ja or v.get("ergebnis"):
+        return 200, {"ok": True, "vorschlag": v}
+    cfg = store.config()
+    if v["art"] == "aktion":
+        did = safe_run(v["aktion"], cfg)
+        if did:
+            ki.finish(store, vid, did)
+        else:   # nichts passiert: offen lassen, damit Julius es später noch einmal versuchen kann
+            ki.finish(store, vid, "Das ging gerade nicht (läuft schon oder ist nicht eingerichtet). Bitte später noch einmal.", status="offen")
+        store.log("info", f"KI-Vorschlag umgesetzt: {v['titel'][:80]}. {did}")
+        return 200, {"ok": True, "did": did, "vorschlag": v}
+    text = ki.task_prompt(v)
+    sent = False
+    try:
+        sent = push.send("KI-Vorschlag für Claude", f"{v['titel'][:120]}\n#ki", tags=["bulb"],
+                         click=push.link((cfg.get("base_url") or "").rstrip("/"), "#zentrale/ki"), priority=3, force=True)
+    except Exception as e:  # ntfy nicht erreichbar: dann eben nur der Prompt
+        store.log("warn", f"KI-Nachricht ging nicht raus: {e}")
+    ki.finish(store, vid, "Nachricht an Claude geschickt." if sent else "Prompt zum Kopieren ist bereit.")
+    store.log("info", f"KI-Vorschlag an Claude: {v['titel'][:80]}")
+    return 200, {"ok": True, "sent": sent, "prompt": text, "vorschlag": v}
+
+
+def ki_ask(v, cfg):
+    """Fragt Julius per ntfy, ob das KI-Team einen Vorschlag umsetzen darf (seit 18.12.2026, Julius' Wunsch).
+    Die Knöpfe Ja/Nein schickt das Handy direkt an die Zentrale (geht nur, wenn das Handy die Zentrale erreicht, zum Beispiel im
+    WLAN zu Hause). Der Knopf trägt nur einen Einmal-Code für genau diesen Vorschlag, kein Passwort."""
+    base = (cfg.get("base_url") or "").rstrip("/")
+    was = "Die App macht das selbst (sicher)." if v["art"] == "aktion" else "Claude setzt das im Repo um."
+    text = f"{v['titel'][:140]}\n{(v.get('warum') or '')[:200]}\n{was}\n#ki"
+    actions = []
+    if base:
+        url = base + "/ki/antwort"
+        actions = [{"action": "http", "label": "Ja, umsetzen", "url": url, "method": "POST", "clear": True,
+                    "headers": {"Content-Type": "application/json"}, "body": json.dumps({"t": v["token"], "ja": True})},
+                   {"action": "http", "label": "Nein", "url": url, "method": "POST", "clear": True,
+                    "headers": {"Content-Type": "application/json"}, "body": json.dumps({"t": v["token"], "ja": False})},
+                   {"action": "view", "label": "Ansehen", "url": push.link(base, "#zentrale/heute")}]
+    return push.send("Die KI fragt: Darf ich?", text, tags=["robot"], click=push.link(base, "#zentrale/heute"), priority=4, actions=actions)
+
+
+def beheben(lane_id, node_id):
+    """Knopf „Beheben“ (17.12.2026): sicherer Schritt der App + Nachricht über ntfy + Prompt zum Kopieren.
+    Lädt nie etwas hoch und postet nichts. Gibt (Status, Antwort) zurück."""
+    lane, node = hilfe.find(LAST.get("ablauf"), lane_id, node_id)
+    if not lane or not node:
+        return 404, {"error": "Diese Station kenne ich nicht. Bitte die Seite neu laden."}
+    if hilfe.needs_connect(lane, node):
+        return 200, {"ok": True, "connect": lane["id"], "text": "Hier fehlt die Verbindung. Bitte den Kanal neu verbinden."}
+    cfg = store.config()
+    did = safe_run(hilfe.safe_step(node), cfg)
     errors = hilfe.recent_errors(store.state().get("events"))
     text = hilfe.prompt(lane, node, errors)
     sent = False
@@ -3808,6 +3880,9 @@ def kanalwunsch(name, idee):
 def main():
     store.init()
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
+    ki.EXECUTOR = safe_run
+    ki.ASK = ki_ask
+    ki.PUSH_ALERT = push.alert
     store.LISTENERS.append(live_push)
     clips.stale_cleanup()
     threading.Thread(target=scheduler, daemon=True).start()

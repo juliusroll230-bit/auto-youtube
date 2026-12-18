@@ -48,9 +48,24 @@ TEAM = [
      "task": "Suche Probleme: Tage ohne Upload, fallende Aufrufe, zu viele gleiche Themen oder Titel, schwache Zeiten. "
              "Nenne bis zu 4 Probleme, jedes mit einem sicheren Schritt."},
 ]
+TEAM.append({"id": "kanal", "name": "Kanal-Betreuer", "icon": "🧩",
+             "task": "Schreibe für jeden angesteckten Kanal einen kurzen Bericht: 2 Sätze, was dieser Kanal tun sollte, damit er besser wird. "
+                     "Antworte NUR als JSON-Objekt, Schlüssel ist die Kanal-ID aus der Liste (zum Beispiel haupt), Wert ist der Text. Beispiel: "
+                     '{"haupt": "…", "clipi": "…"}'})
 BOSS = {"id": "chef", "name": "Chef", "icon": "🧭",
-        "task": "Du bist der Chef. Lies die Berichte des Teams und nenne die 3 wichtigsten Schritte für heute, nach Wirkung sortiert. "
-                "Sag zu jedem Schritt, wer von Julius oder Claude ihn tun sollte."}
+        "task": "Du bist der Chef. Lies die Berichte des Teams und nenne die 3 wichtigsten Schritte, nach Wirkung sortiert. "
+                "Antworte NUR als JSON in dieser Form: "
+                '{"schritte": [{"titel": "kurzer Schritt, höchstens 80 Zeichen", "warum": "ein Satz", "art": "aktion oder aufgabe", '
+                '"aktion": "autor, analyst, clipper oder leer", "kanal": "haupt, clipi, wissen, pxen, en oder leer"}]}. '
+                "art ist aktion nur, wenn die App den Schritt selbst und ungefährlich tun kann: autor = neue Skripte holen, "
+                "analyst = Zahlen von YouTube neu laden, clipper = Clip-Eingang prüfen. Alles andere (Titel, Themen, Code ändern) ist art aufgabe, "
+                "die Claude für Julius umsetzt. Nie hochladen oder posten."}
+SAFE_ACTIONS = ("autor", "analyst", "clipper")
+ASK = None        # vom Server gesetzt: Funktion (vorschlag, cfg), fragt Julius per ntfy mit Knöpfen Ja/Nein
+EXECUTOR = None   # vom Server gesetzt: Funktion (aktion, cfg) -> Satz, was die App getan hat ("" wenn nichts)
+MAX_STEPS = 3
+KEEP_STEPS = 30
+EXPIRE_DAYS = 3
 
 
 def _http(req, timeout):
@@ -256,7 +271,8 @@ PLUGGABLE = ("haupt", "clipi", "wissen", "pxen", "en")
 
 
 def settings(cfg):
-    return {"on": bool(cfg.get("ki_on", True)), "hour": int(cfg.get("ki_hour", 7))}
+    return {"on": bool(cfg.get("ki_on", True)), "hour": int(cfg.get("ki_hour", 7)), "hour2": int(cfg.get("ki_hour2", 18)),
+            "auto_sicher": bool(cfg.get("ki_auto_sicher", False)), "max_calls": int(cfg.get("ki_max_calls", 12))}
 
 
 def targets(cfg):
@@ -278,8 +294,72 @@ def active_keys(cfg):
     return [k for k in _cfg_keys(cfg) if k.get("on", True) and (k.get("test") or {}).get("ok", True)]
 
 
-def run(store, digest_text=None, only=None):
-    """Lässt das Team einmal arbeiten. Jeder Agent bekommt reihum einen funktionierenden Schlüssel. Nur Berichte, keine Änderungen."""
+def _json_block(text, opener):
+    """Sucht im Antworttext das erste JSON-Objekt (die KI schreibt manchmal Text drumherum)."""
+    a, b = text.find(opener), text.rfind("}" if opener == "{" else "]")
+    if a < 0 or b <= a:
+        return None
+    try:
+        return json.loads(text[a:b + 1])
+    except ValueError:
+        return None
+
+
+def parse_steps(text):
+    """Chef-Antwort -> Liste von Schritten. Fällt auf Aufzählungsstriche zurück, wenn das JSON fehlt."""
+    out = []
+    data = _json_block(text or "", "{") or {}
+    for st in (data.get("schritte") or [])[:MAX_STEPS]:
+        if not isinstance(st, dict) or not str(st.get("titel", "")).strip():
+            continue
+        art = "aktion" if st.get("art") == "aktion" and st.get("aktion") in SAFE_ACTIONS else "aufgabe"
+        kanal = str(st.get("kanal", "")) if str(st.get("kanal", "")) in PLUGGABLE else ""
+        out.append({"titel": str(st["titel"]).strip()[:100], "warum": str(st.get("warum", "")).strip()[:240], "art": art,
+                    "aktion": st.get("aktion") if art == "aktion" else "", "kanal": kanal})
+    if not out:
+        for line in (text or "").splitlines():
+            line = line.strip().lstrip("-•*0123456789.) ").strip()
+            if len(line) > 12 and len(out) < MAX_STEPS:
+                out.append({"titel": line[:100], "warum": "", "art": "aufgabe", "aktion": "", "kanal": ""})
+    return out
+
+
+def steps_text(steps):
+    return "\n".join(f"{i}. {s['titel']}" + (f" ({s['warum']})" if s["warum"] else "") for i, s in enumerate(steps, 1))
+
+
+def parse_channels(text, allowed):
+    data = _json_block(text or "", "{") or {}
+    return {k: str(v).strip()[:320] for k, v in data.items() if k in allowed and str(v).strip()}
+
+
+def _calls_today(data, day):
+    c = data.get("calls") or {}
+    return c.get("n", 0) if c.get("day") == day else 0
+
+
+def _expire(steps, now):
+    for v in steps:
+        if v.get("status") == "offen":
+            try:
+                if (now - dt.datetime.fromisoformat(v["at"])).days >= EXPIRE_DAYS:
+                    v["status"] = "alt"
+            except (KeyError, ValueError):
+                v["status"] = "alt"
+
+
+def _learn_text(data):
+    g = data.get("gelernt") or {}
+    ja, nein = g.get("ja") or [], g.get("nein") or []
+    if not ja and not nein:
+        return ""
+    return ("\n\nJulius hat zuletzt übernommen: " + "; ".join(ja[-5:] or ["nichts"]) + ". Verworfen: " + "; ".join(nein[-5:] or ["nichts"])
+            + ". Mach mehr von dem, was er übernimmt, und weniger von dem, was er verwirft.")
+
+
+def run(store, digest_text=None, only=None, slot="morgen"):
+    """Lässt das Team einmal arbeiten (slot morgen: alle Agenten, abend: Auswertung des Tages). Jeder Agent bekommt reihum einen
+    funktionierenden Schlüssel, bei Fehlern springt der nächste ein. Nur Berichte und Vorschläge, keine Änderungen."""
     if RUNNING["on"]:
         return {"ok": False, "error": "Das Team arbeitet gerade."}
     cfg = store.config()
@@ -289,47 +369,171 @@ def run(store, digest_text=None, only=None):
     RUNNING.update(on=True, step="Zahlen lesen")
     all_keys = [k["key"] for k in _cfg_keys(cfg)]
     try:
+        now = store.now()
+        day = now.date().isoformat()
+        data = store.read("ki.json", {"runs": []})
         text = digest_text or channel_text(cfg) + "\n" + digest(store, vorbilder=_small(_docs("vorbilder.json"), ["trend", "muster", "tips"]),
                                      trends=_small(_docs("trends.json"), ["hinweise", "muster", "steigend", "titelbau"]))
-        results = []
-        for i, role in enumerate(TEAM + [BOSS]):
+        used = _calls_today(data, day)
+        limit = settings(cfg)["max_calls"]
+        roles = TEAM + [BOSS]
+        if slot == "abend":
+            roles = [r for r in TEAM if r["id"] == "analyst"] + [BOSS]
+        results, calls, down = [], 0, False
+        for i, role in enumerate(roles):
             if only and role["id"] not in only and role["id"] != "chef":
                 continue
-            k = keys[i % len(keys)]
+            if used + calls >= limit:
+                results.append({"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": False,
+                                "text": f"Tageslimit von {limit} Aufrufen erreicht.", "key": ""})
+                continue
             RUNNING["step"] = role["name"]
             prompt = f"{role['task']}\n\nDaten:\n{text}"
+            if slot == "abend":
+                prompt = ("Es ist Abend. Werte nur den heutigen Tag aus: Was lief besser oder schlechter als der Schnitt der letzten Tage, "
+                          "und was folgt daraus für morgen?\n" if role["id"] == "analyst" else "") + prompt
+            if role["id"] == "kanal":
+                prompt += "\n\nGültige Kanal-IDs: " + ", ".join(targets(cfg))
             if role is BOSS:
-                prompt += "\n\nBerichte des Teams:\n" + "\n\n".join(f"{r['name']}:\n{r['text']}" for r in results if r["ok"])
-            try:
-                out = _clean(complete(k, prompt), all_keys)
-                results.append({"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": bool(out), "text": out,
-                                "key": k.get("label") or PROVIDERS[k["provider"]]["name"]})
-            except RuntimeError as e:
-                results.append({"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": False, "text": str(e),
-                                "key": k.get("label") or PROVIDERS[k["provider"]]["name"]})
-                _update(store, k["id"], lambda x, m=str(e): x.update(test={"ok": False, "msg": m, "at": store.now().isoformat(timespec="seconds")}))
+                prompt += "\n\nBerichte des Teams:\n" + "\n\n".join(f"{r['name']}:\n{r['text']}" for r in results if r["ok"]) + _learn_text(data)
+            res = None
+            for j in range(len(keys)):   # erster Schlüssel reihum, bei Fehler die nächsten
+                k = keys[(i + j) % len(keys)]
+                label = k.get("label") or PROVIDERS[k["provider"]]["name"]
+                calls += 1
+                try:
+                    out = _clean(complete(k, prompt, max_tokens=900 if role is BOSS or role["id"] == "kanal" else 700), all_keys)
+                    res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": bool(out), "text": out, "key": label}
+                    break
+                except RuntimeError as e:
+                    res = {"agent": role["id"], "name": role["name"], "icon": role["icon"], "ok": False, "text": str(e), "key": label}
+                    _update(store, k["id"], lambda x, m=str(e): x.update(test={"ok": False, "msg": m, "at": now.isoformat(timespec="seconds")}))
+                    if used + calls >= limit:
+                        break
+            if res and not res["ok"] and len(keys) == 1:
+                down = True
+            results.append(res)
         data = store.read("ki.json", {"runs": []})
-        now = store.now()
-        data["runs"] = ([{"at": now.isoformat(timespec="seconds"), "day": now.date().isoformat(), "results": results}] + data.get("runs", []))[:KEEP_RUNS]
-        data["last_day"] = now.date().isoformat()
+        steps = data.get("vorschlaege") or []
+        _expire(steps, now)
+        boss = next((r for r in results if r["agent"] == "chef" and r["ok"]), None)
+        new = []
+        if boss:
+            have = {v["titel"] for v in steps if v.get("status") == "offen"}
+            for st in parse_steps(boss["text"]):
+                if st["titel"] in have:
+                    continue
+                st.update(id="v" + uuid.uuid4().hex[:8], at=now.isoformat(timespec="seconds"), status="offen", slot=slot,
+                          token=uuid.uuid4().hex + uuid.uuid4().hex[:8])
+                new.append(st)
+            boss["text"] = steps_text(parse_steps(boss["text"])) or boss["text"]
+        kan = next((r for r in results if r["agent"] == "kanal" and r["ok"]), None)
+        channels = parse_channels(kan["text"], set(targets(cfg))) if kan else {}
+        if kan:
+            kan["text"] = "\n".join(f"{k}: {v}" for k, v in channels.items()) or kan["text"]
+        for st in new:   # sichere Schritte auf Wunsch gleich tun
+            if st["art"] == "aktion" and settings(cfg)["auto_sicher"] and EXECUTOR:
+                try:
+                    did = EXECUTOR(st["aktion"], cfg)
+                except Exception as e:  # noqa: BLE001
+                    did = ""
+                    st["ergebnis"] = _clean(f"Ging nicht: {e}", all_keys)[:200]
+                if did:
+                    st.update(status="umgesetzt", ergebnis=did + " (automatisch)")
+        steps = (new + steps)[:KEEP_STEPS]
+        for st in new:   # Julius per ntfy fragen (Knöpfe Ja/Nein antworten direkt an die Zentrale)
+            if st["status"] == "offen" and ASK:
+                try:
+                    ASK(st, cfg)
+                except Exception as e:  # noqa: BLE001
+                    store.log("warn", _clean(f"KI-Frage per ntfy ging nicht raus: {e}", all_keys)[:200])
+        entry = {"at": now.isoformat(timespec="seconds"), "day": day, "slot": slot, "results": results, "kanaele": channels}
+        data["runs"] = ([entry] + data.get("runs", []))[:KEEP_RUNS]
+        data["vorschlaege"] = steps
+        slots = data.get("slots") or {}
+        data["slots"] = {day: sorted(set((slots.get(day) or []) + [slot]))}
+        data["last_day"] = day
+        data["calls"] = {"day": day, "n": used + calls}
         store.write("ki.json", data)
-        store.log("info", f"KI-Team hat gearbeitet ({sum(1 for r in results if r['ok'])} von {len(results)} Berichten).")
-        return {"ok": True, "results": results}
+        store.log("info", f"KI-Team ({slot}) hat gearbeitet: {sum(1 for r in results if r['ok'])} von {len(results)} Berichten, {len(new)} neue Vorschläge.")
+        if down and PUSH_ALERT:
+            PUSH_ALERT("ki:down:" + day, "KI-Team: Der Schlüssel geht nicht mehr. Bitte in der Zentrale unter KI-Team prüfen.")
+        return {"ok": True, "results": results, "neu": len(new)}
     finally:
         RUNNING.update(on=False, step="")
 
 
+PUSH_ALERT = None   # vom Server gesetzt: push.alert(key, text)
+
+
+def decide(store, vid, ja):
+    """Julius sagt Ja oder Nein zu einem Vorschlag. Ja = tun: sichere Schritte macht die App selbst, alles andere geht als Aufgabe
+    an Claude (Nachricht und Prompt). Gibt den Vorschlag mit Ergebnis zurück. Nie hochladen oder posten."""
+    with LOCK:
+        data = store.read("ki.json", {"runs": []})
+        v = next((x for x in data.get("vorschlaege") or [] if x.get("id") == vid), None)
+        if not v:
+            raise ValueError("Diesen Vorschlag gibt es nicht mehr. Bitte die Seite neu laden.")
+        if v.get("status") != "offen":
+            return v
+        g = data.setdefault("gelernt", {"ja": [], "nein": []})
+        g["ja" if ja else "nein"] = (g.get("ja" if ja else "nein", []) + [v["titel"][:80]])[-12:]
+        v["status"] = "umgesetzt" if ja else "verworfen"
+        v["entschieden"] = store.now().isoformat(timespec="seconds")
+        store.write("ki.json", data)
+    return v
+
+
+def by_token(store, token):
+    """Vorschlag zu einem Antwort-Knopf aus ntfy (nur offene, Vergleich in fester Zeit)."""
+    import hmac
+    token = str(token or "")
+    if len(token) < 32:
+        return None
+    for v in store.read("ki.json", {}).get("vorschlaege") or []:
+        if v.get("status") == "offen" and v.get("token") and hmac.compare_digest(v["token"], token):
+            return v["id"]
+    return None
+
+
+def _public_step(v):
+    return {k: x for k, x in v.items() if k != "token"}
+
+
+def finish(store, vid, ergebnis, status=None):
+    """Trägt das Ergebnis am Vorschlag ein (was die App getan hat oder ob die Nachricht rausging)."""
+    with LOCK:
+        data = store.read("ki.json", {"runs": []})
+        for v in data.get("vorschlaege") or []:
+            if v.get("id") == vid:
+                v["ergebnis"] = _clean(ergebnis)[:240]
+                if status:
+                    v["status"] = status
+        store.write("ki.json", data)
+
+
+def task_prompt(v):
+    """Fertiger Prompt zum Kopieren für Claude."""
+    kanal = f" Kanal: {v['kanal']}." if v.get("kanal") else ""
+    return (f"Shorts-Zentrale, Vorschlag des KI-Teams (Julius hat ihn übernommen): {v['titel']}.{kanal} "
+            f"{('Grund: ' + v['warum']) if v.get('warum') else ''}\n"
+            "Bitte im Repo juliusroll230-bit/auto-youtube umsetzen (PR, Tests laufen lassen, keine Links in Beschreibungen, nichts hochladen oder "
+            "posten). Erklär mir kurz und einfach, was du gemacht hast.")
+
+
 def tick(store):
-    """Alle paar Minuten aufgerufen: einmal am Tag ab der eingestellten Stunde laufen lassen."""
+    """Alle paar Minuten aufgerufen: Morgen-Lauf ab der eingestellten Stunde, Abend-Lauf ab der zweiten Stunde, je einmal am Tag."""
     cfg = store.config()
     s = settings(cfg)
     if not s["on"] or not active_keys(cfg):
         return False
     now = store.now()
-    if now.hour < s["hour"] or store.read("ki.json", {}).get("last_day") == now.date().isoformat():
-        return False
-    run(store)
-    return True
+    done = (store.read("ki.json", {}).get("slots") or {}).get(now.date().isoformat(), [])
+    for slot, hour in (("morgen", s["hour"]), ("abend", s["hour2"])):
+        if now.hour >= hour and slot not in done:
+            run(store, slot=slot)
+            return True
+    return False
 
 
 def summary(store):
@@ -337,8 +541,15 @@ def summary(store):
     data = store.read("ki.json", {"runs": []})
     keys = [public(k) for k in _cfg_keys(cfg)]
     last = (data.get("runs") or [None])[0]
+    steps = data.get("vorschlaege") or []
+    now = store.now()
     return {"keys": keys, "providers": [{"id": i, "name": p["name"], "model": p["model"]} for i, p in PROVIDERS.items()],
-            "settings": settings(cfg), "targets": targets(cfg), "running": dict(RUNNING), "last": last, "runs": [{"at": r["at"], "ok": sum(1 for x in r["results"] if x["ok"]),
-                                                                                            "total": len(r["results"])} for r in data.get("runs", [])],
+            "settings": settings(cfg), "targets": targets(cfg), "running": dict(RUNNING), "last": last,
+            "runs": [{"at": r["at"], "ok": sum(1 for x in r["results"] if x["ok"]), "total": len(r["results"]), "slot": r.get("slot", "morgen")}
+                     for r in data.get("runs", [])],
             "team": [{"id": r["id"], "name": r["name"], "icon": r["icon"]} for r in TEAM + [BOSS]],
-            "active": len(active_keys(cfg))}
+            "active": len(active_keys(cfg)),
+            "offen": [_public_step(v) for v in steps if v.get("status") == "offen"],
+            "erledigt": [_public_step(v) for v in steps if v.get("status") in ("umgesetzt", "verworfen")][:6],
+            "kanaele": (last or {}).get("kanaele") or {},
+            "calls": {"heute": _calls_today(data, now.date().isoformat()), "max": settings(cfg)["max_calls"]}}
