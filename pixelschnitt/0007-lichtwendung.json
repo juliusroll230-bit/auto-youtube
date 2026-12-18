@@ -1,0 +1,163 @@
+{
+ "id": "0007-lichtwendung",
+ "bühne": "schnitt",
+ "intro": "pflanze",
+ "titel": {
+  "de": "Warum wächst die Pflanze zum Licht? ☀️",
+  "en": "Why does a plant grow toward the light? ☀️"
+ },
+ "haken": {
+  "de": [
+   "WARUM WÄCHST",
+   "SIE ZUM LICHT?"
+  ],
+  "en": [
+   "WHY DOES IT GROW",
+   "TOWARD LIGHT?"
+  ]
+ },
+ "leitungen": [
+  [
+   "wurzel",
+   "stengel"
+  ],
+  [
+   "stengel",
+   "blatt",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "sonne",
+   "nach": "stengel",
+   "teilchen": "licht",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "LICHT KOMMT NUR",
+     "VON EINER SEITE"
+    ],
+    "en": [
+     "LIGHT COMES ONLY",
+     "FROM ONE SIDE"
+    ]
+   },
+   "label": {
+    "de": "LICHT",
+    "en": "LIGHT"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "blatt",
+   "nach": "stengel",
+   "teilchen": "signal",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "minuten",
+   "text": {
+    "de": [
+     "EIN WACHSTUMS-STOFF",
+     "WANDERT ZUR DUNKLEN SEITE"
+    ],
+    "en": [
+     "A GROWTH HORMONE",
+     "MOVES TO THE SHADE"
+    ]
+   },
+   "label": {
+    "de": "AUXIN",
+    "en": "AUXIN"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "stengel",
+   "bewegung": "waechst",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "stunden",
+   "text": {
+    "de": [
+     "DORT WÄCHST DER",
+     "STENGEL SCHNELLER"
+    ],
+    "en": [
+     "THERE THE STEM",
+     "GROWS FASTER"
+    ]
+   },
+   "label": {
+    "de": "WACHSTUM",
+    "en": "GROWTH"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "blatt",
+   "bewegung": "zittert",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "stunden",
+   "text": {
+    "de": [
+     "DER STENGEL KRÜMMT",
+     "SICH ZUR SONNE"
+    ],
+    "en": [
+     "THE STEM BENDS",
+     "TOWARD THE SUN"
+    ]
+   },
+   "label": {
+    "de": "KRÜMMUNG",
+    "en": "BENDING"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "tage",
+  "text": {
+   "de": [
+    "SCHATTEN WÄCHST",
+    "EINFACH SCHNELLER!"
+   ],
+   "en": [
+    "THE SHADED SIDE JUST",
+    "GROWS FASTER!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Steht deine Pflanze am Fenster?",
+  "en": "Does your plant stand by the window?"
+ },
+ "beschreibung": {
+  "de": "Das Pflanzenhormon Auxin sammelt sich auf der Schattenseite, dort wächst der Stengel schneller und biegt sich zum Licht. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "The plant hormone auxin gathers on the shaded side, where the stem grows faster and bends toward the light. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Pflanzen",
+   "Licht",
+   "Wachstum",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "plants",
+   "light",
+   "growth",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Campbell Biologie (Pearson), Kapitel Phototropismus",
+  "Spektrum Lexikon der Biologie: Auxin"
+ ]
+}

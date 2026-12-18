@@ -1320,3 +1320,8 @@ Test: `tests/stimme_klang_test.py`.
 `SPEED` 0,82 (ca. 7 % flotter), `CLAUSE_PAUSE` 0,06, `AUDIO_FILTER` mit Präsenz bei 2,8 kHz statt Senke bei 3,2 kHz und dichterem Kompressor.
 `make_short.emphasize` hebt `*Schlüsselwörter*` um 2,5 dB an, `arc_factor` spricht den ersten Satz 4 % zügiger und den vorletzten (Auflösung) 4 % ruhiger.
 Nur Piper-Stimmen. Ideen aus Podcast-Mastering (master_me) und ausdrucksstarker TTS, eigener Code. Klingt es zu hektisch, zuerst `SPEED` zurück Richtung 0,88. Test: `tests/stimme_energie_test.py`.
+
+## Stufe C: Themen-Skripte für Natur und Technik (seit 19.12.2026)
+
+`pixelschnitt/0004` bis `0010` (Wasser im Baum, Herbstlaub, Bestäubung, Lichtwendung, Motorkühlung, Katalysator, Turbolader) nutzen die Kulissen `pflanze` und `motor` mit eigenen Teilen. Kein neuer Code nötig.
+Weitere Themen nur als Skript. Vor dem Start der Kanäle (Stufe D, nach 28.12.) Quellen noch einmal mit Web-Suche gegenprüfen. Prüfen: `python3 -m pixel.film check|blatt`.

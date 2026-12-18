@@ -1,0 +1,234 @@
+{
+ "id": "0006-bestaeubung",
+ "bühne": "schnitt",
+ "intro": "pflanze",
+ "titel": {
+  "de": "Wie wird aus einer Blüte eine Frucht? 🍎",
+  "en": "How does a flower become a fruit? 🍎"
+ },
+ "haken": {
+  "de": [
+   "WIE WIRD AUS",
+   "BLÜTE FRUCHT?"
+  ],
+  "en": [
+   "HOW DOES A FLOWER",
+   "BECOME FRUIT?"
+  ]
+ },
+ "teile": [
+  {
+   "id": "biene",
+   "form": "rund",
+   "pos": [
+    60,
+    214
+   ],
+   "groesse": [
+    44,
+    32
+   ],
+   "farbe": "gelb"
+  },
+  {
+   "id": "blume2",
+   "form": "zelle",
+   "pos": [
+    300,
+    214
+   ],
+   "groesse": [
+    62,
+    62
+   ],
+   "farbe": "rosa"
+  }
+ ],
+ "leitungen": [
+  [
+   "wurzel",
+   "stengel"
+  ],
+  [
+   "stengel",
+   "bluete",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "zeigen",
+   "teil": "bluete",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DIE BLÜTE LOCKT",
+     "MIT FARBE UND DUFT"
+    ],
+    "en": [
+     "THE FLOWER LURES",
+     "WITH COLOR AND SCENT"
+    ]
+   },
+   "label": {
+    "de": "BLÜTE",
+    "en": "FLOWER"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "biene",
+   "nach": "bluete",
+   "teilchen": "naehrstoff",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "minuten",
+   "text": {
+    "de": [
+     "EINE BIENE HOLT",
+     "NEKTAR UND POLLEN"
+    ],
+    "en": [
+     "A BEE COLLECTS",
+     "NECTAR AND POLLEN"
+    ]
+   },
+   "label": {
+    "de": "BIENE",
+    "en": "BEE"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "bluete",
+   "nach": "blume2",
+   "teilchen": "naehrstoff",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "minuten",
+   "text": {
+    "de": [
+     "SIE TRÄGT POLLEN",
+     "ZUR NÄCHSTEN BLÜTE"
+    ],
+    "en": [
+     "SHE CARRIES POLLEN",
+     "TO THE NEXT FLOWER"
+    ]
+   },
+   "label": {
+    "de": "POLLEN",
+    "en": "POLLEN"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "blume2",
+   "bewegung": "pulsiert",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "tage",
+   "text": {
+    "de": [
+     "DIE BLÜTE WIRD",
+     "BEFRUCHTET"
+    ],
+    "en": [
+     "THE FLOWER IS",
+     "FERTILIZED"
+    ]
+   },
+   "label": {
+    "de": "BEFRUCHTUNG",
+    "en": "FERTILIZATION"
+   }
+  },
+  {
+   "ereignis": "wandeln",
+   "teil": "blume2",
+   "farbe": "rot",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "wochen",
+   "text": {
+    "de": [
+     "AUS DEM FRUCHT-",
+     "KNOTEN WIRD FRUCHT"
+    ],
+    "en": [
+     "THE OVARY GROWS",
+     "INTO A FRUIT"
+    ]
+   },
+   "label": {
+    "de": "FRUCHT",
+    "en": "FRUIT"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "blume2",
+   "bewegung": "waechst",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "wochen",
+   "text": {
+    "de": [
+     "INNEN REIFEN DIE",
+     "SAMEN"
+    ],
+    "en": [
+     "INSIDE, THE SEEDS",
+     "RIPEN"
+    ]
+   },
+   "label": {
+    "de": "SAMEN",
+    "en": "SEEDS"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "wochen",
+  "text": {
+   "de": [
+    "OHNE BIENE KEIN",
+    "APFEL!"
+   ],
+   "en": [
+    "NO BEE, NO",
+    "APPLE!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Welche Frucht isst du am liebsten?",
+  "en": "Which fruit do you like best?"
+ },
+ "beschreibung": {
+  "de": "Die Biene trägt Pollen von Blüte zu Blüte, danach wächst aus dem Fruchtknoten die Frucht mit den Samen. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "A bee carries pollen from flower to flower, then the ovary grows into fruit with seeds. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Pflanzen",
+   "Bienen",
+   "Frucht",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "plants",
+   "bees",
+   "fruit",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Campbell Biologie (Pearson), Kapitel Fortpflanzung der Blütenpflanzen",
+  "Spektrum Lexikon der Biologie: Bestäubung"
+ ]
+}

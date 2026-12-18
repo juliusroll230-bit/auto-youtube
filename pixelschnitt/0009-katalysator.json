@@ -1,0 +1,182 @@
+{
+ "id": "0009-katalysator",
+ "bühne": "schnitt",
+ "intro": "motor",
+ "titel": {
+  "de": "Was macht der Katalysator im Auto? 💨",
+  "en": "What does a car's catalytic converter do? 💨"
+ },
+ "haken": {
+  "de": [
+   "WAS MACHT DER",
+   "KATALYSATOR?"
+  ],
+  "en": [
+   "WHAT DOES A",
+   "CAT. CONVERTER DO?"
+  ]
+ },
+ "teile": [
+  {
+   "id": "kat",
+   "form": "kammer",
+   "pos": [
+    250,
+    330
+   ],
+   "groesse": [
+    64,
+    110
+   ],
+   "farbe": "grau"
+  }
+ ],
+ "teile_aus": [
+  "tank",
+  "ventil_ein",
+  "ventil_aus",
+  "zuendkerze"
+ ],
+ "leitungen": [
+  [
+   "zylinder",
+   "kat"
+  ],
+  [
+   "kat",
+   "auspuff"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "zylinder",
+   "nach": "kat",
+   "teilchen": "abgas",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DER MOTOR STÖSST",
+     "GIFTIGE ABGASE AUS"
+    ],
+    "en": [
+     "THE ENGINE PUSHES OUT",
+     "HARMFUL EXHAUST"
+    ]
+   },
+   "label": {
+    "de": "ABGAS",
+    "en": "EXHAUST"
+   }
+  },
+  {
+   "ereignis": "zeigen",
+   "teil": "kat",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "IM KAT SITZEN EDEL-",
+     "METALLE ALS BESCHLEUNIGER"
+    ],
+    "en": [
+     "INSIDE, PRECIOUS",
+     "METALS SPEED THINGS UP"
+    ]
+   },
+   "label": {
+    "de": "KAT",
+    "en": "CONVERTER"
+   }
+  },
+  {
+   "ereignis": "wandeln",
+   "teil": "kat",
+   "farbe": "gruen",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DORT WERDEN GIFTIGE",
+     "STOFFE UMGEBAUT"
+    ],
+    "en": [
+     "THERE HARMFUL GASES",
+     "ARE CONVERTED"
+    ]
+   },
+   "label": {
+    "de": "UMBAU",
+    "en": "CONVERSION"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "kat",
+   "nach": "auspuff",
+   "teilchen": "gas",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "RAUS KOMMEN VOR ALLEM",
+     "WASSER, CO2 UND STICKSTOFF"
+    ],
+    "en": [
+     "OUT COME MAINLY",
+     "WATER, CO2 AND NITROGEN"
+    ]
+   },
+   "label": {
+    "de": "AUSPUFF",
+    "en": "EXHAUST PIPE"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "sekunden",
+  "text": {
+   "de": [
+    "WENIGER GIFT AUS",
+    "DEM AUSPUFF!"
+   ],
+   "en": [
+    "FAR FEWER HARMFUL",
+    "GASES OUT!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Wie viele Autos siehst du pro Tag?",
+  "en": "How many cars do you see a day?"
+ },
+ "beschreibung": {
+  "de": "Der Dreiwege-Katalysator wandelt Kohlenmonoxid, Kohlenwasserstoffe und Stickoxide größtenteils in Wasser, CO2 und Stickstoff um. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "The three-way catalytic converter turns most carbon monoxide, hydrocarbons and nitrogen oxides into water, CO2 and nitrogen. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Auto",
+   "Abgas",
+   "Technik",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "car",
+   "exhaust",
+   "technology",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Bosch Kraftfahrtechnisches Taschenbuch: Abgasnachbehandlung",
+  "Encyclopaedia Britannica: Catalytic converter"
+ ]
+}

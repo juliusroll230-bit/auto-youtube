@@ -1,0 +1,217 @@
+{
+ "id": "0010-turbolader",
+ "bühne": "schnitt",
+ "intro": "motor",
+ "titel": {
+  "de": "Wie macht ein Turbolader mehr Kraft? 🚀",
+  "en": "How does a turbocharger add power? 🚀"
+ },
+ "haken": {
+  "de": [
+   "WIE GIBT EIN TURBO",
+   "MEHR KRAFT?"
+  ],
+  "en": [
+   "HOW DOES A TURBO",
+   "ADD POWER?"
+  ]
+ },
+ "teile": [
+  {
+   "id": "turbine",
+   "form": "zahnrad",
+   "pos": [
+    296,
+    330
+   ],
+   "groesse": [
+    60,
+    60
+   ],
+   "farbe": "orange"
+  },
+  {
+   "id": "verdichter",
+   "form": "zahnrad",
+   "pos": [
+    60,
+    330
+   ],
+   "groesse": [
+    60,
+    60
+   ],
+   "farbe": "hellblau"
+  }
+ ],
+ "teile_aus": [
+  "tank",
+  "ventil_ein",
+  "ventil_aus",
+  "zuendkerze"
+ ],
+ "leitungen": [
+  [
+   "zylinder",
+   "turbine"
+  ],
+  [
+   "turbine",
+   "auspuff"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "fluss",
+   "von": "zylinder",
+   "nach": "turbine",
+   "teilchen": "abgas",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "HEISSES ABGAS",
+     "STRÖMT RAUS"
+    ],
+    "en": [
+     "HOT EXHAUST",
+     "RUSHES OUT"
+    ]
+   },
+   "label": {
+    "de": "ABGAS",
+    "en": "EXHAUST"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "turbine",
+   "bewegung": "dreht",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "ES TREIBT EIN",
+     "TURBINEN-RAD AN"
+    ],
+    "en": [
+     "IT SPINS A",
+     "TURBINE WHEEL"
+    ]
+   },
+   "label": {
+    "de": "TURBINE",
+    "en": "TURBINE"
+   }
+  },
+  {
+   "ereignis": "bewegen",
+   "teil": "verdichter",
+   "bewegung": "dreht",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "DAS RAD DREHT",
+     "EINEN VERDICHTER"
+    ],
+    "en": [
+     "THE WHEEL DRIVES",
+     "A COMPRESSOR"
+    ]
+   },
+   "label": {
+    "de": "VERDICHTER",
+    "en": "COMPRESSOR"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "verdichter",
+   "nach": "zylinder",
+   "teilchen": "luft",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "DER PRESST MEHR LUFT",
+     "IN DEN MOTOR"
+    ],
+    "en": [
+     "IT SQUEEZES MORE AIR",
+     "INTO THE ENGINE"
+    ]
+   },
+   "label": {
+    "de": "MEHR LUFT",
+    "en": "MORE AIR"
+   }
+  },
+  {
+   "ereignis": "zuenden",
+   "teil": "zylinder",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "MEHR LUFT HEISST",
+     "MEHR BENZIN VERBRENNT"
+    ],
+    "en": [
+     "MORE AIR LETS MORE",
+     "FUEL BURN"
+    ]
+   },
+   "label": {
+    "de": "MEHR KRAFT",
+    "en": "MORE POWER"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "sekunden",
+  "text": {
+   "de": [
+    "ABGAS HILFT, SICH",
+    "SELBST ZU ANTREIBEN!"
+   ],
+   "en": [
+    "EXHAUST HELPS THE",
+    "ENGINE BOOST ITSELF!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Würdest du lieber Turbo oder Elektro fahren?",
+  "en": "Would you rather drive turbo or electric?"
+ },
+ "beschreibung": {
+  "de": "Das Abgas treibt eine Turbine an, die einen Verdichter dreht: mehr Luft im Zylinder erlaubt mehr Kraftstoff und mehr Leistung. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "Exhaust drives a turbine that spins a compressor: more air in the cylinder allows more fuel and more power. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Auto",
+   "Turbo",
+   "Motor",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "car",
+   "turbo",
+   "engine",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Bosch Kraftfahrtechnisches Taschenbuch: Abgasturbolader",
+  "Encyclopaedia Britannica: Turbocharger"
+ ]
+}

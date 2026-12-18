@@ -1,0 +1,236 @@
+{
+ "id": "0008-motorkuehlung",
+ "bühne": "schnitt",
+ "intro": "motor",
+ "titel": {
+  "de": "Wie kühlt sich ein Automotor? 🌡️",
+  "en": "How does a car engine cool itself? 🌡️"
+ },
+ "haken": {
+  "de": [
+   "WIE KÜHLT SICH",
+   "EIN MOTOR?"
+  ],
+  "en": [
+   "HOW DOES AN",
+   "ENGINE COOL?"
+  ]
+ },
+ "teile": [
+  {
+   "id": "kuehler",
+   "form": "kiste",
+   "pos": [
+    316,
+    330
+   ],
+   "groesse": [
+    44,
+    120
+   ],
+   "farbe": "blau"
+  },
+  {
+   "id": "pumpe",
+   "form": "rund",
+   "pos": [
+    316,
+    470
+   ],
+   "groesse": [
+    56,
+    56
+   ],
+   "farbe": "silber"
+  },
+  {
+   "id": "luft",
+   "form": "rund",
+   "pos": [
+    316,
+    250
+   ],
+   "groesse": [
+    50,
+    34
+   ],
+   "farbe": "hellblau"
+  }
+ ],
+ "teile_aus": [
+  "tank",
+  "ventil_ein",
+  "ventil_aus"
+ ],
+ "leitungen": [
+  [
+   "zylinder",
+   "kuehler"
+  ],
+  [
+   "kuehler",
+   "pumpe"
+  ],
+  [
+   "pumpe",
+   "zylinder",
+   "erst_hoch"
+  ]
+ ],
+ "phasen": [
+  {
+   "ereignis": "zuenden",
+   "teil": "zylinder",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "zeitlupe",
+   "text": {
+    "de": [
+     "IM MOTOR BRENNT ES",
+     "TAUSENDMAL PRO MINUTE"
+    ],
+    "en": [
+     "IT BURNS INSIDE",
+     "THOUSANDS OF TIMES A MINUTE"
+    ]
+   },
+   "label": {
+    "de": "VERBRENNUNG",
+    "en": "COMBUSTION"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "zylinder",
+   "nach": "kuehler",
+   "teilchen": "waerme",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "DAS ERZEUGT VIEL",
+     "WÄRME"
+    ],
+    "en": [
+     "THAT MAKES A LOT",
+     "OF HEAT"
+    ]
+   },
+   "label": {
+    "de": "WÄRME",
+    "en": "HEAT"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "pumpe",
+   "nach": "zylinder",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "EINE PUMPE SCHICKT",
+     "KÜHLWASSER DURCHS BLOCK"
+    ],
+    "en": [
+     "A PUMP SENDS COOLANT",
+     "THROUGH THE BLOCK"
+    ]
+   },
+   "label": {
+    "de": "PUMPE",
+    "en": "PUMP"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "kuehler",
+   "nach": "luft",
+   "teilchen": "kaelte",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "IM KÜHLER GIBT DAS",
+     "WASSER WÄRME AB"
+    ],
+    "en": [
+     "IN THE RADIATOR THE",
+     "COOLANT LOSES HEAT"
+    ]
+   },
+   "label": {
+    "de": "KÜHLER",
+    "en": "RADIATOR"
+   }
+  },
+  {
+   "ereignis": "fluss",
+   "von": "kuehler",
+   "nach": "pumpe",
+   "teilchen": "wasser",
+   "schritte": 6,
+   "langsam": true,
+   "zeit": "sekunden",
+   "text": {
+    "de": [
+     "GEKÜHLT GEHT ES",
+     "ZURÜCK IN DEN MOTOR"
+    ],
+    "en": [
+     "COOLED, IT FLOWS",
+     "BACK TO THE ENGINE"
+    ]
+   },
+   "label": {
+    "de": "KREISLAUF",
+    "en": "LOOP"
+   }
+  }
+ ],
+ "ende": {
+  "zeit": "sekunden",
+  "text": {
+   "de": [
+    "EIN KREISLAUF HÄLT",
+    "DEN MOTOR HEIL!"
+   ],
+   "en": [
+    "A LOOP KEEPS THE",
+    "ENGINE SAFE!"
+   ]
+  }
+ },
+ "frage": {
+  "de": "Fährst du Auto oder lieber Rad?",
+  "en": "Do you prefer driving or cycling?"
+ },
+ "beschreibung": {
+  "de": "Ein Pumpenkreislauf trägt die Wärme der Verbrennung zum Kühler, der sie an die Luft abgibt. Pixel-Animation, vereinfacht dargestellt.",
+  "en": "A pump loop carries combustion heat to the radiator, which gives it off to the air. Pixel animation, simplified."
+ },
+ "tags": {
+  "de": [
+   "Auto",
+   "Motor",
+   "Kühlung",
+   "Pixel Art",
+   "Wissen"
+  ],
+  "en": [
+   "car",
+   "engine",
+   "cooling",
+   "pixel art",
+   "science"
+  ]
+ },
+ "quellen": [
+  "Bosch Kraftfahrtechnisches Taschenbuch: Motorkühlung",
+  "Encyclopaedia Britannica: Automobile cooling system"
+ ]
+}
