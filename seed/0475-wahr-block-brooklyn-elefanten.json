@@ -1,0 +1,140 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "wahr-block-brooklyn-elefanten",
+  "format": "wahr",
+  "niche": "Erklären",
+  "dauer": 30,
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum schickte er Elefanten über die Brücke? 🐘",
+  "description": "Wahre Geschichte in der Blockwelt: Eine neue Brücke bekommt einen schlechten Ruf, und ein Zirkuschef beweist das Gegenteil. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #brücke #wissen #elefanten #shorts",
+  "tags": [
+    "geschichte",
+    "brücke",
+    "brooklyn",
+    "elefanten",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot",
+    "hut": "zylinder",
+    "kopf": "rund"
+  },
+  "figur_text": "Zirkuschef: großer weißer runder Kopf, rote Jacke, schwarzer Zylinder, dicke schwarze Kontur",
+  "stimmung": "neugierig",
+  "frage": "Hättest du dich damals auf die Brücke getraut?",
+  "thumb_text": [
+    "Elefanten | als Beweis",
+    "Brücke bricht nicht"
+  ],
+  "wahr": {
+    "fakten": [
+      "Die Brooklyn Bridge wurde am 24. Mai 1883 eröffnet.",
+      "Am 30. Mai 1883 löste das falsche Gerücht, sie stürze ein, eine Panik aus.",
+      "Am 17. Mai 1884 führte der Zirkuschef P. T. Barnum 21 Elefanten und 17 Kamele über die Brücke, um das Vertrauen zurückzugewinnen."
+    ],
+    "erfunden": [
+      "Die Figur des Zirkuschefs und alle Sätze der Figuren sind nachgespielt.",
+      "Die Szenen sind vereinfacht dargestellt."
+    ]
+  },
+  "quellen": [
+    "https://www.classic-american.com/why-p-t-barnum-led-21-elephants-across-the-brooklyn-bridge-in-1884/",
+    "https://www.yahoo.com/entertainment/articles/1884-p-t-barnum-paraded-185439609.html",
+    "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+  ],
+  "segments": [
+    {
+      "text": "21 *Elefanten* marschieren über eine Brücke, der keiner traut.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "kamera": "nah",
+        "objekt": "🐘"
+      }
+    },
+    {
+      "text": "Die Brooklyn Bridge gilt als längste Hängebrücke der Welt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌉",
+        "text": "Längste Hängebrücke"
+      }
+    },
+    {
+      "text": "Doch sechs Tage nach der Eröffnung ruft jemand: Sie stürzt ein! Panik!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Diese Brücke hält doch nie! Sie fällt uns auf den Kopf!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Doch das Seltsamste: Der Zirkuschef antwortet nicht mit Worten. Du ahnst nicht, was er holt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🐘"
+      }
+    },
+    {
+      "text": "Siehst du, jetzt kommt der *Beweis*: 1884 führt er sie und 17 Kamele los.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐘",
+        "text": "21 Elefanten",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Die Brücke hält, jeder sieht es. Die Menschen glauben wieder an sie und gehen hinüber.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Manchmal beweist man etwas nicht mit Worten, sondern mit Elefanten.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌉",
+        "licht": "nacht"
+      }
+    }
+  ]
+}

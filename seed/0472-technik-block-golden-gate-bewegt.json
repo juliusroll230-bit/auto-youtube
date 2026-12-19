@@ -1,0 +1,135 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-golden-gate-bewegt",
+  "format": "technik",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum darf sich die Golden Gate Bridge bewegen? 🌉",
+  "description": "Technik in der Blockwelt erklärt: Eine große Hängebrücke muss sich bewegen dürfen. Szene nachgespielt, die Fakten sind echt.\n\n#technik #brücke #physik #wissen #shorts",
+  "tags": [
+    "technik",
+    "brücke",
+    "goldengate",
+    "physik",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Hättest du gedacht, dass eine Brücke so viel nachgeben darf?",
+  "thumb_text": [
+    "Brücke | gibt nach",
+    "Fast 5 Meter Spiel"
+  ],
+  "quellen": [
+    "https://www.goldengate.org/bridge/history-research/statistics-data/",
+    "https://en.wikipedia.org/wiki/Expansion_joint"
+  ],
+  "segments": [
+    {
+      "text": "*Fünf Meter* biegt sich diese Brücke. Mit Absicht?",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "bruecke",
+        "bewegung": "wackelt",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Hitze dehnt Stahl aus, Kälte zieht ihn zusammen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌡️",
+        "text": "Stahl dehnt sich"
+      }
+    },
+    {
+      "text": "Dann bau sie doch fester!",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "bruecke",
+        "bewegung": "steht",
+        "blick": "seite",
+        "kamera": "nah",
+        "gefuehl": "wut",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "muetze",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber dann kommt der Wind, und Starres bricht.",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "bruecke",
+        "bewegung": "kippt",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Die Fahrbahn darf auf und ab, bis zu fast fünf Metern.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📏",
+        "text": "Fast 5 Meter"
+      }
+    },
+    {
+      "text": "1982 bog sich die Mitte um etwa zwei Meter durch.",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "bruecke",
+        "bewegung": "wackelt",
+        "blick": "seite",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Sie bricht nicht, weil sie *nachgibt*!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "hut": "muetze",
+          "gefuehl": "staunen",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Also frag dich bei der nächsten Brücke noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌉"
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "witz-block-stadt-katze-im-bild",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt versteckt sich in jedem Bild eine Katze 🐈",
+  "description": "In dieser Stadt versteckt sich in jedem Bild eine Katze. Und was, wenn sie sich ausgerechnet auf dem Familienfoto weigert? Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "katze",
+    "familienfoto"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wo würde sich deine Katze auf dem Familienfoto verstecken?",
+  "thumb_text": [
+    "Mimi | fehlt im Foto",
+    "Wo steckt die Katze"
+  ],
+  "trend": "In dieser Stadt (Regel-Welt)",
+  "segments": [
+    {
+      "text": "In dieser Stadt versteckt sich in jedem *Bild* eine Katze.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🖼️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Auf jedem Plakat schaut sie hinter dem Rand hervor.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐈",
+        "text": "Katze im Bild"
+      }
+    },
+    {
+      "text": "Niemand wundert sich. Jeder sucht sie sofort.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Ich? Ich liebe nur eine Katze. Mimi.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🐱"
+      }
+    },
+    {
+      "text": "Mimi bleibt keine Sekunde still. Nicht einmal im Schlaf.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐱",
+        "text": "Nie still"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Bis Oma sagt: Heute machen wir ein *Familienfoto*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Alle stellen sich auf. Der Fotograf zählt. Eins.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Zwei. Drei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📸",
+        "text": "Zwei, drei"
+      }
+    },
+    {
+      "text": "Auf dem Display ist keine Katze.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "📷"
+      }
+    },
+    {
+      "text": "Das ist unmöglich!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Alle suchen. Unterm Sofa, hinter dem Vorhang, im Kühlschrank.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Zehn Minuten später ist Mimi noch immer weg, und das Bild bleibt leer.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖼️",
+        "text": "Leeres Bild"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Mimi versteckt sich gar nicht im Bild. Sie war nie darin.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Sie sitzt *davor* und guckt hinein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐱",
+        "text": "Sie sitzt davor"
+      }
+    },
+    {
+      "text": "Ich knie mich hin und drücke ab.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "📸"
+      }
+    },
+    {
+      "text": "Mimi, du bist ja drauf! Ganz vorne, ganz groß!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Das erste Familienfoto der Stadt, auf dem eine Katze wirklich drauf ist.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖼️",
+        "text": "Zum ersten Mal drauf"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Jetzt hängt es im Flur, und Mimi sitzt jeden Abend *davor*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖼️",
+        "text": "Mimi sitzt davor"
+      }
+    },
+    {
+      "text": "In dieser Stadt guckt in jedem Bild eine Katze",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "kamera": "nah"
+      }
+    }
+  ]
+}

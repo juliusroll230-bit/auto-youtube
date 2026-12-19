@@ -1,0 +1,117 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaert-block-schrumpelfinger",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum schrumpeln deine Finger im Wasser? 🛁",
+  "description": "Erklärt in der Blockwelt: Warum deine Fingerspitzen im Bad Falten bekommen und wozu das gut sein könnte.\n\n#wissen #körper #erklärt #bad #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "erklärt",
+    "bad",
+    "finger",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie lange dauert es bei dir, bis die Finger schrumpeln?",
+  "thumb_text": [
+    "Schrumpelfinger | Warum",
+    "Reifenprofil für Finger"
+  ],
+  "quellen": [
+    "https://doi.org/10.1098/rsbl.2012.0999",
+    "https://en.wikipedia.org/wiki/Water-induced_wrinkling"
+  ],
+  "segments": [
+    {
+      "text": "Warum werden deine *Finger* im Bad zu Rosinen?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🛁"
+      }
+    },
+    {
+      "text": "Nach Minuten zieht dein Körper dort Blutgefäße zusammen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖐️",
+        "text": "Fingerspitzen"
+      }
+    },
+    {
+      "text": "Die Haut sackt ein, Falten entstehen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🩸",
+        "text": "Falten entstehen"
+      }
+    },
+    {
+      "text": "Aber warum macht dein Körper das mit Absicht?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Forscher vermuten: Die Rillen leiten Wasser ab, wie ein *Reifenprofil*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🛞",
+        "text": "Profil wie ein Reifen"
+      }
+    },
+    {
+      "text": "Im Versuch griffen Schrumpelfinger nasse Murmeln schneller.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Trockene Dinge nicht. Die Falten helfen nur bei *Nässe*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Bad noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🛁",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}
