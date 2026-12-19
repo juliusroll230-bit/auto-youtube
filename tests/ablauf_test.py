@@ -82,6 +82,13 @@ assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "cl
 geplant = [c for c in k6["kanaele"] if c.get("geplant")]
 assert [c["id"] for c in geplant] == ["natur", "nature", "gebaut", "built"], geplant
 assert all(c["status"] == "off" and c["views"] is None and not c["connected"] for c in geplant), geplant
+# Ein verbundener Plan-Kanal (xk) ist kein „geplant“ mehr, zeigt Name und Zahlen und die Bahn „Neue Kanäle“ wird grün
+d7 = dict(d6, xk={"natur": {"connected": True, "expired": False, "channel": {"title": "Natur-Pixel", "subscribers": "5", "views": "40"}}})
+k7 = ablauf.build(d7, now)
+if True:
+    nat = next(c for c in k7["kanaele"] if c["id"] == "natur")
+    assert nat["connected"] and not nat.get("geplant") and nat["status"] == "ok" and nat["subs"] == 5, nat
+    assert [c["id"] for c in k7["kanaele"] if c.get("geplant")] == ["nature", "gebaut", "built"], k7["kanaele"]
 assert any(l["id"] == "plan" and len(l["nodes"]) == 4 for l in k6["lanes"]), k6["lanes"]
 
 # 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)

@@ -5170,7 +5170,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   }
   // „Kanal hinzufügen“ (17.12.2026): vorhandene Plätze verbinden oder einen ganz neuen Kanal bei Claude bestellen
   var ZB_CON = { haupt: ["api/connect", "connect"], clipi: ["api/clipchannel/connect", "connect_clip"], wissen: ["api/relax/connect", "connect_relax"],
-    pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"] };
+    pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"],
+    natur: ["api/xk/connect", "connect_xk", "natur"], nature: ["api/xk/connect", "connect_xk", "nature"],
+    gebaut: ["api/xk/connect", "connect_xk", "gebaut"], built: ["api/xk/connect", "connect_xk", "built"] };
   function zbAdd(focus) {
     var body = zbSheet("Kanal hinzufügen", "Plätze verbinden oder neuen Kanal wünschen", "ok");
     ZB.sheet = "add"; ZB.addFocus = focus || "";
@@ -5197,7 +5199,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var d = S.d, chans = zbChans(d);
     clear(box);
     chans.forEach(function (c) {
-      var con = ZB_CON[c.id], cs = con ? d[con[1]] || {} : {}, right;
+      var con = ZB_CON[c.id], cs = con ? (con[2] ? (d[con[1]] || {})[con[2]] || {} : d[con[1]] || {}) : {}, right;
       var row = h("div", { cls: "zb-add-r" + (ZB.addFocus === c.id ? " focus" : "") }, [zbAvatar(c), h("span", { cls: "zb-add-t" }, [h("b", { text: c.short || c.name }), h("small", { text: c.sub || "" })])]);
       if (cs.status === "code") {
         right = h("div", { cls: "zb-code" }, [h("small", { text: "Code bei Google eingeben:" }), h("b", { text: cs.user_code }),
@@ -5212,7 +5214,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         right.disabled = !S.live || cs.status === "start";
         right.addEventListener("click", function () {
           right.disabled = true; right.textContent = "Startet …";
-          api(con[0]).then(function () { poll(1500); soon(); }, function (e) { right.disabled = false; right.textContent = "Verbinden"; toast(e.message); });
+          api(con[0], con[2] ? { id: con[2] } : undefined).then(function () { poll(1500); soon(); }, function (e) { right.disabled = false; right.textContent = "Verbinden"; toast(e.message); });
         });
       }
       row.appendChild(right);

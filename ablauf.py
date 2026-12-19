@@ -341,9 +341,16 @@ def stimmen_lane(d, now):
 def plan_lane(d, now):
     """Die vier geplanten Pixel-Kanäle (seit 19.12.2026, Julius' Plan „6 Kanäle“): noch nicht angelegt, mit Stimme und Thema. Nur Anzeige."""
     nodes = []
+    xk = d.get("xk") or {}
     for pid, name, paar, stimme, themen in PLAN_CHANNELS:
-        nodes.append(_node(pid, name, "yt", "off", "noch nicht angelegt",
-                           f"{paar}: {themen}. Stimme {stimme}. Kanal in YouTube anlegen, dann unter Kanäle verbinden.", "kanal/kanaele"))
+        x = xk.get(pid) or {}
+        if x.get("connected") and x.get("expired"):
+            nodes.append(_node(pid, name, "yt", "warn", "neu verbinden", f"{paar}: Der Zugang ist abgelaufen. Im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
+        elif x.get("connected"):
+            nodes.append(_node(pid, name, "yt", "ok", "verbunden", f"{paar}: {themen}. Stimme {stimme}. Videos kommen, sobald die Skripte laufen.", "kanal/kanaele"))
+        else:
+            nodes.append(_node(pid, name, "yt", "off", "noch nicht verbunden",
+                               f"{paar}: {themen}. Stimme {stimme}. Kanal in YouTube anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
     return {"id": "plan", "name": "Neue Kanäle", "sub": "Paar 2 und 3, noch nicht verbunden", "nodes": nodes}
 
 
@@ -489,8 +496,13 @@ def channels(d, lanes):
                     "youtube": lid not in ("mia", "ki", "stimmen"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
                     "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
                     "videos": _num(ch.get("videos"))})
+    xk = d.get("xk") or {}
     for pid, name, paar, stimme, themen in PLAN_CHANNELS:
-        out.append({"id": pid, "name": name, "short": name, "sub": themen, "tab": "kanal/kanaele", "avatar": "", "handle": "",
-                    "connected": False, "expired": False, "views": None, "subs": None, "youtube": True, "ki_ziel": False,
-                    "status": "off", "info": "", "videos": None, "geplant": True})
+        x = xk.get(pid) or {}
+        conn, ch = bool(x.get("connected")), x.get("channel") or {}
+        out.append({"id": pid, "name": ch.get("title") or name, "short": name, "sub": themen, "tab": "kanal/kanaele",
+                    "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
+                    "connected": conn, "expired": bool(x.get("expired")), "views": _num(ch.get("views")), "subs": _num(ch.get("subscribers")),
+                    "youtube": True, "ki_ziel": False, "status": ("warn" if x.get("expired") else "ok") if conn else "off", "info": "",
+                    "videos": _num(ch.get("videos")), **({} if conn else {"geplant": True})})
     return out

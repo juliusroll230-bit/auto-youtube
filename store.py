@@ -75,6 +75,8 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "relax_mode": "pixel", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
                   # 14.12.: Pixelkörper (pixelkoerper.py), 3 Pixel-Videos am Tag, englische Fassung auf „Pixel Body“ (eigener Token)
                   "relax_pixel_hours": [12, 16, 19], "pxen_token": "", "pxen_expired": False, "pxen_name": "Pixel Body",
+                  # 19.12.2026: vier weitere Pixel-Kanäle (Natur und Technik, DE und EN), je id {token, expired}, siehe ablauf.PLAN_CHANNELS
+                  "xk": {},
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus
@@ -223,6 +225,25 @@ def save_config(**changes):
         cfg.update(changes)
         write("config.json", cfg)
         return cfg
+
+
+def xk_state():
+    """Verbindungsstand der vier weiteren Pixel-Kanäle (ohne Token): {id: {connected, expired, channel}}."""
+    out = {}
+    for xid, v in (config().get("xk") or {}).items():
+        tok = bool((v or {}).get("token"))
+        out[xid] = {"connected": tok, "expired": bool((v or {}).get("expired")) and not tok,
+                    "channel": read(f"xkchannel_{xid}.json", None) if tok else None}
+    return out
+
+
+def xk_set(xid, **fields):
+    with LOCK:
+        cfg = config()
+        xk = dict(cfg.get("xk") or {})
+        xk[xid] = {**(xk.get(xid) or {}), **fields}
+        cfg["xk"] = xk
+        write("config.json", cfg)
 
 
 def state():
