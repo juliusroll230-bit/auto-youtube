@@ -321,6 +321,21 @@ def ki_lane(d, now):
     return {"id": "ki", "name": "KI-Team", "sub": f"{len(k.get('targets') or [])} Kanäle angesteckt", "nodes": nodes}
 
 
+def stimmen_lane(d, now):
+    """Stimmen (seit 19.12.2026): jede ElevenLabs-Stimme mit Namen am Kanal, Test-Kandidaten markiert. Nur Anzeige."""
+    import stimmen
+    has_key = bool((d.get("eleven") or {}).get("has_key"))
+    nodes = [_node("el", "ElevenLabs", "key", "ok" if has_key else "warn", "Schlüssel da" if has_key else "kein Schlüssel",
+                   "Der Schlüssel steht in den Einstellungen." if has_key else "Schlüssel unter Kanäle > Erweitert eintragen.", "kanaele/erweitert")]
+    for v in stimmen.register():
+        st = "ok" if has_key else "off"
+        info = f"{v['role']} auf {v['channel']} ({'Deutsch' if v['lang'] == 'de' else 'Englisch'})."
+        if v["test"]:
+            info += " Gegenstimme im Wochen-Test."
+        nodes.append(_node("v_" + v["id"], v["name"], "mic", st, v["channel"], info, "kanaele/erweitert"))
+    return {"id": "stimmen", "name": "Stimmen", "sub": "Name, Kanal, Rolle", "nodes": nodes}
+
+
 def mehr_lane(d, now):
     """Weitere Teile der Zentrale als Module (Baukasten, 18.12.2026): Thumbnails, Kommentare, Community, Geld. Nur lesen, was das Dashboard hat."""
     th, cm, co, mo = d.get("thumbs") or {}, d.get("comments") or {}, d.get("community") or {}, d.get("money") or {}
@@ -375,7 +390,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, mehr_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, mehr_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen

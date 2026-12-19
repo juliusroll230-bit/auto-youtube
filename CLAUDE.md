@@ -1325,3 +1325,7 @@ Nur Piper-Stimmen. Ideen aus Podcast-Mastering (master_me) und ausdrucksstarker 
 
 `pixelschnitt/0004` bis `0010` (Wasser im Baum, Herbstlaub, Bestäubung, Lichtwendung, Motorkühlung, Katalysator, Turbolader) nutzen die Kulissen `pflanze` und `motor` mit eigenen Teilen. Kein neuer Code nötig.
 Weitere Themen nur als Skript. Vor dem Start der Kanäle (Stufe D, nach 28.12.) Quellen noch einmal mit Web-Suche gegenprüfen. Prüfen: `python3 -m pixel.film check|blatt`.
+
+## Stimmen-Reihe im Baukasten (seit 19.12.2026, Julius' Wunsch)
+
+`stimmen.py` führt jede ElevenLabs-Stimme mit Namen, Kanal, Rolle und Stimmen-ID (Marius, Alma Geschichten, Leo, Alan, George, Liam als Gegenstimme). `ablauf.stimmen_lane` zeigt sie als Bahn „Stimmen“ im Baukasten (nur Anzeige, Status je nach ElevenLabs-Schlüssel). Julius: eine Woche messen, dann die besten behalten. Neue Stimme: Zeile in `stimmen.VOICES`. Test: `tests/ablauf_test.py`.
