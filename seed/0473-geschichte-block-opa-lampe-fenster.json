@@ -1,0 +1,141 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "geschichte-block-opa-lampe-fenster",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum Opa jeden Abend eine Lampe ins Fenster stellt 💡",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa stellt jeden Abend eine Lampe ins Fenster, und gegenüber blinkt etwas zurück.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "opa",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "warm",
+  "ende": "loop",
+  "frage": "Wer fragt bei dir jeden Abend leise: Bist du noch da?",
+  "thumb_text": [
+    "Opas Lampe | für wen",
+    "Gegenüber blinkt es"
+  ],
+  "nachbau": "geschichte-zwei-brote",
+  "segments": [
+    {
+      "text": "Warum stellt Opa jeden Abend eine *Lampe* ins Fenster?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich frage ihn. Er lächelt nur.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Immer genau um acht, nicht früher, nicht später.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⏰",
+        "text": "Punkt acht"
+      }
+    },
+    {
+      "text": "Doch dann sehe ich, wie gegenüber ein kleines Licht zurückblinkt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔦",
+        "text": "Es blinkt zurück"
+      }
+    },
+    {
+      "text": "Dort wohnt Frau Lenz. Bei Opa war sie nie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏠"
+      }
+    },
+    {
+      "text": "Heute klingele ich bei ihr, mit meiner Taschenlampe.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "Frau Lenz flüstert: Seit mein Mann *fort* ist, frage ich jeden Abend mit dem Licht:",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "denken",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "*Bist du noch da?*",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "💡",
+        "text": "Bist du noch da?"
+      }
+    },
+    {
+      "text": "Und Opas Lampe antwortet ihr seit Jahren: *Ja*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Und jetzt frag mich noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "slug": "en-cat-in-every-picture",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, every picture hides a cat 🐈",
+  "description": "In this town, every picture hides a cat. But what if she refuses to show up in the family photo? A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "story",
+    "shorts",
+    "cat",
+    "family photo"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Where would your cat hide in the family photo?",
+  "thumb_text": [
+    "MIMI | missing in the photo",
+    "Where is the cat?"
+  ],
+  "quelle": "0474-witz-block-stadt-katze-im-bild",
+  "trend": "In dieser Stadt (Regel-Welt)",
+  "segments": [
+    {
+      "text": "In this town, every *picture* hides a cat.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🖼️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "On every poster she peeks out from behind the edge.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐈",
+        "text": "Cat in the picture"
+      }
+    },
+    {
+      "text": "Nobody is surprised. Everyone looks for her right away.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Me? I only love one cat. Mimi.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🐱"
+      }
+    },
+    {
+      "text": "Mimi never sits still. Not even when she sleeps.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐱",
+        "text": "Never still"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Until Grandma says: Today we take a *family photo*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Everybody lines up. The photographer counts. One.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Two. Three.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📸",
+        "text": "Two, three"
+      }
+    },
+    {
+      "text": "There is no cat on the screen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "📷"
+      }
+    },
+    {
+      "text": "That is impossible!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Everyone searches. Under the sofa, behind the curtain, in the fridge.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "haus",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Ten minutes later Mimi is still gone, and the picture stays empty.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖼️",
+        "text": "Empty picture"
+      }
+    },
+    {
+      "text": "That's when I realized: Mimi isn't hiding in the picture. She was never in it.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "She sits *in front* and looks inside.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐱",
+        "text": "She sits in front"
+      }
+    },
+    {
+      "text": "I kneel down and press the button.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "📸"
+      }
+    },
+    {
+      "text": "Mimi, you're in it! Right at the front, so big!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "The first family photo in town with a cat actually in it.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖼️",
+        "text": "First time in it"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Now it hangs in the hallway, and Mimi sits *in front* every evening.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖼️",
+        "text": "Mimi sits in front"
+      }
+    },
+    {
+      "text": "In this town, a cat looks into every picture",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "kamera": "nah"
+      }
+    }
+  ]
+}
