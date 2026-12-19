@@ -1346,3 +1346,10 @@ Verbunden zeigt die Bahn grün mit Kanalname und Zahlen. **Hochladen auf diese K
 
 Im Baukasten hat jeder YouTube-Kanal zwei Stecker: blau = KI-Team (`ki_ziele`, `ki.PLUGGABLE` kennt jetzt auch natur, nature, gebaut, built), grün = Stimmen-Reihe (`stimmen_ziele`, `POST /api/stimmen/settings`, `server.stimmen_targets`, nur Anzeige und Merker).
 Das Kabel der Stimmen läuft im Rand rechts zum „Stimmen“-Modul (`zbDraw`, `L[4] === "stimmen"`). Test: `tests/ablauf_test.py`.
+
+## Stimmen je Kanal und Lernen (seit 19.12.2026, Julius: „weise die Stimmen jedem Kanal zu, dann trage ich nur den Schlüssel ein“)
+
+Mit `eleven_key` in der Config spricht die Stimme aus `stimmen.TEST` (Kanal haupt oder en, Rolle Erklärung oder Geschichten nach `niche == "Erzählung"`), eine feste `eleven_voice` ist nicht mehr nötig.
+Haupt: Erklärung Marius gegen Leo, Geschichten Alma gegen Marius. EN: Erklärung Alan, Liam, George; Geschichten George, Alan, Liam. Erst jede Stimme einmal, dann Thompson nach Aufrufen (`stimmen.choose`, Merkmal „Stimme (ElevenLabs)“, `look["stimme_el"]`).
+Der grüne Stecker im Baukasten gilt jetzt wirklich: abgesteckter Kanal (`stimmen_ziele`) nutzt wieder die alte Stimme. Lange Videos, Wissen und Pixel (ohne Stimme) bleiben unverändert. Englisch spricht mit `language="en"`.
+Neue Stimme oder anderer Kanal: Zeile in `stimmen.VOICES` und Eintrag in `TEST`. Ca. 26.12. unter „Was am besten funktioniert“ ansehen, die schwächsten Stimmen streichen. Test: `tests/stimmen_test.py`.
