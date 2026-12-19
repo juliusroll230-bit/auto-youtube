@@ -1,0 +1,128 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaert-block-fingerknacken",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was knackt da in deinem Finger? 🤞",
+  "description": "Erklärt in der Blockwelt: Woher das Knacken im Gelenk kommt und was ein Arzt mit 60 Jahren Selbstversuch herausfand.\n\n#wissen #körper #erklärt #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "erklärt",
+    "gelenke",
+    "knacken",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welchen Finger knackst du am liebsten?",
+  "thumb_text": [
+    "Knacken | Was ist das",
+    "60 Jahre Test"
+  ],
+  "quellen": [
+    "https://doi.org/10.1371/journal.pone.0119470",
+    "https://theconversation.com/mondays-medical-myth-cracking-your-knuckles-causes-arthritis-2749"
+  ],
+  "segments": [
+    {
+      "text": "Was knackt da in deinem *Finger*?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🤞",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Lange hieß es: Bläschen platzen im Gelenk.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🫧",
+        "text": "Bläschen platzen?"
+      }
+    },
+    {
+      "text": "2015 filmten Forscher es im Magnetscanner.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Beim Ziehen reißt plötzlich ein *Hohlraum* auf.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🦴",
+        "text": "Hohlraum im Gelenk"
+      }
+    },
+    {
+      "text": "Genau dabei knackt es, sagte die Studie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "🔊"
+      }
+    },
+    {
+      "text": "Aber macht das deine Gelenke kaputt?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Ein Arzt knackte *sechzig* Jahre nur links.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🖐️",
+        "text": "Nur links"
+      }
+    },
+    {
+      "text": "Am Ende hatte keine Hand Arthrose.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "✅"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Knacken noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🤞",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}

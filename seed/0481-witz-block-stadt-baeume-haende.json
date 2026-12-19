@@ -1,0 +1,271 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "witz-block-stadt-baeume-haende",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
+  "description": "In dieser Stadt gibt jeder jedem Baum die Hand. Und was, wenn ausgerechnet mein Kaktus Karl mitmachen soll? Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "kaktus",
+    "bäume"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Würdest du Karl die Hand geben, ohne Handschuh?",
+  "thumb_text": [
+    "Karl | gibt keine Hand",
+    "Handschuhe für alle"
+  ],
+  "trend": "In dieser Stadt (Regel-Welt)",
+  "segments": [
+    {
+      "text": "In dieser Stadt gibt jeder jedem *Baum* die Hand.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌳",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Morgens stehen alle Schlange am Park.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Niemand wundert sich. Jeder lächelt dem Ast zu.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    },
+    {
+      "text": "Ich? Ich liebe nur einen Kaktus. Karl.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🌵"
+      }
+    },
+    {
+      "text": "Karl wohnt auf meiner Fensterbank. Klein, stolz und kein bisschen weich.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🌵",
+        "text": "Karl, stolz und klein"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Bis Frau Kranz klingelt, meine Nachbarin.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Heute ist Grüß-Tag. Auch Karl muss ran!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Ich halte ihm meine Hand hin. Eins.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🌵"
+      }
+    },
+    {
+      "text": "Zwei. Drei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🤝",
+        "text": "Zwei, drei"
+      }
+    },
+    {
+      "text": "Aua! Karl piekst jeden, der ihm die Hand gibt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🌵"
+      }
+    },
+    {
+      "text": "Dein Karl ist unhöflich!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Die ganze Schlange hält sich die Finger und pustet.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Man muss die Hand gar nicht nackt geben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich ziehe meine dicken *Gartenhandschuhe* an.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧤",
+        "text": "Gartenhandschuhe"
+      }
+    },
+    {
+      "text": "Und schüttle Karls Stachel. Er piekst nicht mehr durch.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🤝"
+      }
+    },
+    {
+      "text": "Karl, du bist ein echter Herr!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Alle holen ihre Handschuhe, und der Park klatscht.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Der erste Kaktus der Stadt, der Hände schüttelt, ohne zu pieksen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌵",
+        "text": "Ohne Pieks"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Jetzt trägt jeder Handschuhe, auch im Hochsommer.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "In dieser Stadt gibt jeder jedem Baum die Hand, aber nur noch mit Handschuh",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌳",
+        "kamera": "nah"
+      }
+    }
+  ]
+}

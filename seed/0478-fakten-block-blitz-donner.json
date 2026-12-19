@@ -1,0 +1,133 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "fakten-block-blitz-donner",
+  "niche": "Fakten",
+  "colors": [
+    "#14193a",
+    "#6a7bd1"
+  ],
+  "accent": "#ffe14d",
+  "title": "Wie heiß ist ein Blitz wirklich? ⚡",
+  "description": "Fakten in der Blockwelt: Wie heiß ein Blitz wird, warum es donnert und wie du die Entfernung zum Gewitter schätzt.\n\n#wissen #gewitter #blitz #fakten #shorts",
+  "tags": [
+    "wissen",
+    "gewitter",
+    "blitz",
+    "donner",
+    "fakten",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie viele Sekunden zählst du bis zum Donner?",
+  "thumb_text": [
+    "Blitz | 30.000 Grad",
+    "Zähl bis zum Donner"
+  ],
+  "quellen": [
+    "https://www.goruma.de/erde-und-natur/meteorologie/gewitter-blitze",
+    "https://www.dokubasis.de/liveglobe/blog/de/blitz-donner-entfernung-sekundenregel/"
+  ],
+  "segments": [
+    {
+      "text": "Wie heiß ist ein *Blitz* wirklich?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "⚡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Dreißigtausend Grad, etwa fünfmal heißer als die Sonnenoberfläche.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "☀️",
+        "text": "30.000 °C im Blitz"
+      }
+    },
+    {
+      "text": "Die Luft im Blitz dehnt sich schlagartig aus.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "🌩️",
+        "text": "Luft dehnt sich aus"
+      }
+    },
+    {
+      "text": "Aber warum donnert es dann so lange?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Der Blitz ist lang, sein Knall kommt von jedem Stück einzeln.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌩️",
+        "text": "Knall von jedem Stück"
+      }
+    },
+    {
+      "text": "Das *Grollen* sind viele Knalle nacheinander.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "🔊"
+      }
+    },
+    {
+      "text": "Schall braucht für einen Kilometer etwa drei Sekunden.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "⏱️",
+        "text": "3 Sekunden = 1 km"
+      }
+    },
+    {
+      "text": "Zähl vom Blitz bis zum Donner und teile durch drei.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🧮"
+      }
+    },
+    {
+      "text": "Das ist die Entfernung zum Gewitter in Kilometern.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "✅"
+      }
+    },
+    {
+      "text": "Und beim nächsten Blitz zählst du wieder mit und denkst daran:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⚡",
+        "text": "Zähl mit"
+      }
+    }
+  ]
+}
