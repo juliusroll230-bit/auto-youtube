@@ -776,12 +776,22 @@ def remember_base(host):
         store.save_config(base_url=base)
 
 
+def script_guard():
+    """Skript-Wächter (19.12.2026): Gehen dem Hauptkanal die Skripte aus (weniger als 3 in der Warteschlange), kommt einmal am Tag eine
+    Push-Meldung, damit nie wieder ein Tag ohne Upload vergeht (17. bis 19.12. fiel alles aus)."""
+    n = len(store._safe(store.planned_queue, []) or [])
+    if n < 3:
+        push.alert("skripte:" + store.now().strftime("%Y-%m-%d"),
+                   f"Nur noch {n} Skripte für den Hauptkanal. Die tägliche Aufgabe muss neue schreiben, sonst fällt ein Upload aus.")
+
+
 def push_worker():
     """Eigener Faden: jede Minute Push-Prüfungen, Sofort-Meldungen (max. 1/Std.), Tages- und Wochenbericht."""
     store.LISTENERS.append(push.on_log)
     while True:
         try:
             push.tick()
+            script_guard()
         except Exception:  # noqa: BLE001
             traceback.print_exc()
         time.sleep(60)
