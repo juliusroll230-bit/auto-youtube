@@ -56,7 +56,7 @@ assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"])
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 6 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 7 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -77,7 +77,12 @@ assert ch6["haupt"]["views"] == 5000 and ch6["haupt"]["subs"] == 250 and ch6["ha
 assert ch6["clipi"]["views"] == 1200 and ch6["wissen"]["name"] == "Pixelkörper", ch6
 assert ch6["pxen"]["status"] == "err" and ch6["pxen"]["expired"] and ch6["pxen"]["info"], ch6["pxen"]
 assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
-assert [c["id"] for c in k6["kanaele"]] == ["haupt", "clipi", "wissen", "pxen", "mia", "ki"], k6["kanaele"]
+assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "mia", "ki"], k6["kanaele"]
+# Die vier geplanten Pixel-Kanäle stehen grau dabei (Plan 19.12.2026), ohne Zahlen und ohne Fehler
+geplant = [c for c in k6["kanaele"] if c.get("geplant")]
+assert [c["id"] for c in geplant] == ["natur", "nature", "gebaut", "built"], geplant
+assert all(c["status"] == "off" and c["views"] is None and not c["connected"] for c in geplant), geplant
+assert any(l["id"] == "plan" and len(l["nodes"]) == 4 for l in k6["lanes"]), k6["lanes"]
 
 # 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)
 store.record_history(10, 2, clip={"views": 5, "subscribers": 1}, chans={"wissen": {"views": 7, "subscribers": 3}, "en": None})

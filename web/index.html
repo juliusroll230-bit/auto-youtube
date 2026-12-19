@@ -4797,7 +4797,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   var ZB_WORD = { ok: "Läuft", work: "Arbeitet", warn: "Prüfen", err: "Hakt", off: "Aus" };
   var ZB_HUB = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#1f2b23" stroke="rgba(154, 212, 166,.45)" stroke-width="2.5"/><path d="M16 3a13 13 0 1 1-12.4 9" fill="none" stroke="#e9b872" stroke-width="2.5" stroke-linecap="round"/><text x="16" y="20.2" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Inter, system-ui">60</text></svg>';
   function zbChans(d) { return ((d && d.ablauf) || {}).kanaele || []; }
-  function zbLane(d, id) { return (((d && d.ablauf) || {}).lanes || []).find(function (l) { return l.id === id; }); }
+  function zbLane(d, id) {
+    var L = ((d && d.ablauf) || {}).lanes || [], l = L.find(function (x) { return x.id === id; });
+    if (l) return l;
+    // Geplante Kanäle (noch nicht angelegt) haben ihr Modul in der Bahn „Neue Kanäle“
+    var pl = L.find(function (x) { return x.id === "plan"; }), n = pl && pl.nodes.find(function (x) { return x.id === id; });
+    return n ? { id: id, name: n.name, nodes: [n] } : undefined;
+  }
   function zbDot(st) { return h("span", { cls: "dot " + (ZB_AMP[st] || ""), "aria-hidden": "true" }); }
   function zbInitial(n) { return String(n || "?").trim().charAt(0).toUpperCase(); }
   function zbAvatar(c) { var a = h("span", { cls: "zb-av", "aria-hidden": "true" }); if (c.avatar) a.appendChild(h("img", { src: c.avatar, alt: "", loading: "lazy" })); else a.textContent = zbInitial(c.short || c.name); return a; }
@@ -4895,7 +4901,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       if (w.dataset.k !== key) { w.dataset.k = key; clear(w); var sp = zbSpark(S2.pts, x[1], x[2]); if (sp) w.appendChild(sp); }
     });
     var st = ZB.kpi.state;
-    st.querySelector(".v").textContent = chans.length ? runs + " von " + chans.length : "–";
+    st.querySelector(".v").textContent = chans.length ? runs + " von " + chans.filter(function (c) { return !c.geplant; }).length : "–";
     clear(st.querySelector(".dl")).textContent = !chans.length ? "Noch kein Kanal" : bad.length ? (bad.length === 1 ? "1 Kanal braucht dich" : bad.length + " Kanäle brauchen dich") : "Alles läuft";
     var w2 = clear(st.querySelector(".zb-spw"));
     w2.className = "zb-spw zb-st";
@@ -4904,7 +4910,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       chip.addEventListener("click", function () { zbOpen({ c: c }); });
       w2.appendChild(chip);
     });
-    $("zbSub").textContent = chans.length ? chans.length + (chans.length === 1 ? " Kanal" : " Kanäle") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
+    $("zbSub").textContent = chans.length ? (chans.filter(function (c) { return !c.geplant; }).length) + " Kanäle" + (chans.some(function (c) { return c.geplant; }) ? " + " + chans.filter(function (c) { return c.geplant; }).length + " geplant" : "") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
   }
   function zbFilterUi(d) {
     var sel = $("zbCh"), chans = zbChans(d), key = chans.map(function (c) { return c.id + c.short; }).join(",");
@@ -8749,7 +8755,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         return [e ? "err" : H.length ? "warn" : "ok", e ? "Hakt" : H.length ? "Prüfen" : "Läuft", (A.ok || 0) + " von " + (A.total || 0) + " Stationen ok"]; } },
     { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
       st: function (d) { var K = (d.ablauf || {}).kanaele || [], e = K.filter(function (c) { return c.status === "err"; }).length, w = K.filter(function (c) { return c.status === "warn"; }).length;
-        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.length + " Kanäle"]; } },
+        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant; }).length + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
     // Zentrale
     { q: "#vsCard", what: "Sucht alle 6 Stunden in der öffentlichen Übersicht von Content Rewards nach Kampagnen, die zu dir passen. Beitreten machst du selbst.",
