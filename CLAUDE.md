@@ -1341,3 +1341,8 @@ Sie erscheinen grau als Bahn „Neue Kanäle“ (`plan_lane`) und als Zeilen auf
 Die vier geplanten Kanäle (`ablauf.PLAN_CHANNELS`) haben einen eigenen Verbinden-Weg: „Kanal hinzufügen“ im Baukasten → „Verbinden“ → Code bei Google eingeben (Gerätecode wie bei Pixel Body, Hauptkanal muss verbunden sein).
 `server.connect_xk_channel`, `POST /api/xk/connect` und `/api/xk/disconnect` (Body `{id}`), Status `connect_xk[id]`, Daten in `config["xk"][id]` (`store.xk_set`, `store.xk_state`), Kanaldaten in `xkchannel_<id>.json`.
 Verbunden zeigt die Bahn grün mit Kanalname und Zahlen. **Hochladen auf diese Kanäle ist noch nicht gebaut** (kommt mit Stufe D, nach 28.12.). Test: `tests/ablauf_test.py`.
+
+## Stecker für Stimmen und neue Kanäle (seit 19.12.2026, Julius: „wie beim KI-Team auch mit solchen Steckern“)
+
+Im Baukasten hat jeder YouTube-Kanal zwei Stecker: blau = KI-Team (`ki_ziele`, `ki.PLUGGABLE` kennt jetzt auch natur, nature, gebaut, built), grün = Stimmen-Reihe (`stimmen_ziele`, `POST /api/stimmen/settings`, `server.stimmen_targets`, nur Anzeige und Merker).
+Das Kabel der Stimmen läuft im Rand rechts zum „Stimmen“-Modul (`zbDraw`, `L[4] === "stimmen"`). Test: `tests/ablauf_test.py`.
