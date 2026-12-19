@@ -1,0 +1,156 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "geschichte-block-oma-gartentor-apfel",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum steht Oma jeden Morgen am Gartentor? 🍎",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma wartet jeden Morgen am Gartentor, und ich finde heraus, auf wen.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "oma",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "warm",
+  "ende": "loop",
+  "frage": "Wer hat bei dir früher am Morgen auf dich gewartet?",
+  "thumb_text": [
+    "Omas Apfel | für wen",
+    "Warum sie wartet"
+  ],
+  "nachbau": "geschichte-zwei-brote",
+  "segments": [
+    {
+      "text": "Warum steht Oma jeden Morgen am *Gartentor*?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏡"
+      }
+    },
+    {
+      "text": "Ich frage sie. Sie lächelt nur.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Und in ihrer Tasche steckt jeden Tag ein roter *Apfel*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🍎",
+        "text": "Ein roter Apfel"
+      }
+    },
+    {
+      "text": "Heute schleiche ich ihr leise nach.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "👀"
+      }
+    },
+    {
+      "text": "Ein Junge kommt allein mit schwerem Ranzen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🎒"
+      }
+    },
+    {
+      "text": "Oma drückt ihm den Apfel in die Hand.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Seine Eltern arbeiten, bevor es hell wird, flüstert sie mir zu.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Doch dann sagt der Junge leise: Ich laufe extra den langen Weg.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🛤️"
+      }
+    },
+    {
+      "text": "Wegen Ihres Tors. Es ist der Grund, *aufzustehen*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏡",
+        "text": "Der Grund aufzustehen"
+      }
+    },
+    {
+      "text": "Oma wartet auf ihn, und er auf sie, seit dem Winter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🍎"
+      }
+    },
+    {
+      "text": "Und jetzt frag mich noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🏡"
+      }
+    }
+  ]
+}

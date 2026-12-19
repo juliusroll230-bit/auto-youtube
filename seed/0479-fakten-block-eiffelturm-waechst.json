@@ -1,0 +1,113 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "fakten-block-eiffelturm-waechst",
+  "niche": "Fakten",
+  "colors": [
+    "#1d2f4a",
+    "#e87a3c"
+  ],
+  "accent": "#ffe14d",
+  "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
+  "description": "Fakten in der Blockwelt: Warum der Eiffelturm im Sommer ein paar Zentimeter höher wird.\n\n#wissen #fakten #eiffelturm #physik #shorts",
+  "tags": [
+    "wissen",
+    "fakten",
+    "eiffelturm",
+    "physik",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welches Bauwerk würdest du im Sommer messen?",
+  "thumb_text": [
+    "Eiffelturm | +15 cm",
+    "Eisen wird länger"
+  ],
+  "quellen": [
+    "https://eiffelturm.frankreich-trip.com/eiffelturm-news/der-eiffelturm-waechst/",
+    "https://www.baublatt.ch/baupraxis/wenn-der-eiffelturm-im-sommer-waechst-37897"
+  ],
+  "segments": [
+    {
+      "text": "Wie wird ein *Eisenturm* im Sommer höher?",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🗼",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Der Eiffelturm wächst um etwa fünfzehn Zentimeter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "📏",
+        "text": "Etwa 15 cm mehr"
+      }
+    },
+    {
+      "text": "Aber niemand baut ihn dafür um. Wie geht das?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🗼",
+        "text": "Wie wächst Eisen?"
+      }
+    },
+    {
+      "text": "Wärme lässt Metall sich *ausdehnen*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "☀️",
+        "text": "Wärme dehnt Metall"
+      }
+    },
+    {
+      "text": "Rund dreihundert Meter Eisen werden in der Sonne länger.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Im Winter schrumpft er wieder.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "❄️",
+        "text": "Im Winter kleiner"
+      }
+    },
+    {
+      "text": "Wärme dehnt alles ein bisschen aus, auch Brücken und Schienen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌉"
+      }
+    },
+    {
+      "text": "Darum haben sie Lücken zum Ausdehnen. Frag dich also noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🗼",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}

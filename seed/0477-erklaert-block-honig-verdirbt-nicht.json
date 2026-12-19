@@ -1,0 +1,123 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaert-block-honig-verdirbt-nicht",
+  "niche": "Erklären",
+  "colors": [
+    "#3b2a10",
+    "#f2b134"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum wird Honig nie schlecht? 🍯",
+  "description": "Erklärt in der Blockwelt: Warum Honig im Schrank nicht verdirbt, obwohl er aus Nektar besteht.\n\n#wissen #alltag #erklärt #honig #shorts",
+  "tags": [
+    "wissen",
+    "alltag",
+    "erklärt",
+    "honig",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie alt ist das älteste Glas in deinem Schrank?",
+  "thumb_text": [
+    "Honig | verdirbt nie",
+    "Die Biene trickst"
+  ],
+  "quellen": [
+    "https://www.diepresse.com/6075960/nicht-nur-zuckerwasser",
+    "https://imkerverein-rurtal.de/praxis/honig/"
+  ],
+  "segments": [
+    {
+      "text": "Warum wird dein *Honig* nie schlecht?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍯",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Er hat meist unter *achtzehn* Prozent Wasser.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "💧",
+        "text": "Unter 18 % Wasser"
+      }
+    },
+    {
+      "text": "Bakterien brauchen Wasser. Hier finden sie kaum welches.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🦠"
+      }
+    },
+    {
+      "text": "Aber dann kommt der zweite Trick der Biene.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐝"
+      }
+    },
+    {
+      "text": "Sie mischt ein Enzym in den Nektar.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🐝",
+        "text": "Enzym im Nektar"
+      }
+    },
+    {
+      "text": "Es macht Honig sauer, mit einem pH-Wert um vier.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🍋",
+        "text": "Sauer: pH um 4"
+      }
+    },
+    {
+      "text": "Und es bildet etwas *Wasserstoffperoxid*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "🧪"
+      }
+    },
+    {
+      "text": "Zu trocken, zu sauer, zu giftig für Keime.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "✅"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Löffel noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🍯",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}

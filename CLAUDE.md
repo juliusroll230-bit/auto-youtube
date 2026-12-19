@@ -1,5 +1,14 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
+
+Julius sah im Baukasten „Nur noch wenige Skripte, morgen früh kommen neue“ (Hauptkanal, 2 warten). **Ab jetzt gilt für die tägliche Aufgabe, vor allen Zahlen weiter unten:**
+
+- **Jeden Tag 8 Skripte statt 5** in `seed/` (die 5 Plätze der Tabelle plus 3 Reserve: 1 Körper-Erklärvideo, 1 Fakten-Short, 1 weiteres Technik-Warum oder Geschichte), alle Regeln unverändert (Fakten mit zwei Quellen, hookcheck, Scroll-Test, Loop-Ende).
+- **Pausengrenze 25 statt 10:** den Tag nur auslassen, wenn mehr als 25 Skripte in `seed/` noch nicht in `docs/videos.json` stehen. Wenn die Zahl unter 15 fällt, noch einmal 5 mehr schreiben (Aufholtag).
+- Jeden Tag, bevor geschrieben wird, zählen und in der Antwort nennen, wie viele Skripte noch ungesendet liegen. Ehrlich bleiben: lieber ein Skript weniger als ein falscher Fakt.
+- Die Karte im Baukasten meldet „wenige Skripte“ bei weniger als ca. 5 ungesendeten (`ablauf.py`). Zeigt sie das trotzdem, Julius sagen, den Updater neu zu starten und `Skripte holen` zu drücken (Kanal > Beheben).
+
 ## Keine Links in Beschreibungen (seit 15.12.2026, Julius' Regel, gilt vor allem anderen)
 
 Julius 15.12.: „bei keiner der Videos in die Beschreibung Links rein, sonst geht das Video nicht online.“ Gilt für alle Kanäle.
