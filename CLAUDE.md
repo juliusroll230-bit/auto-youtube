@@ -1335,3 +1335,9 @@ Weitere Themen nur als Skript. Vor dem Start der Kanäle (Stufe D, nach 28.12.) 
 `ablauf.PLAN_CHANNELS` führt die vier noch nicht angelegten Kanäle (Natur-Pixel, Nature Pixel, Wie wird das gebaut?, How Is It Built?) mit Stimme und Thema.
 Sie erscheinen grau als Bahn „Neue Kanäle“ (`plan_lane`) und als Zeilen auf der Startseite (`kanaele[].geplant`, zählen nicht in „x Kanäle“). Plan: `/mnt/project-files/auto-youtube/sechs-kanaele/plan-19-12.md`.
 **Sobald Julius einen Kanal verbindet:** eigene `*_lane` plus Zeile in `CHANNELS` schreiben und den Eintrag aus `PLAN_CHANNELS` löschen. Test: `tests/ablauf_test.py`.
+
+## Plan-Kanäle verbinden (seit 19.12.2026, Julius: „ich kann die Kanäle nicht verbinden“)
+
+Die vier geplanten Kanäle (`ablauf.PLAN_CHANNELS`) haben einen eigenen Verbinden-Weg: „Kanal hinzufügen“ im Baukasten → „Verbinden“ → Code bei Google eingeben (Gerätecode wie bei Pixel Body, Hauptkanal muss verbunden sein).
+`server.connect_xk_channel`, `POST /api/xk/connect` und `/api/xk/disconnect` (Body `{id}`), Status `connect_xk[id]`, Daten in `config["xk"][id]` (`store.xk_set`, `store.xk_state`), Kanaldaten in `xkchannel_<id>.json`.
+Verbunden zeigt die Bahn grün mit Kanalname und Zahlen. **Hochladen auf diese Kanäle ist noch nicht gebaut** (kommt mit Stufe D, nach 28.12.). Test: `tests/ablauf_test.py`.

@@ -89,7 +89,7 @@ def _qn(cfg):
 relax_waiting = threading.Event()  # Quiet Corner wartet auf den Renderer: andere Aufgaben lassen ihn frei
 relax_lock = threading.Lock()  # Entspannungskanal: baut und lädt ein langes Video, unabhängig vom Hauptkanal
 clipi_lock = threading.Lock()  # Clipi lädt auf den eigenen Clip-Kanal hoch, unabhängig vom Hauptkanal
-status = {"busy": "", "connect": {"status": "idle"}, "connect_clip": {"status": "idle"}, "connect_relax": {"status": "idle"}, "connect_en": {"status": "idle"}, "connect_pxen": {"status": "idle"}, "oauth_states": {}}
+status = {"busy": "", "connect": {"status": "idle"}, "connect_clip": {"status": "idle"}, "connect_relax": {"status": "idle"}, "connect_en": {"status": "idle"}, "connect_pxen": {"status": "idle"}, "connect_xk": {}, "oauth_states": {}}
 _tts = None
 _tts_lock = threading.Lock()
 
@@ -1660,6 +1660,31 @@ def connect_pxen_channel():
         store.log("error", f"Verbindung zu Pixel Body fehlgeschlagen: {e}")
 
 
+def connect_xk_channel(xid):
+    """Eines der vier weiteren Pixel-Kanäle verbinden (19.12.2026, Plan „6 Kanäle“): Gerätecode wie bei Pixel Body, nur Token und Kanalinfo werden gespeichert."""
+    import ablauf
+    name = next((n for i, n, *_ in ablauf.PLAN_CHANNELS if i == xid), xid)
+    cfg = store.config()
+    try:
+        code = yt.device_start(cfg["client_id"])
+        status["connect_xk"][xid] = {"status": "code", "user_code": code["user_code"],
+                                     "verification_url": code.get("verification_url", "https://www.google.com/device"),
+                                     "expires_at": code["expires_at"]}
+        token = yt.device_wait(cfg["client_id"], cfg["client_secret"], code)
+        ch = yt.channel({**cfg, "refresh_token": token})
+        others = [(store.read(f, {}) or {}).get("id") for f in ("channel.json", "clipchannel.json", "relaxchannel.json", "enchannel.json", "pxenchannel.json")]
+        others += [(store.read(f"xkchannel_{o}.json", {}) or {}).get("id") for o in store.xk_state() if o != xid]
+        if ch["id"] in [o for o in others if o]:
+            raise RuntimeError(f"Das ist ein Kanal, der schon verbunden ist. Wähle bei Google den neuen Kanal „{name}“ aus.")
+        store.write(f"xkchannel_{xid}.json", ch)
+        store.xk_set(xid, token=token, expired=False)
+        status["connect_xk"][xid] = {"status": "verbunden"}
+        store.log("ok", f"{name} verbunden: {ch.get('title', 'YouTube')}. Videos kommen, sobald Skripte und Upload für diesen Kanal eingeschaltet sind.")
+    except Exception as e:
+        status["connect_xk"][xid] = {"status": "fehler", "message": str(e)}
+        store.log("error", f"Verbindung zu {name} fehlgeschlagen: {e}")
+
+
 def pxen_apply_branding():
     """Banner, Wasserzeichen, englische Beschreibung auf Pixel Body (Name und Profilbild nur von Hand in YouTube Studio)."""
     import pixelkoerper
@@ -2678,6 +2703,7 @@ class Handler(BaseHTTPRequestHandler):
                 _last_refresh[0] = time.time()
                 background(refresh_stats)
             dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"], "connect_pxen": status["connect_pxen"],
+                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(),
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
@@ -3104,6 +3130,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
             status["connect_pxen"] = {"status": "start"}
             background(connect_pxen_channel)
+            return self.send(200, {"ok": True})
+        if p in ("/api/xk/connect", "/api/xk/disconnect"):
+            import ablauf
+            xid = str(data.get("id", ""))
+            if xid not in [i for i, *_ in ablauf.PLAN_CHANNELS]:
+                return self.send(400, {"error": "Unbekannter Kanal."})
+            if p == "/api/xk/disconnect":
+                store.xk_set(xid, token="", expired=False)
+                store.write(f"xkchannel_{xid}.json", None)
+                status["connect_xk"][xid] = {"status": "idle"}
+                return self.send(200, {"ok": True})
+            cfg = store.config()
+            if not (cfg["client_id"] and cfg["client_secret"] and cfg["refresh_token"]):
+                return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
+            status["connect_xk"][xid] = {"status": "start"}
+            background(connect_xk_channel, xid)
             return self.send(200, {"ok": True})
         if p == "/api/pxen/disconnect":
             store.save_config(pxen_token="", pxen_expired=False)
