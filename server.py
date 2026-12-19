@@ -1660,6 +1660,12 @@ def connect_pxen_channel():
         store.log("error", f"Verbindung zu Pixel Body fehlgeschlagen: {e}")
 
 
+def stimmen_targets(cfg):
+    """Kanäle, an die die Stimmen-Reihe angesteckt ist (nur Anzeige, Standard: alle Kanäle mit Stimme)."""
+    t = cfg.get("stimmen_ziele")
+    return list(ki.PLUGGABLE) if t is None else [x for x in t if x in ki.PLUGGABLE]
+
+
 def connect_xk_channel(xid):
     """Eines der vier weiteren Pixel-Kanäle verbinden (19.12.2026, Plan „6 Kanäle“): Gerätecode wie bei Pixel Body, nur Token und Kanalinfo werden gespeichert."""
     import ablauf
@@ -2703,7 +2709,7 @@ class Handler(BaseHTTPRequestHandler):
                 _last_refresh[0] = time.time()
                 background(refresh_stats)
             dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"], "connect_pxen": status["connect_pxen"],
-                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(),
+                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(), "stimmen_ziele": stimmen_targets(store.config()),
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
@@ -3130,6 +3136,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
             status["connect_pxen"] = {"status": "start"}
             background(connect_pxen_channel)
+            return self.send(200, {"ok": True})
+        if p == "/api/stimmen/settings":
+            import ablauf
+            ids = [i for i, *_ in ablauf.PLAN_CHANNELS] + list(ki.PLUGGABLE)
+            store.save_config(stimmen_ziele=[x for x in (data.get("targets") or []) if x in ids])
             return self.send(200, {"ok": True})
         if p in ("/api/xk/connect", "/api/xk/disconnect"):
             import ablauf
