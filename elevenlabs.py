@@ -71,6 +71,7 @@ class Voice(fishtts.Voice):
     """Piper mit ElevenLabs-Stimme davor (gleiche Schnittstelle wie die Fish-Stimme)."""
 
     name = "ElevenLabs"
+    language = "de"   # Englischer Kanal: nach dem Anlegen auf "en" setzen
 
     def say(self, text, mood, voice, rate, speed=1.0):
-        return speak(text, self.key, self.pick(mood, voice), rate, speed=speed)
+        return speak(text, self.key, self.pick(mood, voice), rate, speed=speed, language=self.language)

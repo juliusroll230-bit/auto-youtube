@@ -21,6 +21,7 @@ import os
 
 import learn
 import store
+import stimmen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.environ.get("EN_SEED_DIR", os.path.join(HERE, "seed-en"))
@@ -171,7 +172,13 @@ def choose_look(spec, d=None):
     items = posted(d)
     fs = learn.feature_scores(items, store.now())
     n = len(d["uploads"]) + (1 if d.get("ready") else 0)
-    return {"stimme": VOICE, "effekte": learn.choose(learn.EFFECTS, fs.get("effekte", {}), n),
+    out = {}
+    cfg = store.config()
+    if cfg.get("eleven_key") and stimmen.plugged(cfg, "en"):   # Stimmen-Reihe: benannte englische Stimme, gelernt
+        pv = store._safe(lambda: stimmen.choose("en", spec, fs, n), None)
+        if pv:
+            out = {"stimme_el": pv["name"], "_stimme_id": pv["voice_id"]}
+    return {**out, "stimme": VOICE, "effekte": learn.choose(learn.EFFECTS, fs.get("effekte", {}), n),
             "musik": learn.choose_music(fs, n, spec), "uebergang": learn.choose_transition(fs, n),
             "halten": learn.choose_hold(fs, n), "rhythmus": learn.choose_rhythm(fs, n, store.now().date()),
             "thumbnail": learn.choose_thumb(fs, n), "aufbau": "normal", "tempo": "normal", "abo": "ohne",

@@ -37,6 +37,7 @@ import agents
 import ablauf
 import hilfe
 import ki
+import stimmen
 import mia
 import push
 import videocheck
@@ -166,12 +167,15 @@ def tts():
     return _tts
 
 
-def video_voice():
-    """Stimme für die Videos: ElevenLabs oder Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme."""
+def video_voice(vid="", lang="de"):
+    """Stimme für die Videos: ElevenLabs oder Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme.
+    vid: Stimmen-ID aus der Stimmen-Reihe (stimmen.py), dann braucht es keine feste Stimme in der Config."""
     cfg = store.config()
-    if cfg.get("eleven_key") and cfg.get("eleven_voice"):
+    if cfg.get("eleven_key") and (vid or cfg.get("eleven_voice")):
         import elevenlabs
-        return elevenlabs.Voice(tts(), cfg["eleven_key"], cfg["eleven_voice"], "", cfg.get("eleven_voice_warm", ""))
+        v = elevenlabs.Voice(tts(), cfg["eleven_key"], vid or cfg["eleven_voice"], "", vid or cfg.get("eleven_voice_warm", ""))
+        v.language = lang
+        return v
     if cfg.get("fish_key") and cfg.get("fish_voice"):
         import fishtts
         return fishtts.Voice(tts(), cfg["fish_key"], cfg["fish_voice"], cfg.get("fish_voice_dark", ""),
@@ -283,11 +287,19 @@ def render_short(spec):
                 look["abo_text"] = line if mode != "ohne" else None
     if spec.get("welt") == "block" and store.rundkopf_on(store.config()):
         look["kopf"] = "rund"   # seit 12.12.2026 alle Blockwelt-Videos im Rundkopf-Look (gemalte Welt, Schauspiel)
+    # Stimmen-Reihe (19.12.2026): mit ElevenLabs-Schlüssel spricht die zum Kanal gehörende Stimme, das Lernsystem testet sie gegeneinander
+    cfgv = store.config()
+    if cfgv.get("eleven_key") and stimmen.plugged(cfgv, "haupt") and spec.get("laenge") != "lang":
+        pv = store._safe(lambda: stimmen.choose("haupt", spec, learn.feature_scores(store.learnable(store.posted_items()), store.now()), n), None)
+        if pv:
+            look["stimme_el"] = pv["name"]
+            look["_stimme_id"] = pv["voice_id"]
     key = store.config().get("stock_key", "")
     if not key:
         look["hintergrund"] = "animation"
     info = {}
-    voice = video_voice()
+    voice = video_voice(look.get("_stimme_id", ""))
+    look.pop("_stimme_id", None)
     with working("sprecher", task=f"Spricht Video #{n}"), working("studio", task=f"Rendert Video #{n}"):
         video, total, timings = build_video({**spec, **look, "voice_speed": agents.voice_speed(ag)},
                                             store.path("out"), voice, stock_key=key, info=info)
@@ -1357,10 +1369,11 @@ def render_en(name, spec):
     from make_short import build_video
     ag = agents.settings(store.config())
     look = en.choose_look(spec)
+    vid = look.pop("_stimme_id", "")
     with working("sprecher", task="Spricht ein Video für den englischen Kanal"), \
             working("studio", task="Rendert ein Video für den englischen Kanal"):
         video, total, timings = build_video({**spec, **look, "voice_speed": agents.voice_speed(ag)},
-                                            store.path("out-en"), tts())
+                                            store.path("out-en"), video_voice(vid, "en") if vid else tts())
     d = en.load()
     d["ready"] = {"name": name, "title": spec["title"], "video": video, "total": total, "look": look,
                   "timings": [list(t) for t in timings]}

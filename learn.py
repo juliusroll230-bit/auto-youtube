@@ -264,7 +264,7 @@ def wahr_dauer_next(existing):
 
 FEATURE_NAMES = {"typ": "Video-Typ", "hook": "Hook-Prüfung", "caption_style": "Untertitel", "transition": "Übergang", "kopfzeile": "Kopfzeile", "laenge": "Länge",
                  "einstieg": "Erster Satz", "grafik": "Grafik", "hintergrund": "Hintergrund",
-                 "stil": "Video-Art", "stimmung": "Stimmung", "stimme": "Stimme", "serie": "Serie",
+                 "stil": "Video-Art", "stimmung": "Stimmung", "stimme": "Stimme", "stimme_el": "Stimme (ElevenLabs)", "serie": "Serie",
                  "thumbnail": "Thumbnail (Shorts)", "welt": "Look 2D/3D", "stadt": "Format „In dieser Stadt“", "wahr_dauer": "Wahre Geschichte: Länge",
                  "welt_typ": "Look je Video-Typ", "ende": "Ende (Loop)",
                  "effekte": "Soundeffekte", "aufbau": "Spannung (Herzschlag)",
@@ -581,6 +581,7 @@ def features(spec, look):
         "stil": "Cartoon" if spec.get("stil") == "cartoon" else "Normal",
         "stimmung": cartoon_mood(spec) if spec.get("stil") == "cartoon" else None,
         "stimme": look.get("stimme") if spec.get("stil") == "cartoon" else None,
+        "stimme_el": look.get("stimme_el"),   # benannte ElevenLabs-Stimme (Marius, Alma, Alan …), seit 19.12.2026
         "serie": spec.get("serie") or None,
         "thumbnail": look.get("thumbnail"),   # nur gesetzt, wenn YouTube das eigene Thumbnail angenommen hat
         "welt": world(spec),
