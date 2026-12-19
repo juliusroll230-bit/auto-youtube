@@ -270,6 +270,9 @@ def complete(k, prompt, system=SYSTEM, max_tokens=700, timeout=90):
             again = attempt < len(RETRY_PAUSES)
             try:
                 text = _call(k, model, prompt, system, max_tokens, timeout)
+                if not text:   # Modell antwortete leer (z. B. Nachdenken hat alles aufgebraucht): nächstes Ersatz-Modell, nicht aufgeben
+                    err = KiError(f"Leere Antwort von {model}.")
+                    break
                 if not k.get("model"):
                     k["model_ok"] = model
                 return text
