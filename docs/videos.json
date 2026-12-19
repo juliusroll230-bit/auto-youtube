@@ -6,11 +6,38 @@
  },
  "videos": [
   {
+   "id": "OHvxJynnM30",
+   "title": "Warum darf sich die Golden Gate Bridge bewegen? 🌉",
+   "text": "Technik in der Blockwelt erklärt: Eine große Hängebrücke muss sich bewegen dürfen. Szene nachgespielt, die Fakten sind echt.",
+   "niche": "Wissen",
+   "views": 654,
+   "published": "2026-12-19T16:36:07+00:00",
+   "thumb": "thumbs/OHvxJynnM30.jpg"
+  },
+  {
+   "id": "tPDeLqGBtqI",
+   "title": "Warum schrumpeln deine Finger im Wasser? 🛁",
+   "text": "Erklärt in der Blockwelt: Warum deine Fingerspitzen im Bad Falten bekommen und wozu das gut sein könnte.",
+   "niche": "Wissen",
+   "views": 691,
+   "published": "2026-12-19T15:35:52+00:00",
+   "thumb": "thumbs/tPDeLqGBtqI.jpg"
+  },
+  {
+   "id": "Tmk7Q5ep5Vw",
+   "title": "Warum Opa jeden Abend eine Lampe ins Fenster stellt 💡",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa stellt jeden Abend eine Lampe ins Fenster, und gegenüber blinkt etwas zurück.",
+   "niche": "Geschichte",
+   "views": 900,
+   "published": "2026-12-19T13:35:53+00:00",
+   "thumb": "thumbs/Tmk7Q5ep5Vw.jpg"
+  },
+  {
    "id": "tXSgrxpx7_c",
    "title": "In dieser Stadt kommt jeder Papierflieger zurück ✈️",
    "text": "In dieser Stadt kommt jeder Papierflieger zu dem zurück, der ihn gefaltet hat. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 629,
+   "views": 633,
    "published": "2026-12-17T15:36:23+00:00",
    "thumb": "thumbs/tXSgrxpx7_c.jpg"
   },
@@ -19,7 +46,7 @@
    "title": "In dieser Stadt spielt alles, was runterfällt, einen Ton 🎵",
    "text": "In dieser Stadt spielt alles, was runterfällt, einen Ton. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 609,
+   "views": 619,
    "published": "2026-12-17T14:36:27+00:00",
    "thumb": "thumbs/OH2UnLZOm7U.jpg"
   },
@@ -46,7 +73,7 @@
    "title": "Warum frierst du nach dem Schwimmen? 🥶",
    "text": "Erklärt: Warum dir nach dem Baden kalt wird, selbst wenn die Sonne scheint.",
    "niche": "Wissen",
-   "views": 1008,
+   "views": 1010,
    "published": "2026-12-15T13:35:45+00:00",
    "thumb": "thumbs/vUWUREwf0oQ.jpg"
   },
@@ -82,7 +109,7 @@
    "title": "Warum wachsen Fingernägel schneller? 💅",
    "text": "Erklärt: Warum Fingernägel deutlich schneller wachsen als Fußnägel und was man darüber weiß.",
    "niche": "Wissen",
-   "views": 756,
+   "views": 759,
    "published": "2026-12-14T19:36:04+00:00",
    "thumb": "thumbs/0om3t6FcC0s.jpg"
   },
@@ -112,33 +139,6 @@
    "views": 215,
    "published": "2026-12-14T16:36:12+00:00",
    "thumb": "thumbs/A24EM9EpUKw.jpg"
-  },
-  {
-   "id": "tmiNWOks4Q4",
-   "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
-   "text": "Erklärt: Warum dein Körper beim Einschlafen manchmal plötzlich zuckt, als würdest du fallen.",
-   "niche": "Wissen",
-   "views": 1024,
-   "published": "2026-12-14T15:35:39+00:00",
-   "thumb": "thumbs/tmiNWOks4Q4.jpg"
-  },
-  {
-   "id": "D1s_7JZXwFM",
-   "title": "Vulkanausbruch in 6.000 Metern Tiefe? 🌋",
-   "text": "Aktuell: Forschende haben im Marianengraben Spuren eines explosiven Vulkanausbruchs in über 6.000 Metern Tiefe gefunden. Erklärt, wie das trotz des Drucks geht.",
-   "niche": "Wissen",
-   "views": 496,
-   "published": "2026-12-14T14:36:03+00:00",
-   "thumb": "thumbs/D1s_7JZXwFM.jpg"
-  },
-  {
-   "id": "tAIi-qU8Rs8",
-   "title": "Was ist Seitenstechen eigentlich? 🏃",
-   "text": "Erklärt: Warum es beim Laufen in der Seite sticht und was dagegen hilft.",
-   "niche": "Wissen",
-   "views": 945,
-   "published": "2026-12-14T13:35:53+00:00",
-   "thumb": "thumbs/tAIi-qU8Rs8.jpg"
   }
  ]
 }

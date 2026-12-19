@@ -285,7 +285,7 @@
   {
    "slug": "erklaert-warum-frieren-nach-schwimmen",
    "title": "Warum frierst du nach dem Schwimmen? 🥶",
-   "views": 1008,
+   "views": 1010,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0375-erklaert-warum-frieren-nach-schwimmen.json"
   },
@@ -297,6 +297,6 @@
    "skript": "seed/0295-erklaert-warum-muskelkater.json"
   }
  ],
- "updated_at": "2026-12-19T12:21:00+00:00",
+ "updated_at": "2026-12-19T19:08:14+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
