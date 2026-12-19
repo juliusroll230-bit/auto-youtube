@@ -4960,7 +4960,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     shown.forEach(function (c) {
       var lane = zbLane(d, c.id) || { nodes: [] };
       var row = h("div", { cls: "zb-lane", "data-st": c.status, "data-id": c.id });
-      var nums = c.id === "ki" ? ((kiS.active || 0) + " Schlüssel ok") : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : "nicht verbunden")
+      var nums = c.id === "ki" ? ((kiS.active || 0) + " Schlüssel ok") : c.id === "stimmen" ? c.sub : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : "nicht verbunden")
         : (c.subs != null ? nf.format(c.subs) + " Follower" : c.connected ? "Twitch" : "nicht eingerichtet");
       var chKids = [h("div", { cls: "zb-ch-r" }, [zbAvatar(c), h("span", { style: "min-width:0;flex:1" }, [h("b", { text: c.short || c.name }), h("small", { text: nums || "Noch keine Zahlen" })]), zbDot(c.status)])];
       if (c.info && (c.status === "err" || c.status === "warn")) chKids.push(h("div", { cls: "zb-hint", text: c.info }));
