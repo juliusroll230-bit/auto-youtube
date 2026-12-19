@@ -336,6 +336,15 @@ def stimmen_lane(d, now):
     return {"id": "stimmen", "name": "Stimmen", "sub": "Name, Kanal, Rolle", "nodes": nodes}
 
 
+def plan_lane(d, now):
+    """Die vier geplanten Pixel-Kanäle (seit 19.12.2026, Julius' Plan „6 Kanäle“): noch nicht angelegt, mit Stimme und Thema. Nur Anzeige."""
+    nodes = []
+    for pid, name, paar, stimme, themen in PLAN_CHANNELS:
+        nodes.append(_node(pid, name, "yt", "off", "noch nicht angelegt",
+                           f"{paar}: {themen}. Stimme {stimme}. Kanal in YouTube anlegen, dann unter Kanäle verbinden.", "kanal/kanaele"))
+    return {"id": "plan", "name": "Neue Kanäle", "sub": "Paar 2 und 3, noch nicht verbunden", "nodes": nodes}
+
+
 def mehr_lane(d, now):
     """Weitere Teile der Zentrale als Module (Baukasten, 18.12.2026): Thumbnails, Kommentare, Community, Geld. Nur lesen, was das Dashboard hat."""
     th, cm, co, mo = d.get("thumbs") or {}, d.get("comments") or {}, d.get("community") or {}, d.get("money") or {}
@@ -390,7 +399,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, mehr_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, plan_lane, mehr_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -417,6 +426,16 @@ def build(d, now=None):
 
 # --- Kanal-Liste für Startseite und Seitenleiste (seit 17.12.2026, Julius' Plan „Zentrale überarbeiten“) -------
 # Jeder Kanal ein Eintrag, egal wie viele es werden: Name, Bild, Ampel, Zahlen, Ziel in der Zentrale.
+# Die vier geplanten Pixel-Kanäle (Plan /mnt/project-files/auto-youtube/sechs-kanaele/plan-19-12.md). Sobald ein Kanal verbunden ist,
+# bekommt er eine eigene *_lane und eine Zeile in CHANNELS und fliegt hier raus.
+PLAN_CHANNELS = [
+    # (id, Name, Paar, Stimme laut Plan, Themen)
+    ("natur", "Natur-Pixel", "Paar 2 Deutsch", "Marius", "Pflanzen, Vulkane, Natur"),
+    ("nature", "Nature Pixel", "Paar 2 Englisch", "Alan", "Pflanzen, Vulkane, Natur auf Englisch"),
+    ("gebaut", "Wie wird das gebaut?", "Paar 3 Deutsch", "Marius", "Brücken, Tunnel, Autos von innen"),
+    ("built", "How Is It Built?", "Paar 3 Englisch", "Alan", "Brücken, Tunnel, Autos von innen auf Englisch"),
+]
+
 # Neuer Kanal: eine *_lane-Funktion oben und eine Zeile in CHANNELS.
 CHANNELS = [
     # (Bahn-id, Reiter, Kanaldaten im Dashboard, Ersatzname)
@@ -467,4 +486,8 @@ def channels(d, lanes):
                     "youtube": lid not in ("mia", "ki"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
                     "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
                     "videos": _num(ch.get("videos"))})
+    for pid, name, paar, stimme, themen in PLAN_CHANNELS:
+        out.append({"id": pid, "name": name, "short": name, "sub": themen, "tab": "kanal/kanaele", "avatar": "", "handle": "",
+                    "connected": False, "expired": False, "views": None, "subs": None, "youtube": True, "ki_ziel": False,
+                    "status": "off", "info": "", "videos": None, "geplant": True})
     return out

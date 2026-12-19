@@ -1329,3 +1329,9 @@ Weitere Themen nur als Skript. Vor dem Start der Kanäle (Stufe D, nach 28.12.) 
 ## Stimmen-Reihe im Baukasten (seit 19.12.2026, Julius' Wunsch)
 
 `stimmen.py` führt jede ElevenLabs-Stimme mit Namen, Kanal, Rolle und Stimmen-ID (Marius, Alma Geschichten, Leo, Alan, George, Liam als Gegenstimme). `ablauf.stimmen_lane` zeigt sie als Bahn „Stimmen“ im Baukasten (nur Anzeige, Status je nach ElevenLabs-Schlüssel). Julius: eine Woche messen, dann die besten behalten. Neue Stimme: Zeile in `stimmen.VOICES`. Test: `tests/ablauf_test.py`.
+
+## Neue Pixel-Kanäle im Baukasten (seit 19.12.2026, Julius' Plan „6 Kanäle“)
+
+`ablauf.PLAN_CHANNELS` führt die vier noch nicht angelegten Kanäle (Natur-Pixel, Nature Pixel, Wie wird das gebaut?, How Is It Built?) mit Stimme und Thema.
+Sie erscheinen grau als Bahn „Neue Kanäle“ (`plan_lane`) und als Zeilen auf der Startseite (`kanaele[].geplant`, zählen nicht in „x Kanäle“). Plan: `/mnt/project-files/auto-youtube/sechs-kanaele/plan-19-12.md`.
+**Sobald Julius einen Kanal verbindet:** eigene `*_lane` plus Zeile in `CHANNELS` schreiben und den Eintrag aus `PLAN_CHANNELS` löschen. Test: `tests/ablauf_test.py`.
