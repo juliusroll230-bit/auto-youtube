@@ -333,7 +333,9 @@ def stimmen_lane(d, now):
         if v["test"]:
             info += " Gegenstimme im Wochen-Test."
         nodes.append(_node("v_" + v["id"], v["name"], "mic", st, v["channel"], info, "kanaele/erweitert"))
-    return {"id": "stimmen", "name": "Stimmen", "sub": "Name, Kanal, Rolle", "nodes": nodes}
+    reg = stimmen.register()
+    sub = f"{len(reg)} Stimmen, {sum(1 for v in reg if v['test'])} im Test"
+    return {"id": "stimmen", "name": "Stimmen", "sub": sub, "nodes": nodes}
 
 
 def plan_lane(d, now):
@@ -450,6 +452,7 @@ CHANNELS = [
     ("en", "en", lambda d: ((d.get("en") or {}).get("connected"), (d.get("en") or {}).get("expired"), (d.get("en") or {}).get("channel")), "Englisch"),
     ("mia", "mia", lambda d: (bool((d.get("mia") or {}).get("configured")), False, None), "Mia"),
     ("ki", "zentrale/ki", lambda d: (bool((d.get("ki") or {}).get("keys")), False, None), "KI-Team"),
+    ("stimmen", "kanal/erweitert", lambda d: (bool((d.get("eleven") or {}).get("has_key")), False, None), "Stimmen"),
 ]
 
 
@@ -483,7 +486,7 @@ def channels(d, lanes):
         out.append({"id": lid, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
                     "sub": lane.get("sub") or "", "tab": tab, "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
                     "connected": bool(conn), "expired": bool(exp), "views": views, "subs": subs,
-                    "youtube": lid not in ("mia", "ki"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
+                    "youtube": lid not in ("mia", "ki", "stimmen"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
                     "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
                     "videos": _num(ch.get("videos"))})
     for pid, name, paar, stimme, themen in PLAN_CHANNELS:
