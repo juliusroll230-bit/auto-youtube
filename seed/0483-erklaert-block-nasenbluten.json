@@ -1,0 +1,123 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaert-block-nasenbluten",
+  "niche": "Erklären",
+  "colors": [
+    "#3a1b2a",
+    "#e85a6a"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum blutet die Nase so schnell? 👃",
+  "description": "Erklärt in der Blockwelt: Warum es vorn in der Nase so leicht blutet. Vereinfacht dargestellt, kein medizinischer Rat.\n\n#wissen #körper #erklärt #nase #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "erklärt",
+    "nase",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wann hattest du zuletzt Nasenbluten?",
+  "thumb_text": [
+    "Vorn | liegt ein Netz",
+    "Dünne Schleimhaut"
+  ],
+  "quellen": [
+    "https://www.medizin.uni-tuebingen.de/puls-online/articles/was-tun-wenn-die-nase-blutet",
+    "https://www.hno-aerzte-im-netz.de/krankheiten/nasenbluten/ursachen-und-risiken.html"
+  ],
+  "segments": [
+    {
+      "text": "Warum blutet die *Nase* so schnell?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "👃",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Vorn liegt ein dichtes Netz feiner *Gefäße*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🩸",
+        "text": "Netz feiner Gefäße"
+      }
+    },
+    {
+      "text": "Sie wärmen die Luft, die du einatmest.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🌬️"
+      }
+    },
+    {
+      "text": "Aber dann: Die Schleimhaut darüber ist empfindlich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔍"
+      }
+    },
+    {
+      "text": "Trockene Heizungsluft oder Schnupfen reichen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🔥",
+        "text": "Trockene Luft"
+      }
+    },
+    {
+      "text": "Schnäuzen oder Niesen, und ein Gefäß reißt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🤧"
+      }
+    },
+    {
+      "text": "Viele Gefäße auf kleinem Raum: Es sieht nach viel aus.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧬",
+        "text": "Viel auf wenig Platz"
+      }
+    },
+    {
+      "text": "Die meisten Fälle kommen aus dem *vorderen* Bereich der Scheidewand.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "✅"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Schnäuzen noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "👃",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}

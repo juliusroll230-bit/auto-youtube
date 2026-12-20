@@ -1,0 +1,171 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "wahr-block-dazzle-schiffe",
+  "format": "wahr",
+  "niche": "Erklären",
+  "dauer": 45,
+  "colors": [
+    "#1b2a49",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum malte man Kriegsschiffe knallbunt an? 🚢",
+  "description": "Wahre Geschichte in der Blockwelt: Im Ersten Weltkrieg bekommen Schiffe wilde Streifen, und der Grund ist nicht Tarnung. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #schiffe #wissen #kunst #shorts",
+  "tags": [
+    "geschichte",
+    "schiffe",
+    "dazzle",
+    "erster weltkrieg",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau",
+    "beruf": "kapitaen",
+    "kopf": "rund"
+  },
+  "figur_text": "Kapitän: großer weißer runder Kopf, blaue Jacke, weiße Kapitänsmütze, dicke schwarze Kontur",
+  "stimmung": "neugierig",
+  "frage": "Würdest du auf einem knallbunten Schiff mitfahren?",
+  "thumb_text": [
+    "Knallbunt | im Krieg",
+    "Warum die Streifen?"
+  ],
+  "wahr": {
+    "fakten": [
+      "1917 versenkten deutsche U-Boote Hunderte britische Schiffe.",
+      "Der Künstler und Marineoffizier Norman Wilkinson schlug vor, Schiffe nicht zu verstecken, sondern mit grellen Mustern zu bemalen.",
+      "Die Muster sollten U-Boot-Offiziere über Kurs und Form des Schiffs täuschen.",
+      "Der Künstler Edward Wadsworth überwachte laut Quelle über 2.000 bemalte Schiffe in einem Jahr.",
+      "Ob die Muster Schiffe wirklich retteten, ist unklar; die Moral der Besatzungen stieg laut einem Bericht von 1918."
+    ],
+    "erfunden": [
+      "Der Kapitän und alle Sätze der Figuren sind nachgespielt.",
+      "Die Szenen sind vereinfacht dargestellt."
+    ]
+  },
+  "quellen": [
+    "https://daily.jstor.org/the-camouflage-that-dazzled/",
+    "https://www.jstor.org/stable/1576627"
+  ],
+  "segments": [
+    {
+      "text": "1917 malt ein Offizier Schiffe *knallbunt* an, und niemand ahnt, warum.",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🚢",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Mitten im Krieg versenken U-Boote Hunderte Schiffe, und Rauch und Umriss verraten jedes einzelne schon von Weitem.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "meer",
+        "objekt": "🌊",
+        "text": "Kein Versteck"
+      }
+    },
+    {
+      "text": "Da hat Norman Wilkinson eine verrückte Idee: Genau das Gegenteil.",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Streifen, Zickzack und Kurven in Schwarz, Weiß und Blau, so bunt wie ein Jahrmarkt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "meer",
+        "objekt": "🎨",
+        "text": "Streifen, Zickzack"
+      }
+    },
+    {
+      "text": "Das ist Wahnsinn! Jeder sieht uns doch sofort!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "meer",
+        "gefuehl": "wut",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber dann das Seltsamste: Die Marine lässt ihn ein Schiff bemalen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "meer",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Siehst du, es geht gar nicht ums *Verstecken*. Der U-Boot-Offizier soll sich beim *Kurs* verschätzen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "meer",
+        "objekt": "🔭",
+        "text": "Kurs? Unklar",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Durchs Periskop erkennt er kaum Form, Richtung und Tempo des Schiffs. Er sieht nur Farben und Linien, keinen klaren Umriss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🔭",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Der Künstler Edward Wadsworth überwacht über *2.000* bemalte Schiffe in nur einem Jahr.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "meer",
+        "objekt": "🚢",
+        "text": "Über 2.000 Schiffe",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Ob es wirklich rettete, ist unklar. Doch die Besatzungen fühlen sich sicherer.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "meer",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Manchmal tarnt man sich nicht durch Verschwinden, sondern durch Verwirrung.",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🎨",
+        "licht": "nacht"
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "witz-block-stadt-fahrradklingel",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel 🚲",
+  "description": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel. Und was, wenn ausgerechnet Klaras Klingel kaputtgeht? Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "fahrrad",
+    "klingel"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Wie bedankst du dich, wenn dir jemand die Tür aufhält?",
+  "thumb_text": [
+    "Klingel | kaputt",
+    "Wie sagt man Danke"
+  ],
+  "trend": "In dieser Stadt (Regel-Welt)",
+  "segments": [
+    {
+      "text": "In dieser Stadt bedankt sich jeder nur mit der *Fahrradklingel*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🚲",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Tür aufgehalten? Kling. Platz gemacht? Kling.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Morgens klingt die ganze Stadt wie ein Glockenspiel.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Ich? Ich liebe nur ein einziges Rad. Klara.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "Klara ist rot, rostig und knarzt bei jedem Tritt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🚲",
+        "text": "Klara, rot und rostig"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Bis Klaras Klingel kaputtgeht. Nur noch ein Krächzen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Beim Bäcker halte ich Frau Kranz die Tür auf.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Ich will mich bedanken, drücke und höre: Krch!",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Alle in der Schlange zucken zusammen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Warum krächzt du mich an?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "wut",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Ich drücke noch einmal. Eins. Zwei. Drei.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔔",
+        "text": "Eins, zwei, drei"
+      }
+    },
+    {
+      "text": "Krch. Krch. Krch. Die ganze Schlange schaut *böse*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "wut",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Ein Danke braucht gar keinen Ton.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich lege die Hand aufs *Herz* und verneige mich.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "❤️"
+      }
+    },
+    {
+      "text": "Frau Kranz lächelt und macht es nach.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Dann die Schlange, dann der Bäcker, alle ohne *Klingel*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Klara bekommt zur Belohnung eine rote Schleife.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🎀",
+        "text": "Schleife für Klara"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Jetzt bedankt sich die Stadt mit Hand aufs Herz, still und schön.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Und Klara krächzt nur noch leise, als Gruß.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "In dieser Stadt bedankt sich jeder mit Hand aufs Herz, außer Klara, die",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🚲",
+        "kamera": "nah"
+      }
+    }
+  ]
+}

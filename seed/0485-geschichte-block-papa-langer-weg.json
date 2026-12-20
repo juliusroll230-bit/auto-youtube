@@ -1,0 +1,166 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "geschichte-block-papa-langer-weg",
+  "niche": "Erzählung",
+  "colors": [
+    "#2b3a55",
+    "#e8a87c"
+  ],
+  "accent": "#ffd27a",
+  "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa geht jeden Morgen einen Umweg, und ich finde heraus, warum.\n\n#geschichte #erzählung #familie #warm #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "warm",
+    "papa",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "ende": "loop",
+  "frage": "Wer ist für dich schon mal einen Umweg gegangen?",
+  "thumb_text": [
+    "Papas Umweg | warum",
+    "Der lange Weg"
+  ],
+  "nachbau": "geschichte-zwei-brote",
+  "segments": [
+    {
+      "text": "Papa nimmt jeden Morgen den *langen* Weg zur Arbeit.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🚶",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Dabei liegt seine Firma gleich hinter dem Markt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏢",
+        "text": "Firma ums Eck"
+      }
+    },
+    {
+      "text": "Ich frage ihn. Er lacht nur.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Jeden Morgen geht er an meiner Schule vorbei.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏫"
+      }
+    },
+    {
+      "text": "Aber dann sehe ich es: Am Zaun bleibt er stehen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧍"
+      }
+    },
+    {
+      "text": "Zehn Sekunden, dann geht er.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "⏱️",
+        "text": "Zehn Sekunden"
+      }
+    },
+    {
+      "text": "Am ersten Tag hatte ich am *Tor* geweint.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "😢"
+      }
+    },
+    {
+      "text": "Da versprach er mir etwas.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Ich schaue jeden Morgen, ob du lachst.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Heute winke ich ihm zu.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "👋"
+      }
+    },
+    {
+      "text": "Er winkt zurück und strahlt, so *warm* wie nie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌞"
+      }
+    },
+    {
+      "text": "Und genau deshalb frage ich mich heute noch:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🚶"
+      }
+    }
+  ]
+}
