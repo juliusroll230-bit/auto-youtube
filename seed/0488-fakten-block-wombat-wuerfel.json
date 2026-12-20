@@ -1,0 +1,117 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "fakten-block-wombat-wuerfel",
+  "niche": "Fakten",
+  "colors": [
+    "#3b2a10",
+    "#d9a05b"
+  ],
+  "accent": "#ffe14d",
+  "title": "Welches Tier macht Würfel statt Kugeln? 🐾",
+  "description": "Fakten in der Blockwelt: Der Wombat hinterlässt eckige Häufchen, und Forscher fanden 2018 heraus, wie das im Darm klappt.\n\n#wissen #tiere #wombat #fakten #shorts",
+  "tags": [
+    "wissen",
+    "tiere",
+    "wombat",
+    "fakten",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welches Tier würdest du als Nächstes untersuchen?",
+  "thumb_text": [
+    "Würfel | statt Kugeln",
+    "Ecken im Darm?"
+  ],
+  "quellen": [
+    "https://www.sciencealert.com/WOMBAT-ARE-THE-ONLY-ANIMALS-TO-POOP-CUBE-SHAPED-DROPPINGS-AND-NOW-WE-FINALLY-KNOW-WHY",
+    "https://www.ctvnews.ca/sci-tech/article/why-do-wombats-poop-cubes-scientists-may-finally-have-the-answer/"
+  ],
+  "segments": [
+    {
+      "text": "Hundert *Würfel* pro Nacht: Welches Tier macht das?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐾",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Der Wombat. Kein anderes bekanntes Tier schafft eckige Häufchen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🟫",
+        "text": "Eckige Häufchen"
+      }
+    },
+    {
+      "text": "Aber ein Darm ist rund. Wie kommen die Ecken da hin?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🌀",
+        "text": "Rund zu eckig?"
+      }
+    },
+    {
+      "text": "2018 haben Forscher den Darm untersucht.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Erst im letzten Stück, etwa acht Prozent, wird alles *fest*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "📏",
+        "text": "Letzte 8 Prozent"
+      }
+    },
+    {
+      "text": "Dort ist die Darmwand mal steif und mal dehnbar.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🔬"
+      }
+    },
+    {
+      "text": "Es drückt ungleich, und beim Trocknen entstehen die *Ecken*!",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🟫"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Wombat noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🐾",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}

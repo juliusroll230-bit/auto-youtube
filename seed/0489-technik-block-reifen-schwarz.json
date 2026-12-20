@@ -1,0 +1,128 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-reifen-schwarz",
+  "niche": "Erklären",
+  "colors": [
+    "#14193a",
+    "#e87a3c"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum sind Autoreifen schwarz? 🛞",
+  "description": "Technik in der Blockwelt erklärt: Warum Reifen schwarz sind und was Ruß im Gummi macht. Szene nachgespielt, die Fakten sind echt.\n\n#technik #auto #reifen #wissen #shorts",
+  "tags": [
+    "technik",
+    "auto",
+    "reifen",
+    "ruß",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welche Farbe hätten deine Reifen am liebsten?",
+  "thumb_text": [
+    "Schwarz | aus gutem Grund",
+    "Ein Drittel Ruß"
+  ],
+  "format": "technik",
+  "quellen": [
+    "https://tiptop-automotive.eu/news/warum-sind-fast-alle-autoreifen-schwarz",
+    "https://de.wikipedia.org/wiki/Industrieruß"
+  ],
+  "segments": [
+    {
+      "text": "Warum sind alle *Reifen* schwarz?",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "auto",
+        "bewegung": "faehrt",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mach sie bunt, das sieht besser aus, du Schlaumeier!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Gummi allein ist hell und weich.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🛞",
+        "text": "Gummi ist hell"
+      }
+    },
+    {
+      "text": "Aber dann kommt Ruß hinein, etwa ein Drittel des Reifengewichts.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "⚫",
+        "text": "Ein Drittel Ruß"
+      }
+    },
+    {
+      "text": "Er macht den Reifen härter und stoppt den *Abrieb*.",
+      "szene": {
+        "typ": "modell",
+        "ort": "stadt",
+        "modell": "auto",
+        "bewegung": "faehrt",
+        "blick": "seite",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ohne ihn hielte der Reifen nur einen Bruchteil der Strecke.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🛣️"
+      }
+    },
+    {
+      "text": "Schwarz ist nur die Nebenwirkung des Haltbaren!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Also frag dich beim nächsten Auto noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🛞"
+      }
+    }
+  ]
+}

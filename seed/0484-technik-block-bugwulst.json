@@ -1,0 +1,129 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-bugwulst",
+  "niche": "Erklären",
+  "colors": [
+    "#102a3a",
+    "#4aa3df"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum haben Schiffe eine Beule unter Wasser? 🚢",
+  "description": "Technik in der Blockwelt erklärt: Der Bugwulst vorn am Schiff spart bei großen Schiffen Treibstoff. Szene nachgespielt, die Fakten sind echt.\n\n#technik #schiff #physik #wissen #shorts",
+  "tags": [
+    "technik",
+    "schiff",
+    "bugwulst",
+    "physik",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Hast du schon mal einen Bugwulst gesehen?",
+  "thumb_text": [
+    "Schiff | Beule vorn",
+    "10 bis 15 % sparen"
+  ],
+  "format": "technik",
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Bulbous_bow",
+    "https://www.sciencedirect.com/science/article/pii/S2590123024016463"
+  ],
+  "segments": [
+    {
+      "text": "Warum hat dieses Schiff eine *Beule* unter Wasser?",
+      "szene": {
+        "typ": "modell",
+        "ort": "meer",
+        "modell": "schiff",
+        "bewegung": "faehrt",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Sie heißt Bugwulst und sitzt ganz vorn.",
+      "szene": {
+        "typ": "modell",
+        "ort": "meer",
+        "modell": "schiff",
+        "bewegung": "faehrt",
+        "blick": "seite",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Die Beule bremst doch nur, du Schlaumeier!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "meer",
+        "gefuehl": "wut",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber dann: Der Wulst macht eine eigene Welle.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "meer",
+        "objekt": "🌊",
+        "text": "Eigene Welle"
+      }
+    },
+    {
+      "text": "Sie dämpft einen Teil der *Bugwelle*.",
+      "szene": {
+        "typ": "modell",
+        "ort": "meer",
+        "modell": "schiff",
+        "bewegung": "faehrt",
+        "blick": "seite",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Große Schiffe sparen so etwa zehn bis fünfzehn Prozent Treibstoff.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "meer",
+        "objekt": "⛽",
+        "text": "10 bis 15 % weniger"
+      }
+    },
+    {
+      "text": "Eine Beule macht mich sparsam!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "meer",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Also frag dich beim nächsten Schiff noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🚢"
+      }
+    }
+  ]
+}

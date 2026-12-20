@@ -1,0 +1,138 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaert-block-ohrwurm",
+  "niche": "Erklären",
+  "colors": [
+    "#2a1b49",
+    "#c76bdf"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum hängt ein Lied in deinem Kopf fest? 🎵",
+  "description": "Erklärt in der Blockwelt: Was ein Ohrwurm ist, wie viele Menschen ihn kennen und was in einer Studie dagegen half.\n\n#wissen #körper #erklärt #ohrwurm #shorts",
+  "tags": [
+    "wissen",
+    "körper",
+    "erklärt",
+    "ohrwurm",
+    "musik",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Welches Lied hast du gerade im Kopf?",
+  "thumb_text": [
+    "Lied | bleibt hängen",
+    "Kaugummi hilft?"
+  ],
+  "quellen": [
+    "https://www.academia.edu/2672959/Earworms_stuck_song_syndrome_Towards_a_natural_history_of_intrusive_thoughts",
+    "https://irishdentistry.ie/2015/05/06/chewing-gum-may-block-out-annoying-earworms/"
+  ],
+  "segments": [
+    {
+      "text": "Warum bleibt ein *Lied* in deinem Kopf?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🎵",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Neun von zehn Menschen kennen das jede Woche.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🎵",
+        "text": "Neun von zehn"
+      }
+    },
+    {
+      "text": "Forscher nennen es *Ohrwurm*. Dein Kopf wirkt wie festgeklebt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "staunen",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Aber warum hört es nicht auf?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🤔"
+      }
+    },
+    {
+      "text": "Er spielt ein kurzes Stück immer wieder ab.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🧠",
+        "text": "Endlosschleife"
+      }
+    },
+    {
+      "text": "Oft sind es einfache Melodien.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🎶"
+      }
+    },
+    {
+      "text": "Aber dann kommt der Trick: *Kaugummi*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍬"
+      }
+    },
+    {
+      "text": "In einer Studie hatten Kaugummi-Kauer weniger *Ohrwürmer*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "labor",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Forscher vermuten: Kauen stört die *innere Stimme*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🗣️",
+        "text": "Innere Stimme gestört"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten Ohrwurm noch mal:",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🎵",
+        "text": "Frag dich noch mal"
+      }
+    }
+  ]
+}
