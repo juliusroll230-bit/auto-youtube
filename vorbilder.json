@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:54+00:00",
+ "updated": "2026-12-20T12:27+00:00",
  "channels": [
   {
    "id": "UCvz84_Q0BbvZThy75mbd-Dg",
@@ -16,8 +16,8 @@
    "best_new": {
     "id": "jbRFhlsBAzw",
     "title": "How The Krukenberg Hand Surgery Works 🤨",
-    "views": 4678061,
-    "per_day": 4098315
+    "views": 5158341,
+    "per_day": 3098726
    },
    "new_per_week": 15
   },
@@ -36,8 +36,8 @@
    "best_new": {
     "id": "ZsFO81Q4mj8",
     "title": "Airplane Mistakes Parents Should Know ✈️⚠️",
-    "views": 5863239,
-    "per_day": 141895
+    "views": 5869759,
+    "per_day": 140277
    },
    "new_per_week": 3
   },
@@ -56,8 +56,8 @@
    "best_new": {
     "id": "vp4QfWVUprk",
     "title": "Trick to Stop Birds Pooping on Your Head 💩",
-    "views": 416349,
-    "per_day": 76925
+    "views": 461587,
+    "per_day": 77765
    },
    "new_per_week": 4
   },
@@ -76,8 +76,8 @@
    "best_new": {
     "id": "VA8ycx1ftsc",
     "title": "What If It Rained For 2 Million Years? (Again)",
-    "views": 53312,
-    "per_day": 43572
+    "views": 74184,
+    "per_day": 42470
    },
    "new_per_week": 6
   },
@@ -96,8 +96,8 @@
    "best_new": {
     "id": "yMwWSX_cvrc",
     "title": "Most Guarded Places on Earth You Can’t Visit",
-    "views": 2454596,
-    "per_day": 23987
+    "views": 2454715,
+    "per_day": 23866
    },
    "new_per_week": 1
   },
@@ -116,8 +116,8 @@
    "best_new": {
     "id": "-PVMQjENTHQ",
     "title": "Mario on the Loose🕹️",
-    "views": 9058858,
-    "per_day": 360045
+    "views": 9142880,
+    "per_day": 355982
    },
    "new_per_week": 1
   },
@@ -136,10 +136,10 @@
    "best_new": {
     "id": "z-Af7FY6dsk",
     "title": "In This World, The Babysitter Never Goes Home 🎀",
-    "views": 618970,
-    "per_day": 58973
+    "views": 637475,
+    "per_day": 57852
    },
-   "new_per_week": 9
+   "new_per_week": 10
   },
   {
    "id": "UCsCAWoG-SagS7aFuWT1IZPw",
@@ -156,8 +156,8 @@
    "best_new": {
     "id": "4RrR4xaKyHk",
     "title": "3 SANTA True Horror Stories ANIMATED",
-    "views": 130034,
-    "per_day": 41537
+    "views": 150526,
+    "per_day": 41197
    },
    "new_per_week": 1
   },
@@ -176,8 +176,8 @@
    "best_new": {
     "id": "6zLCZ_Ic1hI",
     "title": "The Internet's Deepest Rabbit Hole",
-    "views": 11629957,
-    "per_day": 83571
+    "views": 11652255,
+    "per_day": 83418
    },
    "new_per_week": 0
   },
@@ -196,8 +196,8 @@
    "best_new": {
     "id": "VTExsE_uJNM",
     "title": "Verborgene Seite des Mondes: Was wurde über NASA-Fotos enthüllt?",
-    "views": 3802,
-    "per_day": 10843
+    "views": 12672,
+    "per_day": 40960
    },
    "new_per_week": 15
   },
@@ -216,8 +216,8 @@
    "best_new": {
     "id": "w5bn2X0OKzY",
     "title": "Das Video zu Jeffrey Epstein",
-    "views": 2667354,
-    "per_day": 1142545
+    "views": 2877732,
+    "per_day": 1006982
    },
    "new_per_week": 2
   },
@@ -236,8 +236,8 @@
    "best_new": {
     "id": "8rLrQFRkrgE",
     "title": "KI hat das Undenkbare getan - Was jetzt?",
-    "views": 4958436,
-    "per_day": 74708
+    "views": 4962166,
+    "per_day": 74180
    },
    "new_per_week": 0
   },
@@ -256,8 +256,8 @@
    "best_new": {
     "id": "BWHe6E084Ko",
     "title": "Was Tattoos mit deinem Körper machen",
-    "views": 106118,
-    "per_day": 18879
+    "views": 106904,
+    "per_day": 17400
    },
    "new_per_week": 2
   },
@@ -276,29 +276,18 @@
    "best_new": {
     "id": "90JGIkIV3lI",
     "title": "Wie viele Flaggen hast du richtig?",
-    "views": 115966,
-    "per_day": 86079
+    "views": 127861,
+    "per_day": 68360
    },
-   "new_per_week": 6
+   "new_per_week": 8
   }
  ],
  "trend": [
   {
    "id": "jbRFhlsBAzw",
    "title": "How The Krukenberg Hand Surgery Works 🤨",
-   "views": 4678061,
-   "per_day": 4098315,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "uhOaZTcSbmc",
-   "title": "Tortoise Gets A 3D-Printed Shell 😮",
-   "views": 3726299,
-   "per_day": 3041558,
+   "views": 5158341,
+   "per_day": 3098726,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -308,85 +297,8 @@
   {
    "id": "O8W5uq0RzPg",
    "title": "They Disguised McDonald's As Organic Food 😬",
-   "views": 7220683,
-   "per_day": 2967388,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "canTWbiKA48",
-   "title": "Could A Hydra Feed A Village Forever? 🤨",
-   "views": 3455498,
-   "per_day": 2559472,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "UFv5EzQ3wro",
-   "title": "What If You Had A Star-Nosed Mole’s Nose? 🤨",
-   "views": 1023527,
-   "per_day": 2362105,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "k28AjrFoGeA",
-   "title": "Prisoners Turn Packaged Snacks Into Pizza 😮",
-   "views": 2143134,
-   "per_day": 2024918,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "twFRTykFCO4",
-   "title": "The Bear That Held His Father’s Voice 😢",
-   "views": 2806138,
-   "per_day": 1958006,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "Qjiq7Uv15Qk",
-   "title": "What Too Much Tuna Does To Your Body 😱",
-   "views": 4181772,
-   "per_day": 1952641,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "Mgy7moopq5E",
-   "title": "Husband Builds Rotating House For His Wife 🤯",
-   "views": 3806634,
-   "per_day": 1849480,
-   "channel": "Zack D. Films",
-   "handle": "@zackdfilms",
-   "lang": "en",
-   "nische": "3D-Erklärvideo",
-   "short": true
-  },
-  {
-   "id": "tBKPY0ja5w4",
-   "title": "How A Hernia Can Cut Off Blood Flow 😨",
-   "views": 2717839,
-   "per_day": 1156584,
+   "views": 8003458,
+   "per_day": 2707025,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -396,8 +308,8 @@
   {
    "id": "ZjOqDgnsyI4",
    "title": "How Tarantula Hairs Can Blind You 😵",
-   "views": 287848,
-   "per_day": 1151392,
+   "views": 1591865,
+   "per_day": 2393987,
    "channel": "Zack D. Films",
    "handle": "@zackdfilms",
    "lang": "en",
@@ -405,32 +317,120 @@
    "short": true
   },
   {
-   "id": "w5bn2X0OKzY",
-   "title": "Das Video zu Jeffrey Epstein",
-   "views": 2667354,
-   "per_day": 1142545,
-   "channel": "Simplicissimus",
-   "handle": "@Simplicissimus",
-   "lang": "de",
-   "nische": "Erklärvideo (DE)",
-   "short": false
+   "id": "uhOaZTcSbmc",
+   "title": "Tortoise Gets A 3D-Printed Shell 😮",
+   "views": 4085712,
+   "per_day": 2336917,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "n_1yhYnd8bE",
+   "title": "The Dead Readers Society 🧟 (fiction)",
+   "views": 1887282,
+   "per_day": 2161065,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "canTWbiKA48",
+   "title": "Could A Hydra Feed A Village Forever? 🤨",
+   "views": 3948460,
+   "per_day": 2107770,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "p9B7NlQM_Rs",
+   "title": "Stranded Man Builds His Own Motorcycle 😮",
+   "views": 1571799,
+   "per_day": 2101242,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "UFv5EzQ3wro",
+   "title": "What If You Had A Star-Nosed Mole’s Nose? 🤨",
+   "views": 1908316,
+   "per_day": 1995068,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "Qjiq7Uv15Qk",
+   "title": "What Too Much Tuna Does To Your Body 😱",
+   "views": 4345832,
+   "per_day": 1630826,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "twFRTykFCO4",
+   "title": "The Bear That Held His Father’s Voice 😢",
+   "views": 3038439,
+   "per_day": 1553103,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "k28AjrFoGeA",
+   "title": "Prisoners Turn Packaged Snacks Into Pizza 😮",
+   "views": 2449603,
+   "per_day": 1548827,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
+  },
+  {
+   "id": "Mgy7moopq5E",
+   "title": "Husband Builds Rotating House For His Wife 🤯",
+   "views": 3978883,
+   "per_day": 1541352,
+   "channel": "Zack D. Films",
+   "handle": "@zackdfilms",
+   "lang": "en",
+   "nische": "3D-Erklärvideo",
+   "short": true
   }
  ],
  "muster": {
   "n": 40,
-  "words": 5.7,
+  "words": 5.9,
   "question": 20,
-  "you": 28,
-  "emoji": 70,
+  "you": 25,
+  "emoji": 68,
   "starts_q": 32
  },
  "unsere": {
   "n": 15,
-  "words": 6.4,
-  "question": 73,
-  "you": 40,
-  "emoji": 93,
-  "starts_q": 80
+  "words": 6.6,
+  "question": 67,
+  "you": 33,
+  "emoji": 100,
+  "starts_q": 73
  },
  "tips": [],
  "taktiken": [
