@@ -1362,3 +1362,10 @@ Mit `eleven_key` in der Config spricht die Stimme aus `stimmen.TEST` (Kanal haup
 Haupt: Erklärung Marius gegen Leo, Geschichten Alma gegen Marius. EN: Erklärung Alan, Liam, George; Geschichten George, Alan, Liam. Erst jede Stimme einmal, dann Thompson nach Aufrufen (`stimmen.choose`, Merkmal „Stimme (ElevenLabs)“, `look["stimme_el"]`).
 Der grüne Stecker im Baukasten gilt jetzt wirklich: abgesteckter Kanal (`stimmen_ziele`) nutzt wieder die alte Stimme. Lange Videos, Wissen und Pixel (ohne Stimme) bleiben unverändert. Englisch spricht mit `language="en"`.
 Neue Stimme oder anderer Kanal: Zeile in `stimmen.VOICES` und Eintrag in `TEST`. Ca. 26.12. unter „Was am besten funktioniert“ ansehen, die schwächsten Stimmen streichen. Test: `tests/stimmen_test.py`.
+
+## Kanal „Durchblick“ im Baukasten (seit 20.12.2026, Julius' Wunsch)
+
+Julius 20.12.: Nach dem Blender-Testvideo „Wie viel Wasser steckt in dir?“ (Glas-Figur, Wasser, Marius-Stimme) soll ein eigener Kanal mit 3 solchen Videos am Tag entstehen, schneller geschnitten (Bildwechsel alle 1,5 bis 2 s, 20 bis 25 s lang).
+Name **Durchblick**, Banner, Profilbild und Kanaltext liegen in `/mnt/project-files/auto-youtube/durchblick/`. Im Baukasten steht er grau in der Bahn „Neue Kanäle“ (`ablauf.PLAN_CHANNELS`, id `durchblick`, mit KI-Stecker via `ki.PLUGGABLE`
+und Verbinden-Weg wie die vier Pixel-Kanäle). Videos baut eine Claude-Sitzung auf Julius' Windows-PC mit Blender 5.3 (nicht in diesem Repo), **Hochladen ist noch nicht gebaut**. Sobald Julius ihn verbindet:
+eigene `*_lane` plus Zeile in `CHANNELS`, Eintrag aus `PLAN_CHANNELS` löschen. Test: `tests/ablauf_test.py`.

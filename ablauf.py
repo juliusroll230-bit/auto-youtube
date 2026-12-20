@@ -351,7 +351,7 @@ def plan_lane(d, now):
         else:
             nodes.append(_node(pid, name, "yt", "off", "noch nicht verbunden",
                                f"{paar}: {themen}. Stimme {stimme}. Kanal in YouTube anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
-    return {"id": "plan", "name": "Neue Kanäle", "sub": "Paar 2 und 3, noch nicht verbunden", "nodes": nodes}
+    return {"id": "plan", "name": "Neue Kanäle", "sub": "Geplant, noch nicht verbunden", "nodes": nodes}
 
 
 def mehr_lane(d, now):
@@ -443,6 +443,8 @@ PLAN_CHANNELS = [
     ("nature", "Nature Pixel", "Paar 2 Englisch", "Alan", "Pflanzen, Vulkane, Natur auf Englisch"),
     ("gebaut", "Wie wird das gebaut?", "Paar 3 Deutsch", "Marius", "Brücken, Tunnel, Autos von innen"),
     ("built", "How Is It Built?", "Paar 3 Englisch", "Alan", "Brücken, Tunnel, Autos von innen auf Englisch"),
+    # 20.12.2026 Julius: Kanal im Stil des Wasser-Testvideos, 3 am Tag, Blender auf seinem PC
+    ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Marius", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
 ]
 
 # Neuer Kanal: eine *_lane-Funktion oben und eine Zeile in CHANNELS.
