@@ -80,7 +80,7 @@ assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
 assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "mia", "ki", "stimmen"], k6["kanaele"]
 # Die vier geplanten Pixel-Kanäle stehen grau dabei (Plan 19.12.2026), ohne Zahlen und ohne Fehler
 geplant = [c for c in k6["kanaele"] if c.get("geplant")]
-assert [c["id"] for c in geplant] == ["natur", "nature", "gebaut", "built"], geplant
+assert [c["id"] for c in geplant] == ["natur", "nature", "gebaut", "built", "durchblick"], geplant
 assert all(c["status"] == "off" and c["views"] is None and not c["connected"] for c in geplant), geplant
 # Ein verbundener Plan-Kanal (xk) ist kein „geplant“ mehr, zeigt Name und Zahlen und die Bahn „Neue Kanäle“ wird grün
 d7 = dict(d6, xk={"natur": {"connected": True, "expired": False, "channel": {"title": "Natur-Pixel", "subscribers": "5", "views": "40"}}})
@@ -88,8 +88,8 @@ k7 = ablauf.build(d7, now)
 if True:
     nat = next(c for c in k7["kanaele"] if c["id"] == "natur")
     assert nat["connected"] and not nat.get("geplant") and nat["status"] == "ok" and nat["subs"] == 5, nat
-    assert [c["id"] for c in k7["kanaele"] if c.get("geplant")] == ["nature", "gebaut", "built"], k7["kanaele"]
-assert any(l["id"] == "plan" and len(l["nodes"]) == 4 for l in k6["lanes"]), k6["lanes"]
+    assert [c["id"] for c in k7["kanaele"] if c.get("geplant")] == ["nature", "gebaut", "built", "durchblick"], k7["kanaele"]
+assert any(l["id"] == "plan" and len(l["nodes"]) == 5 for l in k6["lanes"]), k6["lanes"]
 
 # 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)
 store.record_history(10, 2, clip={"views": 5, "subscribers": 1}, chans={"wissen": {"views": 7, "subscribers": 3}, "en": None})
