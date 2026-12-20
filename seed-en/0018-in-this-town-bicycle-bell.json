@@ -1,0 +1,261 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "en-in-this-town-bicycle-bell",
+  "quelle": "witz-block-stadt-fahrradklingel",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, everyone says thanks with a bell 🚲",
+  "description": "In this town, everyone says thanks with a bicycle bell. What if Klara, my bell, breaks just before the bakery? A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "story",
+    "shorts",
+    "bicycle",
+    "bell"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Would you hold the door open for someone who rang a bell?",
+  "thumb_text": [
+    "Bell | broken",
+    "How to say thanks"
+  ],
+  "trend": "In this town (rule world)",
+  "segments": [
+    {
+      "text": "In this town, everyone says thanks with *only* a bicycle bell.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🚲",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Door held? Ring. Space made? Ring.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Mornings sound like one big bell tower.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Me? I love only one bike. Klara.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🚲"
+      }
+    },
+    {
+      "text": "Klara is red, rusty, and squeaks at every pedal.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🚲",
+        "text": "Klara, red and rusty"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Until Klara's bell breaks. Now it only croaks.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "At the bakery I hold the door for Mrs. Kranz.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "I want to say thanks, I press it, and hear: Krch!",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Everyone in the line flinches.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Why are you croaking at me?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "wut",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "I press again. One. Two. Three.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔔",
+        "text": "One, two, three"
+      }
+    },
+    {
+      "text": "Krch. Krch. Krch. The whole line looks *angry*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "wut",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Then it hits me: a thank you needs no sound at all.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "I put my hand on my *heart* and bow.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "❤️"
+      }
+    },
+    {
+      "text": "Mrs. Kranz smiles and copies me.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Then the line, then the baker, all without a *bell*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Klara gets a red ribbon as a reward.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🎀",
+        "text": "Ribbon for Klara"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Now the whole town thanks with a hand on the heart.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "And Klara only croaks softly now, as a greeting.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🚲",
+        "kamera": "nah"
+      }
+    }
+  ]
+}

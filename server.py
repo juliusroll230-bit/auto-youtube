@@ -2527,7 +2527,7 @@ def post_social():
         social.run_once()
     finally:
         social_lock.release()
-    try:  # Zahlen für den Reiter „Insta & TikTok“ (höchstens alle 30 Minuten, siehe social.STATS_EVERY)
+    try:  # Zahlen für den Reiter „Insta & TikTok“ (höchstens alle 6 Stunden, siehe social.STATS_EVERY)
         if social.summary()["buffer"]["connected"] or social.load()["instagram"]["token"]:
             social.refresh_stats()
     except Exception as e:  # nie den Planer stören

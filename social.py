@@ -590,7 +590,7 @@ def run_once(posted=None, now=None):
 # Gespeichert in social_stats.json, neu geholt alle 30 Minuten (server.scheduler) oder per Knopf.
 
 STATS_FILE = "social_stats.json"
-STATS_EVERY = 30 * 60
+STATS_EVERY = 6 * 60 * 60   # 6 h: sonst zu viele Abfragen bei Meta und TikTok (429, 20.12.2026)
 METRIC_KEYS = ("views", "likes", "comments", "shares", "saves", "reach", "impressions", "follows")
 POST_FIELDS = ("id channelId channelService status text sentAt dueAt createdAt externalLink "
                "error { message } metrics { type value } metricsUpdatedAt")
