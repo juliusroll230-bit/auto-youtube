@@ -6,11 +6,29 @@
  },
  "videos": [
   {
+   "id": "rTCYOKdnIAI",
+   "title": "In dieser Stadt versteckt sich in jedem Bild eine Katze 🐈",
+   "text": "In dieser Stadt versteckt sich in jedem Bild eine Katze. Und was, wenn sie sich ausgerechnet auf dem Familienfoto weigert? Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 488,
+   "published": "2026-12-20T11:35:59+00:00",
+   "thumb": "thumbs/rTCYOKdnIAI.jpg"
+  },
+  {
+   "id": "1m0bd1rgDVo",
+   "title": "Warum schickte er Elefanten über die Brücke? 🐘",
+   "text": "Wahre Geschichte in der Blockwelt: Eine neue Brücke bekommt einen schlechten Ruf, und ein Zirkuschef beweist das Gegenteil. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
+   "niche": "Geschichte",
+   "views": 758,
+   "published": "2026-12-20T09:36:20+00:00",
+   "thumb": "thumbs/1m0bd1rgDVo.jpg"
+  },
+  {
    "id": "OHvxJynnM30",
    "title": "Warum darf sich die Golden Gate Bridge bewegen? 🌉",
    "text": "Technik in der Blockwelt erklärt: Eine große Hängebrücke muss sich bewegen dürfen. Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 752,
+   "views": 760,
    "published": "2026-12-19T16:36:07+00:00",
    "thumb": "thumbs/OHvxJynnM30.jpg"
   },
@@ -19,7 +37,7 @@
    "title": "Warum schrumpeln deine Finger im Wasser? 🛁",
    "text": "Erklärt in der Blockwelt: Warum deine Fingerspitzen im Bad Falten bekommen und wozu das gut sein könnte.",
    "niche": "Wissen",
-   "views": 817,
+   "views": 820,
    "published": "2026-12-19T15:35:52+00:00",
    "thumb": "thumbs/tPDeLqGBtqI.jpg"
   },
@@ -28,7 +46,7 @@
    "title": "Warum Opa jeden Abend eine Lampe ins Fenster stellt 💡",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa stellt jeden Abend eine Lampe ins Fenster, und gegenüber blinkt etwas zurück.",
    "niche": "Geschichte",
-   "views": 916,
+   "views": 918,
    "published": "2026-12-19T13:35:53+00:00",
    "thumb": "thumbs/Tmk7Q5ep5Vw.jpg"
   },
@@ -64,7 +82,7 @@
    "title": "Warum hörst du nachts deinen Herzschlag? ❤️",
    "text": "Erklärt: Warum du im stillen Bett plötzlich deinen eigenen Puls im Kissen hörst.",
    "niche": "Wissen",
-   "views": 1000,
+   "views": 1003,
    "published": "2026-12-15T14:36:01+00:00",
    "thumb": "thumbs/SDPzaLz5_DY.jpg"
   },
@@ -121,24 +139,6 @@
    "views": 540,
    "published": "2026-12-14T18:35:44+00:00",
    "thumb": "thumbs/8k4ToXh4_LA.jpg"
-  },
-  {
-   "id": "KwW_otNTVtQ",
-   "title": "Warum wachst du vor dem Wecker auf? ⏰",
-   "text": "Erklärt: Warum viele Menschen kurz vor dem Klingeln wach werden und was dein innerer Takt damit zu tun hat.",
-   "niche": "Wissen",
-   "views": 614,
-   "published": "2026-12-14T17:35:42+00:00",
-   "thumb": "thumbs/KwW_otNTVtQ.jpg"
-  },
-  {
-   "id": "A24EM9EpUKw",
-   "title": "Warum hämmerte er Dellen in den Golfball? ⛳",
-   "text": "Wahre Geschichte in der Blockwelt: Golfer machten neue Bälle absichtlich kaputt, und die Physik gibt ihnen recht. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
-   "niche": "Geschichte",
-   "views": 215,
-   "published": "2026-12-14T16:36:12+00:00",
-   "thumb": "thumbs/A24EM9EpUKw.jpg"
   }
  ]
 }
