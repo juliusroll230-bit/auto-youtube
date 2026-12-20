@@ -1366,6 +1366,5 @@ Neue Stimme oder anderer Kanal: Zeile in `stimmen.VOICES` und Eintrag in `TEST`.
 ## Kanal „Durchblick“ im Baukasten (seit 20.12.2026, Julius' Wunsch)
 
 Julius 20.12.: Nach dem Blender-Testvideo „Wie viel Wasser steckt in dir?“ (Glas-Figur, Wasser, Marius-Stimme) soll ein eigener Kanal mit 3 solchen Videos am Tag entstehen, schneller geschnitten (Bildwechsel alle 1,5 bis 2 s, 20 bis 25 s lang).
-Name **Durchblick**, Banner, Profilbild und Kanaltext liegen in `/mnt/project-files/auto-youtube/durchblick/`. Im Baukasten steht er grau in der Bahn „Neue Kanäle“ (`ablauf.PLAN_CHANNELS`, id `durchblick`, mit KI-Stecker via `ki.PLUGGABLE`
-und Verbinden-Weg wie die vier Pixel-Kanäle). Videos baut eine Claude-Sitzung auf Julius' Windows-PC mit Blender 5.3 (nicht in diesem Repo), **Hochladen ist noch nicht gebaut**. Sobald Julius ihn verbindet:
-eigene `*_lane` plus Zeile in `CHANNELS`, Eintrag aus `PLAN_CHANNELS` löschen. Test: `tests/ablauf_test.py`.
+Name **Durchblick**, Banner, Profilbild und Kanaltext liegen in `/mnt/project-files/auto-youtube/durchblick/`. Im Baukasten hat er eine eigene Bahn (`ablauf.durchblick_lane`, Eintrag in `CHANNELS`, nur Anzeige: Haiku-Agent, Blender, Stimme Marius, Upload, Kanal), KI- und Stimmen-Stecker via `ki.PLUGGABLE`;
+verbunden wird er wie die vier Pixel-Kanäle über `PLAN_CHANNELS`/`xk` (`LANE_KANAELE` blendet ihn in „Neue Kanäle“ aus). Videos baut eine Claude-Sitzung auf Julius' Windows-PC mit Blender 5.3 (nicht in diesem Repo), **Hochladen ist noch nicht gebaut**. Der Haiku-Agent-Block ist nur eine Anzeige ohne Livestatus (die App sieht den PC nicht). Test: `tests/ablauf_test.py`.

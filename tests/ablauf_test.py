@@ -56,7 +56,7 @@ assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"])
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 7 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 8 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -77,10 +77,10 @@ assert ch6["haupt"]["views"] == 5000 and ch6["haupt"]["subs"] == 250 and ch6["ha
 assert ch6["clipi"]["views"] == 1200 and ch6["wissen"]["name"] == "Pixelkörper", ch6
 assert ch6["pxen"]["status"] == "err" and ch6["pxen"]["expired"] and ch6["pxen"]["info"], ch6["pxen"]
 assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
-assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "mia", "ki", "stimmen"], k6["kanaele"]
+assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "durchblick", "mia", "ki", "stimmen"], k6["kanaele"]
 # Die vier geplanten Pixel-Kanäle stehen grau dabei (Plan 19.12.2026), ohne Zahlen und ohne Fehler
 geplant = [c for c in k6["kanaele"] if c.get("geplant")]
-assert [c["id"] for c in geplant] == ["natur", "nature", "gebaut", "built", "durchblick"], geplant
+assert [c["id"] for c in geplant] == ["natur", "nature", "gebaut", "built"], geplant
 assert all(c["status"] == "off" and c["views"] is None and not c["connected"] for c in geplant), geplant
 # Ein verbundener Plan-Kanal (xk) ist kein „geplant“ mehr, zeigt Name und Zahlen und die Bahn „Neue Kanäle“ wird grün
 d7 = dict(d6, xk={"natur": {"connected": True, "expired": False, "channel": {"title": "Natur-Pixel", "subscribers": "5", "views": "40"}}})
@@ -88,8 +88,8 @@ k7 = ablauf.build(d7, now)
 if True:
     nat = next(c for c in k7["kanaele"] if c["id"] == "natur")
     assert nat["connected"] and not nat.get("geplant") and nat["status"] == "ok" and nat["subs"] == 5, nat
-    assert [c["id"] for c in k7["kanaele"] if c.get("geplant")] == ["nature", "gebaut", "built", "durchblick"], k7["kanaele"]
-assert any(l["id"] == "plan" and len(l["nodes"]) == 5 for l in k6["lanes"]), k6["lanes"]
+    assert [c["id"] for c in k7["kanaele"] if c.get("geplant")] == ["nature", "gebaut", "built"], k7["kanaele"]
+assert any(l["id"] == "plan" and len(l["nodes"]) == 4 for l in k6["lanes"]), k6["lanes"]
 
 # 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)
 store.record_history(10, 2, clip={"views": 5, "subscribers": 1}, chans={"wissen": {"views": 7, "subscribers": 3}, "en": None})
@@ -111,3 +111,14 @@ assert mehr2["thumbs"]["status"] == "err" and mehr2["community"]["value"] == "1 
 assert mehr2["kommentare"]["status"] == "warn", mehr2["kommentare"]
 assert "Keine Wissen-Skripte" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ablauf.py"), encoding="utf-8").read()
 print("ablauf baukasten ok")
+
+# 8. Durchblick (20.12.2026): eigene Bahn mit Haiku-Agent, Blender, Stimme, Upload, Kanal; steht nicht mehr in „Neue Kanäle“
+dl = next(l for l in k6["lanes"] if l["id"] == "durchblick")
+assert [n["id"] for n in dl["nodes"]] == ["agent", "blender", "stimme", "upload", "kanal"], dl
+assert dl["nodes"][3]["status"] == "off" and dl["nodes"][4]["status"] == "off", dl
+d8 = dict(d6, xk={"durchblick": {"connected": True, "expired": False, "channel": {"title": "Durchblick", "subscribers": "3", "views": "10"}}})
+k8 = ablauf.build(d8, now)
+dk = next(c for c in k8["kanaele"] if c["id"] == "durchblick")
+assert dk["connected"] and dk["subs"] == 3 and not dk.get("geplant"), dk
+assert next(l for l in k8["lanes"] if l["id"] == "durchblick")["nodes"][4]["status"] == "ok"
+print("ablauf durchblick ok")
