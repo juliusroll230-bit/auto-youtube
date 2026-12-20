@@ -1,0 +1,269 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "en-in-this-town-cactus-karl",
+  "quelle": "witz-block-stadt-baeume-haende",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, every tree gets a handshake 🌳",
+  "description": "In this town, every tree gets a handshake. What if my cactus Karl has to join in? A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "story",
+    "shorts",
+    "cactus",
+    "trees"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Would you shake Karl's hand without a glove?",
+  "thumb_text": [
+    "Karl | no handshake",
+    "Gloves for everyone"
+  ],
+  "trend": "In this town (rule world)",
+  "segments": [
+    {
+      "text": "In this town, everyone shakes hands with every *tree*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌳",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "In the morning, everyone lines up at the park.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Nobody is surprised. Everyone smiles at the branch.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    },
+    {
+      "text": "Me? I love only one cactus. Karl.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🌵"
+      }
+    },
+    {
+      "text": "Karl lives on my windowsill. Small, proud, and not soft at all.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🌵",
+        "text": "Karl, small and proud"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Until Mrs. Kranz rings. My neighbor.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🔔"
+      }
+    },
+    {
+      "text": "Today is Greeting Day. Karl has to join in too!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "I hold out my hand. One.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "objekt": "🌵"
+      }
+    },
+    {
+      "text": "Two. Three.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🤝",
+        "text": "Two, three"
+      }
+    },
+    {
+      "text": "Ouch! Karl pricks everyone who shakes his hand.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🌵"
+      }
+    },
+    {
+      "text": "Your Karl is rude!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "The whole line holds their fingers and blows on them.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Then it hits me: you don't need bare hands to shake.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "I put on my thick *gardening gloves*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧤",
+        "text": "Gardening gloves"
+      }
+    },
+    {
+      "text": "And shake Karl's spikes. He doesn't prick anymore.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🤝"
+      }
+    },
+    {
+      "text": "Karl, you are a real gentleman!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "haarfarbe": "grau",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      }
+    },
+    {
+      "text": "Everyone grabs their gloves, and the park claps.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "The first cactus in town that shakes hands without a *prick*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌵",
+        "text": "No prick"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Now everyone wears gloves, even in midsummer.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "In this town every tree gets a handshake, but only with gloves now.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌳",
+        "kamera": "nah"
+      }
+    }
+  ]
+}
