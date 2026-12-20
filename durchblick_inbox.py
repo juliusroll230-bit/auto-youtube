@@ -12,7 +12,7 @@ import time
 
 import store
 
-MAX_BYTES = 60 * 1024 * 1024
+MAX_BYTES = 100 * 1024 * 1024
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 SLOTS_KEY = "durchblick_slots"          # Sendezeiten, Standard 10 und 16 Uhr
 DEFAULT_SLOTS = (10, 16)
@@ -29,6 +29,49 @@ def key_ok(sent):
     if not expected or not sent:
         return False
     return hmac.compare_digest(sent.encode(), expected)
+
+
+def bearer(header):
+    """'Authorization: Bearer <Schlüssel>' -> Schlüssel, sonst leer."""
+    if not header or not header.startswith("Bearer "):
+        return ""
+    return header[len("Bearer "):].strip()
+
+
+def parse_multipart(content_type, body):
+    """Teile 'daten' (JSON) und 'video' (mp4) aus einem multipart/form-data-Körper lesen."""
+    from email.parser import BytesParser
+    from email.policy import default
+    raw = b"Content-Type: " + content_type.encode() + b"\r\nMIME-Version: 1.0\r\n\r\n" + body
+    msg = BytesParser(policy=default).parsebytes(raw)
+    parts = {}
+    for part in msg.iter_parts():
+        name = part.get_param("name", header="content-disposition")
+        parts[name] = part.get_payload(decode=True) or b""
+    return parts
+
+
+def receive(auth_header, content_type, body):
+    """Annahme vom PC. Gibt (HTTP-Code, Antwort) zurück: 201 neu, 409 schon da, 401 Schlüssel falsch, 400 Fehler."""
+    if not key_ok(bearer(auth_header)):
+        return 401, {"ok": False, "fehler": "Schlüssel falsch"}
+    if len(body) > MAX_BYTES:
+        return 400, {"ok": False, "fehler": "Datei zu groß"}
+    try:
+        parts = parse_multipart(content_type or "", body)
+        meta = json.loads(parts["daten"].decode("utf-8"))
+        video = parts["video"]
+    except (KeyError, ValueError):
+        return 400, {"ok": False, "fehler": "daten oder video fehlt"}
+    name = meta.get("datei", "")
+    if not valid_name(name):
+        return 400, {"ok": False, "fehler": "Dateiname ungültig"}
+    if os.path.exists(os.path.join(inbox_dir(), name + ".json")):
+        return 409, {"ok": False, "fehler": "schon vorhanden", "datei": name}
+    store_file(name, "mp4", video)
+    meta["status"] = "wartet auf Freigabe"
+    store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
+    return 201, {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
 
 
 def valid_name(name):

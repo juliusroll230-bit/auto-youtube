@@ -29,3 +29,20 @@ di.reject("alt")
 assert di.state_of("alt")["status"] == "abgelehnt"
 print("ablehnen ok")
 print("durchblick inbox ok")
+
+# Annahme vom PC (multipart, Bearer-Schlüssel)
+import durchblick_inbox as di2
+store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL"}
+boundary = "XYZ"
+daten = json.dumps({"kanal": "durchblick", "titel": "Kuss", "beschreibung": "B", "sprache": "de",
+                    "kategorie": "27", "fuer_kinder": False, "datei": "2026-12-20-kuss", "status": "fertig"})
+body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"daten\"\r\n\r\n{daten}\r\n"
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"v.mp4\"\r\n"
+        f"Content-Type: video/mp4\r\n\r\n").encode() + b"VIDEO" + f"\r\n--{boundary}--\r\n".encode()
+ct = f"multipart/form-data; boundary={boundary}"
+assert di2.receive("Bearer falsch", ct, body)[0] == 401
+code, resp = di2.receive("Bearer TESTSCHLUESSEL", ct, body)
+assert code == 201 and resp["status"] == "wartet auf Freigabe", (code, resp)
+assert di2.receive("Bearer TESTSCHLUESSEL", ct, body)[0] == 409
+assert di2.ready("2026-12-20-kuss") and di2.pending()[0]["name"] == "2026-12-20-kuss"
+print("annahme ok")
