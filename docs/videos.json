@@ -6,11 +6,38 @@
  },
  "videos": [
   {
+   "id": "7hNHGuqFN18",
+   "title": "Warum wird Honig nie schlecht? 🍯",
+   "text": "Erklärt in der Blockwelt: Warum Honig im Schrank nicht verdirbt, obwohl er aus Nektar besteht.",
+   "niche": "Wissen",
+   "views": 715,
+   "published": "2026-12-20T16:35:58+00:00",
+   "thumb": "thumbs/7hNHGuqFN18.jpg"
+  },
+  {
+   "id": "HaVCn6s5-K4",
+   "title": "Was knackt da in deinem Finger? 🤞",
+   "text": "Erklärt in der Blockwelt: Woher das Knacken im Gelenk kommt und was ein Arzt mit 60 Jahren Selbstversuch herausfand.",
+   "niche": "Wissen",
+   "views": 759,
+   "published": "2026-12-20T15:35:34+00:00",
+   "thumb": "thumbs/HaVCn6s5-K4.jpg"
+  },
+  {
+   "id": "15bqsxTiRT4",
+   "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
+   "text": "In dieser Stadt gibt jeder jedem Baum die Hand. Und was, wenn ausgerechnet mein Kaktus Karl mitmachen soll? Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 820,
+   "published": "2026-12-20T13:36:15+00:00",
+   "thumb": "thumbs/15bqsxTiRT4.jpg"
+  },
+  {
    "id": "rTCYOKdnIAI",
    "title": "In dieser Stadt versteckt sich in jedem Bild eine Katze 🐈",
    "text": "In dieser Stadt versteckt sich in jedem Bild eine Katze. Und was, wenn sie sich ausgerechnet auf dem Familienfoto weigert? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 488,
+   "views": 959,
    "published": "2026-12-20T11:35:59+00:00",
    "thumb": "thumbs/rTCYOKdnIAI.jpg"
   },
@@ -19,7 +46,7 @@
    "title": "Warum schickte er Elefanten über die Brücke? 🐘",
    "text": "Wahre Geschichte in der Blockwelt: Eine neue Brücke bekommt einen schlechten Ruf, und ein Zirkuschef beweist das Gegenteil. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
    "niche": "Geschichte",
-   "views": 758,
+   "views": 844,
    "published": "2026-12-20T09:36:20+00:00",
    "thumb": "thumbs/1m0bd1rgDVo.jpg"
   },
@@ -28,7 +55,7 @@
    "title": "Warum darf sich die Golden Gate Bridge bewegen? 🌉",
    "text": "Technik in der Blockwelt erklärt: Eine große Hängebrücke muss sich bewegen dürfen. Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 760,
+   "views": 748,
    "published": "2026-12-19T16:36:07+00:00",
    "thumb": "thumbs/OHvxJynnM30.jpg"
   },
@@ -46,7 +73,7 @@
    "title": "Warum Opa jeden Abend eine Lampe ins Fenster stellt 💡",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa stellt jeden Abend eine Lampe ins Fenster, und gegenüber blinkt etwas zurück.",
    "niche": "Geschichte",
-   "views": 918,
+   "views": 916,
    "published": "2026-12-19T13:35:53+00:00",
    "thumb": "thumbs/Tmk7Q5ep5Vw.jpg"
   },
@@ -64,7 +91,7 @@
    "title": "In dieser Stadt spielt alles, was runterfällt, einen Ton 🎵",
    "text": "In dieser Stadt spielt alles, was runterfällt, einen Ton. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 619,
+   "views": 620,
    "published": "2026-12-17T14:36:27+00:00",
    "thumb": "thumbs/OH2UnLZOm7U.jpg"
   },
@@ -112,33 +139,6 @@
    "views": 996,
    "published": "2026-12-15T11:36:00+00:00",
    "thumb": "thumbs/Wv2ns8ez14I.jpg"
-  },
-  {
-   "id": "lUJhsCggNN8",
-   "title": "Wespen erkennen Gesichter, trotz winzigem Gehirn 🐝",
-   "text": "Aktuell: Forschende haben bei nordamerikanischen Papierwespen Nervenzellen gefunden, die auf Wespengesichter reagieren (Studie in der Fachzeitschrift Cell).",
-   "niche": "Wissen",
-   "views": 431,
-   "published": "2026-12-15T10:35:55+00:00",
-   "thumb": "thumbs/lUJhsCggNN8.jpg"
-  },
-  {
-   "id": "0om3t6FcC0s",
-   "title": "Warum wachsen Fingernägel schneller? 💅",
-   "text": "Erklärt: Warum Fingernägel deutlich schneller wachsen als Fußnägel und was man darüber weiß.",
-   "niche": "Wissen",
-   "views": 759,
-   "published": "2026-12-14T19:36:04+00:00",
-   "thumb": "thumbs/0om3t6FcC0s.jpg"
-  },
-  {
-   "id": "8k4ToXh4_LA",
-   "title": "Warum werden Haare eigentlich grau? 👴",
-   "text": "Erklärt: Was in der Haarwurzel passiert, wenn Haare ihre Farbe verlieren.",
-   "niche": "Wissen",
-   "views": 540,
-   "published": "2026-12-14T18:35:44+00:00",
-   "thumb": "thumbs/8k4ToXh4_LA.jpg"
   }
  ]
 }
