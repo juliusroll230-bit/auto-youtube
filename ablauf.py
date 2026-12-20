@@ -338,11 +338,32 @@ def stimmen_lane(d, now):
     return {"id": "stimmen", "name": "Stimmen", "sub": sub, "nodes": nodes}
 
 
+def durchblick_lane(d, now):
+    """Durchblick (seit 20.12.2026, Julius' Wunsch): Haiku-Agent baut Blender-Videos auf seinem PC. Nur Anzeige, ohne Livestatus:
+    die App sieht den PC nicht, darum steht dort, was gedacht ist, und der Upload ist noch nicht gebaut."""
+    x = (d.get("xk") or {}).get("durchblick") or {}
+    conn, exp = bool(x.get("connected")), bool(x.get("expired"))
+    ch = x.get("channel") or {}
+    nodes = [
+        _node("agent", "Haiku-Agent", "brain", "ok", "Haiku", "Schreibt Skript und Szenen und steuert Blender. Läuft in einer Claude-Sitzung auf deinem PC. Nur Anzeige, die Zentrale sieht den PC nicht live.", "kanal/kanaele"),
+        _node("blender", "Blender", "film", "ok", "auf deinem PC", "Rendert 1080x1920, ein 35-Sekunden-Video braucht etwa 15 Minuten. Der PC muss dafür an sein.", "kanal/kanaele"),
+        _node("stimme", "Stimme Marius", "mic", "ok" if (d.get("eleven") or {}).get("has_key") else "off", "ElevenLabs",
+              "Etwa 400 Credits je Video." if (d.get("eleven") or {}).get("has_key") else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"),
+        _node("upload", "Upload", "up", "off", "noch nicht gebaut", "Videos holst du bis dahin von Hand vom PC und lädst sie hoch.", "kanal/kanaele"),
+        _node("kanal", ch.get("title") or "Durchblick", "yt", "err" if exp else "ok" if conn else "off",
+              "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
+              "Durchblick ist verbunden." if conn else "YouTube-Kanal anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"),
+    ]
+    return {"id": "durchblick", "name": "Durchblick", "sub": "Wissen, das man sehen kann", "nodes": nodes}
+
+
 def plan_lane(d, now):
     """Die vier geplanten Pixel-Kanäle (seit 19.12.2026, Julius' Plan „6 Kanäle“): noch nicht angelegt, mit Stimme und Thema. Nur Anzeige."""
     nodes = []
     xk = d.get("xk") or {}
     for pid, name, paar, stimme, themen in PLAN_CHANNELS:
+        if pid in LANE_KANAELE:
+            continue
         x = xk.get(pid) or {}
         if x.get("connected") and x.get("expired"):
             nodes.append(_node(pid, name, "yt", "warn", "neu verbinden", f"{paar}: Der Zugang ist abgelaufen. Im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
@@ -408,7 +429,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, plan_lane, mehr_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, plan_lane, mehr_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -447,6 +468,9 @@ PLAN_CHANNELS = [
     ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Marius", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
 ]
 
+# Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
+LANE_KANAELE = ("durchblick",)
+
 # Neuer Kanal: eine *_lane-Funktion oben und eine Zeile in CHANNELS.
 CHANNELS = [
     # (Bahn-id, Reiter, Kanaldaten im Dashboard, Ersatzname)
@@ -459,6 +483,9 @@ CHANNELS = [
                                      ((d.get("relax_channel") or {}).get("pxen") or {}).get("expired"),
                                      ((d.get("relax_channel") or {}).get("pxen") or {}).get("channel")), "Pixel Body"),
     ("en", "en", lambda d: ((d.get("en") or {}).get("connected"), (d.get("en") or {}).get("expired"), (d.get("en") or {}).get("channel")), "Englisch"),
+    ("durchblick", "kanal/kanaele", lambda d: (((d.get("xk") or {}).get("durchblick") or {}).get("connected"),
+                                               ((d.get("xk") or {}).get("durchblick") or {}).get("expired"),
+                                               ((d.get("xk") or {}).get("durchblick") or {}).get("channel")), "Durchblick"),
     ("mia", "mia", lambda d: (bool((d.get("mia") or {}).get("configured")), False, None), "Mia"),
     ("ki", "zentrale/ki", lambda d: (bool((d.get("ki") or {}).get("keys")), False, None), "KI-Team"),
     ("stimmen", "kanal/erweitert", lambda d: (bool((d.get("eleven") or {}).get("has_key")), False, None), "Stimmen"),
@@ -500,6 +527,8 @@ def channels(d, lanes):
                     "videos": _num(ch.get("videos"))})
     xk = d.get("xk") or {}
     for pid, name, paar, stimme, themen in PLAN_CHANNELS:
+        if pid in LANE_KANAELE:
+            continue
         x = xk.get(pid) or {}
         conn, ch = bool(x.get("connected")), x.get("channel") or {}
         out.append({"id": pid, "name": ch.get("title") or name, "short": name, "sub": themen, "tab": "kanal/kanaele",
