@@ -345,7 +345,7 @@ def durchblick_lane(d, now):
     conn, exp = bool(x.get("connected")), bool(x.get("expired"))
     ch = x.get("channel") or {}
     nodes = [
-        _node("agent", "Haiku-Agent", "brain", "ok", "Haiku", "Schreibt Skript und Szenen und steuert Blender. Läuft in einer Claude-Sitzung auf deinem PC. Nur Anzeige, die Zentrale sieht den PC nicht live.", "kanal/kanaele"),
+        _node("agent", "Haiku-Agent", "brain", "work", "Testlauf", "Macht Thema, Text und Szenen und steuert Blender. Läuft in einer Claude-Sitzung auf deinem PC, bisher nur als Test, noch ohne Zeitplan. Nur Anzeige, die Zentrale bekommt vom PC keine Daten.", "kanal/kanaele"),
         _node("blender", "Blender", "film", "ok", "auf deinem PC", "Rendert 1080x1920, ein 35-Sekunden-Video braucht etwa 15 Minuten. Der PC muss dafür an sein.", "kanal/kanaele"),
         _node("stimme", "Stimme Marius", "mic", "ok" if (d.get("eleven") or {}).get("has_key") else "off", "ElevenLabs",
               "Etwa 400 Credits je Video." if (d.get("eleven") or {}).get("has_key") else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"),
