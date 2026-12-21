@@ -1368,3 +1368,11 @@ Neue Stimme oder anderer Kanal: Zeile in `stimmen.VOICES` und Eintrag in `TEST`.
 Julius 20.12.: Nach dem Blender-Testvideo „Wie viel Wasser steckt in dir?“ (Glas-Figur, Wasser, Marius-Stimme) soll ein eigener Kanal mit 3 solchen Videos am Tag entstehen, schneller geschnitten (Bildwechsel alle 1,5 bis 2 s, 20 bis 25 s lang).
 Name **Durchblick**, Banner, Profilbild und Kanaltext liegen in `/mnt/project-files/auto-youtube/durchblick/`. Im Baukasten hat er eine eigene Bahn (`ablauf.durchblick_lane`, Eintrag in `CHANNELS`, nur Anzeige: Haiku-Agent, Blender, Stimme Marius, Upload, Kanal), KI- und Stimmen-Stecker via `ki.PLUGGABLE`;
 verbunden wird er wie die vier Pixel-Kanäle über `PLAN_CHANNELS`/`xk` (`LANE_KANAELE` blendet ihn in „Neue Kanäle“ aus). Videos baut eine Claude-Sitzung auf Julius' Windows-PC mit Blender 5.3 (nicht in diesem Repo), **Hochladen ist noch nicht gebaut**. Der Haiku-Agent-Block ist nur eine Anzeige ohne Livestatus (die App sieht den PC nicht). Test: `tests/ablauf_test.py`.
+
+## Durchblick: Videos vom PC, Freigabe, Upload (seit 21.12.2026, Julius' Wunsch)
+
+Julius 21.12.: Fertige Blender-Videos kommen vom PC in die Zentrale, er gibt sie frei, erst dann lädt die App sie zu den Sendezeiten (Standard 10 und 16 Uhr, `durchblick_slots`) auf den Kanal Durchblick hoch. Ohne Freigabe kein Upload.
+- `durchblick_inbox.py`: Annahme `POST /api/durchblick/inbox` (ohne Passwort, nur mit `Authorization: Bearer <Schlüssel>`, multipart `daten` = JSON und `video` = mp4, bis 100 MB; 201 neu, 409 schon da, 401 Schlüssel falsch). Neue Videos stehen als „wartet auf Freigabe“ in `data/durchblick/inbox/`.
+- Schlüssel `durchblick_key` nur in der Konfiguration (`ensure_key`), sichtbar nur für angemeldete Zentrale-Nutzer (Reiter Durchblick, Karte „Schlüssel für den PC“). Nie ins Repo, in Logs oder in den Chat schreiben.
+- Reiter Kanäle > Durchblick (`#durchblick`): Vorschau, Freigeben, Ablehnen, Verlauf (`/api/durchblick/liste`, `/durchblick/video/<name>.mp4`). `server.durchblick_worker` lädt jede Minute fällige Videos über die YouTube-Verbindung `xk.durchblick` hoch (`yt.upload`, kein Abspann, Link-Filter wie überall). Videos „für Kinder“ lädt die App nie selbst hoch.
+- Tests: `tests/durchblick_inbox_test.py`, `tests/durchblick_server_test.py`.
