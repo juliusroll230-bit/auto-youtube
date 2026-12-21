@@ -1,6 +1,6 @@
 {
- "videos": 154,
- "median": 837,
+ "videos": 156,
+ "median": 839,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -10,9 +10,9 @@
   },
   {
    "value": "Warum …?",
-   "videos": 55,
-   "median": 868,
-   "faktor": 1.04
+   "videos": 56,
+   "median": 882,
+   "faktor": 1.05
   },
   {
    "value": "Ich-Geschichte",
@@ -34,7 +34,7 @@
   },
   {
    "value": "Frage",
-   "videos": 16,
+   "videos": 17,
    "median": 496,
    "faktor": 0.59
   },
@@ -48,7 +48,7 @@
  "themenfeld": [
   {
    "value": "Körper & Sinne",
-   "videos": 60,
+   "videos": 61,
    "median": 890,
    "faktor": 1.06
   },
@@ -62,7 +62,7 @@
    "value": "Natur & Erde",
    "videos": 9,
    "median": 758,
-   "faktor": 0.91
+   "faktor": 0.9
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -72,9 +72,9 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 33,
-   "median": 628,
-   "faktor": 0.75
+   "videos": 34,
+   "median": 681,
+   "faktor": 0.81
   },
   {
    "value": "Technik & Alltag",
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 78,
-   "median": 854,
-   "faktor": 1.02
+   "videos": 80,
+   "median": 868,
+   "faktor": 1.03
   },
   {
    "value": "ohne",
@@ -112,8 +112,8 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 72,
-   "median": 879,
+   "videos": 74,
+   "median": 885,
    "faktor": 1.05
   },
   {
@@ -156,8 +156,8 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 126,
-   "median": 862,
+   "videos": 128,
+   "median": 867,
    "faktor": 1.03
   },
   {
@@ -190,6 +190,13 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Was knackt da in deinem Finger? 🤞",
+   "views": 1092,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0476-erklaert-block-fingerknacken.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Warum sind Flugzeugfenster rund? ✈️",
    "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
@@ -211,13 +218,6 @@
    "welt": "Blockwelt"
   },
   {
-   "title": "Warum knackt es in deinen Fingern? 🤞",
-   "views": 1036,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0312-erklaert-warum-finger-knacken.json",
-   "welt": "Strichmännchen"
-  },
-  {
    "title": "Der Hund, der mittags am Schultor wartet 🐕",
    "views": 1029,
    "typ": "Erzählte Geschichte",
@@ -232,6 +232,13 @@
    "views": 1099,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0426-natur-block-oktopus-drei-herzen.json"
+  },
+  {
+   "slug": "erklaert-block-fingerknacken",
+   "title": "Was knackt da in deinem Finger? 🤞",
+   "views": 1092,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0476-erklaert-block-fingerknacken.json"
   },
   {
    "slug": "technik-block-flugzeugfenster-rund",
@@ -288,15 +295,8 @@
    "views": 1010,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0375-erklaert-warum-frieren-nach-schwimmen.json"
-  },
-  {
-   "slug": "erklaert-warum-muskelkater",
-   "title": "Warum bekommst du Muskelkater? 💪",
-   "views": 1005,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0295-erklaert-warum-muskelkater.json"
   }
  ],
- "updated_at": "2026-12-21T10:43:54+00:00",
+ "updated_at": "2026-12-21T21:07:04+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
