@@ -1,18 +1,18 @@
 {
- "videos": 151,
- "median": 835,
+ "videos": 154,
+ "median": 837,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
    "videos": 20,
    "median": 899,
-   "faktor": 1.08
+   "faktor": 1.07
   },
   {
    "value": "Warum …?",
-   "videos": 54,
-   "median": 879,
-   "faktor": 1.05
+   "videos": 55,
+   "median": 868,
+   "faktor": 1.04
   },
   {
    "value": "Ich-Geschichte",
@@ -24,13 +24,13 @@
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 0.94
+   "faktor": 0.93
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 46,
-   "median": 552,
-   "faktor": 0.66
+   "videos": 48,
+   "median": 562,
+   "faktor": 0.67
   },
   {
    "value": "Frage",
@@ -48,8 +48,8 @@
  "themenfeld": [
   {
    "value": "Körper & Sinne",
-   "videos": 58,
-   "median": 882,
+   "videos": 60,
+   "median": 890,
    "faktor": 1.06
   },
   {
@@ -84,7 +84,7 @@
   },
   {
    "value": "Weltall",
-   "videos": 6,
+   "videos": 7,
    "median": 487,
    "faktor": 0.58
   },
@@ -98,8 +98,8 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 75,
-   "median": 853,
+   "videos": 78,
+   "median": 854,
    "faktor": 1.02
   },
   {
@@ -110,12 +110,6 @@
   }
  ],
  "hook_art": [
-  {
-   "value": "Zahl/Rekord",
-   "videos": 10,
-   "median": 899,
-   "faktor": 1.08
-  },
   {
    "value": "Frage an dich",
    "videos": 72,
@@ -129,16 +123,22 @@
    "faktor": 1.02
   },
   {
-   "value": "Mitten in der Handlung",
-   "videos": 9,
-   "median": 840,
+   "value": "Zahl/Rekord",
+   "videos": 11,
+   "median": 846,
    "faktor": 1.01
   },
   {
+   "value": "Mitten in der Handlung",
+   "videos": 9,
+   "median": 840,
+   "faktor": 1.0
+  },
+  {
    "value": "Regel/Countdown",
-   "videos": 35,
-   "median": 700,
-   "faktor": 0.84
+   "videos": 37,
+   "median": 718,
+   "faktor": 0.86
   },
   {
    "value": "Aussage",
@@ -156,8 +156,8 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 123,
-   "median": 856,
+   "videos": 126,
+   "median": 862,
    "faktor": 1.03
   },
   {
@@ -297,6 +297,6 @@
    "skript": "seed/0295-erklaert-warum-muskelkater.json"
   }
  ],
- "updated_at": "2026-12-21T00:27:13+00:00",
+ "updated_at": "2026-12-21T10:43:54+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
