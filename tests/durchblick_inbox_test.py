@@ -46,3 +46,32 @@ assert code == 201 and resp["status"] == "wartet auf Freigabe", (code, resp)
 assert di2.receive("Bearer TESTSCHLUESSEL", ct, body)[0] == 409
 assert di2.ready("2026-12-20-kuss") and di2.pending()[0]["name"] == "2026-12-20-kuss"
 print("annahme ok")
+
+# Upload zur Sendezeit
+store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL", "durchblick_slots": [10, 16]}
+sent = []
+def fake_upload(spec, path):
+    sent.append((spec["title"], os.path.exists(path)))
+    return "vid123"
+n0 = time.mktime((2026, 12, 21, 9, 0, 0, 0, 0, -1))
+di.approve("2026-12-20-kuss", now=n0)
+assert di.upload_due(fake_upload, now=n0) == []
+assert di.upload_due(fake_upload, now=n0 + 3700) == ["2026-12-20-kuss"]
+assert sent == [("Kuss", True)]
+assert di.state_of("2026-12-20-kuss")["video_id"] == "vid123"
+assert di.upload_due(fake_upload, now=n0 + 9999) == []   # nie doppelt
+print("upload ok")
+
+# Für Kinder: nie automatisch
+di.store_file("kind", "json", json.dumps({"titel": "K", "fuer_kinder": True}).encode()); di.store_file("kind", "mp4", b"x")
+di.approve("kind", now=n0)
+assert di.upload_due(fake_upload, now=n0 + 3700) == [] and di.state_of("kind")["status"] == "fehler"
+# Fehler in einem Video stoppt die anderen nicht
+di.store_file("boese", "json", json.dumps({"titel": "B"}).encode()); di.store_file("boese", "mp4", b"x")
+di.approve("boese", now=n0)
+def boom(spec, path): raise RuntimeError("quota")
+assert di.upload_due(boom, now=n0 + 3700) == [] and di.state_of("boese")["status"] == "fehler"
+print("fehler ok")
+ov = di.overview()
+assert ov["slots"] == [10, 16] and ov["key_da"]
+print("durchblick upload ok")

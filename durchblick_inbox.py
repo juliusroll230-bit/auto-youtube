@@ -153,3 +153,64 @@ def mark(name, status, **extra):
     data = store.read("durchblick_freigaben.json", {}) or {}
     data[name] = {**(data.get(name) or {}), "status": status, **extra}
     store.write("durchblick_freigaben.json", data)
+
+
+def ensure_key():
+    """Schlüssel für den PC: einmal erzeugen, in der Konfiguration speichern, nur für angemeldete Zentrale-Nutzer sichtbar."""
+    import secrets
+    cfg = store.config()
+    key = cfg.get("durchblick_key")
+    if not key:
+        key = secrets.token_urlsafe(32)
+        store.save_config(durchblick_key=key)
+    return key
+
+
+def video_path(name):
+    return os.path.join(inbox_dir(), name + ".mp4")
+
+
+def meta_of(name):
+    with open(os.path.join(inbox_dir(), name + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def spec_from_meta(meta):
+    """YouTube-Angaben aus der JSON vom PC. Kein Abspann, das macht die Beschreibung selbst."""
+    return {"title": meta.get("titel", ""), "description": meta.get("beschreibung", ""),
+            "tags": meta.get("tags") or [], "category": str(meta.get("kategorie") or "27"),
+            "language": meta.get("sprache") or "de", "footer": ""}
+
+
+def upload_due(upload_fn, now=None):
+    """Lädt freigegebene Videos hoch, deren Sendezeit da ist. upload_fn(spec, mp4_pfad) -> video_id.
+    Videos 'für Kinder' lädt die App nie selbst hoch (YouTube-Regeln, braucht dich)."""
+    done = []
+    for name in due(now):
+        try:
+            meta = meta_of(name)
+            if meta.get("fuer_kinder"):
+                mark(name, "fehler", fehler="Für Kinder: bitte von Hand hochladen")
+                continue
+            video_id = upload_fn(spec_from_meta(meta), video_path(name))
+            mark(name, "hochgeladen", video_id=video_id, hochgeladen=now or time.time())
+            done.append(name)
+        except Exception as e:  # noqa: BLE001  ein Fehler stoppt nicht die anderen Videos
+            mark(name, "fehler", fehler=str(e)[:200])
+    return done
+
+
+def overview():
+    """Für die Zentrale: wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler."""
+    states = store.read("durchblick_freigaben.json", {}) or {}
+    waiting = pending()
+    rest = []
+    for name, v in sorted(states.items(), key=lambda kv: -(kv[1].get("zeit") or 0)):
+        try:
+            title = meta_of(name).get("titel", name)
+        except (OSError, ValueError):
+            title = name
+        rest.append({"name": name, "titel": title, **v})
+    return {"wartet": waiting, "verlauf": rest[:20],
+            "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
+            "key_da": bool(store.config().get("durchblick_key"))}

@@ -1490,6 +1490,26 @@ def en_apply_branding():
         return False
 
 
+def durchblick_cfg():
+    cfg = store.config()
+    tok = ((cfg.get("xk") or {}).get("durchblick") or {}).get("token")
+    return {**cfg, "refresh_token": tok, "privacy": "public"} if tok else None
+
+
+def durchblick_worker():
+    """Jede Minute: freigegebene Durchblick-Videos zur Sendezeit hochladen. Ohne verbundenen Kanal und ohne Freigabe passiert nichts."""
+    import durchblick_inbox as di
+    while True:
+        try:
+            cfg = durchblick_cfg()
+            if cfg and di.due():
+                for name in di.upload_due(lambda spec, path: yt.upload(cfg, path, spec)):
+                    store.log("ok", f"Gepostet (Durchblick): {di.meta_of(name).get('titel', name)}", agent="publisher", kind="posted", source="youtube")
+        except Exception as e:  # noqa: BLE001
+            print("Durchblick-Upload:", repr(e), flush=True)
+        time.sleep(60)
+
+
 def en_worker():
     last_stats = 0.0
     last_brand = 0.0
@@ -2716,6 +2736,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(500, {"error": f"Bilder konnten nicht gebaut werden: {e}"})
             typ = {"jpg": "image/jpeg", "png": "image/png", "txt": "text/plain; charset=utf-8"}[name.rsplit(".", 1)[1]]
             return self.send(200, open(file, "rb").read(), typ, cache="max-age=3600")
+        if p == "/api/durchblick/liste":
+            import durchblick_inbox as di
+            return self.send(200, di.overview())
+        if p.startswith("/durchblick/video/") and p.endswith(".mp4"):
+            import durchblick_inbox as di
+            name = p[len("/durchblick/video/"):-4]
+            if not di.valid_name(name) or not os.path.exists(di.video_path(name)):
+                return self.send(404, {"error": "Nicht gefunden"})
+            return self.send_file(di.video_path(name), "video/mp4")
         if p == "/api/dashboard":
             remember_base(self.headers.get("Host"))
             if time.time() - _last_refresh[0] > 5 * 60:  # Website offen: Aufrufe frisch holen
@@ -3017,6 +3046,16 @@ class Handler(BaseHTTPRequestHandler):
             if body.get("offen"):
                 return self.send(st, {"ok": True, "text": "Das ging gerade nicht. Die Frage bleibt offen, bitte später noch einmal."})
             return self.send(st, {"ok": True, "text": body.get("did") or ("Nachricht an Claude geschickt." if body.get("sent") else "Erledigt.")})
+        if path == "/api/durchblick/inbox":   # Videos vom PC: ohne Passwort, nur mit Schlüssel (Bearer)
+            import durchblick_inbox as di
+            n = int(self.headers.get("Content-Length") or 0)
+            if n > di.MAX_BYTES + 65536:
+                return self.send(413, {"ok": False, "fehler": "Datei zu groß"})
+            code, body = di.receive(self.headers.get("Authorization"), self.headers.get("Content-Type"),
+                                    self.rfile.read(n) if n else b"")
+            if code == 201:
+                store.log("ok", f"Durchblick: neues Video wartet auf Freigabe ({body['datei']})", agent="publisher")
+            return self.send(code, body)
         if not self.authorized():
             return
         if path == "/api/campaign/upload":
@@ -3026,6 +3065,15 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/whop/logo":
             return self.whop_logo()
         p, data = self.path, self.body()
+        if p in ("/api/durchblick/key", "/api/durchblick/freigeben", "/api/durchblick/ablehnen"):
+            import durchblick_inbox as di
+            if p == "/api/durchblick/key":
+                return self.send(200, {"ok": True, "key": di.ensure_key()})
+            name = str(data.get("name", ""))
+            if not di.valid_name(name):
+                return self.send(400, {"error": "Unbekanntes Video."})
+            res = di.approve(name) if p.endswith("freigeben") else di.reject(name)
+            return self.send(200 if res.get("ok") else 400, res)
         if p == "/api/community/done":
             import community
             try:
@@ -3985,6 +4033,7 @@ def main():
     threading.Thread(target=push_worker, daemon=True).start()
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
+    threading.Thread(target=durchblick_worker, daemon=True).start()
     threading.Thread(target=mia_worker, daemon=True).start()
     threading.Thread(target=ki_worker, daemon=True).start()
     threading.Thread(target=ready_worker, daemon=True).start()

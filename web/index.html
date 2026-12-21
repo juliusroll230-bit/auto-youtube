@@ -1395,6 +1395,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#clipi" data-tab="clipi" data-ch="clipi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3.5"/><path d="m10.5 9 4 3-4 3z"/><path d="M9 5.5h6"/></svg><span>Clipi</span></a>
       <a href="#ruhe" data-tab="ruhe" data-ch="wissen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span id="qcNav">Bohne erklärt</span></a>
       <a href="#en" data-tab="en" data-ch="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
+      <a href="#durchblick" data-tab="durchblick" data-ch="durchblick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/></svg><span>Durchblick</span></a>
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
       <a href="#mia" data-tab="mia" data-ch="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
       <a href="#ruhe/look" data-tab="ruhe" data-sub="look" data-ch="pxen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM13 13h3v3h-3z"/></svg><span>Pixel Body</span></a>
@@ -2256,6 +2257,22 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <div class="card" id="enUpsCard">
         <div class="card-h"><div><h2>Hochgeladen</h2><div class="sub" id="enUpSub"></div></div></div>
         <div class="card-b" id="enUps"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-durchblick" hidden>
+      <div class="head">
+        <div>
+          <h1>Durchblick</h1>
+        </div>
+      </div>
+      <div class="card" id="dbCard">
+        <div class="card-h"><div><h2>Videos vom PC</h2><div class="sub" id="dbSub">Neue Videos warten hier auf deine Freigabe</div></div></div>
+        <div class="card-b" id="dbList"></div>
+      </div>
+      <div class="card" id="dbKeyCard">
+        <div class="card-h"><div><h2>Schlüssel für den PC</h2><div class="sub">Trag ihn auf dem PC als DURCHBLICK_SCHLUESSEL ein. Zeig ihn niemandem.</div></div></div>
+        <div class="card-b" id="dbKey"></div>
       </div>
     </section>
 
@@ -6995,6 +7012,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (pg === "ruhe") renderQuiet(d);
     if (pg === "en") renderEn(d);
     if (pg === "mia") renderMia(d);
+    if (pg === "durchblick") renderDurchblick();
     if (pg === "hauptkanal") { if (NAV.sub === "videos") renderVideos(d); else { renderPlan(d, sch); renderAbgabe(d); renderWochenschnitt(d); renderGanze(d); } }
     renderChannel(d);
     renderHours(d);
@@ -7942,6 +7960,36 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   }
 
   // Mia (seit 08.12.2026): KI-VTuberin auf Julius' eigenem PC, Status kommt aus mia.py (Mia-PC /status + DecAPI)
+  function renderDurchblick() {
+    if (!$("dbList")) return;
+    fetch("api/durchblick/liste", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
+      var box = clear($("dbList")), wait = D.wartet || [], hist = D.verlauf || [];
+      $("dbSub").textContent = wait.length ? stNum(wait.length, "Video wartet", "Videos warten") + " auf deine Freigabe" : "Nichts wartet auf dich. Sendezeiten: " + (D.slots || []).join(" und ") + " Uhr";
+      wait.forEach(function (v) {
+        var row = h("div", { cls: "row" });
+        row.appendChild(h("div", { text: v.titel }));
+        row.appendChild(h("video", { controls: "", preload: "metadata", src: "durchblick/video/" + encodeURIComponent(v.name) + ".mp4", style: "width:100%;max-width:240px" }));
+        var ok = h("button", { type: "button", cls: "btn primary", text: "Freigeben" });
+        ok.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
+        var no = h("button", { type: "button", cls: "btn ghost", text: "Ablehnen" });
+        no.addEventListener("click", function () { api("api/durchblick/ablehnen", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
+        row.appendChild(h("div", null, [ok, no]));
+        box.appendChild(row);
+      });
+      var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
+      hist.forEach(function (v) {
+        var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
+        box.appendChild(h("div", { cls: "row", text: (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
+      });
+      var k = clear($("dbKey"));
+      if (D.key_da) k.appendChild(h("div", { text: "Schlüssel ist angelegt. Zum Anzeigen klicken." }));
+      var show = h("button", { type: "button", cls: "btn", text: D.key_da ? "Schlüssel anzeigen" : "Schlüssel erzeugen" });
+      show.addEventListener("click", function () {
+        api("api/durchblick/key", {}).then(function (j) { k.appendChild(h("input", { type: "text", readonly: "", value: j.key, style: "width:100%" })); show.remove(); }, function (e) { toast(e.message); });
+      });
+      k.appendChild(show);
+    }, function () { $("dbSub").textContent = "Konnte die Liste nicht laden."; });
+  }
   function renderMia(d) {
     if (!$("miaHero")) return;
     var M = d.mia || {}, nfm = function (x) { return x == null ? "–" : nf.format(x); };
@@ -8379,7 +8427,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // weil viele Karten ihr hidden selbst setzen). Treffer: "#id", ".klasse" oder "@Überschrift" (erste h2 der Karte).
   var GROUPS = [
     { id: "start", name: "Start", pages: ["zentrale"] },
-    { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "social", "mia"] },
+    { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "durchblick", "social", "mia"] },
     { id: "geld", name: "Geld", pages: ["kampagnen", "geld"] },
     { id: "auswertung", name: "Auswertung", pages: ["uebersicht", "zuschauer"] },
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
@@ -8389,6 +8437,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
+    durchblick: { name: "Durchblick" },
     ruhe: { name: "Bohne erklärt", subs: [["plan", "Als Nächstes", ["@Als Nächstes"]], ["hoch", "Hochgeladen", ["@Hochgeladen"]], ["lernen", "Was am besten läuft", ["@Was am besten läuft"]], ["look", "Kanal-Look", ["@Kanal-Look"]]] },
     social: { name: "Insta & TikTok" },
     mia: { name: "Mia (Twitch)" },
@@ -8645,6 +8694,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "ruhe/hoch": "Hier siehst du alle Videos, die der dritte Kanal schon hochgeladen hat.",
     "ruhe/lernen": "Hier siehst du, welches Format die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden.",
     "ruhe/look": "Hier siehst du Name, Banner, Profilbild und Wasserzeichen des Kanals.",
+    "durchblick": "Hier gibst du die Videos von deinem PC frei. Erst nach deiner Freigabe lädt die App sie zu den Sendezeiten hoch.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
     "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
     "social": "Hier siehst du, was auf Instagram und TikTok läuft und wie weit dein Profil eingerichtet ist.",
@@ -8760,6 +8810,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         return [K.active ? "ok" : "warn", K.active ? "Läuft" : "Prüfen", stNum(K.active || 0, "Schlüssel ok", "Schlüssel ok")]; } },
     { q: "#kiAskCard", what: "Hier fragt dich das KI-Team, ob es etwas umsetzen soll. Ja macht den Schritt, wenn die App ihn sicher selbst kann, sonst bekommt Claude die Aufgabe." },
     { q: "#kiTeamCard", what: "Ein Team aus KI-Agenten liest täglich die Zahlen und schreibt Vorschläge zu Titeln, Themen und Problemen. Es ändert nichts von selbst." },
+    // Durchblick (seit 21.12.2026)
+    { q: "#dbCard", what: "Videos, die dein PC geschickt hat. Du siehst sie an und gibst sie frei oder lehnst sie ab. Nur Freigegebenes lädt die App zu den Sendezeiten hoch." },
+    { q: "#dbKeyCard", what: "Der Schlüssel, mit dem dein PC Videos an die Zentrale schicken darf. Nur du siehst ihn hier." },
     // Mia (Twitch)
     { q: "#miaChecks", what: "Prüft jede Minute, ob der Mia-PC antwortet, Mia verbunden ist, ihr Gehirn läuft und der Stream live ist.",
       st: function (d) { var M = d.mia || {}; if (!M.configured) return ["todo", "Einrichten", "Adresse fehlt"];
