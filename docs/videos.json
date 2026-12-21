@@ -6,11 +6,20 @@
  },
  "videos": [
   {
+   "id": "qN6dGmMEcsA",
+   "title": "Wie heiß ist ein Blitz wirklich? ⚡",
+   "text": "Fakten in der Blockwelt: Wie heiß ein Blitz wird, warum es donnert und wie du die Entfernung zum Gewitter schätzt.",
+   "niche": "Wissen",
+   "views": 4,
+   "published": "2026-12-21T10:36:42+00:00",
+   "thumb": "thumbs/qN6dGmMEcsA.jpg"
+  },
+  {
    "id": "7hNHGuqFN18",
    "title": "Warum wird Honig nie schlecht? 🍯",
    "text": "Erklärt in der Blockwelt: Warum Honig im Schrank nicht verdirbt, obwohl er aus Nektar besteht.",
    "niche": "Wissen",
-   "views": 950,
+   "views": 952,
    "published": "2026-12-20T16:35:58+00:00",
    "thumb": "thumbs/7hNHGuqFN18.jpg"
   },
@@ -19,7 +28,7 @@
    "title": "Was knackt da in deinem Finger? 🤞",
    "text": "Erklärt in der Blockwelt: Woher das Knacken im Gelenk kommt und was ein Arzt mit 60 Jahren Selbstversuch herausfand.",
    "niche": "Wissen",
-   "views": 1078,
+   "views": 1082,
    "published": "2026-12-20T15:35:34+00:00",
    "thumb": "thumbs/HaVCn6s5-K4.jpg"
   },
@@ -64,7 +73,7 @@
    "title": "Warum schrumpeln deine Finger im Wasser? 🛁",
    "text": "Erklärt in der Blockwelt: Warum deine Fingerspitzen im Bad Falten bekommen und wozu das gut sein könnte.",
    "niche": "Wissen",
-   "views": 821,
+   "views": 851,
    "published": "2026-12-19T15:35:52+00:00",
    "thumb": "thumbs/tPDeLqGBtqI.jpg"
   },
@@ -73,7 +82,7 @@
    "title": "Warum Opa jeden Abend eine Lampe ins Fenster stellt 💡",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa stellt jeden Abend eine Lampe ins Fenster, und gegenüber blinkt etwas zurück.",
    "niche": "Geschichte",
-   "views": 917,
+   "views": 930,
    "published": "2026-12-19T13:35:53+00:00",
    "thumb": "thumbs/Tmk7Q5ep5Vw.jpg"
   },
@@ -130,15 +139,6 @@
    "views": 1014,
    "published": "2026-12-15T12:35:55+00:00",
    "thumb": "thumbs/hGvqzM6a9Xg.jpg"
-  },
-  {
-   "id": "Wv2ns8ez14I",
-   "title": "Warum zuckt dein Augenlid manchmal? 👁️",
-   "text": "Erklärt: Warum einzelne Muskelfasern im Augenlid zucken, und wann es meistens harmlos ist.",
-   "niche": "Wissen",
-   "views": 996,
-   "published": "2026-12-15T11:36:00+00:00",
-   "thumb": "thumbs/Wv2ns8ez14I.jpg"
   }
  ]
 }
