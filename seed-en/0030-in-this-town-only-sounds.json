@@ -1,0 +1,286 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-only-sounds",
+ "niche": "Witz",
+ "colors": [
+  "#12403a",
+  "#9be8c4"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, nobody talks. Only sounds 🔔",
+ "description": "In this town, nobody uses words. Everyone just makes sounds. My neighbor hums so beautifully, and I can only squeak. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "sounds",
+  "neighbor",
+  "hum"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Which sound would be your name?",
+ "thumb_text": [
+  "Ding | means hello",
+  "One hum I can't answer"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, *nobody* talks. Everyone only makes sounds.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🔔",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Ding means hello. Bonk means sorry.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "The mayor's speech is just one very long honk.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "📯"
+   }
+  },
+  {
+   "text": "Me? I squeak. That's all I can do.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "🦆"
+   }
+  },
+  {
+   "text": "My neighbor June hums. It sounds like warm *milk*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "Every evening she hums through the wall. I squeak back.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🦆"
+   }
+  },
+  {
+   "text": "Until one evening the wall stays silent.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🎵",
+    "text": "..."
+   }
+  },
+  {
+   "text": "One day. Two days. *Three* days. No hum.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "denkt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "I run to her door and squeak as loud as I can.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Nothing. She thinks it's just the garden gate.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Honk! Bonk! Honk!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "The mayor means: she lost her sound, she won't come out.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "zeigt"
+    },
+    "objekt": "📯"
+   }
+  },
+  {
+   "text": "I practice all night. Squeak. Creak. Croak. A frog answers.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🐸",
+    "text": "Croak?"
+   }
+  },
+  {
+   "text": "My throat hurts. I almost cry.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "That's when I realized: a hum is only a very *slow* squeak.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I lean on the wall and squeak slower. Slower. Slower.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "haende",
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "Hmmmm. It's a bit crooked. But it's her song.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "And through the wall, very quietly, somebody hums back.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🎵",
+    "text": "Hmmmm"
+   }
+  },
+  {
+   "text": "June opens the door. Ding, she says. I say ding too.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "Now the whole street hums at seven. Even the mayor.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, nobody talks, and still",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🎵"
+   }
+  }
+ ],
+ "quelle": "idee-geraeusche"
+}

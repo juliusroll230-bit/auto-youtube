@@ -1,0 +1,277 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-one-door-too-many",
+ "niche": "Witz",
+ "colors": [
+  "#1b2a49",
+  "#7fc8f8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, every house has one door too many 🚪",
+ "description": "In this town, every house has one extra door, and nobody ever opens it. Then somebody knocks from the other side. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "door",
+  "neighbor",
+  "friend"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you open the door?",
+ "thumb_text": [
+  "Extra door | don't open it?",
+  "Someone knocked back"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, every house has one *door* too many.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🚪",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "It's small, it's green, and nobody knows where it leads.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🚪",
+    "text": "Door number 5"
+   }
+  },
+  {
+   "text": "Dad hangs coats on it. Mom says: ignore it.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "denken",
+     "aktion": "zeigt"
+    },
+    "objekt": "🧥"
+   }
+  },
+  {
+   "text": "Me? I live in the attic. Mine is right behind my bed.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "It's quiet up here. I play chess against my *teddy*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "♟️"
+   }
+  },
+  {
+   "text": "He wins a lot.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "🧸",
+    "text": "12 to 3"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🧸"
+   }
+  },
+  {
+   "text": "Until one night the green door knocks.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Knock. Knock. *Knock*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "🚪",
+    "text": "Who is it?"
+   }
+  },
+  {
+   "text": "I hide under my blanket and count to a hundred.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "versteckt",
+    "objekt": "🛏️"
+   }
+  },
+  {
+   "text": "At ninety-nine, a piece of paper slides under it.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "📄",
+    "text": "For you?"
+   }
+  },
+  {
+   "text": "It says only: pawn to E four.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "♟️"
+   }
+  },
+  {
+   "text": "Don't answer! Nobody has ever opened one!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "My heart beats like a drum. I write back: pawn to E five.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "objekt": "📄"
+   }
+  },
+  {
+   "text": "Eleven nights, eleven papers. I'm *losing*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "♟️",
+    "text": "11 nights"
+   }
+  },
+  {
+   "text": "That's when I realized: somebody there is awake too.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I push the bed away and turn the handle.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "cool",
+    "aktion": "rennt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Behind the door is another attic, just like mine.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "kinderzimmer",
+    "objekt": "🚪",
+    "text": "Another room"
+   }
+  },
+  {
+   "text": "And an old man in pajamas with half a chess set.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "staunen",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "staunen",
+     "aktion": "winkt"
+    },
+    "objekt": "♟️"
+   }
+  },
+  {
+   "text": "Our houses share one wall. He has lived there for nine years.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "haende"
+    },
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Now all the green doors are open, and Dad has no place for coats.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "In this town, every house has one door too many, until",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🚪"
+   }
+  }
+ ],
+ "quelle": "idee-tuer-zu-viel"
+}

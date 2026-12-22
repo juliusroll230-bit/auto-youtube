@@ -1,0 +1,286 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-push-the-bus",
+ "niche": "Witz",
+ "colors": [
+  "#45122a",
+  "#ff9db0"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, everyone has to push the bus 🚌",
+ "description": "In this town, every passenger has to push the bus. One rainy morning it's stuck, and Grandma has ten minutes. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "bus",
+  "grandma",
+  "teamwork"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you push, or would you walk?",
+ "thumb_text": [
+  "Bus | no push, no ride",
+  "Grandma never gets tired"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, everyone has to *push* the bus.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🚌",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "No push, no ride. The driver just waves and sings.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🚌"
+   }
+  },
+  {
+   "text": "Businessmen push. Teachers push. Even the mayor pushes.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "denken",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Me? I push with Grandma. She is eighty-two.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "🚌"
+   }
+  },
+  {
+   "text": "She pushes with one hand and knits with the *other*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧶",
+    "text": "One hand"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "tanzt"
+    }
+   }
+  },
+  {
+   "text": "Until one rainy morning the bus sinks into the mud.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🚌"
+   }
+  },
+  {
+   "text": "Grandma's train leaves in ten minutes.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    },
+    "objekt": "🚆"
+   }
+  },
+  {
+   "text": "We push. One. Two. Three. Nothing.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "angst",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "We push harder. The bus slides *backwards*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🚌"
+   }
+  },
+  {
+   "text": "Everybody shouts at everybody.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "wut",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "You're pushing wrong! No, you are!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "wut",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Six minutes. Five. Grandma just keeps knitting.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧶",
+    "text": "5 minutes"
+   }
+  },
+  {
+   "text": "Click, clack. Click, clack. Always the same beat.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🧶"
+   }
+  },
+  {
+   "text": "That's when I realized: we're strong. We're just never strong *together*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Everybody, push on Grandma's click!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Click. Clack. Click. The wheels start to turn.",
+   "szene": {
+    "typ": "modell",
+    "modell": "auto",
+    "bewegung": "faehrt",
+    "ort": "stadt"
+   }
+  },
+  {
+   "text": "The bus shoots out of the mud like a cork.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "staunen",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "We reach the train with one minute left.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "rennt"
+    },
+    "objekt": "🚆"
+   }
+  },
+  {
+   "text": "Grandma waves, and throws something out of the window.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🧶"
+   }
+  },
+  {
+   "text": "One long scarf. Now every passenger holds on to it and pushes in time.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, everyone has to push the bus, but nobody",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🚌",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "witz-block-stadt-bus"
+}

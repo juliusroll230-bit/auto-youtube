@@ -1,0 +1,291 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-honest-flowers",
+ "niche": "Witz",
+ "colors": [
+  "#12403a",
+  "#9be8c4"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, telling the truth grows a flower 🌷",
+ "description": "In this town, a flower grows whenever you tell the truth. In front of my dad's door, nothing ever grows. Why? A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "flowers",
+  "truth",
+  "dad"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would your garden look like?",
+ "thumb_text": [
+  "Truth | pops right up",
+  "Nothing grows at Dad's door"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, a *flower* grows when you tell the truth.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🌷",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "One truth, one flower, right on the sidewalk.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🌷",
+    "text": "1 truth"
+   }
+  },
+  {
+   "text": "In front of city hall it's just mud.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 3,
+    "gefuehl": "denken",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Me? I say everything I think. We have forty-one tulips.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "Sorry, Mrs. Bell, your soup tastes like socks. Pop. Tulip.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "staunen",
+     "aktion": "schockiert"
+    },
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "Only in front of Dad's door nothing *ever* grows.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🚪",
+    "text": "No flower"
+   }
+  },
+  {
+   "text": "Until one evening I find Mom's vase behind the sofa. In pieces.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🏺"
+   }
+  },
+  {
+   "text": "Dad broke it. And he told her it was me.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "wut",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "haende"
+    },
+    "objekt": "🏺"
+   }
+  },
+  {
+   "text": "I'm so angry that I stop talking.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "wut",
+    "aktion": "versteckt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Day one. Day two. Day three. Our tulips hang their heads.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "🥀",
+    "text": "Day 3"
+   }
+  },
+  {
+   "text": "Why don't you say anything anymore?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "wut",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I open my mouth and close it again.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "denkt",
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "That's when I realized: he is not mean. He is *scared*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "So I go first. Dad, I'm sad. And I miss you.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "staunen",
+     "aktion": "steht"
+    },
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "Pop. A tiny green tip at his door.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🌱",
+    "text": "What is that?"
+   }
+  },
+  {
+   "text": "Dad swallows. It was me. I was afraid you'd be disappointed.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    },
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Pop. Pop. *Pop*. We can hardly open the door.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "feld",
+    "gefuehl": "staunen",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "tanzt"
+   }
+  },
+  {
+   "text": "Mom gets a new vase, and finally something to put in it.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "Now even city hall has one daisy. A very small one.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, a flower grows when you tell the truth, and the biggest one",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🌷",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "witz-block-stadt-blumen"
+}

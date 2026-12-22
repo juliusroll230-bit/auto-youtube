@@ -1,0 +1,275 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-moon-keeper",
+ "niche": "Witz",
+ "colors": [
+  "#45122a",
+  "#ff9db0"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, someone has to switch on the moon 🌙",
+ "description": "In this town, the moon has a switch, and one old lady turns it on every night. Tonight it stays dark. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "moon",
+  "night",
+  "lighthouse"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you want that job?",
+ "thumb_text": [
+  "Moon | who switched it on?",
+  "She fell asleep"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, someone has to switch on the *moon*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🌙",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "The switch is on the hill, next to the goats.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🐐",
+    "text": "Next to the goats"
+   }
+  },
+  {
+   "text": "Old Marta does it every night at eight. She is *ninety*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "She has never been late. Not even on her wedding day.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "💒",
+    "text": "7:59 pm"
+   }
+  },
+  {
+   "text": "Me? I'm afraid of the dark. So I love Marta very much.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "At eight I press my nose to the window. Click. Light.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🌙",
+    "text": "Click. Light."
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "Until one night it's eight. And nothing clicks.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "⏰"
+   }
+  },
+  {
+   "text": "Five past eight. Ten past. The town is black as *ink*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "🌙",
+    "text": "Nothing"
+   }
+  },
+  {
+   "text": "The owls bump into each other.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🦉",
+    "text": "Ouch"
+   }
+  },
+  {
+   "text": "Somebody has to go up there!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Everybody looks at everybody. Then at me. I live closest.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "anzahl": 4,
+    "gefuehl": "angst",
+    "aktion": "steht"
+   }
+  },
+  {
+   "text": "Three hundred steps in the dark. My knees shake.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🪜"
+   }
+  },
+  {
+   "text": "One hundred. Something breathes on my neck.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🐐"
+   }
+  },
+  {
+   "text": "A goat. Only a goat. We go on *together*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🐐"
+   }
+  },
+  {
+   "text": "Marta sits next to the switch, fast asleep and smiling.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "steht"
+    },
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "That's when I realized: she was never the brave one. She was just the one who went.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I put my jacket around her and push the lever.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "schlaegt",
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "*Click*. The whole valley says: ahhh.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Marta opens one eye. You're late, she says, and grins.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "Now I do Mondays, and the goat does nothing, but she comes along.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🐐"
+   }
+  },
+  {
+   "text": "In this town, someone has to switch on the moon, and tonight",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🌙",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-mondschalter"
+}

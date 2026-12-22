@@ -1,0 +1,271 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-growing-hats",
+ "niche": "Witz",
+ "colors": [
+  "#4a2410",
+  "#ffc98a"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, your hat grows a little every day 🎩",
+ "description": "In this town, your hat grows a little bigger every single day. Grandpa hasn't cut his in thirty years. Then a storm comes. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "hats",
+  "grandpa",
+  "storm"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "How big would your hat be by now?",
+ "thumb_text": [
+  "Hat | one inch a day",
+  "Grandpa lives in his"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, your *hat* grows a little every day.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🎩",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "After one week it's an umbrella.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "After one month it's a tent.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "wald",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Grandpa hasn't cut his in thirty years. He *lives* in it.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "winkt"
+    },
+    "objekt": "🎩"
+   }
+  },
+  {
+   "text": "It has two windows and a tiny chimney.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🎩",
+    "text": "Grandpa's house"
+   }
+  },
+  {
+   "text": "Me? I trim mine every night. It looks like a bottle cap.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "🎩"
+   }
+  },
+  {
+   "text": "Everybody laughs at my bottle cap.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "tanzt"
+   }
+  },
+  {
+   "text": "Until one afternoon the sky turns black.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "⛈️"
+   }
+  },
+  {
+   "text": "The wind picks up every big hat in town.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "One hat. Ten hats. A *hundred* hats in the air.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🎩",
+    "text": "100 hats"
+   }
+  },
+  {
+   "text": "And Grandpa's house lifts off with Grandpa inside.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🎩"
+   }
+  },
+  {
+   "text": "Help! My soup is still on the stove!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "winkt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Twenty seconds until the cliff.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "⏰",
+    "text": "20 seconds"
+   }
+  },
+  {
+   "text": "I run and jump, but I can't reach the brim.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🎩"
+   }
+  },
+  {
+   "text": "That's when I realized: my hat is the only one that isn't flying.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "feld",
+    "objekt": "🎩",
+    "text": "Only mine stays"
+   }
+  },
+  {
+   "text": "Small, heavy and tight. I tie a rope to it and throw.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "cool",
+    "aktion": "schlaegt",
+    "objekt": "🪢"
+   }
+  },
+  {
+   "text": "Clonk. It hooks right on Grandpa's chimney.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "feld",
+    "objekt": "🎩",
+    "text": "Will it hold?"
+   }
+  },
+  {
+   "text": "The whole street pulls. Grandpa lands softly in the hay.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Not one *drop* of soup is spilled.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Now everyone wants a bottle cap like mine.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, your hat grows a little every day, except",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🎩",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "witz-block-stadt-hut"
+}
