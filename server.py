@@ -49,6 +49,7 @@ import comments
 import learn
 import money
 import social
+import tiktok_konten
 import vorbilder
 import store
 import whop
@@ -2600,6 +2601,7 @@ def post_social():
         return
     try:
         social.run_once()
+        tiktok_konten.run_once()
     finally:
         social_lock.release()
     try:  # Zahlen für den Reiter „Insta & TikTok“ (höchstens alle 6 Stunden, siehe social.STATS_EVERY)
@@ -2810,7 +2812,7 @@ class Handler(BaseHTTPRequestHandler):
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
-                                                   "social": social.summary(), "social_view": social.overview(), "vorbilder": vorbilder.summary(),
+                                                   "social": social.summary(), "social_view": social.overview(), "tiktok_konten": store._safe(tiktok_konten.overview, {}) or {}, "vorbilder": vorbilder.summary(),
                                                    "mia": store._safe(mia.summary, {})},
                                                   working=tasks_now(), repo=bool(SCRIPTS_REPO))
             dash["ki"] = store._safe(lambda: ki.summary(store), {})  # KI-Team (17.12.2026), vor dem Ablauf, damit die KI-Bahn stimmt
@@ -3450,6 +3452,18 @@ class Handler(BaseHTTPRequestHandler):
                 r = social.buffer_connect(str(data.get("key", "")))
                 store.log("ok", "Buffer verbunden: " + ", ".join({"instagram": "Instagram", "tiktok": "TikTok"}[k] for k in r["found"]) + ".")
                 return self.send(200, r)
+            except (ValueError, KeyError, social.ApiError, OSError) as e:
+                return self.send(400, {"error": str(e)})
+        if p == "/api/tiktok/konto":  # Karte „TikTok-Konten“: Quelle, Anzahl am Tag, an/aus
+            try:
+                return self.send(200, tiktok_konten.set_konto(str(data.get("id", "")), on=data.get("on"), quelle=data.get("quelle"),
+                                                              per_day=data.get("per_day")))
+            except (ValueError, TypeError) as e:
+                return self.send(400, {"error": str(e)})
+        if p == "/api/tiktok/konten/neu":  # neue Konten aus Buffer holen
+            try:
+                social.buffer_reload()
+                return self.send(200, tiktok_konten.overview())
             except (ValueError, KeyError, social.ApiError, OSError) as e:
                 return self.send(400, {"error": str(e)})
         if p == "/api/social/buffer/disconnect":
