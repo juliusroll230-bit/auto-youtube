@@ -137,4 +137,19 @@ w = untertitel.worte(["In this *town*, the *ducks are* the police.", "Me?"], [(0
 assert [x[0] for x in w if x[3]] == ["town,", "ducks", "are"] and not any("*" in x[0] for x in w), w
 assert abs(w[7][2] - 3) < 1e-6 and w[8][1] == 3.2 and all(a[2] <= b[1] + 1e-6 for a, b in zip(w, w[1:]))
 assert all(len(b) <= 3 and len({x[4] for x in b}) == 1 for b in untertitel.bloecke(w))
+
+# 7. Weitermachen nach einem Abbruch: fertige Bilder bleiben nur, wenn Skript und Einstellungen gleich sind
+import basis
+from argparse import Namespace
+sk = os.path.join(TMP, "sk.json")
+open(sk, "w").write("{}")
+a = Namespace(aus="x", bilder="", breite=1080, fps=30, skript=sk)
+ordner = basis.bildordner(a, TMP, "stadt-0009")
+open(ordner + "/0001.jpg", "w").write("x")
+assert basis.bildordner(a, TMP, "stadt-0009") == ordner and os.path.exists(ordner + "/0001.jpg")
+a.bilder = "5"
+assert basis.bildordner(a, TMP, "stadt-0009").endswith("-probe") and os.path.exists(ordner + "/0001.jpg")
+a.bilder = ""
+open(sk, "w").write('{"neu": 1}')
+assert basis.bildordner(a, TMP, "stadt-0009") == ordner and not os.path.exists(ordner + "/0001.jpg")
 print("pc ok")

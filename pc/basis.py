@@ -3,6 +3,8 @@
 Läuft in Blender 5.3 (Grafikkarte, EEVEE) und zum Testen mit „pip install bpy numpy“ (Cycles auf der CPU).
 """
 import argparse
+import glob
+import hashlib
 import json
 import math
 import os
@@ -118,11 +120,31 @@ def einstellen(s, a, anzahl):
             s.eevee.use_raytracing = True
 
 
+def fingerabdruck(a):
+    """Ändert sich, sobald Code, Skript oder Einstellungen anders sind."""
+    h = hashlib.sha1(repr(sorted((k, v) for k, v in vars(a).items() if k not in ("aus", "bilder"))).encode())
+    dateien = glob.glob(os.path.join(HIER, "**", "*.py"), recursive=True) + ([a.skript] if getattr(a, "skript", None) else [])
+    for p in sorted(dateien):
+        with open(p, "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()
+
+
 def bildordner(a, aus, name):
-    """Probebilder (--bilder) kommen in einen eigenen, jedes Mal leeren Ordner, damit sie nie im fertigen Video landen."""
+    """Probebilder (--bilder) kommen in einen eigenen, jedes Mal leeren Ordner, damit sie nie im fertigen Video landen.
+    Nach einem Abbruch geht es bei den fertigen Bildern weiter, aber nur, wenn Skript, Code und Einstellungen noch dieselben sind."""
     ordner = os.path.join(aus, name + ("-probe" if a.bilder else "-bilder"))
-    if a.bilder:
+    merk, jetzt = os.path.join(ordner, "stand.txt"), fingerabdruck(a)
+    try:
+        with open(merk, encoding="utf-8") as f:
+            gleich = f.read() == jetzt and not a.bilder
+    except OSError:
+        gleich = False
+    if not gleich:
         shutil.rmtree(ordner, ignore_errors=True)
+        os.makedirs(ordner)
+        with open(merk, "w", encoding="utf-8") as f:
+            f.write(jetzt)
     return ordner
 
 
