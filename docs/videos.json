@@ -6,11 +6,20 @@
  },
  "videos": [
   {
+   "id": "yVM2NOjZJVE",
+   "title": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel 🚲",
+   "text": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel. Und was, wenn ausgerechnet Klaras Klingel kaputtgeht? Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 52,
+   "published": "2026-12-22T10:36:16+00:00",
+   "thumb": "thumbs/yVM2NOjZJVE.jpg"
+  },
+  {
    "id": "nLs3acOAe40",
    "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa geht jeden Morgen einen Umweg, und ich finde heraus, warum.",
    "niche": "Geschichte",
-   "views": 1001,
+   "views": 1008,
    "published": "2026-12-21T16:35:57+00:00",
    "thumb": "thumbs/nLs3acOAe40.jpg"
   },
@@ -19,7 +28,7 @@
    "title": "Warum steht Oma jeden Morgen am Gartentor? 🍎",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma wartet jeden Morgen am Gartentor, und ich finde heraus, auf wen.",
    "niche": "Geschichte",
-   "views": 800,
+   "views": 802,
    "published": "2026-12-21T15:36:13+00:00",
    "thumb": "thumbs/xRjpHhaKJCQ.jpg"
   },
@@ -37,7 +46,7 @@
    "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
    "text": "Fakten in der Blockwelt: Warum der Eiffelturm im Sommer ein paar Zentimeter höher wird.",
    "niche": "Wissen",
-   "views": 895,
+   "views": 896,
    "published": "2026-12-21T13:35:43+00:00",
    "thumb": "thumbs/JsDkICp9aoM.jpg"
   },
@@ -46,7 +55,7 @@
    "title": "Wie heiß ist ein Blitz wirklich? ⚡",
    "text": "Fakten in der Blockwelt: Wie heiß ein Blitz wird, warum es donnert und wie du die Entfernung zum Gewitter schätzt.",
    "niche": "Wissen",
-   "views": 318,
+   "views": 327,
    "published": "2026-12-21T10:36:42+00:00",
    "thumb": "thumbs/qN6dGmMEcsA.jpg"
   },
@@ -64,7 +73,7 @@
    "title": "Was knackt da in deinem Finger? 🤞",
    "text": "Erklärt in der Blockwelt: Woher das Knacken im Gelenk kommt und was ein Arzt mit 60 Jahren Selbstversuch herausfand.",
    "niche": "Wissen",
-   "views": 1111,
+   "views": 1112,
    "published": "2026-12-20T15:35:34+00:00",
    "thumb": "thumbs/HaVCn6s5-K4.jpg"
   },
@@ -73,7 +82,7 @@
    "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
    "text": "In dieser Stadt gibt jeder jedem Baum die Hand. Und was, wenn ausgerechnet mein Kaktus Karl mitmachen soll? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 911,
+   "views": 916,
    "published": "2026-12-20T13:36:15+00:00",
    "thumb": "thumbs/15bqsxTiRT4.jpg"
   },
@@ -82,7 +91,7 @@
    "title": "In dieser Stadt versteckt sich in jedem Bild eine Katze 🐈",
    "text": "In dieser Stadt versteckt sich in jedem Bild eine Katze. Und was, wenn sie sich ausgerechnet auf dem Familienfoto weigert? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 965,
+   "views": 966,
    "published": "2026-12-20T11:35:59+00:00",
    "thumb": "thumbs/rTCYOKdnIAI.jpg"
   },
@@ -91,7 +100,7 @@
    "title": "Warum schickte er Elefanten über die Brücke? 🐘",
    "text": "Wahre Geschichte in der Blockwelt: Eine neue Brücke bekommt einen schlechten Ruf, und ein Zirkuschef beweist das Gegenteil. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
    "niche": "Geschichte",
-   "views": 849,
+   "views": 876,
    "published": "2026-12-20T09:36:20+00:00",
    "thumb": "thumbs/1m0bd1rgDVo.jpg"
   },
@@ -130,15 +139,6 @@
    "views": 634,
    "published": "2026-12-17T15:36:23+00:00",
    "thumb": "thumbs/tXSgrxpx7_c.jpg"
-  },
-  {
-   "id": "OH2UnLZOm7U",
-   "title": "In dieser Stadt spielt alles, was runterfällt, einen Ton 🎵",
-   "text": "In dieser Stadt spielt alles, was runterfällt, einen Ton. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 620,
-   "published": "2026-12-17T14:36:27+00:00",
-   "thumb": "thumbs/OH2UnLZOm7U.jpg"
   }
  ]
 }

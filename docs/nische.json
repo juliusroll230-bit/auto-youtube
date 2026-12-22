@@ -1,6 +1,6 @@
 {
- "videos": 158,
- "median": 839,
+ "videos": 160,
+ "median": 837,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -10,8 +10,8 @@
   },
   {
    "value": "Warum …?",
-   "videos": 56,
-   "median": 882,
+   "videos": 57,
+   "median": 879,
    "faktor": 1.05
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 15,
+   "videos": 16,
    "median": 854,
    "faktor": 1.02
   },
@@ -62,7 +62,7 @@
    "value": "Natur & Erde",
    "videos": 10,
    "median": 758,
-   "faktor": 0.9
+   "faktor": 0.91
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 82,
+   "videos": 84,
    "median": 868,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "ohne",
@@ -111,9 +111,15 @@
  ],
  "hook_art": [
   {
+   "value": "Zahl/Rekord",
+   "videos": 11,
+   "median": 876,
+   "faktor": 1.05
+  },
+  {
    "value": "Frage an dich",
-   "videos": 76,
-   "median": 885,
+   "videos": 77,
+   "median": 882,
    "faktor": 1.05
   },
   {
@@ -121,12 +127,6 @@
    "videos": 4,
    "median": 854,
    "faktor": 1.02
-  },
-  {
-   "value": "Zahl/Rekord",
-   "videos": 11,
-   "median": 849,
-   "faktor": 1.01
   },
   {
    "value": "Mitten in der Handlung",
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 130,
+   "videos": 132,
    "median": 867,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -177,7 +177,7 @@
   },
   {
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1111,
+   "views": 1112,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json",
    "welt": "Blockwelt"
@@ -229,7 +229,7 @@
   {
    "slug": "erklaert-block-fingerknacken",
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1111,
+   "views": 1112,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json"
   },
@@ -297,6 +297,6 @@
    "skript": "seed/0374-erklaert-warum-augenringe.json"
   }
  ],
- "updated_at": "2026-12-22T10:22:37+00:00",
+ "updated_at": "2026-12-22T11:55:48+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
