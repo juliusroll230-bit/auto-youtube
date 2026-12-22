@@ -28,16 +28,26 @@ from basis import kugel_netz as _kugel_netz, leuchten as _leuchten, material as 
 FARBEN = {
     "bonbon": ((0.16, 0.05, 0.30), (0.02, 0.01, 0.06), (1.00, 0.62, 0.12, 1.0), 0.93, 0.070, 0.80, 1.00, 0.0),
     "neon": ((0.02, 0.08, 0.22), (0.00, 0.01, 0.04), (0.75, 0.80, 0.90, 1.0), 0.50, 0.055, 0.90, 1.00, 0.0),
-    "lava": ((0.26, 0.05, 0.02), (0.04, 0.01, 0.01), (0.20, 0.20, 0.24, 1.0), 0.14, -0.020, 0.95, 1.00, 0.0),
+    "lava": ((0.26, 0.05, 0.02), (0.04, 0.01, 0.01), (0.80, 0.80, 0.86, 1.0), 0.14, -0.020, 0.95, 1.00, 0.0),
     "ozean": ((0.01, 0.20, 0.24), (0.00, 0.03, 0.06), (1.00, 0.35, 0.22, 0.2), 0.42, 0.035, 0.75, 1.00, 0.0),
     "gold": ((0.09, 0.08, 0.10), (0.01, 0.01, 0.01), (0.90, 0.16, 0.20, 0.6), 0.10, 0.006, 0.72, 1.00, 1.0),
     "wiese": ((0.10, 0.28, 0.10), (0.01, 0.06, 0.03), (1.00, 0.95, 0.90, 0.1), 0.20, 0.120, 0.78, 1.00, 0.0),
 }
 
+# Duell: je Seite Mitte (x, z) und Größe der Mühle, Zahl (x, z, Größe), Name (x, z, Größe, höchste Breite),
+# Balken (x, z, Breite, Höhe) oder None, dazu die Höhe vom Haken. Schrift steht näher an der Kamera, darum kleinere x-Werte
+PLAETZE = {
+    "neben": (((-0.56, 0.05), 0.50, (-0.47, 0.66, 0.30), (-0.47, -0.56, 0.12, 0.9), (-0.47, -0.74, 0.80, 0.085)),
+              ((0.56, 0.05), 0.50, (0.47, 0.66, 0.30), (0.47, -0.56, 0.12, 0.9), (0.47, -0.74, 0.80, 0.085)), 1.10),
+    "unter": (((0.0, 0.62), 0.74, (-0.78, 1.17, 0.24), (0.74, 1.20, 0.10, 0.6), None),
+              ((0.0, -0.92), 0.74, (-0.78, -0.37, 0.24), (0.74, -0.34, 0.10, 0.6), None), 1.52),
+}
+
 
 def argumente():
     return basis.argumente(seed=dict(type=int, default=1), sprache=dict(choices=["en", "de"], default="en"), farben=dict(choices=list(FARBEN)),
-                           melodie=dict(choices=list(ton.MELODIEN)))
+                           melodie=dict(choices=list(ton.MELODIEN)), art=dict(choices=list(simulation.PLAN)),
+                           duell=dict(choices=[d[0] for d in simulation.DUELLE]), anordnung=dict(choices=list(PLAETZE)))
 
 
 # --- Material ---------------------------------------------------------------------------------------------
@@ -51,7 +61,7 @@ def _kugel_material(metall):
     return m
 
 
-def _glas(name, rand, innen):
+def _glas(name, rand, innen, ab=0.62):
     """Glas ohne Lichtbrechung (schnell und klar): in der Mitte durchsichtig, am Rand hell."""
     import bpy
     m = bpy.data.materials.new(name)
@@ -69,7 +79,7 @@ def _glas(name, rand, innen):
     lage = n.nodes.new("ShaderNodeLayerWeight")
     lage.inputs["Blend"].default_value = 0.5
     kurve = n.nodes.new("ShaderNodeMapRange")
-    kurve.inputs["From Min"].default_value = 0.62
+    kurve.inputs["From Min"].default_value = ab
     kurve.inputs["From Max"].default_value = 1.0
     kurve.inputs["To Min"].default_value = innen
     kurve.inputs["To Max"].default_value = 0.85
@@ -100,34 +110,82 @@ def _scheibe(name, umriss, dicke):
     return me
 
 
-def _zahnrad(m, farbe):
-    import bpy
-    mat, _ = _material("Zahnrad", **{"Base Color": (*farbe[:3], 1), "Metallic": farbe[3], "Roughness": 0.27, "Coat Weight": 0.3})
-    dunkel, _ = _material("Nabe", **{"Base Color": (*[c * 0.35 for c in farbe[:3]], 1), "Metallic": farbe[3], "Roughness": 0.4})
-    w = np.linspace(0, 2 * math.pi, 720, endpoint=False)
-    g = m.profil(w) - 0.006
-    rad = _objekt("Zahnrad", _scheibe("Zahnrad", list(zip(g * np.cos(w), g * np.sin(w))), 0.24), mat)
-    b = rad.modifiers.new("Kante", "BEVEL")
-    b.width, b.segments, b.limit_method, b.angle_limit = 0.018, 3, "ANGLE", math.radians(50)
+def _kante(o, breit, stufen=3):
+    k = o.modifiers.new("Kante", "BEVEL")
+    k.width, k.segments, k.limit_method, k.angle_limit = breit, stufen, "ANGLE", math.radians(50)
+
+
+def _metall(name, farbe, mal=1.0, rau=0.27):
+    return _material(name, **{"Base Color": (*[c * mal for c in farbe[:3]], 1), "Metallic": farbe[3], "Roughness": rau, "Coat Weight": 0.3})[0]
+
+
+def _zahnrad(w, farbe):
+    """Zahnrad mit Ring, Löchern und Nabe, so groß wie in der Rechnung."""
+    mat, dunkel = _metall("Zahnrad", farbe), _metall("Nabe", farbe, 0.35, 0.4)
+    ab = np.hypot(w.umriss[:, 0], w.umriss[:, 1])[:, None]
+    rad = _objekt("Zahnrad", _scheibe("Zahnrad", w.umriss * (1 - 0.006 / ab), 0.24), mat)
+    _kante(rad, 0.018)
+    fuss = float(ab.min())
     kreis = np.linspace(0, 2 * math.pi, 48, endpoint=False)
 
     def deckel(name, x, z, r, dicke, material):
         o = _objekt(name, _scheibe(name, [(r * math.cos(a), r * math.sin(a)) for a in kreis], dicke), material)
-        o.location = (x, 0, z)
-        o.parent = rad
-        k = o.modifiers.new("Kante", "BEVEL")
-        k.width, k.segments, k.limit_method = 0.01, 2, "ANGLE"
-        return o
-    deckel("Ring", 0, 0, 0.300, 0.252, dunkel)
-    deckel("Scheibe", 0, 0, 0.275, 0.262, mat)
+        o.location, o.parent = (x, 0, z), rad
+        _kante(o, 0.03 * r, 2)
+    deckel("Ring", 0, 0, 0.84 * fuss, 0.252, dunkel)
+    deckel("Scheibe", 0, 0, 0.77 * fuss, 0.262, mat)
     for i in range(5):
         a = i * 2 * math.pi / 5
-        deckel(f"Loch{i}", 0.175 * math.cos(a), 0.175 * math.sin(a), 0.055, 0.270, dunkel)
-    deckel("Nabe", 0, 0, 0.075, 0.300, dunkel)
-    deckel("Achse", 0, 0, 0.045, 0.330, mat)
-    rad.location = (0, 0, m.gz)
-    bpy.context.view_layer.update()
+        deckel(f"Loch{i}", 0.49 * fuss * math.cos(a), 0.49 * fuss * math.sin(a), 0.155 * fuss, 0.270, dunkel)
+    deckel("Nabe", 0, 0, 0.21 * fuss, 0.300, dunkel)
+    deckel("Achse", 0, 0, 0.125 * fuss, 0.330, mat)
     return rad
+
+
+def _band(name, a, b, dicke, zu=False):
+    """Platte zwischen zwei gleich langen Punktreihen in der Ebene x/z (Zahnkranz, Klinge). zu = die Reihen sind geschlossene Ringe."""
+    import bmesh
+    import bpy
+    n, h = len(a), dicke / 2
+    v = [(x, y, z) for y in (-h, h) for q in (a, b) for x, z in q]         # vorn a, vorn b, hinten a, hinten b
+    f = []
+    for i in range(n if zu else n - 1):
+        j = (i + 1) % n
+        f += [(i, j, n + j, n + i), (2 * n + j, 2 * n + i, 3 * n + i, 3 * n + j), (j, i, 2 * n + i, 2 * n + j), (n + i, n + j, 3 * n + j, 3 * n + i)]
+    if not zu:
+        f += [(0, n, 3 * n, 2 * n), (n - 1, 3 * n - 1, 4 * n - 1, 2 * n - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
+def _kranzstueck(innen, zu=False, mitte=(0, 0)):
+    """Zahnkranz (oder ein Stück davon, um mitte herum) von der gezahnten Innenseite bis zum Außenkreis."""
+    aussen = innen / np.hypot(innen[:, 0], innen[:, 1])[:, None] * 1.055
+    return _band("Kranz", innen - mitte, aussen - mitte, 0.22, zu)
+
+
+def _sichel(w, farbe, vorn):
+    """Doppelklinge. Eine liegt vorn, eine hinten, so gehen sie aneinander vorbei wie bei einer Schere."""
+    farbe = (*farbe[:3], 0.25)                     # wenig Metall, sonst spiegeln die Klingen nur den dunklen Hintergrund
+    klinge, dunkel = _metall("Klinge", farbe, 1.0, 0.2), _metall("Nabe", farbe, 0.35, 0.4)
+    kreis = np.linspace(0, 2 * math.pi, 48, endpoint=False)
+    o = _objekt("Sichel", _scheibe("Sichel", [(0.125 * math.cos(a), 0.125 * math.sin(a)) for a in kreis], 0.10), klinge)
+    for hinten, vorne in w.arme:
+        k = _objekt("Arm", _band("Arm", hinten, vorne, 0.095), klinge)
+        k.parent = o
+        _kante(k, 0.010, 2)
+    if vorn:
+        for name, r, dicke, mat in (("Nabe", 0.105, 0.16, dunkel), ("Achse", 0.060, 0.20, klinge)):
+            k = _objekt(name, _scheibe(name, [(r * math.cos(a), r * math.sin(a)) for a in kreis], dicke), mat)
+            k.parent = o
+            _kante(k, 0.010, 2)
+    return o
 
 
 class Scherben:
@@ -165,15 +223,128 @@ class Scherben:
         self.me.update()
 
 
+def _balken(platz, hell, dunkel):
+    """Fortschrittsbalken fürs Duell: dunkler Grund, davor der helle Teil, der von links wächst. Gibt den hellen Teil zurück."""
+    import bpy
+    x, z, breit, hoch = platz
+    teile = []
+    for name, mat, y, rand in (("Balken Grund", dunkel, -1.04, 0.012), ("Balken", hell, -1.05, 0.0)):
+        me = bpy.data.meshes.new(name)
+        b, h = breit + 2 * rand, hoch / 2 + rand
+        me.from_pydata([(0, 0, -h), (b, 0, -h), (b, 0, h), (0, 0, h)], [], [(0, 1, 2, 3)])
+        o = _objekt(name, me, mat)
+        o.location = (x - breit / 2 - rand, y, z)
+        teile.append(o)
+    return teile[1]
+
+
+# --- Eine Mühle im Bild ------------------------------------------------------------------------------------
+class Anlage:
+    """Eine große Kugel mit allem darin. Beim Duell stehen zwei davon im Bild (ort = Mitte x/z, mass = Größe)."""
+
+    def __init__(self, a, lauf, farben, ort, mass, stoff):
+        import bpy
+        self.a, (self.m, self.bilder, self.e) = a, lauf
+        m = self.m
+        _, _, rad, h0, dh, satt, hell, _ = FARBEN[farben]
+        self.ton = (h0, dh, satt, hell)
+        self.ort, self.mass = ort, mass
+        self.halter = _objekt("Halter", None)
+        self.halter.location, self.halter.scale = (ort[0], 0, ort[1]), (mass,) * 3
+        zweit = (*colorsys.hsv_to_rgb((h0 + 0.5) % 1.0, 0.65, 0.95), rad[3])
+        if m.art == "sicheln":
+            self.teile = [_sichel(w, f, k == 0) for k, (w, f) in enumerate(zip(m.teile, (rad, zweit)))]
+        else:
+            self.teile = [_zahnrad(w, f) for w, f in zip(m.teile, (rad, zweit))]
+        self.dazu_y = [-0.055, 0.055] if m.art == "sicheln" else [0.0, 0.0]
+        self.kranz, self.stuecke = None, []
+        huelle = 1.022
+        if m.aussen:
+            huelle = 1.085
+            innen = simulation.kranz_umriss(m.aussen, m.rand_spitze, m.aussen * 48)
+            mat = _metall("Kranz", (0.34, 0.38, 0.48, 0.9), 1.0, 0.34)
+            self.kranz = _objekt("Kranz", _kranzstueck(innen, True), mat)
+            _kante(self.kranz, 0.012, 2)
+            je = np.vstack([innen, innen])
+            for k in range(m.aussen):              # beim Knall fliegt jeder Zahn mit seinem Stück Rand davon
+                teil = je[k * 48 + 24: k * 48 + 73]
+                w = (k + 1) * 2 * math.pi / m.aussen
+                mitte = np.array([math.cos(w), math.sin(w)])
+                o = _objekt(f"Stueck{k}", _kranzstueck(teil, mitte=mitte), mat)
+                self.stuecke.append((o, mitte))
+        self.glas = _objekt("Glas", _kugel_netz("Glas", 96, 64), stoff["klar" if m.aussen else "glas"])
+        self.glas.scale = (huelle,) * 3
+        self.scherben = Scherben(np.random.default_rng(a.seed + 99), stoff["scherbe"])
+        self.kugeln = [_objekt(f"K{i}", stoff["kugel"]) for i in range(self.e["n"])]
+        rng = np.random.default_rng(a.seed + 7)
+        self.tiefe = rng.uniform(-0.05, 0.05, self.e["n"])
+        self.flug = rng.uniform(-1, 1, (len(self.stuecke) + 2, 5))
+        blitz = bpy.data.lights.new("Blitz", "POINT")
+        blitz.color, blitz.shadow_soft_size = (1.0, 0.85, 0.6), 0.5
+        self.blitz = _objekt("Blitz", blitz)
+        for o in [*self.teile, self.kranz, *[x[0] for x in self.stuecke], self.glas, self.scherben.o, *self.kugeln, self.blitz]:
+            if o:
+                o.parent = self.halter
+        self.zahl = self.balken = None
+
+    def bild(self, k, stehen=False):
+        """Stellt die Mühle auf Bild k (ab 0). stehen: nach dem letzten Bild vor dem eigenen Knall nicht weiterlaufen (Verlierer im Duell)."""
+        if stehen:
+            k = min(k, int(self.e["voll"] * self.a.fps) - 1)
+        b = self.bilder[min(k, len(self.bilder) - 1)]
+        h0, dh, satt, hell = self.ton
+        n, knall = b["n"], b["phase"] == 2
+        for i, o in enumerate(self.kugeln):
+            weg = i >= n
+            if o.hide_render != weg:
+                o.hide_render = weg
+            if weg:
+                continue
+            r, st = float(b["r"][i]), float(b["stauch"][i])
+            tiefe = self.tiefe[i] if not knall else 0.0
+            o.location = (float(b["p"][i, 0]), float(b["p"][i, 1]) + tiefe, float(b["p"][i, 2]))
+            o.rotation_euler = (0, -float(b["achse"][i]), 0)
+            quer = r / math.sqrt(st)
+            o.scale = (r * st, quer, quer)
+            o.color = (*[c ** 2.2 for c in colorsys.hsv_to_rgb((h0 + dh * float(b["farbe"][i])) % 1.0, satt, hell)], 1)
+        self.glas.hide_render = knall
+        self.scherben.o.hide_render = not knall
+        if self.kranz:
+            self.kranz.hide_render = knall
+        for o, _ in self.stuecke:
+            o.hide_render = not knall
+        weg = 0.0
+        if knall:
+            for j in range(int(round(b["seit"] * self.a.fps))):
+                weg += (0.30 + 0.70 * min(1.0, j / self.a.fps / 0.75) ** 2) / self.a.fps
+            self.scherben.setzen(weg)
+            for (o, mitte), z in zip(self.stuecke, self.flug):
+                tempo = 2.4 + 1.1 * z[0]
+                o.location = (mitte[0] * (1 + tempo * weg), -1.6 * abs(z[1]) * weg, mitte[1] * (1 + tempo * weg) + 1.1 * simulation.G * weg * weg)
+                o.rotation_euler = (5 * z[2] * weg, 7 * z[3] * weg, 5 * z[4] * weg)
+        for o, (x, z, w), y, f in zip(self.teile, b["teile"], self.dazu_y, self.flug[::-1]):
+            o.rotation_euler = (2.2 * f[2] * weg, -w - 4 * f[3] * weg, 0)
+            o.location = (x * (1 + 1.4 * weg) + 0.8 * f[0] * weg, y - 0.6 * weg, z + 0.8 * weg - 3.4 * weg * weg)
+        self.blitz.data.energy = (900 * math.exp(-7 * b["seit"]) if knall else 260 * b["zittern"]) * self.mass ** 2
+        if self.balken:
+            self.balken.scale = (n / self.m.voll, 1, 1)
+        if self.zahl:                              # Zähler: springt kurz auf, wenn eine Kugel dazukommt
+            neu = str(n)
+            if self.zahl.data.body != neu:
+                self.zahl.data.body = neu
+            letzte = max((t for t, _, _ in self.e["teilungen"] if t <= b["t"]), default=-9)
+            self.zahl.scale = (1 + 0.16 * math.exp(-11 * (b["t"] - letzte)),) * 3
+        return b
+
+
 # --- Szene ------------------------------------------------------------------------------------------------
 class Szene:
-    def __init__(self, a, m, bilder, ereignisse, farben, haken):
+    def __init__(self, a, laeufe, farben, text, sieger=None):
         import bpy
-        self.a, self.m, self.bilder, self.e = a, m, bilder, ereignisse
+        self.a, self.sieger = a, sieger or 0
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self.s = s = bpy.context.scene
-        mitte, rand, rad, h0, dh, satt, hell, metall = FARBEN[farben]
-        self.ton = (h0, dh, satt, hell)
+        mitte, rand = FARBEN[farben][:2]
         welt = bpy.data.worlds.new("Welt")
         s.world = welt
         welt.use_nodes = True
@@ -186,23 +357,36 @@ class Szene:
         self.cam = _objekt("Kamera", cam)
         self.cam.rotation_euler = (math.pi / 2, 0, 0)
         s.camera = self.cam
-        weiss = _leuchten("Schrift", (1, 1, 1), 1.0)
-        gelb = _leuchten("Zahl", (1.0, 0.86, 0.22), 1.0)
-        self.zahl = _text("Zahl", "1", 0.44, (0, -1.05, 1.13), gelb)
-        self.haken = _text("Haken", haken, 0.128, (0, -1.05, 1.41), weiss, breit=1.7)
-        self.rad = _zahnrad(m, rad)
-        self.glas = _objekt("Glas", _kugel_netz("Glas", 96, 64), _glas("Glas", (0.80, 0.90, 1.0), 0.03))
-        self.glas.scale = (1.022,) * 3
-        self.scherben = Scherben(np.random.default_rng(a.seed + 99), _glas("Scherbe", (0.85, 0.94, 1.0), 0.45))
+        weiss, gelb = _leuchten("Schrift", (1, 1, 1), 1.0), _leuchten("Zahl", (1.0, 0.86, 0.22), 1.0)
+        dunkel = _leuchten("Dunkel", [0.25 * c for c in rand], 1.0)
         netz = _kugel_netz("Kugel")
-        netz.materials.append(_kugel_material(metall))
-        self.kugeln = [_objekt(f"K{i}", netz) for i in range(ereignisse["n"])]
-        rng = np.random.default_rng(a.seed + 7)
-        self.tiefe = rng.uniform(-0.05, 0.05, ereignisse["n"])
-        blitz = bpy.data.lights.new("Blitz", "POINT")
-        blitz.color, blitz.shadow_soft_size = (1.0, 0.85, 0.6), 0.5
-        self.blitz = _objekt("Blitz", blitz)
-        self.zuletzt = None
+        netz.materials.append(_kugel_material(FARBEN[farben][7]))
+        stoff = {"kugel": netz, "glas": _glas("Glas", (0.80, 0.90, 1.0), 0.03), "klar": _glas("Glas klar", (0.80, 0.90, 1.0), 0.02, 0.84), "scherbe": _glas("Scherbe", (0.85, 0.94, 1.0), 0.45)}
+        self.duell = len(laeufe) == 2
+        if self.duell:
+            self.anlagen, self.sieg = [], None
+            # Julius: nebeneinander. Jedes zweite Duell übereinander (größer im Hochformat), so sieht man, was besser läuft
+            platz = PLAETZE[a.anordnung or ("neben", "unter")[(a.seed - 1) // len(simulation.PLAN) % 2]]
+            for k, l in enumerate(laeufe):
+                andere = list(FARBEN)[(list(FARBEN).index(farben) + 3 * k) % len(FARBEN)]
+                ort, mass, zahl, name = platz[k][:4]
+                an = Anlage(a, l, farben if not k else andere, ort, mass, stoff)
+                an.zahl = _text("Zahl", "1", zahl[2], (zahl[0], -1.05, zahl[1]), gelb)
+                _text("Name", text["namen"][k], name[2], (name[0], -1.05, name[1]), weiss, breit=name[3])
+                self.anlagen.append(an)
+                an.balken = _balken(platz[k][4], gelb, dunkel) if platz[k][4] else None
+                if k == self.sieger:
+                    gross = 0.19 if mass < 0.6 else 0.30
+                    self.sieg = _text("Sieg", text["sieg"], gross, (0.80 * ort[0], -1.25, 0.80 * ort[1]), gelb)
+                    hinten = _text("Sieg dunkel", text["sieg"], gross, (0, 0, -0.02), dunkel)      # dunkler Rand, damit man es im Knall lesen kann
+                    hinten.data.offset, hinten.parent, hinten.rotation_euler = 0.022, self.sieg, (0, 0, 0)
+            self.haken = _text("Haken", text["haken"], 0.150, (0, -1.05, platz[2]), weiss, breit=1.8)
+        else:
+            an = Anlage(a, laeufe[0], farben, (0, 0), 1.0 if not laeufe[0][0].aussen else 0.965, stoff)
+            an.zahl = _text("Zahl", "1", 0.44, (0, -1.05, 1.13), gelb)
+            self.haken = _text("Haken", text["haken"], 0.128, (0, -1.05, 1.41), weiss, breit=1.7)
+            self.anlagen, self.sieg = [an], None
+        self.e = self.anlagen[self.sieger].e
 
     def _hintergrund(self, mitte, rand):
         import bpy
@@ -233,76 +417,58 @@ class Szene:
 
     def bild(self, k):
         """Stellt alles auf Bild k (ab 0)."""
-        b = self.bilder[k]
-        h0, dh, satt, hell = self.ton
-        n = b["n"]
-        for i, o in enumerate(self.kugeln):
-            weg = i >= n
-            if o.hide_render != weg:
-                o.hide_render = weg
-            if weg:
-                continue
-            r, st = float(b["r"][i]), float(b["stauch"][i])
-            tiefe = self.tiefe[i] if b["phase"] < 2 else 0.0
-            o.location = (float(b["p"][i, 0]), float(b["p"][i, 1]) + tiefe, float(b["p"][i, 2]))
-            o.rotation_euler = (0, -float(b["achse"][i]), 0)
-            quer = r / math.sqrt(st)
-            o.scale = (r * st, quer, quer)
-            o.color = (*[c ** 2.2 for c in colorsys.hsv_to_rgb((h0 + dh * float(b["farbe"][i])) % 1.0, satt, hell)], 1)
-        self.rad.rotation_euler = (0, -b["winkel"], 0)
+        b = self.anlagen[self.sieger].bild(k)
+        if self.duell:
+            self.anlagen[1 - self.sieger].bild(k, stehen=True)
         knall = b["phase"] == 2
-        self.glas.hide_render = knall
-        self.scherben.o.hide_render = not knall
-        weg = 0.0
-        if knall:
-            for j in range(int(round(b["seit"] * self.a.fps))):
-                weg += (0.30 + 0.70 * min(1.0, j / self.a.fps / 0.75) ** 2) / self.a.fps
-            self.scherben.setzen(weg)
-            self.rad.location = (0, -0.6 * weg, self.m.gz + 0.8 * weg - 3.4 * weg * weg)
-        self.blitz.data.energy = 900 * math.exp(-7 * b["seit"]) if knall else 260 * b["zittern"]
-        # Zähler: springt kurz auf, wenn eine Kugel dazukommt
-        neu = str(n)
-        if self.zahl.data.body != neu:
-            self.zahl.data.body = neu
-        letzte = max((t for t, _, _ in self.e["teilungen"] if t <= b["t"]), default=-9)
-        self.zahl.scale = (1 + 0.16 * math.exp(-11 * (b["t"] - letzte)),) * 3
-        self.haken.hide_render = b["phase"] > 0
+        if self.sieg:
+            for o in (self.sieg, *self.sieg.children):
+                o.hide_render = not knall or b["seit"] < 0.25
+            auf = min(1.0, max(0.0, b["seit"] - 0.25) / 0.22)
+            self.sieg.scale = (0.4 + 0.6 * (1 + 2.2 * (auf - 1) ** 3 + 1.2 * (auf - 1) ** 2),) * 3
+        self.haken.hide_render = b["phase"] > 0 and not self.duell
         # Kamera: fährt langsam heran, zittert vor dem Knall, Stoß beim Knall
         rng = np.random.default_rng(k)
-        wackel = 0.020 * b["zittern"] + (0.075 * math.exp(-5 * b["seit"]) if knall else 0)
+        wackel = (0.020 * b["zittern"] + (0.075 * math.exp(-5 * b["seit"]) if knall else 0)) * (0.6 if self.duell else 1)
         dx, dz = rng.uniform(-1, 1, 2) * wackel
         fahrt = min(1.0, b["t"] / max(1.0, self.e["voll"]))
-        self.cam.location = (dx, -(6.45 - 0.35 * fahrt) - (0.8 * (1 - math.exp(-2.5 * b["seit"])) if knall else 0), 0.10 + dz)
+        weg = 0.0 if self.duell else 0.8 * (1 - math.exp(-2.5 * b["seit"])) if knall else 0.0
+        self.cam.location = (dx, -(6.45 - (0.15 if self.duell else 0.35) * fahrt) - weg, 0.10 + dz)
 
 
-def gute_muehle(seed, fps):
-    """Rechnet die Mühle. Kommt die erste Teilung zu spät oder wird das Video zu lang, wird der nächste Unter-Startwert genommen."""
-    for versuch in range(12):
-        m, bilder, e = simulation.lauf(seed * 100 + versuch, fps)
-        erste = e["teilungen"][0][0] if e["teilungen"] else 99
-        if e["n"] >= m.voll and erste < 1.3 and e["ende"] < 36:
-            break
-    return m, bilder, e
+def gemeinsam(laeufe, sieger):
+    """Ereignisse für den Ton: beim Duell beide Seiten zusammen, links und rechts verteilt."""
+    if len(laeufe) == 1:
+        return laeufe[0][2]
+    e = dict(laeufe[sieger][2])
+    bis = e["knall"]
+    e["teilungen"] = sorted((t, (-0.6, 0.6)[k], n) for k, l in enumerate(laeufe) for t, _, n in l[2]["teilungen"] if t < bis)
+    e["zahn"] = sorted(t for l in laeufe for t in l[2]["zahn"] if t < bis)
+    e["schnitt"] = all(l[2]["schnitt"] for l in laeufe)
+    return e
 
 
 def main():
     a = argumente()
     rng = np.random.default_rng(a.seed + 31)
-    farben = a.farben or list(FARBEN)[a.seed % len(FARBEN)]
+    farben = a.farben or list(FARBEN)[(a.seed - 1 + (a.seed - 1) // len(simulation.PLAN)) % len(FARBEN)]
     t0 = time.time()
-    m, bilder, e = gute_muehle(a.seed, a.fps)
+    art, laeufe, duell, sieger = simulation.video(a.seed, a.fps, a.art, a.duell)
+    e = gemeinsam(laeufe, sieger)
+    bilder = len(laeufe[sieger or 0][1])
     st, melodie = ton.mischen(e, a.seed, a.melodie)
-    text = texte.bauen(a.seed, a.sprache, e["n"], melodie, rng)
+    text = texte.bauen(a.seed, a.sprache, e["n"], melodie, art, duell)
     name = f"kugeln-{a.seed:04d}"
     aus = os.path.abspath(a.aus)
     ordner = basis.bildordner(a, aus, name)
-    print(f"{name}: {len(bilder)} Bilder, {e['ende']:.1f} s, {e['n']} Kugeln, Farben {farben}, Melodie {melodie}, Rechnen {time.time() - t0:.0f} s", flush=True)
-    sz = Szene(a, m, bilder, e, farben, text["haken"])
-    basis.einstellen(sz.s, a, len(bilder))
-    basis.bilder(sz.s, a, ordner, len(bilder), sz.bild)
+    print(f"{name}: {art} {duell or ''}, {bilder} Bilder, {e['ende']:.1f} s, {e['n']} Kugeln, Farben {farben}, Melodie {melodie}, Rechnen {time.time() - t0:.0f} s", flush=True)
+    sz = Szene(a, laeufe, farben, text, sieger)
+    basis.einstellen(sz.s, a, bilder)
+    basis.bilder(sz.s, a, ordner, bilder, sz.bild)
     if a.bilder:
         return
-    basis.fertig(a, {**text, "datei": name, "sprache": a.sprache}, ordner, st, len(bilder), aus, e["ende"], "kugeln")
+    text = {k: v for k, v in text.items() if k not in ("namen", "sieg")}
+    basis.fertig(a, {**text, "datei": name, "sprache": a.sprache}, ordner, st, bilder, aus, e["ende"], "kugeln")
 
 
 if __name__ == "__main__":

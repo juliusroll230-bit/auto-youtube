@@ -3,6 +3,7 @@ import json, os, sys, tempfile, time
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import store, durchblick_inbox as di
+echt_config, echt_zugang = store.config, di.zugang
 di.zugang = lambda kanal, cfg=None: {"refresh_token": "TEST"}   # Kanal gilt als verbunden, kein YouTube
 
 store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL", "durchblick_slots": [10, 16]}
@@ -91,10 +92,10 @@ def sende(name, kanal, **extra):
 
 di.pruefen = lambda path: ""
 assert sende("x-1", "gibtsnicht")[0] == 400
-antw = [sende(f"kugeln-{i}", "kugeln")[1] for i in range(4)]
+antw = [sende(f"kugeln-{i}", "kugeln")[1] for i in range(6)]
 assert all(a["status"] == "geplant" for a in antw)
 zeiten = [a["zeit"] for a in antw]
-assert zeiten == sorted(set(zeiten)) and {time.localtime(z).tm_hour for z in zeiten} == {12, 17, 20}, "jedes Video ein eigener Platz"
+assert zeiten == sorted(set(zeiten)) and {time.localtime(z).tm_hour for z in zeiten} == {10, 13, 16, 19, 21}, "jedes Video ein eigener Platz"
 assert sende("stadt-1", "stadt")[1]["status"] == "geplant"
 di.pruefen = lambda path: "Kein Ton im Video."
 a = sende("kugeln-stumm", "kugeln")[1]
@@ -113,12 +114,24 @@ store.config = lambda: {**basis, "pc_kanaele": {"kugeln": {"pause": True}}}
 assert "kugeln-0" not in di.upload_due(hoch, now=z + 60)
 store.config = lambda: basis
 assert "kugeln-0" in di.upload_due(hoch, now=z + 60) and wohin.count("kugeln") == 1
-spaet = zeiten[3] + 5 * 3600
+spaet = zeiten[5] + 5 * 3600
 assert not [n for n in di.upload_due(hoch, now=spaet) if n.startswith("kugeln")] and di.state_of("kugeln-1")["zeit"] > spaet
-assert len({di.state_of(f"kugeln-{i}")["zeit"] for i in (1, 2, 3)}) == 3
+assert len({di.state_of(f"kugeln-{i}")["zeit"] for i in (1, 2, 3, 4, 5)}) == 5
 k = {x["id"]: x for x in di.overview()["kanaele"]}
-assert k["kugeln"]["geplant"] == 3 and k["kugeln"]["wartet"] == 2 and k["kugeln"]["hochgeladen"] == 1 and k["durchblick"]["freigabe"], k
+assert k["kugeln"]["geplant"] == 5 and k["kugeln"]["wartet"] == 2 and k["kugeln"]["hochgeladen"] == 1 and k["durchblick"]["freigabe"], k
 # Alte Dateien verschwinden, die Merkliste bleibt
 os.utime(di.video_path("kugeln-0"), (1, 1))
 assert di.aufraeumen() == 1 and not os.path.exists(di.video_path("kugeln-0")) and sende("kugeln-0", "kugeln")[0] == 409
 print("pc-kanaele ok")
+
+# Umbau (22.12.2026): „How Is It Built?“ wird zum Kugel-Kanal, genau einmal und nie über eine bestehende Verbindung hinweg
+store.config, di.zugang = echt_config, echt_zugang
+store.save_config(xk={"built": {"token": {"t": 1}}, "natur": {"token": {"t": 2}}})
+store.write("xkchannel_built.json", {"id": "UC1", "title": "How Is It Built?"})
+assert di.umwandeln() == [("Kugel-Mühle", "How Is It Built?")] and di.umwandeln() == []
+xk = store.config()["xk"]
+assert xk["kugeln"]["token"] == {"t": 1} and "built" not in xk and xk["natur"]["token"] == {"t": 2}, "nur dieser eine Kanal zieht um"
+assert store.xk_state()["kugeln"]["channel"]["id"] == "UC1" and di.zugang("kugeln")
+store.save_config(xk={"built": {"token": {"t": 3}}, "kugeln": {"token": {"t": 1}}})
+assert di.umwandeln() == [] and store.config()["xk"]["built"]["token"] == {"t": 3}
+print("umbau ok")

@@ -62,7 +62,7 @@ class Bild:
                 v = self.dinge[i - 1]
                 x += v["b"] / 2 + 0.55 * self.sicht[-1] + d["b"] / 2
             self.x.append(x)
-            self.sicht.append(max(1.35 * d["b"], 1.32 * d["h"]))       # oben bleibt Platz für Name und Größe
+            self.sicht.append(max(1.35 * d["b"], 1.42 * d["h"]))       # oben bleibt Platz für Name und Größe
         h = sk["haken"].split()                                                # Einstieg in zwei Zeilen, damit er groß ist
         self.haken = min((" ".join(h[:i]) + "\n" + " ".join(h[i:]) for i in range(1, len(h))), key=lambda z: max(map(len, z.split("\n"))), default=sk["haken"])
         self.netze = [self._netz(i) for i in range(2)]
