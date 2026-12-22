@@ -1,0 +1,281 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-drawings-come-true",
+ "niche": "Witz",
+ "colors": [
+  "#3a1c5c",
+  "#f7a8d8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, every drawing comes true ✏️",
+ "description": "In this town, every drawing becomes real after one hour. My little brother just drew a monster. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "drawing",
+  "brother",
+  "monster"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would you draw first?",
+ "thumb_text": [
+  "Drawing | real in one hour",
+  "He drew a monster"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, every *drawing* comes true after one hour.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "✏️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "So people draw carefully. Mostly pizza.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Dad once drew a car with five wheels. We still drive it.",
+   "szene": {
+    "typ": "modell",
+    "modell": "auto",
+    "bewegung": "faehrt",
+    "ort": "stadt"
+   }
+  },
+  {
+   "text": "Me? I have a little brother. He only scribbles.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "✏️"
+   }
+  },
+  {
+   "text": "Yesterday his scribble became a *chicken* with a mustache.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🐔",
+    "text": "With a mustache"
+   }
+  },
+  {
+   "text": "We named him Steve.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🐔"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "tanzt"
+    }
+   }
+  },
+  {
+   "text": "Until one evening I find a new drawing under his bed.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "kinderzimmer",
+    "objekt": "📄",
+    "text": "What is it?"
+   }
+  },
+  {
+   "text": "Eight arms. Forty teeth. Taller than our house.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "📄"
+   }
+  },
+  {
+   "text": "He drew it fifty-five minutes ago.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "⏰",
+    "text": "5 minutes left"
+   }
+  },
+  {
+   "text": "Erase it! Quick!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I rub and rub. He used a *permanent* marker.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "✏️"
+   }
+  },
+  {
+   "text": "Three minutes. The paper starts to growl.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "📄"
+   }
+  },
+  {
+   "text": "My brother cries. He just looks so lonely, he says.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    }
+   }
+  },
+  {
+   "text": "That's when I realized: you can't erase it, but you can add to it.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I grab the marker. A straw hat. A watering can.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "✏️"
+   }
+  },
+  {
+   "text": "Ten seconds. I draw one last thing. A *smile*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "🙂",
+    "text": "Done"
+   }
+  },
+  {
+   "text": "Boom. The floor shakes. Forty teeth grin at us.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "📄"
+   }
+  },
+  {
+   "text": "Then he waters our roses with all eight arms.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🌹"
+   }
+  },
+  {
+   "text": "Best gardener in town. Steve the chicken rides on his hat.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Now my brother signs his scribbles, and people line up.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "✏️"
+   }
+  },
+  {
+   "text": "In this town, every drawing comes true, so always",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "✏️"
+   }
+  }
+ ],
+ "quelle": "idee-zeichnung"
+}

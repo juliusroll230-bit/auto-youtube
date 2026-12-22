@@ -1,0 +1,284 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-singing-tram",
+ "niche": "Witz",
+ "colors": [
+  "#3a1c5c",
+  "#f7a8d8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, the tram only moves if you sing 🚋",
+ "description": "In this town, the tram only moves if everybody sings. I sound like a broken door, and my brother has ten minutes. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "tram",
+  "singing",
+  "brother"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Which song would you sing to get home?",
+ "thumb_text": [
+  "Tram | no song, no ride",
+  "My voice is a broken door"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, the tram only moves if everyone *sings*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🚋",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "The driver sings opera. The dog howls along.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "tanzt"
+    },
+    "objekt": "🚋"
+   }
+  },
+  {
+   "text": "Even the ticket machine hums a little.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🎫",
+    "text": "Hmm hmm hmm"
+   }
+  },
+  {
+   "text": "Me? I only move my lips.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "objekt": "🚋"
+   }
+  },
+  {
+   "text": "My voice sounds like a broken *door*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "versteckt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "So for three years, nobody has heard me.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "tanzt"
+   }
+  },
+  {
+   "text": "Until one foggy night my little brother has to catch his train.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "rennt"
+    },
+    "objekt": "🚋"
+   }
+  },
+  {
+   "text": "Only two people are on the tram. Him and me.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🚋",
+    "text": "2 people"
+   }
+  },
+  {
+   "text": "And he lost his voice at soccer.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    },
+    "objekt": "⚽"
+   }
+  },
+  {
+   "text": "Ten minutes left. The tram doesn't move an inch.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🚋",
+    "text": "10 minutes"
+   }
+  },
+  {
+   "text": "I whisper. Nothing. I hum. It rolls one meter.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "You have to sing! Loud!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "My knees shake. Seven minutes. Six. *Five*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "⏰"
+   }
+  },
+  {
+   "text": "That's when I realized: the rule never said sing well.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "So I sing like the worst door in the world.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "jubelt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "The tram *jumps*. Windows open. Cats run away.",
+   "szene": {
+    "typ": "modell",
+    "modell": "zug",
+    "bewegung": "faehrt",
+    "ort": "nacht"
+   }
+  },
+  {
+   "text": "People lean out of their houses and creak along with me.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "We reach the station with one minute left.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "rennt"
+    },
+    "objekt": "🚋"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "tanzt"
+    }
+   }
+  },
+  {
+   "text": "Now I sing on the first tram every morning. Nobody falls asleep.",
+   "szene": {
+    "typ": "modell",
+    "modell": "zug",
+    "bewegung": "faehrt",
+    "ort": "stadt"
+   }
+  },
+  {
+   "text": "In this town, the tram only moves if everyone sings, even",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🚋",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "witz-block-stadt-strassenbahn"
+}

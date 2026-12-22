@@ -1,0 +1,265 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-made-of-clay",
+ "niche": "Witz",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, everything is made of clay 🚲",
+ "description": "In this town, everything is made of clay. The morning of the big race, I crash my bike into the fountain. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "clay",
+  "bike",
+  "race"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would you squeeze your bike into?",
+ "thumb_text": [
+  "Clay | one dent, new shape",
+  "My bike has a dent"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, *everything* is made of clay.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🏠",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Lean on a house too long, and it wears your elbow.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🏠",
+    "text": "Elbow window"
+   }
+  },
+  {
+   "text": "Our mayor has a thumbprint on his nose.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    },
+    "objekt": "👍"
+   }
+  },
+  {
+   "text": "Me? I have the *roundest* bike in town.",
+   "szene": {
+    "typ": "modell",
+    "modell": "fahrrad",
+    "bewegung": "faehrt",
+    "ort": "stadt",
+    "sitzt": true
+   }
+  },
+  {
+   "text": "I roll the tires smooth every single night.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Tomorrow is the big race. First prize: a golden bell.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🔔",
+    "text": "First prize"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Until one hour before the start I look at a bird.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🐦"
+   }
+  },
+  {
+   "text": "Splat. Right into the fountain.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "⛲",
+    "text": "Splat"
+   }
+  },
+  {
+   "text": "My bike looks like a pancake with *handlebars*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "schockiert",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Ten minutes. I press and pull. It only gets worse.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "That is not a bike anymore. That's lasagna!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Everyone laughs. My eyes get hot.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Five minutes. Four. The others line up.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "cool",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "That's when I realized: a dent is just a shape I didn't plan.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I don't push it back. I pull it *out*. Wide and flat.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "haende",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Ready, set, go. Ten bikes roll.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "rennt"
+   }
+  },
+  {
+   "text": "Mine takes off.",
+   "szene": {
+    "typ": "modell",
+    "modell": "flugzeug",
+    "bewegung": "hebt_ab",
+    "ort": "stadt"
+   }
+  },
+  {
+   "text": "Over the houses, over the fountain, over the finish line.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "The bird flies next to me and looks really confused.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🐦",
+    "text": "Huh?"
+   }
+  },
+  {
+   "text": "Now half the town crashes into the fountain on purpose.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, everything is made of clay, and every dent",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🚲",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-knete"
+}

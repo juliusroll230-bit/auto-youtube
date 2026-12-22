@@ -1,0 +1,268 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-bike-to-the-stars",
+ "niche": "Witz",
+ "colors": [
+  "#3a1c5c",
+  "#f7a8d8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, bikes ride up to the stars at night 🚲",
+ "description": "In this town, every bike rides up into the sky at night. Dad waits below, and from down there we all look the same. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "bike",
+  "stars",
+  "dad"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Who would you wave to from up there?",
+ "thumb_text": [
+  "Bike | rides to the stars",
+  "How does Dad find me?"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, every *bike* rides up to the stars at night.",
+   "szene": {
+    "typ": "modell",
+    "modell": "fahrrad",
+    "bewegung": "hebt_ab",
+    "ort": "nacht",
+    "sitzt": true
+   }
+  },
+  {
+   "text": "You ring twice, and the road just bends upwards.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🔔",
+    "text": "Ding ding"
+   }
+  },
+  {
+   "text": "Up there it smells like snow and *popcorn*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "⭐"
+   }
+  },
+  {
+   "text": "Me? I ride Dad's old bike. It squeaks in space.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Dad can't ride anymore. His knee. So he waits below.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    },
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Every night at nine he waves at the sky.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "👋"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Until one night he says something very quietly.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    }
+   }
+  },
+  {
+   "text": "I never know which dot is you.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Four hundred bikes. Four hundred *dots*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "✨",
+    "text": "400 dots"
+   }
+  },
+  {
+   "text": "For a whole year he has waved at strangers.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "denkt",
+    "objekt": "👋"
+   }
+  },
+  {
+   "text": "I ring louder. He can't hear it.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "zeigt",
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "I wear a yellow coat. From below it's gray.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🧥",
+    "text": "Still gray"
+   }
+  },
+  {
+   "text": "I ride lower. The road throws me *back* up.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "In the shed I kick the wall, and something falls on my foot.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "wut",
+    "aktion": "schlaegt",
+    "objekt": "🏮"
+   }
+  },
+  {
+   "text": "His old lantern. Dusty, red, one crack.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🏮",
+    "text": "Dad's lantern"
+   }
+  },
+  {
+   "text": "That's when I realized: he doesn't need to hear me.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I tie it to the handlebars and ride.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "rennt",
+    "objekt": "🏮"
+   }
+  },
+  {
+   "text": "Four hundred white dots, and one *red* one.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "🏮",
+    "text": "Do you see it?"
+   }
+  },
+  {
+   "text": "Down on the street, one tiny man starts to jump. Bad knee and all.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "👋"
+   }
+  },
+  {
+   "text": "Now every bike has its own color, and the sky looks like a fair.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, every bike rides up to the stars, and somebody",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🏮",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-fahrrad-sterne"
+}

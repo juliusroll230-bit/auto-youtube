@@ -1,0 +1,264 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-sleepy-umbrellas",
+ "niche": "Witz",
+ "colors": [
+  "#12403a",
+  "#9be8c4"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, umbrellas decide the weather ☂️",
+ "description": "In this town, your umbrella decides the weather. Mine is afraid of rain, and the fields haven't seen a drop in weeks. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "umbrella",
+  "weather",
+  "rain"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What weather would your umbrella make?",
+ "thumb_text": [
+  "Umbrella | makes the weather",
+  "Mine is afraid of water"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, your *umbrella* decides the weather.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "☂️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Red ones make sunshine. Blue ones make rain.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "zeigt"
+    },
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "Mrs. Bell opened a striped one. It rained *spaghetti*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🍝",
+    "text": "Partly cloudy"
+   }
+  },
+  {
+   "text": "Me? Mine is tiny and gray, and it's afraid of water.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "I call him Otto. He sleeps in my rubber boot.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "☂️",
+    "text": "Otto"
+   }
+  },
+  {
+   "text": "At night I tell him stories about the desert.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "Until one summer all the blue umbrellas break.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "angst",
+    "aktion": "schockiert"
+   }
+  },
+  {
+   "text": "Forty days without a drop.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "☀️",
+    "text": "Day 40"
+   }
+  },
+  {
+   "text": "The corn hangs its head. The frogs *carry* their pond.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "traurig",
+    "aktion": "zeigt",
+    "objekt": "🌽"
+   }
+  },
+  {
+   "text": "Only one umbrella in town still works.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "denken",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Open him! We need rain!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "feld",
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Otto shakes so hard that my hand shakes too.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "I could just pull him open. Everyone is looking.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 5,
+    "gefuehl": "wut",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "That's when I realized: he's never been in the rain with someone.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I don't open him. I hold *my* hat over him.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "One drop on my nose. One drop on his handle.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "💧",
+    "text": "Drop"
+   }
+  },
+  {
+   "text": "He sneezes. And then he opens. All by himself.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "staunen",
+    "aktion": "jubelt",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "It rains for three days. We dance in the mud.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "tanzt"
+   }
+  },
+  {
+   "text": "The frogs put their pond back down.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "🐸",
+    "text": "Finally"
+   }
+  },
+  {
+   "text": "Now I hold a hat for him, and he holds the rain for us.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "☂️"
+   }
+  },
+  {
+   "text": "In this town, your umbrella decides the weather, but only if",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "☂️",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-schirme"
+}

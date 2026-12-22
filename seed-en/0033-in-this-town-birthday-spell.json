@@ -1,0 +1,286 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-birthday-spell",
+ "niche": "Witz",
+ "colors": [
+  "#45122a",
+  "#ff9db0"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, you get one spell for your birthday ✨",
+ "description": "In this town, everyone gets one magic spell on their birthday, and it only works once. I kept mine for three years. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "magic",
+  "birthday",
+  "sister"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would you use your one spell for?",
+ "thumb_text": [
+  "1 spell | works once",
+  "I saved mine for years"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, you get one *spell* on every birthday.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "✨",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "It works once. Then it's gone forever.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "✨",
+    "text": "1 of 1"
+   }
+  },
+  {
+   "text": "My uncle used his to find the TV remote.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    },
+    "objekt": "📺"
+   }
+  },
+  {
+   "text": "The baker turned one bun into two. *Two*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "🍞"
+   }
+  },
+  {
+   "text": "Me? I'm smarter. I've been saving mine for three years.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "✨"
+   }
+  },
+  {
+   "text": "It glows in a jam jar next to my bed.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "✨",
+    "text": "My spell"
+   }
+  },
+  {
+   "text": "Maybe I'll fly. Maybe I'll be king.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "👑"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "✨"
+   }
+  },
+  {
+   "text": "Until one evening my little sister comes home crying.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "Her balloon got loose. The red one from Grandpa.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🎈",
+    "text": "Grandpa's balloon"
+   }
+  },
+  {
+   "text": "It's already above the church. Then above the clouds.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🎈"
+   }
+  },
+  {
+   "text": "Grandpa moved away in spring. It was his last present.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    },
+    "objekt": "🎈"
+   }
+  },
+  {
+   "text": "We jump. We climb. We throw a *shoe*. Nothing.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "anzahl": 3,
+    "gefuehl": "angst",
+    "aktion": "rennt"
+   }
+  },
+  {
+   "text": "It's just a balloon. Keep your spell.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "winkt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "She says it very quietly, and she doesn't believe it.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    }
+   }
+  },
+  {
+   "text": "I look at my jar. I could fly tomorrow.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "traurig",
+    "aktion": "denkt",
+    "objekt": "✨"
+   }
+  },
+  {
+   "text": "That's when I realized: I wasn't saving it. I was hiding it.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I open the lid and whisper: *bring it back*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "haende",
+    "objekt": "✨"
+   }
+  },
+  {
+   "text": "The whole sky blinks once.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🎈",
+    "text": "There!"
+   }
+  },
+  {
+   "text": "The balloon floats down, and a letter hangs from it.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "✉️",
+    "text": "From Grandpa"
+   }
+  },
+  {
+   "text": "Now my jar is empty, and Grandpa visits every Sunday.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "In this town, you get one spell every birthday, and the best",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    },
+    "objekt": "✨"
+   }
+  }
+ ],
+ "quelle": "idee-zauberspruch"
+}

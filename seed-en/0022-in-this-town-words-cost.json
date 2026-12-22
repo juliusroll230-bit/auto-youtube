@@ -1,0 +1,283 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-words-cost",
+ "niche": "Witz",
+ "colors": [
+  "#1b2a49",
+  "#7fc8f8"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, every word costs one cent 💰",
+ "description": "In this town, every word costs one cent. My sister gets sick, and I own exactly eighty cents. What would you spend your words on? A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "money",
+  "words",
+  "sister"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Which three words would you pay for?",
+ "thumb_text": [
+  "80 cents | all my words",
+  "She needs every one"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, every word costs one *cent*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💰",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "The baker only says: Bread. That's one cent.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    },
+    "objekt": "🍞"
+   }
+  },
+  {
+   "text": "Birthday songs last three seconds here.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Me? I save. Ten words a day, never more.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "🐷"
+   }
+  },
+  {
+   "text": "Everything else I write to my sister on paper planes.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "kinderzimmer",
+    "objekt": "✈️",
+    "text": "For her"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🐷"
+   }
+  },
+  {
+   "text": "My piggy bank gets fat. Our house gets *quiet*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🐷",
+    "text": "80 cents"
+   }
+  },
+  {
+   "text": "Until one night my sister has a fever.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "The doctor picks up the phone and waits.",
+   "szene": {
+    "typ": "figur",
+    "ort": "krankenhaus",
+    "gefuehl": "denken",
+    "aktion": "steht",
+    "objekt": "📞"
+   }
+  },
+  {
+   "text": "Where does it hurt? Since when? How hot?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "krankenhaus",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "Ten words are gone in five seconds.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🪙",
+    "text": "0 words left"
+   }
+  },
+  {
+   "text": "I shake the pig. Eighty cents. Eighty words.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🐷"
+   }
+  },
+  {
+   "text": "Don't do it! You saved for two years!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "My hands shake. She is so *small* under that blanket.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "objekt": "🛏️"
+   }
+  },
+  {
+   "text": "That's when I realized: saved words help nobody.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I smash the pig and talk. And talk. And talk.",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "cool",
+    "aktion": "schlaegt",
+    "objekt": "🐷"
+   }
+  },
+  {
+   "text": "The doctor comes running with tea and a warm coat.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🍵"
+   }
+  },
+  {
+   "text": "At word eighty my sister opens one eye.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    }
+   }
+  },
+  {
+   "text": "You talk a lot today, she whispers. Best five cents *ever*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    }
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "tanzt"
+   }
+  },
+  {
+   "text": "Now nobody pays on Sundays. The whole town chats until midnight.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "In this town, every word costs one cent, but the kind ones",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "💰",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "witz-block-stadt-worte"
+}

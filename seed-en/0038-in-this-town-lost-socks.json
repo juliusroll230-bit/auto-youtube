@@ -1,0 +1,258 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-lost-socks",
+ "niche": "Witz",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, lost socks go looking for you 🧦",
+ "description": "In this town, lost socks walk home on their own. My left one has been missing for a hundred days. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "socks",
+  "lost",
+  "friend"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "How many single socks do you have?",
+ "thumb_text": [
+  "Socks | they walk home",
+  "One is still missing"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, lost *socks* walk home by themselves.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🧦",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "At six in the morning the streets are full of them.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧦",
+    "text": "Tap tap tap"
+   }
+  },
+  {
+   "text": "Wool socks wait at red lights. Sports socks *don't*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🚦",
+    "text": "So rude"
+   }
+  },
+  {
+   "text": "Me? I still wear only one. The right one. Green, with a duck.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "zeigt",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "The left one has been gone for a hundred days.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🧦",
+    "text": "Day 100"
+   }
+  },
+  {
+   "text": "Every night I put a candle in the window.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🕯️"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "Until one rainy morning there's a knock down at my feet.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🚪",
+    "text": "Knock knock"
+   }
+  },
+  {
+   "text": "A sock! But it's red. And it's *shivering*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🧦",
+    "text": "Not mine"
+   }
+  },
+  {
+   "text": "It has a hole, no name tag and nowhere to go.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "Wrong sock. Throw it out!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Outside it's pouring. It looks at me with its hole.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "denkt",
+    "objekt": "🌧️"
+   }
+  },
+  {
+   "text": "I look at my cold left foot. Then at the sock.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "That's when I realized: we're both missing *somebody*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "I sew the hole, give it tea, and put it on.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "One green, one red. It fits perfectly.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "We walk past the park, and I stop.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🌳"
+   }
+  },
+  {
+   "text": "On the bench sits my left sock. With a duck. And with *six* baby socks.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "🧦",
+    "text": "Oh!"
+   }
+  },
+  {
+   "text": "It never got lost. It got busy.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "staunen",
+    "aktion": "haende",
+    "objekt": "🧦"
+   }
+  },
+  {
+   "text": "It waves. I wave back. My red sock waves too.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Now we have dinner on Sundays, and nobody in town wears a pair.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "In this town, lost socks walk home by themselves, and sometimes home",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🧦",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-socken"
+}
