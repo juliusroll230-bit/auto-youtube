@@ -73,6 +73,18 @@ assert Image.open(gesetzt[0][0]).size == (2560, 1440) and Image.open(gesetzt[1][
 assert os.path.getsize(gesetzt[0][0]) < 6e6 and os.path.getsize(gesetzt[1][0]) < 1e6, "Grenzen von YouTube"
 assert "http" not in gesetzt[0][1] and "@" not in gesetzt[0][1] and "\u2014" not in gesetzt[0][1] and len(gesetzt[0][1]) <= 1000
 assert store.config()["xk"]["kugeln"]["auftritt"] == "Marble Mill"
+# dieselben Grenzen für One Rule Town und Size Ladder; Tiny Town Tales (Ersatz-Zugang) bekommt den Auftritt nie
+gesetzt.clear(); store.save_config(en_token={"t": 2})
+server.pc_auftritt()
+assert gesetzt == [], "ohne eigenen Kanal bleibt Tiny Town Tales, wie es ist"
+for kanal, name in (("stadt", "One Rule Town"), ("nische", "Size Ladder")):
+    gesetzt.clear(); store.xk_set(kanal, token={"t": 1})
+    server.pc_auftritt()
+    assert len(gesetzt) == 2 and store.config()["xk"][kanal]["auftritt"] == name, (kanal, gesetzt)
+    (bild, text, worte, _), (zeichen,) = gesetzt
+    assert Image.open(bild).size == (2560, 1440) and Image.open(zeichen).size == (150, 150) and Image.open(zeichen).mode == "RGBA"
+    assert os.path.getsize(bild) < 6e6 and os.path.getsize(zeichen) < 1e6, "Grenzen von YouTube"
+    assert text.startswith(name) and len(text) <= 1000 and len(worte) <= 500 and not any(z in text + worte for z in ("http", "www.", "@", "\u2014", ".com"))
 def kaputt(*a, **k): raise RuntimeError("quota")
 server.yt.set_branding = kaputt
 store.xk_set("kugeln", auftritt="", auftritt_versuch=0)
