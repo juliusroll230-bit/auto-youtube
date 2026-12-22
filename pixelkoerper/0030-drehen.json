@@ -1,0 +1,28 @@
+{
+  "id": "0030-drehen",
+  "bühne": "koerper",
+  "intro": "schreck",
+  "innen": "ohr",
+  "ort": "park",
+  "ding": "ball",
+  "wo": "ohr",
+  "effekt": "schwindel",
+  "teile": [
+    {"id": "bogengang", "form": "schnecke", "pos": [96, 262], "groesse": [104, 104], "farbe": "#a8c8f0"},
+    {"id": "schnecke", "form": "schnecke", "pos": [82, 390], "groesse": [70, 70], "farbe": "#f0b070"}
+  ],
+  "titel": {"de": "Was passiert, wenn du dich zu schnell drehst? 🌀", "en": "What happens when you spin too fast? 🌀"},
+  "haken": {"de": ["WARUM DREHT SICH", "ALLES WEITER?"], "en": ["WHY DOES IT", "KEEP SPINNING?"]},
+  "phasen": [
+    {"ereignis": "zeigen", "teil": "bogengang", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["IM OHR SITZEN KLEINE", "BÖGEN VOLL FLÜSSIGKEIT"], "en": ["YOUR EAR HAS TINY LOOPS", "FILLED WITH FLUID"]}, "label": {"de": "BOGENGANG", "en": "EAR CANAL LOOP"}},
+    {"ereignis": "bewegen", "teil": "bogengang", "bewegung": "dreht", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DREHST DU DICH, DREHT", "DIE FLÜSSIGKEIT MIT"], "en": ["WHEN YOU SPIN, THE FLUID", "STARTS SPINNING TOO"]}, "label": {"de": "DREHT MIT", "en": "SPINS TOO"}},
+    {"ereignis": "bewegen", "teil": "bogengang", "bewegung": "zittert", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DU STOPPST, ABER SIE", "FLIESST EINFACH WEITER"], "en": ["YOU STOP, BUT THE FLUID", "JUST KEEPS GOING"]}, "label": {"de": "FLIESST WEITER", "en": "KEEPS GOING"}},
+    {"ereignis": "fluss", "von": "bogengang", "nach": "gehirn", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["FEINE HÄRCHEN MELDEN:", "WIR DREHEN UNS NOCH!"], "en": ["TINY HAIRS REPORT:", "WE ARE STILL SPINNING!"]}, "label": {"de": "HÄRCHEN", "en": "TINY HAIRS"}},
+    {"ereignis": "zuenden", "teil": "gehirn", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DER KÖRPER STEHT, DAS OHR", "DREHT: DIR WIRD SCHWINDELIG"], "en": ["BODY STILL, EAR SPINNING:", "YOU GET DIZZY"]}, "label": {"de": "SCHWINDEL", "en": "DIZZY"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["NICHT DIE WELT DREHT SICH,", "NUR DAS WASSER IM OHR!"], "en": ["THE WORLD IS NOT SPINNING,", "JUST THE FLUID IN YOUR EAR!"]}},
+  "frage": {"de": "Welches Karussell war dir zu wild?", "en": "Which ride was too wild for you?"},
+  "beschreibung": {"de": "Die Flüssigkeit in den Bogengängen fließt weiter, obwohl du schon stehst. Darum dreht sich alles. Pixel-Animation, vereinfacht dargestellt.", "en": "The fluid in your ear keeps moving after you stop. That is why everything seems to spin. Pixel animation, simplified."},
+  "tags": {"de": ["Schwindel", "Ohr", "Gleichgewicht", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["dizzy", "ear", "balance", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Live Science: Why does spinning make you dizzy", "Popular Science: Why do I feel dizzy after spinning"]
+}

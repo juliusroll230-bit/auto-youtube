@@ -175,6 +175,11 @@ def clipi_lane(d, now):
     return {"id": "clipi", "name": "Clipi", "sub": "Clip-Kanal", "nodes": nodes}
 
 
+def _reicht(n, am_tag):
+    tage = n // am_tag
+    return f"Reicht noch ca. {tage} Tage." if tage > 1 else "Reicht noch ca. 1 Tag." if tage else "Reicht keinen Tag mehr, der Kanal sendet gerade seltener."
+
+
 def en_lane(d, now):
     e = d.get("en") or {}
     if not e:
@@ -182,7 +187,7 @@ def en_lane(d, now):
     nodes = []
     w = int(e.get("waiting") or 0)
     nodes.append(_node("skript", "Skripte", "doc", "ok" if w >= 2 else "warn" if w else "err", f"{w} warten",
-                       "Englische Fassungen der besten deutschen Shorts." if w else "Keine englischen Skripte mehr.", "en"))
+                       _reicht(w, len(e.get("hours") or []) or 2) if w else "Keine englischen Skripte mehr.", "en"))
     nodes.append(_node("render", "Rendern", "film", "ok" if e.get("ready") else "off" if not w else "warn",
                        "1 fertig" if e.get("ready") else "0 fertig",
                        ("Fertig: „" + str(e["ready"])[:50] + "“") if e.get("ready") else "Wird vor dem Sendeplatz gerendert.", "en"))
@@ -214,7 +219,7 @@ def wissen_lane(d, now):
     open_ = r.get("doku_open")
     open_ = len(r.get("plan") or []) if open_ is None else open_
     nodes.append(_node("skript", "Skripte", "doc", "ok" if open_ >= 3 else "warn" if open_ else "err", f"{open_} warten",
-                       "Skripte liegen bereit." if open_ else "Keine neuen Skripte mehr. Die tägliche Aufgabe muss neue schreiben.", "ruhe/plan"))
+                       _reicht(open_, len(r.get("slots") or []) or 3) if open_ else "Keine neuen Skripte mehr. Die tägliche Aufgabe muss neue schreiben.", "ruhe/plan"))
     phase = r.get("phase") or ""
     nodes.append(_node("render", "Rendern", "film", "work" if phase else "ok", phase or "bereit",
                        (phase + ".") if phase else "Rendert kurz vor dem Sendeplatz.", "ruhe/plan"))

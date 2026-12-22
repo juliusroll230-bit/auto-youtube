@@ -1,0 +1,286 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-running-parcels",
+ "niche": "Witz",
+ "colors": [
+  "#4a2410",
+  "#ffc98a"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, parcels only arrive if you run 📦",
+ "description": "In this town, a parcel vanishes the moment its carrier stops running. Frieda the mail lady is seventy-one, and today's parcel is special. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "parcel",
+  "mail",
+  "running"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Who would you run a parcel for?",
+ "thumb_text": [
+  "Parcel | run or lose it",
+  "Frieda is 71 and tired"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, a parcel only arrives if you *run*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "rennt",
+    "objekt": "📦",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Stop for one second, and poof. It's back at the post office.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "📦",
+    "text": "Poof"
+   }
+  },
+  {
+   "text": "Frieda has run for us for fifty years.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "She never lost one. Not *one*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "rennt"
+    },
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "Me? I wait at the corner every day with lemonade.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🍋"
+   }
+  },
+  {
+   "text": "She drinks it running. Half of it lands on me.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "rennt"
+    },
+    "objekt": "🍋"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "Until one morning Frieda is slower than the snail.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🐌"
+   }
+  },
+  {
+   "text": "She holds her knee. In her arms, a small blue parcel.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende"
+    },
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "From my son. For my birthday. Today.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Her own parcel. Three kilometers to go.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "📦",
+    "text": "3 kilometers"
+   }
+  },
+  {
+   "text": "I grab it and run. One street. Two streets.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "rennt",
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "My side hurts. I see black *dots*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "One more step and I'll have to stop.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "⏰",
+    "text": "One more step"
+   }
+  },
+  {
+   "text": "That's when I realized: the parcel has to run. Not me.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Baker! *Catch*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "staunen",
+     "aktion": "rennt"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "The baker runs ten steps and throws it to the teacher.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "rennt"
+   }
+  },
+  {
+   "text": "The teacher to the painter. The painter to the dog.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🐕",
+    "text": "Good boy"
+   }
+  },
+  {
+   "text": "Ninety-one people, one parcel, zero stops.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Frieda sits on her steps when it lands in her lap.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "staunen",
+     "aktion": "haende"
+    },
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "Inside is a pair of slippers. Now she wears them, and we run.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "In this town, a parcel only arrives if you run, and never",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "📦",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-pakete-rennen"
+}

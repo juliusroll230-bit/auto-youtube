@@ -1,0 +1,24 @@
+{
+  "id": "0017-muskelkater",
+  "bühne": "koerper",
+  "intro": "laufen",
+  "innen": "muskel",
+  "teile": [
+    {"id": "riss", "form": "flamme", "pos": [206, 350], "groesse": [40, 46], "farbe": "#ffd23c", "spaeter": true}
+  ],
+  "titel": {"de": "Was passiert bei Muskelkater? 💪", "en": "What happens when your muscles get sore? 💪"},
+  "haken": {"de": ["WAS TUT DA", "SO WEH?"], "en": ["WHY DOES IT", "HURT SO MUCH?"]},
+  "phasen": [
+    {"ereignis": "bewegen", "teil": "muskel", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["UNGEWOHNTES TRAINING", "ZIEHT HART AN DEN FASERN"], "en": ["NEW EXERCISE PULLS", "HARD ON THE FIBERS"]}, "label": {"de": "MUSKEL", "en": "MUSCLE"}},
+    {"ereignis": "zuenden", "teil": "riss", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["IN DEN FASERN ENTSTEHEN", "WINZIGE RISSE"], "en": ["TINY TEARS APPEAR", "IN THE FIBERS"]}, "label": {"de": "MINI-RISSE", "en": "TINY TEARS"}},
+    {"ereignis": "fluss", "von": "ader", "nach": "riss", "teilchen": "abwehr", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["ABWEHRZELLEN KOMMEN", "ZUM AUFRÄUMEN"], "en": ["IMMUNE CELLS ARRIVE", "TO CLEAN UP"]}, "label": {"de": "AUFRÄUMEN", "en": "CLEAN-UP"}},
+    {"ereignis": "bewegen", "teil": "muskel", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["FORSCHER VERMUTEN:", "EINE KLEINE ENTZÜNDUNG"], "en": ["RESEARCHERS SUSPECT", "A SMALL INFLAMMATION"]}, "label": {"de": "ENTZÜNDUNG", "en": "INFLAMMATION"}},
+    {"ereignis": "fluss", "von": "riss", "nach": "nerv", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["DARUM TUT ES ERST NACH", "1 BIS 3 TAGEN WEH"], "en": ["THAT IS WHY IT HURTS", "1 TO 3 DAYS LATER"]}, "label": {"de": "SCHMERZ", "en": "PAIN"}},
+    {"ereignis": "wandeln", "teil": "riss", "farbe": "#ff8a80", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["DIE FASERN WERDEN", "STÄRKER REPARIERT"], "en": ["THE FIBERS ARE", "REBUILT STRONGER"]}, "label": {"de": "REPARIERT", "en": "REPAIRED"}}
+  ],
+  "ende": {"zeit": "tage", "text": {"de": ["KEINE MILCHSÄURE:", "DEIN MUSKEL BAUT UM!"], "en": ["NOT LACTIC ACID:", "YOUR MUSCLE IS REBUILDING!"]}},
+  "frage": {"de": "Wovon hattest du deinen schlimmsten Muskelkater?", "en": "What gave you your worst sore muscles?"},
+  "beschreibung": {"de": "Winzige Risse in den Fasern, Abwehrzellen räumen auf, danach wird der Muskel stärker. Milchsäure ist nicht schuld. Pixel-Animation, vereinfacht dargestellt.", "en": "Tiny tears in the fibers, immune cells clean up, then the muscle gets stronger. Lactic acid is not to blame. Pixel animation, simplified."},
+  "tags": {"de": ["Muskelkater", "Sport", "Muskeln", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["sore muscles", "workout", "muscle", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Houston Methodist: Is lactic acid buildup really what causes muscle soreness", "Smith, Medicine and Science in Sports and Exercise 1991: Acute inflammation"]
+}

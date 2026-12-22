@@ -19,13 +19,14 @@ from PIL import Image, ImageDraw, ImageFilter
 if __package__ in (None, ''):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pixel import basis as B  # noqa: E402
-from pixel import haut, leute, schnitt, tier  # noqa: E402
+from pixel import haut, koerper, leute, schnitt, tier  # noqa: E402
 from pixel.basis import W, H, S, FPS, BEAT, U, SR  # noqa: E402
 
 INTRO = 16          # Schritte bis zum Sprung in die Haut
 ENDE = 8            # Schritte geheilt
 ARTEN = tuple(leute.SZENEN)
-BUEHNEN = ('haut', 'tier', 'schnitt')
+BUEHNEN = ('haut', 'tier', 'schnitt', 'koerper')
+BAUKASTEN = ('schnitt', 'koerper')      # Innenleben kommt ganz aus dem Skript
 # Bild-Stile (Julius 18.12.2026: „dass man es besser erkennen kann, mehrere Stile als Lern-Ding“). Gleicher Inhalt, andere Optik:
 #   klassisch  wie bisher
 #   klar       dunkle Kontur um alle Formen, kräftigere Farben, Text auf dunklem Balken, größere Beschriftung
@@ -39,6 +40,8 @@ def _buehne_mod(buehne):
         return tier, tier
     if buehne == 'schnitt':
         return schnitt, schnitt
+    if buehne == 'koerper':
+        return koerper, koerper
     return leute, haut
 ZEITEN = {
     'zeitlupe': ('ZEITLUPE', 'SLOW MOTION', 1), 'sekunden': ('SEKUNDEN', 'SECONDS', 2),
@@ -189,7 +192,7 @@ class Film:
         self._sz, self._sc = _buehne_mod(self.buehne)
         self.art = sk['intro']
         self.stil = sk.get('stil') or 'klassisch'
-        self.teile = schnitt.teile_von(sk) if self.buehne == 'schnitt' else {}
+        self.teile = schnitt.teile_von(sk) if self.buehne in BAUKASTEN else {}
         # Abschnitte: (Geschichte von, Video von, Faktor Video/Geschichte, Länge Geschichte)
         seg = [(0.0, 0.0, 1, INTRO)]
         s = v = float(INTRO)
@@ -211,7 +214,7 @@ class Film:
 
     def ev(self, p):
         """Ereignis-Daten (zc, label, sfx) einer Phase: fest aus EREIGNISSE oder beim Schnitt-Baukasten aus den Skript-Teilen."""
-        if self.buehne == 'schnitt':
+        if self.buehne in BAUKASTEN:
             return schnitt.ereignis_info(p, self.teile)
         return self._sc.EREIGNISSE[p['ereignis']]
 
@@ -287,15 +290,23 @@ class Film:
             n = 4 if g > 0.6 and k < 0.5 else 2
             d.rectangle([px - n // 2, py - n // 2, px + n // 2 - 1, py + n // 2 - 1], fill=stufe)
 
+    def _aussen(self, tafel, name, s, lang):
+        """Vorspann, Nahaufnahme oder Schluss: je Bühne aus einer Tafel (nach intro) oder, beim Körper-Baukasten, aus dem ganzen Skript."""
+        if self.buehne == 'koerper':
+            return getattr(koerper, name)(self.sk, s, lang)
+        return getattr(self._sz, tafel)[self.art](s, lang)
+
     def frame(self, t, lang):
         v = t / U
         s = self.s_of(v)
         view = None
         hits = []
         if s < 10.2:
-            im = self._sz.SZENEN[self.art](self.sprite_s(t), lang)
+            im = self._aussen('SZENEN', 'szene', self.sprite_s(t), lang)
+            if self.buehne == 'koerper':            # stehende Figuren: Kamera fährt langsam auf sie zu, das Bild steht nie
+                im, _ = self.crop(im, 160, 400, 1 + 0.2 * s / 10.2)
         elif s < INTRO:
-            im, (cx, cy) = self._sz.NAH[self.art](s, lang)
+            im, (cx, cy) = self._aussen('NAH', 'nah', s, lang)
             hits = self.funken_orte(v, s, cx, cy)
             z = 1 + 0.06 * min(1.0, max(0.0, (s - 12) / 3.6))   # nach dem Kontakt langsam näher, steht nie
             if s >= 15.6:   # in die Haut hineinfahren
@@ -304,7 +315,7 @@ class Film:
                 im, _ = self.crop(im, cx, cy, z)
         elif s < self.s_end:
             p = self.phase_at(s)
-            if self.buehne == 'schnitt':
+            if self.buehne in BAUKASTEN:
                 im = self._sc.section(s, t, self, lang)
             elif self.buehne == 'tier':
                 im = self._sc.section(s, t, self.st, lang, art=self.art)
@@ -317,7 +328,7 @@ class Film:
             hits = self.funken_orte(v, s, view=view, zc=zc)
         else:
             o = max(0.0, self.sprite_s(t) - self.s_end)
-            im, (hx, hy) = self._sz.HEIL[self.art](o, lang)
+            im, (hx, hy) = self._aussen('HEIL', 'heil', o, lang)
             k = min(1.0, (s - self.s_end) / ENDE)    # Schluss steht nie still: langsamer Zug ins Bild (Paket-Regel „kein Halt über 0,5 s“)
             im, _ = self.crop(im, (W / 2 + hx) / 2, (H / 2 + hy) / 2, 1 + 0.12 * k * k * (3 - 2 * k))
         if self.stil != 'klassisch':
@@ -461,7 +472,7 @@ class Film:
         s = np.zeros(int((self.dur + 1) * SR))
         T = self.T
         art = self.art
-        if self.buehne in ('tier', 'schnitt'):
+        if self.buehne in ('tier',) + BAUKASTEN:
             self._sc.intro_sfx(s, T, art)
         elif art == 'sturz':
             for k in range(8):

@@ -1,0 +1,25 @@
+{
+  "id": "0028-zittern",
+  "bühne": "koerper",
+  "intro": "winter",
+  "innen": "muskel",
+  "wo": "arm",
+  "teile": [
+    {"id": "haut", "form": "rund", "pos": [60, 98], "groesse": [40, 22], "farbe": "#bfe6ff"},
+    {"id": "ader", "form": "rohr", "pos": [180, 130], "groesse": [350, 16], "farbe": "#d8404a"}
+  ],
+  "titel": {"de": "Was passiert, wenn dir richtig kalt ist? ❄️", "en": "What happens when you get really cold? ❄️"},
+  "haken": {"de": ["WARUM ZITTERST", "DU BEI KÄLTE?"], "en": ["WHY DO YOU", "SHIVER?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "haut", "nach": "nerv", "teilchen": "kaelte", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DIE HAUT MERKT DIE KÄLTE", "UND MELDET SIE DEM GEHIRN"], "en": ["YOUR SKIN FEELS THE COLD", "AND TELLS THE BRAIN"]}, "label": {"de": "KÄLTE", "en": "COLD"}},
+    {"ereignis": "bewegen", "teil": "ader", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["ZUERST WERDEN DIE ADERN", "IN DER HAUT ENG"], "en": ["FIRST THE VESSELS", "IN YOUR SKIN TIGHTEN"]}, "label": {"de": "ADER WIRD ENG", "en": "TIGHT VESSEL"}},
+    {"ereignis": "fluss", "von": "nerv", "nach": "muskel", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["REICHT DAS NICHT, KOMMT", "DER BEFEHL: ZITTERN!"], "en": ["IF THAT IS NOT ENOUGH,", "THE ORDER IS: SHIVER!"]}, "label": {"de": "BEFEHL", "en": "ORDER"}},
+    {"ereignis": "bewegen", "teil": "muskel", "bewegung": "zittert", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DEINE MUSKELN ZUCKEN", "GANZ SCHNELL HINTEREINANDER"], "en": ["YOUR MUSCLES TWITCH", "VERY FAST"]}, "label": {"de": "ZITTERN", "en": "SHIVERING"}},
+    {"ereignis": "zuenden", "teil": "muskel", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DAS MACHT BIS ZU 5-MAL", "SO VIEL WÄRME WIE IN RUHE"], "en": ["THAT MAKES UP TO 5 TIMES", "YOUR RESTING HEAT"]}, "label": {"de": "5-MAL WÄRME", "en": "5X HEAT"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["ZITTERN IST DEINE HEIZUNG,", "KEINE SCHWÄCHE!"], "en": ["SHIVERING IS YOUR HEATER,", "NOT A WEAKNESS!"]}},
+  "frage": {"de": "Wann hast du zuletzt so richtig gezittert?", "en": "When did you last shiver like that?"},
+  "beschreibung": {"de": "Erst werden die Adern in der Haut eng, dann zittern die Muskeln und machen bis zu fünfmal so viel Wärme. Pixel-Animation, vereinfacht dargestellt.", "en": "First the vessels in your skin tighten, then your muscles shiver and make up to five times more heat. Pixel animation, simplified."},
+  "tags": {"de": ["Kälte", "Zittern", "Muskeln", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["cold", "shivering", "muscles", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Morrison und Nakamura, Frontiers in Bioscience 2011: Thermoregulation", "Eyolfson und Kollegen, European Journal of Applied Physiology 2001"]
+}

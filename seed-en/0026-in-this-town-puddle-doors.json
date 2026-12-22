@@ -1,0 +1,268 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-puddle-doors",
+ "niche": "Witz",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, every puddle is a door 🌧️",
+ "description": "In this town, every puddle takes you somewhere else. My dog jumps into one with a green edge and doesn't come back. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "puddles",
+  "dog",
+  "rain"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Where should your puddle take you?",
+ "thumb_text": [
+  "Puddle | jump and vanish",
+  "My dog didn't come back"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, every *puddle* is a door.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💧",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "You jump in, and you come out somewhere else.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🏖️"
+   }
+  },
+  {
+   "text": "Mom takes the one by the bus stop to work.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "rennt"
+    },
+    "objekt": "💼"
+   }
+  },
+  {
+   "text": "Me? I test a new one every day with my dog Biscuit.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🐕"
+   }
+  },
+  {
+   "text": "We've been to a circus, a lighthouse and a bathtub.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🛁",
+    "text": "Sorry, sir!"
+   }
+  },
+  {
+   "text": "The man in the bathtub was *not* amused.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "zeigt"
+    },
+    "objekt": "🛁"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🐕"
+   }
+  },
+  {
+   "text": "Until one morning we find a puddle with a green edge.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "stadt",
+    "objekt": "💧",
+    "text": "Where to?"
+   }
+  },
+  {
+   "text": "Biscuit jumps first. Splash.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🐕",
+    "text": "Splash"
+   }
+  },
+  {
+   "text": "I wait. Ten seconds. Thirty seconds. He doesn't come *back*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "⏰"
+   }
+  },
+  {
+   "text": "And then the sun comes out.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "☀️"
+   }
+  },
+  {
+   "text": "The puddle shrinks. Big as a pizza. Big as a plate.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "💧",
+    "text": "Big as a plate"
+   }
+  },
+  {
+   "text": "It drops you anywhere! You may never find him!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Big as a cookie now. My heart is pounding.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🍪"
+   }
+  },
+  {
+   "text": "That's when I realized: he always wants the same thing.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Doors take you where you *want* to be.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "💧",
+    "text": "Where you want"
+   }
+  },
+  {
+   "text": "I close my eyes, think of Biscuit, and jump.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "rennt",
+    "objekt": "🐕"
+   }
+  },
+  {
+   "text": "Plop. It smells like sausages. I know that smell.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🌭",
+    "text": "Is this ... home?"
+   }
+  },
+  {
+   "text": "Our own kitchen. Biscuit sits in front of the fridge.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🐕"
+   }
+  },
+  {
+   "text": "He only wanted breakfast. I hug him anyway.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🐕"
+   }
+  },
+  {
+   "text": "Now we eat first and jump later.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🥣"
+   }
+  },
+  {
+   "text": "In this town, every puddle is a door, and mine",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "💧",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "witz-block-stadt-puetze"
+}

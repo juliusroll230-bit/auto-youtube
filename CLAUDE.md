@@ -28,6 +28,9 @@ Julius sah im Baukasten „Nur noch wenige Skripte, morgen früh kommen neue“ 
 - **Jeden Tag 8 Skripte statt 5** in `seed/` (die 5 Plätze der Tabelle plus 3 Reserve: 1 Körper-Erklärvideo, 1 Fakten-Short, 1 weiteres Technik-Warum oder Geschichte), alle Regeln unverändert (Fakten mit zwei Quellen, hookcheck, Scroll-Test, Loop-Ende).
 - **Pausengrenze 25 statt 10:** den Tag nur auslassen, wenn mehr als 25 Skripte in `seed/` noch nicht in `docs/videos.json` stehen. Wenn die Zahl unter 15 fällt, noch einmal 5 mehr schreiben (Aufholtag).
 - Jeden Tag, bevor geschrieben wird, zählen und in der Antwort nennen, wie viele Skripte noch ungesendet liegen. Ehrlich bleiben: lieber ein Skript weniger als ein falscher Fakt.
+- **Alle Kanäle, eine Woche Vorrat (seit 22.12.2026, Julius: „behebe das Problem für immer“):** `seed-en/` unter 14 ungesendeten: bis zu 4 neue am Tag, `pixelkoerper/` unter 21: bis zu 5 neue am Tag.
+  Die App hilft mit (`nachschub.py`): sie warnt per Push, wenn der Vorrat eines Kanals keine 3 Tage mehr reicht (`WARN_TAGE`), und lässt Tiny Town Tales und Pixelkörper bei weniger als 2 Tagen Vorrat seltener senden
+  statt leer zu laufen (`strecken`, der Platz am Abend bleibt). Der Baukasten zeigt „Reicht noch ca. N Tage“. Skripte kommen erst auf den Server, wenn sie in main sind: offene Skript-PRs Julius immer nennen.
 - Die Karte im Baukasten meldet „wenige Skripte“ bei weniger als ca. 5 ungesendeten (`ablauf.py`). Zeigt sie das trotzdem, Julius sagen, den Updater neu zu starten und `Skripte holen` zu drücken (Kanal > Beheben).
 
 ## Keine Links in Beschreibungen (seit 15.12.2026, Julius' Regel, gilt vor allem anderen)
@@ -44,7 +47,7 @@ neuer Name **Pixelkörper** (deutsch) und ein englischer Kanal **Pixel Body** (d
 läuft jetzt im Modus `pixel` (`relax_mode`, Standard): `pixelkoerper.py`, `pixel/` (Baukasten), `server.post_relax_pixel`, Sendeplätze 12, 16, 19 Uhr.
 Die alten Modi wissen/doku/alt bleiben im Code, laufen aber nicht mehr.
 
-- **Tägliche Aufgabe: 3 Skripte am Tag** nach `pixelkoerper/NNNN-kurzer-name.json` (nächste freie Nummer), nur solange höchstens 9 ungesendete da liegen
+- **Tägliche Aufgabe: 3 Skripte am Tag** nach `pixelkoerper/NNNN-kurzer-name.json` (nächste freie Nummer), nur solange höchstens 9 ungesendete da liegen (seit 22.12. gilt der Vorrat oben: bis 21, und neue Skripte mit dem Körper-Baukasten)
   (nicht in `docs`-Verzeichnissen, sondern im Ordner `pixelkoerper/`). **Verschiedene Themen:** nie zwei Skripte am Tag mit demselben `intro`, jedes Thema einmal.
   Vorbilder: `0001-aufschuerfen` (Sturz), `0002-mueckenstich` (Mücke), `0003-sonnenbrand` (Sonne). Prüfen: `python3 -m pixel.film check pixelkoerper/NNNN-….json`
   (Texte, Ereignisse, Länge 14 bis 24 s), Probebild: `python3 -m pixel.film render skript.json ordner` (beide Sprachen, ca. 1 Minute).
@@ -59,6 +62,21 @@ Die alten Modi wissen/doku/alt bleiben im Code, laufen aber nicht mehr.
   (Blase, Gänsehaut, Schwitzen, Blauer Fleck, Brennnessel, Splitter, Papierschnitt, Verbrennung …): nichts doppeln, lieber ein Thema weniger als ein falsches. Keine Gesundheitsratschläge, nur „vereinfacht dargestellt“.
 - **Fakten:** nur belegte Abläufe, Zeiten als grobe Wörter (Minuten, Stunden, Tage), keine erfundenen Zahlen. Keine Stimme, keine fremde Musik (Musik und Geräusche erzeugt `pixel/film.py` selbst).
 - Test: `tests/pixelkoerper_test.py`. Ca. 17.12. Aufrufe der ersten Tage ansehen, ca. 28.12. Pixel Body gegen Pixelkörper vergleichen und Julius sagen.
+
+## Körper-Baukasten: neue Körper-Themen ohne neuen Code (seit 22.12.2026, gilt für alle neuen Pixelkörper-Skripte)
+
+Die 9 Haut-Skripte waren aufgebraucht und jedes neue Thema brauchte neuen Code. Mit `"bühne": "koerper"` (`pixel/koerper.py`) kommt ein Thema ganz aus dem Skript.
+Alle Felder und Längen wie oben (Titel, Haken, Phasen, `ende`, `frage`, `beschreibung`, `tags`, `quellen`), dazu:
+
+- `intro` = Lage der Figur: bad, essen, hitze, krank, laufen, lesen, muede, musik, pollen, schlafen, schreck, winter. `innen` = Bild im Körper: ader, auge, haut, kopf, muskel, ohr, rumpf, synapse.
+- Optional: `ort` (bad, kueche, nacht, park, schnee, schule, strand, strasse, zimmer), `ding` in der Hand (ball, blume, bohnen, brot, buch, chili, cola, eis, handy, kaffee, lampe, lautsprecher, milch, pfeffer, schokolade, spinne, tee, wasser, zitrone, zucker, zwiebel), `wo` die Kamera hineinfährt (arm, auge, bauch, bein, brust, kopf, mund, nase, ohr, stirn),
+  `effekt` (dampf, grummeln, hitze, kaelte, klopfen, licht, noten, schmerz, schreck, schweiss, schwindel, staub, traenen, zzz). Ohne Angabe gilt, was zur Lage passt.
+- Phasen wie beim Schnitt-Baukasten unten: `zeigen` {teil}, `fluss` {von, nach, teilchen}, `bewegen` {teil, bewegung}, `wandeln` {teil, farbe}, `zuenden` {teil}. Die Teile je Innenbild stehen in `koerper.INNEN[…]["teile"]`,
+  eigene Teile über `teile` (zusätzliche Formen auge, band, blutzelle, bogen, darm, fresszelle, gehirn, haar, herz, knochen, leber, lunge, magen, muskel, nerv, schnecke, tropfen, virus, zahn; `"spaeter": true` = erscheint erst mit seiner ersten Phase), `teile_aus`, `leitungen`. Neue Teilchen: abwehr, bakterien, blut, botenstoff, duft, eisen, essen, gasblase, hormon, koffein, milch, saeure, salz, schaerfe, schall, schleim, schweiss, speichel, staub, traene, virus.
+- Gut: 5 bis 6 Phasen, je 6 Schritte, `"langsam": true`; eine Frage, die jeder kennt („Warum …?“, „Was passiert, wenn …?“), am Ende eine Wendung („Es war nie heiß, es war ein Fehlalarm!“).
+- Vorbilder `0010-kaffee` bis `0032-virus`. Vor dem Schreiben alle Titel in `pixelkoerper/` ansehen, kein Thema doppelt. Nicht schreiben: „Was passiert, wenn du die Luft anhältst“ (Fakten waren nicht belegbar).
+  Freie Themen: Gähnen, blauer Fleck, Zahnweh, Niesen bei Licht, Jetlag, Durst, eingeschlafener Fuß, Rotwerden, Nasenbluten, Herzklopfen vor der Prüfung, Seitenstechen, Sodbrennen, Kitzeln, Erinnern, Farben sehen, Haarwuchs, Zähne putzen, Höhe.
+- Prüfen: `python3 -m pixel.film check …` und `blatt …`, Bogen ansehen. Test: `tests/pixel_koerper_test.py`.
 
 ## Schnitt-Baukasten für neue Pixel-Welten (Stufe B, seit 18.12.2026, Julius' Plan „6 Kanäle“)
 

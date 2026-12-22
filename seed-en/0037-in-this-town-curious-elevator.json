@@ -1,0 +1,277 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-curious-elevator",
+ "niche": "Witz",
+ "colors": [
+  "#4a2410",
+  "#ffc98a"
+ ],
+ "accent": "#ffe14d",
+ "title": "In this town, the elevator asks one question 🛗",
+ "description": "In this town, the elevator only moves if you answer its question. For most people it's easy. I got a hard one. A made-up story from the block world.\n\n#inthistown #story #shorts",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "elevator",
+  "question",
+  "tower"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would the elevator ask you?",
+ "thumb_text": [
+  "Elevator | answer or walk",
+  "It asked me why"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "segments": [
+  {
+   "text": "In this town, the *elevator* asks you one question.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🛗",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Answer it, and you go up. Lie, and it drops you in the basement.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🛗",
+    "text": "Liar!"
+   }
+  },
+  {
+   "text": "What did you eat? Who do you like? Did you *floss*?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "buero",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "schockiert"
+    },
+    "objekt": "🛗"
+   }
+  },
+  {
+   "text": "Our dentist hasn't taken the stairs in weeks.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🦷",
+    "text": "He never flosses"
+   }
+  },
+  {
+   "text": "Me? I bring Grandma soup on the twentieth floor.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "My question is always easy: What kind of soup?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🍲",
+    "text": "What kind of soup?"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Until one day the doors close, and it stays quiet.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🛗",
+    "text": "..."
+   }
+  },
+  {
+   "text": "Then it asks: Why did you come so *rarely* last month?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🛗"
+   }
+  },
+  {
+   "text": "I say: school. Bing. Basement.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🛗",
+    "text": "Basement"
+   }
+  },
+  {
+   "text": "I say: homework. Bing. Basement again.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "wut",
+    "aktion": "haende",
+    "objekt": "🛗"
+   }
+  },
+  {
+   "text": "The soup is getting cold. Third try. Fourth.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🍲",
+    "text": "Lukewarm"
+   }
+  },
+  {
+   "text": "Just take the stairs, kid!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "keller",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Twenty floors. I could. Nobody would ever know.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "But my stomach *hurts*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "That's when I realized: it isn't mean. It only wants the truth.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Because she forgets my name now. And that scares me.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "objekt": "🛗"
+   }
+  },
+  {
+   "text": "It's quiet for a long time. Then the light turns green.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🟢",
+    "text": "Going up"
+   }
+  },
+  {
+   "text": "Twentieth floor. Grandma opens and looks at me.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "staunen",
+     "aktion": "steht"
+    },
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Oh, the soup boy! My *favorite*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Now I come every day, and I tell her my name every time.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "haende"
+    },
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "In this town, the elevator asks you one question, and the hard ones",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🛗",
+    "kamera": "nah"
+   }
+  }
+ ],
+ "quelle": "idee-aufzug"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "0014-chili",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "kopf",
+  "ding": "chili",
+  "wo": "mund",
+  "effekt": "hitze",
+  "teile": [
+    {"id": "sensor", "form": "kiste", "pos": [250, 446], "groesse": [24, 18], "farbe": "#ffd23c"},
+    {"id": "luft", "form": "rund", "pos": [346, 330], "groesse": [12, 12], "farbe": "#a8dcf6"}
+  ],
+  "titel": {"de": "Was passiert, wenn du Chili isst? 🌶️", "en": "What happens when you eat chili? 🌶️"},
+  "haken": {"de": ["WARUM BRENNT", "CHILI SO SEHR?"], "en": ["WHY DOES CHILI", "BURN SO MUCH?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "mund", "nach": "zunge", "teilchen": "schaerfe", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["IM CHILI STECKT EIN STOFF:", "CAPSAICIN"], "en": ["CHILI CONTAINS", "A COMPOUND: CAPSAICIN"]}, "label": {"de": "CAPSAICIN", "en": "CAPSAICIN"}},
+    {"ereignis": "zeigen", "teil": "sensor", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["AUF DER ZUNGE SITZEN", "SENSOREN FÜR HITZE"], "en": ["YOUR TONGUE HAS", "SENSORS FOR HEAT"]}, "label": {"de": "HITZE-SENSOR", "en": "HEAT SENSOR"}},
+    {"ereignis": "zuenden", "teil": "sensor", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["CAPSAICIN DRÜCKT GENAU", "DIESEN HITZE-KNOPF"], "en": ["CAPSAICIN PUSHES", "EXACTLY THAT BUTTON"]}, "label": {"de": "FEHLALARM", "en": "FALSE ALARM"}},
+    {"ereignis": "fluss", "von": "sensor", "nach": "gehirn", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DEIN GEHIRN GLAUBT:", "DER MUND STEHT IN FLAMMEN"], "en": ["YOUR BRAIN THINKS", "YOUR MOUTH IS ON FIRE"]}, "label": {"de": "FEUER!", "en": "FIRE!"}},
+    {"ereignis": "fluss", "von": "nase", "nach": "luft", "teilchen": "schleim", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["ES LÖSCHT: DIE NASE LÄUFT,", "DU SCHWITZT"], "en": ["IT FIGHTS THE FIRE: RUNNY", "NOSE AND SWEAT"]}, "label": {"de": "LÖSCHEN", "en": "COOLING"}},
+    {"ereignis": "fluss", "von": "mund", "nach": "zunge", "teilchen": "milch", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["MILCH HILFT BESSER ALS", "WASSER, SIE LÖST DEN STOFF"], "en": ["MILK BEATS WATER,", "IT PICKS UP CAPSAICIN"]}, "label": {"de": "MILCH", "en": "MILK"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["ES WAR NIE HEISS,", "ES WAR EIN FEHLALARM!"], "en": ["IT WAS NEVER HOT,", "IT WAS A FALSE ALARM!"]}},
+  "frage": {"de": "Wie scharf isst du von 1 bis 10?", "en": "How spicy do you eat from 1 to 10?"},
+  "beschreibung": {"de": "Capsaicin aus Chili schaltet denselben Sensor an, der sonst Hitze meldet. Dein Gehirn hält das für Feuer. Pixel-Animation, vereinfacht dargestellt.", "en": "Capsaicin from chili switches on the same sensor that normally reports heat. Your brain reads it as fire. Pixel animation, simplified."},
+  "tags": {"de": ["Chili", "Capsaicin", "scharf essen", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["chili", "capsaicin", "spicy food", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Nobelpreis für Medizin 2021: Pressemitteilung (Hitze-Sensor TRPV1)", "NIH Director’s Blog: Capsaicin"]
+}

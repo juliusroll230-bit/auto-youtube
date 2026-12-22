@@ -1,0 +1,28 @@
+{
+  "id": "0015-schluckauf",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "rumpf",
+  "ding": "cola",
+  "wo": "bauch",
+  "teile": [
+    {"id": "stimmritze", "form": "rohr", "pos": [180, 110], "groesse": [40, 12], "farbe": "#ffd060"},
+    {"id": "mundluft", "form": "rund", "pos": [180, 44], "groesse": [30, 16], "farbe": "#a8dcf6"}
+  ],
+  "teile_aus": ["darm", "blase", "leber"],
+  "titel": {"de": "Was passiert bei Schluckauf? 😮", "en": "What happens when you get hiccups? 😮"},
+  "haken": {"de": ["WER MACHT DAS", "HICKS IN DIR?"], "en": ["WHAT MAKES YOU", "GO HIC?"]},
+  "phasen": [
+    {"ereignis": "bewegen", "teil": "magen", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["ZU VIEL SPRUDEL ODER ZU", "SCHNELL: DER MAGEN DRÜCKT"], "en": ["TOO MUCH FIZZ, TOO FAST:", "YOUR STOMACH PUSHES"]}, "label": {"de": "VOLLER MAGEN", "en": "FULL STOMACH"}},
+    {"ereignis": "fluss", "von": "magen", "nach": "zwerchfell", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DAS REIZT DIE NERVEN", "AM ZWERCHFELL"], "en": ["THAT IRRITATES THE", "NERVES OF THE DIAPHRAGM"]}, "label": {"de": "REIZ", "en": "TRIGGER"}},
+    {"ereignis": "bewegen", "teil": "zwerchfell", "bewegung": "hoch_runter", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DER GROSSE ATEMMUSKEL", "ZUCKT PLÖTZLICH ZUSAMMEN"], "en": ["YOUR BIG BREATHING MUSCLE", "SUDDENLY JERKS"]}, "label": {"de": "ZWERCHFELL", "en": "DIAPHRAGM"}},
+    {"ereignis": "fluss", "von": "mundluft", "nach": "luftroehre", "teilchen": "luft", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["LUFT SCHIESST RUCKARTIG", "IN DEINEN HALS"], "en": ["AIR RUSHES", "INTO YOUR THROAT"]}, "label": {"de": "LUFT", "en": "AIR"}},
+    {"ereignis": "zuenden", "teil": "stimmritze", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE STIMMRITZE KLAPPT", "SOFORT ZU: HICKS!"], "en": ["YOUR VOCAL CORDS", "SNAP SHUT: HIC!"]}, "label": {"de": "HICKS!", "en": "HIC!"}},
+    {"ereignis": "bewegen", "teil": "magen", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["BERUHIGT SICH DER MUSKEL,", "HÖRT ES VON SELBST AUF"], "en": ["WHEN THE MUSCLE CALMS", "DOWN, IT JUST STOPS"]}, "label": {"de": "RUHE", "en": "CALM"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["DAS HICKS IST EINE TÜR,", "DIE IN DIR ZUFÄLLT!"], "en": ["THE HIC IS A DOOR", "SLAMMING INSIDE YOU!"]}},
+  "frage": {"de": "Was ist dein Trick gegen Schluckauf?", "en": "What is your trick against hiccups?"},
+  "beschreibung": {"de": "Das Zwerchfell zuckt, Luft schießt in den Hals und die Stimmritze klappt zu: so entsteht das Hicks. Pixel-Animation, vereinfacht dargestellt.", "en": "The diaphragm jerks, air rushes in and the vocal cords snap shut: that is the hic. Pixel animation, simplified."},
+  "tags": {"de": ["Schluckauf", "Zwerchfell", "Magen", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["hiccups", "diaphragm", "stomach", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["StatPearls (NCBI Bookshelf): Hiccups", "Merck Manual: Hiccups"]
+}

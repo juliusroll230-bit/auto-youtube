@@ -6,11 +6,47 @@
  },
  "videos": [
   {
+   "id": "wOUqwQFlYmk",
+   "title": "Warum malte man Kriegsschiffe knallbunt an? 🚢",
+   "text": "Wahre Geschichte in der Blockwelt: Im Ersten Weltkrieg bekommen Schiffe wilde Streifen, und der Grund ist nicht Tarnung. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
+   "niche": "Geschichte",
+   "views": 6,
+   "published": "2026-12-22T16:36:35+00:00",
+   "thumb": "thumbs/wOUqwQFlYmk.jpg"
+  },
+  {
+   "id": "ixLCnVWzOYg",
+   "title": "Warum haben Schiffe eine Beule unter Wasser? 🚢",
+   "text": "Technik in der Blockwelt erklärt: Der Bugwulst vorn am Schiff spart bei großen Schiffen Treibstoff. Szene nachgespielt, die Fakten sind echt.",
+   "niche": "Wissen",
+   "views": 228,
+   "published": "2026-12-22T15:36:00+00:00",
+   "thumb": "thumbs/ixLCnVWzOYg.jpg"
+  },
+  {
+   "id": "xmL6OZ65Zbg",
+   "title": "Warum blutet die Nase so schnell? 👃",
+   "text": "Erklärt in der Blockwelt: Warum es vorn in der Nase so leicht blutet. Vereinfacht dargestellt, kein medizinischer Rat.",
+   "niche": "Wissen",
+   "views": 364,
+   "published": "2026-12-22T14:35:51+00:00",
+   "thumb": "thumbs/xmL6OZ65Zbg.jpg"
+  },
+  {
+   "id": "3_aPWn51KAY",
+   "title": "Warum hängt ein Lied in deinem Kopf fest? 🎵",
+   "text": "Erklärt in der Blockwelt: Was ein Ohrwurm ist, wie viele Menschen ihn kennen und was in einer Studie dagegen half.",
+   "niche": "Wissen",
+   "views": 799,
+   "published": "2026-12-22T13:36:14+00:00",
+   "thumb": "thumbs/3_aPWn51KAY.jpg"
+  },
+  {
    "id": "yVM2NOjZJVE",
    "title": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel 🚲",
    "text": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel. Und was, wenn ausgerechnet Klaras Klingel kaputtgeht? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 52,
+   "views": 433,
    "published": "2026-12-22T10:36:16+00:00",
    "thumb": "thumbs/yVM2NOjZJVE.jpg"
   },
@@ -19,7 +55,7 @@
    "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa geht jeden Morgen einen Umweg, und ich finde heraus, warum.",
    "niche": "Geschichte",
-   "views": 1008,
+   "views": 1022,
    "published": "2026-12-21T16:35:57+00:00",
    "thumb": "thumbs/nLs3acOAe40.jpg"
   },
@@ -28,7 +64,7 @@
    "title": "Warum steht Oma jeden Morgen am Gartentor? 🍎",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma wartet jeden Morgen am Gartentor, und ich finde heraus, auf wen.",
    "niche": "Geschichte",
-   "views": 802,
+   "views": 801,
    "published": "2026-12-21T15:36:13+00:00",
    "thumb": "thumbs/xRjpHhaKJCQ.jpg"
   },
@@ -37,7 +73,7 @@
    "title": "Welches Tier macht Würfel statt Kugeln? 🐾",
    "text": "Fakten in der Blockwelt: Der Wombat hinterlässt eckige Häufchen, und Forscher fanden 2018 heraus, wie das im Darm klappt.",
    "niche": "Wissen",
-   "views": 765,
+   "views": 775,
    "published": "2026-12-21T14:36:09+00:00",
    "thumb": "thumbs/wa9h-0ocVPE.jpg"
   },
@@ -46,7 +82,7 @@
    "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
    "text": "Fakten in der Blockwelt: Warum der Eiffelturm im Sommer ein paar Zentimeter höher wird.",
    "niche": "Wissen",
-   "views": 896,
+   "views": 902,
    "published": "2026-12-21T13:35:43+00:00",
    "thumb": "thumbs/JsDkICp9aoM.jpg"
   },
@@ -55,7 +91,7 @@
    "title": "Wie heiß ist ein Blitz wirklich? ⚡",
    "text": "Fakten in der Blockwelt: Wie heiß ein Blitz wird, warum es donnert und wie du die Entfernung zum Gewitter schätzt.",
    "niche": "Wissen",
-   "views": 327,
+   "views": 346,
    "published": "2026-12-21T10:36:42+00:00",
    "thumb": "thumbs/qN6dGmMEcsA.jpg"
   },
@@ -64,7 +100,7 @@
    "title": "Warum wird Honig nie schlecht? 🍯",
    "text": "Erklärt in der Blockwelt: Warum Honig im Schrank nicht verdirbt, obwohl er aus Nektar besteht.",
    "niche": "Wissen",
-   "views": 1015,
+   "views": 1020,
    "published": "2026-12-20T16:35:58+00:00",
    "thumb": "thumbs/7hNHGuqFN18.jpg"
   },
@@ -73,7 +109,7 @@
    "title": "Was knackt da in deinem Finger? 🤞",
    "text": "Erklärt in der Blockwelt: Woher das Knacken im Gelenk kommt und was ein Arzt mit 60 Jahren Selbstversuch herausfand.",
    "niche": "Wissen",
-   "views": 1112,
+   "views": 1119,
    "published": "2026-12-20T15:35:34+00:00",
    "thumb": "thumbs/HaVCn6s5-K4.jpg"
   },
@@ -82,7 +118,7 @@
    "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
    "text": "In dieser Stadt gibt jeder jedem Baum die Hand. Und was, wenn ausgerechnet mein Kaktus Karl mitmachen soll? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 916,
+   "views": 992,
    "published": "2026-12-20T13:36:15+00:00",
    "thumb": "thumbs/15bqsxTiRT4.jpg"
   },
@@ -91,7 +127,7 @@
    "title": "In dieser Stadt versteckt sich in jedem Bild eine Katze 🐈",
    "text": "In dieser Stadt versteckt sich in jedem Bild eine Katze. Und was, wenn sie sich ausgerechnet auf dem Familienfoto weigert? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 966,
+   "views": 967,
    "published": "2026-12-20T11:35:59+00:00",
    "thumb": "thumbs/rTCYOKdnIAI.jpg"
   },
@@ -100,45 +136,9 @@
    "title": "Warum schickte er Elefanten über die Brücke? 🐘",
    "text": "Wahre Geschichte in der Blockwelt: Eine neue Brücke bekommt einen schlechten Ruf, und ein Zirkuschef beweist das Gegenteil. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
    "niche": "Geschichte",
-   "views": 876,
+   "views": 877,
    "published": "2026-12-20T09:36:20+00:00",
    "thumb": "thumbs/1m0bd1rgDVo.jpg"
-  },
-  {
-   "id": "OHvxJynnM30",
-   "title": "Warum darf sich die Golden Gate Bridge bewegen? 🌉",
-   "text": "Technik in der Blockwelt erklärt: Eine große Hängebrücke muss sich bewegen dürfen. Szene nachgespielt, die Fakten sind echt.",
-   "niche": "Wissen",
-   "views": 749,
-   "published": "2026-12-19T16:36:07+00:00",
-   "thumb": "thumbs/OHvxJynnM30.jpg"
-  },
-  {
-   "id": "tPDeLqGBtqI",
-   "title": "Warum schrumpeln deine Finger im Wasser? 🛁",
-   "text": "Erklärt in der Blockwelt: Warum deine Fingerspitzen im Bad Falten bekommen und wozu das gut sein könnte.",
-   "niche": "Wissen",
-   "views": 1010,
-   "published": "2026-12-19T15:35:52+00:00",
-   "thumb": "thumbs/tPDeLqGBtqI.jpg"
-  },
-  {
-   "id": "Tmk7Q5ep5Vw",
-   "title": "Warum Opa jeden Abend eine Lampe ins Fenster stellt 💡",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa stellt jeden Abend eine Lampe ins Fenster, und gegenüber blinkt etwas zurück.",
-   "niche": "Geschichte",
-   "views": 987,
-   "published": "2026-12-19T13:35:53+00:00",
-   "thumb": "thumbs/Tmk7Q5ep5Vw.jpg"
-  },
-  {
-   "id": "tXSgrxpx7_c",
-   "title": "In dieser Stadt kommt jeder Papierflieger zurück ✈️",
-   "text": "In dieser Stadt kommt jeder Papierflieger zu dem zurück, der ihn gefaltet hat. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 634,
-   "published": "2026-12-17T15:36:23+00:00",
-   "thumb": "thumbs/tXSgrxpx7_c.jpg"
   }
  ]
 }

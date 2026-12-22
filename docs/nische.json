@@ -1,5 +1,5 @@
 {
- "videos": 160,
+ "videos": 161,
  "median": 837,
  "titel_muster": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "value": "Warum …?",
-   "videos": 57,
-   "median": 879,
+   "videos": 58,
+   "median": 882,
    "faktor": 1.05
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 16,
+   "videos": 17,
    "median": 854,
    "faktor": 1.02
   },
@@ -98,7 +98,7 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 84,
+   "videos": 85,
    "median": 868,
    "faktor": 1.04
   },
@@ -113,7 +113,7 @@
   {
    "value": "Zahl/Rekord",
    "videos": 11,
-   "median": 876,
+   "median": 877,
    "faktor": 1.05
   },
   {
@@ -124,7 +124,7 @@
   },
   {
    "value": "Ich-Moment",
-   "videos": 4,
+   "videos": 5,
    "median": 854,
    "faktor": 1.02
   },
@@ -156,7 +156,7 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 132,
+   "videos": 133,
    "median": 867,
    "faktor": 1.04
   },
@@ -177,7 +177,7 @@
   },
   {
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1112,
+   "views": 1119,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json",
    "welt": "Blockwelt"
@@ -229,7 +229,7 @@
   {
    "slug": "erklaert-block-fingerknacken",
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1112,
+   "views": 1119,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json"
   },
@@ -278,7 +278,7 @@
   {
    "slug": "erklaert-block-honig-verdirbt-nicht",
    "title": "Warum wird Honig nie schlecht? 🍯",
-   "views": 1015,
+   "views": 1020,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   },
@@ -297,6 +297,6 @@
    "skript": "seed/0374-erklaert-warum-augenringe.json"
   }
  ],
- "updated_at": "2026-12-22T11:55:48+00:00",
+ "updated_at": "2026-12-22T17:52:48+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

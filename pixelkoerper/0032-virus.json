@@ -1,0 +1,28 @@
+{
+  "id": "0032-virus",
+  "bühne": "koerper",
+  "intro": "krank",
+  "innen": "ader",
+  "wo": "nase",
+  "effekt": "schmerz",
+  "teile": [
+    {"id": "virus", "form": "virus", "pos": [70, 270], "groesse": [64, 64], "farbe": "#78d25a"},
+    {"id": "zelle", "form": "zelle", "pos": [180, 400], "groesse": [84, 70], "farbe": "#f0a070"}
+  ],
+  "teile_aus": ["rote_zelle"],
+  "titel": {"de": "Was passiert, wenn ein Virus in dich kommt? 🦠", "en": "What happens when a virus gets inside you? 🦠"},
+  "haken": {"de": ["WER GEWINNT:", "VIRUS ODER DU?"], "en": ["WHO WINS:", "THE VIRUS OR YOU?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "virus", "nach": "zelle", "teilchen": "virus", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["EIN VIRUS SCHLEICHT SICH", "IN EINE DEINER ZELLEN"], "en": ["A VIRUS SNEAKS INTO", "ONE OF YOUR CELLS"]}, "label": {"de": "VIRUS", "en": "VIRUS"}},
+    {"ereignis": "bewegen", "teil": "zelle", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DIE ZELLE MUSS NUN", "LAUTER VIREN BAUEN"], "en": ["NOW THE CELL HAS TO", "BUILD MORE VIRUSES"]}, "label": {"de": "GEKAPERT", "en": "HIJACKED"}},
+    {"ereignis": "fluss", "von": "weisse_zelle", "nach": "zelle", "teilchen": "abwehr", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["ABWEHRZELLEN FINDEN SIE", "UND ZERSTÖREN SIE"], "en": ["IMMUNE CELLS FIND IT", "AND DESTROY IT"]}, "label": {"de": "ABWEHR", "en": "DEFENSE"}},
+    {"ereignis": "fluss", "von": "weisse_zelle", "nach": "virus", "teilchen": "eisen", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["ANTIKÖRPER ERKENNEN DAS", "VIRUS UND HEFTEN SICH DRAN"], "en": ["ANTIBODIES SPOT THE VIRUS", "AND STICK TO IT"]}, "label": {"de": "ANTIKÖRPER", "en": "ANTIBODIES"}},
+    {"ereignis": "bewegen", "teil": "virus", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["SO WIRD ES UNSCHÄDLICH", "GEMACHT"], "en": ["THAT KNOCKS", "THE VIRUS OUT"]}, "label": {"de": "BESIEGT", "en": "BEATEN"}},
+    {"ereignis": "zuenden", "teil": "weisse_zelle", "schritte": 6, "langsam": true, "zeit": "jahre", "text": {"de": ["EINIGE ZELLEN MERKEN SICH", "DAS VIRUS FÜR SPÄTER"], "en": ["SOME CELLS REMEMBER", "THE VIRUS FOR LATER"]}, "label": {"de": "GEDÄCHTNIS", "en": "MEMORY"}}
+  ],
+  "ende": {"zeit": "jahre", "text": {"de": ["DEIN KÖRPER MERKT SICH", "VIELE GEGNER JAHRELANG!"], "en": ["YOUR BODY REMEMBERS", "MANY ENEMIES FOR YEARS!"]}},
+  "frage": {"de": "Wie oft im Jahr bist du erkältet?", "en": "How often do you catch a cold each year?"},
+  "beschreibung": {"de": "Ein Virus kapert eine Zelle, die Abwehr zerstört sie, Antikörper heften sich an und Gedächtniszellen merken sich den Gegner. Pixel-Animation, vereinfacht dargestellt.", "en": "A virus hijacks a cell, the immune system destroys it, antibodies latch on and memory cells remember the enemy. Pixel animation, simplified."},
+  "tags": {"de": ["Virus", "Immunsystem", "Erkältung", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["virus", "immune system", "cold", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["OpenLearn (Open University): How does the human body fight viral infection", "Memory B cells (PubMed Central, PMC7247032)"]
+}

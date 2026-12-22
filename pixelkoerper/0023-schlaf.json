@@ -1,0 +1,22 @@
+{
+  "id": "0023-schlaf",
+  "bühne": "koerper",
+  "intro": "schlafen",
+  "innen": "kopf",
+  "wo": "stirn",
+  "titel": {"de": "Was passiert, wenn du schläfst? 😴", "en": "What happens while you sleep? 😴"},
+  "haken": {"de": ["WAS TUT DEIN KOPF", "JEDE NACHT?"], "en": ["WHAT DOES YOUR", "BRAIN DO AT NIGHT?"]},
+  "phasen": [
+    {"ereignis": "wandeln", "teil": "gehirn", "farbe": "#8a90d8", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DU SCHLÄFST EIN: PULS UND", "ATEM WERDEN RUHIGER"], "en": ["YOU DRIFT OFF: PULSE AND", "BREATHING SLOW DOWN"]}, "label": {"de": "EINSCHLAFEN", "en": "DRIFTING OFF"}},
+    {"ereignis": "bewegen", "teil": "gehirn", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["IM TIEFSCHLAF TANKT", "DEIN KÖRPER KRAFT"], "en": ["IN DEEP SLEEP YOUR BODY", "RECHARGES"]}, "label": {"de": "TIEFSCHLAF", "en": "DEEP SLEEP"}},
+    {"ereignis": "zuenden", "teil": "gehirn", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["NACH ETWA 90 MINUTEN", "WIRD DEIN GEHIRN FAST WACH"], "en": ["AFTER ABOUT 90 MINUTES", "YOUR BRAIN ALMOST WAKES UP"]}, "label": {"de": "TRAUMSCHLAF", "en": "DREAM SLEEP"}},
+    {"ereignis": "bewegen", "teil": "auge", "bewegung": "zittert", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DIE AUGEN ZUCKEN SCHNELL:", "JETZT TRÄUMST DU"], "en": ["YOUR EYES DART AROUND:", "NOW YOU ARE DREAMING"]}, "label": {"de": "REM-SCHLAF", "en": "REM SLEEP"}},
+    {"ereignis": "wandeln", "teil": "nerv", "farbe": "#6a6a80", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["ARME UND BEINE SIND WIE", "ABGESCHALTET"], "en": ["ARMS AND LEGS ARE", "SWITCHED OFF"]}, "label": {"de": "GELÄHMT", "en": "PARALYZED"}},
+    {"ereignis": "fluss", "von": "auge", "nach": "gehirn", "teilchen": "strom", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["UND WAS DU GELERNT HAST,", "WIRD ABGESPEICHERT"], "en": ["AND WHAT YOU LEARNED", "GETS SAVED"]}, "label": {"de": "SPEICHERN", "en": "SAVING"}}
+  ],
+  "ende": {"zeit": "stunden", "text": {"de": ["DU LIEGST NUR DA,", "DEIN KOPF ARBEITET!"], "en": ["YOU JUST LIE THERE,", "YOUR BRAIN WORKS!"]}},
+  "frage": {"de": "Was hast du heute Nacht geträumt?", "en": "What did you dream last night?"},
+  "beschreibung": {"de": "Tiefschlaf, zuckende Augen, abgeschaltete Muskeln und ein Gehirn, das Gelerntes festigt: so sieht deine Nacht von innen aus. Pixel-Animation, vereinfacht dargestellt.", "en": "Deep sleep, darting eyes, switched-off muscles and a brain that stores what you learned: your night from the inside. Pixel animation, simplified."},
+  "tags": {"de": ["Schlaf", "Träume", "Gehirn", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["sleep", "dreams", "brain", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["NINDS: Brain Basics, Understanding Sleep", "NICHD: What happens during sleep"]
+}

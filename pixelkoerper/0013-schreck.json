@@ -1,0 +1,27 @@
+{
+  "id": "0013-schreck",
+  "bühne": "koerper",
+  "intro": "schreck",
+  "innen": "rumpf",
+  "wo": "brust",
+  "teile": [
+    {"id": "niere", "form": "rund", "pos": [118, 452], "groesse": [34, 50], "farbe": "#c06058"},
+    {"id": "druese", "form": "rund", "pos": [118, 424], "groesse": [30, 16], "farbe": "#ffd060"}
+  ],
+  "teile_aus": ["darm", "blase"],
+  "titel": {"de": "Was passiert, wenn du dich erschreckst? 😱", "en": "What happens when you get scared? 😱"},
+  "haken": {"de": ["WAS TUT EIN", "SCHRECK IN DIR?"], "en": ["WHAT DOES A SCARE", "DO INSIDE YOU?"]},
+  "phasen": [
+    {"ereignis": "zuenden", "teil": "niere", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["ZWEI KLEINE DRÜSEN ÜBER", "DEN NIEREN SCHLAGEN ALARM"], "en": ["TWO SMALL GLANDS ABOVE", "THE KIDNEYS HIT THE ALARM"]}, "label": {"de": "NEBENNIERE", "en": "ADRENAL GLAND"}},
+    {"ereignis": "fluss", "von": "niere", "nach": "herz", "teilchen": "hormon", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["ADRENALIN SCHIESST", "IN DEIN BLUT"], "en": ["ADRENALINE SHOOTS", "INTO YOUR BLOOD"]}, "label": {"de": "ADRENALIN", "en": "ADRENALINE"}},
+    {"ereignis": "bewegen", "teil": "herz", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DEIN HERZ SCHLÄGT", "SCHNELLER UND KRÄFTIGER"], "en": ["YOUR HEART BEATS", "FASTER AND HARDER"]}, "label": {"de": "HERZ", "en": "HEART"}},
+    {"ereignis": "bewegen", "teil": "lunge", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE ATEMWEGE WERDEN WEIT:", "MEHR LUFT FÜR DICH"], "en": ["YOUR AIRWAYS OPEN WIDE:", "MORE AIR FOR YOU"]}, "label": {"de": "MEHR LUFT", "en": "MORE AIR"}},
+    {"ereignis": "fluss", "von": "leber", "nach": "herz", "teilchen": "zucker", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE LEBER GIBT ZUCKER", "AB: SOFORT ENERGIE"], "en": ["THE LIVER RELEASES SUGAR:", "INSTANT ENERGY"]}, "label": {"de": "ENERGIE", "en": "ENERGY"}},
+    {"ereignis": "wandeln", "teil": "magen", "farbe": "#8a7a86", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE VERDAUUNG MACHT PAUSE,", "SIE IST JETZT UNWICHTIG"], "en": ["DIGESTION TAKES A BREAK,", "IT CAN WAIT"]}, "label": {"de": "PAUSE", "en": "ON HOLD"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["DEIN KÖRPER IST BEREIT,", "WEGEN EINER SPINNE!"], "en": ["YOUR BODY IS BATTLE READY,", "ALL FOR ONE SPIDER!"]}},
+  "frage": {"de": "Wovor hast du dich zuletzt richtig erschreckt?", "en": "What scared you the last time?"},
+  "beschreibung": {"de": "Adrenalin aus den Nebennieren macht Herz, Atemwege und Energie in Sekunden startklar. Die Verdauung muss warten. Pixel-Animation, vereinfacht dargestellt.", "en": "Adrenaline from the adrenal glands gets your heart, airways and energy ready within seconds. Digestion has to wait. Pixel animation, simplified."},
+  "tags": {"de": ["Adrenalin", "Schreck", "Herz", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["adrenaline", "scared", "heart", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Society for Endocrinology (You and Your Hormones): Adrenaline", "Cleveland Clinic: Epinephrine (Adrenaline)"]
+}
