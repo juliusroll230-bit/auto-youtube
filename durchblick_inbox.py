@@ -27,9 +27,10 @@ ZU_SPAET = 3 * 3600                     # Platz länger verpasst (Server aus): n
 AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange behalten (TikTok nimmt sie von hier)
 
 # Kanäle, für die der PC baut. „freigabe“: erst Julius fragen. „ersatz“: Kanal, der genommen wird, solange kein eigener verbunden ist.
+# „umbau“: alter Kanal, der zu diesem wird (Julius 22.12.: „How Is It Built wandeln wir um“), siehe umwandeln().
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS},
-    "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (12, 17, 20)},
+    "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19)},
 }
@@ -58,6 +59,26 @@ def set_einstellungen(kanal, freigabe=None, pause=None):
         alle[kanal] = own
         store.save_config(pc_kanaele=alle)
     return einstellungen(kanal)
+
+
+def umwandeln():
+    """Einmal beim Start: Ist der alte Kanal („umbau“) noch verbunden und der neue nicht, gehört die Verbindung ab jetzt dem neuen. Gibt die Namen zurück."""
+    fertig = []
+    with store.LOCK:
+        xk = dict(store.config().get("xk") or {})
+        for kanal, k in KANAELE.items():
+            alt = xk.get(k.get("umbau")) or {}
+            if not alt.get("token") or (xk.get(kanal) or {}).get("token"):
+                continue
+            info = store.read(f"xkchannel_{k['umbau']}.json", None)
+            if info:
+                store.write(f"xkchannel_{kanal}.json", info)
+            xk[kanal] = {**(xk.get(kanal) or {}), "token": alt["token"], "expired": False}
+            xk.pop(k["umbau"])
+            fertig.append((k["name"], (info or {}).get("title") or k["umbau"]))
+        if fertig:
+            store.save_config(xk=xk)
+    return fertig
 
 
 def zugang(kanal, cfg=None):

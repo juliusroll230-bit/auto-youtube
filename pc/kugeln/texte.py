@@ -5,28 +5,82 @@ STUECK = {"bergkoenig": {"en": "In the Hall of the Mountain King", "de": "die Ha
           "freude": {"en": "Ode to Joy", "de": "Ode an die Freude"},
           "jingle": {"en": "Jingle Bells", "de": "Jingle Bells"}}
 
-HAKEN = {
-    "en": ["How many fit inside?", "Every squeeze makes two", "One ball. One gear.", "Guess the last number", "Every squeeze plays a note"],
-    "de": ["Wie viele passen rein?", "Jedes Quetschen macht zwei", "Eine Kugel, ein Zahnrad", "Rate die letzte Zahl", "Jedes Quetschen spielt einen Ton"],
+# art: Sprache: [(Haken im Bild, Titel), ...]
+SPRUECHE = {
+    "kranz": {
+        "en": [("How many fit inside?", "How many balls fit inside? 😮"), ("Every squeeze makes two", "Every squeeze makes two 🔴🔴"),
+               ("One ball. One gear.", "1 ball vs 1 gear ⚙️"), ("Every squeeze plays a note", "This gear plays {stueck} 🎵"),
+               ("Guess the last number", "Guess the last number 🔢")],
+        "de": [("Wie viele passen rein?", "Wie viele Kugeln passen rein? 😮"), ("Jedes Quetschen macht zwei", "Jedes Quetschen macht zwei 🔴🔴"),
+               ("Eine Kugel, ein Zahnrad", "1 Kugel gegen 1 Zahnrad ⚙️"), ("Jedes Quetschen spielt einen Ton", "Dieses Zahnrad spielt {stueck} 🎵"),
+               ("Rate die letzte Zahl", "Rate die letzte Zahl 🔢")]},
+    "sicheln": {
+        "en": [("Every cut makes two", "Every cut makes two ✂️"), ("Do not get cut", "How long until it bursts? ⚔️"),
+               ("One ball. Two blades.", "1 ball vs 2 blades ⚔️"), ("Every cut plays a note", "These blades play {stueck} 🎵"),
+               ("Watch the blades cross", "What happens when the blades cross? 😮")],
+        "de": [("Jeder Schnitt macht zwei", "Jeder Schnitt macht zwei ✂️"), ("Wann platzt sie?", "Wann platzt die große Kugel? ⚔️"),
+               ("Eine Kugel, zwei Klingen", "1 Kugel gegen 2 Klingen ⚔️"), ("Jeder Schnitt spielt einen Ton", "Diese Klingen spielen {stueck} 🎵"),
+               ("Achte auf die Klingen", "Was passiert, wenn sich die Klingen kreuzen? 😮")]},
+    "zwei": {
+        "en": [("Two gears. One ball.", "1 ball vs 2 gears ⚙️⚙️"), ("Twice the squeeze", "Two gears, twice the squeeze 😮"),
+               ("Can it hold them all?", "Can the glass hold them all? 🔮"), ("Two gears play a song", "Two gears play {stueck} 🎵"),
+               ("Wait for the end", "How full can it get? 💥")],
+        "de": [("Zwei Zahnräder, eine Kugel", "1 Kugel gegen 2 Zahnräder ⚙️⚙️"), ("Doppelt gequetscht", "Zwei Zahnräder quetschen doppelt 😮"),
+               ("Hält das Glas das aus?", "Hält das Glas das aus? 🔮"), ("Zwei Zahnräder spielen ein Lied", "Zwei Zahnräder spielen {stueck} 🎵"),
+               ("Wie voll wird es?", "Wie voll kann es werden? 💥")]},
+    "mahlwerk": {
+        "en": [("It never stops doubling", "It never stops doubling 😮"), ("One gear vs one ball", "Big gear vs tiny ball ⚙️"),
+               ("How long until it bursts?", "How long until it bursts? 💥"), ("The mill plays a song", "This mill plays {stueck} 🎵"),
+               ("Pick a number now", "Pick a number before it bursts 🔢")],
+        "de": [("Es hört nicht auf", "Sie verdoppeln sich immer weiter 😮"), ("Ein Zahnrad, eine Kugel", "Großes Zahnrad gegen kleine Kugel ⚙️"),
+               ("Wann platzt sie?", "Wann platzt sie? 💥"), ("Die Mühle spielt ein Lied", "Diese Mühle spielt {stueck} 🎵"),
+               ("Such dir eine Zahl aus", "Welche Zahl steht am Ende da? 🔢")]},
 }
-TITEL = {
-    "en": ["How many balls fit inside? 😮", "Every squeeze makes two 🔴🔴", "1 ball vs 1 gear ⚙️", "Guess the last number 🔢", "This gear plays {stueck} 🎵"],
-    "de": ["Wie viele Kugeln passen rein? 😮", "Jedes Quetschen macht zwei 🔴🔴", "1 Kugel gegen 1 Zahnrad ⚙️", "Rate die letzte Zahl 🔢", "Dieses Zahnrad spielt {stueck} 🎵"],
+
+# Duell: Name links, Name rechts, Titel
+DUELL = {
+    "zahl": {"en": ("1 GEAR", "2 GEARS", "1 gear vs 2 gears: which bursts first? ⚙️"),
+             "de": ("1 ZAHNRAD", "2 ZAHNRÄDER", "1 gegen 2 Zahnräder: Wer platzt zuerst? ⚙️")},
+    "klingen": {"en": ("GEAR", "BLADES", "Gear vs blades: which bursts first? ⚔️"),
+                "de": ("ZAHNRAD", "KLINGEN", "Zahnrad gegen Klingen: Wer platzt zuerst? ⚔️")},
+    "groesse": {"en": ("SMALL GEAR", "BIG GEAR", "Small gear vs big gear: who wins? 😮"),
+                "de": ("KLEINES RAD", "GROSSES RAD", "Kleines gegen großes Zahnrad: Wer gewinnt? 😮")},
+    "ort": {"en": ("STANDING", "ROLLING", "Standing gear vs rolling gear 😮"),
+            "de": ("STEHT", "ROLLT", "Stehendes gegen rollendes Zahnrad 😮")},
+    "ecken": {"en": ("BLADES", "MILL", "Blades vs mill: pick a side 👀"),
+              "de": ("KLINGEN", "MÜHLE", "Klingen gegen Mühle: Für wen bist du? 👀")},
 }
+DUELL_HAKEN = {"en": ["Which one bursts first?", "Pick a side", "Left or right?"], "de": ["Welche platzt zuerst?", "Für wen bist du?", "Links oder rechts?"]}
+SIEG = {"en": "WINNER", "de": "SIEGER"}
+
 TEXT = {
-    "en": ("One small ball, one gear, one big glass ball. Every squeeze turns one ball into two and plays the next note of {stueck}. "
+    "en": ("One small ball inside one big glass ball. Every {was} turns one ball into two and plays the next note of {stueck}. "
            "What was your guess for the last number?\n\nSimulation and sound made by us. The tune is in the public domain."),
-    "de": ("Eine kleine Kugel, ein Zahnrad, eine große Glaskugel. Jedes Quetschen macht aus einer Kugel zwei und spielt den nächsten Ton "
+    "de": ("Eine kleine Kugel in einer großen Glaskugel. Jedes {was} macht aus einer Kugel zwei und spielt den nächsten Ton "
            "({stueck}). Welche Zahl hast du am Ende geraten?\n\nSimulation und Ton selbst gemacht. Die Melodie ist gemeinfrei."),
+}
+WAS = {"en": ("squeeze", "cut"), "de": ("Quetschen", "Schneiden")}
+TEXT_DUELL = {
+    "en": ("Two glass balls, one small ball in each. Every hit turns one ball into two. The first glass ball that is full bursts and wins. "
+           "Which side did you pick?\n\nSimulation and sound made by us. The tune is {stueck} and it is in the public domain."),
+    "de": ("Zwei Glaskugeln, in jeder eine kleine Kugel. Jeder Treffer macht aus einer Kugel zwei. Die erste volle Glaskugel platzt und gewinnt. "
+           "Welche Seite hattest du?\n\nSimulation und Ton selbst gemacht. Die Melodie ({stueck}) ist gemeinfrei."),
 }
 TAGS = {
     "en": ["satisfying", "simulation", "balls", "gear", "physics", "oddly satisfying", "3d animation", "blender", "marble", "shorts"],
     "de": ["befriedigend", "simulation", "kugeln", "zahnrad", "physik", "satisfying", "3d animation", "blender", "murmeln", "shorts"],
 }
+EXTRA = {"sicheln": {"en": "blades", "de": "klingen"}, "duell": {"en": "versus", "de": "duell"}}
 
 
-def bauen(seed, sprache, anzahl, melodie, rng=None):
-    i = seed % len(HAKEN[sprache])
+def bauen(seed, sprache, anzahl, melodie, art="kranz", duell=None):
     st = STUECK[melodie][sprache]
-    return {"haken": HAKEN[sprache][i], "titel": TITEL[sprache][i].format(stueck=st), "beschreibung": TEXT[sprache].format(stueck=st),
-            "tags": TAGS[sprache], "anzahl": anzahl}
+    runde = (seed - 1) // 5                        # jeden Tag ein anderer Spruch je Art
+    tags = TAGS[sprache][:-1] + ([EXTRA[art][sprache]] if art in EXTRA else []) + ["shorts"]
+    if art == "duell":
+        links, rechts, titel = DUELL[duell][sprache]
+        return {"haken": DUELL_HAKEN[sprache][runde % 3], "titel": titel, "beschreibung": TEXT_DUELL[sprache].format(stueck=st), "tags": tags,
+                "anzahl": anzahl, "namen": (links, rechts), "sieg": SIEG[sprache]}
+    haken, titel = SPRUECHE[art][sprache][runde % 5]
+    return {"haken": haken, "titel": titel.format(stueck=st), "tags": tags, "anzahl": anzahl,
+            "beschreibung": TEXT[sprache].format(stueck=st, was=WAS[sprache][art == "sicheln"])}

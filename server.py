@@ -1531,6 +1531,31 @@ def pc_upload(kanal, spec, path):
         raise
 
 
+PC_AUFTRITT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pc-kanaele")
+
+
+def pc_auftritt():
+    """Banner, Wasserzeichen und Kanaltext für PC-Kanäle mit „auftritt“, je verbundenem Kanal einmal (bei Fehler einmal am Tag neu).
+    Name und Profilbild gehen nur von Hand in YouTube Studio."""
+    import durchblick_inbox as di
+    for kanal, k in di.KANAELE.items():
+        x = (store.config().get("xk") or {}).get(kanal) or {}
+        ordner = os.path.join(PC_AUFTRITT, kanal)
+        if not k.get("auftritt") or not x.get("token") or x.get("auftritt") == k["auftritt"] or time.time() - (x.get("auftritt_versuch") or 0) < 86400:
+            continue
+        store.xk_set(kanal, auftritt_versuch=time.time())
+        try:
+            with open(os.path.join(ordner, "text.json"), encoding="utf-8") as fh:
+                text = json.load(fh)
+            cfg = di.zugang(kanal)
+            yt.set_branding(cfg, os.path.join(ordner, "banner.jpg"), text["beschreibung"], text["stichwoerter"], language="en", country="US")
+            store.xk_set(kanal, auftritt=k["auftritt"])
+            store.log("ok", f"{k['name']}: Banner und Kanaltext gesetzt. Name „{k['auftritt']}“ und Profilbild bitte selbst in YouTube Studio ändern.")
+            yt.set_watermark(cfg, os.path.join(ordner, "wasserzeichen.png"))
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"{k['name']}: Auftritt nicht ganz gesetzt: {e}")
+
+
 def _pc_kanaele():
     import durchblick_inbox as di
     try:
@@ -1543,8 +1568,14 @@ def durchblick_worker():
     """Jede Minute: Videos vom PC zur Sendezeit hochladen (Durchblick nach Freigabe, die anderen von selbst). Ohne verbundenen Kanal passiert nichts."""
     import durchblick_inbox as di
     last_clean = 0.0
+    try:
+        for neu, alt in di.umwandeln():
+            store.log("ok", f"Der Kanal „{alt}“ ist jetzt der Kanal für {neu}. Die Videos vom PC laufen ab sofort dort.")
+    except Exception as e:  # noqa: BLE001
+        print("PC-Kanal umwandeln:", repr(e), flush=True)
     while True:
         try:
+            pc_auftritt()
             for name in di.upload_due(pc_upload):
                 meta = di.meta_of(name)
                 store.log("ok", f"Gepostet ({di.KANAELE[di.kanal_von(meta)]['name']}): {meta.get('titel', name)}", agent="publisher", kind="posted", source="youtube")
@@ -1761,8 +1792,9 @@ def connect_xk_channel(xid):
         others += [(store.read(f"xkchannel_{o}.json", {}) or {}).get("id") for o in store.xk_state() if o != xid]
         if ch["id"] in [o for o in others if o]:
             raise RuntimeError(f"Das ist ein Kanal, der schon verbunden ist. Wähle bei Google den neuen Kanal „{name}“ aus.")
+        neu = {} if (store.read(f"xkchannel_{xid}.json", None) or {}).get("id") == ch["id"] else {"auftritt": "", "auftritt_versuch": 0}
         store.write(f"xkchannel_{xid}.json", ch)
-        store.xk_set(xid, token=token, expired=False)
+        store.xk_set(xid, token=token, expired=False, **neu)          # anderer Kanal als vorher: Banner und Kanaltext noch einmal setzen
         status["connect_xk"][xid] = {"status": "verbunden"}
         store.log("ok", f"{name} verbunden: {ch.get('title', 'YouTube')}. Sobald dein PC Videos schickt, lädt die App sie hoch.")
     except Exception as e:

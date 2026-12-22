@@ -70,10 +70,15 @@ def mischen(ereignisse, seed=1, melodie=None):
     voll, knall = ereignisse["voll"], ereignisse["knall"]
     t = np.arange(n) / SR
     spur, breit = np.zeros(n), np.zeros(n)
-    # Zahnrad: leises Klicken je Zahn, tiefes Brummen, das mit der Füllung wächst
+    # Zahnrad: leises Klicken je Zahn (Sicheln: heller Schnitt, wenn sie sich kreuzen), tiefes Brummen, das mit der Füllung wächst
     for z in ereignisse["zahn"]:
-        k = np.arange(int(SR * 0.02)) / SR
-        _dazu(spur, z, 0.07 * np.sin(2 * math.pi * 1250 * k) * np.exp(-260 * k))
+        if ereignisse.get("schnitt"):
+            k = np.arange(int(SR * 0.14)) / SR
+            zisch = np.diff(rng.normal(0, 1, len(k) + 1)) * np.exp(-((k - 0.03) / 0.018) ** 2)
+            _dazu(spur, z - 0.03, 0.05 * zisch + 0.05 * np.sin(2 * math.pi * 3150 * k) * np.exp(-34 * k) * (k > 0.03))
+        else:
+            k = np.arange(int(SR * 0.02)) / SR
+            _dazu(spur, z, 0.07 * np.sin(2 * math.pi * 1250 * k) * np.exp(-260 * k))
     huelle = np.clip(t / max(voll, 1), 0, 1) * (t < knall)
     spur += 0.05 * (0.4 + huelle) * (t < knall) * np.sin(2 * math.pi * 55 * t) * (1 + 0.3 * np.sin(2 * math.pi * 5.5 * t))
     # jede Teilung: Plopp, dazu der nächste Ton der Melodie (höchstens 9 Töne pro Sekunde, sonst wird es Matsch)

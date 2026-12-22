@@ -341,7 +341,7 @@ def stimmen_lane(d, now):
 # Kanäle, deren Videos auf Julius' PC in Blender entstehen (22.12.2026): (id, Unterzeile, Agent, was er tut, Stimme)
 PC_BAHNEN = {
     "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet-Agent", "Macht Thema, Text und Szenen und steuert Blender.", "Marius"),
-    "kugeln": ("Kugel-Mühle", "Jedes Quetschen macht aus einer Kugel zwei", None, "", None),
+    "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
     "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "Piper"),
     "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", None),
 }
@@ -381,6 +381,7 @@ def pc_lane(kid, d, now):
     nodes.append(_node("kanal", ch.get("title") or name, "yt", "err" if exp else "ok" if conn else "off",
                        "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
                        (f"Läuft auf {ch.get('title') or 'Tiny Town Tales'}, bis du einen eigenen Kanal verbindest." if ersatz else f"{name} ist verbunden.") if conn
+                       else "Im Baukasten auf Kanal hinzufügen tippen und bei Google deinen Kanal „How Is It Built?“ auswählen, er wird umgebaut." if kid == "kugeln"
                        else "YouTube-Kanal anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
     return {"id": kid, "name": name, "sub": sub, "nodes": nodes}
 
