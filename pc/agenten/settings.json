@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Write(./skripte/**)",
+      "Edit(./skripte/**)",
+      "Bash(python pc/pruefen.py *)",
+      "Bash(python pc/bauen.py --probe *)"
+    ],
+    "deny": [
+      "Bash(python pc/abgeben.py *)",
+      "Read(./.env)"
+    ]
+  }
+}

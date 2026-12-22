@@ -1,5 +1,22 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Videos vom PC: Kugel-Mühle, In this town, 3D-Vergleiche, dazu mehrere TikTok-Konten (seit 22.12.2026, Julius' Wunsch, gilt vor allen Abschnitten zu Natur-Pixel, Nature Pixel, „Wie wird das gebaut?“ und „How Is It Built?“)
+
+Julius 22.12.: Natur- und Bau-Kanäle nicht mehr posten, dafür ein Kugel-Kanal (Zahnrad in der Glaskugel, jedes Quetschen verdoppelt), ein Kanal „In this town“ mit Sonnet-Agent
+und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. Gerendert wird nur auf seinem PC mit Blender, hochgeladen automatisch über die Zentrale.
+
+- **PC-Teil in `pc/`** (läuft in Blenders eigenem Python, nichts zu installieren): `bauen.py` (täglicher Lauf: Vorrat bei der Zentrale erfragen, rendern, abgeben), `abgeben.py`, `stimme.py`,
+  `pruefen.py` (Skript-Prüfung ohne Blender), `basis.py`/`formen.py`/`figur.py`/`untertitel.py`/`klang.py` (gemeinsame Teile), Kanäle `kugeln/` (ohne Skripte und Tokens, `--seed` = Nummer),
+  `stadt/` und `vergleich/` (Skripte als JSON, Vorbilder in `skripte/`). `einrichten.py` holt `pc/`, Schrift und `audio.py` von main auf den PC, `start.bat` startet alles (für den Aufgabenplaner).
+- **Agenten** (`pc/agenten/`): stadt-autor und nische-autor (Sonnet) schreiben Skripte, pruefer (Opus) prüft und ändert Code. Sie arbeiten im kleinen Ordner auf dem PC mit eigener kurzer CLAUDE.md, nie in diesem Repo
+  (diese Datei würde bei jedem Lauf viele Tokens kosten). Änderungen am Code nur hier im Repo, `einrichten.py` überschreibt `pc/` auf dem PC.
+- **Zentrale:** `durchblick_inbox.KANAELE` nennt Kanäle, Sendezeiten und ob Julius freigibt (nur Durchblick). Annahme `POST /api/pc/inbox`, Vorrat `/api/pc/stand`, Gratis-Stimme `/api/pc/stimme` (`pc_stimme.py`, Piper),
+  alle drei nur mit dem Schlüssel aus dem Reiter PC-Videos. Fehlt „In this town“ ein eigener Kanal, geht es auf Tiny Town Tales (`ersatz`). Ein Video, das die Prüfung nicht besteht, wartet auf Freigabe.
+- **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
+- **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
+  Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.
+- Tests: `tests/pc_test.py`, `tests/durchblick_inbox_test.py`, `tests/nachschub_test.py`, `tests/tiktok_konten_test.py`.
+
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 
 Julius sah im Baukasten „Nur noch wenige Skripte, morgen früh kommen neue“ (Hauptkanal, 2 warten). **Ab jetzt gilt für die tägliche Aufgabe, vor allen Zahlen weiter unten:**
@@ -1330,7 +1347,7 @@ Test: `tests/stimme_klang_test.py`.
 `make_short.emphasize` hebt `*Schlüsselwörter*` um 2,5 dB an, `arc_factor` spricht den ersten Satz 4 % zügiger und den vorletzten (Auflösung) 4 % ruhiger.
 Nur Piper-Stimmen. Ideen aus Podcast-Mastering (master_me) und ausdrucksstarker TTS, eigener Code. Klingt es zu hektisch, zuerst `SPEED` zurück Richtung 0,88. Test: `tests/stimme_energie_test.py`.
 
-## Stufe C: Themen-Skripte für Natur und Technik (seit 19.12.2026)
+## Stufe C: Themen-Skripte für Natur und Technik (seit 19.12.2026, am 22.12. gestrichen)
 
 `pixelschnitt/0004` bis `0010` (Wasser im Baum, Herbstlaub, Bestäubung, Lichtwendung, Motorkühlung, Katalysator, Turbolader) nutzen die Kulissen `pflanze` und `motor` mit eigenen Teilen. Kein neuer Code nötig.
 Weitere Themen nur als Skript. Vor dem Start der Kanäle (Stufe D, nach 28.12.) Quellen noch einmal mit Web-Suche gegenprüfen. Prüfen: `python3 -m pixel.film check|blatt`.
@@ -1339,7 +1356,7 @@ Weitere Themen nur als Skript. Vor dem Start der Kanäle (Stufe D, nach 28.12.) 
 
 `stimmen.py` führt jede ElevenLabs-Stimme mit Namen, Kanal, Rolle und Stimmen-ID (Marius, Alma Geschichten, Leo, Alan, George, Liam als Gegenstimme). `ablauf.stimmen_lane` zeigt sie als Bahn „Stimmen“ im Baukasten (nur Anzeige, Status je nach ElevenLabs-Schlüssel). Julius: eine Woche messen, dann die besten behalten. Neue Stimme: Zeile in `stimmen.VOICES`. Test: `tests/ablauf_test.py`.
 
-## Neue Pixel-Kanäle im Baukasten (seit 19.12.2026, Julius' Plan „6 Kanäle“)
+## Neue Pixel-Kanäle im Baukasten (seit 19.12.2026, am 22.12. gestrichen, siehe „Videos vom PC“ ganz oben)
 
 `ablauf.PLAN_CHANNELS` führt die vier noch nicht angelegten Kanäle (Natur-Pixel, Nature Pixel, Wie wird das gebaut?, How Is It Built?) mit Stimme und Thema.
 Sie erscheinen grau als Bahn „Neue Kanäle“ (`plan_lane`) und als Zeilen auf der Startseite (`kanaele[].geplant`, zählen nicht in „x Kanäle“). Plan: `/mnt/project-files/auto-youtube/sechs-kanaele/plan-19-12.md`.

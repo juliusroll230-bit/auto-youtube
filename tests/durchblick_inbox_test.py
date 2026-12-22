@@ -3,6 +3,7 @@ import json, os, sys, tempfile, time
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import store, durchblick_inbox as di
+di.zugang = lambda kanal, cfg=None: {"refresh_token": "TEST"}   # Kanal gilt als verbunden, kein YouTube
 
 store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL", "durchblick_slots": [10, 16]}
 assert di.key_ok("TESTSCHLUESSEL") and not di.key_ok("falsch") and not di.key_ok("")
@@ -12,7 +13,7 @@ print("schluessel ok")
 assert di.store_file("kuss", "json", json.dumps({"titel": "Test", "beschreibung": "B"}).encode())["ok"]
 assert di.store_file("kuss", "mp4", b"x" * 10)["ok"]
 assert di.ready("kuss") and not di.ready("fehlt")
-assert di.pending() == [{"name": "kuss", "titel": "Test", "beschreibung": "B"}]
+assert di.pending() == [{"name": "kuss", "titel": "Test", "beschreibung": "B", "kanal": "durchblick"}]
 print("ankunft ok")
 
 now = time.mktime((2026, 12, 20, 9, 0, 0, 0, 0, -1))
@@ -50,7 +51,7 @@ print("annahme ok")
 # Upload zur Sendezeit
 store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL", "durchblick_slots": [10, 16]}
 sent = []
-def fake_upload(spec, path):
+def fake_upload(kanal, spec, path):
     sent.append((spec["title"], os.path.exists(path)))
     return "vid123"
 n0 = time.mktime((2026, 12, 21, 9, 0, 0, 0, 0, -1))
@@ -69,9 +70,55 @@ assert di.upload_due(fake_upload, now=n0 + 3700) == [] and di.state_of("kind")["
 # Fehler in einem Video stoppt die anderen nicht
 di.store_file("boese", "json", json.dumps({"titel": "B"}).encode()); di.store_file("boese", "mp4", b"x")
 di.approve("boese", now=n0)
-def boom(spec, path): raise RuntimeError("quota")
-assert di.upload_due(boom, now=n0 + 3700) == [] and di.state_of("boese")["status"] == "fehler"
+def boom(kanal, spec, path): raise RuntimeError("quota")
+t = n0 + 3700
+for versuch in (1, 2, 3):   # dreimal probieren, jedes Mal auf dem nächsten Platz, dann Fehler
+    assert di.upload_due(boom, now=t) == []
+    v = di.state_of("boese")
+    assert v["versuche"] == versuch and v["status"] == ("fehler" if versuch == 3 else "geplant"), v
+    t = v["zeit"] + 60
 print("fehler ok")
 ov = di.overview()
 assert ov["slots"] == [10, 16] and ov["key_da"]
 print("durchblick upload ok")
+
+# Mehrere Kanäle (22.12.2026): Kugeln laufen ohne Freigabe, aber nur nach bestandener Prüfung
+def sende(name, kanal, **extra):
+    d = json.dumps({"kanal": kanal, "titel": name, "beschreibung": "B", "datei": name, **extra})
+    b = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"daten\"\r\n\r\n{d}\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"video\"; "
+         f"filename=\"v.mp4\"\r\n\r\n").encode() + b"VIDEO" + f"\r\n--{boundary}--\r\n".encode()
+    return di.receive("Bearer TESTSCHLUESSEL", ct, b)
+
+di.pruefen = lambda path: ""
+assert sende("x-1", "gibtsnicht")[0] == 400
+antw = [sende(f"kugeln-{i}", "kugeln")[1] for i in range(4)]
+assert all(a["status"] == "geplant" for a in antw)
+zeiten = [a["zeit"] for a in antw]
+assert zeiten == sorted(set(zeiten)) and {time.localtime(z).tm_hour for z in zeiten} == {12, 17, 20}, "jedes Video ein eigener Platz"
+assert sende("stadt-1", "stadt")[1]["status"] == "geplant"
+di.pruefen = lambda path: "Kein Ton im Video."
+a = sende("kugeln-stumm", "kugeln")[1]
+assert a["status"] == "wartet auf Freigabe" and next(p for p in di.pending() if p["name"] == "kugeln-stumm")["hinweis"] == "Kein Ton im Video."
+di.pruefen = lambda path: ""
+assert sende("kugeln-kind", "kugeln", fuer_kinder=True)[1]["status"] == "wartet auf Freigabe"
+print("kanaele ok")
+
+# Ein Video je Kanal und Durchgang, Pause und fehlende Verbindung lassen es geplant, verpasste Plätze rücken nach
+wohin = []
+hoch = lambda kanal, spec, path: wohin.append(kanal) or "v"
+z = zeiten[0]
+assert di.upload_due(hoch, now=z + 60, zugang_da=lambda k: False) == [] and di.state_of("kugeln-0")["status"] == "geplant"
+basis = dict(store.config())
+store.config = lambda: {**basis, "pc_kanaele": {"kugeln": {"pause": True}}}
+assert "kugeln-0" not in di.upload_due(hoch, now=z + 60)
+store.config = lambda: basis
+assert "kugeln-0" in di.upload_due(hoch, now=z + 60) and wohin.count("kugeln") == 1
+spaet = zeiten[3] + 5 * 3600
+assert not [n for n in di.upload_due(hoch, now=spaet) if n.startswith("kugeln")] and di.state_of("kugeln-1")["zeit"] > spaet
+assert len({di.state_of(f"kugeln-{i}")["zeit"] for i in (1, 2, 3)}) == 3
+k = {x["id"]: x for x in di.overview()["kanaele"]}
+assert k["kugeln"]["geplant"] == 3 and k["kugeln"]["wartet"] == 2 and k["kugeln"]["hochgeladen"] == 1 and k["durchblick"]["freigabe"], k
+# Alte Dateien verschwinden, die Merkliste bleibt
+os.utime(di.video_path("kugeln-0"), (1, 1))
+assert di.aufraeumen() == 1 and not os.path.exists(di.video_path("kugeln-0")) and sende("kugeln-0", "kugeln")[0] == 409
+print("pc-kanaele ok")

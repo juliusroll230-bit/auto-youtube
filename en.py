@@ -5,7 +5,7 @@ der deutschen Shorts, die schon gut liefen: mindestens 1.500 Aufrufe oder unter 
 Nicht übersetzt werden erzählte Ich-Geschichten (zu deutsch, „Mama packt zwei Brote ein“) und Kampagnen-Clips.
 
 Die Skripte schreibt die tägliche Skript-Aufgabe (höchstens 2 am Tag) nach `seed-en/` (CLAUDE.md), mit Feld
-"quelle" = slug des deutschen Shorts. Sie kommen wie `sleep/` mit dem nächtlichen Update auf den Server.
+"quelle" = slug des deutschen Shorts. Die App holt sie selbst von GitHub (nachschub.py).
 
 Die App rendert sie mit der englischen Piper-Stimme (en_GB, wie die Einschlaf-Geschichten) und englischen
 Untertiteln, lädt 2 am Tag zu US/UK-Abendzeiten hoch (21 Uhr = 20 Uhr London / 15 Uhr New York,
@@ -15,11 +15,11 @@ Ohne verbundenen Kanal passiert nichts. Die EN-Uploads stehen in en.json, nicht 
 damit sie dort weder den Lernmodus noch die 15-am-Tag-Grenze verfälschen.
 """
 import datetime as dt
-import glob
 import json
 import os
 
 import learn
+import nachschub
 import store
 import stimmen
 
@@ -44,7 +44,7 @@ NO_VOICE = ("Die englische Stimme fehlt auf dem Server (Bau ohne Download). Shor
 def scripts():
     """Alle englischen Skripte aus seed-en/, nach Dateiname. Kaputte Dateien werden übersprungen."""
     out = []
-    for p in sorted(glob.glob(os.path.join(DIR, "*.json"))):
+    for p in nachschub.dateien("seed-en", DIR):
         try:
             with open(p, encoding="utf-8") as f:
                 spec = json.load(f)

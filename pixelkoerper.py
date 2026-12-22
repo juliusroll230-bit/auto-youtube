@@ -10,6 +10,7 @@ Token (pxen_token, Kanäle > Pixel Body). Uploads stehen in relax.json (Feld "pi
 """
 import json
 import linkfrei
+import nachschub
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,13 +46,9 @@ def scripts():
     """Alle gültigen Skripte, sortiert nach Dateiname."""
     from pixel import film
     out = []
-    if not os.path.isdir(DIR):
-        return out
-    for f in sorted(os.listdir(DIR)):
-        if not f.endswith(".json"):
-            continue
+    for p in nachschub.dateien("pixelkoerper", DIR):
         try:
-            sk = film.laden(os.path.join(DIR, f))
+            sk = film.laden(p)
         except (OSError, ValueError):
             continue
         if not film.pruefen(sk):

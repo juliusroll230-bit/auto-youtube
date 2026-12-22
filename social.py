@@ -345,19 +345,37 @@ def buffer_connect(key):
         org = o["id"]
         if any(c.get("service") in ("instagram", "tiktok") for c in chans):
             break
-    found = {c["service"]: c for c in chans if c.get("service") in ("instagram", "tiktok")}
+    alt = buffer_load()["channels"]   # beim neuen Verbinden bleibt das bisherige Haupt-Konto, sonst gilt das erste
+    found = {}
+    for c in chans:
+        if c.get("service") in ("instagram", "tiktok") and (c["service"] not in found or c["id"] == alt.get(c["service"])):
+            found[c["service"]] = c
     if not found:
         raise ValueError("Schlüssel passt, aber in Buffer ist noch kein Instagram oder TikTok verbunden. "
                          "In Buffer auf „Kanal verbinden“ klicken, dann hier nochmal.")
     b = {"key": key, "org": org, "channels": {k: v["id"] for k, v in found.items()},
          "names": {k: v.get("displayName") or v.get("name") or "" for k, v in found.items()}}
     buffer_save(b)
+    import tiktok_konten   # hier statt oben: tiktok_konten braucht selbst social
+    tiktok_konten.merken([c for c in chans if c.get("service") == "tiktok"], b["channels"].get("tiktok"))
     d = load()
     for plat in found:
         d[plat]["on"] = True
         d[plat]["error"] = None
     save(d)
     return {"found": sorted(found), "names": b["names"]}
+
+
+def buffer_reload():
+    """Knopf „Konten neu laden“: neue Kanäle aus Buffer holen, ohne den Schlüssel nochmal einzugeben."""
+    key = buffer_load()["key"]
+    if not key:
+        raise ValueError("Bitte zuerst Buffer verbinden.")
+    an = {p: load()[p]["on"] for p in DEFAULTS}
+    r = buffer_connect(key)
+    for p in r["found"]:
+        set_settings(p, on=an[p])   # was Julius ausgeschaltet hat, bleibt aus
+    return r
 
 
 def buffer_disconnect():
@@ -387,11 +405,12 @@ def host_video(video):
     return url
 
 
-def buffer_post(platform, video, caption, b=None, host=host_video):
-    """Über Buffer sofort posten (Instagram als Reel, TikTok als echter Post). Gibt die Buffer-Post-ID zurück."""
+def buffer_post(platform, video, caption, b=None, host=host_video, ai=True):
+    """Über Buffer sofort posten (Instagram als Reel, TikTok als echter Post). Gibt die Buffer-Post-ID zurück.
+    ai: Kennzeichnung „mit KI erstellt“ bei TikTok (Shorts ja, Clips aus echten Videos nein)."""
     b = b or buffer_load()
     url = host(video)
-    meta = {"instagram": {"type": "reel", "shouldShareToFeed": True}} if platform == "instagram" else {"tiktok": {"isAiGenerated": True}}
+    meta = {"instagram": {"type": "reel", "shouldShareToFeed": True}} if platform == "instagram" else {"tiktok": {"isAiGenerated": bool(ai)}}
     inp = {"text": caption[:2200], "channelId": b["channels"][platform], "schedulingType": "automatic", "mode": "shareNow",
            "needsApproval": False, "assets": [{"video": {"url": url}}], "metadata": meta}
     r = _gql(b["key"], "mutation($i: CreatePostInput!) { createPost(input: $i) { "
@@ -509,6 +528,10 @@ def due(platform, d, posted, now):
     ready = via_buffer(platform) or (p["token"] and p["ig_id"] if platform == "instagram" else p["refresh"])
     if not (p["on"] and ready and p["per_day"] > 0):
         return None
+    if platform == "tiktok" and via_buffer("tiktok"):
+        import tiktok_konten
+        if tiktok_konten.uebernimmt(buffer_load()["channels"]["tiktok"]):
+            return None   # dieses Konto bekommt Clips oder Kugel-Videos (tiktok_konten.py)
     if not HOURS[0] <= now.hour < HOURS[1]:
         return None
     last = _parse((p.get("last") or {}).get("at") if isinstance(p.get("last"), dict) else None)
@@ -608,15 +631,23 @@ def _metrics(lst):
 
 
 def _buffer_stats(b):
-    chans = [c for c in (b.get("channels") or {}).values()]
+    import tiktok_konten
+    haupt = {c for c in (b.get("channels") or {}).values()}
+    chans = sorted(haupt | set(tiktok_konten.load()["konten"]))
     q = ("query($i: PostsInput!) { posts(first: 60, input: $i) { edges { node { " + POST_FIELDS + " } } } }")
     j = _gql(b["key"], q, {"i": {"organizationId": b["org"], "filter": {"channelIds": chans,
                                                                          "status": ["sent", "error", "scheduled", "sending"]}}})
-    posts = []
+    posts, konten = [], {}
     for e in ((j.get("posts") or {}).get("edges") or []):
         n = e.get("node") or {}
         plat = n.get("channelService")
         if plat not in ("instagram", "tiktok"):
+            continue
+        if plat == "tiktok" and n.get("status") == "sent" and n.get("channelId"):   # Summe je TikTok-Konto für die Karte „TikTok-Konten“
+            z = konten.setdefault(n["channelId"], {"posts": 0, "views": 0})
+            z["posts"] += 1
+            z["views"] += _metrics(n.get("metrics")).get("views", 0)
+        if n.get("channelId") and n["channelId"] not in haupt:
             continue
         posts.append({"id": n.get("id"), "platform": plat, "status": n.get("status"), "text": (n.get("text") or "")[:300],
                       "at": n.get("sentAt") or n.get("dueAt") or n.get("createdAt"), "due": n.get("dueAt"),
@@ -627,10 +658,10 @@ def _buffer_stats(b):
         cs = _gql(b["key"], "query($i: ChannelsInput!) { channels(input: $i) { id service avatar isDisconnected externalLink } }",
                   {"i": {"organizationId": b["org"]}}).get("channels") or []
         info = {c["service"]: {"avatar": c.get("avatar"), "disconnected": bool(c.get("isDisconnected")), "link": c.get("externalLink")}
-                for c in cs if c.get("service") in ("instagram", "tiktok")}
+                for c in cs if c.get("service") in ("instagram", "tiktok") and c.get("id") in haupt}
     except (ApiError, KeyError, TypeError):
         pass
-    return posts, info
+    return posts, info, konten
 
 
 def _ig_stats(ig):
@@ -665,7 +696,7 @@ def refresh_stats(force=False):
     out = {"ts": time.time(), "at": store.now().isoformat(timespec="seconds"), "posts": [], "accounts": {}, "errors": {}}
     if b.get("key"):
         try:
-            posts, info = _buffer_stats(b)
+            posts, info, out["konten"] = _buffer_stats(b)
             out["posts"] += posts
             for k, v in info.items():
                 out["accounts"].setdefault(k, {}).update(v)

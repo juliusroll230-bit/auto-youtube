@@ -875,7 +875,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         wrapped.append(line)
         text = r"\N".join(_ass_escape(x) for x in wrapped)
         lines.append(f"Dialogue: 1,{_ass_time(0)},{_ass_time(dur if hold else min(3.2, dur))},Hook,,0,0,0,,"
-                     r"{\fad(120,260)\fscx86\fscy86\t(0,160,\fscx100\fscy100)}" + text)
+                     r"{\fad(0,260)\fscx112\fscy112\t(0,160,\fscx100\fscy100)}" + text)
     cap = "Box" if style == "kasten" else "Cap"
     on = {"pop": r"{\c" + ACCENT + r"\fscx114\fscy114}", "unterstrich": r"{\c" + ACCENT + r"\u1}",
           "kasten": r"{\c" + ACCENT + "}"}.get(style, r"{\c" + ACCENT + "}")

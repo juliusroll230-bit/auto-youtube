@@ -187,3 +187,8 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 - Zentrale > KI-Team: „Schlüssel speichern und testen“ (A), je Schlüssel „Testen“ (A), „Pausieren“ und „Entfernen“ im „⋯“ (B). „Team jetzt arbeiten lassen“ (A), Automatik an/aus und „Sichere Schritte selbst tun“ im „⋯“ (B).
 - Fragen des Teams: je Frage „Ja“ und „Nein“ (A), auf Heute in der Karte „Die KI fragt dich“ (nur sichtbar, wenn etwas offen ist) und im Reiter KI-Team. „Prompt kopieren“ nur bei übernommenen Aufgaben für Claude.
 - Baukasten: KI-Stecker je Kanal (A, kleiner runder Knopf am Ende der Reihe). Dieselben Fragen kommen per ntfy mit den Knöpfen „Ja, umsetzen“, „Nein“, „Ansehen“.
+
+## Seit 22.12.2026: PC-Videos und TikTok-Konten
+
+- Kanäle > PC-Videos: je Kanal die Schalter „Hochladen“ und „Erst mich fragen“ (A), sonst nur „Freigeben“/„Ablehnen“, wenn etwas wartet.
+- Kanäle > Insta & TikTok, Karte „TikTok-Konten“: je Konto Quelle, Anzahl am Tag und „Posten“ (A), oben „Konten neu laden“ (nur mit Buffer).

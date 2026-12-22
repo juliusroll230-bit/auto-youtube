@@ -1,0 +1,137 @@
+"""Der tägliche Lauf auf dem PC: fehlende Videos rendern (Blender, Grafikkarte) und an die Zentrale schicken.
+
+    python bauen.py                       alle Kanäle, bis überall genug Vorrat da ist
+    python bauen.py --nur stadt --hoechstens 1
+    python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
+Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
+Kugeln brauchen kein Skript. „stadt“ und „nische“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import abgeben  # noqa: E402
+import pruefen  # noqa: E402
+import stimme  # noqa: E402
+
+AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", "videos"))
+SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
+BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich"}
+TAGE = 2        # so viele Tage Vorrat je Kanal
+
+
+def blender():
+    p = os.environ.get("BLENDER")
+    if p and os.path.exists(p):
+        return p
+    funde = glob.glob(r"C:\Program Files\Blender Foundation\Blender *\blender.exe") + glob.glob("/usr/bin/blender") + glob.glob("/Applications/Blender.app/Contents/MacOS/Blender")
+    if not funde:
+        raise SystemExit("Blender nicht gefunden. Umgebungsvariable BLENDER auf blender.exe setzen.")
+    return max(funde, key=lambda x: [int(z) for z in re.findall(r"\d+", x)] or [0])
+
+
+def rendern(kanal, *extra):
+    """Startet Blender. Gibt True, wenn es ohne Fehler durchlief."""
+    skript = os.path.join(HIER, BAUEN[kanal], "rendern.py")
+    r = subprocess.run([blender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", skript, "--", "--aus", AUSGABE, *extra])
+    return r.returncode == 0
+
+
+def skripte(kanal):
+    """Alle Skripte eines Kanals, Nummer aufsteigend, eigene vor denen aus dem Repo."""
+    vorn = {"stadt": "stadt-", "nische": "nische-"}[kanal]
+    out = {}
+    for ordner in (os.path.join(HIER, BAUEN[kanal], "skripte"), SKRIPTE):
+        for p in glob.glob(os.path.join(ordner, vorn + "*.json")):
+            out[os.path.basename(p)[:-5]] = p
+    return [out[n] for n in sorted(out)]
+
+
+def gebaut(name):
+    return any(os.path.exists(os.path.join(AUSGABE, o, name + e)) for o in ("", "abgegeben") for e in (".json",))
+
+
+def naechstes(kanal, nummer, kaputt=()):
+    """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert."""
+    if kanal == "kugeln":
+        n = nummer + 1
+        while gebaut(f"kugeln-{n:04d}") or f"kugeln-{n:04d}" in kaputt:
+            n += 1
+        return f"kugeln-{n:04d}", ["--seed", str(n)]
+    for p in skripte(kanal):
+        name = os.path.basename(p)[:-5]
+        if gebaut(name) or name in kaputt:
+            continue
+        with open(p, encoding="utf-8") as f:
+            fehler, _ = (pruefen.stadt if kanal == "stadt" else pruefen.vergleich)(json.load(f))
+        if fehler:
+            print(f"{os.path.basename(p)} übersprungen: {fehler[0]}", flush=True)
+            continue
+        return name, ["--skript", p]
+    return None
+
+
+def probe(pfad):
+    kanal = "nische" if os.path.basename(pfad).startswith("nische") else "stadt"
+    with open(pfad, encoding="utf-8") as f:
+        d = json.load(f)
+    fehler, hinweise = (pruefen.stadt if kanal == "stadt" else pruefen.vergleich)(d)
+    print("\n".join(["Fehler: " + x for x in fehler] + ["· " + x for x in hinweise]) or "Skript ok")
+    if fehler:
+        return 1
+    n = len(d.get("szenen") or d.get("dinge"))
+    bilder = ",".join(str(int(10 + 60 * k * n / 8)) for k in range(8))
+    ok = rendern(kanal, "--skript", os.path.abspath(pfad), "--breite", "360", "--proben", "8", "--bilder", bilder)
+    print("Probebilder: " + os.path.join(AUSGABE, d["datei"] + "-probe"))
+    return 0 if ok else 1
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--nur", choices=list(BAUEN))
+    p.add_argument("--hoechstens", type=int, default=6, help="so viele Videos in einem Lauf")
+    p.add_argument("--probe")
+    a = p.parse_args()
+    os.makedirs(AUSGABE, exist_ok=True)
+    os.makedirs(SKRIPTE, exist_ok=True)
+    if a.probe:
+        return probe(a.probe)
+    abgeben.alle(AUSGABE)
+    code, antwort = stimme.fragen("/api/pc/stand", b"{}")
+    if code != 200:
+        raise SystemExit(f"Die Zentrale antwortet nicht richtig (Code {code}): {antwort.get('fehler', '')}")
+    stand, fertig, aus, kaputt = antwort["kanaele"], 0, set(), []
+    while fertig < a.hoechstens:
+        # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
+        offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)
+                 and s["vorrat"] < TAGE * s["pro_tag"]]
+        if not offen:
+            break
+        kanal = min(offen)[1]
+        was = naechstes(kanal, stand[kanal]["nummer"], kaputt)
+        if not was:
+            print(f"{stand[kanal]['name']}: kein neues Skript da.", flush=True)
+            aus.add(kanal)
+            continue
+        if not rendern(kanal, *was[1]):
+            print(f"{stand[kanal]['name']}: {was[0]} abgebrochen, das nächste kommt dran.", flush=True)
+            kaputt.append(was[0])
+            if len(kaputt) >= 3:            # dann liegt es nicht am Skript (Zentrale aus, Platte voll …)
+                print("Dreimal abgebrochen, ich höre für heute auf.", flush=True)
+                break
+            continue
+        abgeben.alle(AUSGABE)
+        stand[kanal]["vorrat"] += 1
+        fertig += 1
+    print("Stand: " + ", ".join(f"{s['name']} {s['vorrat']} auf Vorrat" for k, s in stand.items() if k in BAUEN) + f". Neu gebaut: {fertig}.", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
