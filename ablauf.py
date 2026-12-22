@@ -513,7 +513,7 @@ PLAN_CHANNELS = [
     ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Marius", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
     ("stadt", "In this town", "Englisch", "George", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
-    ("nische", "3D-Vergleiche", "Ohne Sprache", "keine", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
+    ("nische", "3D-Vergleiche", "Englisch", "Alan", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
