@@ -97,7 +97,7 @@ def text(name, inhalt, groesse, ort, material, breit=None):
 def einstellen(s, a, anzahl):
     """Bildgröße, Motor und Farben der Szene s. a: Argumente (breite, fps, motor, proben)."""
     import bpy
-    s.render.resolution_x, s.render.resolution_y = a.breite, a.breite * 16 // 9
+    s.render.resolution_x, s.render.resolution_y = a.breite, a.breite * 8 // 9 * 2
     s.render.resolution_percentage = 100
     s.render.fps = a.fps
     s.render.film_transparent = False
@@ -172,7 +172,7 @@ def video(ordner, wav, ziel, a, anzahl):
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
-    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = a.breite, a.breite * 16 // 9, 100
+    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = a.breite, a.breite * 8 // 9 * 2, 100
     s.render.fps = a.fps
     s.frame_start, s.frame_end = 1, anzahl
     s.view_settings.view_transform = "Standard"
