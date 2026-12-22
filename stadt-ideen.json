@@ -25,7 +25,7 @@
      "anstoss": "Lieferkette in der Mittagszeit, 24 Bestellungen in 60 Sekunden"},
     {"id": "sandburg", "de": "In dieser Stadt wird jede Sandburg über Nacht ein echtes Haus.", "en": "In this town, every sandcastle becomes a real house overnight.",
      "liebt": "der Strand und das Meer", "wendung": "Ich baue keine Burg, sondern eine Brücke zur Insel, auf der Oma wohnt.",
-     "anstoss": "Sand-Animation, die eine lange Geschichte erzählt"},
+     "anstoss": "Sand-Animation, die eine lange Geschichte erzählt", "skript": "seed/0493-witz-block-stadt-sandburg.json", "skript_en": "seed-en/0020-in-this-town-sandcastle.json"},
     {"id": "knete", "de": "In dieser Stadt ist alles aus Knete.", "en": "In this town, everything is made of clay.",
      "liebt": "mein Fahrrad mit den runden Reifen", "wendung": "Nach dem Sturz drücke ich die Delle einfach zu einem Flügel aus.",
      "anstoss": "Knet-Schreibtisch, Bild für Bild wie Stop-Motion"},
