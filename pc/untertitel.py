@@ -76,8 +76,8 @@ class Untertitel:
                 pos += len(wort) + 1
             self.vorn.scale = (1, 1, 1)
             bpy.context.view_layer.update()
-            self.gross = min(self.max * self.bild_breite, 0.84 * self.bild_breite / max(0.01, self.vorn.dimensions.x))
-        s = self.gross * (1 + 0.16 * math.exp(-16 * (t - block[0][1])))
+            self.gross = min(self.max * self.bild_breite, 0.74 * self.bild_breite / max(0.01, self.vorn.dimensions.x))
+        s = self.gross * (1 + 0.10 * math.exp(-16 * (t - block[0][1])))
         y = self.hoehe * self.bild_breite * 16 / 9
         self.vorn.hide_render, self.vorn.scale, self.vorn.location.y = False, (s,) * 3, y
         for i, o in enumerate(self.rand):

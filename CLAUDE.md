@@ -12,10 +12,14 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   (diese Datei würde bei jedem Lauf viele Tokens kosten). Änderungen am Code nur hier im Repo, `einrichten.py` überschreibt `pc/` auf dem PC.
 - **Zentrale:** `durchblick_inbox.KANAELE` nennt Kanäle, Sendezeiten und ob Julius freigibt (nur Durchblick). Annahme `POST /api/pc/inbox`, Vorrat `/api/pc/stand`, Gratis-Stimme `/api/pc/stimme` (`pc_stimme.py`, Piper),
   alle drei nur mit dem Schlüssel aus dem Reiter PC-Videos. Fehlt „In this town“ ein eigener Kanal, geht es auf Tiny Town Tales (`ersatz`). Ein Video, das die Prüfung nicht besteht, wartet auf Freigabe.
+- **Kugel-Kanal „Marble Mill“** (22.12. abends, Julius: „das Zahnrad soll sich an dem Rand entlangdrehen“, „auch welche, die sich kreuzen“, „nebeneinander vergleichen“, „5 Videos am Tag“, Takt bleibt):
+  fünf verschiedene am Tag, `simulation.PLAN` = Zahnkranz am Rand, kreuzende Klingen, Duell nebeneinander, zwei Zahnräder, Mahlwerk. Neue Mühle: Art in `simulation.py`, Bau in `rendern.Anlage`, Texte in `texte.SPRUECHE`, dann in `PLAN`.
+  Der Kanal ist der alte „How Is It Built?“: Feld `umbau` in `KANAELE`, `durchblick_inbox.umwandeln()` nimmt die Verbindung beim Start einmal mit. Feld `auftritt`: `server.pc_auftritt` setzt Banner, Kanaltext und Wasserzeichen
+  aus `assets/pc-kanaele/kugeln/` (Name und Profilbild macht Julius in YouTube Studio). Die Physik lässt sich ohne Blender testen: `tests/kugeln_test.py`.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
   Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.
-- Tests: `tests/pc_test.py`, `tests/durchblick_inbox_test.py`, `tests/nachschub_test.py`, `tests/tiktok_konten_test.py`.
+- Tests: `tests/pc_test.py`, `tests/kugeln_test.py`, `tests/durchblick_inbox_test.py`, `tests/nachschub_test.py`, `tests/tiktok_konten_test.py`.
 
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 

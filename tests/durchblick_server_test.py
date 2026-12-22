@@ -58,3 +58,24 @@ assert post_json("/api/durchblick/freigeben", {"name": "test-eins"})[0] == 200
 assert di.state_of("test-eins")["status"] == "geplant"
 assert json.loads(call("/api/durchblick/liste", headers={"Authorization": basic})[1])["wartet"] == []
 print("durchblick server ok")
+
+# Auftritt vom Kugel-Kanal (22.12.2026): Banner, Kanaltext und Wasserzeichen einmal je verbundenem Kanal, bei Fehler höchstens einmal am Tag neu
+from PIL import Image
+gesetzt = []
+server.yt.set_branding = lambda cfg, bild, text, worte, **kw: gesetzt.append((bild, text, worte, kw))
+server.yt.set_watermark = lambda cfg, bild: gesetzt.append((bild,))
+server.pc_auftritt()
+assert gesetzt == [], "ohne verbundenen Kanal passiert nichts"
+store.xk_set("kugeln", token={"t": 1})
+server.pc_auftritt(); server.pc_auftritt()
+assert len(gesetzt) == 2 and gesetzt[0][3] == {"language": "en", "country": "US"}, gesetzt
+assert Image.open(gesetzt[0][0]).size == (2560, 1440) and Image.open(gesetzt[1][0]).size == (150, 150)
+assert os.path.getsize(gesetzt[0][0]) < 6e6 and os.path.getsize(gesetzt[1][0]) < 1e6, "Grenzen von YouTube"
+assert "http" not in gesetzt[0][1] and "@" not in gesetzt[0][1] and "\u2014" not in gesetzt[0][1] and len(gesetzt[0][1]) <= 1000
+assert store.config()["xk"]["kugeln"]["auftritt"] == "Marble Mill"
+def kaputt(*a, **k): raise RuntimeError("quota")
+server.yt.set_branding = kaputt
+store.xk_set("kugeln", auftritt="", auftritt_versuch=0)
+server.pc_auftritt()
+assert not store.config()["xk"]["kugeln"]["auftritt"] and store.config()["xk"]["kugeln"]["auftritt_versuch"] > 0
+print("auftritt ok")
