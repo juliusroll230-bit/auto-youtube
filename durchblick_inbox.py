@@ -28,11 +28,12 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 
 # Kanäle, für die der PC baut. „freigabe“: erst Julius fragen. „ersatz“: Kanal, der genommen wird, solange kein eigener verbunden ist.
 # „umbau“: alter Kanal, der zu diesem wird (Julius 22.12.: „How Is It Built wandeln wir um“), siehe umwandeln().
+# „auftritt“: Name auf YouTube, Banner, Kanaltext und Wasserzeichen dazu liegen in assets/pc-kanaele/<kanal>/ (server.pc_auftritt).
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
-    "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token"},
-    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19)},
+    "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token", "auftritt": "One Rule Town"},
+    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "auftritt": "Size Ladder"},
 }
 
 
