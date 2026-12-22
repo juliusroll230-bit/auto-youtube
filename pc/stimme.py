@@ -35,10 +35,11 @@ def fragen(pfad, koerper, typ="application/json", zeit=600):
         raise SystemExit(f"Die Zentrale {ZENTRALE} ist gerade nicht erreichbar ({type(e).__name__}). Läuft der Server, und ist der PC im selben WLAN?")
 
 
-def holen(saetze, stimme, tempo, merken):
+def holen(saetze, stimme, tempo, merken, kanal=""):
     """Sätze sprechen lassen. saetze: [{"text", "hoehe"}]. merken: Ordner, damit nach einem Abbruch nichts neu gesprochen wird.
+    kanal: „stadt“ oder „nische“, dann spricht ElevenLabs, wenn es in der Zentrale eingerichtet ist.
     Gibt (Ton als float-Feld, Rate, [[von, bis], …])."""
-    anfrage = json.dumps({"stimme": stimme, "tempo": tempo, "saetze": saetze}, ensure_ascii=False, sort_keys=True).encode()
+    anfrage = json.dumps({"stimme": stimme, "tempo": tempo, "saetze": saetze, "kanal": kanal}, ensure_ascii=False, sort_keys=True).encode()
     os.makedirs(merken, exist_ok=True)
     datei = os.path.join(merken, hashlib.sha1(anfrage).hexdigest()[:16] + ".json")
     if os.path.exists(datei):
