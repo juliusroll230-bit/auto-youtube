@@ -1,0 +1,121 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-kanaldeckel",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum sind Kanaldeckel rund? 🕳️",
+  "description": "Technik in der Blockwelt erklärt: Warum ein runder Deckel nie durch sein eigenes Loch fällt. Szene nachgespielt, die Fakten sind echt.\n\n#technik #stadt #wissen #shorts",
+  "tags": [
+    "technik",
+    "kanaldeckel",
+    "stadt",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gruen"
+  },
+  "stimmung": "neugierig",
+  "frage": "Welche Form hätte dein Kanaldeckel?",
+  "thumb_text": [
+    "Rund | nie im Loch",
+    "Warum nicht eckig?"
+  ],
+  "ende": "loop",
+  "format": "technik",
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Manhole_cover",
+    "https://www.livescience.com/32441-why-are-manhole-covers-round.html"
+  ],
+  "trend": "Frage",
+  "segments": [
+    {
+      "text": "Warum ist jeder *Kanaldeckel* rund?",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🕳️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Eckig wäre doch viel schicker!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Heb ihn mal hoch und dreh ihn, wie du willst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⭕"
+      }
+    },
+    {
+      "text": "Ein runder Deckel ist in jede Richtung gleich breit.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⭕",
+        "text": "Überall gleich breit"
+      }
+    },
+    {
+      "text": "Darum passt er nie durch sein eigenes *Loch*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🕳️",
+        "text": "Fällt nicht rein"
+      }
+    },
+    {
+      "text": "Aber dann das Eckige: Schräg gedreht rutscht es glatt hinein.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🟥",
+        "text": "Schräg: rein"
+      }
+    },
+    {
+      "text": "Außerdem lässt sich der runde Deckel *rollen*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "rennt",
+        "objekt": "⚙️"
+      }
+    },
+    {
+      "text": "Und deshalb frag dich beim nächsten Spaziergang noch mal:",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🕳️"
+      }
+    }
+  ]
+}

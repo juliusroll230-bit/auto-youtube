@@ -1,0 +1,121 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-taipei-pendel",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum hängt eine Riesenkugel im Wolkenkratzer? 🏙️",
+  "description": "Technik in der Blockwelt erklärt: Eine tonnenschwere Kugel bremst das Schwanken eines Hochhauses in Taiwan. Szene nachgespielt, die Fakten sind echt.\n\n#technik #hochhaus #wissen #shorts",
+  "tags": [
+    "technik",
+    "hochhaus",
+    "pendel",
+    "taiwan",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "gelb"
+  },
+  "stimmung": "neugierig",
+  "frage": "Würdest du unter der Kugel stehen wollen?",
+  "thumb_text": [
+    "660 Tonnen | hängen",
+    "Kugel im Turm"
+  ],
+  "ende": "loop",
+  "format": "technik",
+  "quellen": [
+    "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper",
+    "https://ca.news.yahoo.com/660-ton-pendulum-protects-taiwans-180430672.html"
+  ],
+  "trend": "Frage",
+  "segments": [
+    {
+      "text": "Du stehst in *Taiwan* unter einer Riesenkugel. Warum?",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🏙️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ist das Deko für die Chefetage?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Sie wiegt *660* Tonnen und steckt in Taipei, hoch oben im Turm.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "⚫",
+        "text": "660 Tonnen"
+      }
+    },
+    {
+      "text": "Bei Sturm und Beben beginnt der Turm zu schwanken.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🌪️"
+      }
+    },
+    {
+      "text": "Aber dann das Verrückte: Die Kugel schwingt genau *dagegen*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "↔️",
+        "text": "Gegenschwung"
+      }
+    },
+    {
+      "text": "Sie schluckt bis zu *40* Prozent der Bewegung.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🏙️",
+        "text": "Turm ruhiger"
+      }
+    },
+    {
+      "text": "Ohne sie würde oben vielen Menschen *schlecht*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "jubelt",
+        "objekt": "😊"
+      }
+    },
+    {
+      "text": "Also such beim nächsten hohen Turm mal die Kugel, falls er",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🏙️"
+      }
+    }
+  ]
+}

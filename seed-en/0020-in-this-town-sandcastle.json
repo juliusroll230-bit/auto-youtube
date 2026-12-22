@@ -1,0 +1,269 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "en-in-this-town-sandcastle",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, every sandcastle becomes real 🏖️",
+  "description": "In this town, every sandcastle becomes a real house overnight. What will I build to reach Grandma? A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "story",
+    "shorts",
+    "beach",
+    "sandcastle"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "What would you build if sand came true?",
+  "thumb_text": [
+    "Sand | real house",
+    "A bridge to Grandma"
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "trend": "In this town (rule world)",
+  "segments": [
+    {
+      "text": "In this town, every *sandcastle* becomes a real house overnight.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🏰",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "By morning the beach is full of towers and garages.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Suddenly the baker lives inside a giant shell!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Me? I love just one person: my grandma on the island.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌊"
+      }
+    },
+    {
+      "text": "Only water lies between us.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🏝️",
+        "text": "Grandma's island"
+      }
+    },
+    {
+      "text": "Every night I wave and she waves back.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "👵"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Until one day the ferry breaks down.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "⛴️"
+      }
+    },
+    {
+      "text": "I can't reach Grandma anymore.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "💔"
+      }
+    },
+    {
+      "text": "Day one. Day two. Day three.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "📅",
+        "text": "Three days apart"
+      }
+    },
+    {
+      "text": "I'll build her a castle so she isn't alone!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Castles everywhere, but not one reaches the *island*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "The town builds ten floors high, taller and thicker.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "But then the sea: the tide eats every castle.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "strand",
+        "objekt": "🌊",
+        "text": "The tide"
+      }
+    },
+    {
+      "text": "That's when I realized: I don't need a house.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "I build a *bridge* out of sand.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌉"
+      }
+    },
+    {
+      "text": "Are you crazy, that will never hold!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "By morning it stands there, strong and long.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🌉",
+        "text": "A real bridge"
+      }
+    },
+    {
+      "text": "I run across, and Grandma waits with cake.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍰"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Now the whole town builds *bridges* instead of houses.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "In this town, every sandcastle becomes real, except my bridge, which",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌉",
+        "kamera": "nah"
+      }
+    }
+  ],
+  "quelle": "witz-block-stadt-sandburg"
+}

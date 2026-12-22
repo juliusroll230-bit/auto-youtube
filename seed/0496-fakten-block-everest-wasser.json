@@ -1,0 +1,130 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "fakten-block-everest-wasser",
+  "niche": "Fakten",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum kocht Wasser auf dem Everest bei 70 Grad? ⛰️",
+  "description": "Fakten in der Blockwelt: Warum Wasser hoch oben früher kocht und Nudeln dort nicht gar werden. Vereinfacht dargestellt.\n\n#fakten #physik #berge #shorts",
+  "tags": [
+    "fakten",
+    "everest",
+    "physik",
+    "wasser",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Was würdest du auf dem Gipfel kochen?",
+  "thumb_text": [
+    "70 Grad | kocht",
+    "Nudeln bleiben hart"
+  ],
+  "ende": "loop",
+  "quellen": [
+    "https://www.iflscience.com/this-is-why-you-cant-boil-an-egg-on-mount-everest-74028",
+    "https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html"
+  ],
+  "trend": "Mythos/Irrtum",
+  "segments": [
+    {
+      "text": "*70* Grad, und dein Nudelwasser auf dem Everest kocht schon!",
+      "szene": {
+        "typ": "figur",
+        "ort": "berg",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "⛰️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Warum werden die Nudeln trotzdem nie weich?",
+      "szene": {
+        "typ": "objekt",
+        "ort": "berg",
+        "objekt": "♨️",
+        "text": "Kocht bei 70 Grad"
+      }
+    },
+    {
+      "text": "Dann koch ich sie einfach länger.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "berg",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Sie bleiben hart wie Stöcke.",
+      "szene": {
+        "typ": "figur",
+        "ort": "berg",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🍝"
+      }
+    },
+    {
+      "text": "Aber dann das Seltsamste: Oben drückt viel weniger Luft auf den Topf!",
+      "szene": {
+        "typ": "figur",
+        "ort": "berg",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💨"
+      }
+    },
+    {
+      "text": "So fliegen die Teilchen früh davon, und das Wasser bleibt zu kalt.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "berg",
+        "objekt": "🍲",
+        "text": "Druck im Topf"
+      }
+    },
+    {
+      "text": "Aber dann die Rettung: ein *Schnellkochtopf*, der den Druck festhält!",
+      "szene": {
+        "typ": "objekt",
+        "ort": "berg",
+        "objekt": "🍲",
+        "text": "Druck im Topf"
+      }
+    },
+    {
+      "text": "Darin steigt die Hitze wieder über *100* Grad, mitten auf dem Gipfel.",
+      "szene": {
+        "typ": "figur",
+        "ort": "berg",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "🔥"
+      }
+    },
+    {
+      "text": "Also pack ihn ein, falls du ganz oben",
+      "szene": {
+        "typ": "figur",
+        "ort": "berg",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "⛰️"
+      }
+    }
+  ]
+}

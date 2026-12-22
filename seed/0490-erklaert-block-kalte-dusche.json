@@ -1,0 +1,120 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaert-block-kalte-dusche",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+  "description": "Was passiert in der Blockwelt, wenn dich eiskaltes Wasser trifft? Warum du plötzlich nach Luft schnappst. Vereinfacht dargestellt.\n\n#körper #wissen #dusche #shorts",
+  "tags": [
+    "körper",
+    "kälte",
+    "dusche",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "rot"
+  },
+  "stimmung": "neugierig",
+  "frage": "Duschst du kalt oder nie im Leben?",
+  "thumb_text": [
+    "Eiskalt | Luft weg",
+    "Warum du japst"
+  ],
+  "ende": "loop",
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Cold_shock_response",
+    "https://pubmed.ncbi.nlm.nih.gov/11072768/"
+  ],
+  "trend": "Was passiert, wenn …?",
+  "nachbau": "erklaert-tagelang-nicht-schlafen",
+  "segments": [
+    {
+      "text": "Was passiert, wenn du *eiskalt* duschst?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🚿",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Du schnappst sofort nach Luft, ganz ohne es zu wollen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert"
+      }
+    },
+    {
+      "text": "Nur die Zehen nass? Harmlos!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Dein Atem rast, und dein Herz schlägt schneller.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "❤️",
+        "text": "Herz schneller"
+      }
+    },
+    {
+      "text": "Aber dann ziehen sich die Gefäße in deiner Haut eng zusammen.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🩸",
+        "text": "Gefäße eng"
+      }
+    },
+    {
+      "text": "So bleibt mehr Wärme innen, und dein *Blutdruck* steigt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🌡️"
+      }
+    },
+    {
+      "text": "Nach ein paar Duschen reagiert dein Körper viel *ruhiger*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧘",
+        "text": "Ruhiger mit Übung"
+      }
+    },
+    {
+      "text": "Und genau deshalb japst du beim nächsten Mal, wenn du",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "🚿"
+      }
+    }
+  ]
+}
