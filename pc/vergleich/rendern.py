@@ -206,7 +206,7 @@ def main():
     aus, name = os.path.abspath(a.aus), sk["datei"]
     ordner = basis.bildordner(a, aus, name)
     saetze = [{"text": s.replace("*", ""), "hoehe": 1.0} for s in [sk["haken_satz"]] + [d["satz"] for d in sk["dinge"]]]
-    ton, rate, zeiten = stimme.holen(saetze, "english", sk.get("tempo", 0.9), os.path.join(aus, "stimmen"))
+    ton, rate, zeiten = stimme.holen(saetze, "english", sk.get("tempo", 0.9), os.path.join(aus, "stimmen"), "nische")
     plan = planen(sk, ton, rate, zeiten, a.fps)
     print(f"{name}: {plan['bilder']} Bilder, {plan['dauer']:.1f} s, {len(sk['dinge'])} Dinge", flush=True)
     b = Bild(a, sk, plan)

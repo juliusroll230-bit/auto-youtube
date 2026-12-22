@@ -347,8 +347,8 @@ def stimmen_lane(d, now):
 PC_BAHNEN = {
     "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet-Agent", "Macht Thema, Text und Szenen und steuert Blender.", "Marius"),
     "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
-    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "Piper"),
-    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", None),
+    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "George"),
+    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", "Alan"),
 }
 
 
@@ -512,8 +512,8 @@ PLAN_CHANNELS = [
     # (id, Name, Art, Stimme, Themen)
     ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Marius", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
-    ("stadt", "In this town", "Englisch", "Piper", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
-    ("nische", "3D-Vergleiche", "Ohne Sprache", "keine", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
+    ("stadt", "In this town", "Englisch", "George", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
+    ("nische", "3D-Vergleiche", "Englisch", "Alan", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.

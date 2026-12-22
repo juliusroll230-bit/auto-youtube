@@ -44,7 +44,7 @@ print("prüfung ok")
 
 # 2. Stimme und Vorrat: nur mit Schlüssel, leere und falsche Anfragen sauber abgewiesen
 gesprochen = []
-pc_stimme_sprechen, pc_stimme.sprechen = pc_stimme.sprechen, lambda a, tts: gesprochen.append(a) or {"rate": 22050, "wav": "", "zeiten": []}
+pc_stimme_sprechen, pc_stimme.sprechen = pc_stimme.sprechen, lambda a, tts, cfg=None: gesprochen.append(a) or {"rate": 22050, "wav": "", "zeiten": []}
 assert stimme.fragen("/api/pc/stimme", b'{"saetze": []}')[0] == 200 and gesprochen
 pc_stimme.sprechen = pc_stimme_sprechen
 assert stimme.fragen("/api/pc/stimme", b'{"saetze": []}')[0] == 400
@@ -57,6 +57,25 @@ echt = os.environ["DURCHBLICK_SCHLUESSEL"]
 os.environ["DURCHBLICK_SCHLUESSEL"] = "falsch"
 assert stimme.fragen("/api/pc/stand", b"{}")[0] == 401 and stimme.fragen("/api/pc/stimme", b"{}")[0] == 401
 os.environ["DURCHBLICK_SCHLUESSEL"] = echt
+# ElevenLabs nur mit Schlüssel, passendem Kanal und Stecker; geht es mitten im Video schief, spricht Piper alles
+import elevenlabs, numpy as np
+rufe, piper = [], []
+el_echt, pi_echt = elevenlabs.speak, pc_stimme._piper
+elevenlabs.speak = lambda text, key, vid, rate, speed=1.0, timeout=60, language="de": rufe.append((vid, round(speed, 2), language)) or np.full(rate, 0.3, np.float32)
+pc_stimme._piper = lambda a, tts: piper.append(1) or {"piper": True}
+frage = {"stimme": "english", "tempo": 0.84, "kanal": "stadt", "saetze": [{"text": "Hello."}, {"text": "Quack!", "hoehe": 1.25}]}
+d = pc_stimme.sprechen(frage, None, {"eleven_key": "k"})
+assert d["rate"] == 24000 and len(d["zeiten"]) == 2 and abs(d["zeiten"][1][1] - d["zeiten"][1][0] - 0.8) < 0.01 and not piper, d["zeiten"]
+assert rufe == [("JBFqnCBsd6RMkjVDRZzb", 1.12, "en"), ("JBFqnCBsd6RMkjVDRZzb", 0.9, "en")], rufe
+for f, c in ((frage, {}), (dict(frage, kanal=""), {"eleven_key": "k"}), (dict(frage, kanal=["x"]), {"eleven_key": "k"}), (frage, {"eleven_key": "k", "stimmen_ziele": ["haupt"]})):
+    assert pc_stimme.sprechen(f, None, c) == {"piper": True}
+def leer(*a, **k):
+    rufe.append(1)
+    if len(rufe) == 2: raise RuntimeError("ElevenLabs: Guthaben leer")
+    return np.full(24000, 0.3, np.float32)
+rufe.clear(); elevenlabs.speak = leer
+assert pc_stimme.sprechen(frage, None, {"eleven_key": "k"}) == {"piper": True} and len(rufe) == 2
+elevenlabs.speak, pc_stimme._piper = el_echt, pi_echt
 print("stimme und stand ok")
 
 # 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes

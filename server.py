@@ -3176,7 +3176,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/pc/stand":
                 return self.send(200, {"ok": True, "kanaele": di.stand()})
             try:
-                return self.send(200, pc_stimme.sprechen(json.loads(anfrage.decode("utf-8")), tts()))
+                return self.send(200, pc_stimme.sprechen(json.loads(anfrage.decode("utf-8")), tts(), store.config()))
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
         if not self.authorized():

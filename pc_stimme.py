@@ -2,6 +2,8 @@
 
 So muss auf dem PC nichts installiert werden, und die Stimme kostet nichts. POST /api/pc/stimme mit demselben Schlüssel wie /api/pc/inbox.
 Anfrage: {"stimme": "english" | "klar", "tempo": 1.0, "saetze": [{"text": "…", "hoehe": 1.0}]}
+Mit "kanal": "stadt" | "nische" spricht ElevenLabs (Julius 22.12.), wenn der Schlüssel in der Zentrale steht und der grüne Stecker steckt.
+Klappt das nicht (Guthaben leer, kein Netz), spricht Piper das ganze Video, nie halb und halb.
 Antwort: {"rate": 22050, "wav": base64, "zeiten": [[von, bis], …]} (Sekunden je Satz)
 """
 import base64
@@ -14,6 +16,8 @@ import numpy as np
 STIMMEN = ("english", "klar")
 MAX_SAETZE, MAX_ZEICHEN, MAX_KOERPER = 80, 5000, 60_000
 PAUSE = 0.16
+ELEVEN_RATE = 24000
+ELEVEN_TEMPO = 0.94       # tempo 0.84 im Skript ergibt ca. 1,12-faches Sprechtempo bei ElevenLabs (erlaubt sind 0,7 bis 1,2)
 _eine = threading.Lock()   # Piper nacheinander, sonst bremst es das Rendern
 
 
@@ -30,19 +34,57 @@ def lesen(anfrage):
     return anfrage.get("stimme", "english"), min(1.4, max(0.7, float(anfrage.get("tempo") or 1))), saetze
 
 
-def sprechen(anfrage, tts):
+def eleven_stimme(anfrage, cfg):
+    """(Schlüssel, Stimmen-ID) von ElevenLabs für diese Anfrage oder None (dann spricht Piper)."""
+    import stimmen
+    kanal = anfrage.get("kanal")
+    wahl = stimmen.by_id(stimmen.PC.get(kanal)) if isinstance(kanal, str) else None
+    if not wahl or not cfg.get("eleven_key") or not stimmen.plugged(cfg, kanal):
+        return None
+    return cfg["eleven_key"], wahl["voice_id"]
+
+
+def sprechen(anfrage, tts, cfg=None):
+    lesen(anfrage)
+    el = eleven_stimme(anfrage, cfg or {})
+    if el:
+        try:
+            return _eleven(anfrage, *el)
+        except Exception as e:   # noqa: BLE001  Guthaben leer, Netz weg: das Video soll trotzdem fertig werden
+            print("PC-Stimme: ElevenLabs ging nicht, Piper spricht:", str(e).replace(el[0], "…")[:150], flush=True)
+    return _piper(anfrage, tts)
+
+
+def _eleven(anfrage, key, vid):
+    import elevenlabs
+    import make_short
+    _, tempo, saetze = lesen(anfrage)
+    teile = []
+    for text, hoehe in saetze:   # tiefer/höher durch Strecken, die Dauer ist im Sprechtempo schon eingerechnet
+        x = elevenlabs.speak(text, key, vid, ELEVEN_RATE, speed=ELEVEN_TEMPO / (tempo * hoehe), language="de" if anfrage.get("stimme") == "klar" else "en")
+        teile.append(make_short._repitch(x, hoehe).astype(np.float32))
+    return _packen(teile, ELEVEN_RATE)
+
+
+def _piper(anfrage, tts):
     import make_short
     stimme, tempo, saetze = lesen(anfrage)
     grund, laenge, _ = make_short.VOICES[stimme]
-    rate, teile, zeiten, t = tts.config.sample_rate, [], [], 0.0
-    still = np.zeros(int(PAUSE * rate), np.float32)
+    teile = []
     with _eine:
         for text, hoehe in saetze:
             h = grund * hoehe
-            x = make_short._repitch(make_short.speak_piper(tts, text, stimme, length_scale=laenge * tempo * h), h).astype(np.float32)
-            zeiten.append([round(t, 3), round(t + len(x) / rate, 3)])
-            teile += [x, still]
-            t += (len(x) + len(still)) / rate
+            teile.append(make_short._repitch(make_short.speak_piper(tts, text, stimme, length_scale=laenge * tempo * h), h).astype(np.float32))
+    return _packen(teile, tts.config.sample_rate)
+
+
+def _packen(saetze, rate):
+    """Sätze mit kurzer Pause aneinander, dazu die Zeiten je Satz."""
+    still, teile, zeiten, t = np.zeros(int(PAUSE * rate), np.float32), [], [], 0.0
+    for x in saetze:
+        zeiten.append([round(t, 3), round(t + len(x) / rate, 3)])
+        teile += [x, still]
+        t += (len(x) + len(still)) / rate
     x = np.concatenate(teile)
     x *= 0.89 / max(0.05, float(np.abs(x).max()))
     puffer = io.BytesIO()

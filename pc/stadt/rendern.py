@@ -215,7 +215,7 @@ def main():
     ordner = basis.bildordner(a, aus, name)
     hoehen = {n: f.get("stimme", 1.0) for n, f in sk["figuren"].items()}
     saetze = [{"text": s["text"].replace("*", ""), "hoehe": hoehen.get(s.get("sagt"), 1.0)} for s in sk["szenen"]]
-    ton, rate, zeiten = stimme.holen(saetze, "english", sk.get("tempo", 0.86), os.path.join(aus, "stimmen"))
+    ton, rate, zeiten = stimme.holen(saetze, "english", sk.get("tempo", 0.86), os.path.join(aus, "stimmen"), "stadt")
     plan = planen(sk, ton, rate, zeiten, a.fps)
     print(f"{name}: {plan['bilder']} Bilder, {plan['dauer']:.1f} s, {len(sk['szenen'])} Szenen", flush=True)
     b = Bild(a, sk, plan)
