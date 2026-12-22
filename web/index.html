@@ -1635,6 +1635,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div class="card sv-p" id="svIg"></div>
         <div class="card sv-p" id="svTt"></div>
       </div>
+      <div class="card" id="tkCard" style="margin-top:22px">
+        <div class="card-h"><div><h2>TikTok-Konten</h2><div class="sub" id="tkSub"></div></div><button class="btn sm" type="button" id="tkNeu">Konten neu laden</button></div>
+        <div class="card-b" id="tkList"></div>
+      </div>
       <div class="card sv-kit" id="svKit">
         <div class="card-h"><div><h2>Profil-Paket</h2><div class="sub">Name, Bild, Bio, Link und Hashtags. Antippen, kopieren, in der App einfügen.</div></div><span class="pill" id="svDonePill"></span></div>
         <div class="card-b sv-kit-b">
@@ -8295,7 +8299,36 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       h("a", { cls: "link", href: "relax-brand/" + pre + "-wasserzeichen.png" + qn, download: pre + "-wasserzeichen.png", text: "Wasserzeichen herunterladen" })]));
   }
 
+  // Mehrere TikTok-Konten (seit 22.12.2026, tiktok_konten.py): je Konto Quelle, Anzahl am Tag, an/aus
+  function renderTiktokKonten(T) {
+    if (document.activeElement && document.activeElement.tagName === "SELECT" && $("tkList").contains(document.activeElement)) return;   // Auswahl gerade offen
+    var box = clear($("tkList")), ks = (T || {}).konten || [];
+    var summe = ks.reduce(function (n, k) { return n + (k.on && k.quelle !== "shorts" ? k.per_day : 0); }, 0);
+    $("tkNeu").hidden = !T || !T.verbunden;
+    $("tkSub").textContent = ks.length ? stNum(ks.length, "Konto", "Konten") + (summe ? " · zusammen bis zu " + summe + " Videos am Tag" : "") + " · TikTok erlaubt " + T.max_tag + " je Konto und Tag" : "Noch kein TikTok-Konto in Buffer verbunden";
+    if (!ks.length) { box.appendChild(h("p", { cls: "muted", text: "Lege die Konten in der TikTok-App an, verbinde sie bei Buffer und füge den Buffer-Schlüssel unter Kanäle verbinden > Insta & TikTok ein. Danach stehen sie hier." })); return; }
+    ks.forEach(function (k) {
+      var set = function (body) { body.id = k.id; api("api/tiktok/konto", body).then(function () { toast("Gespeichert"); }, function (e) { toast(e.message); }); };
+      var q = h("select", { "aria-label": "Quelle für " + k.name }), n = h("select", { "aria-label": "Videos am Tag für " + k.name }), on = h("input", { type: "checkbox" });
+      Object.keys(T.quellen).forEach(function (id) { if (id !== "shorts" || k.haupt) { var o = h("option", { value: id, text: T.quellen[id] }); o.selected = id === k.quelle; q.appendChild(o); } });
+      for (var i = 1; i <= T.max_tag; i++) { var o = h("option", { value: i, text: i + " am Tag" }); o.selected = i === k.per_day; n.appendChild(o); }
+      on.checked = k.on; q.disabled = n.disabled = on.disabled = !S.live;
+      q.addEventListener("change", function () { q.blur(); set({ quelle: q.value }); });
+      n.addEventListener("change", function () { n.blur(); set({ per_day: +n.value }); });
+      on.addEventListener("change", function () { set({ on: on.checked }); });
+      var info = k.quelle === "shorts" ? "Bekommt die besten Shorts wie bisher (Einstellung unter Kanäle verbinden)" :
+        !k.on ? "Aus · " + stNum(k.rest, "Video", "Videos") + " im Vorrat" :
+        "Heute " + k.heute + " von " + k.heute_max + (k.heute_max < k.per_day ? " (neues Konto, startet langsam)" : "") + " · " + stNum(k.rest, "Video", "Videos") + " im Vorrat" + (k.naechstes ? " · nächstes " + svWhen(k.naechstes) : "");
+      if (k.zahlen && k.zahlen.posts) info += " · " + svNum(k.zahlen.views) + " Aufrufe bei " + stNum(k.zahlen.posts, "Post", "Posts");
+      box.appendChild(h("div", { cls: "db-k" }, [
+        h("div", { cls: "db-kt" }, [h("b", { text: k.name }), h("small", { text: info }), k.error ? h("small", { cls: "tk-err", text: "Fehler: " + k.error }) : null]),
+        h("div", { cls: "db-ks" }, [q].concat(k.quelle === "shorts" ? [] : [n, h("label", { cls: "db-sw" }, [on, h("span", { text: "Posten" })])]))
+      ]));
+    });
+  }
+
   function renderSocialView(d) {
+    renderTiktokKonten(d.tiktok_konten);
     var sv = d.social_view;
     if (!sv || !$("svIg")) return;
     svPlatform($("svIg"), "instagram", sv.instagram, sv);
@@ -8346,6 +8379,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var n = P.checklist.filter(function (c) { return done.indexOf(c[0]) !== -1; }).length;
     pill($("svDonePill"), n === P.checklist.length ? "live" : "warn", n === P.checklist.length ? "Profil fertig" : n + " von " + P.checklist.length + " erledigt");
   }
+  $("tkNeu").addEventListener("click", function () {
+    var b = $("tkNeu"); b.disabled = true;
+    api("api/tiktok/konten/neu", {}).then(function (T) { b.disabled = false; renderTiktokKonten(T); toast("Konten geladen"); }, function (e) { b.disabled = false; toast(e.message); });
+  });
   $("svRefresh").addEventListener("click", function () {
     var b = $("svRefresh"); b.disabled = true; b.textContent = "Hole Zahlen …";
     api("api/social/refresh").then(function () { toast("Zahlen aktualisiert"); }, function (e) { toast(e.message); })
@@ -8915,6 +8952,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     // Instagram & TikTok
     { q: "#svIg", what: "Instagram: was gepostet wurde und wie es läuft.", headless: true, st: function (d) { return stPlat(d, "instagram"); } },
     { q: "#svTt", what: "TikTok: was gepostet wurde und wie es läuft.", headless: true, st: function (d) { return stPlat(d, "tiktok"); } },
+    { q: "#tkCard", what: "Alle TikTok-Konten aus Buffer. Je Konto wählst du, welche Videos es bekommt und wie viele am Tag. Jedes Video geht nur auf ein Konto." },
     { q: "#svKit", what: "Alles fürs Profil zum Kopieren: Name, Bild, Bio und Hashtags. Brauchst du nur einmal beim Einrichten.", fold: "Profil-Paket öffnen",
       st: function (d, el) { var a = el.querySelectorAll("#svCheck input").length, b = el.querySelectorAll("#svCheck input:checked").length; return [a && b >= a ? "done" : "todo", a && b >= a ? "Erledigt" : "Zu tun", b + " von " + a + " erledigt"]; } },
     // Kampagnen
@@ -10246,6 +10284,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
 .db-k{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
     .db-k:last-child{border-bottom:0}.db-kt b{display:block}.db-kt small{opacity:.65}.db-ks{display:flex;gap:16px;flex-wrap:wrap}
+    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
     .db-sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
     .zb-add { display: flex; flex-direction: column; gap: 8px; }
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }

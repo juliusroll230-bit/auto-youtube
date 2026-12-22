@@ -3113,6 +3113,18 @@ class Handler(BaseHTTPRequestHandler):
             if code == 201:
                 store.log("ok", f"Neues Video vom PC: {body['datei']}, {body['status']}", agent="publisher")
             return self.send(code, body)
+        if path == "/api/pc/stimme":   # Stimme für Blender-Videos: gleicher Schlüssel wie die Annahme
+            import durchblick_inbox as di
+            import pc_stimme
+            n = int(self.headers.get("Content-Length") or 0)
+            if not di.key_ok(di.bearer(self.headers.get("Authorization"))):
+                return self.send(401, {"ok": False, "fehler": "Schlüssel falsch"})
+            if not 0 < n <= pc_stimme.MAX_KOERPER:
+                return self.send(413, {"ok": False, "fehler": "Anfrage leer oder zu groß"})
+            try:
+                return self.send(200, pc_stimme.sprechen(json.loads(self.rfile.read(n).decode("utf-8")), tts()))
+            except (ValueError, TypeError) as e:
+                return self.send(400, {"ok": False, "fehler": str(e)[:200]})
         if not self.authorized():
             return
         if path == "/api/campaign/upload":

@@ -8,7 +8,6 @@ Zum Testen ohne Grafikkarte (pip install bpy numpy):
 Schreibt <aus>/<name>.mp4 und <aus>/<name>.json (Titel, Beschreibung, Tags für abgeben.py). Bricht das Rendern ab, macht der
 nächste Aufruf beim letzten fertigen Bild weiter. Alles selbst gebaut, keine fremden Bilder, Töne oder Modelle.
 """
-import argparse
 import colorsys
 import json
 import math
@@ -18,14 +17,15 @@ import sys
 import time
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HIER)
+sys.path[:0] = [HIER, os.path.dirname(HIER)]
 import numpy as np  # noqa: E402
 
+import basis  # noqa: E402
 import simulation  # noqa: E402
 import texte  # noqa: E402
 import ton  # noqa: E402
+from basis import kugel_netz as _kugel_netz, leuchten as _leuchten, material as _material, objekt as _objekt, text as _text  # noqa: E402
 
-SCHRIFT = os.path.join(HIER, "..", "..", "fonts", "InterDisplay-Black.otf")
 # name: Hintergrund Mitte / Rand, Zahnrad (Farbe, Metall), Farbton Start, Farbton je Teilung, Sättigung, Hell, Kugel-Metall
 FARBEN = {
     "bonbon": ((0.16, 0.05, 0.30), (0.02, 0.01, 0.06), (1.00, 0.62, 0.12, 1.0), 0.93, 0.070, 0.80, 1.00, 0.0),
@@ -38,33 +38,11 @@ FARBEN = {
 
 
 def argumente():
-    roh = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    p = argparse.ArgumentParser()
-    p.add_argument("--seed", type=int, default=1)
-    p.add_argument("--aus", default="ausgabe")
-    p.add_argument("--sprache", choices=["en", "de"], default="en")
-    p.add_argument("--breite", type=int, default=1080)
-    p.add_argument("--fps", type=int, default=30)
-    p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
-    p.add_argument("--proben", type=int, default=32)
-    p.add_argument("--farben", choices=list(FARBEN))
-    p.add_argument("--melodie", choices=list(ton.MELODIEN))
-    p.add_argument("--bilder", default="", help="nur diese Bilder rendern (z. B. 1,200,700), kein Video")
-    return p.parse_args(roh)
+    return basis.argumente(seed=dict(type=int, default=1), sprache=dict(choices=["en", "de"], default="en"), farben=dict(choices=list(FARBEN)),
+                           melodie=dict(choices=list(ton.MELODIEN)))
 
 
 # --- Material ---------------------------------------------------------------------------------------------
-def _material(name, **werte):
-    import bpy
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    for k, v in werte.items():
-        if k in b.inputs:
-            b.inputs[k].default_value = v
-    return m, b
-
-
 def _kugel_material(metall):
     m, b = _material("Kugel", **{"Roughness": 0.16, "Metallic": 0.9 * metall, "Coat Weight": 0.6, "Coat Roughness": 0.05,
                                 "Specular IOR Level": 0.6, "Emission Strength": 0.10})
@@ -107,42 +85,7 @@ def _glas(name, rand, innen):
     return m
 
 
-def _leuchten(name, farbe, staerke=1.0):
-    import bpy
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    n = m.node_tree
-    n.nodes.clear()
-    aus, e = n.nodes.new("ShaderNodeOutputMaterial"), n.nodes.new("ShaderNodeEmission")
-    e.inputs["Color"].default_value = (*farbe, 1)
-    e.inputs["Strength"].default_value = staerke
-    n.links.new(e.outputs[0], aus.inputs["Surface"])
-    return m
-
-
 # --- Bauteile ---------------------------------------------------------------------------------------------
-def _objekt(name, daten, material=None):
-    import bpy
-    o = bpy.data.objects.new(name, daten)
-    bpy.context.scene.collection.objects.link(o)
-    if material:
-        daten.materials.append(material)
-    return o
-
-
-def _kugel_netz(name, teile=32, ringe=20):
-    import bmesh
-    import bpy
-    me = bpy.data.meshes.new(name)
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=teile, v_segments=ringe, radius=1)
-    for f in bm.faces:
-        f.smooth = True
-    bm.to_mesh(me)
-    bm.free()
-    return me
-
-
 def _scheibe(name, umriss, dicke):
     """Prisma aus einem Umriss in der Ebene x/z (Liste von Punkten), Dicke in y, mit gebrochener Kante."""
     import bmesh
@@ -187,21 +130,6 @@ def _zahnrad(m, farbe):
     rad.location = (0, 0, m.gz)
     bpy.context.view_layer.update()
     return rad
-
-
-def _text(name, inhalt, groesse, ort, material, breit=None):
-    import bpy
-    c = bpy.data.curves.new(name, "FONT")
-    if os.path.exists(SCHRIFT):
-        c.font = bpy.data.fonts.load(SCHRIFT, check_existing=True)
-    c.body, c.size, c.align_x, c.align_y = inhalt, groesse, "CENTER", "CENTER"
-    if breit:
-        c.text_boxes[0].width = breit
-        c.text_boxes[0].x = -breit / 2
-    o = _objekt(name, c, material)
-    o.location = ort
-    o.rotation_euler = (math.pi / 2, 0, 0)
-    return o
 
 
 class Scherben:
@@ -348,59 +276,6 @@ class Szene:
         fahrt = min(1.0, b["t"] / max(1.0, self.e["voll"]))
         self.cam.location = (dx, -(6.45 - 0.35 * fahrt) - (0.8 * (1 - math.exp(-2.5 * b["seit"])) if knall else 0), 0.10 + dz)
 
-    def einstellen(self, ordner):
-        import bpy
-        a, s = self.a, self.s
-        s.render.resolution_x, s.render.resolution_y = a.breite, a.breite * 16 // 9
-        s.render.resolution_percentage = 100
-        s.render.fps = a.fps
-        s.render.film_transparent = False
-        s.view_settings.view_transform = "Standard"
-        s.view_settings.look = "None"
-        s.render.image_settings.file_format = "JPEG"
-        s.render.image_settings.quality = 96
-        s.render.use_persistent_data = True
-        s.frame_start, s.frame_end = 1, len(self.bilder)
-        if a.motor == "cycles":
-            if "cycles" not in bpy.context.preferences.addons:
-                bpy.ops.preferences.addon_enable(module="cycles")
-            s.render.engine = "CYCLES"
-            s.cycles.samples, s.cycles.use_denoising = a.proben, True
-            s.cycles.max_bounces, s.cycles.transparent_max_bounces, s.cycles.diffuse_bounces, s.cycles.glossy_bounces = 4, 8, 1, 2
-        else:
-            s.render.engine = "BLENDER_EEVEE"
-            s.eevee.taa_render_samples = a.proben
-            if hasattr(s.eevee, "use_raytracing"):
-                s.eevee.use_raytracing = True
-
-
-def _video(ordner, wav, ziel, a, anzahl):
-    """Bilder und Ton mit dem Videoschnitt von Blender zu einem MP4 verbinden (kein ffmpeg nötig)."""
-    import bpy
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    s = bpy.context.scene
-    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = a.breite, a.breite * 16 // 9, 100
-    s.render.fps = a.fps
-    s.frame_start, s.frame_end = 1, anzahl
-    s.view_settings.view_transform = "Standard"
-    schnitt = s.sequence_editor_create()
-    streifen = schnitt.strips if hasattr(schnitt, "strips") else schnitt.sequences
-    bild = streifen.new_image("Bild", os.path.join(ordner, "0001.jpg"), 1, 1)
-    for k in range(2, anzahl + 1):
-        bild.elements.append(f"{k:04d}.jpg")
-    streifen.new_sound("Ton", wav, 2, 1)
-    i = s.render.image_settings
-    if hasattr(i, "media_type"):
-        i.media_type = "VIDEO"
-    i.file_format = "FFMPEG"
-    f = s.render.ffmpeg
-    f.format, f.codec, f.constant_rate_factor, f.gopsize = "MPEG4", "H264", "HIGH", a.fps
-    f.audio_codec, f.audio_bitrate, f.audio_mixrate = "AAC", 192, ton.SR
-    s.render.filepath = ziel
-    s.render.use_file_extension = False
-    bpy.ops.render.render(animation=True)
-
-
 def gute_muehle(seed, fps):
     """Rechnet die Mühle. Kommt die erste Teilung zu spät oder wird das Video zu lang, wird der nächste Unter-Startwert genommen."""
     for versuch in range(12):
@@ -412,7 +287,6 @@ def gute_muehle(seed, fps):
 
 
 def main():
-    import bpy
     a = argumente()
     rng = np.random.default_rng(a.seed + 31)
     farben = a.farben or list(FARBEN)[a.seed % len(FARBEN)]
@@ -423,30 +297,16 @@ def main():
     name = f"kugeln-{a.seed:04d}"
     aus = os.path.abspath(a.aus)
     ordner = os.path.join(aus, name + "-bilder")
-    os.makedirs(ordner, exist_ok=True)
     print(f"{name}: {len(bilder)} Bilder, {e['ende']:.1f} s, {e['n']} Kugeln, Farben {farben}, Melodie {melodie}, Rechnen {time.time() - t0:.0f} s", flush=True)
     sz = Szene(a, m, bilder, e, farben, text["haken"])
-    sz.einstellen(ordner)
-    wahl = [int(x) for x in a.bilder.split(",") if x] or range(1, len(bilder) + 1)
-    t0 = time.time()
-    neu = 0
-    for k in wahl:
-        ziel = os.path.join(ordner, f"{k:04d}.jpg")
-        if os.path.exists(ziel) and os.path.getsize(ziel) > 2000:
-            continue
-        sz.bild(k - 1)
-        sz.s.render.filepath = ziel + ".teil.jpg"
-        bpy.ops.render.render(write_still=True)
-        os.replace(ziel + ".teil.jpg", ziel)
-        neu += 1
-        if neu % 50 == 0:
-            print(f"Bild {k} von {len(bilder)}, {(time.time() - t0) / neu:.2f} s je Bild", flush=True)
+    basis.einstellen(sz.s, a, len(bilder))
+    basis.bilder(sz.s, a, ordner, len(bilder), sz.bild)
     if a.bilder:
         return
     wav = os.path.join(ordner, "ton.wav")
     ton.schreiben(wav, st)
     mp4 = os.path.join(aus, name + ".mp4")
-    _video(ordner, wav, mp4 + ".teil.mp4", a, len(bilder))
+    basis.video(ordner, wav, mp4 + ".teil.mp4", a, len(bilder))
     os.replace(mp4 + ".teil.mp4", mp4)
     with open(os.path.join(aus, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({"datei": name, "kanal": "kugeln", **{k: v for k, v in text.items() if k != "haken"}, "sprache": a.sprache, "kategorie": "24",
