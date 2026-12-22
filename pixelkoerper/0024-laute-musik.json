@@ -1,0 +1,20 @@
+{
+  "id": "0024-laute-musik",
+  "bühne": "koerper",
+  "intro": "musik",
+  "innen": "ohr",
+  "titel": {"de": "Was passiert bei zu lauter Musik? 🎧", "en": "What happens when music is too loud? 🎧"},
+  "haken": {"de": ["WOHER KOMMT", "DAS PIEPEN?"], "en": ["WHERE DOES THE", "RINGING COME FROM?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "aussen", "nach": "trommelfell", "teilchen": "schall", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["SCHALL LÄUFT INS OHR UND", "TRIFFT DAS TROMMELFELL"], "en": ["SOUND ENTERS YOUR EAR", "AND HITS THE EARDRUM"]}, "label": {"de": "SCHALL", "en": "SOUND"}},
+    {"ereignis": "bewegen", "teil": "hammer", "bewegung": "zittert", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DREI WINZIGE KNOCHEN", "GEBEN DAS WACKELN WEITER"], "en": ["THREE TINY BONES", "PASS ON THE SHAKING"]}, "label": {"de": "KNÖCHELCHEN", "en": "TINY BONES"}},
+    {"ereignis": "bewegen", "teil": "schnecke", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["IN DER SCHNECKE WIEGEN", "SICH FEINE HÄRCHEN"], "en": ["IN THE COCHLEA", "TINY HAIRS SWAY"]}, "label": {"de": "SCHNECKE", "en": "COCHLEA"}},
+    {"ereignis": "zuenden", "teil": "schnecke", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["IST ES ZU LAUT, KNICKEN", "DIE HÄRCHEN UM"], "en": ["IF IT IS TOO LOUD,", "THE HAIRS BEND AND BREAK"]}, "label": {"de": "ZU LAUT!", "en": "TOO LOUD!"}},
+    {"ereignis": "fluss", "von": "schnecke", "nach": "gehirn", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DEIN GEHIRN HÖRT DANN", "EIN PIEPEN, DAS KEINER HAT"], "en": ["YOUR BRAIN THEN HEARS", "A RINGING NOBODY MADE"]}, "label": {"de": "PIIIEP", "en": "BEEEEP"}}
+  ],
+  "ende": {"zeit": "jahre", "text": {"de": ["KAPUTTE HÄRCHEN WACHSEN", "BEIM MENSCHEN NICHT NACH!"], "en": ["BROKEN HAIR CELLS NEVER", "GROW BACK IN HUMANS!"]}},
+  "frage": {"de": "Hattest du nach einem Konzert schon mal Piepen im Ohr?", "en": "Did your ears ever ring after a concert?"},
+  "beschreibung": {"de": "Schall bewegt feine Härchen im Innenohr. Ist er zu laut, gehen sie kaputt, und beim Menschen wachsen sie nicht nach. Pixel-Animation, vereinfacht dargestellt.", "en": "Sound moves tiny hair cells in the inner ear. If it is too loud they break, and in humans they do not grow back. Pixel animation, simplified."},
+  "tags": {"de": ["Ohr", "Lärm", "Musik", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["ear", "loud music", "hearing", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["NIDCD: How do we hear", "NIDCD: How does noise damage your hearing"]
+}

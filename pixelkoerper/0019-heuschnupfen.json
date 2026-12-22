@@ -1,0 +1,25 @@
+{
+  "id": "0019-heuschnupfen",
+  "bühne": "koerper",
+  "intro": "pollen",
+  "innen": "kopf",
+  "wo": "nase",
+  "teile": [
+    {"id": "luft", "form": "rund", "pos": [346, 330], "groesse": [14, 14], "farbe": "#a8dcf6"},
+    {"id": "abwehr", "form": "fresszelle", "pos": [236, 336], "groesse": [50, 50], "farbe": "#eef0fc"}
+  ],
+  "titel": {"de": "Was passiert bei Heuschnupfen? 🤧", "en": "What happens when you have hay fever? 🤧"},
+  "haken": {"de": ["WAS STÖRT DICH", "AN BLÜTENSTAUB?"], "en": ["WHY DOES POLLEN", "MAKE YOU SNEEZE?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "luft", "nach": "nase", "teilchen": "staub", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["BLÜTENSTAUB LANDET", "IN DEINER NASE"], "en": ["POLLEN LANDS", "IN YOUR NOSE"]}, "label": {"de": "POLLEN", "en": "POLLEN"}},
+    {"ereignis": "zuenden", "teil": "abwehr", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DEINE ABWEHR HÄLT IHN", "FÜR EINEN ANGREIFER"], "en": ["YOUR IMMUNE SYSTEM THINKS", "IT IS AN ATTACK"]}, "label": {"de": "FEHLALARM", "en": "FALSE ALARM"}},
+    {"ereignis": "fluss", "von": "abwehr", "nach": "nase", "teilchen": "hormon", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["WÄCHTERZELLEN WERFEN", "HISTAMIN AB"], "en": ["MAST CELLS DUMP", "HISTAMINE"]}, "label": {"de": "HISTAMIN", "en": "HISTAMINE"}},
+    {"ereignis": "bewegen", "teil": "nase", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE NASE SCHWILLT ZU", "UND FÄNGT AN ZU LAUFEN"], "en": ["YOUR NOSE GETS STUFFY", "AND STARTS TO RUN"]}, "label": {"de": "VERSTOPFT", "en": "STUFFY"}},
+    {"ereignis": "fluss", "von": "nase", "nach": "luft", "teilchen": "schleim", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["HATSCHI! SO WIRFT DER", "KÖRPER DEN STAUB RAUS"], "en": ["ACHOO! YOUR BODY", "THROWS THE POLLEN OUT"]}, "label": {"de": "HATSCHI!", "en": "ACHOO!"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["DER STAUB IST HARMLOS,", "DEINE ABWEHR IRRT SICH!"], "en": ["THE POLLEN IS HARMLESS,", "YOUR DEFENSE IS WRONG!"]}},
+  "frage": {"de": "Hast du auch Heuschnupfen?", "en": "Do you have hay fever too?"},
+  "beschreibung": {"de": "Die Abwehr hält harmlosen Blütenstaub für einen Angreifer und wirft Histamin ab: Nase zu, Nase läuft, Hatschi. Pixel-Animation, vereinfacht dargestellt.", "en": "The immune system mistakes harmless pollen for an attack and releases histamine: stuffy nose, runny nose, achoo. Pixel animation, simplified."},
+  "tags": {"de": ["Heuschnupfen", "Allergie", "Niesen", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["hay fever", "allergy", "sneezing", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Harvard Health: Nothing to sneeze at", "InformedHealth (NCBI Bookshelf): Hay fever"]
+}

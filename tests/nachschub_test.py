@@ -66,7 +66,20 @@ try:
 except OSError:
     check("kein Netz meldet einen Fehler", True)
 
-check("knapp: nur Kanäle, die senden und unter 3 haben", nachschub.knapp({"A": (True, 2), "B": (True, 3), "C": (False, 0)}) == [("A", 2)])
+check("knapp: nur Kanäle, die senden und keine 3 Tage mehr haben",
+      nachschub.knapp({"A": (True, 5, 2), "B": (True, 6, 2), "C": (False, 0, 3), "D": (True, 0, 3)}) == [("A", 5, 2), ("D", 0, 0)])
+
+# Wenig Vorrat: seltener senden statt leer laufen, der Abend bleibt
+check("genug da: alle Plätze", nachschub.strecken([12, 16, 19], 6) == [12, 16, 19])
+check("5 da: 3 Plätze, 4 da: 2 Plätze, 2 da: 1 Platz",
+      [nachschub.strecken([12, 16, 19], n) for n in (5, 4, 2)] == [[12, 16, 19], [16, 19], [19]])
+check("nachts und abends: 21 Uhr bleibt", nachschub.strecken([21, 1], 2) == [21])
+vorrat, tage = 23, 0
+while vorrat > 0:
+    vorrat -= len(nachschub.strecken([12, 16, 19], vorrat))
+    tage += 1
+check("23 Skripte reichen mindestens 9 Tage", tage >= 9)
+check("ganz leer: Plätze bleiben offen, neue Skripte laufen sofort", nachschub.strecken([12, 16, 19], 0) == [19])
 
 # Wächter im Server: meldet jeden knappen Kanal und holt gleich nach
 import push  # noqa: E402
@@ -75,11 +88,23 @@ import server  # noqa: E402
 gemeldet, geholt = [], []
 server.push.alert = lambda key, text, **k: gemeldet.append((key, text))
 server.background = lambda f, *a: geholt.append(f)
-server.skript_stand = lambda: {"Tiny Town Tales": (True, 0), "den Hauptkanal": (True, 20)}
+stand = server.skript_stand()
+check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 3 and all(len(v) == 3 and v[2] >= 1 for v in stand.values()))
+server.skript_stand = lambda: {"Tiny Town Tales": (True, 0, 2), "den Hauptkanal": (True, 20, 5)}
 server._guard["t"] = 0.0
 server.script_guard(now=10_000)
 check("Wächter meldet nur den leeren Kanal", len(gemeldet) == 1 and "Tiny Town Tales" in gemeldet[0][1])
 check("Wächter holt gleich neue Skripte", geholt == [server.sync_scripts])
 server.script_guard(now=10_060)
 check("Wächter fragt höchstens alle 30 Minuten", len(gemeldet) == 1)
+
+# Pixelkörper: bei wenig Vorrat ist mittags kein Platz offen, abends schon
+import datetime  # noqa: E402
+
+cfg = {**store.config(), "relax_token": "x", "relax_on": True, "relax_mode": "pixel"}
+tag = datetime.datetime(2026, 12, 23, 12, 5)
+for n, stunde, soll in ((20, 12, True), (2, 12, False), (2, 19, True)):
+    server.pixel_vorrat = lambda n=n: n
+    server.store.now = lambda s=stunde: tag.replace(hour=s)
+    check(f"Vorrat {n}, {stunde} Uhr: {'sendet' if soll else 'wartet'}", server.relax_faellig(cfg, {}) is soll)
 print(f"{ok} Prüfungen ok")

@@ -1,0 +1,28 @@
+{
+  "id": "0016-schrumpelfinger",
+  "bühne": "koerper",
+  "intro": "bad",
+  "innen": "haut",
+  "wo": "arm",
+  "effekt": "dampf",
+  "teile": [
+    {"id": "wasser", "form": "tropfen", "pos": [300, 96], "groesse": [40, 54], "farbe": "#6cc0f8"},
+    {"id": "falten", "form": "band", "pos": [120, 196], "groesse": [200, 20], "farbe": "#ffb0a0"}
+  ],
+  "teile_aus": ["haar", "haarmuskel"],
+  "titel": {"de": "Was passiert mit deinen Fingern im Wasser? 🛁", "en": "What happens to your fingers in water? 🛁"},
+  "haken": {"de": ["WARUM WERDEN", "FINGER RUNZELIG?"], "en": ["WHY DO FINGERS", "GO WRINKLY?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "wasser", "nach": "schweissdruese", "teilchen": "wasser", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["WASSER DRINGT DURCH DIE", "SCHWEISSPOREN EIN"], "en": ["WATER ENTERS THROUGH", "YOUR SWEAT PORES"]}, "label": {"de": "WASSER", "en": "WATER"}},
+    {"ereignis": "zuenden", "teil": "nerv", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["EIN NERV MERKT DAS", "UND GIBT EIN KOMMANDO"], "en": ["A NERVE NOTICES", "AND GIVES AN ORDER"]}, "label": {"de": "NERV", "en": "NERVE"}},
+    {"ereignis": "bewegen", "teil": "ader", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DIE ADERN UNTER DER", "HAUT WERDEN ENG"], "en": ["THE VESSELS UNDER", "THE SKIN TIGHTEN"]}, "label": {"de": "ADERN ENG", "en": "TIGHT VESSELS"}},
+    {"ereignis": "bewegen", "teil": "fett", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DARUNTER FEHLT VOLUMEN,", "DIE HAUT SINKT EIN"], "en": ["LESS VOLUME BELOW,", "SO THE SKIN SINKS IN"]}, "label": {"de": "WENIGER DRUCK", "en": "LESS PRESSURE"}},
+    {"ereignis": "bewegen", "teil": "falten", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["FALTEN ENTSTEHEN WIE", "RILLEN IM AUTOREIFEN"], "en": ["WRINKLES FORM LIKE", "GROOVES IN A TIRE"]}, "label": {"de": "RILLEN", "en": "GROOVES"}},
+    {"ereignis": "zeigen", "teil": "nerv", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["SIND DIE NERVEN KAPUTT,", "BLEIBT DER FINGER GLATT"], "en": ["IF THE NERVES ARE CUT,", "THE FINGER STAYS SMOOTH"]}, "label": {"de": "BEWEIS", "en": "PROOF"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["DEIN KÖRPER MACHT DAS", "MIT ABSICHT!"], "en": ["YOUR BODY DOES IT", "ON PURPOSE!"]}},
+  "frage": {"de": "Wie lange bleibst du in der Badewanne?", "en": "How long do you stay in the bathtub?"},
+  "beschreibung": {"de": "Runzelige Finger sind kein Aufquellen: Nerven machen die Adern eng, die Haut sinkt ein. Ob das beim Greifen hilft, ist noch umstritten. Pixel-Animation, vereinfacht dargestellt.", "en": "Wrinkly fingers are not just soaked skin: nerves tighten the vessels and the skin sinks in. Whether it helps your grip is still debated. Pixel animation, simplified."},
+  "tags": {"de": ["Badewanne", "Finger", "Haut", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["bath", "wrinkly fingers", "skin", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Scientific American: Why do our fingers and toes wrinkle during a bath", "Haseleu und Kollegen, PLOS ONE 2014"]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "0020-magenknurren",
+  "bühne": "koerper",
+  "intro": "lesen",
+  "innen": "rumpf",
+  "ort": "schule",
+  "ding": "buch",
+  "wo": "bauch",
+  "effekt": "grummeln",
+  "teile_aus": ["blase"],
+  "titel": {"de": "Was passiert, wenn dein Magen knurrt? 😋", "en": "What happens when your stomach growls? 😋"},
+  "haken": {"de": ["WER KNURRT DA", "IN DEINEM BAUCH?"], "en": ["WHO IS GROWLING", "IN YOUR BELLY?"]},
+  "phasen": [
+    {"ereignis": "bewegen", "teil": "magen", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DEIN MAGEN IST SEIT EIN", "PAAR STUNDEN LEER"], "en": ["YOUR STOMACH HAS BEEN", "EMPTY FOR HOURS"]}, "label": {"de": "LEER", "en": "EMPTY"}},
+    {"ereignis": "bewegen", "teil": "magen", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["JETZT STARTET EINE WELLE,", "DIE DURCH IHN DURCHLÄUFT"], "en": ["NOW A WAVE STARTS", "MOVING THROUGH IT"]}, "label": {"de": "WELLE", "en": "WAVE"}},
+    {"ereignis": "fluss", "von": "magen", "nach": "darm", "teilchen": "essen", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["SIE PUTZT DIE LETZTEN", "RESTE IN DEN DARM"], "en": ["IT SWEEPS THE LAST", "SCRAPS INTO THE GUT"]}, "label": {"de": "PUTZDIENST", "en": "CLEANING CREW"}},
+    {"ereignis": "fluss", "von": "magen", "nach": "darm", "teilchen": "luft", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DABEI WIRD LUFT DURCH", "ENGE STELLEN GEDRÜCKT"], "en": ["AIR GETS SQUEEZED", "THROUGH NARROW SPOTS"]}, "label": {"de": "LUFT", "en": "AIR"}},
+    {"ereignis": "zuenden", "teil": "darm", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DAS KNURREN KOMMT OFT", "SOGAR AUS DEM DARM"], "en": ["THE GROWL OFTEN COMES", "FROM YOUR INTESTINE"]}, "label": {"de": "KNURRRR", "en": "GRRRR"}}
+  ],
+  "ende": {"zeit": "stunden", "text": {"de": ["DEIN BAUCH PUTZT,", "WENN ER NICHTS ZU TUN HAT!"], "en": ["YOUR BELLY CLEANS UP", "WHEN IT HAS NO WORK!"]}},
+  "frage": {"de": "Wo hat dein Magen am lautesten geknurrt?", "en": "Where did your stomach growl the loudest?"},
+  "beschreibung": {"de": "Ist der Magen leer, schiebt eine Putzwelle Reste und Luft weiter. Dieses Drücken hörst du als Knurren. Pixel-Animation, vereinfacht dargestellt.", "en": "When the stomach is empty, a cleaning wave pushes scraps and air along. That squeezing is the growl you hear. Pixel animation, simplified."},
+  "tags": {"de": ["Magen", "Hunger", "Verdauung", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["stomach", "hunger", "digestion", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Scientific American: Why does your stomach growl", "Gastrointestinal sounds and migrating motor complex in fasted humans (PubMed)"]
+}

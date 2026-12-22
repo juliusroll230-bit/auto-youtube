@@ -91,6 +91,8 @@ assert "intro muss" in fehler(lambda s: s.__setitem__("intro", "rakete"))
 for path in sorted(glob.glob(os.path.join(pixelkoerper.DIR, "*.json"))):
     sk = film.laden(path)
     assert not film.pruefen(sk), (path, film.pruefen(sk))
+    if sk.get("bühne") == "koerper":      # Körper-Baukasten nutzt die Ereignisse von hier, eigener Test: pixel_koerper_test.py
+        continue
     fm = film.Film(sk)
     for p in fm.phasen:
         assert fm.ev(p) is fm._sc.EREIGNISSE[p["ereignis"]]

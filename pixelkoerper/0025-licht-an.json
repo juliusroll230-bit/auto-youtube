@@ -1,0 +1,27 @@
+{
+  "id": "0025-licht-an",
+  "bühne": "koerper",
+  "intro": "lesen",
+  "innen": "auge",
+  "ort": "nacht",
+  "ding": "lampe",
+  "wo": "auge",
+  "effekt": "licht",
+  "teile": [
+    {"id": "lampe", "form": "sonne", "pos": [340, 560], "groesse": [34, 34], "farbe": "#ffe678"}
+  ],
+  "titel": {"de": "Was passiert, wenn plötzlich Licht angeht? 💡", "en": "What happens when the light turns on? 💡"},
+  "haken": {"de": ["WARUM BLENDET", "LICHT SO SEHR?"], "en": ["WHY DOES LIGHT", "BLIND YOU?"]},
+  "phasen": [
+    {"ereignis": "wandeln", "teil": "netzhaut", "farbe": "#c070ff", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["IM DUNKELN STELLT SICH DEIN", "AUGE AUF WENIG LICHT EIN"], "en": ["IN THE DARK YOUR EYE", "TUNES IN TO FAINT LIGHT"]}, "label": {"de": "NETZHAUT", "en": "RETINA"}},
+    {"ereignis": "fluss", "von": "lampe", "nach": "netzhaut", "teilchen": "licht", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["PLÖTZLICH FÄLLT VIEL ZU", "VIEL LICHT HINEIN"], "en": ["SUDDENLY WAY TOO MUCH", "LIGHT POURS IN"]}, "label": {"de": "ZU VIEL!", "en": "TOO MUCH!"}},
+    {"ereignis": "zuenden", "teil": "netzhaut", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DER LICHT-FARBSTOFF IM", "AUGE BLEICHT SOFORT AUS"], "en": ["THE LIGHT PIGMENT IN", "YOUR EYE BLEACHES OUT"]}, "label": {"de": "GEBLENDET", "en": "BLINDED"}},
+    {"ereignis": "bewegen", "teil": "iris", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE IRIS ZIEHT DIE", "PUPILLE GANZ ENG"], "en": ["YOUR IRIS PULLS", "THE PUPIL TIGHT"]}, "label": {"de": "IRIS", "en": "IRIS"}},
+    {"ereignis": "wandeln", "teil": "netzhaut", "farbe": "#f09a50", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["IM DUNKELN BRAUCHT DAS", "AUGE DANN ETWA 30 MINUTEN"], "en": ["BACK IN THE DARK IT TAKES", "YOUR EYE ABOUT 30 MINUTES"]}, "label": {"de": "30 MINUTEN", "en": "30 MINUTES"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["EIN BLICK AUFS HANDY,", "UND ALLES BEGINNT VON VORN!"], "en": ["ONE LOOK AT YOUR PHONE", "AND IT STARTS ALL OVER!"]}},
+  "frage": {"de": "Schaust du nachts auch aufs Handy?", "en": "Do you check your phone at night too?"},
+  "beschreibung": {"de": "Im Dunkeln wird das Auge langsam empfindlich. Helles Licht bleicht den Farbstoff sofort aus, danach dauert es wieder. Pixel-Animation, vereinfacht dargestellt.", "en": "In the dark your eye slowly becomes sensitive. Bright light bleaches the pigment at once, then it takes time again. Pixel animation, simplified."},
+  "tags": {"de": ["Auge", "Licht", "Pupille", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["eye", "light", "pupil", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Wikipedia (englisch): Adaptation (eye)", "Clinical Methods (NCBI Bookshelf): The Pupil"]
+}

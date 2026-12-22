@@ -3,6 +3,8 @@
 Früher holte die App nur den Ordner seed/ (Hauptkanal) laufend von GitHub. seed-en/ und pixelkoerper/ kamen nur mit
 einem neuen Image auf den Server, also erst nach dem Shorts-Updater. Jetzt holt sync() auch diese Ordner und legt
 fehlende Dateien in <DATA>/nachschub/<ordner>/ ab. Die Kanäle lesen beide Orte (dateien), der Stand im Image gewinnt.
+
+Damit ein Kanal nie ganz leer wird: knapp() warnt drei Tage vorher, strecken() lässt bei wenig Vorrat Sendeplätze aus.
 """
 import base64
 import json
@@ -13,9 +15,11 @@ import store
 
 ORDNER = ("seed-en", "pixelkoerper")
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,90}\.json$")   # nur einfache Dateinamen, nie ein Pfad
-MAX_JE_LAUF = 12          # GitHub erlaubt ohne Schlüssel nur 60 Abfragen pro Stunde
+MAX_JE_LAUF = 25          # GitHub erlaubt ohne Schlüssel nur 60 Abfragen pro Stunde, der Rest kommt beim nächsten Lauf
 MAX_BYTES = 200_000
-WENIG = 3                 # ab so wenigen Skripten warnt die App
+WARN_TAGE = 3             # reicht der Vorrat kürzer, warnt die App
+STRECK_TAGE = 2           # reicht der Vorrat kürzer, sendet der Kanal seltener statt leer zu laufen
+BESTE_ZEIT = 19           # beim Strecken bleiben die Plätze am Abend
 
 
 def dateien(ordner, image_dir):
@@ -57,5 +61,14 @@ def sync(get, repo, image_dirs):
 
 
 def knapp(stand):
-    """Aus {Kanalname: (an, Anzahl)} die Kanäle, denen gerade die Skripte ausgehen: [(name, n)]."""
-    return [(name, n) for name, (an, n) in stand.items() if an and n < WENIG]
+    """Aus {Kanalname: (an, Anzahl, Videos am Tag)} die Kanäle, deren Vorrat keine WARN_TAGE mehr reicht: [(name, n, Tage)]."""
+    return [(name, n, n // max(1, am_tag)) for name, (an, n, am_tag) in stand.items() if an and n < WARN_TAGE * am_tag]
+
+
+def strecken(stunden, n):
+    """Sendezeiten bei n wartenden Skripten: ab STRECK_TAGE Vorrat alle, darunter nur so viele, dass der Vorrat noch so
+    viele Tage reicht (mindestens eine am Tag, die am nächsten an 19 Uhr)."""
+    if n >= STRECK_TAGE * len(stunden):
+        return list(stunden)
+    k = max(1, -(-n // STRECK_TAGE))
+    return sorted(sorted(stunden, key=lambda h: abs(h - BESTE_ZEIT))[:k])

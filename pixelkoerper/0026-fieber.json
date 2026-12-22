@@ -1,0 +1,28 @@
+{
+  "id": "0026-fieber",
+  "bühne": "koerper",
+  "intro": "krank",
+  "innen": "kopf",
+  "wo": "stirn",
+  "effekt": "hitze",
+  "teile": [
+    {"id": "thermostat", "form": "kiste", "pos": [170, 296], "groesse": [34, 28], "farbe": "#ff7a3c"},
+    {"id": "virus", "form": "virus", "pos": [170, 590], "groesse": [60, 60], "farbe": "#78d25a"}
+  ],
+  "teile_aus": ["rachen"],
+  "titel": {"de": "Was passiert, wenn du Fieber bekommst? 🤒", "en": "What happens when you get a fever? 🤒"},
+  "haken": {"de": ["WER HEIZT DICH", "BEI FIEBER AUF?"], "en": ["WHO TURNS UP", "THE HEAT?"]},
+  "phasen": [
+    {"ereignis": "zeigen", "teil": "virus", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["KEIME SIND EINGEDRUNGEN,", "DEINE ABWEHR SCHLÄGT ALARM"], "en": ["GERMS GOT IN AND YOUR", "DEFENSES RAISE THE ALARM"]}, "label": {"de": "KEIME", "en": "GERMS"}},
+    {"ereignis": "fluss", "von": "virus", "nach": "thermostat", "teilchen": "hormon", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["BOTENSTOFFE REISEN", "IN DEIN GEHIRN"], "en": ["MESSENGERS TRAVEL", "TO YOUR BRAIN"]}, "label": {"de": "BOTENSTOFFE", "en": "MESSENGERS"}},
+    {"ereignis": "zuenden", "teil": "thermostat", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DORT SITZT DEIN THERMOSTAT:", "ER WIRD HÖHER GESTELLT"], "en": ["THERE IS YOUR THERMOSTAT:", "IT GETS TURNED UP"]}, "label": {"de": "THERMOSTAT", "en": "THERMOSTAT"}},
+    {"ereignis": "bewegen", "teil": "nerv", "bewegung": "zittert", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DARUM FRIERST DU:", "ZITTERN MACHT WÄRME"], "en": ["THAT IS WHY YOU FEEL COLD:", "SHIVERING MAKES HEAT"]}, "label": {"de": "ZITTERN", "en": "SHIVERING"}},
+    {"ereignis": "wandeln", "teil": "virus", "farbe": "#7a8a70", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["IN DER WÄRME ARBEITET", "DEINE ABWEHR BESSER"], "en": ["YOUR DEFENSES WORK", "BETTER IN THE HEAT"]}, "label": {"de": "ABWEHR", "en": "DEFENSE"}},
+    {"ereignis": "wandeln", "teil": "thermostat", "farbe": "#6cc8f0", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["IST ES GESCHAFFT, SCHWITZT", "DU DIE HITZE WIEDER RAUS"], "en": ["WHEN IT IS OVER,", "YOU SWEAT THE HEAT OUT"]}, "label": {"de": "ABKÜHLEN", "en": "COOLING DOWN"}}
+  ],
+  "ende": {"zeit": "tage", "text": {"de": ["FIEBER IST KEIN FEHLER,", "ES IST DEINE ABWEHR!"], "en": ["A FEVER IS NO MISTAKE,", "IT IS YOUR DEFENSE!"]}},
+  "frage": {"de": "Was hilft dir, wenn du krank im Bett liegst?", "en": "What helps you when you are sick in bed?"},
+  "beschreibung": {"de": "Botenstoffe stellen den Thermostat im Gehirn höher. Zittern heizt, Schwitzen kühlt am Ende wieder ab. Pixel-Animation, vereinfacht dargestellt.", "en": "Messengers turn up the thermostat in your brain. Shivering heats you up, sweating cools you down in the end. Pixel animation, simplified."},
+  "tags": {"de": ["Fieber", "Immunsystem", "Gehirn", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["fever", "immune system", "brain", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Evans, Repasky und Fisher, Nature Reviews Immunology 2015: Fever", "Wikipedia (englisch): Fever"]
+}

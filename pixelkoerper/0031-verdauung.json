@@ -1,0 +1,26 @@
+{
+  "id": "0031-verdauung",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "rumpf",
+  "ding": "brot",
+  "wo": "bauch",
+  "teile": [
+    {"id": "hals", "form": "rund", "pos": [204, 130], "groesse": [18, 22], "farbe": "#eca070"}
+  ],
+  "teile_aus": ["blase", "luftroehre"],
+  "titel": {"de": "Was passiert mit deinem Brot im Bauch? 🍞", "en": "What happens to bread in your belly? 🍞"},
+  "haken": {"de": ["WO IST DEIN BROT", "IN 6 STUNDEN?"], "en": ["WHERE IS THE BREAD", "IN 6 HOURS?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "hals", "nach": "magen", "teilchen": "essen", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["NACH DEM SCHLUCKEN RUTSCHT", "DAS BROT IN DEN MAGEN"], "en": ["AFTER YOU SWALLOW, BREAD", "SLIDES INTO THE STOMACH"]}, "label": {"de": "BROT", "en": "BREAD"}},
+    {"ereignis": "bewegen", "teil": "magen", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DER MAGEN KNETET ES", "MIT SÄURE ZU BREI"], "en": ["THE STOMACH KNEADS IT", "WITH ACID INTO MUSH"]}, "label": {"de": "MAGEN", "en": "STOMACH"}},
+    {"ereignis": "fluss", "von": "magen", "nach": "darm", "teilchen": "zucker", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["IM DÜNNDARM HOLT SICH DEIN", "KÖRPER DIE NÄHRSTOFFE"], "en": ["IN THE SMALL INTESTINE YOUR", "BODY TAKES THE NUTRIENTS"]}, "label": {"de": "NÄHRSTOFFE", "en": "NUTRIENTS"}},
+    {"ereignis": "zeigen", "teil": "darm", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["BIS HIERHER DAUERT ES", "ETWA 6 STUNDEN"], "en": ["GETTING THIS FAR TAKES", "ABOUT 6 HOURS"]}, "label": {"de": "6 STUNDEN", "en": "6 HOURS"}},
+    {"ereignis": "bewegen", "teil": "darm", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "tage", "text": {"de": ["DER DICKDARM ZIEHT NOCH", "DAS WASSER HERAUS"], "en": ["THE LARGE INTESTINE PULLS", "OUT THE WATER"]}, "label": {"de": "DICKDARM", "en": "LARGE INTESTINE"}}
+  ],
+  "ende": {"zeit": "tage", "text": {"de": ["DIE GANZE REISE DAUERT", "ETWA 2 TAGE!"], "en": ["THE WHOLE TRIP TAKES", "ABOUT 2 DAYS!"]}},
+  "frage": {"de": "Was hast du heute gefrühstückt?", "en": "What did you have for breakfast?"},
+  "beschreibung": {"de": "Magen, Dünndarm, Dickdarm: eine Mahlzeit ist im Schnitt etwa zwei Tage in dir unterwegs. Pixel-Animation, vereinfacht dargestellt.", "en": "Stomach, small intestine, large intestine: a meal travels through you for about two days on average. Pixel animation, simplified."},
+  "tags": {"de": ["Verdauung", "Magen", "Darm", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["digestion", "stomach", "gut", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Mayo Clinic: Digestion, how long does it take", "Live Science: How long does it take to digest food"]
+}

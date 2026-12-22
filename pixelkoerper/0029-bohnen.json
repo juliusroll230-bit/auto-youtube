@@ -1,0 +1,27 @@
+{
+  "id": "0029-bohnen",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "rumpf",
+  "ding": "bohnen",
+  "wo": "bauch",
+  "teile": [
+    {"id": "ausgang", "form": "rund", "pos": [180, 612], "groesse": [26, 18], "farbe": "#6a2432"}
+  ],
+  "teile_aus": ["blase", "leber"],
+  "titel": {"de": "Was passiert, wenn du Bohnen isst? 🫘", "en": "What happens when you eat beans? 🫘"},
+  "haken": {"de": ["WARUM MACHEN", "BOHNEN LUFT?"], "en": ["WHY DO BEANS", "MAKE YOU GASSY?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "speiseroehre", "nach": "magen", "teilchen": "essen", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["IN BOHNEN STECKT EIN", "BESONDERER ZUCKER"], "en": ["BEANS CONTAIN", "A SPECIAL SUGAR"]}, "label": {"de": "BOHNEN", "en": "BEANS"}},
+    {"ereignis": "zeigen", "teil": "magen", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["UNS FEHLT DAS WERKZEUG,", "UM IHN ZU KNACKEN"], "en": ["WE LACK THE TOOL", "TO CRACK IT"]}, "label": {"de": "KEIN WERKZEUG", "en": "NO TOOL"}},
+    {"ereignis": "fluss", "von": "magen", "nach": "darm", "teilchen": "zucker", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["ALSO WANDERT ER UNVERDAUT", "BIS IN DEN DICKDARM"], "en": ["SO IT TRAVELS UNDIGESTED", "TO THE LARGE INTESTINE"]}, "label": {"de": "UNVERDAUT", "en": "UNDIGESTED"}},
+    {"ereignis": "zuenden", "teil": "darm", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DORT WARTEN BAKTERIEN", "UND FEIERN EINE PARTY"], "en": ["BACTERIA ARE WAITING", "THERE AND THROW A PARTY"]}, "label": {"de": "BAKTERIEN", "en": "BACTERIA"}},
+    {"ereignis": "bewegen", "teil": "darm", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["SIE FRESSEN DEN ZUCKER", "UND MACHEN DARAUS GAS"], "en": ["THEY EAT THE SUGAR", "AND TURN IT INTO GAS"]}, "label": {"de": "GAS", "en": "GAS"}},
+    {"ereignis": "fluss", "von": "darm", "nach": "ausgang", "teilchen": "gasblase", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["UND DAS GAS WILL", "IRGENDWANN WIEDER RAUS"], "en": ["AND AT SOME POINT", "THE GAS WANTS OUT"]}, "label": {"de": "PFFFT", "en": "PFFFT"}}
+  ],
+  "ende": {"zeit": "stunden", "text": {"de": ["NICHT DU PUPST,", "DEINE BAKTERIEN PUPSEN!"], "en": ["IT IS NOT YOU,", "IT IS YOUR BACTERIA!"]}},
+  "frage": {"de": "Welches Essen macht bei dir am meisten Luft?", "en": "Which food makes you the most gassy?"},
+  "beschreibung": {"de": "Den Zucker Raffinose kann der Mensch nicht spalten. Darmbakterien schon, und dabei entsteht Gas. Pixel-Animation, vereinfacht dargestellt.", "en": "Humans cannot break down the sugar raffinose. Gut bacteria can, and that makes gas. Pixel animation, simplified."},
+  "tags": {"de": ["Bohnen", "Darm", "Bakterien", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["beans", "gut", "bacteria", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Healthline: Why do beans make you fart", "ZOE: Why do beans give you gas"]
+}
