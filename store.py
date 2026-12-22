@@ -1119,7 +1119,8 @@ def relax_overview(cfg, st):
         import pixelkoerper
         sent = {u.get("pixel") for u in ups if u.get("pixel")}
         hrs = entspannung.slots(cfg)
-        nxt = pixelkoerper.pending(sent)[:9]
+        offen = pixelkoerper.pending(sent)
+        nxt = offen[:9]
         plan = [{"title": x["titel"]["de"], "scene": "pixel", "scene_name": "Pixel-Short", "art": x["intro"],
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
     variants, prefix, extra = entspannung.BRAND_VARIANTS, "quiet-corner", {}
@@ -1139,7 +1140,7 @@ def relax_overview(cfg, st):
                           "name": cfg.get("pxen_name") or "Pixel Body", "channel": read("pxenchannel.json", None) if cfg.get("pxen_token") else None,
                           "uploads": sum(1 for u in ups if u.get("en_video_id"))}}
     return {**extra, "mode": mode, "mode_name": entspannung.MODES.get(mode, mode), "brand_prefix": prefix,
-            "doku_open": len(plan) if mode in ("doku", "wissen", "pixel") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
+            "doku_open": len(offen) if mode == "pixel" else len(plan) if mode in ("doku", "wissen") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
             "channel": read("relaxchannel.json", None) if cfg["relax_token"] else None,
             "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode in ("doku", "wissen", "pixel") else cfg["relax_hour"],
             "length": length, "shorts": bool(cfg.get("relax_shorts", True)), "banner": cfg.get("relax_banner", "A"),

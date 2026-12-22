@@ -791,22 +791,41 @@ def remember_base(host):
 
 
 def skript_stand():
-    """Je Kanal mit eigenen Skripten: {name: (sendet gerade, Anzahl ungesendeter Skripte)}."""
+    """Je Kanal mit eigenen Skripten: {name: (sendet gerade, Anzahl ungesendeter Skripte, Videos am Tag)}."""
     import pixelkoerper
     cfg = store.config()
     pixel = bool(cfg["relax_token"]) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
-    return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or [])),
-            cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or [])),
-            cfg.get("relax_name") or "Pixelkörper": (pixel, len(store._safe(lambda: pixelkoerper.pending(
-                u["pixel"] for u in (store.read("relax.json", {}) or {}).get("uploads") or [] if u.get("pixel")), []) or []) if pixel else 0)}
+    return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or []), store.shorts_cap(cfg) or 5),
+            cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or []), len(en.hours(cfg))),
+            cfg.get("relax_name") or "Pixelkörper": (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
+                                                     len(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS))}
+
+
+def pixel_vorrat():
+    """Wie viele Pixelkörper-Skripte noch nicht gesendet sind."""
+    import pixelkoerper
+    return len(pixelkoerper.pending(u["pixel"] for u in (store.read("relax.json", {}) or {}).get("uploads") or [] if u.get("pixel")))
+
+
+def relax_faellig(cfg, st):
+    """Ist beim dritten Kanal ein Sendeplatz offen? Pixelkörper lässt bei wenig Vorrat Plätze aus (nachschub.strecken)."""
+    import entspannung
+    import pixelkoerper
+
+    def offen(c):
+        return entspannung.is_due(c, st.get("relax_last"), store.now(), st.get("relax_tried"), st.get("relax_today_n"))
+    if not offen(cfg) or cfg.get("relax_mode", "pixel") != "pixel":
+        return offen(cfg)
+    stunden = nachschub.strecken(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS, pixel_vorrat())
+    return offen({**cfg, "relax_pixel_hours": stunden})
 
 
 _guard = {"t": 0.0}
 
 
 def script_guard(now=None):
-    """Skript-Wächter (19.12.2026, seit 22.12. für alle Kanäle mit Skripten): Hat ein Kanal weniger als 3 Skripte, holt die App
-    gleich neue von GitHub und schickt einmal am Tag eine Push-Meldung (17. bis 19.12. fiel deshalb alles aus)."""
+    """Skript-Wächter (19.12.2026, seit 22.12. für alle Kanäle mit Skripten): Reicht der Vorrat eines Kanals keine 3 Tage mehr,
+    holt die App gleich neue von GitHub und schickt einmal am Tag eine Push-Meldung (17. bis 19.12. fiel deshalb alles aus)."""
     now = now or time.time()
     if now - _guard["t"] < 30 * 60:
         return
@@ -814,9 +833,10 @@ def script_guard(now=None):
     knapp = nachschub.knapp(skript_stand())
     if knapp:
         background(sync_scripts)
-    for name, n in knapp:
+    for name, n, tage in knapp:
         push.alert(f"skripte:{name}:" + store.now().strftime("%Y-%m-%d"),
-                   f"Nur noch {n} Skripte für {name}. Gibt es einen offenen Skript-PR? Dann bitte mergen, sonst fällt ein Upload aus.")
+                   f"Nur noch {n} Skripte für {name}" + (f", das reicht ca. {tage} Tag{'e' if tage != 1 else ''}" if n else "")
+                   + ". Gibt es einen offenen Skript-PR? Dann bitte mergen.")
 
 
 def push_worker():
@@ -2415,7 +2435,6 @@ def relax_refresh_stats(cfg):
 
 def relax_worker():
     """Eigener Faden: einmal pro Tag ab der eingestellten Uhrzeit ein langes Entspannungsvideo."""
-    import entspannung
     try:
         relax_phase("")  # nach einem Neustart steht nichts mehr „in Arbeit“
     except Exception:
@@ -2423,7 +2442,7 @@ def relax_worker():
     while True:
         try:
             st = store.state()
-            if entspannung.is_due(store.config(), st.get("relax_last"), store.now(), st.get("relax_tried"), st.get("relax_today_n")):
+            if relax_faellig(store.config(), st):
                 post_relax()
         except Exception:
             traceback.print_exc()

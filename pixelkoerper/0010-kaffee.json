@@ -1,0 +1,27 @@
+{
+  "id": "0010-kaffee",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "synapse",
+  "ding": "kaffee",
+  "wo": "mund",
+  "effekt": "grummeln",
+  "teile": [
+    {"id": "koffein", "form": "kiste", "pos": [314, 330], "groesse": [40, 30], "farbe": "#a86a3c"}
+  ],
+  "titel": {"de": "Was passiert, wenn du Kaffee trinkst? ☕", "en": "What happens when you drink coffee? ☕"},
+  "haken": {"de": ["WAS MACHT KAFFEE", "IN DEINEM KOPF?"], "en": ["WHAT DOES COFFEE", "DO TO YOUR BRAIN?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "sender", "nach": "andockstelle", "teilchen": "hormon", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["SOLANGE DU WACH BIST,", "SAMMELT SICH ADENOSIN"], "en": ["WHILE YOU ARE AWAKE,", "ADENOSINE BUILDS UP"]}, "label": {"de": "ADENOSIN", "en": "ADENOSINE"}},
+    {"ereignis": "wandeln", "teil": "empfaenger", "farbe": "#6a6480", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["DOCKT ES AN, WIRD DEIN", "GEHIRN LANGSAM MÜDE"], "en": ["WHEN IT DOCKS, YOUR", "BRAIN GETS SLEEPY"]}, "label": {"de": "MÜDE", "en": "SLEEPY"}},
+    {"ereignis": "bewegen", "teil": "koffein", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["KOFFEIN SIEHT FAST", "GENAUSO AUS WIE ADENOSIN"], "en": ["CAFFEINE LOOKS ALMOST", "LIKE ADENOSINE"]}, "label": {"de": "KOFFEIN", "en": "CAFFEINE"}},
+    {"ereignis": "fluss", "von": "koffein", "nach": "andockstelle_2", "teilchen": "koffein", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["ES BESETZT DEN PLATZ,", "MACHT ABER NICHT MÜDE"], "en": ["IT TAKES THE SEAT BUT", "DOES NOT MAKE YOU TIRED"]}, "label": {"de": "BESETZT!", "en": "BLOCKED!"}},
+    {"ereignis": "zuenden", "teil": "empfaenger", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DAS MÜDE-SIGNAL FEHLT:", "DU FÜHLST DICH WACH"], "en": ["THE SLEEPY SIGNAL IS GONE:", "YOU FEEL AWAKE"]}, "label": {"de": "WACH", "en": "AWAKE"}},
+    {"ereignis": "bewegen", "teil": "koffein", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "stunden", "text": {"de": ["NACH ETWA 5 STUNDEN IST", "ERST DIE HÄLFTE WEG"], "en": ["AFTER ABOUT 5 HOURS", "ONLY HALF IS GONE"]}, "label": {"de": "NUR HALB WEG", "en": "HALF LEFT"}}
+  ],
+  "ende": {"zeit": "stunden", "text": {"de": ["DIE MÜDIGKEIT WAR NIE WEG,", "SIE HAT NUR GEWARTET!"], "en": ["THE TIREDNESS NEVER LEFT,", "IT WAS JUST WAITING!"]}},
+  "frage": {"de": "Um wie viel Uhr trinkst du deinen letzten Kaffee?", "en": "What time is your last coffee of the day?"},
+  "beschreibung": {"de": "Koffein besetzt im Gehirn die Plätze für den Müdemacher Adenosin. Die Müdigkeit ist nicht weg, sie kommt nur nicht an. Pixel-Animation, vereinfacht dargestellt.", "en": "Caffeine blocks the spots where sleepy adenosine docks in your brain. The tiredness is still there, it just cannot get through. Pixel animation, simplified."},
+  "tags": {"de": ["Kaffee", "Koffein", "Gehirn", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["coffee", "caffeine", "brain", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["StatPearls (NCBI Bookshelf): Caffeine", "Sleep Foundation: Caffeine and Sleep"]
+}

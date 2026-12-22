@@ -104,12 +104,13 @@ def hours(cfg):
     return [int(h) for h in (cfg.get("en_hours") or HOURS)]
 
 
-def slot_times(cfg, now):
-    """Sendeplätze rund um jetzt (gestern bis morgen), als Zeitpunkte."""
+def slot_times(cfg, now, d=None):
+    """Sendeplätze rund um jetzt (gestern bis morgen), als Zeitpunkte. Bei wenig Vorrat weniger am Tag (nachschub.strecken)."""
+    stunden = nachschub.strecken(hours(cfg), len(waiting(d)))
     out = []
     for day in (-1, 0, 1):
         base = (now + dt.timedelta(days=day)).replace(minute=0, second=0, microsecond=0)
-        out += [base.replace(hour=h) for h in hours(cfg)]
+        out += [base.replace(hour=h) for h in stunden]
     return sorted(out)
 
 
@@ -117,7 +118,7 @@ def due_slot(cfg, now=None, d=None):
     """Schlüssel „JJJJ-MM-TT-HH“ eines offenen Sendeplatzes (seit höchstens 3 Std.), sonst None."""
     now = now or store.now()
     d = d or load()
-    for at in slot_times(cfg, now):
+    for at in slot_times(cfg, now, d):
         key = at.strftime("%Y-%m-%d-%H")
         if at <= now < at + dt.timedelta(hours=WINDOW_H) and key not in d["done"]:
             return key
@@ -127,7 +128,7 @@ def due_slot(cfg, now=None, d=None):
 def next_slot(cfg, now=None):
     now = now or store.now()
     d = load()
-    for at in slot_times(cfg, now):
+    for at in slot_times(cfg, now, d):
         if at + dt.timedelta(hours=WINDOW_H) > now and at.strftime("%Y-%m-%d-%H") not in d["done"]:
             return at
     return None

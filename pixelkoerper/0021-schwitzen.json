@@ -1,0 +1,27 @@
+{
+  "id": "0021-schwitzen",
+  "bühne": "koerper",
+  "intro": "hitze",
+  "innen": "haut",
+  "wo": "stirn",
+  "teile": [
+    {"id": "sonne", "form": "sonne", "pos": [60, 100], "groesse": [60, 60], "farbe": "#ffd23c"},
+    {"id": "pore", "form": "rund", "pos": [300, 182], "groesse": [26, 14], "farbe": "#b8e4fc"},
+    {"id": "luft", "form": "rund", "pos": [300, 60], "groesse": [20, 20], "farbe": "#d8ecf8"}
+  ],
+  "teile_aus": ["haar", "haarmuskel"],
+  "titel": {"de": "Was passiert, wenn du schwitzt? 🥵", "en": "What happens when you sweat? 🥵"},
+  "haken": {"de": ["WOZU SCHWITZT", "DU EIGENTLICH?"], "en": ["WHY DO YOU", "EVEN SWEAT?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "sonne", "nach": "ader", "teilchen": "waerme", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DIE HITZE DRINGT EIN,", "DEIN BLUT WIRD WÄRMER"], "en": ["HEAT GETS IN,", "YOUR BLOOD WARMS UP"]}, "label": {"de": "HITZE", "en": "HEAT"}},
+    {"ereignis": "zuenden", "teil": "nerv", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DEIN GEHIRN MERKT DAS", "UND SCHICKT EIN SIGNAL"], "en": ["YOUR BRAIN NOTICES", "AND SENDS A SIGNAL"]}, "label": {"de": "SIGNAL", "en": "SIGNAL"}},
+    {"ereignis": "bewegen", "teil": "schweissdruese", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["2 BIS 4 MILLIONEN DRÜSEN", "GEHEN AN DIE ARBEIT"], "en": ["2 TO 4 MILLION GLANDS", "START WORKING"]}, "label": {"de": "SCHWEISSDRÜSE", "en": "SWEAT GLAND"}},
+    {"ereignis": "fluss", "von": "schweissdruese", "nach": "pore", "teilchen": "schweiss", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["SALZIGES WASSER STEIGT", "AUF DEINE HAUT"], "en": ["SALTY WATER RISES", "UP TO YOUR SKIN"]}, "label": {"de": "SCHWEISS", "en": "SWEAT"}},
+    {"ereignis": "fluss", "von": "pore", "nach": "luft", "teilchen": "luft", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["DORT VERDUNSTET ES UND", "NIMMT DIE WÄRME MIT"], "en": ["THERE IT EVAPORATES AND", "CARRIES THE HEAT AWAY"]}, "label": {"de": "KÜHLUNG", "en": "COOLING"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["SCHWEISS IST DEINE", "EINGEBAUTE KLIMAANLAGE!"], "en": ["SWEAT IS YOUR", "BUILT-IN AIR CONDITIONER!"]}},
+  "frage": {"de": "Wobei schwitzt du am meisten?", "en": "What makes you sweat the most?"},
+  "beschreibung": {"de": "Millionen Drüsen bringen Wasser auf die Haut. Beim Verdunsten nimmt es die Wärme mit. Pixel-Animation, vereinfacht dargestellt.", "en": "Millions of glands bring water to your skin. As it evaporates it carries the heat away. Pixel animation, simplified."},
+  "tags": {"de": ["Schwitzen", "Haut", "Hitze", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["sweat", "skin", "heat", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Cleveland Clinic: Sweat", "PBS NOVA: The science of sweat"]
+}

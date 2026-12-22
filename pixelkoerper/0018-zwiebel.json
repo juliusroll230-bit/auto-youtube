@@ -1,0 +1,26 @@
+{
+  "id": "0018-zwiebel",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "auge",
+  "ding": "zwiebel",
+  "wo": "auge",
+  "effekt": "traenen",
+  "teile": [
+    {"id": "zwiebel", "form": "zelle", "pos": [336, 560], "groesse": [44, 50], "farbe": "#d08a50"}
+  ],
+  "titel": {"de": "Was passiert, wenn du Zwiebeln schneidest? 🧅", "en": "What happens when you cut an onion? 🧅"},
+  "haken": {"de": ["WARUM MUSST DU", "HIER WEINEN?"], "en": ["WHY DO ONIONS", "MAKE YOU CRY?"]},
+  "phasen": [
+    {"ereignis": "zuenden", "teil": "zwiebel", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DAS MESSER ZERREISST", "DIE ZELLEN DER ZWIEBEL"], "en": ["THE KNIFE TEARS OPEN", "THE ONION CELLS"]}, "label": {"de": "ZWIEBEL", "en": "ONION"}},
+    {"ereignis": "fluss", "von": "zwiebel", "nach": "hornhaut", "teilchen": "gas", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DARAUS ENTSTEHT EIN GAS,", "DAS ZU DEINEM AUGE STEIGT"], "en": ["THIS CREATES A GAS THAT", "DRIFTS UP TO YOUR EYE"]}, "label": {"de": "REIZGAS", "en": "STINGING GAS"}},
+    {"ereignis": "wandeln", "teil": "hornhaut", "farbe": "#d8f060", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["MIT DEM WASSER IM AUGE", "WIRD ES ZU SÄURE"], "en": ["WITH THE WATER IN YOUR", "EYE IT TURNS INTO ACID"]}, "label": {"de": "SÄURE", "en": "ACID"}},
+    {"ereignis": "fluss", "von": "hornhaut", "nach": "gehirn", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE NERVEN AM AUGE", "MELDEN: ES BRENNT!"], "en": ["THE NERVES IN YOUR EYE", "REPORT: IT BURNS!"]}, "label": {"de": "ALARM", "en": "ALARM"}},
+    {"ereignis": "fluss", "von": "traenendruese", "nach": "hornhaut", "teilchen": "traene", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE TRÄNENDRÜSE SPÜLT", "DAS GAS WIEDER RAUS"], "en": ["THE TEAR GLAND", "FLUSHES IT OUT"]}, "label": {"de": "TRÄNEN", "en": "TEARS"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["DU BIST NICHT TRAURIG,", "DEIN AUGE DUSCHT!"], "en": ["YOU ARE NOT SAD,", "YOUR EYE IS SHOWERING!"]}},
+  "frage": {"de": "Was ist dein Trick beim Zwiebelschneiden?", "en": "What is your trick for cutting onions?"},
+  "beschreibung": {"de": "Beim Schneiden entsteht ein Gas, das im Auge zu Säure wird. Die Tränen spülen es weg. Pixel-Animation, vereinfacht dargestellt.", "en": "Cutting an onion creates a gas that turns into acid in your eye. The tears wash it away. Pixel animation, simplified."},
+  "tags": {"de": ["Zwiebel", "Tränen", "Auge", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["onion", "tears", "eye", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["Library of Congress: Why does chopping an onion make you cry", "Royal Society of Chemistry: Propanethial S-oxide"]
+}

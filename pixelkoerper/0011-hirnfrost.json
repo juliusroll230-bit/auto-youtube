@@ -1,0 +1,29 @@
+{
+  "id": "0011-hirnfrost",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "kopf",
+  "ding": "eis",
+  "wo": "mund",
+  "effekt": "kaelte",
+  "teile": [
+    {"id": "gaumen", "form": "rohr", "pos": [262, 404], "groesse": [74, 14], "farbe": "#f08a94"},
+    {"id": "hirnader", "form": "rohr", "pos": [240, 250], "groesse": [96, 16], "farbe": "#e03c48"},
+    {"id": "stirn", "form": "rund", "pos": [288, 206], "groesse": [26, 34], "farbe": "#ffc878"}
+  ],
+  "titel": {"de": "Was passiert bei Hirnfrost? 🍦", "en": "What happens when you get brain freeze? 🍦"},
+  "haken": {"de": ["EIS ZU SCHNELL", "GEGESSEN?"], "en": ["ATE ICE CREAM", "TOO FAST?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "mund", "nach": "gaumen", "teilchen": "kaelte", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["EISKALT TRIFFT AUF", "DEINEN WARMEN GAUMEN"], "en": ["ICE COLD HITS THE WARM", "ROOF OF YOUR MOUTH"]}, "label": {"de": "GAUMEN", "en": "PALATE"}},
+    {"ereignis": "wandeln", "teil": "gaumen", "farbe": "#8ad0ff", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DER GAUMEN KÜHLT IN", "SEKUNDEN STARK AB"], "en": ["THE PALATE COOLS DOWN", "WITHIN SECONDS"]}, "label": {"de": "EISKALT", "en": "FREEZING"}},
+    {"ereignis": "bewegen", "teil": "hirnader", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["EINE ADER IM KOPF WIRD", "PLÖTZLICH WEITER"], "en": ["AN ARTERY IN YOUR HEAD", "SUDDENLY WIDENS"]}, "label": {"de": "ADER WIRD WEIT", "en": "ARTERY WIDENS"}},
+    {"ereignis": "fluss", "von": "gaumen", "nach": "gehirn", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DER NERV MELDET SCHMERZ,", "ABER AM FALSCHEN ORT"], "en": ["THE NERVE REPORTS PAIN,", "BUT IN THE WRONG PLACE"]}, "label": {"de": "SCHMERZ!", "en": "PAIN!"}},
+    {"ereignis": "zuenden", "teil": "stirn", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DU SPÜRST IHN IN DER STIRN,", "NICHT IM MUND"], "en": ["YOU FEEL IT IN YOUR", "FOREHEAD, NOT YOUR MOUTH"]}, "label": {"de": "STIRN", "en": "FOREHEAD"}},
+    {"ereignis": "bewegen", "teil": "hirnader", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE ADER WIRD WIEDER ENG,", "DER SCHMERZ IST WEG"], "en": ["THE ARTERY NARROWS AGAIN", "AND THE PAIN IS GONE"]}, "label": {"de": "VORBEI", "en": "ALL OVER"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["DEIN GEHIRN WAR NIE KALT,", "NUR DEIN GAUMEN!"], "en": ["YOUR BRAIN WAS NEVER COLD,", "ONLY YOUR PALATE!"]}},
+  "frage": {"de": "Wobei hattest du zuletzt Hirnfrost?", "en": "What gave you your last brain freeze?"},
+  "beschreibung": {"de": "Kälte am Gaumen, eine Ader im Kopf wird plötzlich weit und der Schmerz landet in der Stirn: so entsteht Hirnfrost. Pixel-Animation, vereinfacht dargestellt.", "en": "Cold on the palate, an artery in the head suddenly widens and the pain shows up in your forehead: that is brain freeze. Pixel animation, simplified."},
+  "tags": {"de": ["Hirnfrost", "Eis", "Kopfschmerz", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["brain freeze", "ice cream", "headache", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["American Physiological Society, Experimental Biology 2012 (Serrador und Kollegen)", "Internationale Kopfschmerz-Klassifikation (ICHD-3), 4.5.2"]
+}

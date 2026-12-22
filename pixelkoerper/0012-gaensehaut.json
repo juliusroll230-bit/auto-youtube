@@ -1,0 +1,26 @@
+{
+  "id": "0012-gaensehaut",
+  "bühne": "koerper",
+  "intro": "winter",
+  "innen": "haut",
+  "teile": [
+    {"id": "kaelte", "form": "rund", "pos": [60, 110], "groesse": [44, 44], "farbe": "#bfe6ff"},
+    {"id": "fell", "form": "band", "pos": [236, 176], "groesse": [210, 26], "farbe": "#ffd08a"},
+    {"id": "wurzel", "form": "rund", "pos": [212, 356], "groesse": [26, 26], "farbe": "#f0b060"}
+  ],
+  "titel": {"de": "Was passiert bei Gänsehaut? 🥶", "en": "What happens when you get goosebumps? 🥶"},
+  "haken": {"de": ["WOZU HAST DU", "GÄNSEHAUT?"], "en": ["WHY DO YOU GET", "GOOSEBUMPS?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "kaelte", "nach": "nerv", "teilchen": "kaelte", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["KÄLTE ODER SCHÖNE MUSIK", "WECKT EINEN NERV"], "en": ["COLD AIR OR GOOD MUSIC", "WAKES UP A NERVE"]}, "label": {"de": "KÄLTE", "en": "COLD"}},
+    {"ereignis": "zuenden", "teil": "nerv", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DER NERV FEUERT,", "OHNE DICH ZU FRAGEN"], "en": ["THE NERVE FIRES", "WITHOUT ASKING YOU"]}, "label": {"de": "NERV", "en": "NERVE"}},
+    {"ereignis": "fluss", "von": "nerv", "nach": "haarmuskel", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["AN JEDEM HAAR HÄNGT", "EIN WINZIGER MUSKEL"], "en": ["EVERY HAIR HAS", "ITS OWN TINY MUSCLE"]}, "label": {"de": "HAARMUSKEL", "en": "HAIR MUSCLE"}},
+    {"ereignis": "bewegen", "teil": "haarmuskel", "bewegung": "schrumpft", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["ER ZIEHT SICH ZUSAMMEN", "UND STELLT DAS HAAR AUF"], "en": ["IT TIGHTENS AND PULLS", "THE HAIR UPRIGHT"]}, "label": {"de": "ZIEHT AN", "en": "PULLS"}},
+    {"ereignis": "zeigen", "teil": "fell", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["TIERE MIT FELL HÄLT DAS", "WARM, UNS HILFT ES KAUM"], "en": ["IT KEEPS FURRY ANIMALS", "WARM, US NOT SO MUCH"]}, "label": {"de": "FELL", "en": "FUR"}},
+    {"ereignis": "fluss", "von": "nerv", "nach": "wurzel", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "wochen", "text": {"de": ["DERSELBE NERV HILFT ABER", "NEUEN HAAREN BEIM WACHSEN"], "en": ["BUT THE SAME NERVE HELPS", "NEW HAIR TO GROW"]}, "label": {"de": "HAARWURZEL", "en": "HAIR ROOT"}}
+  ],
+  "ende": {"zeit": "wochen", "text": {"de": ["GÄNSEHAUT IST EIN REST", "AUS DER ZEIT MIT FELL!"], "en": ["GOOSEBUMPS ARE LEFT OVER", "FROM WHEN WE HAD FUR!"]}},
+  "frage": {"de": "Bei welchem Lied bekommst du Gänsehaut?", "en": "Which song gives you goosebumps?"},
+  "beschreibung": {"de": "Ein Nerv, ein winziger Muskel an jedem Haar und ein Überbleibsel aus der Fell-Zeit: so entsteht Gänsehaut. Pixel-Animation, vereinfacht dargestellt.", "en": "One nerve, one tiny muscle on every hair and a leftover from our furry past: that is how goosebumps work. Pixel animation, simplified."},
+  "tags": {"de": ["Gänsehaut", "Haut", "Haare", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["goosebumps", "skin", "hair", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["NIH Research Matters: What goosebumps are for", "Shwartz und Kollegen, Cell 2020 (Harvard)"]
+}

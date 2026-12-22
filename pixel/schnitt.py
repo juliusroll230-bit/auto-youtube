@@ -31,6 +31,8 @@ FARBEN = {
     'hellgrau': (196, 200, 206), 'silber': (210, 216, 224), 'dunkel': (46, 50, 60), 'weiss': (240, 240, 236),
     'schwarz': (24, 26, 30),
 }
+FORMEN_MEHR = {}      # weitere Formen aus koerper.py: Name -> Zeichenfunktion
+INNEN = {}            # Körperteile aus koerper.py: Name -> dict(bg, teile, wo)
 FORMEN = ('kiste', 'kammer', 'rund', 'rohr', 'blatt', 'zahnrad', 'kolben', 'wurzel', 'zelle', 'sonne', 'flamme')
 TEILCHEN = {
     # Farbe 1, Farbe 2, Form
@@ -454,9 +456,14 @@ HEIL = {k: v['heil'] for k, v in KULISSEN.items()}
 
 
 # ---------------- Teile aus dem Skript ----------------
+def kulisse(sk):
+    """Querschnitt des Skripts: Körperteil (`innen`, koerper.py) oder die Kulisse selbst (`intro`)."""
+    return INNEN.get(sk.get('innen')) or KULISSEN.get(sk.get('intro'))
+
+
 def teile_von(sk):
     """Vorlage der Kulisse + Teile aus dem Skript (gleiche id ändert, neue id ergänzt), ohne `teile_aus`."""
-    kul = KULISSEN.get(sk.get('intro'), {'teile': {}})
+    kul = kulisse(sk) or {'teile': {}}
     out = {k: dict(v, id=k) for k, v in kul['teile'].items()}
     for t in sk.get('teile', []) or []:
         if isinstance(t, dict) and t.get('id'):
@@ -488,14 +495,14 @@ def ereignis_info(p, teile):
 
 def pruefen_extra(sk):
     f = []
-    if sk.get('intro') not in KULISSEN:
+    if not kulisse(sk):
         return f
     for i, t in enumerate(sk.get('teile', []) or []):
         wo = f'teile[{i}]'
         if not isinstance(t, dict) or not t.get('id'):
             f.append(f'{wo}: id fehlt')
             continue
-        neu = t['id'] not in KULISSEN[sk['intro']]['teile']
+        neu = t['id'] not in kulisse(sk)['teile']
         if neu:
             for k in ('form', 'pos', 'groesse', 'farbe'):
                 if k not in t:
@@ -551,7 +558,9 @@ def _teil(d, t, x, y, w, h, col, s, glow=0.0, drehung=0.0):
     if glow > 0.02:
         g = int(8 + 8 * glow)
         d.rounded_rectangle([x0 - g, y0 - g, x1 + g, y1 + g], radius=g + 6, outline=(255, 226, 90), width=max(2, int(4 * glow)))
-    if form == 'kiste':
+    if form in FORMEN_MEHR:
+        FORMEN_MEHR[form](d, t, x, y, w, h, col, rand, hell, s)
+    elif form == 'kiste':
         d.rounded_rectangle([x0, y0, x1, y1], radius=min(8, w / 3, h / 3), fill=col, outline=rand, width=3)
         d.line([x0 + 4, y0 + 4, x1 - 6, y0 + 4], fill=hell, width=2)
     elif form == 'kammer':
@@ -622,6 +631,8 @@ def _teilchen(d, art, x, y, k, i):
         d.line([x - 6, y - 6, x + 6, y + 6], fill=col, width=3)
     elif form == 'blitz':
         d.line([(x - 4, y - 6), (x + 2, y - 1), (x - 2, y + 1), (x + 4, y + 6)], fill=col, width=2)
+    elif form == 'punkt':
+        d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=col, outline=_dunkler(c1))
     elif form == 'welle':
         d.line([(x - 6, y), (x - 3, y - 3), (x, y), (x + 3, y + 3), (x + 6, y)], fill=col, width=2)
     elif form == 'stern':
@@ -647,11 +658,19 @@ def _auf_bahn(bahn, u):
             (1 - u) ** 2 * ay + 2 * (1 - u) * u * cy + u * u * by)
 
 
+def _da(tl, tid, s, phasen):
+    """0 bis 1: wie groß ein Teil schon da ist. Mit "spaeter": true wächst es erst mit der ersten Phase ins Bild, die es nennt."""
+    if not tl.get('spaeter'):
+        return 1.0
+    s0 = next((p['s0'] for p in phasen if tid in (p.get('teil'), p.get('von'), p.get('nach'))), 0.0)
+    return min(1.0, max(0.0, (s - s0) / 0.8 + 0.2)) if s >= s0 else 0.0
+
+
 def section(s, t, fm, lang='de'):
     """Querschnitt aus den Skript-Daten: Hintergrund der Kulisse, Teile, Teilchen, Pfeile, Klammern."""
     sk = fm.sk
     teile = fm.teile
-    im = KULISSEN[sk['intro']]['bg'](t)
+    im = kulisse(sk)['bg'](t)
     d = ImageDraw.Draw(im)
     jetzt = fm.phase_at(s)
     # Zustand je Teil aus allen Phasen, die schon begonnen haben
@@ -708,10 +727,13 @@ def section(s, t, fm, lang='de'):
     # Teile (in Reihenfolge der Vorlage, neue danach), leichtes Atmen: nie ganz still
     for j, (tid, tl) in enumerate(teile.items()):
         z = zust[tid]
+        da = _da(tl, tid, s, fm.phasen)
+        if da <= 0:
+            continue
         x, y = _mitte(tl)
         x += z['dx'] + math.sin(t * 2.3 + j) * 1.0
         y += z['dy'] + math.cos(t * 1.9 + j) * 1.0
-        w, h = tl['groesse'][0] * z['sc'], tl['groesse'][1] * z['sc']
+        w, h = tl['groesse'][0] * z['sc'] * da, tl['groesse'][1] * z['sc'] * da
         col = z['col']
         if z['glut'] > 0.02:
             col = _mix(col, (255, 170, 60), min(1.0, z['glut']))

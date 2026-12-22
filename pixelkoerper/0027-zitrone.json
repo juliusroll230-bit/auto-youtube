@@ -1,0 +1,28 @@
+{
+  "id": "0027-zitrone",
+  "bühne": "koerper",
+  "intro": "essen",
+  "innen": "kopf",
+  "ding": "zitrone",
+  "wo": "mund",
+  "effekt": "schreck",
+  "teile": [
+    {"id": "druese", "form": "rund", "pos": [206, 402], "groesse": [48, 36], "farbe": "#f6d08a"},
+    {"id": "zahn", "form": "zahn", "pos": [304, 440], "groesse": [20, 24], "farbe": "#fafaf4"}
+  ],
+  "teile_aus": ["rachen"],
+  "titel": {"de": "Was passiert, wenn du in eine Zitrone beißt? 🍋", "en": "What happens when you bite a lemon? 🍋"},
+  "haken": {"de": ["WASSER IM MUND?", "DARUM!"], "en": ["WHY DOES YOUR", "MOUTH WATER?"]},
+  "phasen": [
+    {"ereignis": "fluss", "von": "mund", "nach": "zunge", "teilchen": "saeure", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["SAURER SAFT TRIFFT", "AUF DEINE ZUNGE"], "en": ["SOUR JUICE HITS", "YOUR TONGUE"]}, "label": {"de": "SÄURE", "en": "ACID"}},
+    {"ereignis": "fluss", "von": "zunge", "nach": "gehirn", "teilchen": "signal", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DIE ZUNGE MELDET:", "ACHTUNG, SEHR SAUER!"], "en": ["YOUR TONGUE REPORTS:", "WARNING, VERY SOUR!"]}, "label": {"de": "ALARM", "en": "ALARM"}},
+    {"ereignis": "zuenden", "teil": "druese", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DREI PAAR SPEICHELDRÜSEN", "BEKOMMEN DEN BEFEHL"], "en": ["THREE PAIRS OF GLANDS", "GET THE ORDER"]}, "label": {"de": "SPEICHELDRÜSE", "en": "SALIVARY GLAND"}},
+    {"ereignis": "fluss", "von": "druese", "nach": "mund", "teilchen": "speichel", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["SIE FLUTEN DEN MUND", "UND VERDÜNNEN DIE SÄURE"], "en": ["THEY FLOOD YOUR MOUTH", "AND WATER DOWN THE ACID"]}, "label": {"de": "SPEICHEL", "en": "SALIVA"}},
+    {"ereignis": "zeigen", "teil": "zahn", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DAS SCHÜTZT AUCH", "DEINE ZÄHNE"], "en": ["THAT ALSO PROTECTS", "YOUR TEETH"]}, "label": {"de": "ZÄHNE", "en": "TEETH"}}
+  ],
+  "ende": {"zeit": "sekunden", "text": {"de": ["BIS ZU 1,5 LITER SPEICHEL", "MACHST DU JEDEN TAG!"], "en": ["YOU MAKE UP TO 1.5 LITERS", "OF SALIVA EVERY DAY!"]}},
+  "frage": {"de": "Läuft dir beim Zuschauen auch das Wasser im Mund zusammen?", "en": "Is your mouth watering right now?"},
+  "beschreibung": {"de": "Säure auf der Zunge, Befehl aus dem Gehirn und drei Paar Drüsen, die den Mund fluten. Pixel-Animation, vereinfacht dargestellt.", "en": "Acid on the tongue, an order from the brain and three pairs of glands that flood your mouth. Pixel animation, simplified."},
+  "tags": {"de": ["Zitrone", "Speichel", "Geschmack", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["lemon", "saliva", "taste", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["The physiology of salivary secretion (PubMed)", "ZOE: Facts about saliva"]
+}

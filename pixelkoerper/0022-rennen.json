@@ -1,0 +1,26 @@
+{
+  "id": "0022-rennen",
+  "bühne": "koerper",
+  "intro": "laufen",
+  "innen": "rumpf",
+  "wo": "brust",
+  "effekt": "klopfen",
+  "teile": [
+    {"id": "bein", "form": "muskel", "pos": [100, 600], "groesse": [70, 60], "farbe": "#d84c50"}
+  ],
+  "teile_aus": ["blase"],
+  "titel": {"de": "Was passiert in dir, wenn du rennst? 🏃", "en": "What happens inside you when you run? 🏃"},
+  "haken": {"de": ["WAS TUT DEIN HERZ", "BEIM RENNEN?"], "en": ["WHAT DOES RUNNING", "DO TO YOUR HEART?"]},
+  "phasen": [
+    {"ereignis": "bewegen", "teil": "herz", "bewegung": "pulsiert", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["IN RUHE PUMPT DEIN HERZ", "5 LITER BLUT PRO MINUTE"], "en": ["AT REST YOUR HEART PUMPS", "5 LITERS PER MINUTE"]}, "label": {"de": "5 LITER", "en": "5 LITERS"}},
+    {"ereignis": "bewegen", "teil": "herz", "bewegung": "waechst", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["BEIM RENNEN WERDEN", "DARAUS ÜBER 20 LITER"], "en": ["WHEN YOU RUN IT CAN BE", "MORE THAN 20 LITERS"]}, "label": {"de": "20 LITER", "en": "20 LITERS"}},
+    {"ereignis": "fluss", "von": "lunge", "nach": "herz", "teilchen": "sauerstoff", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["DU ATMEST TIEFER:", "MEHR SAUERSTOFF INS BLUT"], "en": ["YOU BREATHE DEEPER:", "MORE OXYGEN IN YOUR BLOOD"]}, "label": {"de": "SAUERSTOFF", "en": "OXYGEN"}},
+    {"ereignis": "fluss", "von": "herz", "nach": "bein", "teilchen": "blut", "schritte": 6, "langsam": true, "zeit": "sekunden", "text": {"de": ["FAST ALLES BLUT GEHT", "ZU DEINEN MUSKELN"], "en": ["MOST OF THE BLOOD", "GOES TO YOUR MUSCLES"]}, "label": {"de": "ZU DEN BEINEN", "en": "TO THE LEGS"}},
+    {"ereignis": "wandeln", "teil": "darm", "farbe": "#8c7a80", "schritte": 6, "langsam": true, "zeit": "minuten", "text": {"de": ["BAUCH UND NIEREN", "BEKOMMEN WENIGER AB"], "en": ["YOUR BELLY AND KIDNEYS", "GET LESS"]}, "label": {"de": "WENIGER BLUT", "en": "LESS BLOOD"}}
+  ],
+  "ende": {"zeit": "minuten", "text": {"de": ["DEIN HERZ FÜLLT DABEI", "2 EIMER PRO MINUTE!"], "en": ["YOUR HEART COULD FILL", "2 BUCKETS A MINUTE!"]}},
+  "frage": {"de": "Wie lange kannst du am Stück rennen?", "en": "How long can you run without stopping?"},
+  "beschreibung": {"de": "Aus 5 Litern pro Minute werden beim Rennen über 20. Das Blut geht vor allem zu den Muskeln. Pixel-Animation, vereinfacht dargestellt.", "en": "5 liters per minute turn into more than 20 when you run hard. Most of the blood goes to your muscles. Pixel animation, simplified."},
+  "tags": {"de": ["Herz", "Rennen", "Sport", "Körper", "Biologie", "Pixel Art", "Wissen"], "en": ["heart", "running", "sport", "human body", "biology", "pixel art", "science"]},
+  "quellen": ["McGill Physiology Virtual Lab: Exercise", "HowStuffWorks: Sports Physiology"]
+}
