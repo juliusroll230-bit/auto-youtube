@@ -1,5 +1,5 @@
 {
- "videos": 156,
+ "videos": 158,
  "median": 839,
  "titel_muster": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "value": "Frage",
-   "videos": 17,
+   "videos": 19,
    "median": 496,
    "faktor": 0.59
   },
@@ -60,7 +60,7 @@
   },
   {
    "value": "Natur & Erde",
-   "videos": 9,
+   "videos": 10,
    "median": 758,
    "faktor": 0.9
   },
@@ -72,7 +72,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 34,
+   "videos": 35,
    "median": 681,
    "faktor": 0.81
   },
@@ -98,7 +98,7 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 80,
+   "videos": 82,
    "median": 868,
    "faktor": 1.03
   },
@@ -112,7 +112,7 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 74,
+   "videos": 76,
    "median": 885,
    "faktor": 1.05
   },
@@ -125,7 +125,7 @@
   {
    "value": "Zahl/Rekord",
    "videos": 11,
-   "median": 846,
+   "median": 849,
    "faktor": 1.01
   },
   {
@@ -156,7 +156,7 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 128,
+   "videos": 130,
    "median": 867,
    "faktor": 1.03
   },
@@ -177,7 +177,7 @@
   },
   {
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1110,
+   "views": 1111,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json",
    "welt": "Blockwelt"
@@ -229,7 +229,7 @@
   {
    "slug": "erklaert-block-fingerknacken",
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1110,
+   "views": 1111,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json"
   },
@@ -276,6 +276,13 @@
    "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
   },
   {
+   "slug": "erklaert-block-honig-verdirbt-nicht",
+   "title": "Warum wird Honig nie schlecht? 🍯",
+   "views": 1015,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
+  },
+  {
    "slug": "witz-block-stadt-zehntausend-schritte",
    "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
    "views": 1014,
@@ -288,15 +295,8 @@
    "views": 1014,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0374-erklaert-warum-augenringe.json"
-  },
-  {
-   "slug": "erklaert-warum-frieren-nach-schwimmen",
-   "title": "Warum frierst du nach dem Schwimmen? 🥶",
-   "views": 1010,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0375-erklaert-warum-frieren-nach-schwimmen.json"
   }
  ],
- "updated_at": "2026-12-22T02:42:05+00:00",
+ "updated_at": "2026-12-22T10:22:37+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
