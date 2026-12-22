@@ -39,6 +39,7 @@ import hilfe
 import ki
 import stimmen
 import mia
+import nachschub
 import push
 import videocheck
 import vorschlaege
@@ -788,13 +789,33 @@ def remember_base(host):
         store.save_config(base_url=base)
 
 
-def script_guard():
-    """Skript-Wächter (19.12.2026): Gehen dem Hauptkanal die Skripte aus (weniger als 3 in der Warteschlange), kommt einmal am Tag eine
-    Push-Meldung, damit nie wieder ein Tag ohne Upload vergeht (17. bis 19.12. fiel alles aus)."""
-    n = len(store._safe(store.planned_queue, []) or [])
-    if n < 3:
-        push.alert("skripte:" + store.now().strftime("%Y-%m-%d"),
-                   f"Nur noch {n} Skripte für den Hauptkanal. Die tägliche Aufgabe muss neue schreiben, sonst fällt ein Upload aus.")
+def skript_stand():
+    """Je Kanal mit eigenen Skripten: {name: (sendet gerade, Anzahl ungesendeter Skripte)}."""
+    import pixelkoerper
+    cfg = store.config()
+    pixel = bool(cfg["relax_token"]) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
+    return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or [])),
+            cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or [])),
+            cfg.get("relax_name") or "Pixelkörper": (pixel, len(store._safe(lambda: pixelkoerper.pending(
+                u["pixel"] for u in (store.read("relax.json", {}) or {}).get("uploads") or [] if u.get("pixel")), []) or []) if pixel else 0)}
+
+
+_guard = {"t": 0.0}
+
+
+def script_guard(now=None):
+    """Skript-Wächter (19.12.2026, seit 22.12. für alle Kanäle mit Skripten): Hat ein Kanal weniger als 3 Skripte, holt die App
+    gleich neue von GitHub und schickt einmal am Tag eine Push-Meldung (17. bis 19.12. fiel deshalb alles aus)."""
+    now = now or time.time()
+    if now - _guard["t"] < 30 * 60:
+        return
+    _guard["t"] = now
+    knapp = nachschub.knapp(skript_stand())
+    if knapp:
+        background(sync_scripts)
+    for name, n in knapp:
+        push.alert(f"skripte:{name}:" + store.now().strftime("%Y-%m-%d"),
+                   f"Nur noch {n} Skripte für {name}. Gibt es einen offenen Skript-PR? Dann bitte mergen, sonst fällt ein Upload aus.")
 
 
 def push_worker():
@@ -1490,23 +1511,47 @@ def en_apply_branding():
         return False
 
 
-def durchblick_cfg():
-    cfg = store.config()
-    tok = ((cfg.get("xk") or {}).get("durchblick") or {}).get("token")
-    return {**cfg, "refresh_token": tok, "privacy": "public"} if tok else None
+def pc_upload(kanal, spec, path):
+    """Ein Video vom PC auf den passenden Kanal laden (durchblick_inbox.KANAELE). Abgelaufener Zugang: Kanal als getrennt merken."""
+    import durchblick_inbox as di
+    cfg = di.zugang(kanal)
+    if not cfg:
+        raise RuntimeError("Kein YouTube-Kanal verbunden.")
+    try:
+        return yt.upload(cfg, path, spec)
+    except Exception as e:
+        if yt.is_expired(e):
+            if cfg["refresh_token"] == store.config().get("en_token"):
+                en_connection_expired()
+            else:
+                store.xk_set(kanal, token="", expired=True)
+            store.log("error", f"{di.KANAELE[kanal]['name']}: Der Zugang ist abgelaufen. Im Baukasten auf Kanal hinzufügen tippen und neu verbinden.",
+                      agent="publisher", kind="error")
+        raise
+
+
+def _pc_kanaele():
+    import durchblick_inbox as di
+    try:
+        return di.overview()["kanaele"]
+    except Exception:  # noqa: BLE001  darf die Startseite nie leer machen
+        return []
 
 
 def durchblick_worker():
-    """Jede Minute: freigegebene Durchblick-Videos zur Sendezeit hochladen. Ohne verbundenen Kanal und ohne Freigabe passiert nichts."""
+    """Jede Minute: Videos vom PC zur Sendezeit hochladen (Durchblick nach Freigabe, die anderen von selbst). Ohne verbundenen Kanal passiert nichts."""
     import durchblick_inbox as di
+    last_clean = 0.0
     while True:
         try:
-            cfg = durchblick_cfg()
-            if cfg and di.due():
-                for name in di.upload_due(lambda spec, path: yt.upload(cfg, path, spec)):
-                    store.log("ok", f"Gepostet (Durchblick): {di.meta_of(name).get('titel', name)}", agent="publisher", kind="posted", source="youtube")
+            for name in di.upload_due(pc_upload):
+                meta = di.meta_of(name)
+                store.log("ok", f"Gepostet ({di.KANAELE[di.kanal_von(meta)]['name']}): {meta.get('titel', name)}", agent="publisher", kind="posted", source="youtube")
+            if time.time() - last_clean > 6 * 3600:
+                last_clean = time.time()
+                di.aufraeumen()
         except Exception as e:  # noqa: BLE001
-            print("Durchblick-Upload:", repr(e), flush=True)
+            print("PC-Upload:", repr(e), flush=True)
         time.sleep(60)
 
 
@@ -1700,7 +1745,7 @@ def stimmen_targets(cfg):
 
 
 def connect_xk_channel(xid):
-    """Eines der vier weiteren Pixel-Kanäle verbinden (19.12.2026, Plan „6 Kanäle“): Gerätecode wie bei Pixel Body, nur Token und Kanalinfo werden gespeichert."""
+    """Einen Kanal aus ablauf.PLAN_CHANNELS verbinden: Gerätecode wie bei Pixel Body, nur Token und Kanalinfo werden gespeichert."""
     import ablauf
     name = next((n for i, n, *_ in ablauf.PLAN_CHANNELS if i == xid), xid)
     cfg = store.config()
@@ -1718,7 +1763,7 @@ def connect_xk_channel(xid):
         store.write(f"xkchannel_{xid}.json", ch)
         store.xk_set(xid, token=token, expired=False)
         status["connect_xk"][xid] = {"status": "verbunden"}
-        store.log("ok", f"{name} verbunden: {ch.get('title', 'YouTube')}. Videos kommen, sobald Skripte und Upload für diesen Kanal eingeschaltet sind.")
+        store.log("ok", f"{name} verbunden: {ch.get('title', 'YouTube')}. Sobald dein PC Videos schickt, lädt die App sie hoch.")
     except Exception as e:
         status["connect_xk"][xid] = {"status": "fehler", "message": str(e)}
         store.log("error", f"Verbindung zu {name} fehlgeschlagen: {e}")
@@ -2391,8 +2436,11 @@ def connection_expired():
     store.log("warn", "Die Verbindung zu YouTube ist abgelaufen. Bitte im Reiter Kanal neu verbinden.")
 
 
+NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body"}
+
+
 def sync_scripts():
-    """Holt neue Skripte aus dem GitHub-Repo (Ordner seed/)."""
+    """Holt neue Skripte aus dem GitHub-Repo: seed/ (Hauptkanal), dazu seed-en/ und pixelkoerper/ (nachschub.py)."""
     if not SCRIPTS_REPO:
         return 0
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "shorts-zentrale"}
@@ -2429,6 +2477,13 @@ def sync_scripts():
             store.log("ok", f"{added} neue Skripte in die Warteschlange gelegt.", agent="autor", kind="scripts",
                       source="github")
             warm_thumbs()
+        try:   # die anderen Kanäle: ein Fehler hier hält den Hauptkanal nicht auf
+            import pixelkoerper
+            for ordner, n in nachschub.sync(get, SCRIPTS_REPO, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR}).items():
+                store.log("ok", f"{n} neue Skripte für {NACHSCHUB_NAMEN[ordner]} geholt.", agent="autor", kind="scripts", source="github")
+                added += n
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"Neue Skripte für die anderen Kanäle konnten nicht geladen werden: {e}", agent="autor")
         return added
     except Exception as e:
         store.agent_done("autor", error=e)
@@ -2751,7 +2806,7 @@ class Handler(BaseHTTPRequestHandler):
                 _last_refresh[0] = time.time()
                 background(refresh_stats)
             dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"], "connect_pxen": status["connect_pxen"],
-                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(), "stimmen_ziele": stimmen_targets(store.config()),
+                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(), "pc": _pc_kanaele(), "stimmen_ziele": stimmen_targets(store.config()),
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
@@ -3046,7 +3101,7 @@ class Handler(BaseHTTPRequestHandler):
             if body.get("offen"):
                 return self.send(st, {"ok": True, "text": "Das ging gerade nicht. Die Frage bleibt offen, bitte später noch einmal."})
             return self.send(st, {"ok": True, "text": body.get("did") or ("Nachricht an Claude geschickt." if body.get("sent") else "Erledigt.")})
-        if path == "/api/durchblick/inbox":   # Videos vom PC: ohne Passwort, nur mit Schlüssel (Bearer)
+        if path in ("/api/pc/inbox", "/api/durchblick/inbox"):   # Videos vom PC: ohne Passwort, nur mit Schlüssel (Bearer)
             import durchblick_inbox as di
             n = int(self.headers.get("Content-Length") or 0)
             if n > di.MAX_BYTES + 65536:
@@ -3054,7 +3109,7 @@ class Handler(BaseHTTPRequestHandler):
             code, body = di.receive(self.headers.get("Authorization"), self.headers.get("Content-Type"),
                                     self.rfile.read(n) if n else b"")
             if code == 201:
-                store.log("ok", f"Durchblick: neues Video wartet auf Freigabe ({body['datei']})", agent="publisher")
+                store.log("ok", f"Neues Video vom PC: {body['datei']}, {body['status']}", agent="publisher")
             return self.send(code, body)
         if not self.authorized():
             return
@@ -3065,8 +3120,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/whop/logo":
             return self.whop_logo()
         p, data = self.path, self.body()
-        if p in ("/api/durchblick/key", "/api/durchblick/freigeben", "/api/durchblick/ablehnen"):
+        if p in ("/api/durchblick/key", "/api/durchblick/freigeben", "/api/durchblick/ablehnen", "/api/pc/kanal"):
             import durchblick_inbox as di
+            if p == "/api/pc/kanal":
+                try:
+                    return self.send(200, {"ok": True, **di.set_einstellungen(str(data.get("kanal", "")), data.get("freigabe"), data.get("pause"))})
+                except ValueError as e:
+                    return self.send(400, {"error": str(e)})
             if p == "/api/durchblick/key":
                 return self.send(200, {"ok": True, "key": di.ensure_key()})
             name = str(data.get("name", ""))

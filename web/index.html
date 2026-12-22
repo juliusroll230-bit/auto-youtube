@@ -1395,7 +1395,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#clipi" data-tab="clipi" data-ch="clipi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3.5"/><path d="m10.5 9 4 3-4 3z"/><path d="M9 5.5h6"/></svg><span>Clipi</span></a>
       <a href="#ruhe" data-tab="ruhe" data-ch="wissen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span id="qcNav">Bohne erklärt</span></a>
       <a href="#en" data-tab="en" data-ch="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Englisch (EN)</span></a>
-      <a href="#durchblick" data-tab="durchblick" data-ch="durchblick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/></svg><span>Durchblick</span></a>
+      <a href="#durchblick" data-tab="durchblick" data-ch="durchblick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/></svg><span>PC-Videos</span></a>
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
       <a href="#mia" data-tab="mia" data-ch="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
       <a href="#ruhe/look" data-tab="ruhe" data-sub="look" data-ch="pxen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM13 13h3v3h-3z"/></svg><span>Pixel Body</span></a>
@@ -2263,8 +2263,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     <section class="view" id="v-durchblick" hidden>
       <div class="head">
         <div>
-          <h1>Durchblick</h1>
+          <h1>PC-Videos</h1>
         </div>
+      </div>
+      <div class="card" id="dbKanCard">
+        <div class="card-h"><div><h2>Kanäle vom PC</h2><div class="sub">Dein PC baut, die Zentrale lädt hoch</div></div></div>
+        <div class="card-b" id="dbKan"></div>
       </div>
       <div class="card" id="dbCard">
         <div class="card-h"><div><h2>Videos vom PC</h2><div class="sub" id="dbSub">Neue Videos warten hier auf deine Freigabe</div></div></div>
@@ -5204,9 +5208,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // „Kanal hinzufügen“ (17.12.2026): vorhandene Plätze verbinden oder einen ganz neuen Kanal bei Claude bestellen
   var ZB_CON = { haupt: ["api/connect", "connect"], clipi: ["api/clipchannel/connect", "connect_clip"], wissen: ["api/relax/connect", "connect_relax"],
     pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"],
-    natur: ["api/xk/connect", "connect_xk", "natur"], nature: ["api/xk/connect", "connect_xk", "nature"],
-    gebaut: ["api/xk/connect", "connect_xk", "gebaut"], built: ["api/xk/connect", "connect_xk", "built"],
-    durchblick: ["api/xk/connect", "connect_xk", "durchblick"] };
+    durchblick: ["api/xk/connect", "connect_xk", "durchblick"], kugeln: ["api/xk/connect", "connect_xk", "kugeln"],
+    stadt: ["api/xk/connect", "connect_xk", "stadt"], nische: ["api/xk/connect", "connect_xk", "nische"] };
   function zbAdd(focus) {
     var body = zbSheet("Kanal hinzufügen", "Plätze verbinden oder neuen Kanal wünschen", "ok");
     ZB.sheet = "add"; ZB.addFocus = focus || "";
@@ -7964,10 +7967,27 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (!$("dbList")) return;
     fetch("api/durchblick/liste", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
       var box = clear($("dbList")), wait = D.wartet || [], hist = D.verlauf || [];
-      $("dbSub").textContent = wait.length ? stNum(wait.length, "Video wartet", "Videos warten") + " auf deine Freigabe" : "Nichts wartet auf dich. Sendezeiten: " + (D.slots || []).join(" und ") + " Uhr";
+      var kn = {}, kb = clear($("dbKan"));
+      (D.kanaele || []).forEach(function (k) {
+        kn[k.id] = k.name;
+        var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.slots || []).join(", ") + " Uhr";
+        var info = !k.verbunden ? "Noch kein YouTube-Kanal verbunden" : k.pause ? "Angehalten" : k.geplant ? k.geplant + " geplant, " + when : "Wartet auf Videos vom PC, Sendezeiten " + when;
+        if (k.ersatz) info += " · läuft auf Tiny Town Tales";
+        var set = function (body) { body.kanal = k.id; api("api/pc/kanal", body).then(renderDurchblick, function (e) { toast(e.message); }); };
+        var sw = function (text, on, body) {
+          var c = h("input", { type: "checkbox" }); c.checked = on; c.disabled = !S.live;
+          c.addEventListener("change", function () { set(body(c.checked)); });
+          return h("label", { cls: "db-sw" }, [c, h("span", { text: text })]);
+        };
+        kb.appendChild(h("div", { cls: "db-k" }, [
+          h("div", { cls: "db-kt" }, [h("b", { text: k.name }), h("small", { text: info })]),
+          h("div", { cls: "db-ks" }, [sw("Hochladen", !k.pause, function (v) { return { pause: !v }; }), sw("Erst mich fragen", k.freigabe, function (v) { return { freigabe: v }; })])
+        ]));
+      });
+      $("dbSub").textContent = wait.length ? stNum(wait.length, "Video wartet", "Videos warten") + " auf deine Freigabe" : "Nichts wartet auf dich";
       wait.forEach(function (v) {
         var row = h("div", { cls: "row" });
-        row.appendChild(h("div", { text: v.titel }));
+        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: (kn[v.kanal] || "") + (v.hinweis ? " · " + v.hinweis : "") })]));
         row.appendChild(h("video", { controls: "", preload: "metadata", src: "durchblick/video/" + encodeURIComponent(v.name) + ".mp4", style: "width:100%;max-width:240px" }));
         var ok = h("button", { type: "button", cls: "btn primary", text: "Freigeben" });
         ok.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
@@ -7979,7 +7999,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-        box.appendChild(h("div", { cls: "row", text: (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
+        box.appendChild(h("div", { cls: "row", text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
       });
       var k = clear($("dbKey"));
       if (D.key_da) k.appendChild(h("div", { text: "Schlüssel ist angelegt. Zum Anzeigen klicken." }));
@@ -8437,7 +8457,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
-    durchblick: { name: "Durchblick" },
+    durchblick: { name: "PC-Videos" },
     ruhe: { name: "Bohne erklärt", subs: [["plan", "Als Nächstes", ["@Als Nächstes"]], ["hoch", "Hochgeladen", ["@Hochgeladen"]], ["lernen", "Was am besten läuft", ["@Was am besten läuft"]], ["look", "Kanal-Look", ["@Kanal-Look"]]] },
     social: { name: "Insta & TikTok" },
     mia: { name: "Mia (Twitch)" },
@@ -8694,7 +8714,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "ruhe/hoch": "Hier siehst du alle Videos, die der dritte Kanal schon hochgeladen hat.",
     "ruhe/lernen": "Hier siehst du, welches Format die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden.",
     "ruhe/look": "Hier siehst du Name, Banner, Profilbild und Wasserzeichen des Kanals.",
-    "durchblick": "Hier gibst du die Videos von deinem PC frei. Erst nach deiner Freigabe lädt die App sie zu den Sendezeiten hoch.",
+    "durchblick": "Hier kommen die Blender-Videos von deinem PC an. Du siehst, was wartet, und schaltest jeden Kanal an oder aus.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
     "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
     "social": "Hier siehst du, was auf Instagram und TikTok läuft und wie weit dein Profil eingerichtet ist.",
@@ -8811,7 +8831,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#kiAskCard", what: "Hier fragt dich das KI-Team, ob es etwas umsetzen soll. Ja macht den Schritt, wenn die App ihn sicher selbst kann, sonst bekommt Claude die Aufgabe." },
     { q: "#kiTeamCard", what: "Ein Team aus KI-Agenten liest täglich die Zahlen und schreibt Vorschläge zu Titeln, Themen und Problemen. Es ändert nichts von selbst." },
     // Durchblick (seit 21.12.2026)
-    { q: "#dbCard", what: "Videos, die dein PC geschickt hat. Du siehst sie an und gibst sie frei oder lehnst sie ab. Nur Freigegebenes lädt die App zu den Sendezeiten hoch." },
+    { q: "#dbKanCard", what: "Alle Kanäle, für die dein PC Videos baut. „Hochladen“ aus hält den Kanal an, „Erst mich fragen“ an heißt: Nichts geht ohne deine Freigabe online." },
+    { q: "#dbCard", what: "Videos, die auf dich warten, und was zuletzt passiert ist. Alles andere lädt die App von selbst zu den Sendezeiten hoch." },
     { q: "#dbKeyCard", what: "Der Schlüssel, mit dem dein PC Videos an die Zentrale schicken darf. Nur du siehst ihn hier." },
     // Mia (Twitch)
     { q: "#miaChecks", what: "Prüft jede Minute, ob der Mia-PC antwortet, Mia verbunden ist, ihr Gehirn läuft und der Stream live ist.",
@@ -10223,7 +10244,10 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-board.hov .zb-lane.open { opacity: 1; }
 .zb-sl-b .zb-msg.ok { background: rgba(48, 209, 88, .1); }
 .zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
-.zb-add { display: flex; flex-direction: column; gap: 8px; }
+.db-k{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .db-k:last-child{border-bottom:0}.db-kt b{display:block}.db-kt small{opacity:.65}.db-ks{display:flex;gap:16px;flex-wrap:wrap}
+    .db-sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
+    .zb-add { display: flex; flex-direction: column; gap: 8px; }
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
 .zb-add-r.focus { border-color: rgba(10, 132, 255, .6); box-shadow: 0 0 0 3px rgba(10, 132, 255, .14); }
 .zb-add-t { flex: 1; min-width: 0; }

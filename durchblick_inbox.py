@@ -1,7 +1,12 @@
-"""Annahmestelle für Durchblick (20.12.2026, Julius: „Freigabe in der Zentrale, dann automatisch hochladen“).
+"""Annahmestelle für Videos vom PC (Blender), mehrere Kanäle.
 
-Der PC legt fertige Videos ab: POST /api/durchblick/inbox?name=<name>&datei=<mp4|json>
-mit dem Schlüssel im Kopf X-Schluessel. Ohne Freigabe in der Zentrale wird nichts hochgeladen.
+20.12.2026 Durchblick (Julius: „Freigabe in der Zentrale, dann automatisch hochladen“).
+22.12.2026 dazu Kugeln, In this town und der Nischen-Kanal (Julius: „nur auf meinem PC gerendert … auch automatisch hochgeladen“).
+
+Der PC schickt fertige Videos: POST /api/pc/inbox (alter Weg: /api/durchblick/inbox), multipart mit „daten“ (JSON) und „video“ (mp4),
+Schlüssel als „Authorization: Bearer …“. Feld „kanal“ in den Daten sagt, wohin das Video gehört (KANAELE).
+Kanal mit Freigabe: wartet auf Julius. Kanal ohne Freigabe: kurze Prüfung (videocheck), dann nächster freier Sendeplatz.
+Fällt die Prüfung durch, wartet das Video auf Julius, statt kaputt online zu gehen.
 Schlüssel nur in der Konfiguration (durchblick_key), nie im Chat, Log oder Repo.
 """
 import hmac
@@ -14,8 +19,65 @@ import store
 
 MAX_BYTES = 100 * 1024 * 1024
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
-SLOTS_KEY = "durchblick_slots"          # Sendezeiten, Standard 10 und 16 Uhr
+SLOTS_KEY = "durchblick_slots"          # Sendezeiten von Durchblick, Standard 10 und 16 Uhr
 DEFAULT_SLOTS = (10, 16)
+STATE_FILE = "durchblick_freigaben.json"
+VERSUCHE = 3                            # so oft wird ein Upload probiert, danach „fehler“
+ZU_SPAET = 3 * 3600                     # Platz länger verpasst (Server aus): neuer Platz statt alles auf einmal
+AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange behalten (TikTok nimmt sie von hier)
+
+# Kanäle, für die der PC baut. „freigabe“: erst Julius fragen. „ersatz“: Kanal, der genommen wird, solange kein eigener verbunden ist.
+KANAELE = {
+    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS},
+    "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (12, 17, 20)},
+    "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token"},
+    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19)},
+}
+
+
+def einstellungen(kanal):
+    """Freigabe, Pause und Sendezeiten eines Kanals (Standard aus KANAELE, von Julius änderbar unter pc_kanaele)."""
+    std = KANAELE[kanal]
+    cfg = store.config()
+    own = (cfg.get("pc_kanaele") or {}).get(kanal) or {}
+    slots = (cfg.get(SLOTS_KEY) if kanal == "durchblick" else None) or own.get("slots") or std["slots"]
+    return {"name": std["name"], "freigabe": bool(own.get("freigabe", std["freigabe"])), "pause": bool(own.get("pause", False)),
+            "slots": [int(h) for h in slots]}
+
+
+def set_einstellungen(kanal, freigabe=None, pause=None):
+    if kanal not in KANAELE:
+        raise ValueError("Unbekannter Kanal.")
+    with store.LOCK:
+        alle = dict(store.config().get("pc_kanaele") or {})
+        own = dict(alle.get(kanal) or {})
+        if freigabe is not None:
+            own["freigabe"] = bool(freigabe)
+        if pause is not None:
+            own["pause"] = bool(pause)
+        alle[kanal] = own
+        store.save_config(pc_kanaele=alle)
+    return einstellungen(kanal)
+
+
+def zugang(kanal, cfg=None):
+    """YouTube-Zugang für den Kanal oder None. Fehlt der eigene, gilt „ersatz“ (In this town: Tiny Town Tales)."""
+    cfg = cfg or store.config()
+    x = (cfg.get("xk") or {}).get(kanal) or {}
+    tok = "" if x.get("expired") else x.get("token")
+    ersatz = KANAELE[kanal].get("ersatz")
+    if not tok and not x.get("expired") and ersatz:
+        tok = cfg.get(ersatz)
+    return {**cfg, "refresh_token": tok, "privacy": "public"} if tok else None
+
+
+def pruefen(path):
+    """Kurze Prüfung vor dem automatischen Upload. Gibt einen Fehlertext oder ""."""
+    import videocheck
+    res = videocheck.check(path)
+    if res.get("status") != "fehler":
+        return ""
+    return "; ".join(i["msg"] for i in res.get("issues", []) if i.get("level") == "fehler")[:200] or "Prüfung nicht bestanden"
 
 
 def inbox_dir():
@@ -66,12 +128,25 @@ def receive(auth_header, content_type, body):
     name = meta.get("datei", "")
     if not valid_name(name):
         return 400, {"ok": False, "fehler": "Dateiname ungültig"}
+    kanal = meta.get("kanal") or "durchblick"
+    if kanal not in KANAELE:
+        return 400, {"ok": False, "fehler": "Kanal unbekannt, erlaubt: " + ", ".join(KANAELE)}
+    meta["kanal"] = kanal
     if os.path.exists(os.path.join(inbox_dir(), name + ".json")):
         return 409, {"ok": False, "fehler": "schon vorhanden", "datei": name}
     store_file(name, "mp4", video)
     meta["status"] = "wartet auf Freigabe"
+    if einstellungen(kanal)["freigabe"]:
+        store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
+        return 201, {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
+    fehler = pruefen(video_path(name))
+    if fehler or meta.get("fuer_kinder"):
+        meta["hinweis"] = fehler or "Für Kinder: bitte von Hand hochladen"
+        store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
+        return 201, {"ok": True, "datei": name, "status": "wartet auf Freigabe", "hinweis": meta["hinweis"]}
+    meta["status"] = "geplant"
     store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
-    return 201, {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
+    return 201, {"ok": True, "datei": name, "status": "geplant", "zeit": approve(name)["zeit"]}
 
 
 def valid_name(name):
@@ -104,32 +179,47 @@ def pending():
             if ready(name) and not state_of(name):
                 with open(os.path.join(inbox_dir(), fn), encoding="utf-8") as f:
                     meta = json.load(f)
-                out.append({"name": name, "titel": meta.get("titel", name), "beschreibung": meta.get("beschreibung", "")})
+                out.append({"name": name, "titel": meta.get("titel", name), "beschreibung": meta.get("beschreibung", ""),
+                            "kanal": kanal_von(meta), **({"hinweis": meta["hinweis"]} if meta.get("hinweis") else {})})
     return out
 
 
 def state_of(name):
-    return (store.read("durchblick_freigaben.json", {}) or {}).get(name)
+    return (store.read(STATE_FILE, {}) or {}).get(name)
+
+
+def kanal_von(meta):
+    k = (meta or {}).get("kanal")
+    return k if k in KANAELE else "durchblick"
 
 
 def approve(name, now=None):
-    """Freigabe: setzt die nächste Sendezeit. Der Upload macht due() später."""
+    """Freigabe: setzt den nächsten freien Sendeplatz des Kanals. Den Upload macht upload_due() später."""
     if not ready(name):
         return {"ok": False, "fehler": "Video nicht vollständig"}
     now = now or time.time()
-    slots = store.config().get(SLOTS_KEY) or DEFAULT_SLOTS
-    due = next_slot(now, slots)
-    data = store.read("durchblick_freigaben.json", {}) or {}
-    data[name] = {"status": "geplant", "zeit": due, "freigegeben": now}
-    store.write("durchblick_freigaben.json", data)
-    return {"ok": True, "zeit": due}
+    kanal = kanal_von(meta_of(name))
+    with store.LOCK:
+        data = store.read(STATE_FILE, {}) or {}
+        zeit = freier_platz(kanal, now, data, ohne=name)
+        data[name] = {"status": "geplant", "zeit": zeit, "freigegeben": now, "kanal": kanal}
+        store.write(STATE_FILE, data)
+    return {"ok": True, "zeit": zeit}
 
 
 def reject(name):
-    data = store.read("durchblick_freigaben.json", {}) or {}
-    data[name] = {"status": "abgelehnt", "zeit": None}
-    store.write("durchblick_freigaben.json", data)
+    mark(name, "abgelehnt", zeit=None)
     return {"ok": True}
+
+
+def freier_platz(kanal, now, data, ohne=""):
+    """Nächster Sendeplatz, den noch kein geplantes Video desselben Kanals hat."""
+    belegt = {v.get("zeit") for n, v in data.items()
+              if n != ohne and v.get("status") == "geplant" and v.get("kanal", "durchblick") == kanal}
+    t = next_slot(now, einstellungen(kanal)["slots"])
+    while t in belegt:
+        t = next_slot(t, einstellungen(kanal)["slots"])
+    return t
 
 
 def next_slot(now, slots):
@@ -138,21 +228,22 @@ def next_slot(now, slots):
         t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, h, 0, 0, 0, 0, -1))
         if t > now:
             return t
-    lt2 = time.localtime(now + 86400)
-    return time.mktime((lt2.tm_year, lt2.tm_mon, lt2.tm_mday, sorted(slots)[0], 0, 0, 0, 0, -1))
+    return time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + 1, sorted(slots)[0], 0, 0, 0, 0, -1))
 
 
 def due(now=None):
-    """Videos, deren Sendezeit erreicht ist und die freigegeben sind."""
+    """Videos, deren Sendezeit erreicht ist und die freigegeben sind, älteste zuerst."""
     now = now or time.time()
-    data = store.read("durchblick_freigaben.json", {}) or {}
-    return [n for n, v in data.items() if v.get("status") == "geplant" and (v.get("zeit") or 0) <= now]
+    data = store.read(STATE_FILE, {}) or {}
+    return sorted((n for n, v in data.items() if v.get("status") == "geplant" and (v.get("zeit") or 0) <= now),
+                  key=lambda n: data[n].get("zeit") or 0)
 
 
 def mark(name, status, **extra):
-    data = store.read("durchblick_freigaben.json", {}) or {}
-    data[name] = {**(data.get(name) or {}), "status": status, **extra}
-    store.write("durchblick_freigaben.json", data)
+    with store.LOCK:
+        data = store.read(STATE_FILE, {}) or {}
+        data[name] = {**(data.get(name) or {}), "status": status, **extra}
+        store.write(STATE_FILE, data)
 
 
 def ensure_key():
@@ -182,27 +273,57 @@ def spec_from_meta(meta):
             "language": meta.get("sprache") or "de", "footer": ""}
 
 
-def upload_due(upload_fn, now=None):
-    """Lädt freigegebene Videos hoch, deren Sendezeit da ist. upload_fn(spec, mp4_pfad) -> video_id.
+def upload_due(upload_fn, now=None, zugang_da=None):
+    """Lädt Videos hoch, deren Sendezeit da ist, höchstens eins je Kanal und Durchgang.
+    upload_fn(kanal, spec, mp4_pfad) -> video_id. Kanal pausiert oder nicht verbunden: das Video bleibt geplant.
     Videos 'für Kinder' lädt die App nie selbst hoch (YouTube-Regeln, braucht dich)."""
-    done = []
+    now = now or time.time()
+    zugang_da = zugang_da or (lambda kanal: bool(zugang(kanal)))
+    done, dran = [], set()
     for name in due(now):
+        v = state_of(name) or {}
+        kanal = v.get("kanal", "durchblick")
+        if kanal in dran or kanal not in KANAELE or einstellungen(kanal)["pause"] or not zugang_da(kanal):
+            continue
+        if now - (v.get("zeit") or now) > ZU_SPAET:
+            mark(name, "geplant", zeit=freier_platz(kanal, now, store.read(STATE_FILE, {}) or {}, ohne=name))
+            continue
+        dran.add(kanal)
         try:
             meta = meta_of(name)
             if meta.get("fuer_kinder"):
                 mark(name, "fehler", fehler="Für Kinder: bitte von Hand hochladen")
                 continue
-            video_id = upload_fn(spec_from_meta(meta), video_path(name))
-            mark(name, "hochgeladen", video_id=video_id, hochgeladen=now or time.time())
+            video_id = upload_fn(kanal, spec_from_meta(meta), video_path(name))
+            mark(name, "hochgeladen", video_id=video_id, hochgeladen=now, fehler=None)
             done.append(name)
         except Exception as e:  # noqa: BLE001  ein Fehler stoppt nicht die anderen Videos
-            mark(name, "fehler", fehler=str(e)[:200])
+            n = int(v.get("versuche") or 0) + 1
+            if n >= VERSUCHE:
+                mark(name, "fehler", fehler=str(e)[:200], versuche=n)
+            else:
+                mark(name, "geplant", fehler=str(e)[:200], versuche=n,
+                     zeit=freier_platz(kanal, now, store.read(STATE_FILE, {}) or {}, ohne=name))
     return done
 
 
+def aufraeumen(now=None):
+    """Alte Videodateien löschen (hochgeladen oder abgelehnt, älter als 14 Tage). Die JSON bleibt, damit nichts doppelt kommt."""
+    now = now or time.time()
+    weg = 0
+    for name, v in (store.read(STATE_FILE, {}) or {}).items():
+        if v.get("status") not in ("hochgeladen", "abgelehnt") or not valid_name(name):
+            continue
+        p = video_path(name)
+        if os.path.exists(p) and now - os.path.getmtime(p) > AUFHEBEN:
+            os.remove(p)
+            weg += 1
+    return weg
+
+
 def overview():
-    """Für die Zentrale: wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler."""
-    states = store.read("durchblick_freigaben.json", {}) or {}
+    """Für die Zentrale: Kanäle, wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler."""
+    states = store.read(STATE_FILE, {}) or {}
     waiting = pending()
     rest = []
     for name, v in sorted(states.items(), key=lambda kv: -(kv[1].get("zeit") or 0)):
@@ -210,7 +331,17 @@ def overview():
             title = meta_of(name).get("titel", name)
         except (OSError, ValueError):
             title = name
-        rest.append({"name": name, "titel": title, **v})
-    return {"wartet": waiting, "verlauf": rest[:20],
+        rest.append({"name": name, "titel": title, **v, "kanal": v.get("kanal", "durchblick")})
+    kanaele = []
+    for k in KANAELE:
+        mine = [v for v in rest if v["kanal"] == k]
+        geplant = sorted(v["zeit"] for v in mine if v["status"] == "geplant" and v.get("zeit"))
+        eigener = bool(((store.config().get("xk") or {}).get(k) or {}).get("token"))
+        kanaele.append({"id": k, **einstellungen(k), "verbunden": bool(zugang(k)), "ersatz": bool(zugang(k)) and not eigener,
+                        "wartet": sum(1 for w in waiting if w["kanal"] == k), "geplant": len(geplant),
+                        "naechstes": geplant[0] if geplant else None,
+                        "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
+                        "fehler": sum(1 for v in mine if v["status"] == "fehler")})
+    return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele,
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
             "key_da": bool(store.config().get("durchblick_key"))}
