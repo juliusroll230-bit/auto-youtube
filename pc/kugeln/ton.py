@@ -3,7 +3,6 @@
 Melodien: nur alte, gemeinfreie Stücke (Grieg 1875, Beethoven 1810 und 1824, Pierpont 1857), selbst gespielt, keine fremde Aufnahme.
 """
 import math
-import wave
 
 import numpy as np
 
@@ -114,10 +113,3 @@ def mischen(ereignisse, seed=1, melodie=None):
     st = np.tanh(1.35 * st)                       # weich begrenzen, nichts übersteuert
     return st / max(1e-6, np.abs(st).max()) * 0.80, name   # ergibt ca. -14 LUFS
 
-
-def schreiben(pfad, st):
-    with wave.open(pfad, "wb") as f:
-        f.setnchannels(2)
-        f.setsampwidth(2)
-        f.setframerate(SR)
-        f.writeframes((st * 32767).astype("<i2").tobytes())

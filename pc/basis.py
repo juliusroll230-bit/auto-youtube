@@ -3,10 +3,13 @@
 Läuft in Blender 5.3 (Grafikkarte, EEVEE) und zum Testen mit „pip install bpy numpy“ (Cycles auf der CPU).
 """
 import argparse
+import json
 import math
 import os
+import shutil
 import sys
 import time
+import wave
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 SCHRIFT = os.path.join(HIER, "..", "fonts", "InterDisplay-Black.otf")
@@ -115,6 +118,14 @@ def einstellen(s, a, anzahl):
             s.eevee.use_raytracing = True
 
 
+def bildordner(a, aus, name):
+    """Probebilder (--bilder) kommen in einen eigenen, jedes Mal leeren Ordner, damit sie nie im fertigen Video landen."""
+    ordner = os.path.join(aus, name + ("-probe" if a.bilder else "-bilder"))
+    if a.bilder:
+        shutil.rmtree(ordner, ignore_errors=True)
+    return ordner
+
+
 def bilder(s, a, ordner, anzahl, setzen):
     """Rendert Bild 1 bis anzahl nach ordner/NNNN.jpg. setzen(k) stellt die Szene auf Bild k (ab 0). Fertige Bilder bleiben."""
     import bpy
@@ -159,3 +170,28 @@ def video(ordner, wav, ziel, a, anzahl):
     s.render.filepath = ziel
     s.render.use_file_extension = False
     bpy.ops.render.render(animation=True)
+
+
+def wav(pfad, st):
+    """st: Stereo-Feld (-1 bis 1)."""
+    with wave.open(pfad, "wb") as f:
+        f.setnchannels(2)
+        f.setsampwidth(2)
+        f.setframerate(SR)
+        f.writeframes((st * 32767).astype("<i2").tobytes())
+
+
+def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal):
+    """Ton schreiben, MP4 bauen, Daten für abgeben.py danebenlegen, Einzelbilder löschen."""
+    name = daten["datei"]
+    ton = os.path.join(ordner, "ton.wav")
+    wav(ton, st)
+    mp4 = os.path.join(aus, name + ".mp4")
+    video(ordner, ton, mp4 + ".teil.mp4", a, anzahl)
+    os.replace(mp4 + ".teil.mp4", mp4)
+    felder = {k: daten[k] for k in ("datei", "titel", "beschreibung", "tags") if k in daten}
+    with open(os.path.join(aus, name + ".json"), "w", encoding="utf-8") as f:
+        json.dump({**felder, "kanal": kanal, "sprache": daten.get("sprache", "en"), "kategorie": daten.get("kategorie", "24"), "fuer_kinder": False,
+                   "laenge": round(dauer, 1)}, f, ensure_ascii=False, indent=1)
+    shutil.rmtree(ordner, ignore_errors=True)
+    print(f"Fertig: {mp4}", flush=True)

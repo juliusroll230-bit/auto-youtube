@@ -321,6 +321,19 @@ def aufraeumen(now=None):
     return weg
 
 
+def stand():
+    """Für den PC (bauen.py): wie viele Videos je Kanal schon da sind, höchste Nummer und die letzten Titel (damit nichts doppelt kommt)."""
+    o = overview()
+    alle = [fn[:-5] for fn in os.listdir(inbox_dir()) if fn.endswith(".json")] + list(store.read(STATE_FILE, {}) or {})
+    out = {}
+    for k in o["kanaele"]:
+        nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
+        out[k["id"]] = {"name": k["name"], "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
+                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0),
+                        "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
+    return out
+
+
 def overview():
     """Für die Zentrale: Kanäle, wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler."""
     states = store.read(STATE_FILE, {}) or {}

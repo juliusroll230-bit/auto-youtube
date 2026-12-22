@@ -9,10 +9,8 @@ Schreibt <aus>/<name>.mp4 und <aus>/<name>.json (Titel, Beschreibung, Tags für 
 nächste Aufruf beim letzten fertigen Bild weiter. Alles selbst gebaut, keine fremden Bilder, Töne oder Modelle.
 """
 import colorsys
-import json
 import math
 import os
-import shutil
 import sys
 import time
 
@@ -276,6 +274,7 @@ class Szene:
         fahrt = min(1.0, b["t"] / max(1.0, self.e["voll"]))
         self.cam.location = (dx, -(6.45 - 0.35 * fahrt) - (0.8 * (1 - math.exp(-2.5 * b["seit"])) if knall else 0), 0.10 + dz)
 
+
 def gute_muehle(seed, fps):
     """Rechnet die Mühle. Kommt die erste Teilung zu spät oder wird das Video zu lang, wird der nächste Unter-Startwert genommen."""
     for versuch in range(12):
@@ -296,23 +295,14 @@ def main():
     text = texte.bauen(a.seed, a.sprache, e["n"], melodie, rng)
     name = f"kugeln-{a.seed:04d}"
     aus = os.path.abspath(a.aus)
-    ordner = os.path.join(aus, name + "-bilder")
+    ordner = basis.bildordner(a, aus, name)
     print(f"{name}: {len(bilder)} Bilder, {e['ende']:.1f} s, {e['n']} Kugeln, Farben {farben}, Melodie {melodie}, Rechnen {time.time() - t0:.0f} s", flush=True)
     sz = Szene(a, m, bilder, e, farben, text["haken"])
     basis.einstellen(sz.s, a, len(bilder))
     basis.bilder(sz.s, a, ordner, len(bilder), sz.bild)
     if a.bilder:
         return
-    wav = os.path.join(ordner, "ton.wav")
-    ton.schreiben(wav, st)
-    mp4 = os.path.join(aus, name + ".mp4")
-    basis.video(ordner, wav, mp4 + ".teil.mp4", a, len(bilder))
-    os.replace(mp4 + ".teil.mp4", mp4)
-    with open(os.path.join(aus, name + ".json"), "w", encoding="utf-8") as f:
-        json.dump({"datei": name, "kanal": "kugeln", **{k: v for k, v in text.items() if k != "haken"}, "sprache": a.sprache, "kategorie": "24",
-                   "fuer_kinder": False, "laenge": round(e["ende"], 1), "farben": farben, "melodie": melodie, "seed": a.seed}, f, ensure_ascii=False, indent=1)
-    shutil.rmtree(ordner, ignore_errors=True)
-    print(f"Fertig: {mp4}", flush=True)
+    basis.fertig(a, {**text, "datei": name, "sprache": a.sprache}, ordner, st, len(bilder), aus, e["ende"], "kugeln")
 
 
 if __name__ == "__main__":

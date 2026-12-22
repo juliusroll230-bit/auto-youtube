@@ -1,0 +1,140 @@
+"""Blender-Kanäle auf dem PC: Skript-Prüfung, täglicher Lauf gegen einen echten Server, Auffrischen aus dem Repo (ohne Blender, ohne Netz)."""
+import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+TMP = tempfile.mkdtemp()
+os.environ.update(DATA_DIR=os.path.join(TMP, "data"), AUSGABE=os.path.join(TMP, "videos"))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "pc")]
+import pc_stimme, server, store, durchblick_inbox as di
+from http.server import ThreadingHTTPServer
+
+store.init()
+server.PASSWORD = "pw"
+srv = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+os.environ["ZENTRALE"] = f"http://127.0.0.1:{srv.server_address[1]}"
+os.environ["DURCHBLICK_SCHLUESSEL"] = di.ensure_key()
+import abgeben, bauen, einrichten, pruefen, stimme, untertitel
+
+# 1. Vorbild-Skripte sind sauber, kaputte werden erkannt
+SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json"))}
+lade = lambda p: json.load(open(p, encoding="utf-8"))
+for kanal, fn in (("stadt", pruefen.stadt), ("nische", pruefen.vergleich)):
+    assert SK[kanal], kanal
+    for p in SK[kanal]:
+        d = lade(p)
+        assert d["datei"] == os.path.basename(p)[:-5], p
+        assert fn(d) == ([], []), (p, fn(d))
+s, v = lade(SK["stadt"][0]), lade(SK["nische"][0])
+
+
+def kaputt(d, fn, aendern):
+    d = copy.deepcopy(d)
+    aendern(d)
+    return fn(d)[0]
+
+
+assert kaputt(s, pruefen.stadt, lambda d: d.update(beschreibung="Mehr auf www.beispiel.de, was meinst du?"))
+assert kaputt(s, pruefen.stadt, lambda d: d.update(datei="../boese"))
+assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0].update(ort="mond"))
+assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0]["figuren"][0].update(tut="fliegt"))
+assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0]["figuren"][0].update(wer="niemand"))
+assert kaputt(v, pruefen.vergleich, lambda d: d["dinge"].reverse())
+assert kaputt(v, pruefen.vergleich, lambda d: d.update(quellen=[]))
+print("prüfung ok")
+
+# 2. Stimme und Vorrat: nur mit Schlüssel, leere und falsche Anfragen sauber abgewiesen
+gesprochen = []
+pc_stimme_sprechen, pc_stimme.sprechen = pc_stimme.sprechen, lambda a, tts: gesprochen.append(a) or {"rate": 22050, "wav": "", "zeiten": []}
+assert stimme.fragen("/api/pc/stimme", b'{"saetze": []}')[0] == 200 and gesprochen
+pc_stimme.sprechen = pc_stimme_sprechen
+assert stimme.fragen("/api/pc/stimme", b'{"saetze": []}')[0] == 400
+assert stimme.fragen("/api/pc/stimme", b"kein json")[0] == 400
+assert stimme.fragen("/api/pc/stimme", b"x" * (pc_stimme.MAX_KOERPER + 1))[0] in (413,)
+code, stand = stimme.fragen("/api/pc/stand", b"{}")
+assert code == 200 and {"kugeln", "stadt", "nische", "durchblick"} <= set(stand["kanaele"])
+assert os.environ["DURCHBLICK_SCHLUESSEL"] not in json.dumps(stand)
+echt = os.environ["DURCHBLICK_SCHLUESSEL"]
+os.environ["DURCHBLICK_SCHLUESSEL"] = "falsch"
+assert stimme.fragen("/api/pc/stand", b"{}")[0] == 401 and stimme.fragen("/api/pc/stimme", b"{}")[0] == 401
+os.environ["DURCHBLICK_SCHLUESSEL"] = echt
+print("stimme und stand ok")
+
+# 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes
+bauen.SKRIPTE = os.path.join(TMP, "skripte")
+laeufe = []
+
+
+def rendern(kanal, *extra):
+    name = f"kugeln-{int(extra[1]):04d}" if kanal == "kugeln" else os.path.basename(extra[1])[:-5]
+    laeufe.append(name)
+    if name == "kugeln-0002":
+        return False
+    with open(os.path.join(bauen.AUSGABE, name + ".mp4"), "wb") as f:
+        f.write(b"MP4" + name.encode())
+    with open(os.path.join(bauen.AUSGABE, name + ".json"), "w", encoding="utf-8") as f:
+        json.dump({"kanal": kanal, "datei": name, "titel": "Test " + name, "beschreibung": "Was meinst du?", "tags": ["a"]}, f)
+    return True
+
+
+bauen.rendern = rendern
+sys.argv = ["bauen.py", "--hoechstens", "30"]
+assert bauen.main() == 0
+n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische")}
+stand = stimme.fragen("/api/pc/stand", b"{}")[1]["kanaele"]
+assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n["kugeln"] - 1, (n, stand["kugeln"])
+assert n["stadt"] == len(SK["stadt"]) and n["nische"] == len(SK["nische"])
+assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
+assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
+vorher = len(laeufe)
+assert bauen.main() == 0 and len(laeufe) == vorher, "zweiter Lauf baut nichts, solange der Vorrat reicht"
+assert stand["kugeln"]["nummer"] == max(int(x[-4:]) for x in laeufe if x.startswith("kugeln"))
+# ein neues Skript der Agenten (stadt-0002) wird beim nächsten Lauf genommen, ein kaputtes nicht
+os.makedirs(bauen.SKRIPTE, exist_ok=True)
+for name, extra in (("stadt-0002-test", {}), ("stadt-0003-kaputt", {"tags": []})):
+    json.dump({**s, "datei": name, **extra}, open(os.path.join(bauen.SKRIPTE, name + ".json"), "w", encoding="utf-8"))
+bauen.main()
+assert laeufe[vorher:] == ["stadt-0002-test"], laeufe[vorher:]
+# Video liegt schon in der Zentrale (Abbruch nach dem Hochladen): gilt als abgegeben
+rendern("stadt", "--skript", "stadt-0002-test.json")
+assert abgeben.alle(bauen.AUSGABE) == 0
+print("täglicher lauf ok")
+
+# 4. Ohne Zentrale: klare Meldung statt Absturz
+alt, stimme.ZENTRALE = stimme.ZENTRALE, "http://127.0.0.1:9"
+try:
+    bauen.main()
+    raise AssertionError("hätte aufhören müssen")
+except SystemExit as e:
+    assert "nicht erreichbar" in str(e)
+stimme.ZENTRALE = alt
+
+# 5. Auffrischen: nur die Blender-Teile, nichts außerhalb des Ordners, eigene Rechte und Skripte bleiben
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, "w") as z:
+    for fn in ["server.py", "CLAUDE.md", "../../boese.py", "pc/../../boese.py", "audio.py"]:
+        z.writestr("auto-youtube-main/" + fn, "x")
+    for p in glob.glob(ROOT + "/pc/**/*", recursive=True):
+        if os.path.isfile(p) and "__pycache__" not in p:
+            z.write(p, "auto-youtube-main/" + os.path.relpath(p, ROOT))
+ziel = os.path.join(TMP, "Videokanaele")
+os.makedirs(ziel + "/.claude")
+open(ziel + "/.claude/settings.json", "w").write("{}")
+einrichten.auspacken(buf.getvalue(), ziel)
+da = {os.path.relpath(p, ziel).replace(os.sep, "/") for o, _, fs in os.walk(ziel) for p in (os.path.join(o, f) for f in fs)}
+assert {"CLAUDE.md", "start.bat", "audio.py", "pc/bauen.py", ".claude/agents/stadt-autor.md", ".claude/agents/nische-autor.md", ".claude/agents/pruefer.md"} <= da
+assert "server.py" not in da and not any("boese" in x for x in da) and not os.path.exists(os.path.join(TMP, "boese.py"))
+assert open(ziel + "/.claude/settings.json").read() == "{}"
+assert "Videokanäle auf dem PC" in open(ziel + "/CLAUDE.md", encoding="utf-8").read(), "die kurze Anleitung, nicht die vom Repo"
+modell = {n: re.search(r"^model: (\w+)$", open(f"{ziel}/.claude/agents/{n}.md", encoding="utf-8").read(), re.M).group(1) for n in ("stadt-autor", "nische-autor", "pruefer")}
+assert modell == {"stadt-autor": "sonnet", "nische-autor": "sonnet", "pruefer": "opus"}
+bat = open(ROOT + "/pc/start.bat", "rb").read()
+assert b"\r\n" in bat and b"SCHLUESSEL" not in bat and b"dangerously" not in bat
+json.load(open(ROOT + "/pc/agenten/settings.json", encoding="utf-8"))
+print("auffrischen ok")
+
+# 6. Untertitel: Schlüsselwörter erkannt, Sternchen weg, kurze Blöcke, Zeiten lückenlos
+w = untertitel.worte(["In this *town*, the *ducks are* the police.", "Me?"], [(0, 3), (3.2, 3.6)])
+assert [x[0] for x in w if x[3]] == ["town,", "ducks", "are"] and not any("*" in x[0] for x in w), w
+assert abs(w[7][2] - 3) < 1e-6 and w[8][1] == 3.2 and all(a[2] <= b[1] + 1e-6 for a, b in zip(w, w[1:]))
+assert all(len(b) <= 3 and len({x[4] for x in b}) == 1 for b in untertitel.bloecke(w))
+print("pc ok")
