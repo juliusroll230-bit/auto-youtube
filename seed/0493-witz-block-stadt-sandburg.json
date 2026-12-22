@@ -1,0 +1,268 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "witz-block-stadt-sandburg",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wird jede Sandburg echt 🏖️",
+  "description": "In dieser Stadt wird jede Sandburg über Nacht ein echtes Haus. Und was baue ich für Oma auf der Insel? Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #inthistown #geschichte #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "shorts",
+    "strand",
+    "sandburg"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Was würdest du aus Sand bauen, wenn es echt wird?",
+  "thumb_text": [
+    "Sand | wird Haus",
+    "Eine Brücke zu Oma"
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "trend": "In dieser Stadt (Regel-Welt)",
+  "segments": [
+    {
+      "text": "In dieser Stadt wird jede *Sandburg* über Nacht ein echtes Haus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🏰",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Morgens stehen am Strand Türmchen, Balkone und Garagen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Plötzlich wohnt der Bäcker in einer Muschel!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      }
+    },
+    {
+      "text": "Ich? Ich liebe nur eine: meine Oma auf der Insel.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌊"
+      }
+    },
+    {
+      "text": "Zwischen uns liegt nur Wasser.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🏝️",
+        "text": "Oma auf der Insel"
+      }
+    },
+    {
+      "text": "Jeden Abend winke ich rüber, sie winkt zurück.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "👵"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Bis eines Tages die Fähre kaputtgeht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "⛴️"
+      }
+    },
+    {
+      "text": "Ich komme nicht mehr zu Oma.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "💔"
+      }
+    },
+    {
+      "text": "Erster Tag. Zweiter Tag. Dritter Tag.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "📅",
+        "text": "Drei Tage ohne Oma"
+      }
+    },
+    {
+      "text": "Ich baue ihr eine Burg, dann ist sie nicht allein!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Burgen überall, aber keine kommt bis zur *Insel*. Nicht eine!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 3,
+        "gefuehl": "denken",
+        "aktion": "zeigt"
+      }
+    },
+    {
+      "text": "Die Stadt baut zehn Stockwerke hoch, noch höher und dicker.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "rennt"
+      }
+    },
+    {
+      "text": "Aber dann das Meer: Die Flut frisst jede Burg.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "strand",
+        "objekt": "🌊",
+        "text": "Flut kommt"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Ich brauche gar kein Haus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich baue eine *Brücke* aus Sand.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌉"
+      }
+    },
+    {
+      "text": "Bist du verrückt, das hält nie!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Am Morgen steht sie da, fest und lang.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🌉",
+        "text": "Echte Brücke"
+      }
+    },
+    {
+      "text": "Ich renne hinüber, und Oma wartet schon mit Kuchen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍰"
+      }
+    },
+    {
+      "text": "Plötzlich sehe ich: Das Meer bleibt draußen!",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Jetzt baut die ganze Stadt *Brücken* statt Häuser.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "strand",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "In dieser Stadt wird jede Sandburg echt, außer meine Brücke, die",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌉",
+        "kamera": "nah"
+      }
+    }
+  ]
+}

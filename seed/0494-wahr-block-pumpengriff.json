@@ -1,0 +1,141 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "wahr-block-pumpengriff",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum schraubte er den Griff von der Pumpe? 🚰",
+  "description": "Wahre Geschichte in der Blockwelt: London 1854, ein Arzt lässt den Griff einer Wasserpumpe entfernen. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #medizin #wissen #shorts",
+  "tags": [
+    "geschichte",
+    "london",
+    "medizin",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau",
+    "beruf": "arzt",
+    "kopf": "rund"
+  },
+  "stimmung": "neugierig",
+  "frage": "Hättest du dem Arzt geglaubt?",
+  "thumb_text": [
+    "Griff weg | warum",
+    "1854 in London"
+  ],
+  "ende": "punkt",
+  "format": "wahr",
+  "dauer": 30,
+  "figur_text": "Arzt: großer weißer runder Kopf, blaue Jacke, dicke schwarze Kontur",
+  "wahr": {
+    "fakten": [
+      "1854 brach in Soho in London Cholera aus, mehrere hundert Menschen starben.",
+      "John Snow trug die Todesfälle in eine Karte ein und sah eine Häufung um die Pumpe in der Broad Street.",
+      "Der Griff wurde auf sein Drängen entfernt.",
+      "Die Epidemie ging zu dem Zeitpunkt schon zurück."
+    ],
+    "erfunden": [
+      "Figuren und Sätze sind nachgespielt.",
+      "Die Szenen sind vereinfacht."
+    ]
+  },
+  "quellen": [
+    "https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/",
+    "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5334a1.htm"
+  ],
+  "segments": [
+    {
+      "text": "1854 lässt ein Arzt plötzlich den *Griff* einer Wasserpumpe abschrauben.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🚰",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "In London sterben Hunderte an Cholera. Alle glauben fest, schlechte Luft macht sie krank.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "zittert"
+      }
+    },
+    {
+      "text": "Die Luft ist schuld, nicht das Wasser!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "wut",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "wut",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber dann geht John Snow von Haus zu Haus und zeichnet jeden Todesfall auf eine Karte.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🗺️"
+      }
+    },
+    {
+      "text": "Siehst du, die Toten häufen sich alle rund um eine einzige *Pumpe* in der Broad Street.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🚰",
+        "text": "Alle nah dran",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Snow geht zur Behörde und bettelt. Am nächsten Tag ist der Griff einfach weg.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🔧",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Die Seuche ging damals schon zurück. Doch seine *Karte* zeigte allen, woher sie kam.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🗺️",
+        "text": "Karte zeigt die Quelle",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Seitdem fragt man bei Cholera zuerst, wo die Menschen ihr Wasser holen.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "licht": "nacht"
+      }
+    }
+  ]
+}

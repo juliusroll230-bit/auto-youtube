@@ -1,0 +1,251 @@
+{
+  "slug": "en-in-this-town-shadow-pet",
+  "stil": "cartoon",
+  "welt": "block",
+  "format": "stadt",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#8f7cf0"
+  ],
+  "accent": "#ffe14d",
+  "title": "In this town, your shadow becomes a pet at night 🐘",
+  "description": "In this town, your shadow becomes a pet at night. What happens when the power goes out? A made-up story from the block world.\n\n#husshusshuss #inthistown #story #shorts",
+  "tags": [
+    "husshusshuss",
+    "in this town",
+    "story",
+    "shorts",
+    "shadow",
+    "pet"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "ende": "loop",
+  "frage": "Which animal would your shadow become?",
+  "thumb_text": [
+    "My shadow | an elephant",
+    "Power's out"
+  ],
+  "segments": [
+    {
+      "text": "In this town, your shadow becomes a pet at night.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🐕",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "It wags, it barks, it sleeps at your feet.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🐕",
+        "text": "Woof"
+      }
+    },
+    {
+      "text": "Uncle Walter's turns into a *sausage dog*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🌭"
+      }
+    },
+    {
+      "text": "Mine turns into an elephant. Bigger than the house.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🐘"
+      }
+    },
+    {
+      "text": "Me? I call him Toni and feed him bananas every night.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "navy",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "The neighbours keep their distance. Toni sniffs *kindly*.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Until the power fails. The whole town goes dark.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌑",
+        "text": "Blackout"
+      }
+    },
+    {
+      "text": "No light means no shadows. Every pet is gone.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "traurig",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "Where is my sausage dog?",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "figur": {
+          "farbe": "gelb"
+        },
+        "gefuehl": "traurig",
+        "aktion": "haende"
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Toni is gone. Mine too.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "steht",
+        "objekt": "🍌"
+      }
+    },
+    {
+      "text": "One hour in the dark. Two. *Three*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🕓",
+        "text": "3 hours"
+      }
+    },
+    {
+      "text": "That's when I realized: shadows need light. Just a little.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "objekt": "💡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "I grab my torch and call every neighbour.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "We all shine at the wall at once.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 6,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "Toni appears first. Then the sausage dog. Then all of them.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🐘",
+        "text": "Toni!"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Uncle Walter hugs his sausage dog.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Now everyone keeps a torch for blackouts.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🔦"
+      }
+    },
+    {
+      "text": "In this town, we now feed our shadows too.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    }
+  ],
+  "quelle": "witz-block-stadt-schatten",
+  "trend": "In this town (rule world)"
+}

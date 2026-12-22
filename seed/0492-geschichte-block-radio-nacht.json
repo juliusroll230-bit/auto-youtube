@@ -1,0 +1,142 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "geschichte-block-radio-nacht",
+  "niche": "Erzählung",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum lässt Mama nachts das Radio an? 📻",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Jede Nacht spielt leise das Küchenradio, und ich finde heraus, für wen.\n\n#geschichte #erzählung #familie #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "familie",
+    "radio",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "frage": "Für wen würdest du nachts ein Licht oder Radio anlassen?",
+  "thumb_text": [
+    "Radio nachts | für wen",
+    "Leise Musik"
+  ],
+  "ende": "loop",
+  "nachbau": "geschichte-zwei-brote",
+  "segments": [
+    {
+      "text": "Warum läuft bei uns jede Nacht das *Radio*?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "📻",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Mama macht es an, immer derselbe Sender.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "📻",
+        "text": "Immer derselbe Sender"
+      }
+    },
+    {
+      "text": "Wir verschwenden doch Strom, Mama!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Sie dreht es nur ein bisschen lauter und lächelt.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Aber dann höre ich nachts ein Klopfen an der *Wand*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧱",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Dreimal, ganz sanft, von nebenan.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🧱",
+        "text": "Klopf klopf klopf",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Dort wohnt Herr Albers, der allein ist und schlecht *schläft*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🛏️"
+      }
+    },
+    {
+      "text": "Seine Frau liebte genau diesen Sender.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "❤️",
+        "text": "Ihr Lieblingssender"
+      }
+    },
+    {
+      "text": "Jetzt drehe ich abends selbst ganz leise auf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "📻"
+      }
+    },
+    {
+      "text": "Und genau deshalb frage ich mich heute noch:",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌙"
+      }
+    }
+  ]
+}
