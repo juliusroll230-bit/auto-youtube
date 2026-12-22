@@ -152,4 +152,20 @@ assert basis.bildordner(a, TMP, "stadt-0009").endswith("-probe") and os.path.exi
 a.bilder = ""
 open(sk, "w").write('{"neu": 1}')
 assert basis.bildordner(a, TMP, "stadt-0009") == ordner and not os.path.exists(ordner + "/0001.jpg")
+
+# 8. Lautheit: Messung stimmt mit der Norm (Prüfton 997 Hz bei -20 dB = -20 LUFS), leise und knallige Töne landen bei -14 LUFS ohne Übersteuern
+import numpy as np
+import lautheit
+sr = 44100
+t = np.arange(4 * sr) / sr
+ton2 = lambda x: np.stack([x, x], 1)
+assert abs(lautheit.lufs(ton2(0.1 * np.sin(2 * np.pi * 997 * t)), sr) + 20) < 0.05
+schlaege = 0.05 * np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 90 * t) * np.exp(-30 * (t % 0.5))
+for x in (0.01 * np.sin(2 * np.pi * 440 * t), schlaege):
+    y = lautheit.angleichen(ton2(x), sr)
+    assert y.shape == (len(t), 2) and abs(lautheit.lufs(y, sr) + 14) < 0.3 and lautheit.spitze(y).max() <= 10 ** (-2 / 20) + 1e-6, (lautheit.lufs(y, sr), lautheit.spitze(y).max())
+assert np.isfinite(lautheit.angleichen(np.zeros((sr, 2)), sr)).all(), "Stille bleibt Stille"
+import klang
+y = klang.mischen(np.sin(2 * np.pi * 220 * t[:3 * sr]) * 0.3, sr, 4.0, [0, 2.0], 7, "tension", [1.0], 3.0)
+assert abs(lautheit.lufs(y, sr) + 14) < 0.3, lautheit.lufs(y, sr)
 print("pc ok")

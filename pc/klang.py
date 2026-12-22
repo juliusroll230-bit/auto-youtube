@@ -8,6 +8,7 @@ from basis import HIER, SR
 
 sys.path.append(os.path.dirname(HIER))
 import audio  # noqa: E402
+import lautheit  # noqa: E402
 
 
 def _hoch(x, rate):
@@ -56,5 +57,4 @@ def mischen(stimme, rate, dauer, schnitte, seed, musik="light", worte=(), schlag
         dazu(schlag, audio.hit(SR), 0.40)
     x = 0.95 * v + m + g
     x = np.tanh(1.25 * x)
-    x = x / max(1e-6, np.abs(x).max()) * 0.92
-    return np.stack([x, x], 1)
+    return lautheit.angleichen(np.stack([x, x], 1), SR)

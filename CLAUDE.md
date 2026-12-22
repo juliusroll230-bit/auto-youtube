@@ -16,6 +16,7 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   fünf verschiedene am Tag, `simulation.PLAN` = Zahnkranz am Rand, kreuzende Klingen, Duell nebeneinander, zwei Zahnräder, Mahlwerk. Neue Mühle: Art in `simulation.py`, Bau in `rendern.Anlage`, Texte in `texte.SPRUECHE`, dann in `PLAN`.
   Der Kanal ist der alte „How Is It Built?“: Feld `umbau` in `KANAELE`, `durchblick_inbox.umwandeln()` nimmt die Verbindung beim Start einmal mit. Feld `auftritt`: `server.pc_auftritt` setzt Banner, Kanaltext und Wasserzeichen
   aus `assets/pc-kanaele/kugeln/` (Name und Profilbild macht Julius in YouTube Studio). Die Physik lässt sich ohne Blender testen: `tests/kugeln_test.py`.
+- **Lautstärke aller PC-Videos:** `pc/lautheit.py` misst wie YouTube und bringt jeden Ton auf -14 LUFS, Spitzen höchstens -2 dB (nur numpy, auf dem PC gibt es kein ffmpeg). `ton.py` und `klang.py` rufen es am Ende auf.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
   Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.

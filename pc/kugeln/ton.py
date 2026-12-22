@@ -3,8 +3,13 @@
 Melodien: nur alte, gemeinfreie Stücke (Grieg 1875, Beethoven 1810 und 1824, Pierpont 1857), selbst gespielt, keine fremde Aufnahme.
 """
 import math
+import os
+import sys
 
 import numpy as np
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lautheit  # noqa: E402
 
 SR = 44100
 _N = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -115,6 +120,5 @@ def mischen(ereignisse, seed=1, melodie=None):
     spur[-aus:] *= np.linspace(1, 0, aus)
     breit[-aus:] *= np.linspace(1, 0, aus)
     st = np.stack([spur + breit, spur - breit], 1)
-    st = np.tanh(1.35 * st)                       # weich begrenzen, nichts übersteuert
-    return st / max(1e-6, np.abs(st).max()) * 0.80, name   # ergibt ca. -14 LUFS
+    return lautheit.angleichen(np.tanh(1.35 * st), SR), name   # weich begrenzen, dann genau -14 LUFS wie alle Shorts
 
