@@ -98,6 +98,7 @@ function figur(o){
  else{const n=rohr(.0,.055,.13,4,haut);n.rotation.x=1.5;n.position.set(0,.27,.36);kopf.add(n)}
  // Eselsohren: innen rosa, stehen oben am Kopf und wackeln mit ihm
  let ohren=null;if(o.ohren==='esel'){ohren=new THREE.Group();ohren.position.y=.6;const a=mat(plain('#8f8791',.1)),b=mat(plain('#e6a0a0'));for(const s of[-1,1]){const l=new THREE.Group();l.add(rohr(.03,.1,.3,6,a,{unten:1}));const c=rohr(.1,.07,.3,6,a,{unten:1});l.children[0].position.y=.28;l.add(c);const i=kiste(.09,.34,.03,b,{unten:1});i.position.set(0,.08,.085);l.add(i);l.position.set(s*.2,0,0);l.rotation.z=-s*.22;l.scale.set(1.15,1.25,1.15);ohren.add(l)}kopf.add(ohren)}
+ if(o.ohren==='spitz')for(const s of[-1,1]){const q=rohr(0,.15,.32,4,haut);q.position.set(s*.23,.78,-.02);q.rotation.z=-s*.16;kopf.add(q)}
  const haar=o.haar&&mat(plain(o.haar,.14));
  if(o.frisur==='kurz'){if(!o.hut){const q=rohr(.3,.385,.2,8,haar,{dreh:Math.PI/8});q.scale.z=.92;q.position.set(0,.74,-.02);kopf.add(q)}const n=kiste(.6,.34,.16,haar);n.position.set(0,.46,-.27);kopf.add(n)}
  if(o.frisur==='dutt'){const q=rohr(.26,.385,.22,8,haar,{dreh:Math.PI/8});q.scale.z=.95;q.position.set(0,.75,-.03);kopf.add(q);const n=kiste(.62,.4,.16,haar);n.position.set(0,.44,-.27);kopf.add(n);const d=rohr(.1,.15,.2,6,haar);d.position.set(0,.86,-.06);kopf.add(d)}

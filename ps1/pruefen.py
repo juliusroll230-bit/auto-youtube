@@ -154,7 +154,7 @@ def pruefe(d):
     if not 1 <= len(leute) <= (45 if lang else 14 if aus else 7):
         f.append("figuren: 1 bis " + ("45" if lang else "14" if aus else "7"))
     for n, x in leute.items():
-        for feld, ok in (("haare", figur.HAARE), ("hut", (*figur.HUETE, "teig")), ("ohren", ("esel",)), ("groesse", ("kind", "klein", "mittel", "gross"))):
+        for feld, ok in (("haare", figur.HAARE), ("hut", (*figur.HUETE, "teig")), ("ohren", ("esel", "spitz")), ("groesse", ("kind", "klein", "mittel", "gross"))):
             if x.get(feld) is not None and x[feld] not in ok:
                 f.append(f"Figur {n}: {feld} „{x[feld]}“ unbekannt, erlaubt: {', '.join(ok)}")
         for feld in FIGURFELDER:
@@ -204,8 +204,8 @@ def pruefe(d):
         for x in s.get("figuren", []):
             if x.get("wer") not in leute:
                 f.append(f"{o}: Figur „{x.get('wer')}“ fehlt oben unter figuren")
-            if not _nase(x.get("nase", 1)) or x.get("ohren", "esel") != "esel":
-                f.append(f"{o}: nase 0.5 bis 12 oder [von, bis], ohren nur „esel“")
+            if not _nase(x.get("nase", 1)) or x.get("ohren", "esel") not in ("esel", "spitz"):
+                f.append(f"{o}: nase 0.5 bis 12 oder [von, bis], ohren „esel“ oder „spitz“")
             if x.get("als") and x["als"] not in leute:
                 f.append(f"{o}: als „{x['als']}“ fehlt oben unter figuren")
             if x.get("tut", "steht") not in TUT:

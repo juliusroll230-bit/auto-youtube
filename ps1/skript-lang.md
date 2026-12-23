@@ -36,7 +36,7 @@ Datei `ps1/lang/<kanal>-NNNN-kurzer-name.json`. Vorbilder: `reich-0001-adidas-ge
 - `balken`: 2 bis 5 mal {name, wert, text, farbe, ding}, um Größen zu vergleichen. `zahl` (höchstens 12 Zeichen) mit `zahl_text` und `zahl_wo` für ein Jahr oder eine wichtige Zahl.
 - `schild` an Figur oder Ding: Namensschild, beim ersten Auftritt jeder wichtigen Person. `tafel`: Spielstand im Stadion. `pause`: Sekunden Stille danach (0.3 bis 1). `musik` am ersten Bild eines Kapitels: light, warm, tension.
 - Zusätzliche Orte: stadion, laufbahn, fluss, friedhof, bahnhof, werkstatt, fabrik, buero, kabine, zelle, bunker, wohnzimmer, buehne, meer (wer schwimmt: `"hoch": -0.6`, ein Boot steht auf dem Wasser), haibauch (im Bauch eines Riesenfischs). Mindestens 8 verschiedene Orte je Video.
-- Märchenfiguren: `"holz": true` macht eine Holzpuppe (`haut` ist dann die Holzfarbe), `"nase": 1` bis 12 die Länge ihrer Nase, `"hut": "teig"` eine Mütze aus Teig. In einer Szene an der Figur: `"nase": [1, 6]` lässt die Nase wachsen, `"ohren": "esel"` gibt Eselsohren, mit `"waechst": true` wachsen sie.
+- Märchenfiguren: `"holz": true` macht eine Holzpuppe (`haut` ist dann die Holzfarbe), `"nase": 1` bis 12 die Länge ihrer Nase, `"hut": "teig"` eine Mütze aus Teig, `"ohren": "spitz"` Fuchs- oder Katzenohren in der Hautfarbe. In einer Szene an der Figur: `"nase": [1, 6]` lässt die Nase wachsen, `"ohren": "esel"` gibt Eselsohren, mit `"waechst": true` wachsen sie.
 - Dazu diese Dinge: helm, holzscheit, esel, grille, hai (riesig), trommel.
 
 **Bilder:** Jeder Satz bekommt genau sein Bild. Wer „Bäcker“ hört, sieht einen Bäcker. Nie zwei gleiche Bilder hintereinander. Bei zwei Figuren `kamera` „ganz“, sonst sind Köpfe abgeschnitten.
