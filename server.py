@@ -3306,7 +3306,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/whop/logo":
             return self.whop_logo()
         p, data = self.path, self.body()
-        if p in ("/api/durchblick/key", "/api/durchblick/freigeben", "/api/durchblick/ablehnen", "/api/pc/kanal"):
+        if p in ("/api/durchblick/key", "/api/durchblick/freigeben", "/api/durchblick/ablehnen", "/api/pc/kanal", "/api/pc/verlinkt"):
             import durchblick_inbox as di
             if p == "/api/pc/kanal":
                 try:
@@ -3318,7 +3318,7 @@ class Handler(BaseHTTPRequestHandler):
             name = str(data.get("name", ""))
             if not di.valid_name(name):
                 return self.send(400, {"error": "Unbekanntes Video."})
-            res = di.approve(name) if p.endswith("freigeben") else di.reject(name)
+            res = di.verlinkt(name) if p.endswith("verlinkt") else di.approve(name) if p.endswith("freigeben") else di.reject(name)
             return self.send(200 if res.get("ok") else 400, res)
         if p == "/api/community/done":
             import community

@@ -84,7 +84,7 @@ const at=(m,x,y,z,rx=0,ry=0,rz=0)=>{m.position.set(x,y,z);m.rotation.set(rx,ry,r
 const OBJ=[];const obj=(name,g)=>{let n=0;g.traverse(q=>{if(q.isMesh&&!q.userData.eigen)n+=q.geometry.attributes.position.count/3});g.userData.name=name;g.userData.tri=n;OBJ.push([name,n]);return g};
 // ---------- Figur (ca. 1,8 hoch, eigener Bau: grosser kantiger Birnen-Kopf, Faeustlinge)
 function figur(o){
- const haut=mat(plain(o.haut)),jacke=mat(o.muster||T.stoff(o.jacke)),hose=mat(T.stoff(o.hose)),schuh=mat(o.eisen?T.eisen():plain(o.schuh||'#5b3a2e'));
+ const haut=mat(o.holz?T.holz(o.haut):plain(o.haut)),jacke=mat(o.muster||T.stoff(o.jacke)),hose=mat(T.stoff(o.hose)),schuh=mat(o.eisen?T.eisen():plain(o.schuh||'#5b3a2e'));
  const f=new THREE.Group(),h=new THREE.Group();f.add(h);h.position.y=.78;
  const rumpf=new THREE.Group();h.add(rumpf);
  const bauch=rohr(.24*(o.dick||1),.33*(o.dick||1),.62,6,jacke,{unten:1});bauch.scale.z=.78;rumpf.add(bauch);
@@ -94,12 +94,16 @@ function figur(o){
  const kg=new THREE.CylinderGeometry(.36,.25,.62,8,1);kg.rotateY(Math.PI/8);kg.translate(0,.33,0);const km=new THREE.Mesh(flach(kg),haut);km.scale.z=.9;kopf.add(km);
  const gm=mat(gesicht(o,'auf',0));const gg=new THREE.PlaneGeometry(1,1,2,2);{const p=gg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);const r=(.25+(.11)*(y+.5));p.setXYZ(i,x*2*r*.80,.02+(y+.5)*.62,(r*.9)*(Math.abs(x)>.4?.80:.98)+.012)}}
  const gesichtM=new THREE.Mesh(flach(gg),gm);kopf.add(gesichtM);
- const nase=rohr(.0,.055,.13,4,haut);nase.rotation.x=1.5;nase.position.set(0,.27,.36);kopf.add(nase);
+ let nase=null;if(o.holz||o.nase){nase=new THREE.Group();nase.position.set(0,.29,.3);nase.rotation.x=1.45;const n=rohr(.026,.05,1,6,haut,{unten:1});nase.add(n);nase.userData.n=n;kopf.add(nase);naseLang(nase,o.nase||1)}
+ else{const n=rohr(.0,.055,.13,4,haut);n.rotation.x=1.5;n.position.set(0,.27,.36);kopf.add(n)}
+ // Eselsohren: innen rosa, stehen oben am Kopf und wackeln mit ihm
+ let ohren=null;if(o.ohren==='esel'){ohren=new THREE.Group();ohren.position.y=.6;const a=mat(plain('#8f8791',.1)),b=mat(plain('#e6a0a0'));for(const s of[-1,1]){const l=new THREE.Group();l.add(rohr(.03,.1,.3,6,a,{unten:1}));const c=rohr(.1,.07,.3,6,a,{unten:1});l.children[0].position.y=.28;l.add(c);const i=kiste(.09,.34,.03,b,{unten:1});i.position.set(0,.08,.085);l.add(i);l.position.set(s*.2,0,0);l.rotation.z=-s*.22;l.scale.set(1.15,1.25,1.15);ohren.add(l)}kopf.add(ohren)}
  const haar=o.haar&&mat(plain(o.haar,.14));
  if(o.frisur==='kurz'){if(!o.hut){const q=rohr(.3,.385,.2,8,haar,{dreh:Math.PI/8});q.scale.z=.92;q.position.set(0,.74,-.02);kopf.add(q)}const n=kiste(.6,.34,.16,haar);n.position.set(0,.46,-.27);kopf.add(n)}
  if(o.frisur==='dutt'){const q=rohr(.26,.385,.22,8,haar,{dreh:Math.PI/8});q.scale.z=.95;q.position.set(0,.75,-.03);kopf.add(q);const n=kiste(.62,.4,.16,haar);n.position.set(0,.44,-.27);kopf.add(n);const d=rohr(.1,.15,.2,6,haar);d.position.set(0,.86,-.06);kopf.add(d)}
  if(o.frisur==='lang'){const q=rohr(.28,.39,.22,8,haar,{dreh:Math.PI/8});q.scale.z=.95;q.position.set(0,.75,-.02);kopf.add(q);const n=kiste(.74,.8,.2,haar,{oben:.86});n.position.set(0,.26,-.27);kopf.add(n)}
  if(o.hut==='bommel'){const m1=mat(T.streif(o.hutf,'#9fe0c0'));const q=rohr(.2,.4,.34,8,m1,{dreh:Math.PI/8});q.scale.z=.95;q.position.set(0,.81,0);kopf.add(q);const b=kiste(.17,.17,.17,mat(plain('#fff0d0')));b.position.set(0,1.05,0);b.rotation.y=.6;kopf.add(b)}
+ if(o.hut==='teig'){const w=mat(plain('#f0d8a8',.07));const q=rohr(.3,.4,.13,8,w,{dreh:.39});q.position.y=.7;kopf.add(q);const b=rohr(.02,.27,.36,7,w);b.position.set(.07,.92,-.02);b.rotation.z=-.42;kopf.add(b)}
  if(o.hut==='koch'){const w=mat(plain('#fff6ea',.04));const q=rohr(.33,.33,.22,8,w,{dreh:.39});q.position.y=.76;kopf.add(q);const b=rohr(.36,.46,.3,8,w,{dreh:.39});b.position.y=.98;b.rotation.z=.06;kopf.add(b)}
  if(o.hut==='krempe'){const w=mat(plain(o.hutf));const q=rohr(.6,.6,.05,8,w);q.position.y=.63;kopf.add(q);const b=rohr(.26,.34,.3,8,w);b.position.y=.8;kopf.add(b)}
  if(o.frisur==='zopf'){const q=rohr(.28,.39,.22,8,haar,{dreh:Math.PI/8});q.position.set(0,.75,-.02);kopf.add(q);const n=kiste(.62,.36,.16,haar);n.position.set(0,.46,-.27);kopf.add(n);const z=kiste(.16,.62,.16,haar,{haeng:1,oben:.7});z.position.set(0,.62,-.4);z.rotation.x=.35;kopf.add(z)}
@@ -107,11 +111,12 @@ function figur(o){
  if(o.hut==='zylinder'){const w=mat(plain(o.hutf||'#2b2430'));const q=rohr(.52,.52,.05,8,w);q.position.y=.64;kopf.add(q);const b=rohr(.34,.31,.5,8,w);b.position.y=.9;kopf.add(b);const c=rohr(.33,.33,.09,8,mat(plain('#d9483b')));c.position.y=.72;kopf.add(c)}
  if(o.hut==='polizei'){const w=mat(plain(o.hutf||'#33508f'));const q=rohr(.44,.34,.2,8,w,{dreh:.39});q.position.y=.78;kopf.add(q);const s=kiste(.56,.05,.26,mat(plain('#2b2430')));s.position.set(0,.67,.34);s.rotation.x=.15;kopf.add(s);const b=kiste(.14,.12,.04,mat(plain('#ffd34d')));b.position.set(0,.8,.38);kopf.add(b)}
  if(o.hut==='krone'){const w=mat(plain('#ffcf45'));const q=rohr(.36,.33,.16,8,w,{dreh:.39});q.position.y=.74;kopf.add(q);for(let i=0;i<6;i++){const a=i/6*TAU,z=rohr(0,.09,.2,4,w);z.position.set(Math.sin(a)*.3,.9,Math.cos(a)*.28);kopf.add(z)}}
- const arm=s=>{const a=new THREE.Group();a.position.set(s*.27*(o.dick||1),.55,0);rumpf.add(a);a.add(rohr(.1,.085,.32,5,jacke,{haeng:1,offen:1}));const e=new THREE.Group();e.position.y=-.31;a.add(e);e.add(rohr(.095,.1,.28,5,jacke,{haeng:1,offen:1}));const f=kiste(.17,.19,.15,haut,{haeng:1,oben:.8});f.position.y=-.26;e.add(f);return[a,e,f]};
- const bein=s=>{const a=new THREE.Group();a.position.set(s*.15*(o.dick||1),-.08,0);h.add(a);a.add(rohr(.125,.1,.34,5,hose,{haeng:1,offen:1}));const e=new THREE.Group();e.position.y=-.32;a.add(e);e.add(rohr(.105,.1,.32,5,hose,{haeng:1,offen:1}));const f=new THREE.Group();f.position.set(0,-.3,0);const E=o.eisen?1.55:1;const sh=kiste(.2*E,.15*E,.36*E,schuh,{oben:.85});sh.position.set(0,-.005-(E-1)*.05,.07);f.add(sh);if(o.eisen){const socke=kiste(.17,.12,.3,mat(T.streif('#fff0d0','#e2574c')),{oben:.85});socke.position.set(0,0,.06);socke.visible=false;socke.userData.eigen=1;f.add(socke);f.userData={schuh:sh,socke}}e.add(f);return[a,e,f]};
+ const arm=s=>{const a=new THREE.Group();a.position.set(s*.27*(o.dick||1),.55,0);rumpf.add(a);a.add(rohr(.1,.085,.32,5,jacke,{haeng:1,offen:1}));const e=new THREE.Group();e.position.y=-.31;a.add(e);e.add(rohr(.095,.1,.28,5,o.holz?haut:jacke,{haeng:1,offen:1}));if(o.holz)e.add(kugel(.1,6,4,mat(plain('#7a4a2c'))));const f=kiste(.17,.19,.15,haut,{haeng:1,oben:.8});f.position.y=-.26;e.add(f);return[a,e,f]};
+ const bein=s=>{const a=new THREE.Group();a.position.set(s*.15*(o.dick||1),-.08,0);h.add(a);a.add(rohr(.125,.1,.34,5,hose,{haeng:1,offen:1}));const e=new THREE.Group();e.position.y=-.32;a.add(e);e.add(rohr(.105,.1,.32,5,o.holz?haut:hose,{haeng:1,offen:1}));if(o.holz)e.add(kugel(.11,6,4,mat(plain('#7a4a2c'))));const f=new THREE.Group();f.position.set(0,-.3,0);const E=o.eisen?1.55:1;const sh=kiste(.2*E,.15*E,.36*E,schuh,{oben:.85});sh.position.set(0,-.005-(E-1)*.05,.07);f.add(sh);if(o.eisen){const socke=kiste(.17,.12,.3,mat(T.streif('#fff0d0','#e2574c')),{oben:.85});socke.position.set(0,0,.06);socke.visible=false;socke.userData.eigen=1;f.add(socke);f.userData={schuh:sh,socke}}e.add(f);return[a,e,f]};
  const [aL,eL,hL]=arm(-1),[aR,eR,hR]=arm(1),[bL,kL,fL]=bein(-1),[bR,kR,fR]=bein(1);
- Object.assign(f.userData,{j:{h,rumpf,kopf,aL,aR,eL,eR,bL,bR,kL,kR},hL,hR,fL,fR,o,gm});
+ Object.assign(f.userData,{j:{h,rumpf,kopf,aL,aR,eL,eR,bL,bR,kL,kR},hL,hR,fL,fR,o,gm,nase,ohren});
  return obj(o.name,f)}
+const naseLang=(g,k)=>{g.userData.n.scale.set(1+k*.02,.13*k,1+k*.02)};   // 1 = kurze Holznase, 8 = länger als der Arm
 const mimik=(f,au,mu)=>{f.userData.gm.uniforms.map.value=gesicht(f.userData.o,au,mu)};
 // Posen: Winkel [x,z] je Gelenk
 const POSEN={

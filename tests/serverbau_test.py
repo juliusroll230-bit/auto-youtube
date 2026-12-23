@@ -199,7 +199,16 @@ for a in ("reich", "rich", "kindheit"):
     assert c["zu"] == a and stimmen.PC[a + "kurz"] == stimmen.PC[a] and not set(b["tage"]) & set(c["tage"]) and b["slots"] == c["slots"]
 assert not stimmen.plugged({"stimmen_ziele": [], "stimmen_bekannt": ["reich"]}, "reichkurz")
 film.baue = attrappe
+assert [len(di.KANAELE[a]["tage"]) for a in ("reichkurz", "richkurz", "kindheitkurz")] == [6, 3, 3], "sechs Shorts je Geschichte: reich jede Woche, die anderen jede zweite"
 r = sb.baue("reichkurz", k[0], None, {})
 m = di.meta_of("reichkurz-0001-a")
 assert r["ok"] and "Die ganze Geschichte gibt es auf dem Kanal." in m["beschreibung"] and m["kategorie"] == "27", (r, m)
+# „Ähnliches Video“ geht nur von Hand in YouTube Studio: die Zentrale nennt Short und langes Video, bis Julius „Erledigt“ tippt
+with open(os.path.join(di.inbox_dir(), "reich-0001-x.json"), "w", encoding="utf-8") as fh:
+    json.dump({"datei": "reich-0001-x", "titel": "Die lange Geschichte", "kanal": "reich"}, fh)
+assert di.overview()["verlinken"] == [], "der Short ist noch nicht online"
+di.mark("reichkurz-0001-a", "hochgeladen", video_id="abc", kanal="reichkurz", hochgeladen=5)
+v = di.overview()["verlinken"]
+assert [(x["titel"], x["lang"]) for x in v] == [("Kurz A", "Die lange Geschichte")] and v[0]["url"].endswith("/abc/edit"), v
+assert di.verlinkt("reichkurz-0001-a")["ok"] and di.overview()["verlinken"] == [] and not di.verlinkt("gibt-es-nicht")["ok"]
 print("shorts aus langen geschichten ok")

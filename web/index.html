@@ -8026,6 +8026,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         row.appendChild(h("div", null, [ok, no]));
         box.appendChild(row);
       });
+      (D.verlinken || []).forEach(function (v) {
+        var row = h("div", { cls: "row" });
+        row.appendChild(h("div", null, [h("b", { text: "Short verbinden: " + v.titel }), h("small", { cls: "muted", style: "display:block", text: "In YouTube Studio bei „Ähnliches Video“ auswählen: " + v.lang })]));
+        var ok = h("button", { type: "button", cls: "btn ghost", text: "Erledigt" });
+        ok.addEventListener("click", function () { api("api/pc/verlinkt", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
+        row.appendChild(h("div", null, [h("a", { cls: "btn", href: v.url, target: "_blank", rel: "noopener", text: "Studio öffnen" }), ok]));
+        box.appendChild(row);
+      });
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";

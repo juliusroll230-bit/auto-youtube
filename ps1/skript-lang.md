@@ -35,13 +35,15 @@ Datei `ps1/lang/<kanal>-NNNN-kurzer-name.json`. Vorbilder: `reich-0001-adidas-ge
   Mindestens 3 Karten je Video, immer wenn die Geschichte den Ort wechselt. Vorsicht: Die Karte zeigt heutige Grenzen.
 - `balken`: 2 bis 5 mal {name, wert, text, farbe, ding}, um Größen zu vergleichen. `zahl` (höchstens 12 Zeichen) mit `zahl_text` und `zahl_wo` für ein Jahr oder eine wichtige Zahl.
 - `schild` an Figur oder Ding: Namensschild, beim ersten Auftritt jeder wichtigen Person. `tafel`: Spielstand im Stadion. `pause`: Sekunden Stille danach (0.3 bis 1). `musik` am ersten Bild eines Kapitels: light, warm, tension.
-- Zusätzliche Orte: stadion, laufbahn, fluss, friedhof, bahnhof, werkstatt, fabrik, buero, kabine, zelle, bunker, wohnzimmer, buehne. Mindestens 8 verschiedene Orte je Video.
+- Zusätzliche Orte: stadion, laufbahn, fluss, friedhof, bahnhof, werkstatt, fabrik, buero, kabine, zelle, bunker, wohnzimmer, buehne, meer (wer schwimmt: `"hoch": -0.6`, ein Boot steht auf dem Wasser), haibauch (im Bauch eines Riesenfischs). Mindestens 8 verschiedene Orte je Video.
+- Märchenfiguren: `"holz": true` macht eine Holzpuppe (`haut` ist dann die Holzfarbe), `"nase": 1` bis 12 die Länge ihrer Nase, `"hut": "teig"` eine Mütze aus Teig. In einer Szene an der Figur: `"nase": [1, 6]` lässt die Nase wachsen, `"ohren": "esel"` gibt Eselsohren, mit `"waechst": true` wachsen sie.
+- Dazu diese Dinge: helm, holzscheit, esel, grille, hai (riesig), trommel.
 
 **Bilder:** Jeder Satz bekommt genau sein Bild. Wer „Bäcker“ hört, sieht einen Bäcker. Nie zwei gleiche Bilder hintereinander. Bei zwei Figuren `kamera` „ganz“, sonst sind Köpfe abgeschnitten.
 
 **Katze mit blauem Eimer** (unser Markenzeichen): versteckt die App selbst, etwa alle 25 Szenen einmal, nie in ernsten Szenen. Passt sie gar nicht: `"katze": false`.
 
-**Shorts aus der Geschichte (Pflicht, genau 4 je langes Video):** Feld `shorts`, eine Liste. Der Server baut sie selbst im Hochformat und postet sie auf demselben Kanal, sobald das lange Video online ist.
+**Shorts aus der Geschichte (Pflicht, genau 6 je langes Video, jeder aus einem anderen Teil der Geschichte):** Feld `shorts`, eine Liste. Der Server baut sie selbst im Hochformat und postet sie auf demselben Kanal, sobald das lange Video online ist.
 Je Short: `datei` („reichkurz-0005-kurzer-name“, bei `rich` „richkurz-…“, bei `kindheit` „kindheitkurz-…“, Nummern laufen über alle Geschichten weiter), `titel`, `beschreibung`, `tags`, `frage`, `musik` und `szenen` (12 bis 17, 40 bis 58 Sekunden).
 `szenen` mischt Nummern aus der Geschichte (die erste Szene ist 0), `{"szene": 116, "text": "…"}` (dasselbe Bild, anderer Satz) und ganz eigene Szenen. Nimm möglichst viele Sätze unverändert: Die sind schon gesprochen und kosten nichts mehr.
 Jeder Short ist eine eigene kleine Geschichte, die man ohne das lange Video versteht: erster Satz = das seltsamste Bild (höchstens 14 Wörter), dann wer und wo, dann das Problem, die Auflösung kurz vor Schluss. Der letzte Satz endet mit Doppelpunkt und läuft in den ersten zurück.
