@@ -79,9 +79,16 @@ work_lock = threading.Lock()   # es läuft immer nur ein Upload gleichzeitig
 thumb_lock = threading.Lock()  # Thumbnails nacheinander bauen (Chromium)
 
 
+def _pixel_token(cfg):
+    """Zugang für die Pixel-Videos: Pixelkörper, oder seit dem Umbau (23.12.2026) nur noch Pixel Body."""
+    return cfg.get("relax_token") or (cfg.get("pxen_token") if cfg.get("pxen_on", True) and (cfg.get("relax_mode") or "pixel") == "pixel" else "") or ""
+
+
 def _qn(cfg):
     """Name des dritten Kanals für Meldungen (seit 14.12.2026 Pixelkörper, vorher Wissen-Kanal „Bohne erklärt“)."""
     if (cfg.get("relax_mode") or "pixel") == "pixel":
+        if not cfg.get("relax_token") and _pixel_token(cfg):
+            return "Pixel Body"
         return cfg.get("relax_name") or "Pixelkörper"
     if cfg.get("relax_mode") != "wissen":
         return "Quiet Corner"
@@ -794,11 +801,11 @@ def skript_stand():
     """Je Kanal mit eigenen Skripten: {name: (sendet gerade, Anzahl ungesendeter Skripte, Videos am Tag)}."""
     import pixelkoerper
     cfg = store.config()
-    pixel = bool(cfg["relax_token"]) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
+    pixel = bool(_pixel_token(cfg)) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
     return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or []), store.shorts_cap(cfg) or 5),
             cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or []), len(en.hours(cfg))),
             **store._safe(_server_skripte, {}),
-            cfg.get("relax_name") or "Pixelkörper": (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
+            _qn({**cfg, "relax_mode": "pixel"}): (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
                                                      len(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS))}
 
 
@@ -820,7 +827,7 @@ def relax_faellig(cfg, st):
     import pixelkoerper
 
     def offen(c):
-        return entspannung.is_due(c, st.get("relax_last"), store.now(), st.get("relax_tried"), st.get("relax_today_n"))
+        return entspannung.is_due({**c, "relax_token": _pixel_token(c)}, st.get("relax_last"), store.now(), st.get("relax_tried"), st.get("relax_today_n"))
     if not offen(cfg) or cfg.get("relax_mode", "pixel") != "pixel":
         return offen(cfg)
     stunden = nachschub.strecken(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS, pixel_vorrat())
@@ -1180,6 +1187,8 @@ def refresh_stats():
         if cfg.get("pxen_token"):   # Pixel Body: Abos und Aufrufe für die Startseite (17.12.2026)
             try:
                 store.write("pxenchannel.json", yt.channel({**cfg, "refresh_token": cfg["pxen_token"]}))
+                if not cfg["relax_token"] and _pixel_token(cfg):
+                    relax_refresh_stats(cfg)
             except Exception:  # noqa: BLE001
                 pass
         others = {k: store.read(f, None) for k, f, tok in (("wissen", "relaxchannel.json", "relax_token"), ("pxen", "pxenchannel.json", "pxen_token"),
@@ -1476,6 +1485,10 @@ def en_step():
         return
     d = en.load()
     slot = en.due_slot(cfg, d=d)
+    import durchblick_inbox as di
+    if slot and di.ersatz_heute("stadt"):      # heute kommt dort schon ein Video vom PC, 1 am Tag reicht
+        en.mark_done(slot)
+        slot = None
     if d.get("ready") and slot:
         try:
             upload_en(slot)
@@ -1592,6 +1605,30 @@ def pc_auftritt():
             store.log("warn", f"{k['name']}: Auftritt nicht ganz gesetzt: {e}")
 
 
+def alte_videos_privat():
+    """Umgebauter Kanal mit „alt_privat“ (Julius 23.12.2026: alte Pixelkörper-Videos auf privat, nichts löschen): stellt alles, was vor dem Umbau
+    hochgeladen wurde, einmal auf privat, höchstens 30 am Tag (YouTube-Tageslimit). Nur auf genau dem Kanal, dessen ID in KANAELE steht."""
+    import durchblick_inbox as di
+    for kanal, k in di.KANAELE.items():
+        x = (store.config().get("xk") or {}).get(kanal) or {}
+        if not k.get("alt_privat") or not x.get("token") or x.get("expired") or x.get("privat_fertig") or time.time() - (x.get("privat_versuch") or 0) < 86400:
+            continue
+        bis = x.get("privat_bis") or time.time()
+        store.xk_set(kanal, privat_versuch=time.time(), privat_bis=bis)
+        try:
+            cfg = di.zugang(kanal)
+            if yt.channel(cfg)["id"] != k["alt_privat"]:
+                store.xk_set(kanal, privat_fertig=True)          # ein anderer, neuer Kanal: dort bleibt alles, wie es ist
+                continue
+            n, offen = yt.auf_privat(cfg, yt.uploads_vor(cfg, bis))
+            if n:
+                store.log("ok", f"{k['name']}: {n} alte Videos auf privat gestellt" + (f", {offen} folgen in den nächsten Tagen." if offen else ". Das waren alle, gelöscht wurde nichts."))
+            if not offen:
+                store.xk_set(kanal, privat_fertig=True)
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"{k['name']}: alte Videos noch nicht auf privat gestellt, morgen geht es weiter: {str(e)[:160]}")
+
+
 def _pc_kanaele():
     import durchblick_inbox as di
     try:
@@ -1646,12 +1683,13 @@ def durchblick_worker():
     last_clean = last_stats = 0.0
     try:
         for neu, alt in di.umwandeln():
-            store.log("ok", f"Der Kanal „{alt}“ ist jetzt der Kanal für {neu}. Die Videos vom PC laufen ab sofort dort.")
+            store.log("ok", f"Der Kanal „{alt}“ ist jetzt der Kanal für {neu}. Neue Videos laufen ab sofort dort.")
     except Exception as e:  # noqa: BLE001
         print("PC-Kanal umwandeln:", repr(e), flush=True)
     while True:
         try:
             pc_auftritt()
+            alte_videos_privat()
             for name in di.upload_due(pc_upload):
                 meta = di.meta_of(name)
                 store.log("ok", f"Gepostet ({di.KANAELE[di.kanal_von(meta)]['name']}): {meta.get('titel', name)}", agent="publisher", kind="posted", source="youtube")
@@ -1930,7 +1968,8 @@ def post_relax_pixel(manual=False):
     folder = store.path("relax")
     try:
         cfg = store.config()
-        if not cfg["relax_token"]:
+        nur_en = not cfg["relax_token"]          # Pixelkörper ist umgebaut, nur Pixel Body läuft weiter (Test bis 30.12.2026)
+        if not _pixel_token(cfg):
             return False
         ups = (store.read("relax.json", {}) or {}).get("uploads") or []
         sk = pixelkoerper.pick(ups)
@@ -1956,13 +1995,13 @@ def post_relax_pixel(manual=False):
         finally:
             status["busy"] = ""
             work_lock.release()
-        rcfg = {**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}
         relax_phase("Lädt das Pixel-Video hoch")
+        rcfg, lang = (pxen_cfg(), "en") if nur_en else ({**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}, "de")
         with working("publisher", task=f"Lädt ein Pixel-Video auf {_qn(cfg)} hoch"):
-            video_id = yt.upload(rcfg, files["de"], pixelkoerper.meta(sk, "de"))
-        _pixel_comment(rcfg, video_id, pixelkoerper.frage(sk, "de"))
-        en_id, en_err = None, None
-        if cfg.get("pxen_token") and cfg.get("pxen_on", True):
+            video_id = yt.upload(rcfg, files[lang], pixelkoerper.meta(sk, lang))
+        _pixel_comment(rcfg, video_id, pixelkoerper.frage(sk, lang))
+        en_id, en_err = (video_id if nur_en else None), None
+        if not nur_en and cfg.get("pxen_token") and cfg.get("pxen_on", True):
             try:
                 ecfg = pxen_cfg()
                 en_id = yt.upload(ecfg, files["en"], pixelkoerper.meta(sk, "en"))
@@ -1981,14 +2020,14 @@ def post_relax_pixel(manual=False):
         info = store.read("relax.json", {}) or {}
         info["error"], info["notice"] = None, ""
         info["uploads"] = (info.get("uploads") or [])[-200:] + [{
-            "video_id": video_id, "title": sk["titel"]["de"], "idea": None, "scene": "pixel", "minutes": 0.3,
+            "video_id": video_id, "title": sk["titel"][lang], "idea": None, "scene": "pixel", "minutes": 0.3,
             "at": day, "hour": store.now().hour, "thumb": False, "teaser_id": None, "views": 0, "pixel": sk["id"],
-            "intro": sk["intro"], "stil": sk["stil"], "short": True, "lang": "de", "en_video_id": en_id, "en_error": en_err}]
+            "intro": sk["intro"], "stil": sk["stil"], "short": True, "lang": lang, "en_video_id": en_id, "en_error": en_err}]
         store.write("relax.json", info)
         relax_phase("")
-        store.log("ok", f"{_qn(cfg)}: Pixel-Video hochgeladen: {sk['titel']['de']}" + (" (auch auf Pixel Body)" if en_id else ""))
+        store.log("ok", f"{_qn(cfg)}: Pixel-Video hochgeladen: {sk['titel'][lang]}" + (" (auch auf Pixel Body)" if en_id and not nur_en else ""))
         br = info.get("branded") or {}
-        if br.get("mode") != "pixel" or br.get("name") != cfg.get("relax_name"):
+        if not nur_en and (br.get("mode") != "pixel" or br.get("name") != cfg.get("relax_name")):
             relax_apply_branding()   # Beschreibung, Banner und Wasserzeichen auf Pixelkörper umstellen
         if cfg.get("pxen_token") and not info.get("pxen_branded"):
             pxen_apply_branding()
@@ -2001,7 +2040,7 @@ def post_relax_pixel(manual=False):
         store.write("relax.json", info)
         _relax_tried()
         if yt.is_expired(e):
-            relax_connection_expired()
+            (relax_connection_expired if store.config()["relax_token"] else pxen_connection_expired)()
         store.log("error", f"Pixel-Video für {_qn(cfg)} fehlgeschlagen: {e}", kind="error")
         return False
     finally:
@@ -2503,11 +2542,12 @@ def relax_refresh_stats(cfg):
     ids = [u["video_id"] for u in ups] + [u["teaser_id"] for u in ups if u.get("teaser_id")]
     if not ids:
         return
-    try:
-        relax_check_uploads(cfg)
-    except Exception:
-        traceback.print_exc()
-    stats = yt.video_stats({**cfg, "refresh_token": cfg["relax_token"]}, ids)
+    if cfg["relax_token"]:
+        try:
+            relax_check_uploads(cfg)
+        except Exception:
+            traceback.print_exc()
+    stats = yt.video_stats({**cfg, "refresh_token": _pixel_token(cfg)}, ids)
     info = store.read("relax.json", {}) or {}
     for u in info.get("uploads") or []:
         if u["video_id"] in stats:
@@ -3371,6 +3411,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True})
         if p == "/api/relax/connect":
             cfg = store.config()
+            if cfg.get("relax_umgebaut"):
+                return self.send(400, {"error": f"Pixelkörper heißt jetzt „{cfg['relax_umgebaut']}“. Verbinde ihn im Baukasten unter Kanal hinzufügen."})
             if not (cfg["client_id"] and cfg["client_secret"] and cfg["refresh_token"]):
                 return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
             status["connect_relax"] = {"status": "start"}

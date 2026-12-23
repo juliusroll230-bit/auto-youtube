@@ -127,15 +127,15 @@ assert len(store.state()["uploads"]) == main_before, "EN-Uploads zählen nicht z
 
 server.en_step()   # gleicher Abend: nächstes Skript vorrendern, nicht nochmal hochladen
 assert len(renders) == 2 and len(ups) == 1
-clock[0] = (day + dt.timedelta(days=1)).replace(hour=1, minute=10)
-server.en_step()
-assert len(ups) == 2 and "2026-11-28-01" in en.load()["done"]
+clock[0] = (day + dt.timedelta(days=1)).replace(hour=21, minute=10)
+server.en_step()   # seit 24.12.2026 nur ein Platz am Tag: das nächste kommt erst am Abend danach
+assert len(ups) == 2 and "2026-11-28-21" in en.load()["done"]
 
 # Keine Skripte mehr: Platz wird ausgelassen (Hinweis), nichts kaputt
 if len(items) == 2:
-    clock[0] = (day + dt.timedelta(days=1)).replace(hour=21, minute=1)
+    clock[0] = (day + dt.timedelta(days=2)).replace(hour=21, minute=1)
     server.en_step()
-    assert "2026-11-28-21" in en.load()["done"] and len(ups) == 2
+    assert "2026-11-29-21" in en.load()["done"] and len(ups) == 2
 
 # 7. Eigener Lernmodus: nur EN-Uploads, Aufrufe vom EN-Kanal
 en.set_stats({"en1": {"views": 4000}, "en2": {"views": 300}})
@@ -154,7 +154,7 @@ store.save_config(en_on=True)
 
 # 9. Karte im Dashboard
 ov = en.overview(store.config(), [])
-assert ov["connected"] and ov["total"] == 2 and ov["hours"] == [21, 1] and ov["views"] == 4300, ov
+assert ov["connected"] and ov["total"] == 2 and ov["hours"] == [21] and ov["views"] == 4300, ov
 assert "en" in store.dashboard()
 
 # 10. hookcheck bleibt deutsch: EN-Skripte gehen nicht durch die deutsche Warteschlange

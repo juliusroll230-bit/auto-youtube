@@ -69,7 +69,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # zweiter YouTube-Kanal nur für Clips (leer = Clips laufen auf dem Hauptkanal mit)
                   "clip_token": "", "clip_expired": False,
                   # dritter YouTube-Kanal nur für lange Entspannungsvideos (entspannung.py): Länge in Minuten, ab dieser Uhrzeit täglich 1
-                  "relax_token": "", "relax_expired": False, "relax_on": True, "relax_minutes": 120, "relax_hour": 17,
+                  "relax_token": "", "relax_expired": False, "relax_umgebaut": "", "relax_on": True, "relax_minutes": 120, "relax_hour": 17,
                   # Quiet Corner (21.11.): Länge "auto" (Lernmodus, 1 bis 3 Std.) oder Minuten, Teaser-Short an/aus, Banner-Variante A/B/C
                   "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_name": "Pixelkörper", "relax_per_day": 2,
                   "relax_mode": "pixel", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
@@ -96,7 +96,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
-                  "en_token": "", "en_expired": False, "en_name": "Tiny Town Tales", "en_on": True, "en_hours": [21, 1],
+                  "en_token": "", "en_expired": False, "en_name": "Tiny Town Tales", "en_on": True, "en_hours": [21],
                   # Adresse der Zentrale für Links in Nachrichten (merkt sich der Server beim Öffnen der Website)
                   "base_url": ""}
 FILE_RE = re.compile(r"\d{4}-[a-z0-9-]+\.json")
@@ -200,6 +200,11 @@ def init():
         # 14.12.: „Bohne erklärt“ wird „Pixelkörper“ (Julius: nur Körper, Pixel-Look, 3 am Tag), einmalig umstellen.
         if not cfg.get("pixel_v1"):
             cfg["relax_mode"], cfg["relax_name"], cfg["pixel_v1"] = "pixel", "Pixelkörper", True
+        # 24.12.: Tiny Town Tales nur noch 1 am Tag (Kanal-Plan vom 23.12.), einmalig umstellen; eigene Zeiten bleiben.
+        if not cfg.get("en_v2"):
+            if [int(h) for h in cfg.get("en_hours") or []] == [21, 1]:
+                cfg["en_hours"] = list(DEFAULT_CONFIG["en_hours"])
+            cfg["en_v2"] = True
         if not cfg.get("webhook_token"):
             import secrets
             cfg["webhook_token"] = secrets.token_urlsafe(18)
@@ -1131,17 +1136,20 @@ def relax_overview(cfg, st):
         extra = {"gewinner": wissen.gewinner(ups, today), "name": cfg.get("relax_name") or wissen.NAME, "names": wissen.NAMES,
                  "arten": wissen.ARTEN, "open_by_art": {a: sum(1 for x in wissen.pending(sent) if wissen.art(x) == a and x.get("laenge") != "lang")
                                                        for a in wissen.ARTEN}}
+    umgebaut = cfg.get("relax_umgebaut") or ""      # neuer Name des alten Pixelkörper-Kanals (durchblick_inbox.umwandeln)
     if mode == "pixel":
         import pixelkoerper
         learnt = {**learnt, **pixelkoerper.learn_rows(ups, today)}
         variants, prefix = {"A": "Pixel-Look"}, "pixel-de"
-        extra = {"name": cfg.get("relax_name") or "Pixelkörper", "names": ["Pixelkörper"],
+        # Pixelkörper ist jetzt Kindheit ungekürzt: hier bleibt nur Pixel Body übrig
+        extra = {"name": (cfg.get("pxen_name") or "Pixel Body") if umgebaut else cfg.get("relax_name") or "Pixelkörper", "names": ["Pixelkörper"],
                  "pxen": {"connected": bool(cfg.get("pxen_token")), "expired": bool(cfg.get("pxen_expired")) and not cfg.get("pxen_token"),
                           "name": cfg.get("pxen_name") or "Pixel Body", "channel": read("pxenchannel.json", None) if cfg.get("pxen_token") else None,
                           "uploads": sum(1 for u in ups if u.get("en_video_id"))}}
     return {**extra, "mode": mode, "mode_name": entspannung.MODES.get(mode, mode), "brand_prefix": prefix,
-            "doku_open": len(offen) if mode == "pixel" else len(plan) if mode in ("doku", "wissen") else None, "connected": bool(cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"],
-            "channel": read("relaxchannel.json", None) if cfg["relax_token"] else None,
+            "doku_open": len(offen) if mode == "pixel" else len(plan) if mode in ("doku", "wissen") else None, "umgebaut": umgebaut,
+            "connected": bool(cfg.get("pxen_token") if umgebaut else cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"] and not umgebaut,
+            "channel": read("pxenchannel.json", None) if umgebaut and cfg.get("pxen_token") else read("relaxchannel.json", None) if cfg["relax_token"] else None,
             "on": bool(cfg["relax_on"]), "minutes": cfg["relax_minutes"], "hour": entspannung.slots(cfg)[-1] if mode in ("doku", "wissen", "pixel") else cfg["relax_hour"],
             "length": length, "shorts": bool(cfg.get("relax_shorts", True)), "banner": cfg.get("relax_banner", "A"),
             "branded": info.get("branded"), "last": st.get("relax_last"), "error": info.get("error"),

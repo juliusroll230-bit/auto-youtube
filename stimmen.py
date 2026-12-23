@@ -27,7 +27,7 @@ TEST = {
     ("en", "geschichten"): ["george", "alan", "liam"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "george", "nische": "alan", "schief": "leo", "reich": "marius", "rich": "george"}
+PC = {"stadt": "george", "nische": "alan", "schief": "leo", "reich": "marius", "rich": "george", "kindheit": "alma"}
 LANG = {"haupt": "de", "en": "en"}
 
 
