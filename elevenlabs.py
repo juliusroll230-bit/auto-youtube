@@ -123,6 +123,16 @@ class Voice(fishtts.Voice):
 
     name = "ElevenLabs"
     language = "de"   # Englischer Kanal: nach dem Anlegen auf "en" setzen
+    figuren = {}      # {"held": Stimmen-ID, "zweite": …} für Sätze, die eine Figur selbst sagt (stimmen.figuren)
+
+    def als(self, wer):
+        """Dieselbe Verbindung mit der Stimme einer Figur. Erzähler: unverändert."""
+        if wer not in self.figuren:
+            return self
+        v = object.__new__(type(self))
+        v.__dict__.update(self.__dict__)
+        v.voice = v.dark_voice = v.warm_voice = self.figuren[wer]
+        return v
 
     def say(self, text, mood, voice, rate, speed=1.0):
         return speak(text, self.key, self.pick(mood, voice), rate, speed=speed, language=self.language)

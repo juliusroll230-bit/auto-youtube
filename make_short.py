@@ -280,8 +280,9 @@ def synthesize(tts, segments, wav_path, seed=0, speed=SPEED, voice=None, mood=No
     if isinstance(tts, fishtts.Voice):  # Fish Audio oder ElevenLabs ist eingerichtet
         try:
             # Fremd-Stimmen nicht verstellen, nur Tempo und Hall übernehmen
-            spoken = [tts.say(seg["text"].replace("*", ""), mood, voice, rate,
-                              speed=SPEED / (speed * slower)) for seg in segments]
+            wer = getattr(tts, "als", lambda _: tts)      # eine Figur spricht mit eigener Stimme
+            spoken = [wer(seg.get("sagt")).say(seg["text"].replace("*", ""), mood, voice, rate,
+                                               speed=SPEED / (speed * slower)) for seg in segments]
             if echo:
                 spoken = [voice_color(x, rate, voice, pitch=1.0) for x in spoken]
             tts.error = None

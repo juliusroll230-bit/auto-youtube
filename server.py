@@ -189,7 +189,7 @@ def video_voice(vid="", lang="de"):
     cfg = store.config()
     if cfg.get("eleven_key") and (vid or cfg.get("eleven_voice")):
         v = elevenlabs.Voice(tts(), cfg["eleven_key"], vid or cfg["eleven_voice"], "", vid or cfg.get("eleven_voice_warm", ""))
-        v.language = lang
+        v.language, v.figuren = lang, stimmen.figuren(vid or cfg["eleven_voice"], lang)
         return v
     if cfg.get("fish_key") and cfg.get("fish_voice"):
         import fishtts

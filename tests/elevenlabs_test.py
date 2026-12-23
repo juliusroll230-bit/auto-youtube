@@ -115,5 +115,14 @@ with tempfile.TemporaryDirectory() as ordner:
 
 # make_short nimmt bei Fehler wieder Piper (gleicher Weg wie Fish Audio)
 src = open(os.path.join(os.path.dirname(__file__), "..", "make_short.py"), encoding="utf-8").read()
-assert "tts.say(" in src and "tts.name" in src
+assert ".say(" in src and "tts.name" in src
+# Sätze, die eine Figur selbst sagt, spricht nie der Erzähler
+import stimmen
+for lang, vid in (("de", "marius"), ("de", "julian"), ("de", "leo"), ("de", "alma"), ("en", "liam"), ("en", "george")):
+    f = stimmen.figuren(stimmen.by_id(vid)["voice_id"], lang)
+    assert len({f["held"], f["zweite"], stimmen.by_id(vid)["voice_id"]}) == 3, (vid, f)
+v = object.__new__(elevenlabs.Voice)
+v.voice = v.dark_voice = v.warm_voice = "erz"
+v.figuren = {"held": "h", "zweite": "z"}
+assert v.als(None) is v and v.als("zweite").pick("warm") == "z" and v.pick("warm") == "erz"
 print("elevenlabs ok")

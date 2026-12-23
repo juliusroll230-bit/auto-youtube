@@ -39,6 +39,13 @@ def by_id(i):
     return next((v for v in register() if v["id"] == i), None)
 
 
+def figuren(vid, lang="de"):
+    """Wer spricht, wenn eine Figur den Satz selbst sagt („sagt“ im Skript): nie dieselbe Stimme wie der Erzähler."""
+    rest = [by_id(i)["voice_id"] for i in (("julian", "leo", "marius") if lang == "de" else ("liam", "alan", "george"))]
+    rest = [v for v in rest if v != vid]
+    return {"held": rest[0], "zweite": rest[1]}
+
+
 def by_name(name):
     return next((v for v in register() if v["name"] == name), None)
 
