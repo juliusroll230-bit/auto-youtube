@@ -23,6 +23,9 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
   Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.
+- **Alte Kanäle bleiben sichtbar (23.12.2026, Julius: „die alten einfach drin lassen, da wird nichts gepostet, das sollte nur dran stehen“):** `ablauf.ALTE_KANAELE` nennt beendete Kanäle mit Grund und dem, was geblieben ist.
+  Karte „Alte Kanäle“ (`#altCard`, Zentrale > Heute), Link in der Seitenleiste, graue Bahn im Ablauf. Nur Anzeige: nicht in `CHANNELS`/`PLAN_CHANNELS`/`KANAELE`, also kein Verbinden, kein Upload, keine Fehler, zählt nicht mit.
+  Wird ein Kanal beendet: aus den aktiven Listen nehmen und dort mit ehrlichem Grund eintragen, nie einfach löschen.
 - Tests: `tests/pc_test.py`, `tests/kugeln_test.py`, `tests/durchblick_inbox_test.py`, `tests/nachschub_test.py`, `tests/tiktok_konten_test.py`.
 
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
