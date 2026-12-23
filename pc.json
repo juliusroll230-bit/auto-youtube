@@ -39,6 +39,32 @@
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {}
+  },
+  "reich": {
+   "name": "Klotz und Kohle",
+   "channel_id": null,
+   "gesucht": 1798043993.993964,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 8,
+    "text": "0 von 8 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  },
+  "rich": {
+   "name": "Blocky Billions",
+   "channel_id": null,
+   "gesucht": 1798043993.993964,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 8,
+    "text": "0 von 8 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
   }
  }
 }
