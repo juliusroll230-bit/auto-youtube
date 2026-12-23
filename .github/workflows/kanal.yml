@@ -18,6 +18,8 @@ on:
       - "nische.py"
       - "tools/nische_feed.py"
       - "tools/wissen_feed.py"
+      - "tools/pc_feed.py"
+      - "gewinner.py"
       - ".github/workflows/kanal.yml"
 
 permissions:
@@ -47,11 +49,18 @@ jobs:
         run: python tools/nische_feed.py || echo "Nischen-Kompass diesmal nicht berechnet"
       - name: Wissen-Kanal (Gewinner für den Nachbau, docs/wissen.json)
         run: python tools/wissen_feed.py || echo "Wissen-Kanal diesmal nicht gelesen"
+      - name: Neue Kanäle (Gewinner und Urteil für die Skript-Aufgabe, docs/pc.json)
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          SKRIPTE_EXTRA: /tmp/skripte
+        run: |
+          git fetch -q origin claude/skripte && git worktree add -f /tmp/skripte FETCH_HEAD || echo "Zweig claude/skripte gibt es noch nicht"
+          python tools/pc_feed.py || echo "Neue Kanäle diesmal nicht gelesen"
       - name: Vorbilder lesen (Muster und Trends, höchstens alle 12 Stunden)
         run: python tools/vorbilder_feed.py || echo "Vorbilder diesmal nicht erreichbar"
       - name: Liste auf main speichern
         run: |
-          git add docs/videos.json docs/thumbs docs/vorbilder.json docs/statistik.json docs/nische.json docs/wissen.json 2>/dev/null || git add docs/videos.json docs/thumbs
+          git add docs/videos.json docs/thumbs docs/vorbilder.json docs/statistik.json docs/nische.json docs/wissen.json docs/pc.json 2>/dev/null || git add docs/videos.json docs/thumbs
           if git diff --cached --quiet; then echo "Nichts Neues"; exit 0; fi
           git commit -m "Homepage: neueste Shorts"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

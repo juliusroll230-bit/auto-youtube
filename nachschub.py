@@ -13,7 +13,8 @@ import re
 
 import store
 
-ORDNER = ("seed-en", "pixelkoerper")
+ORDNER = ("seed-en", "pixelkoerper", "ps1/skripte")
+ZWEIG = "claude/skripte"  # hier legt die tägliche Aufgabe neue Skripte ab (23.12.2026), die App nimmt sie ohne Merge. main gewinnt.
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,90}\.json$")   # nur einfache Dateinamen, nie ein Pfad
 MAX_JE_LAUF = 25          # GitHub erlaubt ohne Schlüssel nur 60 Abfragen pro Stunde, der Rest kommt beim nächsten Lauf
 MAX_BYTES = 200_000
@@ -34,13 +35,25 @@ def dateien(ordner, image_dir):
     return [out[n] for n in sorted(out)]
 
 
+def listen(get, repo, ordner):
+    """Dateiliste eines Ordners von main, dazu alles Neue vom Skript-Zweig. Fehlt der Zweig oder der Ordner dort, zählt nur main."""
+    url = f"https://api.github.com/repos/{repo}/contents/{ordner}"
+    liste = list(get(url))
+    da = {i.get("name") for i in liste}
+    try:
+        liste += [i for i in get(f"{url}?ref={ZWEIG}") if i.get("name") not in da]
+    except Exception:  # noqa: BLE001  Zweig gibt es (noch) nicht
+        pass
+    return liste
+
+
 def sync(get, repo, image_dirs):
     """Holt neue Skripte je Ordner. `get(url)` liefert die JSON-Antwort von GitHub. Gibt {ordner: Anzahl} zurück.
     Ein kaputter Ordner oder eine kaputte Datei hält die anderen nicht auf."""
     neu, fehler = {}, None
     for ordner in ORDNER:
         try:
-            liste = get(f"https://api.github.com/repos/{repo}/contents/{ordner}")
+            liste = listen(get, repo, ordner)
             da = {os.path.basename(p) for p in dateien(ordner, image_dirs[ordner])}
             fehlt = [i for i in liste if NAME.match(i.get("name", "")) and i["name"] not in da and i.get("size", 0) <= MAX_BYTES]
             for item in fehlt[:MAX_JE_LAUF]:

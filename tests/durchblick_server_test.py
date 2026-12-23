@@ -85,9 +85,62 @@ for kanal, name in (("stadt", "One Rule Town"), ("nische", "Size Ladder")):
     assert Image.open(bild).size == (2560, 1440) and Image.open(zeichen).size == (150, 150) and Image.open(zeichen).mode == "RGBA"
     assert os.path.getsize(bild) < 6e6 and os.path.getsize(zeichen) < 1e6, "Grenzen von YouTube"
     assert text.startswith(name) and len(text) <= 1000 and len(worte) <= 500 and not any(z in text + worte for z in ("http", "www.", "@", "\u2014", ".com"))
+# Schiefstadt ist deutsch
+gesetzt.clear(); store.xk_set("schief", token={"t": 1})
+server.pc_auftritt()
+assert len(gesetzt) == 2 and gesetzt[0][3] == {"language": "de", "country": "DE"} and gesetzt[0][1].startswith("Schiefstadt") and len(gesetzt[0][1]) <= 1000, gesetzt
+assert Image.open(gesetzt[0][0]).size == (2560, 1440) and Image.open(gesetzt[1][0]).size == (150, 150) and not any(z in gesetzt[0][1] + gesetzt[0][2] for z in ("http", "www.", "@", "\u2014", ".com"))
 def kaputt(*a, **k): raise RuntimeError("quota")
 server.yt.set_branding = kaputt
 store.xk_set("kugeln", auftritt="", auftritt_versuch=0)
 server.pc_auftritt()
 assert not store.config()["xk"]["kugeln"]["auftritt"] and store.config()["xk"]["kugeln"]["auftritt_versuch"] > 0
 print("auftritt ok")
+
+# Aufrufe je Kanal: mit Zugang von YouTube, ohne Zugang leer
+server.yt.video_stats = lambda cfg, ids: {i: {"views": 5} for i in ids}
+assert server.pc_aufrufe("schief", ["a", "b"]) == {"a": 5, "b": 5}
+store.save_config(xk={}, en_token="")
+assert server.pc_aufrufe("schief", ["a"]) == {}
+print("aufrufe ok")
+
+# Ein Durchgang der beiden Dauerläufer: Schiefstadt bauen, hochladen, Frage darunter schreiben, Gewinner melden
+import types, serverbau
+import time as echte_zeit
+
+
+class Ende(BaseException):
+    pass
+
+
+def schlaf(s, runden=[0]):
+    if s != 180:
+        raise Ende
+
+
+server.time = types.SimpleNamespace(**{k: getattr(echte_zeit, k) for k in ("time", "strftime", "localtime", "mktime")}, sleep=schlaf)
+gemacht = []
+serverbau.naechstes = lambda now=None: ("schief", {"datei": "schief-0777-x", "titel": "Testhaus"})
+serverbau.baue = lambda kanal, sk, tts, cfg: gemacht.append((kanal, sk["datei"], tts, server.status["busy"])) or {"ok": True, "status": "geplant"}
+server.tts = lambda: "STIMME"
+try:
+    server.serverbau_worker()
+except Ende:
+    pass
+assert gemacht == [("schief", "schief-0777-x", "STIMME", "Baut Schiefstadt: Testhaus")] and not server.status["busy"] and server.work_lock.acquire(blocking=False), gemacht
+server.work_lock.release()
+store.save_config(xk={"schief": {"token": {"t": 1}, "auftritt": "Schiefstadt"}})
+di.store_file("schief-0778-y", "json", json.dumps({"titel": "Haus", "kanal": "schief", "frage": "Und du?", "beschreibung": "x"}).encode()); di.store_file("schief-0778-y", "mp4", b"x")
+di.mark("schief-0778-y", "geplant", kanal="schief", zeit=echte_zeit.time() - 60)
+fragen, gemeldet = [], []
+server.yt.upload = lambda cfg, path, spec, **k: "vid9"
+server._pixel_comment = lambda cfg, vid, text: fragen.append((vid, text))
+server.yt.video_stats = lambda cfg, ids: {i: {"views": 11_000} for i in ids}
+server.push.alert = lambda key, text, **k: gemeldet.append((key, text))
+try:
+    server.durchblick_worker()
+except Ende:
+    pass
+assert di.state_of("schief-0778-y")["video_id"] == "vid9" and fragen == [("vid9", "Und du?")]
+assert di.state_of("schief-0778-y")["aufrufe"] == 11_000 and [k for k, _ in gemeldet] == ["gewinner:schief:schief-0778-y"], gemeldet
+print("dauerläufer ok")

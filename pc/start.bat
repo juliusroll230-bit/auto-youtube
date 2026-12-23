@@ -7,6 +7,7 @@ set "PATH=%PYDIR%;%PATH%"
 rem Alles in einer Klammer: Windows liest den Block ganz ein, darum darf einrichten.py diese Datei selbst auffrischen.
 (
   python pc\einrichten.py "%CD%"
+  python pc\bauen.py --stand
   where claude >nul 2>nul && call claude -p "Mach die taegliche Arbeit aus CLAUDE.md." --model sonnet
   python pc\bauen.py
   exit /b

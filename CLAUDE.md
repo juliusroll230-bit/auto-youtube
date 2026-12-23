@@ -1,5 +1,22 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Schiefstadt und volle Automatik: Gewinner, Urteil, Skripte ohne Merge (seit 23.12.2026, Julius' Wunsch, gilt vor den Abschnitten darunter)
+
+Julius 23.12.: „In dieser Stadt“ auf Deutsch in einem Look, den sonst keiner hat; „dass das alles automatisiert durchlaufen kann“; „wenn ein Video 10.000 Aufrufe hat, dann mach nur noch solche Videos, in mehr Variationen“;
+„in den ersten 20, 30 Videos sollte man sehen, ob die Nische funktioniert“.
+
+- **Schiefstadt** (Kanal-Kürzel `schief`, der umgebaute „Wie wird das gebaut?“, 2 am Tag um 15 und 20 Uhr): PS1-Grafik aus `ps1/` (`film.py` rechnet 270x480 und vergrößert hart, `web/` = Three.js-Welt, `stimme.py`, `ton.py`).
+  Der **Server** baut (kein PC): `serverbau.py` nimmt das nächste Skript aus `ps1/skripte/`, hält 2 Tage Vorrat und legt das Video in dieselbe Annahmestelle wie die PC-Videos (`durchblick_inbox.aufnehmen`). Ein Video dauert ca. 2 Minuten.
+  Regeln und Wortschatz für Skripte: `ps1/skript.md`, prüfen mit `python3 -m ps1.film check|blatt`. Banner, Kanaltext und Wasserzeichen in `assets/pc-kanaele/schief/`.
+- **Gewinner** (`gewinner.py`, alle 3 Stunden, für alle Kanäle in `durchblick_inbox.KANAELE`): ab 10.000 Aufrufen kommen nur noch Varianten (`"variante_von": "<Datei des Gewinners>"` im Skript, bei den Kugeln dieselbe Mühle), bis die letzten acht Varianten schwach laufen. Gibt es keine Varianten, laufen die normalen Skripte weiter.
+  **Urteil** ab 20 gezählten Videos (2 Tage alt), endgültig bei 30: läuft, mittel, läuft nicht. Steht im Reiter PC-Videos und kommt als Push. Abgeschaltet wird nichts von selbst, das entscheidet Julius.
+- **Tägliche Aufgabe:** neue Skripte für alle Ordner (`seed/`, `seed-en/`, `pixelkoerper/`, `ps1/skripte/`, `pc/stadt/skripte/`, `pc/vergleich/skripte/`) auf den Zweig **`claude/skripte`** pushen (von main abzweigen, main regelmäßig hineinholen).
+  Server (`nachschub.py`) und PC (`einrichten.py`) holen sie von dort, **Julius muss keinen Skript-PR mergen**. main gewinnt bei gleichem Namen. Auf diesen Zweig gehören nur geprüfte Skript-Dateien, nie Code.
+  Vorher `docs/pc.json` lesen (öffentliche Aufrufe, `tools/pc_feed.py`): steht dort ein Gewinner, sind die neuen Skripte dieses Kanals Varianten davon (gleiche Art Regel und gleicher Aufbau, neue Figur, neuer Ort, neue Wendung, nie dieselbe Geschichte mit anderen Namen).
+  Vorrat: Schiefstadt, In this town und 3D-Vergleiche je bis 14 ungesendete, höchstens 4 neue am Tag je Kanal.
+- Lange Videos quer: `film.QUER` und `_packen(quer=True)` sind vorbereitet, das Format selbst kommt als eigener Schritt.
+- Tests: `tests/gewinner_test.py`, `tests/serverbau_test.py`, `tests/ps1_test.py`, dazu die Tests unten bei „Videos vom PC“.
+
 ## Videos vom PC: Kugel-Mühle, In this town, 3D-Vergleiche, dazu mehrere TikTok-Konten (seit 22.12.2026, Julius' Wunsch, gilt vor allen Abschnitten zu Natur-Pixel, Nature Pixel, „Wie wird das gebaut?“ und „How Is It Built?“)
 
 Julius 22.12.: Natur- und Bau-Kanäle nicht mehr posten, dafür ein Kugel-Kanal (Zahnrad in der Glaskugel, jedes Quetschen verdoppelt), ein Kanal „In this town“ mit Sonnet-Agent

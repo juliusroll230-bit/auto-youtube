@@ -79,7 +79,7 @@ elevenlabs.speak, pc_stimme._piper = el_echt, pi_echt
 print("stimme und stand ok")
 
 # 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes
-bauen.SKRIPTE = os.path.join(TMP, "skripte")
+bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "stand.json")
 laeufe = []
 
 
@@ -113,10 +113,24 @@ for name, extra in (("stadt-0002-test", {}), ("stadt-0003-kaputt", {"tags": []})
     json.dump({**s, "datei": name, **extra}, open(os.path.join(bauen.SKRIPTE, name + ".json"), "w", encoding="utf-8"))
 bauen.main()
 assert laeufe[vorher:] == ["stadt-0002-test"], laeufe[vorher:]
+# stand.json für die Agenten: Vorrat und Gewinner je Kanal, kein Schlüssel
+st = json.load(open(bauen.STAND, encoding="utf-8"))
+assert set(st) == {"kugeln", "stadt", "nische"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
 # Video liegt schon in der Zentrale (Abbruch nach dem Hochladen): gilt als abgegeben
 rendern("stadt", "--skript", "stadt-0002-test.json")
 assert abgeben.alle(bauen.AUSGABE) == 0
 print("täglicher lauf ok")
+
+# 3b. Gewinner (gewinner.py): Kugeln bauen nur noch diese Mühle, Skripte mit „variante_von“ kommen zuerst, ohne Gewinner bleibt die Reihe
+assert bauen.naechstes("kugeln", 900) == ("kugeln-0901", ["--seed", "901"])
+assert bauen.naechstes("kugeln", 900, (), ["duell"])[1] == ["--seed", "901", "--art", "duell"]
+assert {bauen.naechstes("kugeln", n, (), ["duell", "zwei"])[1][3] for n in (900, 901)} == {"duell", "zwei"}
+assert bauen.naechstes("kugeln", 900, (), ["stadt-0001-x"])[1] == ["--seed", "901"], "Unbekanntes ändert nichts"
+for name, extra in (("stadt-0004-normal", {}), ("stadt-0005-variante", {"variante_von": "stadt-0002-test"})):
+    json.dump({**s, "datei": name, **extra}, open(os.path.join(bauen.SKRIPTE, name + ".json"), "w", encoding="utf-8"))
+assert bauen.naechstes("stadt", 0)[0] == "stadt-0004-normal" and bauen.naechstes("stadt", 0, (), ["stadt-0002-test"])[0] == "stadt-0005-variante"
+assert bauen.naechstes("stadt", 0, ("stadt-0005-variante",), ["stadt-0002-test"])[0] == "stadt-0004-normal", "gibt es keine Variante, geht es normal weiter"
+print("gewinner am pc ok")
 
 # 4. Ohne Zentrale: klare Meldung statt Absturz
 alt, stimme.ZENTRALE = stimme.ZENTRALE, "http://127.0.0.1:9"
@@ -150,6 +164,19 @@ bat = open(ROOT + "/pc/start.bat", "rb").read()
 assert b"\r\n" in bat and b"SCHLUESSEL" not in bat and b"dangerously" not in bat
 json.load(open(ROOT + "/pc/agenten/settings.json", encoding="utf-8"))
 print("auffrischen ok")
+
+# 5b. Neue Skripte vom Zweig claude/skripte: nur saubere Namen und lesbares JSON, Vorhandenes bleibt, ohne Netz passiert nichts
+def netz(url):
+    if url.startswith("https://api.github.com/"):
+        assert url.endswith("?ref=claude/skripte"), url
+        if "vergleich" in url:
+            raise OSError("kein Netz")
+        return json.dumps([{"name": n, "size": g, "download_url": "dl:" + n} for n, g in (
+            ("stadt-0099-neu.json", 500), ("stadt-0001-x.json", 0), ("../stadt-0098-boese.json", 500), ("boese.py", 500), ("stadt-0097-gross.json", 900_000), ("stadt-0096-liste.json", 20))]).encode()
+    return b"[]" if "liste" in url else b'{"titel": "Neu"}'
+assert einrichten.neue_skripte(ziel, netz) == 1 and einrichten.neue_skripte(ziel, netz) == 0
+da = [f for f in os.listdir(ziel + "/pc/stadt/skripte") if f[6:10] in ("0096", "0097", "0098", "0099")]
+assert da == ["stadt-0099-neu.json"], da
 
 # 6. Untertitel: Schlüsselwörter erkannt, Sternchen weg, kurze Blöcke, Zeiten lückenlos
 w = untertitel.worte(["In this *town*, the *ducks are* the police.", "Me?"], [(0, 3), (3.2, 3.6)])

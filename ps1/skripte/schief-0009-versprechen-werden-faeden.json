@@ -1,0 +1,720 @@
+{
+ "datei": "schief-0009-versprechen-werden-faeden",
+ "titel": "Hier wird jedes Versprechen ein Faden 🧵",
+ "beschreibung": "Welches Versprechen zieht gerade an dir? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "opa"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "sand",
+ "frage": "Welches Versprechen zieht gerade an dir?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "opa": {
+   "jacke": "#4d7a8a",
+   "hose": "#5c4a3a",
+   "haut": "#efc2a0",
+   "haarfarbe": "grau",
+   "haare": "kurz",
+   "hut": "stroh",
+   "bart": true,
+   "stimme": 0.84
+  },
+  "timo": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "locken",
+   "stimme": 1.0
+  },
+  "chef": {
+   "jacke": "#3b3350",
+   "hose": "#2a2438",
+   "haut": "#efc2a0",
+   "haarfarbe": "grau",
+   "haare": "kurz",
+   "hut": "zylinder",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.86
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt wird jedes *Versprechen* ein Faden.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "redet",
+     "wo": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "nickt",
+     "wo": "rechts"
+    }
+   ],
+   "faden": [
+    [
+     "timo",
+     "ich"
+    ]
+   ],
+   "leute": 2
+  },
+  {
+   "text": "Kleine Versprechen zupfen. Große *ziehen*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "zieht",
+     "wo": [
+      -1.1,
+      0
+     ],
+     "gefuehl": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "gewicht",
+     "wo": [
+      1.0,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "faden": [
+    [
+     "timo",
+     "gewicht"
+    ]
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Der Bürgermeister kommt kaum noch *vorwärts*.",
+   "ort": "amt",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "zappelt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      -1.4,
+      0.5
+     ],
+     "name": "k1"
+    },
+    {
+     "was": "stuhl",
+     "wo": [
+      1.4,
+      0.5
+     ],
+     "name": "k2"
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      1.2,
+      1.4,
+      1.8
+     ],
+     "name": "k3"
+    },
+    {
+     "was": "koffer",
+     "wo": [
+      -1.3,
+      -0.4
+     ],
+     "name": "k4"
+    }
+   ],
+   "faden": [
+    [
+     "chef",
+     "k1"
+    ],
+    [
+     "chef",
+     "k2"
+    ],
+    [
+     "chef",
+     "k3"
+    ],
+    [
+     "chef",
+     "k4"
+    ]
+   ]
+  },
+  {
+   "text": "Ich? Ich hatte nur einen *einzigen*.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "haelt",
+     "wo": [
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      3.0,
+      3
+     ],
+     "mass": 0.8,
+     "name": "weit"
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "weit"
+    ]
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Zu Opa. Samstag angeln. *Versprochen*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "winkt",
+     "wo": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "links"
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "opa"
+    ]
+   ]
+  },
+  {
+   "text": "Aber Samstag war Fußball. Dann war Geburtstag.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "timo",
+     "tut": "jubelt",
+     "wo": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      0.1,
+      -0.3,
+      0.3
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Eins. Zwei. *Fünf* Samstage.",
+   "ort": "strand",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "sitzt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.2
+     ]
+    }
+   ],
+   "licht": "abend",
+   "kamera2": "nah"
+  },
+  {
+   "text": "Der Faden zog. Ich zog zurück.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zieht",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "wuetend",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      1.6,
+      0.3
+     ],
+     "mass": 0.7,
+     "name": "l"
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "l"
+    ]
+   ],
+   "leute": 0
+  },
+  {
+   "text": "„Schneid ihn doch einfach *durch*!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "zeigt",
+     "wo": "links",
+     "gefuehl": "schlau"
+    },
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "rechts",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "timo",
+   "leute": 1
+  },
+  {
+   "text": "Ich hatte die Schere schon in der *Hand*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "wo": "mitte",
+     "gefuehl": "traurig",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kiste",
+        "pos": [
+         -0.09,
+         0,
+         0.85
+        ],
+        "groesse": [
+         0.13,
+         0.06,
+         0.95
+        ],
+        "farbe": "hellgrau",
+        "dreh": [
+         0,
+         -9,
+         0
+        ]
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.09,
+         0,
+         0.85
+        ],
+        "groesse": [
+         0.13,
+         0.06,
+         0.95
+        ],
+        "farbe": "weiss",
+        "dreh": [
+         0,
+         9,
+         0
+        ]
+       },
+       {
+        "form": "ring",
+        "pos": [
+         -0.22,
+         0,
+         0.22
+        ],
+        "groesse": [
+         0.4,
+         0.4,
+         0.1
+        ],
+        "farbe": "rot",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "ring",
+        "pos": [
+         0.22,
+         0,
+         0.22
+        ],
+        "groesse": [
+         0.4,
+         0.4,
+         0.1
+        ],
+        "farbe": "rot",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "hand",
+      "mass": 1.3
+     }
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Da zitterte der Faden. Ganz *leicht*. Wie ein Winken.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fenster",
+     "wo": [
+      1.0,
+      1.0,
+      0.7
+     ],
+     "name": "f"
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "f"
+    ]
+   ],
+   "licht": "nacht",
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Da wurde mir klar: Am anderen Ende hält ihn einer *fest*!",
+   "ort": "strand",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "haelt",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "koffer",
+     "wo": [
+      -3,
+      1
+     ],
+     "name": "w"
+    }
+   ],
+   "faden": [
+    [
+     "opa",
+     "w"
+    ]
+   ],
+   "wendung": true,
+   "licht": "nacht",
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Ich warf die Schere weg und *rannte*.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Immer am Faden lang. Bis zum *Meer*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "gefuehl": "schock",
+     "blick": "rechts"
+    },
+    {
+     "wer": "opa",
+     "tut": "sitzt",
+     "wo": [
+      1.0,
+      0.1
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      1.0,
+      0.3
+     ],
+     "mass": 0.9
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "opa"
+    ]
+   ],
+   "licht": "morgen"
+  },
+  {
+   "text": "„Ich hab dir schon mal einen *Wurm* ausgesucht.“",
+   "ort": "strand",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "haelt",
+     "wo": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "opa",
+   "faden": [
+    [
+     "ich",
+     "opa"
+    ]
+   ],
+   "licht": "morgen"
+  },
+  {
+   "text": "Wir fingen nichts. Es war der beste *Samstag*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      -0.5,
+      0
+     ]
+    },
+    {
+     "wer": "opa",
+     "tut": "sitzt",
+     "wo": [
+      0.55,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.25
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend",
+   "faden": [
+    [
+     "ich",
+     "opa"
+    ]
+   ]
+  },
+  {
+   "text": "Heute habe ich elf Fäden. Und lasse *keinen* los.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "wer": "timo",
+     "tut": "winkt",
+     "wo": [
+      -1.6,
+      0.8
+     ]
+    },
+    {
+     "wer": "chef",
+     "tut": "winkt",
+     "wo": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "wer": "opa",
+     "tut": "winkt",
+     "wo": [
+      0,
+      2.0
+     ]
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "timo"
+    ],
+    [
+     "ich",
+     "chef"
+    ],
+    [
+     "ich",
+     "opa"
+    ]
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Und fragt einer, warum hier alle so zappeln:",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "wo": "links"
+    },
+    {
+     "wer": "timo",
+     "tut": "zappelt",
+     "wo": "rechts"
+    }
+   ],
+   "faden": [
+    [
+     "ich",
+     "timo"
+    ]
+   ],
+   "leute": 2
+  }
+ ]
+}

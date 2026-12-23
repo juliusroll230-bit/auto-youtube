@@ -1,0 +1,44 @@
+{
+ "stand": "2026-12-23",
+ "kanaele": {
+  "schief": {
+   "name": "Schiefstadt",
+   "channel_id": null,
+   "gesucht": 0,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  },
+  "stadt": {
+   "name": "In this town",
+   "channel_id": null,
+   "gesucht": 0,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  },
+  "nische": {
+   "name": "3D-Vergleiche",
+   "channel_id": null,
+   "gesucht": 0,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  }
+ }
+}

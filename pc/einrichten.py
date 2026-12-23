@@ -2,15 +2,20 @@
 
     python einrichten.py C:\\Users\\…\\Documents\\Videokanaele
 Es kommen nur die Blender-Teile, die Schrift, der Ton-Baukasten und die Anleitungen für die Agenten an, nicht das ganze Repo.
+Dazu kommen neue Skripte für „In this town“ und die 3D-Vergleiche vom Zweig claude/skripte (schreibt Claude jeden Tag, niemand muss sie erst freigeben).
 Nichts wird installiert, kein Schlüssel wird gespeichert, eigene Skripte und Videos bleiben unberührt.
 """
 import io
+import json
 import os
+import re
 import sys
 import urllib.request
 import zipfile
 
 ZIP = "https://github.com/juliusroll230-bit/auto-youtube/archive/refs/heads/main.zip"
+SKRIPTE = "https://api.github.com/repos/juliusroll230-bit/auto-youtube/contents/{}?ref=claude/skripte"
+SKRIPT_ORDNER = {"pc/stadt/skripte": "stadt-", "pc/vergleich/skripte": "nische-"}
 MIT = ("pc/", "fonts/InterDisplay-Black.otf", "fonts/LICENSE-Inter.txt", "audio.py")
 
 
@@ -40,7 +45,35 @@ def auspacken(daten, ziel):
     return n
 
 
+def holen(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "videokanaele"}), timeout=60) as r:
+        return r.read()
+
+
+def neue_skripte(ziel, holen=holen):
+    """Skripte, die auf dem Zweig claude/skripte liegen und hier noch fehlen. Nur JSON mit einfachem Namen, geht etwas schief, bleibt alles, wie es ist."""
+    n = 0
+    for ordner, vorn in SKRIPT_ORDNER.items():
+        try:
+            for x in json.loads(holen(SKRIPTE.format(ordner))):
+                name = str(x.get("name", ""))
+                p = os.path.join(ziel, *ordner.split("/"), name)
+                if not re.fullmatch(vorn + r"[a-z0-9-]{4,80}\.json", name) or os.path.exists(p) or not 0 < x.get("size", 0) < 200_000:
+                    continue
+                daten = holen(x["download_url"])
+                if not isinstance(json.loads(daten), dict):
+                    continue
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "wb") as f:
+                    f.write(daten)
+                n += 1
+        except Exception as e:  # noqa: BLE001  kein Netz oder der Zweig fehlt: dann ohne neue Skripte weiter
+            print(f"Neue Skripte ({ordner}) nicht geholt: {str(e)[:100]}")
+    return n
+
+
 if __name__ == "__main__":
     ordner = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     with urllib.request.urlopen(ZIP, timeout=120) as r:
         print(f"{auspacken(r.read(), ordner)} Dateien aufgefrischt in {ordner}")
+    print(f"{neue_skripte(ordner)} neue Skripte geholt")

@@ -1,0 +1,506 @@
+{
+ "datei": "schief-0003-haeuser-tauschen-plaetze",
+ "titel": "Hier tauschen Häuser nachts die Plätze 🏠",
+ "beschreibung": "Neben wem würdest du gern mal aufwachen? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "haus"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "mint",
+ "frage": "Neben wem würdest du gern mal aufwachen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true
+  },
+  "post": {
+   "jacke": "#e0b13a",
+   "hose": "#33507a",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "kurz",
+   "hut": "polizei",
+   "stimme": 0.95
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt tauschen die Häuser nachts ihre *Plätze*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": [
+      0,
+      -0.6
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      -1.9,
+      1.2
+     ],
+     "mass": 0.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "haus",
+     "wo": [
+      1.9,
+      1.5
+     ],
+     "mass": 0.9,
+     "farbe": "#9fd0e0",
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Gestern wohnte ich neben der Schule.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tuer",
+     "wo": [
+      1.0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heute neben dem *Mond*.",
+   "ort": "wolken",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "mond",
+     "wo": [
+      1.0,
+      0.6,
+      1.2
+     ],
+     "mass": 1.2,
+     "bewegt": "schwebt"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Der Postbote weint seit Montag.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "post",
+     "tut": "traurig",
+     "wo": "mitte",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "brief",
+      "wo": "hand"
+     }
+    }
+   ],
+   "menge": {
+    "was": "brief",
+    "n": 9,
+    "form": "haufen"
+   }
+  },
+  {
+   "text": "Ich? Ich mag das. Jeden Morgen neue *Nachbarn*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fenster",
+     "wo": [
+      1.0,
+      1.2,
+      0.6
+     ]
+    }
+   ],
+   "licht": "morgen"
+  },
+  {
+   "text": "Nur Oma Erna blieb immer gegenüber.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      -1.1,
+      1.2
+     ],
+     "mass": 0.8,
+     "farbe": "#f3c9d8"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Zum Frühstück winkte sie mir mit einem *Brötchen*.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": "mitte",
+     "traegt": {
+      "was": "broetchen",
+      "wo": "hand"
+     }
+    }
+   ],
+   "leute": 1,
+   "licht": "morgen"
+  },
+  {
+   "text": "Bis ihr Haus eines Nachts *weg* war.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": [
+      -0.7,
+      -0.4
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0.9,
+      1.0
+     ],
+     "mass": 0.9,
+     "farbe": "#f3c9d8",
+     "bewegt": "geht_weg"
+    }
+   ],
+   "licht": "nacht",
+   "leute": 0,
+   "kamera2": "nah"
+  },
+  {
+   "text": "Ich suchte am Strand.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ]
+  },
+  {
+   "text": "Ich suchte auf dem Dach.",
+   "ort": "dach",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ]
+  },
+  {
+   "text": "Eins. Zwei. *Drei* Wochen lang.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.2
+     ]
+    }
+   ],
+   "licht": "regen",
+   "leute": 0
+  },
+  {
+   "text": "„Häuser gehen dahin, wo man sie ruft!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "post",
+     "tut": "zeigt",
+     "wo": "links",
+     "gefuehl": "schlau"
+    },
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "rechts",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "post"
+  },
+  {
+   "text": "Da wurde mir klar: Häuser haben *Ohren*!",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0.75,
+      0.8
+     ],
+     "mass": 0.85,
+     "gesicht": true,
+     "gefuehl": "schlau",
+     "farbe": "#9fd0e0",
+     "bewegt": "wackelt"
+    }
+   ],
+   "wendung": true,
+   "kamera2": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Also stellte ich mich auf die Straße und rief:",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "licht": "abend",
+   "leute": 1
+  },
+  {
+   "text": "Erna! Dein Brötchen wird *kalt*!",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "traegt": {
+      "was": "megafon",
+      "wo": "hand"
+     }
+    }
+   ],
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Da hüpfte etwas um die Ecke.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.95,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0.8,
+      0.8
+     ],
+     "mass": 0.8,
+     "gesicht": true,
+     "farbe": "#f3c9d8",
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "abend",
+   "leute": 0,
+   "klang": [
+    "blop",
+    "dumpf"
+   ]
+  },
+  {
+   "text": "„Tut mir leid. Ich hatte mich *verlaufen*.“",
+   "ort": "strasse",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0,
+      0.2
+     ],
+     "mass": 0.8,
+     "gesicht": true,
+     "gefuehl": "traurig",
+     "farbe": "#f3c9d8",
+     "stimme": 0.85
+    }
+   ],
+   "sagt": "haus",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Seitdem schlafen unsere Häuser Hand in Hand.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      -1.0,
+      0.6
+     ],
+     "mass": 0.75,
+     "name": "a",
+     "gesicht": true
+    },
+    {
+     "was": "haus",
+     "wo": [
+      1.0,
+      0.6
+     ],
+     "mass": 0.75,
+     "name": "b",
+     "gesicht": true,
+     "farbe": "#f3c9d8"
+    }
+   ],
+   "faden": [
+    [
+     "a",
+     "b"
+    ]
+   ],
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Und wenn nachts der Boden wackelt, weiß jeder:",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "effekt": "wackeln",
+   "licht": "nacht"
+  }
+ ]
+}

@@ -13,6 +13,7 @@ import store  # noqa: E402
 store.init()
 import en  # noqa: E402
 import pixelkoerper  # noqa: E402
+import serverbau  # noqa: E402
 
 ok = 0
 
@@ -24,23 +25,31 @@ def check(name, cond):
     print("ok", name)
 
 
-DIRS = {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR}
+DIRS = {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR, serverbau.ORDNER: serverbau.DIR}
 stadt = next(s for _, s in en.scripts() if s.get("format") == "stadt")
 pix = pixelkoerper.scripts()[0]
 INHALT = {
     "seed-en": {"9001-en-neu.json": {**stadt, "slug": "en-neu-9001"}, "../boese.json": {"segments": [1], "slug": "x"},
                 "9002-kaputt.json": None, sorted(os.listdir(en.DIR))[0]: {"slug": "alt"}},
     "pixelkoerper": {"9001-neu.json": {**pix, "id": "9001-neu"}},
+    "ps1/skripte": {},
 }
+ZWEIG = {}      # Ordner -> Dateien, die nur im Zweig claude/skripte liegen
 anfragen = []
 
 
 def get(url):
     anfragen.append(url)
-    teile = url.split("/contents/")[1].split("/", 1)
-    if len(teile) == 1:
-        return [{"name": n, "size": 500, "url": f"{url}/{n}"} for n in INHALT[teile[0]]]
-    text = "kein json" if INHALT[teile[0]][teile[1]] is None else json.dumps(INHALT[teile[0]][teile[1]])
+    pfad, _, ref = url.split("/contents/")[1].partition("?ref=")
+    wo = INHALT if not ref else ZWEIG
+    assert ref in ("", "claude/skripte"), ref
+    ordner = next(o for o in INHALT if pfad == o or pfad.startswith(o + "/"))
+    if pfad == ordner:
+        if ref and ordner not in ZWEIG:
+            raise OSError("404")
+        return [{"name": n, "size": 500, "url": f"{url.partition('?')[0]}/{n}" + ("?ref=" + ref if ref else "")} for n in wo[ordner]]
+    d = wo[ordner][pfad[len(ordner) + 1:]]
+    text = "kein json" if d is None else json.dumps(d)
     return {"content": base64.b64encode(text.encode()).decode()}
 
 
@@ -54,6 +63,13 @@ check("Pixel-Skript ist im Kanal", len(pixelkoerper.scripts()) == vorher_px + 1 
 
 INHALT["seed-en"].pop("9002-kaputt.json")
 check("zweiter Lauf holt nichts doppelt", nachschub.sync(get, "x/y", DIRS) == {})
+
+# Zweig claude/skripte: neue Skripte kommen ohne Merge an, bei gleichem Namen gilt main
+sk = {**serverbau.skripte("schief")[1], "datei": "schief-9001-neu"}
+ZWEIG["ps1/skripte"] = {"schief-9001-neu.json": sk}
+ZWEIG["pixelkoerper"] = {"9001-neu.json": {**pix, "id": "falsch"}}
+check("Skript nur im Zweig wird geholt", nachschub.sync(get, "x/y", DIRS) == {"ps1/skripte": 1})
+check("und der Server baut es", any(s["datei"] == "schief-9001-neu" for s in serverbau.offen("schief")))
 
 
 def tot(url):
@@ -89,7 +105,8 @@ gemeldet, geholt = [], []
 server.push.alert = lambda key, text, **k: gemeldet.append((key, text))
 server.background = lambda f, *a: geholt.append(f)
 stand = server.skript_stand()
-check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 3 and all(len(v) == 3 and v[2] >= 1 for v in stand.values()))
+check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 4 and all(len(v) == 3 and v[2] >= 1 for v in stand.values()))
+check("Schiefstadt zählt mit, sendet aber erst nach dem Verbinden", stand["Schiefstadt"][0] is False and stand["Schiefstadt"][1] >= 10)
 server.skript_stand = lambda: {"Tiny Town Tales": (True, 0, 2), "den Hauptkanal": (True, 20, 5)}
 server._guard["t"] = 0.0
 server.script_guard(now=10_000)

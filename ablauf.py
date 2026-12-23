@@ -349,11 +349,15 @@ PC_BAHNEN = {
     "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
     "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "George"),
     "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", "Alan"),
+    "schief": ("Schiefstadt", "In dieser Stadt, im Look alter Konsolenspiele", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Leo"),
 }
+# Alter Kanal, der für diesen umgebaut wird (Text beim Verbinden)
+PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?"}
 
 
 def pc_lane(kid, d, now):
-    """Bahn eines PC-Kanals: Agent, Blender, Videos in der Zentrale, Upload, Kanal. Die App sieht den PC nicht, nur was er schickt."""
+    """Bahn eines PC-Kanals: Agent, Blender, Videos in der Zentrale, Upload, Kanal. Die App sieht den PC nicht, nur was er schickt.
+    Kanäle mit „server“ baut die App selbst (serverbau.py)."""
     name, sub, agent, tut, stimme = PC_BAHNEN[kid]
     x = (d.get("xk") or {}).get(kid) or {}
     pc = next((k for k in d.get("pc") or [] if k.get("id") == kid), {})
@@ -364,9 +368,14 @@ def pc_lane(kid, d, now):
     da = wartet + geplant + oben
     nodes = []
     if agent:
-        nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "auf deinem PC", tut + " Die Zentrale sieht nur die fertigen Videos.", "durchblick"))
-    nodes.append(_node("blender", "Blender", "film", "ok" if da else "off", "auf deinem PC",
-                       "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
+        nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "jeden Morgen" if pc.get("server") else "auf deinem PC",
+                           tut + ("" if pc.get("server") else " Die Zentrale sieht nur die fertigen Videos."), "durchblick"))
+    if pc.get("server"):
+        nodes.append(_node("bauen", "Video bauen", "film", "ok" if da else "off", "auf dem Server",
+                           "Baut die Videos selbst, der PC muss dafür nicht an sein." if da else "Das erste Video kommt ein paar Minuten nach dem Start.", "durchblick"))
+    else:
+        nodes.append(_node("blender", "Blender", "film", "ok" if da else "off", "auf deinem PC",
+                           "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
     if stimme == "Marius":
         key = bool((d.get("eleven") or {}).get("has_key"))
         nodes.append(_node("stimme", "Stimme Marius", "mic", "ok" if key else "off", "ElevenLabs",
@@ -383,10 +392,15 @@ def pc_lane(kid, d, now):
     else:
         up = ("ok" if conn and da else "off", f"{geplant} geplant", "Läuft von selbst zu den Sendezeiten" + (": " + ", ".join(str(h) for h in pc["slots"]) + " Uhr." if pc.get("slots") else "."))
     nodes.append(_node("upload", "Upload", "up", up[0], up[1], up[2], "durchblick", fluss=min(geplant, 4), was="Videos"))
+    u, g = pc.get("urteil") or {}, pc.get("gewinner") or []
+    if oben:
+        nodes.append(_node("lernen", "Lernen", "brain", {"laeuft": "ok", "laeuft_nicht": "warn"}.get(u.get("stand"), "ok"),
+                           f"{len(g)} Gewinner" if g else "läuft nicht" if u.get("stand") == "laeuft_nicht" else f"{u.get('n', 0)} von {u.get('bis', 20)}",
+                           (f"„{g[0]['titel']}“ hat über 10.000 Aufrufe, jetzt kommen Varianten davon. " if g else "") + u.get("text", ""), "durchblick"))
     nodes.append(_node("kanal", ch.get("title") or name, "yt", "err" if exp else "ok" if conn else "off",
                        "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
                        (f"Läuft auf {ch.get('title') or 'Tiny Town Tales'}, bis du einen eigenen Kanal verbindest." if ersatz else f"{name} ist verbunden.") if conn
-                       else "Im Baukasten auf Kanal hinzufügen tippen und bei Google deinen Kanal „How Is It Built?“ auswählen, er wird umgebaut." if kid == "kugeln"
+                       else f"Im Baukasten auf Kanal hinzufügen tippen und bei Google deinen Kanal „{PC_UMBAU[kid]}“ auswählen, er wird umgebaut." if kid in PC_UMBAU
                        else "YouTube-Kanal anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
     return {"id": kid, "name": name, "sub": sub, "nodes": nodes}
 
@@ -405,6 +419,10 @@ def stadt_lane(d, now):
 
 def nische_lane(d, now):
     return pc_lane("nische", d, now)
+
+
+def schief_lane(d, now):
+    return pc_lane("schief", d, now)
 
 
 def plan_lane(d, now):
@@ -485,7 +503,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, plan_lane, mehr_lane, alt_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, schief_lane, plan_lane, mehr_lane, alt_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -520,10 +538,11 @@ PLAN_CHANNELS = [
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
     ("stadt", "In this town", "Englisch", "George", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
     ("nische", "3D-Vergleiche", "Englisch", "Alan", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
+    ("schief", "Schiefstadt", "Deutsch", "Leo", "In dieser Stadt: Geschichten mit einer verrückten Regel im Look alter Konsolenspiele"),
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
-LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische")
+LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische", "schief")
 
 
 # Beendete Kanäle zum Nachsehen: (id, Name, Thema, seit wann, Grund, was davon geblieben ist). Stehen absichtlich weder in PLAN_CHANNELS
@@ -532,7 +551,7 @@ _PIXEL_AUS = "Hat nicht funktioniert: Die Pixel-Videos bekamen fast keine Aufruf
 ALTE_KANAELE = [
     ("natur", "Natur-Pixel", "Pflanzen, Vulkane, Natur", "22.12.2026", _PIXEL_AUS, "Geblieben: 5 fertige Skripte über Pflanzen. Die App hat hier kein Video hochgeladen."),
     ("nature", "Nature Pixel", "Pflanzen, Vulkane, Natur auf Englisch", "22.12.2026", _PIXEL_AUS, "Geblieben: dieselben 5 Skripte auf Englisch. Die App hat hier kein Video hochgeladen."),
-    ("gebaut", "Wie wird das gebaut?", "Brücken, Tunnel, Autos von innen", "22.12.2026", _PIXEL_AUS, "Geblieben: 5 fertige Skripte über Motor und Technik. Die App hat hier kein Video hochgeladen."),
+    ("gebaut", "Wie wird das gebaut?", "Brücken, Tunnel, Autos von innen", "22.12.2026", _PIXEL_AUS, "Geht weiter als Schiefstadt."),
     ("built", "How Is It Built?", "Brücken, Tunnel, Autos von innen auf Englisch", "22.12.2026", _PIXEL_AUS, "Geht weiter als Kugel-Kanal Marble Mill."),
 ]
 
@@ -568,6 +587,7 @@ CHANNELS = [
     ("kugeln", "durchblick", _xk("kugeln"), "Kugel-Mühle"),
     ("stadt", "durchblick", _xk("stadt"), "In this town"),
     ("nische", "durchblick", _xk("nische"), "3D-Vergleiche"),
+    ("schief", "durchblick", _xk("schief"), "Schiefstadt"),
     ("mia", "mia", lambda d: (bool((d.get("mia") or {}).get("configured")), False, None), "Mia"),
     ("ki", "zentrale/ki", lambda d: (bool((d.get("ki") or {}).get("keys")), False, None), "KI-Team"),
     ("stimmen", "kanal/erweitert", lambda d: (bool((d.get("eleven") or {}).get("has_key")), False, None), "Stimmen"),

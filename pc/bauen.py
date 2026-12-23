@@ -3,6 +3,7 @@
     python bauen.py                       alle Kanäle, bis überall genug Vorrat da ist
     python bauen.py --nur stadt --hoechstens 1
     python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
+    python bauen.py --stand               nur nachsehen und stand.json schreiben (Gewinner und Vorrat für die Agenten, ohne Schlüssel)
 Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
 Kugeln brauchen kein Skript. „stadt“ und „nische“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
 """
@@ -22,8 +23,10 @@ import stimme  # noqa: E402
 
 AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", "videos"))
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
+STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
 BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
+MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")      # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
 
 def blender():
@@ -57,14 +60,17 @@ def gebaut(name):
     return any(os.path.exists(os.path.join(AUSGABE, o, name + e)) for o in ("", "abgegeben") for e in (".json",))
 
 
-def naechstes(kanal, nummer, kaputt=()):
-    """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert."""
+def naechstes(kanal, nummer, kaputt=(), gewinner=()):
+    """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert.
+    „gewinner“: Familien mit einem Video über 10.000 Aufrufen (gewinner.py), davon werden Varianten gebaut, bei Skripten zuerst."""
     if kanal == "kugeln":
         n = nummer + 1
         while gebaut(f"kugeln-{n:04d}") or f"kugeln-{n:04d}" in kaputt:
             n += 1
-        return f"kugeln-{n:04d}", ["--seed", str(n)]
-    for p in skripte(kanal):
+        arten = [g for g in gewinner if g in MUEHLEN]
+        return f"kugeln-{n:04d}", ["--seed", str(n), *(["--art", arten[n % len(arten)]] if arten else [])]
+    alle = skripte(kanal)
+    for p in sorted(alle, key=lambda p: variante_von(p) not in gewinner) if gewinner else alle:
         name = os.path.basename(p)[:-5]
         if gebaut(name) or name in kaputt:
             continue
@@ -75,6 +81,22 @@ def naechstes(kanal, nummer, kaputt=()):
             continue
         return name, ["--skript", p]
     return None
+
+
+def variante_von(pfad):
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            return json.load(f).get("variante_von") or "-"
+    except (OSError, ValueError, AttributeError):
+        return "-"
+
+
+def stand_schreiben(stand):
+    """stand.json neben pc/: was die Agenten zum Schreiben wissen müssen. Kein Schlüssel, keine Zugangsdaten."""
+    out = {k: {"name": s["name"], "vorrat": s["vorrat"], "pro_tag": s["pro_tag"], "gewinner": s.get("gewinner") or [], "titel": s.get("titel") or []}
+           for k, s in stand.items() if k in BAUEN}
+    with open(STAND, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
 
 
 def probe(pfad):
@@ -97,16 +119,21 @@ def main():
     p.add_argument("--nur", choices=list(BAUEN))
     p.add_argument("--hoechstens", type=int, default=14, help="so viele Videos in einem Lauf (gebraucht werden 9 am Tag)")
     p.add_argument("--probe")
+    p.add_argument("--stand", action="store_true")
     a = p.parse_args()
     os.makedirs(AUSGABE, exist_ok=True)
     os.makedirs(SKRIPTE, exist_ok=True)
     if a.probe:
         return probe(a.probe)
-    abgeben.alle(AUSGABE)
+    if not a.stand:
+        abgeben.alle(AUSGABE)
     code, antwort = stimme.fragen("/api/pc/stand", b"{}")
     if code != 200:
         raise SystemExit(f"Die Zentrale antwortet nicht richtig (Code {code}): {antwort.get('fehler', '')}")
     stand, fertig, aus, kaputt = antwort["kanaele"], 0, set(), []
+    stand_schreiben(stand)
+    if a.stand:
+        return 0
     while fertig < a.hoechstens:
         # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
         offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)
@@ -114,7 +141,7 @@ def main():
         if not offen:
             break
         kanal = min(offen)[1]
-        was = naechstes(kanal, stand[kanal]["nummer"], kaputt)
+        was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []])
         if not was:
             print(f"{stand[kanal]['name']}: kein neues Skript da.", flush=True)
             aus.add(kanal)

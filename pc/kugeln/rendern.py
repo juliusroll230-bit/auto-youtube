@@ -457,7 +457,7 @@ def main():
     e = gemeinsam(laeufe, sieger)
     bilder = len(laeufe[sieger or 0][1])
     st, melodie = ton.mischen(e, a.seed, a.melodie)
-    text = texte.bauen(a.seed, a.sprache, e["n"], melodie, art, duell)
+    text = texte.bauen(a.seed, a.sprache, e["n"], melodie, art, duell, bool(a.art))
     name = f"kugeln-{a.seed:04d}"
     aus = os.path.abspath(a.aus)
     ordner = basis.bildordner(a, aus, name)
@@ -468,7 +468,7 @@ def main():
     if a.bilder:
         return
     text = {k: v for k, v in text.items() if k not in ("namen", "sieg")}
-    basis.fertig(a, {**text, "datei": name, "sprache": a.sprache}, ordner, st, bilder, aus, e["ende"], "kugeln")
+    basis.fertig(a, {**text, "art": art, "datei": name, "sprache": a.sprache}, ordner, st, bilder, aus, e["ende"], "kugeln")
 
 
 if __name__ == "__main__":

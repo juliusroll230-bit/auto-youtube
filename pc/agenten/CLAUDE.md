@@ -9,10 +9,18 @@ Hier entstehen Blender-Videos für drei Kanäle. Rendern und Abgeben macht `pc/b
 - Kugel-Mühle: braucht keinen Agenten und keine Tokens, jede Nummer ist ein neues Video.
 
 ## Tägliche Arbeit
-1. Zähle die Skripte in `skripte/`, zu denen noch kein Video gebaut ist (`<name>.json` fehlt in `videos/` und in `videos/abgegeben/`).
-2. Liegen für einen Kanal weniger als 3 bereit: den passenden Autor 2 neue schreiben lassen. Sonst nichts schreiben.
-3. Den **pruefer** die neuen Skripte ansehen lassen (alle zusammen, ein Aufruf). Was er ablehnt, schreibt der Autor einmal neu.
-4. In zwei Sätzen sagen, was neu ist. Nicht selbst rendern, das macht `start.bat` danach.
+1. Lies `stand.json` (Vorrat, letzte Titel und Gewinner je Kanal, wird jeden Tag neu geschrieben). Fehlt sie, ohne sie weitermachen.
+2. Zähle die Skripte in `skripte/`, zu denen noch kein Video gebaut ist (`<name>.json` fehlt in `videos/` und in `videos/abgegeben/`).
+3. Liegen für einen Kanal weniger als 3 bereit: den passenden Autor 2 neue schreiben lassen. Sonst nichts schreiben. Steht der Kanal mit `gewinner` in `stand.json`: siehe unten, dann bis zu 4 Varianten.
+4. Den **pruefer** die neuen Skripte ansehen lassen (alle zusammen, ein Aufruf). Was er ablehnt, schreibt der Autor einmal neu.
+5. In zwei Sätzen sagen, was neu ist. Nicht selbst rendern, das macht `start.bat` danach.
+
+## Gewinner: ein Video hat über 10.000 Aufrufe
+Julius will dann nur noch solche Videos, in vielen Varianten. `gewinner` nennt `familie` (Name des ersten Videos), `titel` und `aufrufe`.
+- Alle neuen Skripte dieses Kanals sind Varianten davon und haben das Feld `"variante_von": "<familie>"`. `bauen.py` nimmt sie zuerst.
+- Gleich bleibt, was gezogen hat: die Art der Frage oder Regel, der Aufbau, das Tempo, die Länge.
+- Neu ist immer: Thema oder Regel, Ort, Figuren, Dinge, Zahlen, Wendung, Titel. Nie dieselbe Geschichte mit anderen Namen, sonst stuft YouTube den Kanal als Wiederholung ein.
+- Steht kein Gewinner da, bunt mischen: jedes Skript probiert etwas anderes aus. Nach 20 bis 30 Videos sieht man, ob das Thema läuft.
 
 ## Feste Regeln
 - Nie hochladen, posten, Konten anlegen oder Einstellungen in YouTube, TikTok oder der Zentrale ändern.

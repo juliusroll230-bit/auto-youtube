@@ -1,0 +1,512 @@
+{
+ "datei": "schief-0006-jedes-ding-erst-fragen",
+ "titel": "Hier musst du jedes Ding erst fragen 🚲",
+ "beschreibung": "Welches Ding bei dir wäre sauer auf dich? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "fahrrad"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "mint",
+ "frage": "Welches Ding bei dir wäre sauer auf dich?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt muss man jedes Ding erst *fragen*.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "redet",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.8,
+      0.4
+     ],
+     "mass": 0.75
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "Darf ich mich setzen? Der Stuhl *überlegt*.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "verbeugt",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0.8,
+      0
+     ],
+     "mass": 1.1,
+     "gesicht": true,
+     "gefuehl": "schlau"
+    }
+   ],
+   "fokus": "stuhl"
+  },
+  {
+   "text": "„Heute nicht.“",
+   "ort": "kueche",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0,
+      0
+     ],
+     "mass": 1.1,
+     "gesicht": true,
+     "gefuehl": "wuetend",
+     "stimme": 0.85
+    }
+   ],
+   "sagt": "stuhl"
+  },
+  {
+   "text": "Autos fahren nur, wenn man *Bitte* sagt.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "verbeugt",
+     "wo": [
+      -1.2,
+      -0.3
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "auto",
+     "wo": [
+      0.6,
+      0.8
+     ],
+     "mass": 0.85,
+     "gesicht": true,
+     "farbe": "rot",
+     "dreh": 15,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Ich? Bitte? Danke? *Keine* Zeit!",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": "mitte",
+     "gefuehl": "wuetend",
+     "blick": "rechts"
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "Bis mein Fahrrad einfach stehen blieb.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zieht",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "gefuehl": "wuetend",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.5,
+      0
+     ],
+     "gesicht": true,
+     "gefuehl": "wuetend",
+     "dreh": 30
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "„Drei Jahre. Kein einziges *Danke*.“",
+   "ort": "strasse",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0,
+      0
+     ],
+     "gesicht": true,
+     "gefuehl": "traurig",
+     "dreh": 30,
+     "stimme": 1.12
+    }
+   ],
+   "sagt": "fahrrad",
+   "leute": 0
+  },
+  {
+   "text": "Da ging auch meine Haustür nicht mehr auf.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schiebt",
+     "wo": [
+      -0.7,
+      -0.1
+     ],
+     "gefuehl": "wuetend",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tuer",
+     "wo": [
+      0.6,
+      0.1
+     ],
+     "gesicht": true,
+     "gefuehl": "wuetend"
+    }
+   ],
+   "leute": 0,
+   "klang": "klopf"
+  },
+  {
+   "text": "Eins. Zwei. *Drei* Nächte schlief ich im Park.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schlaeft",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Ich bot dem Fahrrad Geld. Es *gähnte*.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "haelt",
+     "wo": "links",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "muenze",
+      "wo": "hand"
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.8,
+      0
+     ],
+     "gesicht": true,
+     "gefuehl": "neutral",
+     "dreh": 20
+    }
+   ],
+   "leute": 0,
+   "klang": "muenze",
+   "fokus": "fahrrad"
+  },
+  {
+   "text": "Dann kam mein alter *Regenschirm*.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      0.8,
+      0,
+      0.3
+     ],
+     "gesicht": true,
+     "bewegt": "kommt",
+     "mass": 1.1
+    }
+   ],
+   "licht": "regen",
+   "leute": 0
+  },
+  {
+   "text": "„Hast du es mal gefragt, wie es ihm *geht*?“",
+   "ort": "park",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      0,
+      0,
+      0.3
+     ],
+     "gesicht": true,
+     "gefuehl": "schlau",
+     "mass": 1.1,
+     "stimme": 0.92
+    }
+   ],
+   "sagt": "regenschirm",
+   "licht": "regen",
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Hatte ich nicht. *Nie*.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "wendung": true,
+   "licht": "regen",
+   "leute": 0
+  },
+  {
+   "text": "Also setzte ich mich zu ihm in den Regen.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "gefuehl": "traurig",
+     "blick": 40
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gesicht": true,
+     "gefuehl": "traurig",
+     "dreh": 10
+    }
+   ],
+   "licht": "regen",
+   "leute": 0
+  },
+  {
+   "text": "Und? Wie war *dein* Tag?",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "redet",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.7,
+      0
+     ],
+     "gesicht": true,
+     "gefuehl": "schock",
+     "dreh": 10
+    }
+   ],
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Da klingelte es. Zum ersten Mal seit *Jahren*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.9,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gesicht": true,
+     "dreh": 10,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "abend",
+   "leute": 0,
+   "klang": "klingel",
+   "fokus": "fahrrad"
+  },
+  {
+   "text": "Jetzt fahren wir jeden Abend ans *Meer*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.8,
+      0.2
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gesicht": true,
+     "dreh": 20
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Nur der Stuhl überlegt immer noch.",
+   "ort": "kueche",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0,
+      0
+     ],
+     "mass": 1.1,
+     "gesicht": true,
+     "gefuehl": "schlau"
+    }
+   ]
+  },
+  {
+   "text": "Und auf unserem Ortsschild steht ganz groß:",
+   "ort": "wiese",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schild",
+     "wo": [
+      0.8,
+      0
+     ],
+     "mass": 1.25,
+     "text": "Schiefstadt"
+    }
+   ],
+   "leute": 0
+  }
+ ]
+}

@@ -392,6 +392,7 @@ DUELLE = (("zahl", dict(art="kranz", paar=(26, 9)), dict(art="zwei", paar=(26, 9
 def video(seed, fps=30, art=None, duell=None):
     """Die Mühlen für Video Nummer seed: (art, [(Muehle, Bilder, Ereignisse), ...], Name des Duells oder None, Sieger 0/1 oder None).
     Läuft eine Mühle zu lang, startet sie zu langsam oder ist ein Duell zu eindeutig, kommt der nächste Unter-Startwert."""
+    runde = seed - 1 if art else (seed - 1) // len(PLAN)      # feste Art (Gewinner): jede Nummer ein anderes Duell
     art = art or PLAN[(seed - 1) % len(PLAN)]
     if art != "duell":
         for versuch in range(8):
@@ -399,7 +400,7 @@ def video(seed, fps=30, art=None, duell=None):
             if e["n"] >= m.voll and e["teilungen"][0][0] < 1.5 and e["ende"] < 36:
                 break
         return art, [(m, bilder, e)], None, None
-    nr = [d[0] for d in DUELLE].index(duell) if duell else (seed - 1) // len(PLAN) % len(DUELLE)
+    nr = [d[0] for d in DUELLE].index(duell) if duell else runde % len(DUELLE)
     name, *seiten = DUELLE[nr]
     beste = None
     for versuch in range(6):

@@ -135,3 +135,22 @@ assert store.xk_state()["kugeln"]["channel"]["id"] == "UC1" and di.zugang("kugel
 store.save_config(xk={"built": {"token": {"t": 3}}, "kugeln": {"token": {"t": 1}}})
 assert di.umwandeln() == [] and store.config()["xk"]["built"]["token"] == {"t": 3}
 print("umbau ok")
+
+# Schiefstadt (23.12.2026): baut der Server selbst (serverbau.py), der PC darf dort nichts abgeben; Videos vom Server nehmen denselben Weg
+store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL"}
+di.pruefen = lambda path: ""
+assert sende("schief-0001-x", "schief")[0] == 400 and not os.path.exists(di.video_path("schief-0001-x"))
+quelle = os.path.join(os.environ["DATA_DIR"], "fertig.mp4")
+open(quelle, "wb").write(b"MP4")
+r = di.aufnehmen({"datei": "schief-0001-x", "kanal": "schief", "titel": "T", "beschreibung": "B"}, quelle)
+assert r["ok"] and r["status"] == "geplant" and not os.path.exists(quelle) and open(di.video_path("schief-0001-x"), "rb").read() == b"MP4"
+for boese in ({"datei": "schief-0001-x", "kanal": "schief", "titel": "T"}, {"datei": "../x", "kanal": "schief", "titel": "T"}, {"datei": "x-1", "kanal": "gibtsnicht", "titel": "T"}):
+    open(quelle, "wb").write(b"ANDERS")
+    try:
+        di.aufnehmen(boese, quelle)
+        raise AssertionError(boese)
+    except ValueError:
+        pass
+assert open(di.video_path("schief-0001-x"), "rb").read() == b"MP4", "ein vorhandenes Video wird nie überschrieben"
+assert "schief" not in di.stand() and {"kugeln", "stadt", "nische"} <= set(di.stand())
+print("server-kanal ok")
