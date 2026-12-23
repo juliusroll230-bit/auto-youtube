@@ -8,7 +8,8 @@ VOICES = [
     # (id, Name, Sprache, Kanal, Rolle, ElevenLabs-Stimmen-ID, Test-Kandidat)
     ("marius", "Marius", "de", "Hauptkanal", "Erklärung", "JDXBO1etYlVlJZRMoYzH", False),
     ("alma", "Alma Geschichten", "de", "Hauptkanal", "Geschichten", "GU26r8Sjd5zvVOVOEBLm", False),
-    ("leo", "Leo", "de", "Pixelkörper", "Erklärung", "SFblooY4a0urfzDHoVuI", False),
+    ("leo", "Leo", "de", "Hauptkanal", "Gegenstimme im Test", "SFblooY4a0urfzDHoVuI", True),
+    ("julian", "Julian", "de", "Schiefstadt", "Geschichten", "Eg3QT8irxkeRRCznvYga", False),      # flott; Leo braucht für denselben Text fast doppelt so lang
     ("alan", "Alan", "en", "Tiny Town Tales", "Erklärung", "ezK7D7tSRUv1olFgpHa0", False),
     ("george", "George", "en", "Tiny Town Tales", "Geschichten", "JBFqnCBsd6RMkjVDRZzb", False),
     ("liam", "Liam", "en", "Tiny Town Tales", "Gegenstimme im Test", "TX3LPaxmHKxFdv7VOQHJ", True),
@@ -30,7 +31,7 @@ TEST = {
     ("en", "geschichten"): ["george", "alan", "liam"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "george", "nische": "alan", "schief": "leo", "reich": "marius", "rich": "george", "kindheit": "alma"}
+PC = {"stadt": "george", "nische": "alan", "schief": "julian", "reich": "marius", "rich": "george", "kindheit": "alma"}
 LANG = {"haupt": "de", "en": "en"}
 
 

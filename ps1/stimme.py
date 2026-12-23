@@ -11,7 +11,7 @@ SR = 44100
 PAUSE, SATZPAUSE = 0.10, 0.09
 LANG_PAUSE, LANG_SATZ, KAPITELPAUSE = 0.24, 0.20, 1.0   # lange Videos: ruhiger, vor jedem Kapitel Luft holen
 HOCH, LANG = 1.10, 0.80            # Piper: etwas höher und zügig (Julius' Testvideo vom 23.12.)
-EL_TEMPO = 1.12
+EL_TEMPO = 1.0
 WEIBLICH = ("lang", "zopf", "dutt")
 
 
@@ -67,7 +67,7 @@ def eleven(key, kanal="schief", sprache="de"):
     import elevenlabs
     import make_short
     import stimmen
-    eins, zwei, w = ("marius", "leo", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
+    eins, zwei, w = ("marius", "julian", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
     haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], w, zwei if stimmen.PC[kanal] == eins else eins))
 
     def sag(text, wer, aussehen):
