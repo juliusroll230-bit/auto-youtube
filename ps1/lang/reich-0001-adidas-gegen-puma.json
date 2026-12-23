@@ -1,0 +1,431 @@
+{
+ "datei": "reich-0001-adidas-gegen-puma",
+ "laenge": "lang",
+ "sprache": "de",
+ "titel": "Adidas gegen Puma: Der Streit, der eine Stadt zerriss 👟",
+ "beschreibung": "Zwei Brüder machen zusammen Schuhe in der Waschküche ihrer Mutter. Dann zerstreiten sie sich so sehr, dass daraus zwei Weltmarken entstehen und eine ganze Stadt sich teilt. Die wahre Geschichte von Adi und Rudi Dassler aus Herzogenaurach.\n\nDie Szenen sind nachgespielt und selbst animiert, die Figuren sind erfunden gezeichnet. Die Fakten sind geprüft. Wo es nur Erzählungen gibt, sagen wir das im Video dazu. Die Stimme ist synthetisch. Kein offizielles Video von Adidas oder Puma.",
+ "tags": [
+  "adidas",
+  "puma",
+  "dassler",
+  "herzogenaurach",
+  "adi dassler",
+  "rudolf dassler",
+  "geschichte",
+  "doku",
+  "marken",
+  "wunder von bern",
+  "pele",
+  "reich geworden",
+  "firmengeschichte"
+ ],
+ "frage": "Welche Schuhe hast du gerade an, Adidas, Puma oder etwas anderes?",
+ "farben": "warm",
+ "musik": "warm",
+ "thumb": {
+  "text": "ZWEI BRÜDER|EIN KRIEG",
+  "wo": "unten",
+  "zeit": 1.1,
+  "szene": {
+   "ort": "fluss",
+   "kamera": "halb",
+   "leute": 0,
+   "licht": "tag",
+   "figuren": [
+    {
+     "wer": "adi",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "blick": 42
+    },
+    {
+     "wer": "rudi",
+     "wo": [
+      1.0,
+      0
+     ],
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "blick": -42
+    }
+   ]
+  }
+ },
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Dassler_brothers_feud",
+  "https://en.wikipedia.org/wiki/Adolf_Dassler",
+  "https://www.history.com/articles/adidas-puma-rivalry-dassler",
+  "https://www.erih.net/how-it-started/stories-about-people-biographies/biography/dassler",
+  "https://time.com/archive/6676954/puma-sole-survivor/",
+  "https://hnn.us/article/66752",
+  "https://www.boerse-online.de/nachrichten/aktien/adolf-dassler-herr-der-drei-streifen-von-adidas-20313118.html",
+  "https://www.mentalfloss.com/history/family-feud-behind-adidas-puma",
+  "https://history.howstuffworks.com/historical-figures/family-feud-that-spawned-adidas-and-puma.htm",
+  "https://www.infranken.de/lk/erlangenhoechstadt/endgueltig-frieden-zwischen-adidas-und-puma-in-herzogenaurach-art-3037222",
+  "https://www.celebritynetworth.com/articles/how-much-does/the-time-soccer-legend-pele-got-paid-120000-to-tie-his-shoes/",
+  "Deutsches Patent- und Markenamt: Schraubstollen (Alexander Salot, Anmeldung 1949)",
+  "DFB: Berner Helden, 4. Juli 1954",
+  "The Malay Mail / dpa: Herzogenaurach, zwei Marken, eine Stadt",
+  "New Zealand Herald: World Cup feud runneth over",
+  "adidas Factsheet: 75 Jahre adidas",
+  "Börsen-Zeitung und IHK Nürnberg: Umsatz Adidas 2024",
+  "dpa: Umsatz Puma 2024"
+ ],
+ "figuren": {
+  "adi": {
+   "jacke": "braun",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "stimme": 0.98
+  },
+  "rudi": {
+   "jacke": "tuerkis",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "groesse": "gross",
+   "stimme": 0.9
+  },
+  "adi_k": {
+   "jacke": "braun",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "groesse": "kind"
+  },
+  "rudi_k": {
+   "jacke": "tuerkis",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "groesse": "klein"
+  },
+  "vater": {
+   "jacke": "grau",
+   "hose": "braun",
+   "haare": "kurz",
+   "haarfarbe": "grau",
+   "stimme": 0.82
+  },
+  "mutter": {
+   "jacke": "rosa",
+   "hose": "lila",
+   "haare": "dutt",
+   "haarfarbe": "braun"
+  },
+  "helfer": {
+   "jacke": "orange",
+   "hose": "blau",
+   "haare": "kurz",
+   "haarfarbe": "#c9642f"
+  },
+  "kaethe": {
+   "jacke": "gelb",
+   "hose": "braun",
+   "haare": "dutt",
+   "haarfarbe": "gelb"
+  },
+  "friedl": {
+   "jacke": "hellblau",
+   "hose": "schwarz",
+   "haare": "locken",
+   "haarfarbe": "schwarz"
+  },
+  "frau": {
+   "jacke": "rosa",
+   "hose": "blau",
+   "haare": "lang",
+   "haarfarbe": "braun"
+  },
+  "mann": {
+   "jacke": "blau",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "hut": "krempe"
+  },
+  "kind": {
+   "jacke": "gelb",
+   "hose": "blau",
+   "haare": "kurz",
+   "haarfarbe": "#c9642f",
+   "groesse": "kind"
+  },
+  "oma": {
+   "jacke": "lila",
+   "hose": "grau",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau"
+  },
+  "baecker": {
+   "jacke": "weiss",
+   "hose": "hellgrau",
+   "hut": "koch",
+   "haare": "kurz",
+   "haarfarbe": "braun"
+  },
+  "wirt": {
+   "jacke": "rot",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "grau"
+  },
+  "archivar": {
+   "jacke": "gruen",
+   "hose": "braun",
+   "haare": "kurz",
+   "haarfarbe": "hellgrau"
+  },
+  "beamter": {
+   "jacke": "grau",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "braun"
+  },
+  "radke": {
+   "jacke": "weiss",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "gelb"
+  },
+  "lauf1": {
+   "jacke": "rot",
+   "hose": "weiss",
+   "haare": "zopf",
+   "haarfarbe": "braun"
+  },
+  "lauf2": {
+   "jacke": "gelb",
+   "hose": "blau",
+   "haare": "kurz",
+   "haarfarbe": "schwarz"
+  },
+  "owens": {
+   "jacke": "weiss",
+   "hose": "blau",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "haut": "#7a4b32"
+  },
+  "junge": {
+   "jacke": "blau",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "braun"
+  },
+  "maedchen": {
+   "jacke": "rot",
+   "hose": "schwarz",
+   "haare": "zopf",
+   "haarfarbe": "#c9642f"
+  },
+  "spieler1": {
+   "jacke": "blau",
+   "hose": "weiss",
+   "haare": "kurz",
+   "haarfarbe": "braun"
+  },
+  "spieler2": {
+   "jacke": "rot",
+   "hose": "weiss",
+   "haare": "kurz",
+   "haarfarbe": "schwarz"
+  },
+  "ungarn1": {
+   "jacke": "rot",
+   "hose": "weiss",
+   "haare": "kurz",
+   "haarfarbe": "schwarz"
+  },
+  "ungarn2": {
+   "jacke": "rot",
+   "hose": "weiss",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "groesse": "gross"
+  },
+  "ungarn3": {
+   "jacke": "rot",
+   "hose": "weiss",
+   "haare": "kurz",
+   "haarfarbe": "schwarz"
+  },
+  "rahn": {
+   "jacke": "weiss",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "braun"
+  },
+  "spieler3": {
+   "jacke": "weiss",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "gelb"
+  },
+  "torwart": {
+   "jacke": "gruen",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "gelb"
+  },
+  "trainer": {
+   "jacke": "gruen",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "hellgrau",
+   "hut": "krempe",
+   "stimme": 0.92
+  },
+  "pele": {
+   "jacke": "gelb",
+   "hose": "blau",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "haut": "#6b4029"
+  },
+  "schiri": {
+   "jacke": "schwarz",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "grau"
+  },
+  "chef_a": {
+   "jacke": "blau",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "braun"
+  },
+  "chef_p": {
+   "jacke": "rot",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "schwarz"
+  }
+ },
+ "szenen": [
+  {"text": "In dieser Stadt schauen dir die Leute zuerst auf die *Füße*.", "ort": "strasse", "figuren": [{"wer": "frau", "wo": "links", "tut": "schaut", "gefuehl": "schlau", "blick": 40}, {"wer": "mann", "wo": "rechts", "tut": "steht", "gefuehl": "schock", "blick": -30}], "kamera": "ganz", "fokus": "frau"},
+  {"text": "Denn deine Schuhe verraten, auf welcher Seite du stehst.", "ort": "strasse", "dinge": [{"was": "schuh", "wo": [-0.7, 0], "farbe": "blau", "mass": 1.5, "bewegt": "wackelt"}, {"was": "schuh", "wo": [0.7, 0], "farbe": "rot", "mass": 1.5, "spaeter": 0.8}], "kamera": "ganz", "leute": 0},
+  {"text": "Schuld daran sind zwei *Brüder*.", "ort": "fluss", "figuren": [{"wer": "adi", "wo": [-1.5, 0], "tut": "steht", "gefuehl": "wuetend", "schild": "Adi", "blick": 60}, {"wer": "rudi", "wo": [1.5, 0], "tut": "steht", "gefuehl": "wuetend", "schild": "Rudi", "blick": -60}], "kamera": "ganz", "leute": 0, "klang": "donner"},
+  {"text": "Sie haben zusammen Schuhe gemacht. Dann haben sie sich so zerstritten, dass eine ganze Stadt zerbrochen ist.", "ort": "fluss", "figuren": [{"wer": "adi", "wo": [-1.5, 0], "tut": "redet", "gefuehl": "wuetend", "blick": 60}, {"wer": "rudi", "wo": [1.5, 0], "tut": "schuettelt", "gefuehl": "wuetend", "blick": -60}], "kamera": "weit", "effekt": "wackeln", "leute": 0},
+  {"text": "Aus diesem Streit sind zwei der bekanntesten Marken der Welt entstanden.", "ort": "buehne", "dinge": [{"was": "stollenschuh", "wo": [-1, 0], "mass": 1.3, "bewegt": "dreht"}, {"was": "rennschuh", "wo": [1, 0], "mass": 1.3, "bewegt": "dreht", "spaeter": 0.7}], "kamera": "ganz"},
+  {"text": "*Adidas* und *Puma*.", "ort": "buehne", "dinge": [{"was": "schuh", "wo": [-1, 0], "farbe": "blau", "mass": 1.4, "schild": "Adidas", "bewegt": "huepft"}, {"was": "schuh", "wo": [1, 0], "farbe": "rot", "mass": 1.4, "schild": "Puma", "bewegt": "huepft"}], "kamera": "ganz", "effekt": "konfetti", "klang": "trommel", "pause": 0.5},
+  {"text": "Und das Verrückteste daran:", "ort": "strasse", "figuren": [{"wer": "mann", "wo": "mitte", "tut": "psst", "gefuehl": "schlau"}], "kamera": "nah"},
+  {"text": "Bis heute weiß niemand sicher, worum es in diesem Streit wirklich ging.", "ort": "platz", "dinge": [{"was": "frage", "wo": [0, 0], "mass": 1.7, "bewegt": "schwebt"}], "menge": {"n": 8, "form": "kreis", "tut": ["denkt", "schaut"]}, "kamera": "weit", "pause": 0.9},
+  {"text": "Wir sind in *Herzogenaurach*, einer kleinen Stadt in Franken.", "ort": "platz", "karte": {"von": "europa", "nach": [10.9, 49.9, 7], "laender": {"Germany": "gelb"}, "orte": [{"name": "Herzogenaurach", "pos": [10.88, 49.57], "ab": 1.6}]}, "kapitel": "Die Waschküche", "musik": "warm"},
+  {"text": "Hier werden um 1900 zwei Jungen geboren.", "ort": "strasse", "figuren": [{"wer": "rudi_k", "wo": "links", "tut": "winkt", "gefuehl": "froh", "schild": "Rudolf, 1898"}, {"wer": "adi_k", "wo": "rechts", "tut": "steht", "gefuehl": "froh", "schild": "Adolf, 1900"}], "kamera": "ganz", "licht": "morgen"},
+  {"text": "Rudolf, den alle *Rudi* nennen. Und Adolf, den alle *Adi* nennen.", "ort": "strasse", "figuren": [{"wer": "rudi_k", "wo": "links", "tut": "jubelt"}, {"wer": "adi_k", "wo": "rechts", "tut": "denkt", "gefuehl": "schlau"}], "kamera": "halb", "licht": "morgen"},
+  {"text": "Der Vater arbeitet als Schuhmacher. Die Mutter wäscht für andere Leute die Wäsche.", "ort": "werkstatt", "figuren": [{"wer": "vater", "wo": [-1.0, 0.2], "tut": "haelt", "traegt": {"was": "hammer", "wo": "hand"}, "schild": "Vater"}, {"wer": "mutter", "wo": [1.1, 0.2], "tut": "steht", "schild": "Mutter"}], "dinge": [{"was": "waschzuber", "wo": [1.9, 0.9]}], "kamera": "ganz"},
+  {"text": "Dann kommt der Erste Weltkrieg. Als er vorbei ist, liegt überall altes Zeug von der Armee herum.", "ort": "wiese", "dinge": [{"was": "stiefel", "wo": [-1.2, 0]}, {"was": "rucksack", "wo": [0, 0.3]}, {"was": "kiste", "wo": [1.1, 0.2]}, {"was": "stiefel", "wo": [1.8, -0.3], "dreh": 60}], "licht": "abend", "kamera": "ganz", "leute": 0, "effekt": "grau", "zahl": "1918"},
+  {"text": "Und Adi hat eine *Idee*.", "ort": "strasse", "figuren": [{"wer": "adi", "wo": "mitte", "tut": "staunt", "gefuehl": "froh"}], "kamera": "nah", "klang": "zauber"},
+  {"text": "Er räumt die Waschküche seiner Mutter leer und macht eine Werkstatt daraus.", "ort": "werkstatt", "figuren": [{"wer": "adi", "wo": [-0.4, 0], "tut": "schiebt", "gefuehl": "froh", "blick": 60}, {"wer": "mutter", "wo": [-1.9, 0.8], "tut": "schuettelt", "gefuehl": "schock"}], "dinge": [{"was": "waschzuber", "wo": [0.9, 0], "bewegt": "geht_weg"}], "kamera": "ganz", "klang": "knarz"},
+  {"text": "Aus alten Helmen und Brotbeuteln schneidet er Sohlen.", "ort": "werkstatt", "figuren": [{"wer": "adi", "wo": "links", "tut": "haelt", "traegt": {"was": "hammer", "wo": "hand"}}], "dinge": [{"was": "leder", "wo": [0.9, 0]}, {"was": "rucksack", "wo": [1.8, 0.4]}], "kamera": "ganz"},
+  {"text": "Aus Fallschirmseide näht er Hausschuhe.", "ort": "werkstatt", "figuren": [{"wer": "adi", "wo": "links", "tut": "haelt", "gefuehl": "froh"}], "dinge": [{"was": "naehmaschine", "wo": [0.8, 0], "bewegt": "zittert"}, {"was": "schuh", "wo": [1.9, 0.1], "farbe": "rosa", "spaeter": 1.2}], "kamera": "halb"},
+  {"text": "Und wenn der Strom ausfällt? Dann muss sein erster Mitarbeiter aufs *Fahrrad*.", "ort": "werkstatt", "figuren": [{"wer": "helfer", "wo": [-1.2, 0.3], "tut": "zappelt", "gefuehl": "schock", "hoch": 0.5}], "dinge": [{"was": "fahrrad", "wo": [-1.2, 0.4], "dreh": 0}, {"was": "maschine", "wo": [1.1, 0.2]}], "kamera": "ganz", "licht": "nacht", "klang": "klingel"},
+  {"text": "Er strampelt, und das Rad treibt die Maschine an.", "ort": "werkstatt", "figuren": [{"wer": "helfer", "wo": [-1.2, 0.3], "tut": "rennt", "gefuehl": "schock", "hoch": 0.5, "bewegt": "zittert"}, {"wer": "adi", "wo": [2.2, 0.4], "tut": "klatscht"}], "dinge": [{"was": "fahrrad", "wo": [-1.2, 0.4], "dreh": 0, "bewegt": "zittert"}, {"was": "maschine", "wo": [1.1, 0.2], "bewegt": "zittert"}], "kamera": "ganz"},
+  {"text": "Adi hat dabei nur ein Ziel. Jeder Sport soll seinen eigenen Schuh bekommen.", "ort": "park", "figuren": [{"wer": "adi", "wo": "ganzlinks", "tut": "denkt", "gefuehl": "schlau"}], "dinge": [{"was": "rennschuh", "wo": [-0.2, 0], "spaeter": 0.6}, {"was": "stollenschuh", "wo": [0.8, 0], "spaeter": 1.2}, {"was": "schuh", "wo": [1.8, 0], "farbe": "gelb", "spaeter": 1.8}], "kamera": "ganz", "leute": 2},
+  {"text": "Bald steigt sein Bruder Rudi mit ein.", "ort": "strasse", "figuren": [{"wer": "adi", "wo": [-1.0, 0], "tut": "winkt"}, {"wer": "rudi", "wo": [0.9, 0], "tut": "geht", "gefuehl": "froh", "bewegt": "kommt"}], "kamera": "ganz"},
+  {"text": "1924 steht es offiziell auf dem Papier. *Gebrüder Dassler*, Schuhfabrik.", "ort": "buero", "figuren": [{"wer": "adi", "wo": [-1.3, 0], "tut": "nickt", "gefuehl": "froh"}, {"wer": "rudi", "wo": [-0.3, 0.1], "tut": "jubelt"}], "dinge": [{"was": "vertrag", "wo": [1.2, 0], "mass": 1.2}], "kamera": "ganz", "zahl": "1924", "klang": "klingel"},
+  {"text": "Die beiden könnten kaum verschiedener sein.", "ort": "platz", "figuren": [{"wer": "adi", "wo": "links", "tut": "steht", "gefuehl": "neutral"}, {"wer": "rudi", "wo": "rechts", "tut": "tanzt", "gefuehl": "froh"}], "kamera": "ganz", "kapitel": "Der Stille und der Laute", "musik": "light"},
+  {"text": "Adi ist still. Er tüftelt den ganzen Tag an seinen Schuhen.", "ort": "werkstatt", "figuren": [{"wer": "adi", "wo": "mitte", "tut": "kniet", "gefuehl": "schlau"}], "dinge": [{"was": "stollenschuh", "wo": [0.9, 0.1]}, {"was": "hammer", "wo": [-0.9, 0.2]}], "kamera": "halb"},
+  {"text": "Rudi ist laut. Er kann jedem alles verkaufen.", "ort": "laden", "figuren": [{"wer": "rudi", "wo": "links", "tut": "redet", "gefuehl": "froh"}, {"wer": "frau", "wo": "rechts", "tut": "staunt", "gefuehl": "froh"}], "dinge": [{"was": "schuh", "wo": "hand:rudi", "farbe": "gelb"}], "kamera": "ganz"},
+  {"text": "„Das ist der schnellste Schuh der Welt!“", "ort": "laden", "figuren": [{"wer": "rudi", "wo": "links", "tut": "jubelt", "gefuehl": "froh"}, {"wer": "frau", "wo": "rechts", "tut": "klatscht"}], "dinge": [{"was": "rennschuh", "wo": [0, -0.4], "mass": 0.8, "bewegt": "huepft"}], "sagt": "rudi", "kamera": "halb"},
+  {"text": "Zusammen sind sie unschlagbar.", "ort": "strasse", "figuren": [{"wer": "adi", "wo": [-0.5, 0], "tut": "jubelt"}, {"wer": "rudi", "wo": [0.5, 0], "tut": "jubelt"}], "kamera": "ganz", "effekt": "konfetti"},
+  {"text": "1928 läuft die Deutsche Lina Radke in Amsterdam über achthundert Meter.", "ort": "laufbahn", "figuren": [{"wer": "radke", "wo": [0, 0], "tut": "rennt", "gefuehl": "schlau", "schild": "Lina Radke"}, {"wer": "lauf1", "wo": [-1.4, 0.9], "tut": "rennt"}, {"wer": "lauf2", "wo": [-2.0, -0.6], "tut": "rennt"}], "kamera": "weit", "zahl": "1928", "zahl_text": "Amsterdam", "jubel": 1},
+  {"text": "Sie gewinnt *Gold*. An den Füßen trägt sie Schuhe aus Herzogenaurach.", "ort": "laufbahn", "figuren": [{"wer": "radke", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "medaille", "wo": [1.1, 0], "mass": 1.1, "spaeter": 0.4}, {"was": "rennschuh", "wo": [-1.1, 0], "spaeter": 1.4}], "kamera": "ganz", "jubel": 1, "effekt": "konfetti"},
+  {"text": "Und dann kommt das Jahr 1936. Olympische Spiele in Berlin.", "ort": "platz", "karte": {"von": [11, 50.5, 9], "laender": {"Germany": "gelb"}, "orte": [{"name": "Herzogenaurach", "pos": [10.88, 49.57], "ab": 0.2}, {"name": "Berlin", "pos": [13.4, 52.5], "ab": 1.1, "farbe": "blau"}], "wege": [{"von": [10.88, 49.57], "nach": [13.4, 52.5], "ding": "koffer", "ab": 1.3}]}, "zahl": "1936"},
+  {"text": "Die Brüder packen einen Koffer voller Schuhe und fahren hin.", "ort": "bahnhof", "figuren": [{"wer": "rudi", "wo": [-0.6, 0], "tut": "geht", "gefuehl": "froh", "traegt": {"was": "koffer", "wo": "hand"}}, {"wer": "adi", "wo": [-1.7, 0.2], "tut": "schleppt", "gefuehl": "froh", "traegt": "koffer"}], "kamera": "weit", "zug": "steht", "klang": "pfiff_hoch", "leute": 2},
+  {"text": "Sie wollen, dass ein ganz bestimmter Mann sie trägt.", "ort": "kabine", "figuren": [{"wer": "owens", "wo": "mitte", "tut": "steht", "gefuehl": "neutral", "schild": "Jesse Owens"}], "dinge": [{"was": "koffer", "wo": [1.2, 0]}], "kamera": "ganz"},
+  {"text": "Jesse *Owens*, der schnellste Mann aus Amerika.", "ort": "laufbahn", "figuren": [{"wer": "owens", "wo": "mitte", "tut": "rennt", "gefuehl": "schlau"}], "kamera": "halb", "jubel": 1},
+  {"text": "Zur ganzen Wahrheit gehört: Beide Brüder sind da schon seit drei Jahren in Hitlers Partei.", "ort": "buero", "figuren": [{"wer": "adi", "wo": "links", "tut": "traurig", "gefuehl": "neutral"}, {"wer": "rudi", "wo": "rechts", "tut": "steht", "gefuehl": "neutral"}], "dinge": [{"was": "vertrag", "wo": [0, -0.3]}], "kamera": "ganz", "licht": "nacht", "effekt": "grau", "musik": "tension", "zahl": "1933"},
+  {"text": "Und trotzdem stecken sie einem schwarzen Amerikaner ihre Schuhe zu.", "ort": "kabine", "figuren": [{"wer": "rudi", "wo": [-1, 0], "tut": "haelt", "gefuehl": "schlau", "blick": 60}, {"wer": "owens", "wo": [0.8, 0], "tut": "staunt", "gefuehl": "froh", "blick": -40}], "dinge": [{"was": "rennschuh", "wo": [-0.1, -0.4], "mass": 0.9}], "kamera": "ganz"},
+  {"text": "Owens zieht sie an. Und er holt *vier* Goldmedaillen.", "ort": "laufbahn", "figuren": [{"wer": "owens", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "medaille", "wo": [-1.7, 0], "spaeter": 0.9}, {"was": "medaille", "wo": [-0.9, 0.4], "spaeter": 1.2}, {"was": "medaille", "wo": [0.9, 0.4], "spaeter": 1.5}, {"was": "medaille", "wo": [1.7, 0], "spaeter": 1.8}], "kamera": "ganz", "zahl": "4 × Gold", "jubel": 1, "effekt": "konfetti", "klang": "trommel"},
+  {"text": "Jetzt wollen alle Sportler diese Schuhe haben.", "ort": "fabrik", "figuren": [{"wer": "adi", "wo": "links", "tut": "jubelt"}, {"wer": "rudi", "wo": "rechts", "tut": "redet", "gefuehl": "froh"}], "dinge": [{"was": "papierstapel", "wo": [0, -0.2], "bewegt": "waechst"}], "kamera": "ganz"},
+  {"text": "Laut dem Magazin Time verkaufen die Brüder kurz vor dem Krieg rund zweihunderttausend Paar im Jahr.", "ort": "fabrik", "menge": {"was": ["rennschuh", "schuh", "stollenschuh"], "n": 8, "form": "haufen", "bewegt": "faellt"}, "kamera": "weit", "zahl": "200.000", "zahl_text": "Paar Schuhe im Jahr"},
+  {"text": "Dann beginnt der Zweite Weltkrieg.", "ort": "strasse", "figuren": [{"wer": "mann", "wo": "links", "tut": "schaut", "gefuehl": "traurig"}, {"wer": "kind", "wo": "rechts", "tut": "traurig", "gefuehl": "traurig"}], "kamera": "weit", "licht": "regen", "kapitel": "Der Krieg", "musik": "tension", "zahl": "1939", "klang": "donner", "effekt": "grau"},
+  {"text": "Die Fabrik macht jetzt Stiefel für Soldaten.", "ort": "fabrik", "dinge": [{"was": "stiefel", "wo": [-1.5, 0]}, {"was": "stiefel", "wo": [-0.5, 0]}, {"was": "stiefel", "wo": [0.5, 0]}, {"was": "stiefel", "wo": [1.5, 0]}], "kamera": "ganz", "effekt": "grau"},
+  {"text": "Und am Ende sogar *Waffen*. Statt genäht wird dort geschweißt.", "ort": "fabrik", "figuren": [{"wer": "helfer", "wo": "links", "tut": "haelt", "gefuehl": "neutral"}], "dinge": [{"was": "maschine", "wo": [1.0, 0], "farbe": "grau", "bewegt": "zittert"}], "kamera": "ganz", "licht": "nacht", "effekt": "blitz", "klang": "knarz"},
+  {"text": "Zu Hause ist es auch nicht besser. Beide Familien wohnen mit den Eltern in *einem* Haus.", "ort": "strasse", "figuren": [{"wer": "adi", "wo": [-1.6, 0], "tut": "steht", "gefuehl": "wuetend"}, {"wer": "kaethe", "wo": [-2.3, 0.3], "tut": "steht", "gefuehl": "wuetend"}, {"wer": "rudi", "wo": [1.6, 0], "tut": "steht", "gefuehl": "wuetend"}, {"wer": "friedl", "wo": [2.3, 0.3], "tut": "steht", "gefuehl": "wuetend"}], "dinge": [{"was": "haus", "wo": [0, 1.6], "mass": 1.1}], "kamera": "weit", "licht": "abend", "leute": 0},
+  {"text": "Und jetzt kommt die Geschichte, die man sich dort bis heute erzählt. Ob sie stimmt, weiß keiner.", "ort": "wohnzimmer", "figuren": [{"wer": "oma", "wo": "mitte", "tut": "sitzt", "gefuehl": "schlau"}], "dinge": [{"was": "sessel", "wo": [0, 0.5]}, {"was": "kerze", "wo": [1.2, 0]}], "kamera": "ganz", "licht": "nacht", "effekt": "traum"},
+  {"text": "Eine Nacht im Krieg. Die Sirenen heulen, und alle rennen in den Keller.", "ort": "strasse", "figuren": [{"wer": "adi", "wo": [-0.8, 0], "tut": "rennt", "gefuehl": "schock"}, {"wer": "kaethe", "wo": [-1.8, 0.4], "tut": "rennt", "gefuehl": "schock"}], "kamera": "weit", "licht": "nacht", "effekt": "wackeln", "klang": "donner", "leute": 0},
+  {"text": "Rudi sitzt mit seiner Familie schon unten.", "ort": "bunker", "figuren": [{"wer": "rudi", "wo": [0.4, 0.4], "tut": "sitzt", "gefuehl": "neutral"}, {"wer": "friedl", "wo": [1.3, 0.4], "tut": "sitzt", "gefuehl": "traurig"}], "dinge": [{"was": "kerze", "wo": [-1.2, 0]}], "kamera": "ganz", "licht": "nacht"},
+  {"text": "Dann kommt Adi herein und schimpft.", "ort": "bunker", "figuren": [{"wer": "adi", "wo": [-1.6, 0], "tut": "geht", "gefuehl": "wuetend", "bewegt": "kommt", "blick": 60}, {"wer": "rudi", "wo": [0.6, 0.4], "tut": "sitzt", "gefuehl": "neutral"}, {"wer": "friedl", "wo": [1.5, 0.4], "tut": "sitzt", "gefuehl": "traurig"}], "kamera": "ganz", "licht": "nacht", "klang": "tuer"},
+  {"text": "„Da sind die Mistkerle ja schon wieder!“", "ort": "bunker", "figuren": [{"wer": "adi", "wo": "mitte", "tut": "ruft", "gefuehl": "wuetend"}], "sagt": "adi", "kamera": "nah", "licht": "nacht"},
+  {"text": "Er meint die *Flugzeuge*.", "ort": "wolken", "dinge": [{"was": "rakete", "wo": [-1.5, 0, 0.8], "bewegt": "fliegt", "farbe": "grau"}, {"was": "rakete", "wo": [0.6, 0.8, 1.4], "bewegt": "fliegt", "farbe": "grau"}], "kamera": "weit", "licht": "nacht"},
+  {"text": "Rudi denkt, er meint *ihn*.", "ort": "bunker", "figuren": [{"wer": "rudi", "wo": "mitte", "tut": "erschrickt", "gefuehl": "wuetend"}], "kamera": "nah", "licht": "nacht", "klang": "dumpf", "wendung": true, "pause": 0.6},
+  {"text": "Nach dem Krieg sperren die Amerikaner Rudi ein. Ungefähr ein ganzes Jahr lang.", "ort": "zelle", "figuren": [{"wer": "rudi", "wo": "mitte", "tut": "sitzt", "gefuehl": "traurig"}], "kamera": "ganz", "zahl": "1945", "klang": "tuer"},
+  {"text": "Und in der Zelle hat er viel Zeit zum Nachdenken. Wer hat mich verraten?", "ort": "zelle", "figuren": [{"wer": "rudi", "wo": "mitte", "tut": "denkt", "gefuehl": "wuetend"}], "dinge": [{"was": "frage", "wo": [1.3, 0], "mass": 0.9, "bewegt": "schwebt", "spaeter": 1.6}], "kamera": "halb", "licht": "nacht"},
+  {"text": "Für ihn gibt es nur eine Antwort. Sein eigener *Bruder*.", "ort": "zelle", "figuren": [{"wer": "rudi", "wo": "mitte", "tut": "zeigt", "gefuehl": "wuetend"}], "kamera": "nah", "licht": "nacht", "effekt": "wackeln"},
+  {"text": "Andere sagen, die Frauen der beiden hätten sich nicht ausstehen können.", "ort": "kueche", "figuren": [{"wer": "kaethe", "wo": "links", "tut": "schuettelt", "gefuehl": "wuetend", "blick": 50}, {"wer": "friedl", "wo": "rechts", "tut": "schuettelt", "gefuehl": "wuetend", "blick": -50}], "dinge": [{"was": "topf", "wo": [0, -0.2], "bewegt": "wackelt"}], "kamera": "ganz"},
+  {"text": "Der Archivar der Stadt sagt: Den echten Grund wird man wohl nie erfahren.", "ort": "buero", "figuren": [{"wer": "archivar", "wo": "links", "tut": "schuettelt", "gefuehl": "neutral", "schild": "Stadtarchivar"}], "dinge": [{"was": "papierstapel", "wo": [0.7, 0]}, {"was": "lupe", "wo": [1.6, 0]}], "kamera": "ganz"},
+  {"text": "1948 reden die Brüder nur noch über eins. Wer bekommt *was*?", "ort": "fabrik", "figuren": [{"wer": "adi", "wo": "links", "tut": "redet", "gefuehl": "wuetend", "blick": 50}, {"wer": "rudi", "wo": "rechts", "tut": "redet", "gefuehl": "wuetend", "blick": -50}], "kamera": "ganz", "kapitel": "Alles wird geteilt", "musik": "light", "zahl": "1948"},
+  {"text": "Sie teilen die Maschinen. Sie teilen die Gebäude.", "ort": "fabrik", "figuren": [{"wer": "adi", "wo": [-1.5, 0.2], "tut": "zieht", "gefuehl": "wuetend", "blick": -70}, {"wer": "rudi", "wo": [1.7, 0.2], "tut": "zieht", "gefuehl": "wuetend", "blick": 70}], "dinge": [{"was": "maschine", "wo": [-0.4, 0], "bewegt": "wackelt"}, {"was": "naehmaschine", "wo": [0.7, 0], "bewegt": "wackelt"}], "kamera": "ganz", "klang": "knarz"},
+  {"text": "Und sie teilen sogar die *Leute*. Jeder muss sich entscheiden.", "ort": "platz", "figuren": [{"wer": "adi", "wo": [-2.0, 0], "tut": "winkt", "gefuehl": "schlau"}, {"wer": "rudi", "wo": [2.0, 0], "tut": "winkt", "gefuehl": "schlau"}], "menge": {"n": 9, "form": "reihe", "tut": ["schaut", "denkt", "steht"], "gefuehl": "schock"}, "kamera": "weit"},
+  {"text": "Ungefähr zwei Drittel bleiben bei Adi. Ein Drittel geht mit Rudi.", "ort": "buehne", "balken": [{"name": "bei Adi", "wert": 2, "text": "zwei Drittel", "farbe": "blau"}, {"name": "bei Rudi", "wert": 1, "text": "ein Drittel", "farbe": "rot"}], "kamera": "ganz"},
+  {"text": "Rudi packt seine Sachen und zieht auf die andere Seite vom Fluss.", "ort": "fluss", "figuren": [{"wer": "rudi", "wo": [0, 0], "tut": "schleppt", "gefuehl": "wuetend", "traegt": "koffer", "blick": 75}, {"wer": "adi", "wo": [-2.4, 0.3], "tut": "schaut", "gefuehl": "neutral"}], "kamera": "weit", "leute": 0},
+  {"text": "Jetzt stehen da zwei Schuhfabriken. Und dazwischen fließt die *Aurach*.", "ort": "fluss", "dinge": [{"was": "schild", "wo": [-2.2, 0], "text": "ADI"}, {"was": "schild", "wo": [2.2, 0], "text": "RUDI"}], "kamera": "weit", "leute": 0},
+  {"text": "Rudi braucht einen Namen. Aus Rudolf Dassler macht er erst mal *Ruda*.", "ort": "buero", "figuren": [{"wer": "rudi", "wo": "links", "tut": "denkt", "gefuehl": "schlau"}], "dinge": [{"was": "tafel", "wo": [1.1, 0], "text": "RUDA"}], "kamera": "ganz"},
+  {"text": "Das klingt nach nichts. Also nennt er die Firma wie eine Raubkatze: *Puma*.", "ort": "buero", "figuren": [{"wer": "rudi", "wo": "links", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "katze", "wo": [0.9, 0], "farbe": "schwarz", "mass": 1.5, "bewegt": "huepft"}], "kamera": "ganz", "klang": "zauber"},
+  {"text": "Adi nimmt seinen Spitznamen und die ersten Buchstaben von Dassler.", "ort": "werkstatt", "figuren": [{"wer": "adi", "wo": "links", "tut": "zeigt", "gefuehl": "schlau"}], "dinge": [{"was": "tafel", "wo": [1.1, 0], "text": "ADI+DAS"}], "kamera": "ganz"},
+  {"text": "*Adidas*. Am 18. August 1949 wird die Firma eingetragen, mit 47 Mitarbeitern.", "ort": "fabrik", "figuren": [{"wer": "adi", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "menge": {"n": 6, "form": "reihe", "tut": ["klatscht", "jubelt"]}, "kamera": "ganz", "zahl": "1949", "zahl_text": "47 Mitarbeiter", "effekt": "konfetti"},
+  {"text": "Unter vier Augen haben die beiden danach nie wieder miteinander gesprochen.", "ort": "fluss", "figuren": [{"wer": "adi", "wo": [-1.6, 0], "tut": "steht", "gefuehl": "traurig", "blick": -70}, {"wer": "rudi", "wo": [1.6, 0], "tut": "steht", "gefuehl": "traurig", "blick": 70}], "kamera": "ganz", "licht": "abend", "leute": 0, "pause": 1.2},
+  {"text": "Und jetzt wird es richtig verrückt. Denn die ganze Stadt macht *mit*.", "ort": "strasse", "figuren": [{"wer": "frau", "wo": "links", "tut": "ruft", "gefuehl": "wuetend", "blick": 50}, {"wer": "mann", "wo": "rechts", "tut": "ruft", "gefuehl": "wuetend", "blick": -50}], "kamera": "ganz", "kapitel": "Die geteilte Stadt", "musik": "light"},
+  {"text": "Fast jeder arbeitet bei einer von beiden Firmen. Oder jemand aus der Familie.", "ort": "fluss", "menge": {"n": 10, "form": "strasse", "tut": ["geht", "redet"]}, "kamera": "weit", "licht": "morgen"},
+  {"text": "Jede Seite hat ihren eigenen Bäcker.", "ort": "platz", "figuren": [{"wer": "baecker", "wo": "links", "tut": "winkt", "gefuehl": "froh"}], "dinge": [{"was": "marktstand", "wo": [1.2, 0.8]}, {"was": "broetchen", "wo": [0.2, -0.2], "mass": 1.3}], "kamera": "ganz"},
+  {"text": "Ihre eigene Kneipe.", "ort": "laden", "figuren": [{"wer": "mann", "wo": "links", "tut": "redet", "gefuehl": "froh"}, {"wer": "wirt", "wo": "rechts", "tut": "nickt", "gefuehl": "froh"}], "dinge": [{"was": "tisch", "wo": [0, -0.1]}], "kamera": "ganz"},
+  {"text": "Sogar ihren eigenen *Steinmetz* für die Gräber.", "ort": "friedhof", "figuren": [{"wer": "vater", "wo": "links", "tut": "haelt", "gefuehl": "neutral", "traegt": {"was": "hammer", "wo": "hand"}}], "dinge": [{"was": "grabstein", "wo": [1.0, 0], "text": "?"}], "kamera": "ganz", "klang": "klopf"},
+  {"text": "Und natürlich zwei Fußballvereine. In dem einen trägt man Adidas, in dem anderen Puma.", "ort": "stadion", "figuren": [{"wer": "spieler1", "wo": [-1.1, 0], "tut": "rennt", "gefuehl": "wuetend", "blick": 60}, {"wer": "spieler2", "wo": [1.1, 0], "tut": "rennt", "gefuehl": "wuetend", "blick": -60}], "dinge": [{"was": "ball", "wo": [0, -0.1], "bewegt": "huepft"}], "kamera": "ganz", "tafel": "A : P", "jubel": 1},
+  {"text": "Du bist auf der einen Seite und verliebst dich in jemanden von drüben?", "ort": "fluss", "figuren": [{"wer": "junge", "wo": [-1.3, 0], "tut": "staunt", "gefuehl": "froh", "blick": 50}, {"wer": "maedchen", "wo": [1.3, 0], "tut": "winkt", "gefuehl": "froh", "blick": -50}], "dinge": [{"was": "herz", "wo": [0, -0.1, 1.4], "bewegt": "schwebt"}], "kamera": "ganz", "leute": 0},
+  {"text": "„Mit so einem brauchst du hier gar nicht aufzutauchen!“", "ort": "fluss", "figuren": [{"wer": "junge", "wo": [-1.5, 0], "tut": "erschrickt", "gefuehl": "schock"}, {"wer": "vater", "wo": [1.0, 0], "tut": "ruft", "gefuehl": "wuetend", "blick": -40}, {"wer": "maedchen", "wo": [1.9, 0.3], "tut": "traurig", "gefuehl": "traurig"}], "sagt": "vater", "kamera": "halb", "leute": 0},
+  {"text": "Eine Bäckerfamilie erzählt, dass bei ihnen immer *beide* Marken im Auto lagen.", "ort": "strasse", "figuren": [{"wer": "baecker", "wo": [-1.5, 0], "tut": "zeigt", "gefuehl": "schlau"}], "dinge": [{"was": "auto", "wo": [0.3, 0.4], "dreh": 60, "farbe": "gelb"}, {"was": "schuh", "wo": [-0.5, -0.6], "farbe": "blau"}, {"was": "schuh", "wo": [0.6, -0.8], "farbe": "rot"}], "kamera": "ganz", "leute": 1},
+  {"text": "Zwei Paar Schuhe. Je nachdem, zu welchem Kunden sie gerade mussten.", "ort": "strasse", "figuren": [{"wer": "baecker", "wo": "mitte", "tut": "schaut", "gefuehl": "schlau"}], "dinge": [{"was": "schuh", "wo": [-1, 0], "farbe": "blau", "bewegt": "huepft"}, {"was": "schuh", "wo": [1, 0], "farbe": "rot", "bewegt": "huepft"}], "kamera": "ganz", "leute": 0},
+  {"text": "Bevor die Leute *Hallo* sagten, schauten sie erst nach unten.", "ort": "strasse", "figuren": [{"wer": "frau", "wo": "links", "tut": "verbeugt", "gefuehl": "schlau", "blick": 60}, {"wer": "mann", "wo": "rechts", "tut": "verbeugt", "gefuehl": "schlau", "blick": -60}], "kamera": "ganz"},
+  {"text": "Darum hat Herzogenaurach bis heute einen Spitznamen.", "ort": "platz", "karte": {"von": [10.9, 49.9, 7], "nach": [10.9, 49.7, 3], "laender": {"Germany": "gelb"}, "orte": [{"name": "Herzogenaurach", "pos": [10.88, 49.57], "ab": 0.2}]}},
+  {"text": "Die Stadt des *gesenkten Blicks*.", "ort": "strasse", "menge": {"n": 10, "form": "strasse", "tut": ["traurig", "geht"], "gefuehl": "neutral"}, "kamera": "weit", "licht": "abend", "pause": 1.1},
+  {"text": "Vierter Juli *1954*. In Bern steht Deutschland im Finale der Weltmeisterschaft.", "ort": "stadion", "karte": {"von": [9.5, 48.6, 9], "laender": {"Germany": "gelb", "Switzerland": "rot"}, "orte": [{"name": "Herzogenaurach", "pos": [10.88, 49.57], "ab": 0.2}, {"name": "Bern", "pos": [7.45, 46.95], "ab": 1.2, "farbe": "weiss"}], "wege": [{"von": [10.88, 49.57], "nach": [7.45, 46.95], "ding": "ball", "ab": 1.4}]}, "kapitel": "Der Regen von Bern", "musik": "tension", "zahl": "1954"},
+  {"text": "Der Gegner heißt Ungarn. Und Ungarn hat seit 32 Spielen nicht mehr verloren.", "ort": "stadion", "figuren": [{"wer": "ungarn1", "wo": [-0.9, 0], "tut": "steht", "gefuehl": "schlau"}, {"wer": "ungarn2", "wo": [0, 0.3], "tut": "steht", "gefuehl": "schlau"}, {"wer": "ungarn3", "wo": [0.9, 0], "tut": "steht", "gefuehl": "schlau"}], "kamera": "ganz", "licht": "regen", "tafel": "0 : 0", "zahl": "32", "zahl_text": "Spiele ohne Niederlage"},
+  {"text": "Nach acht Minuten steht es *null zu zwei*.", "ort": "stadion", "figuren": [{"wer": "ungarn1", "wo": [1.0, 0], "tut": "jubelt", "gefuehl": "froh"}, {"wer": "torwart", "wo": [-0.9, 0.3], "tut": "kniet", "gefuehl": "traurig"}], "dinge": [{"was": "ball", "wo": [0, 0.2]}], "kamera": "ganz", "licht": "regen", "tafel": "0 : 2", "jubel": 1, "klang": "pfiff_runter"},
+  {"text": "Und es regnet und regnet. Der Rasen ist nur noch *Matsch*.", "ort": "stadion", "figuren": [{"wer": "rahn", "wo": "mitte", "tut": "faellt", "gefuehl": "schock"}], "kamera": "ganz", "licht": "regen", "tafel": "0 : 2", "effekt": "staub"},
+  {"text": "Aber die Deutschen haben einen Mann dabei, der sich mit Schuhen auskennt.", "ort": "kabine", "figuren": [{"wer": "adi", "wo": "mitte", "tut": "denkt", "gefuehl": "schlau", "schild": "Adi Dassler"}], "dinge": [{"was": "stollenschuh", "wo": [1.1, 0]}], "kamera": "ganz"},
+  {"text": "„Adi, stoll *auf*!“", "ort": "kabine", "figuren": [{"wer": "trainer", "wo": "links", "tut": "ruft", "gefuehl": "schlau", "blick": 40}, {"wer": "adi", "wo": "rechts", "tut": "nickt", "gefuehl": "schlau"}], "sagt": "trainer", "kamera": "halb"},
+  {"text": "So soll es der Trainer Sepp Herberger gerufen haben.", "ort": "kabine", "figuren": [{"wer": "trainer", "wo": "mitte", "tut": "zeigt", "gefuehl": "schlau", "schild": "Sepp Herberger"}], "kamera": "halb"},
+  {"text": "Adis Schuhe haben Stollen zum *Schrauben*. Bei Regen kommen einfach längere darunter.", "ort": "kabine", "figuren": [{"wer": "adi", "wo": "links", "tut": "kniet", "gefuehl": "schlau"}], "dinge": [{"was": "stollenschuh", "wo": [0.8, 0], "mass": 1.5, "bewegt": "dreht"}, {"was": "hammer", "wo": [-1.2, 0.3]}], "kamera": "ganz", "klang": "knarz"},
+  {"text": "Und leicht sind sie auch. Mindestens hundert Gramm weniger als die üblichen Schuhe.", "ort": "kabine", "dinge": [{"was": "stollenschuh", "wo": [-0.9, 0], "mass": 1.1, "bewegt": "schwebt"}, {"was": "stiefel", "wo": [0.9, 0], "mass": 1.1}, {"was": "waage", "wo": [0, 0.5]}], "kamera": "ganz", "zahl": "-100 g"},
+  {"text": "Zur Halbzeit steht es schon *zwei zu zwei*.", "ort": "stadion", "figuren": [{"wer": "rahn", "wo": "links", "tut": "jubelt"}, {"wer": "spieler3", "wo": "rechts", "tut": "jubelt"}], "kamera": "weit", "licht": "regen", "tafel": "2 : 2", "jubel": 1},
+  {"text": "Dann die 84. Minute. Helmut Rahn zieht ab.", "ort": "stadion", "figuren": [{"wer": "rahn", "wo": [-1.0, 0], "tut": "rennt", "gefuehl": "schlau", "blick": 60, "schild": "Helmut Rahn"}], "dinge": [{"was": "ball", "wo": [0.3, 0], "bewegt": "fliegt", "dreh": 80}], "kamera": "ganz", "licht": "regen", "tafel": "2 : 2", "zahl": "84. Min."},
+  {"text": "*Tor!* Drei zu zwei. Deutschland ist Weltmeister.", "ort": "stadion", "figuren": [{"wer": "rahn", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "menge": {"n": 7, "form": "reihe", "tut": ["jubelt", "springt"], "aussehen": {"jacke": "weiss", "hose": "schwarz"}}, "kamera": "weit", "licht": "regen", "tafel": "3 : 2", "jubel": 1, "effekt": "konfetti", "klang": "trommel", "wendung": true, "pause": 0.7},
+  {"text": "Millionen reden über das Wunder von Bern. Und viele reden auch über die *Schuhe*.", "ort": "wohnzimmer", "figuren": [{"wer": "mann", "wo": "links", "tut": "jubelt"}, {"wer": "kind", "wo": "mitte", "tut": "springt"}], "dinge": [{"was": "fernseher", "wo": [1.3, 0.2]}], "kamera": "ganz"},
+  {"text": "Nur einer kocht vor Wut. *Rudi*.", "ort": "buero", "figuren": [{"wer": "rudi", "wo": "mitte", "tut": "zappelt", "gefuehl": "wuetend"}], "dinge": [{"was": "radio", "wo": [1.1, 0], "bewegt": "wackelt"}], "kamera": "ganz", "effekt": "wackeln"},
+  {"text": "Denn seine Leute sagen: Schraubstollen hatten wir zuerst.", "ort": "fabrik", "figuren": [{"wer": "rudi", "wo": "links", "tut": "zeigt", "gefuehl": "wuetend"}], "dinge": [{"was": "stollenschuh", "wo": [1, 0], "mass": 1.2}], "kamera": "ganz"},
+  {"text": "Und was sagt das Patentamt?", "ort": "amt", "figuren": [{"wer": "beamter", "wo": "mitte", "tut": "denkt", "gefuehl": "schlau"}], "dinge": [{"was": "papierstapel", "wo": [1.1, 0]}], "kamera": "ganz"},
+  {"text": "Es war *keiner* von beiden. Schon 1949 hat ein anderer die Idee angemeldet. Er hieß Alexander Salot.", "ort": "amt", "figuren": [{"wer": "beamter", "wo": "links", "tut": "schuettelt", "gefuehl": "schlau"}], "dinge": [{"was": "vertrag", "wo": [1.0, 0], "mass": 1.2, "schild": "Alexander Salot"}], "kamera": "ganz", "zahl": "1949", "pause": 1.0},
+  {"text": "Sechzehn Jahre später. Weltmeisterschaft in Mexiko.", "ort": "stadion", "karte": {"von": [-45, 38, 120], "laender": {"Germany": "gelb", "Mexico": "gruen"}, "orte": [{"name": "Mexiko", "pos": [-99.1, 19.4], "ab": 2, "farbe": "gelb"}], "wege": [{"von": [10.88, 49.57], "nach": [-99.1, 19.4], "ab": 0.6}]}, "kapitel": "Der Pelé-Pakt", "musik": "warm", "zahl": "1970"},
+  {"text": "Der größte Star heißt *Pelé*. Und jeder will, dass er seine Schuhe trägt.", "ort": "stadion", "figuren": [{"wer": "pele", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh", "schild": "Pelé"}], "dinge": [{"was": "ball", "wo": [1, 0], "bewegt": "huepft"}], "kamera": "ganz", "tafel": "1970", "jubel": 1},
+  {"text": "Beide Firmen wissen: Wenn wir jetzt anfangen zu bieten, wird das richtig teuer.", "ort": "buero", "dinge": [{"was": "geld", "wo": [-1.4, 0], "bewegt": "waechst"}, {"was": "geld", "wo": [-0.4, 0.2], "bewegt": "waechst"}, {"was": "muenzen", "wo": [0.6, 0], "bewegt": "waechst"}, {"was": "geld", "wo": [1.5, 0.1], "bewegt": "waechst"}], "kamera": "ganz"},
+  {"text": "Also schließen die Feinde einen *Pakt*. Keiner von uns bezahlt Pelé.", "ort": "buero", "figuren": [{"wer": "chef_a", "wo": "links", "tut": "verbeugt", "gefuehl": "schlau", "blick": 60}, {"wer": "chef_p", "wo": "rechts", "tut": "verbeugt", "gefuehl": "schlau", "blick": -60}], "dinge": [{"was": "vertrag", "wo": [0, -0.1]}], "kamera": "ganz"},
+  {"text": "Und Puma hält sich daran.", "ort": "buero", "figuren": [{"wer": "chef_p", "wo": "mitte", "tut": "nickt", "gefuehl": "froh"}], "kamera": "nah"},
+  {"text": "*Nicht*.", "ort": "buero", "figuren": [{"wer": "chef_p", "wo": "mitte", "tut": "psst", "gefuehl": "schlau"}], "dinge": [{"was": "geld", "wo": [1.0, 0], "spaeter": 0.1}], "kamera": "nah", "klang": "dumpf", "pause": 0.8},
+  {"text": "Viertelfinale gegen Peru. Gleich geht es los.", "ort": "stadion", "figuren": [{"wer": "schiri", "wo": "mitte", "tut": "schaut", "gefuehl": "neutral"}], "dinge": [{"was": "ball", "wo": [0.7, 0]}], "kamera": "weit", "tafel": "0 : 0", "klang": "pfiff_hoch"},
+  {"text": "Da bittet Pelé den Schiedsrichter um einen kurzen Moment.", "ort": "stadion", "figuren": [{"wer": "pele", "wo": "links", "tut": "winkt", "gefuehl": "schlau", "blick": 30}, {"wer": "schiri", "wo": "rechts", "tut": "nickt", "gefuehl": "neutral", "blick": -30}], "kamera": "ganz"},
+  {"text": "Er kniet sich hin. Und bindet sich ganz langsam die *Schuhe* zu.", "ort": "stadion", "figuren": [{"wer": "pele", "wo": "mitte", "tut": "kniet", "gefuehl": "schlau"}], "kamera": "halb", "licht": "tag"},
+  {"text": "Millionen Menschen auf der ganzen Welt schauen dabei zu.", "ort": "wohnzimmer", "figuren": [{"wer": "mann", "wo": "links", "tut": "staunt"}, {"wer": "frau", "wo": "mitte", "tut": "staunt"}], "dinge": [{"was": "fernseher", "wo": [1.3, 0.2], "bewegt": "wackelt"}], "kamera": "ganz", "licht": "nacht"},
+  {"text": "Und sehen genau, was er an den Füßen hat. *Puma*.", "ort": "buehne", "dinge": [{"was": "stollenschuh", "wo": [0, 0], "mass": 2, "bewegt": "dreht"}, {"was": "katze", "wo": [1.6, 0.2], "farbe": "schwarz", "mass": 1.2, "bewegt": "huepft", "spaeter": 1.2}], "kamera": "ganz", "klang": "zauber"},
+  {"text": "120.000 Dollar soll er dafür bekommen haben.", "ort": "buehne", "dinge": [{"was": "geld", "wo": [-1.2, 0], "bewegt": "faellt"}, {"was": "geld", "wo": [0, 0.2], "bewegt": "faellt"}, {"was": "geld", "wo": [1.2, 0], "bewegt": "faellt"}], "kamera": "ganz", "zahl": "120.000 $", "klang": "muenze"},
+  {"text": "Bei Adidas war man, sagen wir mal, nicht begeistert.", "ort": "buero", "figuren": [{"wer": "chef_a", "wo": "mitte", "tut": "zappelt", "gefuehl": "wuetend"}], "dinge": [{"was": "telefon", "wo": [1.1, 0], "bewegt": "wackelt"}], "kamera": "ganz", "effekt": "wackeln", "pause": 1.0},
+  {"text": "1974 stirbt Rudi. Vier Jahre später stirbt auch Adi.", "ort": "friedhof", "dinge": [{"was": "grabstein", "wo": [-1.3, 0], "text": "1974", "schild": "Rudolf"}, {"was": "grabstein", "wo": [1.3, 0], "text": "1978", "schild": "Adolf", "spaeter": 1.8}], "kamera": "ganz", "licht": "abend", "kapitel": "Zwei Gräber", "musik": "warm"},
+  {"text": "Sie liegen auf demselben Friedhof. Aber so weit auseinander, wie es nur geht.", "ort": "friedhof", "dinge": [{"was": "grabstein", "wo": [-2.4, -0.2], "text": "1974"}, {"was": "grabstein", "wo": [2.6, 7], "text": "1978"}], "kamera": "weit", "licht": "abend"},
+  {"text": "Erst 2009 passiert etwas, das sich lange keiner vorstellen konnte.", "ort": "fluss", "figuren": [{"wer": "frau", "wo": [-1.3, 0], "tut": "geht", "gefuehl": "froh", "blick": 60}, {"wer": "mann", "wo": [1.3, 0], "tut": "geht", "gefuehl": "froh", "blick": -60}], "kamera": "weit", "licht": "morgen", "zahl": "2009"},
+  {"text": "Leute von Adidas und Leute von Puma spielen zusammen Fußball. In *gemischten* Mannschaften.", "ort": "stadion", "figuren": [{"wer": "spieler1", "wo": [-0.8, 0], "tut": "klatscht", "gefuehl": "froh", "blick": 40}, {"wer": "spieler2", "wo": [0.8, 0], "tut": "klatscht", "gefuehl": "froh", "blick": -40}], "dinge": [{"was": "ball", "wo": [0, -0.3]}], "kamera": "ganz", "tafel": "A + P", "jubel": 1, "effekt": "konfetti"},
+  {"text": "Beide Firmen sitzen übrigens noch immer in derselben kleinen Stadt.", "ort": "fluss", "dinge": [{"was": "schild", "wo": [-2.2, 0], "text": "ADIDAS"}, {"was": "schild", "wo": [2.2, 0], "text": "PUMA"}], "kamera": "weit", "leute": 4},
+  {"text": "Und wer hat gewonnen? 2024 macht Puma 8,8 Milliarden Euro Umsatz. Adidas 23,7 Milliarden.", "ort": "buehne", "balken": [{"name": "Puma", "wert": 8.8, "text": "8,8 Mrd. €", "farbe": "rot"}, {"name": "Adidas", "wert": 23.7, "text": "23,7 Mrd. €", "farbe": "blau"}], "kamera": "ganz", "zahl": "2024"},
+  {"text": "Aber vielleicht ist das die falsche Frage.", "ort": "platz", "figuren": [{"wer": "mann", "wo": "mitte", "tut": "denkt", "gefuehl": "schlau"}], "kamera": "halb", "licht": "abend"},
+  {"text": "Denn stell dir vor, die beiden hätten sich im Keller einfach *ausgesprochen*.", "ort": "bunker", "figuren": [{"wer": "adi", "wo": "links", "tut": "redet", "gefuehl": "froh", "blick": 50}, {"wer": "rudi", "wo": "rechts", "tut": "nickt", "gefuehl": "froh", "blick": -50}], "dinge": [{"was": "kerze", "wo": [0, -0.3]}], "kamera": "ganz", "licht": "nacht", "effekt": "traum"},
+  {"text": "Dann gäbe es heute vielleicht nur eine kleine Schuhfabrik in Franken. Und beide Namen würde *niemand* kennen.", "ort": "werkstatt", "figuren": [{"wer": "adi", "wo": "links", "tut": "haelt", "gefuehl": "froh", "traegt": {"was": "hammer", "wo": "hand"}}, {"wer": "rudi", "wo": "rechts", "tut": "steht", "gefuehl": "froh"}], "dinge": [{"was": "schuh", "wo": [0, -0.2], "farbe": "gelb"}], "kamera": "ganz", "licht": "abend", "effekt": "traum"},
+  {"text": "So aber schaut in Herzogenaurach immer noch jemand nach unten, bevor er *Hallo* sagt.", "ort": "strasse", "figuren": [{"wer": "oma", "wo": "links", "tut": "verbeugt", "gefuehl": "schlau", "blick": 50}, {"wer": "kind", "wo": "rechts", "tut": "winkt", "gefuehl": "froh", "blick": -30}], "kamera": "ganz", "licht": "abend"},
+  {"text": "Und jetzt du. Schau mal auf deine Füße. Auf welcher *Seite* stehst du?", "ort": "strasse", "dinge": [{"was": "schuh", "wo": [-0.9, 0], "farbe": "blau", "mass": 1.6, "bewegt": "huepft"}, {"was": "schuh", "wo": [0.9, 0], "farbe": "rot", "mass": 1.6, "bewegt": "huepft"}], "kamera": "ganz", "leute": 2, "licht": "abend", "pause": 1.6}
+ ]
+}

@@ -224,11 +224,32 @@ def mische(stimme, dauer, szenen, art="light", nummer=1):
     """Stimme, Musik und Geräusche zu einem Stereo-Ton mit -14 LUFS. Dasselbe Skript klingt immer gleich."""
     global _r
     _r = np.random.default_rng(3)
-    n = int(dauer * SR)
+    return lautheit.angleichen(_bett(stimme, dauer, szenen, art, nummer), SR)
+
+
+def mische_lang(stimme, dauer, szenen, art="warm", nummer=1):
+    """Lange Videos: jedes Kapitel hat eigene Musik (Feld „musik“ an seiner ersten Szene, sonst reihum), Übergänge zischen nur beim Ortswechsel."""
+    global _r
+    _r = np.random.default_rng(3)
+    ab = [0] + [i for i, s in enumerate(szenen) if s.get("kapitel") and i]
+    teile, stimme = [], np.asarray(stimme, np.float32)
+    for k, (i, j) in enumerate(zip(ab, ab[1:] + [len(szenen)])):
+        a, e = szenen[i]["a"], szenen[j]["a"] if j < len(szenen) else dauer
+        von, bis = int(round(a * SR)), int(round(e * SR))
+        sz = [{**s, "a": s["a"] - a, "e": s["e"] - a} for s in szenen[i:j]]
+        teile.append(_bett(stimme[von:bis], (bis - von) / SR, sz, szenen[i].get("musik") or (art, "light", "warm")[k % 3], nummer * 20 + k, True)[:bis - von].astype(np.float32))
+    return lautheit.angleichen(np.concatenate(teile), SR).astype(np.float32)
+
+
+def _bett(stimme, dauer, szenen, art, nummer, lang=False):
+    """Alles gemischt, noch ohne die Ziel-Lautstärke."""
+    n = int(round(dauer * SR)) if lang else int(dauer * SR)
     wende = next((s["a"] for s in szenen if s.get("wendung")), None)
     m, g = musik(n, dauer, art, nummer, wende), np.zeros((n, 2))
     _legen(g, 0, audio.riser(SR, 2), .04)
     for i, s in enumerate(szenen[1:], 1):
+        if lang and bool(s.get("karte")) == bool(szenen[i - 1].get("karte")) and s.get("ort") == szenen[i - 1].get("ort"):
+            continue
         _legen(g, s["a"] - .10, audio.whoosh(SR, i, .24), .075)
     for i, (t, k, v) in enumerate(ereignisse(szenen)):
         _legen(g, t, KLANG[k][0](), KLANG[k][1] * v, (i % 3 - 1) * .3)
@@ -244,4 +265,9 @@ def mische(stimme, dauer, szenen, art="light", nummer=1):
     q, f = np.fft.rfft(v), np.fft.rfftfreq(n, 1 / SR)
     v = np.fft.irfft(q * (1 + .45 * np.exp(-((f - 3000) / 1500) ** 2) - .9 * np.exp(-(f / 70) ** 2)), n)
     v = np.tanh(v * 1.5) / 1.25
-    return lautheit.angleichen(np.tanh((v[:, None] * .95 + m * .6 * duck[:, None] + g * (.55 + .45 * duck[:, None])) * 1.05), SR)
+    if lang:   # Musik nur als leiser Teppich, am Kapitelrand weich
+        k = min(n // 2, int(.6 * SR))
+        m[:k] *= np.linspace(0, 1, k)[:, None]
+        m[-k:] *= np.linspace(1, 0, k)[:, None]
+        m, g = m * .62, g * .8
+    return np.tanh((v[:, None] * .95 + m * .6 * duck[:, None] + g * (.55 + .45 * duck[:, None])) * 1.05)

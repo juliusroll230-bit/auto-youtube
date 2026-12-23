@@ -223,10 +223,10 @@ class Bild{constructor(cv){this.r=new THREE.WebGLRenderer({canvas:cv,antialias:f
 const FPS=30;const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,sm=k=>{k=cl(k);return k*k*(3-2*k)},raus=k=>1-Math.pow(1-cl(k),3),rein=k=>Math.pow(cl(k),2),feder=k=>k>=1?1:1-Math.exp(-6*k)*Math.cos(9*k);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 // Untertitel: im Hochformat groß in der Mitte, im Querformat kleiner unten
-const UT=QUER?{y:H-112,gr:32,breit:W*.8,len:34,n:6}:{y:262,gr:46,breit:236,len:15,n:2};
+const UT=QUER?{y:H-101,gr:25,breit:W*.88,len:38,n:7}:{y:262,gr:46,breit:236,len:15,n:2};
 function gruppen(zeilen){const R=[];for(const l of zeilen){let g=[];const zu=()=>{if(g.length)R.push({w:g,a:g[0][1],e:g[g.length-1][2]+.06});g=[]};for(const q of l.worte){const len=g.map(x=>x[0]).concat(q[0]).join(' ').length;if(g.length&&(len>UT.len||g.length>UT.n))zu();g.push(q);if(/[.,:!?]$/.test(q[0]))zu()}zu()}R.forEach((g,i)=>{if(i+1<R.length)g.e=Math.min(R[i+1].a,g.e+.12)});return R}
-const TC={};
-function schrift(alle,n,gelb=[]){const key=alle.join(' ')+n+gelb;if(TC[key])return TC[key];const c=document.createElement('canvas');c.width=W;c.height=130;const g=c.getContext('2d',{willReadFrequently:true});g.textBaseline='alphabetic';g.textAlign='left';
+let TC={},TN=0;
+function schrift(alle,n,gelb=[]){const key=alle.join(' ')+n+gelb;if(TC[key])return TC[key];if(++TN>400){TC={};TN=0}const c=document.createElement('canvas');c.width=W;c.height=130;const g=c.getContext('2d',{willReadFrequently:true});g.textBaseline='alphabetic';g.textAlign='left';
  let gr=UT.gr;const f=()=>g.font=`${gr}px Pop`;f();let zeilen;for(;;){zeilen=[[]];let br=0;for(const w of alle){const b=g.measureText(w+' ').width;if(br+g.measureText(w).width>UT.breit&&zeilen[zeilen.length-1].length){zeilen.push([]);br=0}zeilen[zeilen.length-1].push(w);br+=b}if(zeilen.length<=2&&zeilen.every(z=>g.measureText(z.join(' ')).width<=UT.breit+4))break;gr-=2;f()}
  const lh=gr*.98,y0=65+gr*.35-(zeilen.length-1)*lh/2;const mal=(st,nur)=>{let i=0;zeilen.forEach((z,q)=>{let x=(W-g.measureText(z.join(' ')).width)/2;for(const w of z){if(i++<n&&(!nur||gelb[i-1])){if(st){g.lineJoin='round';g.lineWidth=st;g.strokeText(w,x,y0+q*lh)}else g.fillText(w,x,y0+q*lh)}x+=g.measureText(w+' ').width}})};
  g.fillStyle=g.strokeStyle='#000';mal(9);const a=g.getImageData(0,0,W,130);g.clearRect(0,0,W,130);mal(0);const b=g.getImageData(0,0,W,130);g.clearRect(0,0,W,130);mal(0,1);const c2=g.getImageData(0,0,W,130);for(let i=3;i<a.data.length;i+=4){const w=b.data[i]>120,r=a.data[i]>110;const y=c2.data[i]>120;a.data[i-3]=w?255:12;a.data[i-2]=w?(y?214:255):12;a.data[i-1]=w?(y?46:255):12;a.data[i]=w||r?255:0}g.putImageData(a,0,0);return TC[key]=c}

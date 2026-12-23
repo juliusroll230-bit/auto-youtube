@@ -79,6 +79,7 @@ let laut=0;
 const orte={};let akt=null;
 const palette=()=>PALETTEN[D.farben]||PALETTEN[['warm','mint','beere','sand'][D.seed%4]];
 function ort(n,li){const k=n+(INNEN[n]?li:'');if(!orte[k]){const o=(ORT[n]||INNEN[n]||ORT.strasse)(INNEN[n]?li:palette());o.g.visible=false;sc.add(o.g);orte[k]=o}return orte[k]}
+const OHNE_LEUTE=['wolken','dach','stadion','laufbahn','friedhof'];
 const drin=n=>!!INNEN[n];
 const himmelG=himmel('#2f7fd0','#7fc8ee','#fff2cc');sc.add(himmelG);const sonneG=kugel(9,8,6,mat(plain('#fff0b0',.02),{voll:1,nebel:0}));sc.add(sonneG);const sterne=G([...Array(46)].map((_,i)=>{const r=rnd(i*13+3),a=(r()-.5)*2.6,h=.12+r()*.9;return at(kiste(.7,.7,.7,mat(plain('#fff6c8',.02),{voll:1,nebel:0})),Math.sin(a)*110*Math.cos(h),Math.sin(h)*110,-Math.cos(a)*110*Math.cos(h))}));sc.add(sterne);
 const wolken=[...Array(6)].map((_,i)=>{const w=wolke(i+3);w.scale.setScalar(1.5);sc.add(w);return w});
@@ -95,7 +96,7 @@ function anbauen(p,tr){const l=Array.isArray(tr)?tr:[tr];for(const t of l){const
   if(wo==='ruecken'){const k=s*Math.min(1.1/br,1.2/h,.75/(b.max.z-b.min.z));g.scale.multiplyScalar(k);g.position.set(0,-.15,-.36-(b.max.z-b.min.z)*k*.5);j.rumpf.add(g)}
   else if(wo==='kopf'){const k=s*Math.min(1.0/br,.95/h);g.scale.multiplyScalar(k);g.position.set(0,.74,0);j.kopf.add(g)}
   else if(wo==='arm'){const k=s*Math.min(.85/br,.8/h);g.scale.multiplyScalar(k);g.position.set(0,.12,.4+(b.max.z-b.min.z)*k*.4);j.rumpf.add(g)}
-  else{const k=s*Math.min(.6/br,.75/h);g.scale.multiplyScalar(k);g.position.set(0,-.16-h*k*.25,.1);(wo==='hand_l'?p.f.userData.hL:p.f.userData.hR).add(g)}p.an.push({g,q})}}
+  else{const k=s*Math.min(.6/br,.75/h,.5/(b.max.z-b.min.z));g.scale.multiplyScalar(k);g.position.set(0,-.16-h*k*.25,.1);(wo==='hand_l'?p.f.userData.hL:p.f.userData.hR).add(g)}p.an.push({g,q})}}
 function mache(n,q,i,d,B){const s=D.figuren[q.als||n]||q.aussehen||LEUTE[i%LEUTE.length],g=person(q.als||n,s),p={n,q,i,d,g,s,f:g.userData.f,an:[],zeig:0,bett:0,hoehe:1.86*g.userData.gr};
  const w=q.wo??'mitte',x=Array.isArray(w)?w[0]:X[w]??0,z=Array.isArray(w)?-(w[1]||0):0;let b=q.blick;b=b===undefined?null:typeof b==='number'?b:BLICK[b]??0;p.ohne=b===null;
  if(b===null)b=TEMPO[q.tut]?(x>.3?-62:62):0;stelle(g,x,q.hoch||(Array.isArray(w)&&w[2])||0,z,b*RAD,q.mass||1,{spaeter:q.spaeter});if(q.bunt||s.bunt)bunt(g,1);const tr=q.traegt||s.traegt;if(tr)anbauen(p,tr);B.g.add(g);B.leute.push(p);return p}
@@ -104,7 +105,7 @@ function mengePlatz(form,i,n,innen,r){const ri=innen?.55:1;
  if(form==='haufen'){const e=Math.floor(Math.sqrt(i)),a=i*2.4;return[Math.sin(a)*(1.5-e*.28)*ri,Math.max(0,e-1)*.42,-1.9+Math.cos(a)*(1.1-e*.2)]}
  if(form==='himmel')return[(r()-.5)*11*ri,2.3+r()*4.6*ri,-2-r()*9*ri];
  const s=i%2?1:-1;return[s*(1.35+r()*2.1)*ri,0,(-1.6-i*(innen?.35:1.15)-r()*.6)]}
-function baue(i){const s=D.szenen[i],B={i,s,g:new THREE.Group(),leute:[],dinge:[],menge:[],fig:[],d:s.e-s.a};sc.add(B.g);const innen=drin(s.ort),r=rnd(D.seed*31+i*7+1);
+function baue(i){const s=D.szenen[i],B={i,s,g:new THREE.Group(),leute:[],dinge:[],menge:[],fig:[],haupt:[],d:s.e-s.a};sc.add(B.g);if(s.karte){baueKarte(s,B);return B}const innen=drin(s.ort),r=rnd(D.seed*31+i*7+1);
  (s.figuren||[]).forEach((q,k)=>mache(q.wer,q,k,B.d,B));B.haupt=B.leute.slice();
  // ohne Angabe schauen sich zwei leicht an, Zeigen geht zum nächsten Ding
  (s.dinge||[]).forEach((q,k)=>{const g=ding(q,TEILE);if(q.bunt)bunt(g,1);const w=q.wo;if(typeof w==='string'&&/^(hand|arm|kopf|ruecken)/.test(w)){const [wo,wer]=w.split(':');const p=B.leute.find(p=>p.n===(wer||B.leute[0]?.n))||B.leute[0];if(p){anbauen(p,{...q,wo});return}}
@@ -119,10 +120,10 @@ function baue(i){const s=D.szenen[i],B={i,s,g:new THREE.Group(),leute:[],dinge:[
   if((m.was||'leute')==='leute'){const tuts=Array.isArray(m.tut)?m.tut:[m.tut||'steht'];const p=mache('m'+mi,{tut:tuts[k%tuts.length],gefuehl:m.gefuehl,bewegt:m.bewegt,wo:[x,-z,y],blick:m.form==='reihe'||m.form==='kreis'?(-x*14):undefined,traegt:m.traegt,aussehen:{...LEUTE[(k+D.seed)%LEUTE.length],...(m.aussehen||{})},bunt:m.bunt},k+3,B.d,B);p.g.userData.w.y=y;p.stat=1}
   else{const g=ding({...m,was:Array.isArray(m.was)?m.was[k%m.was.length]:m.was},TEILE);if(m.bunt)bunt(g,1);stelle(g,x,y,z,r()*1.6-.8,(m.mass||1)*(.85+r()*.3),{rz:m.form==='haufen'?(r()-.5)*.9:0});B.g.add(g);B.dinge.push({g,q:{bewegt:m.bewegt},i:k,stat:1})}}
  // ein paar Leute im Hintergrund, damit die Stadt lebt
- if(!innen&&!ms.length&&s.leute!==0&&!['wolken','dach'].includes(s.ort)){const h=D.leute||{};for(let k=0;k<(s.leute??3);k++){const x=(k%2?1:-1)*(1.9+r()*1.5),z=-4.5-k*2.6-r()*1.5;const p=mache('h'+k,{tut:h.tut||(k%3===2?'steht':'geht'),gefuehl:h.gefuehl,bewegt:h.bewegt,traegt:h.traegt,wo:[x,-z],blick:k%3===2?r()*60-30:(k%2?-70:70),aussehen:LEUTE[(k*2+i+D.seed)%LEUTE.length]},k+5,B.d,B);p.stat=1}}
+ if(!innen&&!ms.length&&s.leute!==0&&!OHNE_LEUTE.includes(s.ort)){const h=D.leute||{};for(let k=0;k<(s.leute??3);k++){const x=(k%2?1:-1)*(1.9+r()*1.5),z=-4.5-k*2.6-r()*1.5;const p=mache('h'+k,{tut:h.tut||(k%3===2?'steht':'geht'),gefuehl:h.gefuehl,bewegt:h.bewegt,traegt:h.traegt,wo:[x,-z],blick:k%3===2?r()*60-30:(k%2?-70:70),aussehen:LEUTE[(k*2+i+D.seed)%LEUTE.length]},k+5,B.d,B);p.stat=1}}
  for(const p of B.leute)B.fig.push(p);
  const nah=B.haupt.length?B.haupt.map(p=>[p.g.userData.w.x,p.hoehe*(p.g.userData.w.s)+p.g.userData.w.y]):[];const dn=B.dinge.filter(d=>!d.stat&&d.g.userData.w.z>-2.6);
- B.xs=[...nah.map(a=>a[0]),...dn.flatMap(d=>[Math.max(-2.6,d.b.min.x+.2),Math.min(2.6,d.b.max.x-.2)])];if(!B.xs.length)B.xs=[0];B.oben=Math.max(1.0,...nah.map(a=>a[1]),...dn.map(d=>Math.min(4.2,d.b.max.y)));return B}
+ B.xs=[...nah.map(a=>a[0]),...dn.flatMap(d=>[Math.max(-2.6,d.b.min.x+.2),Math.min(2.6,d.b.max.x-.2)])];if(!B.xs.length)B.xs=[0];B.oben=Math.max(1.0,...nah.map(a=>a[1]),...dn.map(d=>Math.min(4.2,d.b.max.y)));if(s.balken)baueBalken(s.balken,B);return B}
 function weg(B){if(!B)return;sc.remove(B.g);B.g.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose?.()}})}
 // ---------- Kamera: hh = halbe Bildhöhe in Metern am Motiv; Gesicht im oberen Drittel, darunter Platz für die Untertitel
 const KAM={nah:{hh:.98,fov:40},halb:{hh:1.3,fov:48},ganz:{hh:1.62,fov:55},weit:{hh:3.5,fov:62},oben:{hh:2.7,fov:56},unten:{hh:1.75,fov:66},schraeg:{hh:1.55,fov:54}};
@@ -132,9 +133,9 @@ function kamera(sh,B,t,d,zeit){const s=B.s,k=KAM[sh.kamera]?sh.kamera:'ganz',q=K
  const motiv=(k==='nah'||k==='halb')&&(sh.teil%2===1||k==='nah')&&(held||dg);
  if(motiv){if(dg&&(!held||dg.n===(s.fokus||s.sagt))){const b=dg.b;cx=(b.min.x+b.max.x)/2;kopf=b.min.y+(b.max.y-b.min.y)*.6;hh=Math.max(.7,(b.max.y-b.min.y)*.75,(b.max.x-b.min.x)*(dg.q.was==='vogel'?.42:.95))}else{cx=held.g.position.x;kopf=held.hoehe*.78*held.g.userData.w.s+held.g.position.y+(held.f.userData.hub||0)*.6;hh*=.55+.45*held.g.userData.gr/.9*held.g.userData.w.s;if(held.f.userData.liegt){kopf=1.0}if(held.an.some(a=>['kopf','ruecken'].includes(a.q.wo||'ruecken')))hh*=1.35}
   spann=0}
- else if(k==='halb')hh=Math.max(hh,(spann/2+.55)/SV,B.oben*.62);else if(k!=='weit')hh=Math.max(hh,(spann/2+.6)/SV,B.oben*.66);else hh=Math.max(hh,B.oben*.95);
+ else if(k==='halb')hh=Math.max(hh,(spann/2+.55)/SV,B.oben*.62);else if(k!=='weit')hh=Math.max(hh,(spann/2+.6)/SV,B.oben*.66);else hh=Math.max(hh,B.oben*.95);if(QUER)hh*=k==='weit'?.9:1.07;
  const lauf=held&&TEMPO[held.q.tut]&&!held.q.bewegt?held.g.position.x-held.g.userData.w.x:0;if(!motiv)cx+=lauf*.85;
- const oben=held?(held.f.userData.liegt?.8:held.hoehe*held.g.userData.w.s+held.g.position.y+(held.f.userData.hub||0)*.8):0,aufDing=dg&&(!held||dg.n===(s.fokus||s.sagt)),mitte=motiv?Math.max(kopf-hh*.32,aufDing?-9:oben+(held.s.hut?.34:.1)*held.g.userData.gr-hh*.92):k==='halb'?Math.max(hh*.44,kopf-hh*.36,oben+.2-hh*.92):k==='weit'?hh*.52:hh*.46;let fov=q.fov,dist=hh/Math.tan(fov*RAD/2);const innen=drin(s.ort),max=innen?4.7:s.ort==='dach'?7:30;
+ const oben=held?(held.f.userData.liegt?.8:held.hoehe*held.g.userData.w.s+held.g.position.y+(held.f.userData.hub||0)*.8):0,aufDing=dg&&(!held||dg.n===(s.fokus||s.sagt)),mitte=motiv?Math.max(kopf-hh*.32,aufDing?-9:oben+(held.s.hut?.34:QUER?.2:.1)*held.g.userData.gr-hh*(QUER?.86:.92)):k==='halb'?Math.max(hh*.44,kopf-hh*.36,oben+(QUER?.3:.2)-hh*(QUER?.84:.92)):k==='weit'?hh*.52:hh*.46+(QUER?hh*.06:0);let fov=q.fov,dist=hh/Math.tan(fov*RAD/2);const innen=drin(s.ort),max=innen?4.7:s.ort==='dach'?7:30;
  // Fahrt: schnell hinein, dann ruhig weiter
  const zug=(1-raus(t/.45))*.16-u*.07,fahrt=['rein','seit','kreis','hoch'][(sh.nr*3+D.seed)%4];let yaw=seite*(.12+z*.34),py=.28+z2*.35;if(k==='unten'){py=-mitte+.32;}if(k==='schraeg')yaw=seite*.62;if(k==='weit')yaw*=.5;const hin=held?held.g.userData.w.ry:0,liegt=held&&held.f.userData.liegt;if(motiv&&held&&Math.abs(hin)>.15&&Math.abs(hin)<1.9)yaw=Math.sign(hin)*(Math.abs(yaw)*.5+Math.abs(hin)*.5);if(innen)yaw*=.8;
  if(fahrt==='kreis')yaw+=seite*(u-.5)*.22;if(fahrt==='seit')cx+=seite*(u-.5)*.35;if(fahrt==='hoch')py+=(u-.5)*.5;let roll=seite*(.02+z*.035)*(k==='unten'?2:1)+(fahrt==='rein'?seite*u*.03:0);
@@ -156,7 +157,7 @@ function regnen(art,zeit){const r=rnd(77),n=art==='regen'?44:34;for(let i=0;i<n;
   if(art==='regen'){m.scale.set(.025,.34,.025);m.rotation.set(0,0,0)}else if(art==='schnee'){m.scale.setScalar(.07);m.rotation.set(i,zeit,0)}else{m.scale.set(.13,.08,.02);m.rotation.set(zeit*4+i,zeit*3+i,i)}m.material.uniforms.map.value=art==='konfetti'?m.userData.f:WEISS;m.material.uniforms.farbe.value.set(art==='regen'?'#9fc8ff':'#ffffff')}}
 // ---------- ein Bild
 function male(n){const t=n/FPS;let sh=D.schnitt[0];for(const q of D.schnitt)if(t>=q.a-1e-6)sh=q;laut=D.laut[n]||0;if(!akt||akt.i!==sh.i){weg(akt);akt=baue(sh.i)}const B=akt,s=B.s,st=t-s.a,lt=t-sh.a,d=sh.e-sh.a;sh.eff=[].concat(s.effekt||[]);
- for(const o of Object.values(orte))o.g.visible=false;const O=ort(s.ort,s.licht||'tag');O.g.visible=true;if(O.stadt&&s.ort==='strasse')O.stadt.position.z=[-2.2,4.6,-2.2,11.4][(D.seed+s.i)%4];if(O.stadt)O.stadt.userData.turm.userData.uhr(s.uhr??{abend:6,nacht:12,morgen:8,regen:4}[s.licht]??11);
+ for(const o of Object.values(orte))o.g.visible=false;if(B.karte)return maleKarteGanz(B,sh,st,t);const O=ort(s.ort,s.licht||'tag');O.g.visible=true;if(O.tick)O.tick(t,s,st);if(O.tafel)O.tafel(s.tafel||'0 : 0');if(B.balken)lebeBalken(B,st);if(O.stadt&&s.ort==='strasse')O.stadt.position.z=[-2.2,4.6,-2.2,11.4][(D.seed+s.i)%4];if(O.stadt)O.stadt.userData.turm.userData.uhr(s.uhr??{abend:6,nacht:12,morgen:8,regen:4}[s.licht]??11);
  flocken.forEach(m=>{m.visible=false;m.material.uniforms.map.value=m.userData.f;m.material.uniforms.farbe.value.set('#ffffff')});seile.forEach(m=>m.visible=false);fi=si=0;
  for(const p of B.leute){bewege(p.g,p.q.bewegt||'',st,B.d,p.i,t);spiele(p,st,t,s);p.an.forEach(a=>lebe(a.g,a.q,st,t,s,a))}
  for(const x of B.dinge){bewege(x.g,x.q.bewegt||'',st,B.d,x.i,t);lebe(x.g,x.q,st,t,s,x);const w=x.g.userData.w;if(x.q.bewegt==='faellt')puff(V(w.x,w.y+.1,w.z),st-.16*(x.i%6)-.85,6,2.6,.17,x.i+1);if(x.q.bewegt==='platzt')puff(V(w.x,w.y+.6,w.z),st-B.d*.55,22,4,.2,x.i+2);if(w.spaeter!==undefined)puff(V(w.x,w.y+.3,w.z+.2),st-w.spaeter,8,2.4,.13,x.i+3)}
@@ -166,8 +167,10 @@ function male(n){const t=n/FPS;let sh=D.schnitt[0];for(const q of D.schnitt)if(t
  if(s.licht==='regen'&&!drin(s.ort)&&!sh.eff.includes('regen'))regnen('regen',t);
  kamera(sh,B,lt,d,t);wetter(s,t,sh.eff);
  let bl=lt<1/FPS&&n>0?.12:0;if(s.wendung&&sh.teil===0&&lt<4/FPS)bl=.5*(1-lt*FPS/4);if(sh.eff.includes('blitz')&&sh.teil===0&&(lt<.07||(lt>.16&&lt<.22)))bl=.75;bild.p.uniforms.blitz.value=bl;
- bild.zeichne(sc,cam);og.drawImage(cv3,0,0);untertitel(og,GR,t);return sh.i}
+ bild.zeichne(sc,cam);og.drawImage(cv3,0,0);if(D.pur)return sh.i;einblenden(og,B,st);untertitel(og,GR,t);return sh.i}
+// Landkarte: kein Himmel, keine Leute, die Kamera fährt über die Karte (lang.js)
+function maleKarteGanz(B,sh,st,t){flocken.forEach(m=>m.visible=false);seile.forEach(m=>m.visible=false);wolken.forEach(w=>w.visible=false);sterne.visible=sonneG.visible=false;maleKarte(B,st,t);himmelG.position.copy(cam.position);U.licht.value.set('#fff2d8');U.schatt.value.set('#8a86b8');U.grau.value=0;bild.p.uniforms.blitz.value=0;sc.updateMatrixWorld(true);bild.zeichne(sc,cam);og.drawImage(cv3,0,0);einblenden(og,B,st);untertitel(og,GR,t);return sh.i}
 // kleine Eigenbewegung: Hund wedelt, Vogel flattert, Tür geht auf, Ding mit Gesicht blinzelt und spricht
-function lebe(g,q,st,t,s,x){const k=g.userData.kern||(g.children[0]&&g.children[0].userData.kern);if(k){if(q.was==='hund')dackelAnim(k,t,q.bewegt==='schwebt'||q.bewegt==='steigt'?'zappel':'froh');if(q.was==='vogel'&&k.userData.l)k.userData.l.forEach((p,i)=>p.rotation.z=(i?1:-1)*Math.sin(t*24)*.8);if(q.was==='tuer'&&k.userData.blatt)k.userData.blatt.rotation.y=q.bewegt==='oeffnet'?-1.9*feder(Math.max(0,st-.25)/.7):q.offen?-1.9:0}
+function lebe(g,q,st,t,s,x){const k=g.userData.kern||(g.children[0]&&g.children[0].userData.kern);if(k){if(k.userData.rad)k.userData.rad.rotation.x=t*5;if(q.was==='hund')dackelAnim(k,t,q.bewegt==='schwebt'||q.bewegt==='steigt'?'zappel':'froh');if(q.was==='vogel'&&k.userData.l)k.userData.l.forEach((p,i)=>p.rotation.z=(i?1:-1)*Math.sin(t*24)*.8);if(q.was==='tuer'&&k.userData.blatt)k.userData.blatt.rotation.y=q.bewegt==='oeffnet'?-1.9*feder(Math.max(0,st-.25)/.7):q.offen?-1.9:0}
  if(g.userData.gesicht){let [au,mu]=GESICHT[q.gefuehl||'froh'];if((t+1)%2.9<.1)au='zu';if(s.sagt&&s.sagt===(x.n||q.name||q.was))mu=laut>.55?2:laut>.2?1:0;g.userData.gesicht.material.uniforms.map.value=dinggesicht(au,mu)}}
-function plan(){TEILE=D.teile;D.szenen.forEach((s,i)=>s.i=i);GR=gruppen(D.zeilen)}
+function plan(){TEILE=D.teile;let kap=0;D.szenen.forEach((s,i)=>{s.i=i;if(s.kapitel)s.kap=++kap});GR=gruppen(D.zeilen)}

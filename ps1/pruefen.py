@@ -1,4 +1,4 @@
-"""Wortschatz und Prüfung der Schiefstadt-Skripte (PS1-Look). Aufbau und Regeln stehen in ps1/skript.md.
+"""Wortschatz und Prüfung der Skripte im PS1-Look: Schiefstadt (Shorts, ps1/skript.md) und lange Videos („laenge“: „lang“, ps1/skript-lang.md).
 
 Fehler halten das Rendern an, Hinweise (·) sind Tipps für besseres Dranbleiben.
 """
@@ -16,8 +16,11 @@ import formen  # noqa: E402
 import pruefen as pc_pruefen  # noqa: E402
 
 VORNE = "schief"
-ORTE = ("strasse", "platz", "park", "wiese", "strand", "dach", "wolken", "zimmer", "kueche", "schule", "laden", "amt")
-INNEN = ORTE[7:]
+LANG = ("reich", "rich", "kindheit")   # Kanäle mit langen Videos im Querformat, so fängt auch der Dateiname an
+DRAUSSEN = ("strasse", "platz", "park", "wiese", "strand", "dach", "wolken", "stadion", "laufbahn", "fluss", "friedhof", "bahnhof")
+INNEN = ("zimmer", "kueche", "schule", "laden", "amt", "werkstatt", "fabrik", "buero", "kabine", "zelle", "bunker", "wohnzimmer", "buehne")
+ORTE = DRAUSSEN + INNEN
+BLICKE = ("welt", "europa", "deutschland", "amerika", "asien", "afrika")   # Ausschnitte der Landkarte, sonst [Länge, Breite, Breite des Bilds in Grad]
 LICHT = ("tag", "morgen", "abend", "nacht", "regen")
 KAMERA = ("nah", "halb", "ganz", "weit", "oben", "unten", "schraeg")
 BEWEGT = ("", "schwebt", "faehrt", "fliegt", "huepft", "steigt", "faellt", "dreht", "wackelt", "zittert", "waechst", "schrumpft", "kreist",
@@ -33,16 +36,21 @@ AN = ("ruecken", "kopf", "arm", "hand", "hand_l")
 FIGURFELDER = ("jacke", "hose", "schuhe", "haut", "haarfarbe", "muster", "hutfarbe")
 
 
+def _lies(n):
+    with open(os.path.join(HIER, "web", n), encoding="utf-8") as f:
+        return f.read()
+
+
 def _dinge():
-    """Alle Namen, die es als Ding gibt: pc/formen.py und die eigenen aus ps1/web/welt.js."""
-    with open(os.path.join(HIER, "web", "welt.js"), encoding="utf-8") as f:
-        t = f.read()
-    mehr = re.findall(r"^ (\w+):\[", t[t.index("const MEHR="):t.index("function tuer(")], re.M)
-    eigen = re.findall(r"(\w+):\(?c?\)?=>", t[t.index("const EIGEN="):t.index("function ding(")])
-    return tuple(sorted(set(formen.DINGE) | set(mehr) | set(eigen)))
+    """Alle Namen, die es als Ding gibt: pc/formen.py und die eigenen aus ps1/web/welt.js und lang.js."""
+    t, l = _lies("welt.js"), _lies("lang.js")
+    mehr = t[t.index("const MEHR="):t.index("function tuer(")] + l[l.index("Object.assign(MEHR,{"):l.index("const fabrikhaus=")]
+    eigen = t[t.index("const EIGEN="):t.index("function ding(")] + l[l.index("Object.assign(EIGEN,{"):l.index("// ---------- Neue Orte")]
+    return tuple(sorted(set(formen.DINGE) | set(re.findall(r"^ (\w+):\[", mehr, re.M)) | set(re.findall(r"(\w+):\(?c?\)?=>", eigen))))
 
 
 DINGE = _dinge()
+LAENDER = tuple(json.loads(_lies("karte.json"))["laender"])
 
 
 def _trage(x, o, f):
@@ -56,15 +64,90 @@ def _trage(x, o, f):
             f.append(f"{o}: traegt.wo: {', '.join(AN)}")
 
 
+def ist_lang(d):
+    return d.get("laenge") == "lang"
+
+
+def _punkt(p):
+    return isinstance(p, list) and len(p) == 2 and all(isinstance(q, (int, float)) for q in p) and -180 <= p[0] <= 180 and -60 <= p[1] <= 82
+
+
+def _bilder(s, o, f):
+    """Landkarte, Balken, große Zahl, Kapitel und Schilder (vor allem für lange Videos)."""
+    for feld, n in (("kapitel", 32), ("zahl", 12), ("zahl_text", 40), ("tafel", 9)):
+        if len(str(s.get(feld) or "")) > n:
+            f.append(f"{o}: {feld} höchstens {n} Zeichen")
+    if s.get("musik") and s["musik"] not in MUSIK:
+        f.append(f"{o}: musik: {', '.join(MUSIK)}")
+    if s.get("zahl_wo") and s["zahl_wo"] not in ("links", "mitte", "rechts"):
+        f.append(f"{o}: zahl_wo: links, mitte, rechts")
+    for x in s.get("figuren", []) + s.get("dinge", []):
+        if len(str(x.get("schild") or "")) > 24:
+            f.append(f"{o}: schild höchstens 24 Zeichen")
+    b = s.get("balken")
+    if b is not None and not (isinstance(b, list) and 2 <= len(b) <= 5 and all(isinstance(x.get("wert"), (int, float)) and 0 < len(str(x.get("name", ""))) <= 18 for x in b)):
+        f.append(f"{o}: balken: 2 bis 5 mal {{name, wert (Zahl), text, farbe, ding}}")
+    k = s.get("karte")
+    if k is None:
+        return
+    for q in ("blick", "von", "nach"):
+        w = k.get(q)
+        if w is not None and w not in BLICKE and not (isinstance(w, list) and len(w) == 3 and _punkt(w[:2]) and 1 <= w[2] <= 360):
+            f.append(f"{o}: karte.{q}: {', '.join(BLICKE)} oder [Länge, Breite, Bildbreite in Grad]")
+    for n in k.get("laender") or {}:
+        if n not in LAENDER:
+            f.append(f"{o}: Land „{n}“ steht nicht in der Karte (englische Namen, z. B. Germany)")
+    for x in k.get("orte") or []:
+        if not _punkt(x.get("pos")) or len(str(x.get("name", ""))) > 26:
+            f.append(f"{o}: karte.orte: {{name, pos: [Länge, Breite]}}")
+        w = x.get("ding")
+        if w and (w if isinstance(w, str) else w.get("was")) not in DINGE:
+            f.append(f"{o}: karte ding „{w}“ unbekannt")
+    for x in k.get("wege") or []:
+        if not _punkt(x.get("von")) or not _punkt(x.get("nach")) or (x.get("ding") and x["ding"] not in DINGE):
+            f.append(f"{o}: karte.wege: {{von: [Länge, Breite], nach: [Länge, Breite], ding}}")
+
+
+def _tipps_lang(d, sz, woerter):
+    h, kap = [], [i for i, s in enumerate(sz) if s.get("kapitel")]
+    if not 1200 <= woerter <= 1900:
+        h.append(f"{woerter} Wörter, gut sind 1300 bis 1700 (ca. 8 bis 11 Minuten)")
+    if not 5 <= len(kap) <= 14:
+        h.append(f"{len(kap)} Kapitel, gut sind 6 bis 10")
+    if any(b - a < 6 for a, b in zip(kap, kap[1:] + [len(sz)])):
+        h.append("Ein Kapitel ist sehr kurz (unter 6 Szenen)")
+    if len({s.get("ort", "strasse") for s in sz if not s.get("karte")}) < 8:
+        h.append("Mindestens 8 verschiedene Orte")
+    if sum(1 for s in sz if s.get("karte")) < 3:
+        h.append("Mindestens 3 Szenen mit Landkarte")
+    if not any(s.get("sagt") for s in sz):
+        h.append("Ein paar Sätze soll eine Figur selbst sagen („sagt“)")
+    if not d.get("thumb"):
+        h.append("thumb fehlt (Szene und Text für das Vorschaubild)")
+    lange = [i + 1 for i, s in enumerate(sz) if len(s["text"].split()) > 20]
+    if len(lange) > 4:
+        h.append(f"Viele lange Sätze (Szenen {lange[:6]}), besser teilen")
+    return h + _gleiche(sz)
+
+
+def _gleiche(sz):
+    h = []
+    for i in range(len(sz) - 1):
+        a, b = ({k: v for k, v in s.items() if k != "text"} for s in sz[i:i + 2])
+        if json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True):
+            h.append(f"Szene {i + 1} und {i + 2} sehen gleich aus")
+    return h
+
+
 def pruefe(d):
     """Gibt (Fehler, Hinweise)."""
-    f, h = [], []
-    pc_pruefen._kopf(d, VORNE, f)
+    f, lang = [], ist_lang(d)
+    pc_pruefen._kopf(d, next((k for k in LANG if str(d.get("datei", "")).startswith(k + "-")), LANG[0]) if lang else VORNE, f)
     leute, sz = d.get("figuren") or {}, d.get("szenen") or []
-    if "ich" not in leute:
+    if not lang and "ich" not in leute:
         f.append("figuren: die Hauptfigur heißt „ich“")
-    if not 1 <= len(leute) <= 7:
-        f.append("figuren: 1 bis 7")
+    if not 1 <= len(leute) <= (45 if lang else 7):
+        f.append("figuren: 1 bis 45" if lang else "figuren: 1 bis 7")
     for n, x in leute.items():
         for feld, ok in (("haare", figur.HAARE), ("hut", figur.HUETE), ("groesse", ("kind", "klein", "mittel", "gross"))):
             if x.get(feld) is not None and x[feld] not in ok:
@@ -76,8 +159,9 @@ def pruefe(d):
             f.append(f"Figur {n}: stimme 0.75 bis 1.35")
         if x.get("traegt"):
             _trage(x["traegt"], f"Figur {n}", f)
-    if not 12 <= len(sz) <= 26:
-        f.append(f"szenen: 12 bis 26 (sind {len(sz)})")
+    von, bis = (60, 260) if lang else (12, 26)
+    if not von <= len(sz) <= bis:
+        f.append(f"szenen: {von} bis {bis} (sind {len(sz)})")
     if d.get("musik", "light") not in MUSIK:
         f.append("musik: " + ", ".join(MUSIK))
     if d.get("farben") and d["farben"] not in FARBEN:
@@ -87,8 +171,8 @@ def pruefe(d):
         o, text = f"Szene {i}", str(s.get("text", ""))
         n = len(text.split())
         woerter += n
-        if not 1 <= n <= 18:
-            f.append(f"{o}: 1 bis 18 Wörter (sind {n})")
+        if not 1 <= n <= (26 if lang else 18):
+            f.append(f"{o}: 1 bis {26 if lang else 18} Wörter (sind {n})")
         if text.count("*") % 2:
             f.append(f"{o}: *Schlüsselwort* braucht zwei Sternchen")
         if "–" in text or "—" in text:
@@ -107,8 +191,9 @@ def pruefe(d):
             f.append(f"{o}: „{s['sagt']}“ spricht, ist aber nicht im Bild (ein Ding braucht \"gesicht\": true)")
         if s.get("fokus") and s["fokus"] not in namen + [x.get("name") or x.get("was") for x in s.get("dinge", [])]:
             f.append(f"{o}: fokus „{s['fokus']}“ ist nicht im Bild")
-        if not s.get("figuren") and not s.get("dinge") and not s.get("menge"):
+        if not any(s.get(q) for q in ("figuren", "dinge", "menge", "karte", "balken")) and not (lang and s.get("kamera") == "weit"):
             f.append(f"{o}: leeres Bild")
+        _bilder(s, o, f)
         for x in s.get("figuren", []):
             if x.get("wer") not in leute:
                 f.append(f"{o}: Figur „{x.get('wer')}“ fehlt oben unter figuren")
@@ -153,8 +238,19 @@ def pruefe(d):
             alle = namen + [x.get("name") or x.get("was") for x in s.get("dinge", [])]
             if not (isinstance(a, list) and len(a) == 2 and all(q in alle for q in a)):
                 f.append(f"{o}: faden verbindet zwei Namen aus dem Bild, z. B. [\"ich\", \"oma\"]")
-    if f:
-        return f, h
+    if lang:
+        q = d.get("quellen") or []
+        if len(q) < 4 or not all(isinstance(x, str) and x for x in q):
+            f.append("quellen: mindestens 4 (werden geprüft, im Text stehen nur ihre Namen)")
+        t = d.get("thumb")
+        if t and (not isinstance(t.get("szene"), dict) or not 3 <= len(str(t.get("text", ""))) <= 40):
+            f.append("thumb: {szene: {…}, text: „Zeile 1|Zeile 2“ (höchstens 40 Zeichen)}")
+        return f, [] if f else _tipps_lang(d, sz, woerter)
+    return f, [] if f else _tipps(sz, woerter)
+
+
+def _tipps(sz, woerter):
+    h = []
     if not 95 <= woerter <= 165:
         h.append(f"{woerter} Wörter, gut sind 105 bis 150 (ca. 32 bis 45 s)")
     if not sz[0]["text"].lower().startswith("in dieser stadt"):
@@ -171,13 +267,10 @@ def pruefe(d):
         h.append("Letzter Satz ohne Schlusspunkt, damit er in den ersten zurückläuft")
     if len({s.get("ort", "strasse") for s in sz}) < 3:
         h.append("Mindestens 3 verschiedene Orte")
-    for i in range(len(sz) - 1):
-        a, b = ({k: v for k, v in s.items() if k != "text"} for s in sz[i:i + 2])
-        if json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True):
-            h.append(f"Szene {i + 1} und {i + 2} sehen gleich aus")
+    h += _gleiche(sz)
     if not any(s.get("sagt") for s in sz):
         h.append("Eine andere Figur sollte einen Satz selbst sagen („sagt“)")
-    return f, h
+    return h
 
 
 def _liste(m):
