@@ -72,4 +72,43 @@ with tempfile.TemporaryDirectory() as tmp:
             b = Image.open(f"{tmp}/{ziel}/{i:05d}.png").convert("RGB")
             assert b.size == soll and np.asarray(b).std() > 20, (ziel, i, b.size)
     assert all(open(f"{tmp}/hoch/{i:05d}.png", "rb").read() == open(f"{tmp}/nochmal/{i:05d}.png", "rb").read() for i in range(3))
+
+# 6. Lange Videos: gültig ohne Hinweise, lang genug für 8 Minuten, deutsch und englisch Szene für Szene gleich gebaut, keine Adresse im Text
+import serverbau
+lang = {os.path.basename(p)[:-5]: film.lade(p) for p in sorted(glob.glob(ROOT + "/ps1/lang/*.json"))}
+assert len(lang) >= 2
+for n, d in lang.items():
+    assert pruefen.pruefe(d) == ([], []), (n, pruefen.pruefe(d))
+    assert n == d["datei"] and sum(len(s["text"].split()) for s in d["szenen"]) >= 1300 and len(d["quellen"]) >= 4, n
+    text = " ".join([d["titel"], d["beschreibung"], d["frage"], *d["tags"], *(s["text"] for s in d["szenen"])])
+    assert linkfrei.clean(text) == text and not any(z in text for z in ("@", "http", "\u2014", "\u2013")) and "synthe" in d["beschreibung"] and len(d["titel"]) <= 100, n
+    kapitel = film.kapitel([{**s, "a": i * 4} for i, s in enumerate(d["szenen"])], d["sprache"])
+    assert kapitel[0][0] == 0 and len(kapitel) >= 6 and all(b[0] - a[0] >= 10 for a, b in zip(kapitel, kapitel[1:])), "YouTube zeigt Kapitel erst ab 10 Sekunden Länge"
+de, en = lang["reich-0001-adidas-gegen-puma"], lang["rich-0001-adidas-vs-puma"]
+assert len(de["szenen"]) == len(en["szenen"]) and [s["ort"] for s in de["szenen"]] == [s["ort"] for s in en["szenen"]] and de["sprache"] == "de" and en["sprache"] == "en"
+
+# ElevenLabs: jede Sprache hat eigene Nebenstimmen, die Hauptstimme spricht nie eine Nebenrolle
+import elevenlabs, stimmen
+echt, elevenlabs.speak = elevenlabs.speak, lambda text, key, voice, sr, **k: gesagt.append((voice, k["language"])) or np.zeros(sr // 10, np.float32)
+for kanal, sprache in (("reich", "de"), ("rich", "en"), ("schief", "de")):
+    gesagt, sag = [], stimme.eleven("test", kanal, sprache)
+    for wer, aussehen in (("erzaehler", {}), ("a", {}), ("b", {"haare": "dutt", "rock": True})):
+        sag("Hallo.", wer, aussehen)
+    von = {v["voice_id"]: v for v in stimmen.VOICES} if isinstance(stimmen.VOICES[0], dict) else {stimmen.by_id(v[0])["voice_id"]: stimmen.by_id(v[0]) for v in stimmen.VOICES}
+    assert len({v for v, _ in gesagt}) == 3 and all(l == sprache and von[v]["lang"] == sprache for v, l in gesagt), (kanal, gesagt)
+elevenlabs.speak = echt
+
+# Kapitel-Banner und Schild auf der Karte liegen nie übereinander: mit Banner rutscht das Schild darunter
+with tempfile.TemporaryDirectory() as tmp:
+    sz = {"text": "Hier.", "ort": "platz", "karte": {"blick": [10.6, 50, 8], "orte": [{"name": "Nordpunkt", "pos": [8.6, 52.2], "ab": 0}]}}
+    bilder = []
+    for i, zusatz in enumerate(({}, {"kapitel": "Ein langes Kapitel"})):
+        x = {**de, "szenen": [{**sz, **zusatz}]}
+        z, dauer = film._schaetze(x)
+        plan = film.plane(x, z, max(dauer, 3), [0.0] * 120)
+        film.zeichne(plan, [45], tmp, groesse=film.QUER)
+        bilder.append(np.asarray(Image.open(f"{tmp}/00000.png").convert("RGB")).astype(int))
+    dunkel = lambda b, von, bis: int((np.abs(b[von:bis, 60:580] - (0x2b, 0x20, 0x40)).sum(2) < 12).sum())      # Farbe der Schilder
+    assert dunkel(bilder[0], 0, 62) > 200, "ohne Banner steht das Schild ganz oben"
+    assert dunkel(bilder[1], 0, 62) < 60 and dunkel(bilder[1], 62, 110) > 200, (dunkel(bilder[1], 0, 62), dunkel(bilder[1], 62, 110))
 print("ps1_test ok")

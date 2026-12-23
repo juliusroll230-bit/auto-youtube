@@ -9,6 +9,7 @@ VOICES = [
     ("alan", "Alan", "en", "Tiny Town Tales", "Erklärung", "ezK7D7tSRUv1olFgpHa0", False),
     ("george", "George", "en", "Tiny Town Tales", "Geschichten", "JBFqnCBsd6RMkjVDRZzb", False),
     ("liam", "Liam", "en", "Tiny Town Tales", "Gegenstimme im Test", "TX3LPaxmHKxFdv7VOQHJ", True),
+    ("alice", "Alice", "en", "Lange Videos", "Frauen in Szenen", "Xb7hH8MSUJpSbSDYk0k2", False),
 ]
 
 

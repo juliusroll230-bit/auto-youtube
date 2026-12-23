@@ -7,11 +7,12 @@ function stempel(text,gr,farbe='#ffffff',rand=6){const k=[text,gr,farbe,rand].jo
  for(let i=0;i<d.data.length;i+=4){const w=d.data[i+3]>118,r=a&&a[i+3]>110;d.data[i]=w?n>>16:18;d.data[i+1]=w?n>>8&255:12;d.data[i+2]=w?n&255:26;d.data[i+3]=w||r?255:0}g.putImageData(d,0,0);return SC[k]=c}
 function stempelBreit(text,gr,farbe,rand,breit){let c=stempel(text,gr,farbe,rand);while(c.width>breit&&gr>11)c=stempel(text,--gr,farbe,rand);return c}
 const kasten=(og,x,y,b,h,c)=>{og.fillStyle='#120c1a';og.fillRect(x-2|0,y-2|0,b+4|0,h+4|0);og.fillStyle=c;og.fillRect(x|0,y|0,b|0,h|0)};
-function schild(og,text,x,y,c='#2b2040'){const t=stempelBreit(text,QUER?15:15,'#fff6ea',0,W*.42),b=t.width+8,h=t.height-2;x=Math.round(cl(x-b/2,6,W-b-6));y=Math.round(cl(y-h,6,H*(QUER?.68:.5)));kasten(og,x,y,b,h,c);og.drawImage(t,x+4,y-1)}
+let MINY=6;      // solange das Kapitel oben steht, bleiben Schilder darunter
+function schild(og,text,x,y,c='#2b2040'){const t=stempelBreit(text,QUER?15:15,'#fff6ea',0,W*.42),b=t.width+8,h=t.height-2;x=Math.round(cl(x-b/2,6,W-b-6));y=Math.round(cl(y-h,MINY,H*(QUER?.68:.5)));kasten(og,x,y,b,h,c);og.drawImage(t,x+4,y-1)}
 const PV=new THREE.Vector3();
 const aufsBild=(x,y,z)=>{PV.set(x,y,z).project(cam);return PV.z>1?null:[(PV.x*.5+.5)*W,(-PV.y*.5+.5)*H]};
 // Alles, was über dem Bild steht: Kapitel, große Zahl, Namensschilder, Werte an Balken und Orten der Karte
-function einblenden(og,B,st){const s=B.s;
+function einblenden(og,B,st){const s=B.s;MINY=s.kapitel&&st<3.6?(QUER?64:102):6;
  for(const p of B.haupt||[])if(p.q.schild&&st>.15){const g=p.g.position,q=aufsBild(g.x,g.y+p.hoehe*p.g.userData.w.s+(p.f.userData.hub||0)+(p.s.hut?.42:.16),g.z);if(q)schild(og,p.q.schild,q[0],q[1])}
  for(const x of B.dinge||[])if(x.q.schild&&st>.15&&x.g.visible){const q=aufsBild(x.g.position.x,x.b.max.y+.12+x.g.position.y-x.g.userData.w.y,x.g.position.z);if(q)schild(og,x.q.schild,q[0],q[1],'#5a2a1e')}
  for(const b of B.balken||[])if(b.k>.3){let q=aufsBild(b.x,b.h*b.k+(b.d?b.dh:0)+.2,b.z);if(q){const t=stempel(b.text,QUER?26:22,'#ffd62e',5);og.drawImage(t,q[0]-t.width/2|0,q[1]-t.height+4|0)}q=aufsBild(b.x,.34,b.z+.7);if(q)schild(og,b.name,q[0],q[1]+10)}

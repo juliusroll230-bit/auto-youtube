@@ -49,7 +49,7 @@ def piper(tts, sprache="de"):
     def sag(text, wer, aussehen):
         h = float(aussehen.get("stimme", 1))
         if sprache == "en":        # eine englische Stimme für alle: Figuren unterscheiden sich in der Tonhöhe
-            art, hoch, lang = "english", 1.0 if wer in ("erzaehler", "ich") else (1.2 if weiblich(aussehen) else .93) * h, .92
+            art, hoch, lang = "english", 1.0 if wer in ("erzaehler", "ich") else (1.2 if weiblich(aussehen) else .93) * h, 1.26 if wer == "erzaehler" else .92
         elif wer == "erzaehler":
             art, hoch, lang = "klar", 1.0, .90
         elif wer == "ich":
@@ -67,8 +67,8 @@ def eleven(key, kanal="schief", sprache="de"):
     import elevenlabs
     import make_short
     import stimmen
-    haupt, frau = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], "alma"))
-    mann = stimmen.by_id("leo" if stimmen.PC[kanal] == "marius" else "marius")["voice_id"]
+    eins, zwei, w = ("marius", "leo", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
+    haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], w, zwei if stimmen.PC[kanal] == eins else eins))
 
     def sag(text, wer, aussehen):
         haupt_ = wer in ("ich", "erzaehler")

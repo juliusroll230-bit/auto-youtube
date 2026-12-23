@@ -144,3 +144,28 @@ except Ende:
 assert di.state_of("schief-0778-y")["video_id"] == "vid9" and fragen == [("vid9", "Und du?")]
 assert di.state_of("schief-0778-y")["aufrufe"] == 11_000 and [k for k, _ in gemeldet] == ["gewinner:schief:schief-0778-y"], gemeldet
 print("dauerläufer ok")
+
+# Lange Videos: das Vorschaubild kommt nach dem Upload dazu, ein Fehler dabei löst nie einen zweiten Upload aus
+store.save_config(xk={"reich": {"token": {"t": 1}}})
+di.store_file("reich-0777-x", "mp4", b"x")
+film_datei, bild_datei = di.video_path("reich-0777-x"), di.thumb_path("reich-0777-x")
+hoch, bilder = [], []
+server.yt.upload = lambda cfg, path, spec, **k: hoch.append(path) or "lang1"
+server.yt.set_thumbnail = lambda cfg, vid, bild: bilder.append((vid, bild))
+assert server.pc_upload("reich", {}, film_datei) == "lang1" and not bilder, "ohne Bild kein Vorschaubild"
+open(bild_datei, "wb").write(b"jpg")
+assert server.pc_upload("reich", {}, film_datei) == "lang1" and bilder == [("lang1", bild_datei)], bilder
+server.yt.set_thumbnail = kaputt
+assert server.pc_upload("reich", {}, film_datei) == "lang1" and len(hoch) == 3, "der Upload zählt trotzdem"
+print("vorschaubild ok")
+
+# Auftritt der zwei Kanäle mit langen Videos
+for kanal, name, land in (("reich", "Klotz und Kohle", "DE"), ("rich", "Blocky Billions", "US")):
+    gesetzt.clear(); store.xk_set(kanal, token={"t": 1})
+    server.yt.set_branding = lambda cfg, bild, text, worte, **kw: gesetzt.append((bild, text, worte, kw))
+    server.pc_auftritt()
+    assert len(gesetzt) == 2 and store.config()["xk"][kanal]["auftritt"] == name and gesetzt[0][3]["country"] == land, (kanal, gesetzt)
+    (bild, text, worte, _), (zeichen,) = gesetzt
+    assert Image.open(bild).size == (2560, 1440) and Image.open(zeichen).size == (150, 150) and os.path.getsize(bild) < 6e6 and os.path.getsize(zeichen) < 1e6
+    assert text.startswith(name) and len(text) <= 1000 and len(worte) <= 500 and not any(z in text + worte for z in ("http", "www.", "@", "\u2014", ".com"))
+print("auftritt lange videos ok")
