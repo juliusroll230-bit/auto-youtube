@@ -121,4 +121,25 @@ for p in sorted(glob.glob(os.path.join(ROOT, "ps1", "skripte", "*.json")) + glob
     wo = film.verstecke_katze(d, [dict(s) for s in d["szenen"]])
     assert wo and 0 not in wo and len(d["szenen"]) - 1 not in wo and not any(film._ernst(d["szenen"][i]["text"], d.get("sprache")) for i in wo), (p, wo)
     assert ("cat" if d.get("sprache") == "en" else "Katze") in serverbau.katzenfrage(d) and serverbau.katzenfrage({**d, "katze": False}) == ""
+
+# Shorts aus den langen Geschichten (Julius 23.12.2026): Szenen der Geschichte, eigener Haken, Hochformat, Erzähler statt „ich“
+for p in sorted(glob.glob(os.path.join(ROOT, "ps1", "lang", "*.json"))):
+    d = film.lade(p)
+    fertig = film.kurz(d)
+    assert 3 <= len(fertig) <= 6, p
+    for k in fertig:
+        assert not film.ist_lang(k) and k["ausschnitt"] == d["datei"] and pruefen.pruefe(k) == ([], []), (k["datei"], pruefen.pruefe(k)[0])
+        assert not any(s.get("kapitel") or s.get("musik") or "szene" in s for s in k["szenen"])
+        assert "http" not in k["beschreibung"] and k["szenen"][-1]["text"][-1] == ":", "läuft in den Anfang zurück"
+    gleich = [s["text"] for k in fertig for s in k["szenen"]]
+    alt = {s["text"] for s in d["szenen"]}
+    assert sum(q in alt for q in gleich) > .6 * len(gleich), "die meisten Sätze sind schon gesprochen und kosten nichts mehr"
+q = {**d, "shorts": [{**d["shorts"][0], "szenen": [0, 999]}]}
+assert "die es nicht gibt" in pruefen.pruefe(q)[0][0]
+q = {**d, "shorts": [{**d["shorts"][0], "szenen": list(range(8, 40))}]}
+assert any("szenen: 8 bis 22" in x for x in pruefen.pruefe(q)[0])
+wer = []
+kurz = film.kurz(d)[0]
+stimme.sprich(kurz, lambda text, w, aus: (wer.append(w), (np.ones(2400, np.float32) * .3, 24000))[1])
+assert set(wer) == {"erzaehler"}, set(wer)
 print("ps1_test ok")

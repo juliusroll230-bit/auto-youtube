@@ -25,7 +25,7 @@ open(os.path.join(SK, "schief-0099-kaputt.json"), "w").write("{kein json")
 json.dump([1], open(os.path.join(SK, "schief-0098-liste.json"), "w"))
 json.dump({"titel": "x"}, open(os.path.join(SK, "schief-0097-leer.json"), "w"))
 json.dump({"titel": "x", "szenen": [1]}, open(os.path.join(SK, "andere-0001.json"), "w"))
-assert sb.kanaele() == ["schief", "reich", "rich", "kindheit"] and [s["datei"][7:11] for s in sb.offen("schief")] == [f"{n:04d}" for n in range(1, 9)], "nur lesbare Skripte dieses Kanals"
+assert sb.kanaele() == ["schief", "reich", "rich", "kindheit", "reichkurz", "richkurz", "kindheitkurz"] and [s["datei"][7:11] for s in sb.offen("schief")] == [f"{n:04d}" for n in range(1, 9)], "nur lesbare Skripte dieses Kanals"
 
 gebaut = []
 
@@ -173,3 +173,33 @@ film.baue = attrappe
 assert sb.baue(kanal, sk, None, {"eleven_key": "k"})["ok"] and stimmen.ausgefallen(86400) == ""
 sb.TAGE = tage
 print("warten auf die stimme ok")
+
+# Shorts aus einer langen Geschichte: erst wenn sie online ist, auf demselben YouTube-Kanal, eigene Sendezeiten, kein Fehlalarm beim Skript-Vorrat
+lg = json.load(open(os.path.join(LG, "reich-0001-x.json"), encoding="utf-8"))
+lg["figuren"], lg["szenen"] = {"adi": {}, "rudi": {}}, [{"text": "Satz", "ort": "strasse", "kapitel": "Eins", "figuren": [{"wer": "adi"}]}]
+lg["shorts"] = [{"datei": "reichkurz-0001-a", "titel": "Kurz A", "beschreibung": "Kurz erzählt.", "tags": ["a"], "szenen": [0, {"szene": 0, "text": "Eigener Haken"}]},
+                {"datei": "falsch-0002-b", "titel": "B", "szenen": [0]}]
+json.dump(lg, open(os.path.join(LG, "reich-0001-x.json"), "w", encoding="utf-8"))
+echt = store.read(di.STATE_FILE, {})
+store.write(di.STATE_FILE, {k: v for k, v in echt.items() if k != "reich-0001-x"})
+assert sb.skripte("reichkurz") == [], "die lange Geschichte ist noch nicht online"
+store.write(di.STATE_FILE, {**echt, "reich-0001-x": {"status": "hochgeladen", "kanal": "reich", "zeit": 1}})
+k = sb.skripte("reichkurz")
+assert [x["datei"] for x in k] == ["reichkurz-0001-a"] and k[0]["szenen"][1]["text"] == "Eigener Haken" and k[0]["ausschnitt"] == "reich-0001-x", k
+assert list(k[0]["figuren"]) == ["adi"] and "kapitel" not in k[0]["szenen"][0] and k[0]["szenen"][0]["text"] == "Satz"
+store.xk_set("reich", token="t-reich")
+assert di.zugang("reichkurz")["refresh_token"] == "t-reich" and di.zugang("richkurz") is None
+assert not next(x for x in di.overview()["kanaele"] if x["id"] == "reichkurz")["ersatz"]
+di.set_einstellungen("reich", pause=True)
+assert di.einstellungen("reichkurz")["pause"], "ist der Kanal angehalten, warten auch seine Shorts"
+di.set_einstellungen("reich", pause=False)
+assert not any("Shorts" in n for n in sb.stand())
+for a in ("reich", "rich", "kindheit"):
+    b, c = di.KANAELE[a], di.KANAELE[a + "kurz"]
+    assert c["zu"] == a and stimmen.PC[a + "kurz"] == stimmen.PC[a] and not set(b["tage"]) & set(c["tage"]) and b["slots"] == c["slots"]
+assert not stimmen.plugged({"stimmen_ziele": [], "stimmen_bekannt": ["reich"]}, "reichkurz")
+film.baue = attrappe
+r = sb.baue("reichkurz", k[0], None, {})
+m = di.meta_of("reichkurz-0001-a")
+assert r["ok"] and "Die ganze Geschichte gibt es auf dem Kanal." in m["beschreibung"] and m["kategorie"] == "27", (r, m)
+print("shorts aus langen geschichten ok")

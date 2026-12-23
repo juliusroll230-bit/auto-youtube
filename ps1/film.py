@@ -43,6 +43,24 @@ def ist_lang(d):
     return d.get("laenge") == "lang"
 
 
+def kurz(d):
+    """Die Shorts einer langen Geschichte (Feld „shorts“ im langen Skript) als fertige Skripte im Hochformat. „szenen“ mischt Nummern (Szene der Geschichte,
+    die erste ist 0), {"szene": Nummer, …} (dieselbe Szene, einzelne Felder anders) und eigene Szenen, etwa für Haken und Schluss."""
+    out = []
+    for k in d.get("shorts") or []:
+        szenen = []
+        for s in k["szenen"]:
+            s = {"szene": s} if isinstance(s, int) else s
+            s = {**(d["szenen"][s["szene"]] if "szene" in s else {}), **s}
+            if s.get("kamera") == "weit" and len(s.get("figuren") or []) > 1:      # im Hochformat stünden die beiden halb draußen
+                s["kamera"] = "ganz"
+            szenen.append({q: v for q, v in s.items() if q not in ("szene", "kapitel", "musik")})
+        namen = {x.get(q) for s in szenen for x in s.get("figuren") or [] for q in ("wer", "als")} | {s.get("sagt") for s in szenen}
+        out.append({**{q: d[q] for q in ("sprache", "farben", "leute") if d.get(q)}, "musik": "warm", **{q: v for q, v in k.items() if q != "szenen"},
+                    "figuren": {n: v for n, v in d["figuren"].items() if n in namen}, "szenen": szenen, "ausschnitt": d["datei"]})
+    return out
+
+
 def schnitt(szenen, zeilen, lange=LANGE_SZENE):
     """Jede Szene ist eine Einstellung; dauert sie länger als 2,3 s (lange Videos 3,6 s), wird auf einem Wortanfang in eine zweite Kamera geschnitten."""
     r = []
@@ -337,6 +355,12 @@ def blatt(d, bild, je=2, spalten=12):
     return film
 
 
+def _von(pfad, name=None):
+    """Skript laden, mit Namen: der Short dieses Namens aus der langen Geschichte."""
+    d = lade(pfad)
+    return next(k for k in kurz(d) if k["datei"] == name) if name else d
+
+
 def main(a):
     from ps1 import pruefen
     if a[:1] == ["check"]:
@@ -344,6 +368,8 @@ def main(a):
         for p in a[1:]:
             d = lade(p)
             f, h = ([], []) if d.get("fest") else pruefen.pruefe(d)
+            for k in [] if f else kurz(d):
+                h.append(f"Short {k['datei']}: {len(k['szenen'])} Szenen, ca. {_schaetze(k)[1]:.0f} s")
             if d.get("datei") != os.path.splitext(os.path.basename(p))[0]:
                 f.append("datei muss wie die Datei heißen")
             schlecht += bool(f)
@@ -354,14 +380,14 @@ def main(a):
                 print("  ·", x)
         return 1 if schlecht else 0
     if a[:1] == ["blatt"] and len(a) >= 3:
-        film = blatt(lade(a[1]), a[2])
+        film = blatt(_von(a[1], *a[3:4]), a[2])
         print(len(film["schnitt"]), "Einstellungen, ca.", round(film["dauer"], 1), "s")
         return 0
     if a[:1] == ["thumb"] and len(a) >= 3:
         print(thumb(lade(a[1]), a[2]))
         return 0
     if a[:1] == ["render"] and len(a) >= 3:
-        print(baue(lade(a[1]), a[2]))
+        print(baue(_von(a[1], *a[3:4]), a[2]))
         return 0
     print(__doc__)
     return 2

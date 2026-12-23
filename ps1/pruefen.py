@@ -141,13 +141,13 @@ def _gleiche(sz):
 
 def pruefe(d):
     """Gibt (Fehler, Hinweise)."""
-    f, lang = [], ist_lang(d)
-    pc_pruefen._kopf(d, next((k for k in LANG if str(d.get("datei", "")).startswith(k + "-")), LANG[0]) if lang else VORNE, f)
+    f, lang, aus = [], ist_lang(d), d.get("ausschnitt")      # aus = Short aus einer langen Geschichte: der Erzähler spricht, keine Figur „ich“
+    pc_pruefen._kopf(d, next((k for k in LANG if str(d.get("datei", "")).startswith(k + "-")), LANG[0]) if lang else aus.split("-")[0] + "kurz" if aus else VORNE, f)
     leute, sz = d.get("figuren") or {}, d.get("szenen") or []
-    if not lang and "ich" not in leute:
+    if not lang and not aus and "ich" not in leute:
         f.append("figuren: die Hauptfigur heißt „ich“")
-    if not 1 <= len(leute) <= (45 if lang else 7):
-        f.append("figuren: 1 bis 45" if lang else "figuren: 1 bis 7")
+    if not 1 <= len(leute) <= (45 if lang else 14 if aus else 7):
+        f.append("figuren: 1 bis " + ("45" if lang else "14" if aus else "7"))
     for n, x in leute.items():
         for feld, ok in (("haare", figur.HAARE), ("hut", figur.HUETE), ("groesse", ("kind", "klein", "mittel", "gross"))):
             if x.get(feld) is not None and x[feld] not in ok:
@@ -159,7 +159,7 @@ def pruefe(d):
             f.append(f"Figur {n}: stimme 0.75 bis 1.35")
         if x.get("traegt"):
             _trage(x["traegt"], f"Figur {n}", f)
-    von, bis = (60, 260) if lang else (12, 26)
+    von, bis = (60, 260) if lang else (8, 22) if aus else (12, 26)
     if not von <= len(sz) <= bis:
         f.append(f"szenen: {von} bis {bis} (sind {len(sz)})")
     if d.get("musik", "light") not in MUSIK:
@@ -171,8 +171,8 @@ def pruefe(d):
         o, text = f"Szene {i}", str(s.get("text", ""))
         n = len(text.split())
         woerter += n
-        if not 1 <= n <= (26 if lang else 18):
-            f.append(f"{o}: 1 bis {26 if lang else 18} Wörter (sind {n})")
+        if not 1 <= n <= (26 if lang or aus else 18):
+            f.append(f"{o}: 1 bis {26 if lang or aus else 18} Wörter (sind {n})")
         if text.count("*") % 2:
             f.append(f"{o}: *Schlüsselwort* braucht zwei Sternchen")
         if "–" in text or "—" in text:
@@ -245,8 +245,34 @@ def pruefe(d):
         t = d.get("thumb")
         if t and (not isinstance(t.get("szene"), dict) or not 3 <= len(str(t.get("text", ""))) <= 40):
             f.append("thumb: {szene: {…}, text: „Zeile 1|Zeile 2“ (höchstens 40 Zeichen)}")
+        if not f:
+            f += _shorts(d)
         return f, [] if f else _tipps_lang(d, sz, woerter)
+    if aus:
+        return f, []
     return f, [] if f else _tipps(sz, woerter)
+
+
+def _shorts(d):
+    """Die Shorts der Geschichte: jede Szene muss es geben, dazu dieselbe Prüfung wie bei allen Skripten, 25 bis 58 Sekunden und ein kurzer Haken."""
+    from ps1 import film
+    f, liste = [], d.get("shorts") or []
+    if not isinstance(liste, list) or len(liste) > 6:
+        return ["shorts: Liste mit höchstens 6 Einträgen"]
+    try:
+        fertig = film.kurz(d)
+    except (IndexError, KeyError, TypeError, AttributeError):
+        return ["shorts: „szenen“ nennt eine Szene, die es nicht gibt"]
+    if len({k.get("datei") for k in fertig}) < len(fertig):
+        f.append("shorts: jeder braucht einen eigenen Namen (datei)")
+    for k in fertig:
+        o = f"Short {k.get('datei')}: "
+        f += [o + x for x in pruefe(k)[0]]
+        if len(str(k["szenen"][0].get("text", "")).split()) > 14:
+            f.append(o + "der erste Satz ist der Haken, höchstens 14 Wörter")
+        if not f and not 25 <= film._schaetze(k)[1] <= 58:
+            f.append(o + f"25 bis 58 Sekunden (geschätzt {film._schaetze(k)[1]:.0f})")
+    return f
 
 
 def _tipps(sz, woerter):

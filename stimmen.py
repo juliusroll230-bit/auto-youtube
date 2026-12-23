@@ -32,6 +32,7 @@ TEST = {
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
 PC = {"stadt": "george", "nische": "alan", "schief": "julian", "reich": "marius", "rich": "george", "kindheit": "alma"}
+PC.update({k + "kurz": PC[k] for k in ("reich", "rich", "kindheit")})      # die Shorts aus den langen Geschichten: dieselbe Stimme
 LANG = {"haupt": "de", "en": "en"}
 
 
@@ -62,7 +63,7 @@ ALTE_STECKER = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick")
 def plugged(cfg, chan):
     """Ist die Stimmen-Reihe an diesen Kanal angesteckt? Standard: ja. Ein Kanal, den es beim letzten Stecken noch nicht gab, gilt als angesteckt
     (sonst spräche dort heimlich die Ersatz-Stimme)."""
-    t = (cfg or {}).get("stimmen_ziele")
+    chan, t = chan.removesuffix("kurz"), (cfg or {}).get("stimmen_ziele")      # die Shorts hängen am Stecker ihres Kanals
     return t is None or chan in t or chan not in ((cfg or {}).get("stimmen_bekannt") or ALTE_STECKER)
 
 

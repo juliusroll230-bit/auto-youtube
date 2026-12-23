@@ -86,7 +86,7 @@ def sprich(d, sag):
     leute, lang = d.get("figuren") or {}, d.get("laenge") == "lang"
     ruhe, satz = (LANG_PAUSE, LANG_SATZ) if lang else (PAUSE, SATZPAUSE)
     for i_, s in enumerate(d["szenen"]):
-        wer = s.get("sagt") or ("erzaehler" if lang else "ich")
+        wer = s.get("sagt") or ("erzaehler" if lang or d.get("ausschnitt") else "ich")
         a, worte = t, []
         ding = next((x for x in s.get("dinge", []) if x.get("gesicht") and wer in (x.get("name"), x.get("was"))), None)
         aus = leute.get(wer) or {"stimme": (ding or {}).get("stimme", 1.18)}

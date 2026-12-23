@@ -25,7 +25,7 @@ import zahlen
 URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_{rate}"
 MODEL = "eleven_flash_v2_5"        # 0,5 Credits je Zeichen (Multilingual v2 kostet 1)
 MIT_SPRACHE = ("eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3")   # nur diese nehmen language_code an, andere melden damit einen Fehler
-MERKEN, MERKEN_TAGE = None, 10     # Ordner für schon gesprochene Sätze (setzt der Server)
+MERKEN, MERKEN_TAGE = None, 21     # Ordner für schon gesprochene Sätze (setzt der Server); die Shorts aus langen Geschichten sprechen sie noch einmal
 SRC_RATE = 24000                   # pcm_24000 gibt es in allen Tarifen
 SPEED_RANGE = (0.7, 1.2)           # mehr erlaubt die API nicht
 PAUSE = 3                          # Sekunden bis zum zweiten Versuch
