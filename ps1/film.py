@@ -14,6 +14,7 @@ import asyncio
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -58,6 +59,38 @@ def schnitt(szenen, zeilen, lange=LANGE_SZENE):
     return r
 
 
+KATZE_GEHT = ("strasse", "platz", "park", "wiese", "strand", "fluss", "bahnhof", "zimmer", "kueche", "schule", "laden", "amt", "werkstatt", "buero", "wohnzimmer")
+
+
+# Bei ernsten Sätzen und in grauen Rückblenden hat eine Katze mit Eimer nichts zu suchen
+ERNST = {"de": r"krieg|nazi|hitler|bombe|gefängnis|gestorben|begraben|beerdig|\b(tot|tod|tote[nr]?|starb(en)?|stirbt|grab|gräber[n]?)\b",
+         "en": r"nazi|hitler|bomb|prison|buried|\b(wars?|dead|death|died|dies|graves?)\b"}
+
+
+def _ernst(text, sprache=None):
+    return bool(re.search(ERNST.get(sprache or "de", ERNST["de"]), text, re.I))
+
+
+def verstecke_katze(d, szenen):
+    """Markenzeichen der Geschichten-Kanäle: Die orange Katze mit dem blauen Eimer sitzt in genau einer Szene im Bild (lange Videos: je 25 Szenen einmal).
+    Immer dieselbe Szene beim selben Skript. Steht sie schon selbst im Skript oder steht dort "katze": false, passiert nichts."""
+    if d.get("katze") is False or any(q.get("was") == "eimerkatze" for s in szenen for q in s.get("dinge") or []):
+        return []
+    # nie in der ersten und letzten Szene (Haken und Pointe) und nicht auf Karten, in Massen oder ganz nah
+    gut = [i for i, s in enumerate(szenen) if 0 < i < len(szenen) - 1 and s.get("ort") in KATZE_GEHT and not any(s.get(q) for q in ("karte", "balken", "menge", "wendung"))
+           and "grau" not in (s.get("effekt") or "") and not _ernst(s.get("text") or "", d.get("sprache"))
+           and (s.get("kamera") or STANDARD[i % len(STANDARD)]) in ("ganz", "weit", "halb", "schraeg") and len(s.get("figuren") or []) + len(s.get("dinge") or []) <= 3 and s.get("figuren")]
+    teile, wahl = max(1, round(len(szenen) / 25)), []
+    for k in range(teile):
+        a, e = len(szenen) * k / teile, len(szenen) * (k + 1) / teile
+        hier = [i for i in gut if a <= i < e]
+        if hier:
+            wahl.append(hier[(nummer(d) * 7 + k * 3) % len(hier)])
+    for i in wahl:
+        szenen[i]["katze"] = 1
+    return wahl
+
+
 def plane(d, zeilen, dauer, lautstaerke):
     """Alles, was die Seite zum Zeichnen braucht."""
     from ps1 import pruefen
@@ -65,6 +98,7 @@ def plane(d, zeilen, dauer, lautstaerke):
     for i, s in enumerate(szenen):
         s["a"] = 0.0 if i == 0 else round(zeilen[i]["a"] - .04, 3)
         s["e"] = round(zeilen[i + 1]["a"] - .04, 3) if i + 1 < len(szenen) else round(dauer, 3)
+    verstecke_katze(d, szenen)
     return {"seed": nummer(d), "farben": d.get("farben"), "leute": d.get("leute"), "figuren": d["figuren"], "szenen": szenen, "zeilen": zeilen, "dauer": dauer,
             "schnitt": schnitt(szenen, zeilen, LANGE_SZENE_QUER if ist_lang(d) else LANGE_SZENE), "laut": lautstaerke, "teile": pruefen.formen.DINGE}
 

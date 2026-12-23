@@ -165,6 +165,26 @@ function dackel(c='#a5602f',ohr='#5b3020',band='#2f8f9e'){
  const zu=at(kiste(.1,.03,.16,mat(plain('#ef7f7a'))),0,-.06,.4,.3);k.add(zu);
  g.userData={k,o,bein,sw,zu};return obj('Dackel',g)}
 function dackelAnim(g,t,art='zappel'){const u=g.userData;u.sw.rotation.z=Math.sin(t*22)*.7;u.o.forEach((p,i)=>p.rotation.z=(i?1:-1)*(art==='zappel'?1.3+Math.sin(t*14)*.35:.15+Math.abs(Math.sin(t*9))*.25));u.bein.forEach((p,i)=>p.rotation.x=art==='zappel'?Math.sin(t*16+i*1.6)*.9:0);u.k.rotation.x=art==='zappel'?-.25+Math.sin(t*7)*.12:Math.sin(t*5)*.08}
+// Unser Markenzeichen: orange Katze mit blauem Eimer auf dem Kopf (sitzt, Blick nach +z, ca. 1,15 hoch)
+function katze(){
+ const O='#f0862a',W='#fff3df';
+ const fell=mat(tex('katze',(g,r)=>{noise(g,r,O,.1,2);g.fillStyle='#b4511a';for(let y=5;y<64;y+=16)for(let x=0;x<64;x+=2){const h=x%16<8?6:3;g.fillRect(x,y+(x%32<16?0:2),2,h)}})),glatt=mat(tex('katzeg',(g,r)=>noise(g,r,O,.1,2)));
+ const hell=mat(plain(W,.04)),s=mat(plain('#1f1720')),gruen=mat(plain('#c8f04a',.03)),rosa=mat(plain('#ef7f8a')),blau=mat(plain('#2f74e0',.05)),dunkel=mat(plain('#1b4794',.05)),metall=mat(plain('#e3e8ef',.03));
+ const g=new THREE.Group(),rumpf=new THREE.Group();g.add(rumpf);
+ rumpf.add(at(rohr(.17,.29,.58,7,fell,{unten:1}),0,.02,-.05,.12));rumpf.add(at(kiste(.2,.34,.06,hell,{oben:.75}),0,.3,.2,.12));
+ for(const q of[-1,1]){rumpf.add(at(kiste(.12,.4,.13,glatt,{unten:1,oben:.9}),q*.1,.02,.2));rumpf.add(at(kiste(.14,.08,.2,hell,{unten:1}),q*.1,0,.25));rumpf.add(at(kiste(.17,.2,.34,fell,{unten:1,oben:.7}),q*.24,.01,-.02))}
+ const k=new THREE.Group();k.position.set(0,.62,.06);g.add(k);
+ k.add(at(kiste(.5,.36,.4,glatt,{oben:.88}),0,.16,.02));k.add(at(kiste(.24,.14,.1,hell,{oben:.8}),0,.05,.24));k.add(at(kiste(.07,.05,.04,rosa),0,.11,.3));k.add(at(kiste(.03,.05,.02,s),0,.06,.3));
+ const au=[-1,1].map(q=>{const a=G(at(kiste(.15,.17,.03,gruen,{oben:.9}),0,0,0),at(kiste(.05,.13,.03,s),0,0,.015),at(kiste(.03,.03,.02,hell),.03,.045,.03));a.position.set(q*.135,.2,.22);k.add(a);return a});
+ for(const q of[-1,1])for(const d of[-.12,.14]){const b=kiste(.22,.014,.014,hell);k.add(at(b,q*.27,.07+d*.12,.24,0,q*.3,q*d))}
+ const e=new THREE.Group();e.position.set(0,.3,0);e.rotation.set(-.1,0,-.13);k.add(e);
+ e.add(rohr(.25,.33,.46,9,blau,{unten:1}));e.add(at(rohr(.35,.35,.055,9,dunkel,{unten:1}),0,-.01,0));e.add(at(rohr(.262,.268,.035,9,dunkel,{unten:1}),0,.43,0));e.add(at(rohr(.3,.305,.03,9,dunkel,{unten:1}),0,.22,0));
+ const bg=new THREE.Mesh(flach(new THREE.TorusGeometry(.35,.02,3,10,Math.PI)),metall);bg.rotation.set(0,0,Math.PI);bg.scale.y=1.3;const h=G(bg);h.position.y=.04;h.rotation.x=-.52;e.add(h);for(const q of[-1,1])e.add(at(kiste(.05,.09,.09,metall),q*.35,.04,0));
+ const sw=[];let v=g,py=.08,pz=-.3;for(let i=0;i<4;i++){const p=new THREE.Group();p.position.set(0,py,pz);p.add(rohr(.05-i*.004,.055-i*.004,.21,5,i===3?hell:fell,{unten:1}));v.add(p);sw.push(p);v=p;py=.19;pz=0}
+ g.userData={k,e,au,sw,rumpf};return obj('Katze',g)}
+function katzeAnim(g,t,art='sitzt'){const u=g.userData,f=t%3.1,zu=f<.12?.12:1;u.au.forEach(a=>a.scale.y=zu);
+ const wild=art==='schwebt';u.sw.forEach((p,i)=>{p.rotation.x=i?.12+i*.1:-1.05;p.rotation.z=Math.sin(t*(wild?9:2.6)-i*.7)*(.16+i*.09)});
+ u.k.rotation.set(Math.sin(t*1.9)*.03,Math.sin(t*.9)*.22,Math.sin(t*1.3)*.05);u.e.rotation.z=-.13+Math.sin(t*1.9+.6)*(wild?.14:.035);u.rumpf.scale.y=1+Math.sin(t*2.6)*.012;u.k.position.y=.62+Math.sin(t*2.6)*.008}
 // ---------- Stadt
 function haus(b,h,t,wand,dach,laden,o={}){const g=new THREE.Group();const wm=mat(T.wand(wand,o.licht,laden),{rep:[o.wx||1,Math.max(1,o.st||1)]}),sm=mat(T.wand(wand,o.licht,laden),{rep:[1,Math.max(1,o.st||1)]});
  const k=kiste(b,h,t,wm,{unten:1});g.add(k);const eg=new THREE.Mesh(flach(new THREE.PlaneGeometry(b*.98,Math.min(2.7,h*.6))),mat(T.tuer(wand,laden)));eg.position.set(0,Math.min(2.7,h*.6)/2,t/2+.03);g.add(eg);
