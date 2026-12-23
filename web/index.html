@@ -2276,11 +2276,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         </div>
       </div>
       <div class="card" id="dbKanCard">
-        <div class="card-h"><div><h2>Kanäle vom PC</h2><div class="sub">Dein PC baut, die Zentrale lädt hoch</div></div></div>
+        <div class="card-h"><div><h2>Kanäle, die von selbst laufen</h2><div class="sub">PC und Server bauen, die Zentrale lädt hoch</div></div></div>
         <div class="card-b" id="dbKan"></div>
       </div>
       <div class="card" id="dbCard">
-        <div class="card-h"><div><h2>Videos vom PC</h2><div class="sub" id="dbSub">Neue Videos warten hier auf deine Freigabe</div></div></div>
+        <div class="card-h"><div><h2>Fertige Videos</h2><div class="sub" id="dbSub">Neue Videos warten hier auf deine Freigabe</div></div></div>
         <div class="card-b" id="dbList"></div>
       </div>
       <div class="card" id="dbKeyCard">
@@ -8028,7 +8028,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-        box.appendChild(h("div", { cls: "row", text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
+        box.appendChild(h("div", { cls: "row", text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
       });
       var k = clear($("dbKey"));
       if (D.key_da) k.appendChild(h("div", { text: "Schlüssel ist angelegt. Zum Anzeigen klicken." }));
@@ -8776,7 +8776,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     "ruhe/hoch": "Hier siehst du alle Videos, die der dritte Kanal schon hochgeladen hat.",
     "ruhe/lernen": "Hier siehst du, welches Format die meisten Aufrufe bringt und welche Videos als Gewinner nachgebaut werden.",
     "ruhe/look": "Hier siehst du Name, Banner, Profilbild und Wasserzeichen des Kanals.",
-    "durchblick": "Hier kommen die Blender-Videos von deinem PC an. Du siehst, was wartet, und schaltest jeden Kanal an oder aus.",
+    "durchblick": "Hier siehst du die Kanäle, die von selbst laufen: Videos von deinem PC und vom Server. Du schaltest jeden Kanal an oder aus.",
     "en": "Hier siehst du deinen englischen Kanal: was als Nächstes kommt, was schon online ist und was dort am besten läuft.",
     "mia": "Hier siehst du, ob deine KI-VTuberin Mia gerade läuft, wer zuschaut und wie weit es noch bis Twitch-Affiliate ist.",
     "social": "Hier siehst du, was auf Instagram und TikTok läuft und wie weit dein Profil eingerichtet ist.",
@@ -8893,7 +8893,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#kiAskCard", what: "Hier fragt dich das KI-Team, ob es etwas umsetzen soll. Ja macht den Schritt, wenn die App ihn sicher selbst kann, sonst bekommt Claude die Aufgabe." },
     { q: "#kiTeamCard", what: "Ein Team aus KI-Agenten liest täglich die Zahlen und schreibt Vorschläge zu Titeln, Themen und Problemen. Es ändert nichts von selbst." },
     // Durchblick (seit 21.12.2026)
-    { q: "#dbKanCard", what: "Alle Kanäle, für die dein PC Videos baut. „Hochladen“ aus hält den Kanal an, „Erst mich fragen“ an heißt: Nichts geht ohne deine Freigabe online." },
+    { q: "#dbKanCard", what: "Dein PC baut die Videos, bei Schiefstadt der Server. „Hochladen“ aus hält den Kanal an, „Erst mich fragen“ an heißt: Nichts geht ohne deine Freigabe online." },
     { q: "#dbCard", what: "Videos, die auf dich warten, und was zuletzt passiert ist. Alles andere lädt die App von selbst zu den Sendezeiten hoch." },
     { q: "#dbKeyCard", what: "Der Schlüssel, mit dem dein PC Videos an die Zentrale schicken darf. Nur du siehst ihn hier." },
     // Mia (Twitch)
