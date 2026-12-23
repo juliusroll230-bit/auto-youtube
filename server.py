@@ -841,7 +841,7 @@ def script_guard(now=None):
     if knapp:
         background(sync_scripts)
     for name, n, tage in knapp:
-        push.alert(f"skripte:{name}:" + store.now().strftime("%Y-%m-%d"),
+        push.alert(f"skripte:{name}:" + store.now().strftime("%Y-%m-%d" if tage < 7 else "%G-W%V"),   # lange Videos: einmal pro Woche reicht
                    f"Nur noch {n} Skripte für {name}" + (f", das reicht ca. {tage} Tag{'e' if tage != 1 else ''}" if n else "")
                    + ". Neue kommen jeden Morgen von selbst. Kommen morgen keine, sag Claude Bescheid.")
 
@@ -1546,7 +1546,7 @@ def pc_upload(kanal, spec, path):
     if not cfg:
         raise RuntimeError("Kein YouTube-Kanal verbunden.")
     try:
-        return yt.upload(cfg, path, spec)
+        video_id = yt.upload(cfg, path, spec)
     except Exception as e:
         if yt.is_expired(e):
             if cfg["refresh_token"] == store.config().get("en_token"):
@@ -1556,6 +1556,14 @@ def pc_upload(kanal, spec, path):
             store.log("error", f"{di.KANAELE[kanal]['name']}: Der Zugang ist abgelaufen. Im Baukasten auf Kanal hinzufügen tippen und neu verbinden.",
                       agent="publisher", kind="error")
         raise
+    bild = os.path.splitext(path)[0] + ".jpg"
+    if os.path.exists(bild):      # das Video ist schon online: ein Fehler beim Vorschaubild darf keinen zweiten Upload auslösen
+        try:
+            yt.set_thumbnail(cfg, video_id, bild)
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"{di.KANAELE[kanal]['name']}: Vorschaubild nicht gesetzt. " + ("Bitte den Kanal einmal auf youtube.com/verify mit dem Telefon bestätigen." if yt.thumb_not_allowed(e) else str(e)[:150]),
+                      agent="publisher")
+    return video_id
 
 
 PC_AUFTRITT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pc-kanaele")
@@ -2543,7 +2551,7 @@ def connection_expired():
     store.log("warn", "Die Verbindung zu YouTube ist abgelaufen. Bitte im Reiter Kanal neu verbinden.")
 
 
-NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt"}
+NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt", "ps1/lang": "die langen Videos"}
 
 
 def sync_scripts():
@@ -2587,7 +2595,7 @@ def sync_scripts():
         try:   # die anderen Kanäle: ein Fehler hier hält den Hauptkanal nicht auf
             import pixelkoerper
             import serverbau
-            for ordner, n in nachschub.sync(get, SCRIPTS_REPO, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR, "ps1/skripte": serverbau.DIR}).items():
+            for ordner, n in nachschub.sync(get, SCRIPTS_REPO, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR, "ps1/skripte": serverbau.DIR, "ps1/lang": serverbau.DIR_LANG}).items():
                 store.log("ok", f"{n} neue Skripte für {NACHSCHUB_NAMEN[ordner]} geholt.", agent="autor", kind="scripts", source="github")
                 added += n
         except Exception as e:  # noqa: BLE001

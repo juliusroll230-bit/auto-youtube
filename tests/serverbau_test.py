@@ -8,8 +8,8 @@ store.init()
 import durchblick_inbox as di, serverbau as sb
 from ps1 import film
 
-SK = tempfile.mkdtemp()
-sb.DIR = SK
+SK, LG = tempfile.mkdtemp(), tempfile.mkdtemp()
+sb.DIR, sb.DIR_LANG = SK, LG
 
 
 def skript(n, **extra):
@@ -25,7 +25,7 @@ open(os.path.join(SK, "schief-0099-kaputt.json"), "w").write("{kein json")
 json.dump([1], open(os.path.join(SK, "schief-0098-liste.json"), "w"))
 json.dump({"titel": "x"}, open(os.path.join(SK, "schief-0097-leer.json"), "w"))
 json.dump({"titel": "x", "szenen": [1]}, open(os.path.join(SK, "andere-0001.json"), "w"))
-assert sb.kanaele() == ["schief"] and [s["datei"][7:11] for s in sb.offen("schief")] == [f"{n:04d}" for n in range(1, 9)], "nur lesbare Skripte dieses Kanals"
+assert sb.kanaele() == ["schief", "reich", "rich"] and [s["datei"][7:11] for s in sb.offen("schief")] == [f"{n:04d}" for n in range(1, 9)], "nur lesbare Skripte dieses Kanals"
 
 gebaut = []
 
@@ -40,7 +40,7 @@ def attrappe(sk, ordner, tts=None, cfg=None):
     return p
 
 
-kaputt, film.baue, di.pruefen = set(), attrappe, lambda p: ""
+kaputt, film.baue, di.pruefen = set(), attrappe, lambda p, lang=False: ""
 
 
 def runde(now=None):
@@ -54,7 +54,7 @@ assert all(a["ok"] and a["status"] == "geplant" for a in antw) and [g[7:11] for 
 assert runde() is None and len({a["zeit"] for a in antw}) == 4 and {time.localtime(a["zeit"]).tm_hour for a in antw} == {15, 20}
 meta = di.meta_of("schief-0001-test")
 assert meta["kanal"] == "schief" and meta["frage"] == "Und du?" and meta["fuer_kinder"] is False and not os.path.exists(store.path("serverbau")), meta
-assert sb.stand() == {"Schiefstadt": (False, 8, 2)}, "ohne verbundenen Kanal sendet er nicht, 4 Videos und 4 Skripte liegen bereit"
+assert sb.stand() == {"Schiefstadt": (False, 8, 2), "Klotz und Kohle": (False, 0, 1 / 7), "Blocky Billions": (False, 0, 1 / 7)}, "ohne verbundenen Kanal sendet er nicht, 4 Videos und 4 Skripte liegen bereit"
 print("vorrat ok")
 
 # Upload über denselben Weg wie die Videos vom PC, ohne verbundenen Kanal bleibt alles geplant
@@ -86,7 +86,7 @@ assert "schief-0006-test" not in [s["datei"] for s in sb.offen("schief")]
 di.set_einstellungen("schief", pause=True)
 assert sb.naechstes() is None
 di.set_einstellungen("schief", pause=False)
-di.pruefen = lambda p: "Kein Ton im Video."
+di.pruefen = lambda p, lang=False: "Kein Ton im Video."
 r = runde()
 assert r["status"] == "wartet auf Freigabe" and r["hinweis"] == "Kein Ton im Video." and sb.vorrat("schief") == 4 and sb.naechstes() is None
 # doppelt geht nie, und der PC darf diesen Kanal nicht beliefern
@@ -98,4 +98,41 @@ store.save_config(xk={"gebaut": {"token": {"t": 7}}})
 store.write("xkchannel_gebaut.json", {"id": "UC9", "title": "Wie wird das gebaut?"})
 assert ("Schiefstadt", "Wie wird das gebaut?") in di.umwandeln() and store.config()["xk"]["schief"]["token"] == {"t": 7} and "gebaut" not in store.config()["xk"]
 assert sb.stand()["Schiefstadt"][0] is True
+print("umbau ok")
+
+# Lange Videos: eigener Ordner, ein Video pro Woche an seinem Tag, Kapitel und Quellennamen in der Beschreibung, eigenes Vorschaubild
+for k, s in (("reich", "de"), ("rich", "en")):
+    for n in (1, 2):
+        d = {"datei": f"{k}-{n:04d}-x", "titel": "Adidas 👟", "beschreibung": "Zwei Brüder.", "tags": ["a"], "laenge": "lang", "sprache": s, "szenen": [{"text": "x"}],
+             "quellen": ["Time: Sole Survivor https://time.com/archive/1/", "https://www.erih.net/x"]}
+        json.dump(d, open(os.path.join(LG, d["datei"] + ".json"), "w", encoding="utf-8"))
+
+
+def lang_attrappe(sk, ordner, tts=None, cfg=None):
+    p = attrappe(sk, ordner)
+    json.dump({"kapitel": [[0, "Anfang"], [65, "Die Waschküche"]], "dauer": 500}, open(p[:-4] + ".json", "w", encoding="utf-8"))
+    open(p[:-4] + ".jpg", "wb").write(b"JPG")
+    return p
+
+
+film.baue, laengen = lang_attrappe, []
+di.pruefen = lambda p, lang=False: laengen.append(lang) or ""
+di.set_einstellungen("schief", pause=True)
+r = {k: sb.baue(k, sb.reihe(k)[0], None, {}) for k in ("reich", "rich")}
+assert all(x["status"] == "geplant" for x in r.values()) and laengen == [True, True], r
+t = {k: time.localtime(x["zeit"]) for k, x in r.items()}
+assert (t["reich"].tm_wday, t["reich"].tm_hour, t["rich"].tm_wday, t["rich"].tm_hour) == (5, 17, 6, 20), "Samstag 17 Uhr und Sonntag 20 Uhr"
+assert sb.naechstes() is None, "ein fertiges langes Video auf Vorrat reicht"
+de, en = di.meta_of("reich-0001-x"), di.meta_of("rich-0001-x")
+assert "Kapitel:\n0:00 Anfang\n1:05 Die Waschküche" in de["beschreibung"] and "Quellen:\n• Time: Sole Survivor\n• Erih" in de["beschreibung"] and "http" not in de["beschreibung"], de["beschreibung"]
+assert "Chapters:\n0:00" in en["beschreibung"] and "Sources:" in en["beschreibung"] and en["sprache"] == "en" and de["laenge"] == "lang" and str(de["kategorie"]) == "27"
+assert di.thumb_path("reich-0001-x") and open(di.thumb_path("reich-0001-x"), "rb").read() == b"JPG"
+hoch.clear()
+assert di.upload_due(lambda *a: hoch.append(a) or "v9", now=r["reich"]["zeit"] + 60, zugang_da=lambda k: k == "reich") == ["reich-0001-x"]
+assert hoch[0][1]["laenge"] == "lang" and "http" not in hoch[0][1]["description"] and "0:00 Anfang" in hoch[0][1]["description"], hoch[0][1]
+n = sb.naechstes(r["reich"]["zeit"] + 120)
+assert n[0] == "reich" and n[1]["datei"] == "reich-0002-x"
+z2 = di.next_slot(r["reich"]["zeit"] + 120, di.einstellungen("reich")["slots"], di.einstellungen("reich")["tage"])
+assert z2 - r["reich"]["zeit"] == 7 * 86400, "das nächste kommt genau eine Woche später"
+print("lange videos ok")
 print("serverbau_test ok")

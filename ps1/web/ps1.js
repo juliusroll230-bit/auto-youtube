@@ -138,7 +138,7 @@ const POSEN={
  wink:{aR:[-2.8,.5],eR:[-.3],aL:[.1,-.8],eL:[-.2,1.4],kopf:[-.4,.1]},
  sitz:{bL:[-1.5,-.12],bR:[-1.5,.12],kL:[1.5],kR:[1.5],aL:[-.6,.1],aR:[-.6,-.1],eL:[-.5],eR:[-.5]},
  traurig:{kopf:[.42,0],rumpf:[.16,0],aL:[.05,.04],aR:[.05,-.04],eL:[-.1],eR:[-.1]},
- ruf:{aL:[-1.7,.75],aR:[-1.7,-.75],eL:[-1.4],eR:[-1.4],kopf:[-.25,0],rumpf:[-.1,0]},
+ ruf:{aL:[-1.75,.12],aR:[-1.75,-.12],eL:[-1.55],eR:[-1.55],kopf:[-.25,0],rumpf:[-.1,0]},
  klatsch:{aL:[-1.25,.35],aR:[-1.25,-.35],eL:[-.5],eR:[-.5]},
  ausschau:{aR:[-1.9,.45],eR:[-1.9,-.3],aL:[.1,-.3],eL:[-.3],kopf:[-.1,0]},
  schieb:{rumpf:[.45,0],aL:[-1.75,.05],aR:[-1.75,-.05],eL:[-.1],eR:[-.1],kopf:[-.3,0]},
@@ -146,6 +146,7 @@ const POSEN={
  nies:{rumpf:[.7,0],kopf:[.35,0],aL:[-.9,.4],aR:[-.9,-.4],eL:[-1.7],eR:[-1.7]},
  luft:{rumpf:[-.25,0],kopf:[-.45,0],aL:[-.5,-.6],aR:[-.5,.6],eL:[-1.2],eR:[-1.2]},
  zeigseit:{aR:[-1.5,.95],eR:[-.05],aL:[.1,-.45],eL:[-.5,1.0],kopf:[0,0]},
+ binde:{bL:[-1.3,-.12],bR:[-.1,.14],kL:[1.45],kR:[1.75],rumpf:[.62,0],aL:[-1.0,.12],aR:[-1.0,-.12],eL:[-.55],eR:[-.55],kopf:[-.12,0]},
  heb:{aL:[-2.95,-.12],aR:[-2.95,.12],eL:[-.15],eR:[-.15],kopf:[-.1,0]},
  zaehl:{aR:[-1.5,-.1],eR:[-1.0],aL:[-.1,-.9],eL:[-.2,1.6],kopf:[-.45,-.1]},
 };
@@ -223,10 +224,10 @@ class Bild{constructor(cv){this.r=new THREE.WebGLRenderer({canvas:cv,antialias:f
 const FPS=30;const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,sm=k=>{k=cl(k);return k*k*(3-2*k)},raus=k=>1-Math.pow(1-cl(k),3),rein=k=>Math.pow(cl(k),2),feder=k=>k>=1?1:1-Math.exp(-6*k)*Math.cos(9*k);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 // Untertitel: im Hochformat groß in der Mitte, im Querformat kleiner unten
-const UT=QUER?{y:H-112,gr:32,breit:W*.8,len:34,n:6}:{y:262,gr:46,breit:236,len:15,n:2};
+const UT=QUER?{y:H-101,gr:25,breit:W*.88,len:38,n:7}:{y:262,gr:46,breit:236,len:15,n:2};
 function gruppen(zeilen){const R=[];for(const l of zeilen){let g=[];const zu=()=>{if(g.length)R.push({w:g,a:g[0][1],e:g[g.length-1][2]+.06});g=[]};for(const q of l.worte){const len=g.map(x=>x[0]).concat(q[0]).join(' ').length;if(g.length&&(len>UT.len||g.length>UT.n))zu();g.push(q);if(/[.,:!?]$/.test(q[0]))zu()}zu()}R.forEach((g,i)=>{if(i+1<R.length)g.e=Math.min(R[i+1].a,g.e+.12)});return R}
-const TC={};
-function schrift(alle,n,gelb=[]){const key=alle.join(' ')+n+gelb;if(TC[key])return TC[key];const c=document.createElement('canvas');c.width=W;c.height=130;const g=c.getContext('2d',{willReadFrequently:true});g.textBaseline='alphabetic';g.textAlign='left';
+let TC={},TN=0;
+function schrift(alle,n,gelb=[]){const key=alle.join(' ')+n+gelb;if(TC[key])return TC[key];if(++TN>400){TC={};TN=0}const c=document.createElement('canvas');c.width=W;c.height=130;const g=c.getContext('2d',{willReadFrequently:true});g.textBaseline='alphabetic';g.textAlign='left';
  let gr=UT.gr;const f=()=>g.font=`${gr}px Pop`;f();let zeilen;for(;;){zeilen=[[]];let br=0;for(const w of alle){const b=g.measureText(w+' ').width;if(br+g.measureText(w).width>UT.breit&&zeilen[zeilen.length-1].length){zeilen.push([]);br=0}zeilen[zeilen.length-1].push(w);br+=b}if(zeilen.length<=2&&zeilen.every(z=>g.measureText(z.join(' ')).width<=UT.breit+4))break;gr-=2;f()}
  const lh=gr*.98,y0=65+gr*.35-(zeilen.length-1)*lh/2;const mal=(st,nur)=>{let i=0;zeilen.forEach((z,q)=>{let x=(W-g.measureText(z.join(' ')).width)/2;for(const w of z){if(i++<n&&(!nur||gelb[i-1])){if(st){g.lineJoin='round';g.lineWidth=st;g.strokeText(w,x,y0+q*lh)}else g.fillText(w,x,y0+q*lh)}x+=g.measureText(w+' ').width}})};
  g.fillStyle=g.strokeStyle='#000';mal(9);const a=g.getImageData(0,0,W,130);g.clearRect(0,0,W,130);mal(0);const b=g.getImageData(0,0,W,130);g.clearRect(0,0,W,130);mal(0,1);const c2=g.getImageData(0,0,W,130);for(let i=3;i<a.data.length;i+=4){const w=b.data[i]>120,r=a.data[i]>110;const y=c2.data[i]>120;a.data[i-3]=w?255:12;a.data[i-2]=w?(y?214:255):12;a.data[i-1]=w?(y?46:255):12;a.data[i]=w||r?255:0}g.putImageData(a,0,0);return TC[key]=c}

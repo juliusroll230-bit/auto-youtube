@@ -18,10 +18,21 @@ def _k_filter(f, sr):
     return np.abs(oben * biquad((1, -2, 1), (2 * (k * k - 1) / n, (1 - k / q + k * k) / n)))
 
 
+def _stuecke(st, f, block=1 << 22, rand=1 << 15):
+    """Rechnet f für lange Töne in Stücken mit Rand (ein 10-Minuten-Video am Stück bräuchte mehrere GB Speicher)."""
+    if len(st) <= block + rand:
+        return f(st)
+    r = []
+    for a in range(0, len(st), block):
+        v, h = max(0, a - rand), min(len(st), a + block + rand)
+        r.append(f(st[v:h])[a - v:a - v + min(block, len(st) - a)])
+    return np.concatenate(r)
+
+
 def lufs(st, sr):
     """Lautheit des ganzen Tons (Stereo, n x 2), mit den beiden Schwellen der Norm (leise Stellen zählen nicht)."""
     n = len(st)
-    w = np.fft.irfft(np.fft.rfft(st, axis=0) * _k_filter(np.fft.rfftfreq(n, 1 / sr), sr)[:, None], n, axis=0)
+    w = _stuecke(st, lambda x: np.fft.irfft(np.fft.rfft(x, axis=0) * _k_filter(np.fft.rfftfreq(len(x), 1 / sr), sr)[:, None], len(x), axis=0))
     c = np.concatenate([[0.0], np.cumsum((w ** 2).sum(1))])
     b, h = int(0.4 * sr), int(0.1 * sr)
     a = np.arange(0, max(1, n - b + 1), h)
@@ -35,10 +46,12 @@ def lufs(st, sr):
 
 def spitze(st):
     """Höchste Spitze je Abtastwert, auch zwischen den Werten (4-fach feiner gerechnet)."""
-    n = len(st)
-    x = np.fft.rfft(st, axis=0)
-    fein = np.fft.irfft(np.concatenate([x, np.zeros((2 * n + 1 - len(x), st.shape[1]), complex)]), 4 * n, axis=0) * 4
-    return np.abs(fein[:4 * n]).max(1).reshape(n, 4).max(1)
+    def f(s):
+        n = len(s)
+        x = np.fft.rfft(s, axis=0)
+        fein = np.fft.irfft(np.concatenate([x, np.zeros((2 * n + 1 - len(x), s.shape[1]), complex)]), 4 * n, axis=0) * 4
+        return np.abs(fein[:4 * n]).max(1).reshape(n, 4).max(1)
+    return _stuecke(st, f)
 
 
 def begrenzen(st, sr, grenze):

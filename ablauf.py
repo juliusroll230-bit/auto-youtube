@@ -350,9 +350,12 @@ PC_BAHNEN = {
     "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "George"),
     "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", "Alan"),
     "schief": ("Schiefstadt", "In dieser Stadt, im Look alter Konsolenspiele", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Leo"),
+    "reich": ("Klotz und Kohle", "Lange Videos: wie bekannte Marken reich wurden", "Claude", "Schreibt jede Woche eine wahre Geschichte und prüft sie mit zwei Quellen.", "Marius"),
+    "rich": ("Blocky Billions", "Dieselben langen Videos auf Englisch", "Claude", "Schreibt jede Woche die englische Fassung.", "George"),
 }
 # Alter Kanal, der für diesen umgebaut wird (Text beim Verbinden)
-PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?"}
+PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?", "reich": "Natur-Pixel", "rich": "Nature Pixel"}
+TAGE = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
 
 
 def pc_lane(kid, d, now):
@@ -368,7 +371,7 @@ def pc_lane(kid, d, now):
     da = wartet + geplant + oben
     nodes = []
     if agent:
-        nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "jeden Morgen" if pc.get("server") else "auf deinem PC",
+        nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "jede Woche" if pc.get("lang") else "jeden Morgen" if pc.get("server") else "auf deinem PC",
                            tut + ("" if pc.get("server") else " Die Zentrale sieht nur die fertigen Videos."), "durchblick"))
     if pc.get("server"):
         nodes.append(_node("bauen", "Video bauen", "film", "ok" if da else "off", "auf dem Server",
@@ -379,7 +382,7 @@ def pc_lane(kid, d, now):
     if stimme == "Marius":
         key = bool((d.get("eleven") or {}).get("has_key"))
         nodes.append(_node("stimme", "Stimme Marius", "mic", "ok" if key else "off", "ElevenLabs",
-                           "Etwa 400 Credits je Video." if key else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"))
+                           ("Etwa 9.000 Credits je Video." if pc.get("lang") else "Etwa 400 Credits je Video.") if key else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"))
     if pc.get("freigabe"):
         nodes.append(_node("freigabe", "Freigabe", "check", "warn" if wartet else "ok", f"{wartet} warten" if wartet else "nichts offen",
                            "Ansehen und freigeben, dann lädt die App sie von selbst hoch." if wartet else "Nichts wartet auf dich.", "durchblick", fluss=min(wartet, 4), was="Videos"))
@@ -390,7 +393,7 @@ def pc_lane(kid, d, now):
     elif wartet and not pc.get("freigabe"):
         up = ("warn", f"{wartet} prüfen", "Die Prüfung hat etwas gefunden. Bitte ansehen und freigeben oder ablehnen.")
     else:
-        up = ("ok" if conn and da else "off", f"{geplant} geplant", "Läuft von selbst zu den Sendezeiten" + (": " + ", ".join(str(h) for h in pc["slots"]) + " Uhr." if pc.get("slots") else "."))
+        up = ("ok" if conn and da else "off", f"{geplant} geplant", "Läuft von selbst zu den Sendezeiten" + (": " + "".join(TAGE[t] + ", " for t in pc.get("tage") or []) + ", ".join(str(h) for h in pc["slots"]) + " Uhr." if pc.get("slots") else "."))
     nodes.append(_node("upload", "Upload", "up", up[0], up[1], up[2], "durchblick", fluss=min(geplant, 4), was="Videos"))
     u, g = pc.get("urteil") or {}, pc.get("gewinner") or []
     if oben:
@@ -423,6 +426,14 @@ def nische_lane(d, now):
 
 def schief_lane(d, now):
     return pc_lane("schief", d, now)
+
+
+def reich_lane(d, now):
+    return pc_lane("reich", d, now)
+
+
+def rich_lane(d, now):
+    return pc_lane("rich", d, now)
 
 
 def plan_lane(d, now):
@@ -503,7 +514,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, schief_lane, plan_lane, mehr_lane, alt_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, schief_lane, reich_lane, rich_lane, plan_lane, mehr_lane, alt_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -539,18 +550,20 @@ PLAN_CHANNELS = [
     ("stadt", "In this town", "Englisch", "George", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
     ("nische", "3D-Vergleiche", "Englisch", "Alan", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
     ("schief", "Schiefstadt", "Deutsch", "Leo", "In dieser Stadt: Geschichten mit einer verrückten Regel im Look alter Konsolenspiele"),
+    ("reich", "Klotz und Kohle", "Deutsch, lange Videos", "Marius", "Wie bekannte Marken reich wurden, 8 bis 10 Minuten im Look alter Konsolenspiele"),
+    ("rich", "Blocky Billions", "Englisch, lange Videos", "George", "Dieselben Geschichten auf Englisch"),
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
-LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische", "schief")
+LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische", "schief", "reich", "rich")
 
 
 # Beendete Kanäle zum Nachsehen: (id, Name, Thema, seit wann, Grund, was davon geblieben ist). Stehen absichtlich weder in PLAN_CHANNELS
 # noch in CHANNELS: man kann sie nicht verbinden, nichts lädt dort hoch, sie zählen nicht mit und melden keine Fehler.
 _PIXEL_AUS = "Hat nicht funktioniert: Die Pixel-Videos bekamen fast keine Aufrufe."
 ALTE_KANAELE = [
-    ("natur", "Natur-Pixel", "Pflanzen, Vulkane, Natur", "22.12.2026", _PIXEL_AUS, "Geblieben: 5 fertige Skripte über Pflanzen. Die App hat hier kein Video hochgeladen."),
-    ("nature", "Nature Pixel", "Pflanzen, Vulkane, Natur auf Englisch", "22.12.2026", _PIXEL_AUS, "Geblieben: dieselben 5 Skripte auf Englisch. Die App hat hier kein Video hochgeladen."),
+    ("natur", "Natur-Pixel", "Pflanzen, Vulkane, Natur", "22.12.2026", _PIXEL_AUS, "Geht weiter als Klotz und Kohle (lange Videos)."),
+    ("nature", "Nature Pixel", "Pflanzen, Vulkane, Natur auf Englisch", "22.12.2026", _PIXEL_AUS, "Geht weiter als Blocky Billions (lange Videos auf Englisch)."),
     ("gebaut", "Wie wird das gebaut?", "Brücken, Tunnel, Autos von innen", "22.12.2026", _PIXEL_AUS, "Geht weiter als Schiefstadt."),
     ("built", "How Is It Built?", "Brücken, Tunnel, Autos von innen auf Englisch", "22.12.2026", _PIXEL_AUS, "Geht weiter als Kugel-Kanal Marble Mill."),
 ]
@@ -588,6 +601,8 @@ CHANNELS = [
     ("stadt", "durchblick", _xk("stadt"), "In this town"),
     ("nische", "durchblick", _xk("nische"), "3D-Vergleiche"),
     ("schief", "durchblick", _xk("schief"), "Schiefstadt"),
+    ("reich", "durchblick", _xk("reich"), "Klotz und Kohle"),
+    ("rich", "durchblick", _xk("rich"), "Blocky Billions"),
     ("mia", "mia", lambda d: (bool((d.get("mia") or {}).get("configured")), False, None), "Mia"),
     ("ki", "zentrale/ki", lambda d: (bool((d.get("ki") or {}).get("keys")), False, None), "KI-Team"),
     ("stimmen", "kanal/erweitert", lambda d: (bool((d.get("eleven") or {}).get("has_key")), False, None), "Stimmen"),

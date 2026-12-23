@@ -9,6 +9,7 @@ VOICES = [
     ("alan", "Alan", "en", "Tiny Town Tales", "Erklärung", "ezK7D7tSRUv1olFgpHa0", False),
     ("george", "George", "en", "Tiny Town Tales", "Geschichten", "JBFqnCBsd6RMkjVDRZzb", False),
     ("liam", "Liam", "en", "Tiny Town Tales", "Gegenstimme im Test", "TX3LPaxmHKxFdv7VOQHJ", True),
+    ("alice", "Alice", "en", "Lange Videos", "Frauen in Szenen", "Xb7hH8MSUJpSbSDYk0k2", False),
 ]
 
 
@@ -26,7 +27,7 @@ TEST = {
     ("en", "geschichten"): ["george", "alan", "liam"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "george", "nische": "alan", "schief": "leo"}
+PC = {"stadt": "george", "nische": "alan", "schief": "leo", "reich": "marius", "rich": "george"}
 LANG = {"haupt": "de", "en": "en"}
 
 

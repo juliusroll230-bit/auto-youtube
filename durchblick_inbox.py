@@ -32,12 +32,15 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „umbau“: alter Kanal, der zu diesem wird (Julius 22.12.: „How Is It Built wandeln wir um“), siehe umwandeln().
 # „auftritt“: Name auf YouTube, Banner, Kanaltext und Wasserzeichen dazu liegen in assets/pc-kanaele/<kanal>/ (server.pc_auftritt).
 # „server“: das Video baut der Server selbst (serverbau.py), der PC wird dafür nicht gebraucht. „sprache“: Standard Englisch.
+# „lang“: lange Videos im Querformat (Skripte in ps1/lang/). „tage“: nur an diesen Wochentagen senden (0 = Montag), ohne Angabe jeden Tag.
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token", "auftritt": "One Rule Town"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "auftritt": "Size Ladder"},
     "schief": {"name": "Schiefstadt", "freigabe": False, "slots": (15, 20), "umbau": "gebaut", "auftritt": "Schiefstadt", "sprache": "de", "server": "ps1"},
+    "reich": {"name": "Klotz und Kohle", "freigabe": False, "slots": (17,), "tage": (5,), "umbau": "natur", "auftritt": "Klotz und Kohle", "sprache": "de", "server": "ps1", "lang": True},
+    "rich": {"name": "Blocky Billions", "freigabe": False, "slots": (20,), "tage": (6,), "umbau": "nature", "auftritt": "Blocky Billions", "sprache": "en", "server": "ps1", "lang": True},
 }
 
 
@@ -48,7 +51,13 @@ def einstellungen(kanal):
     own = (cfg.get("pc_kanaele") or {}).get(kanal) or {}
     slots = (cfg.get(SLOTS_KEY) if kanal == "durchblick" else None) or own.get("slots") or std["slots"]
     return {"name": std["name"], "freigabe": bool(own.get("freigabe", std["freigabe"])), "pause": bool(own.get("pause", False)),
-            "slots": [int(h) for h in slots]}
+            "slots": [int(h) for h in slots], "tage": list(std.get("tage") or ()), "lang": bool(std.get("lang"))}
+
+
+def am_tag(kanal):
+    """Videos am Tag, bei Kanälen mit festen Wochentagen ein Bruchteil (1 pro Woche = 1/7)."""
+    e = einstellungen(kanal)
+    return len(e["slots"]) * (len(e["tage"]) or 7) / 7
 
 
 def set_einstellungen(kanal, freigabe=None, pause=None):
@@ -97,10 +106,10 @@ def zugang(kanal, cfg=None):
     return {**cfg, "refresh_token": tok, "privacy": "public"} if tok else None
 
 
-def pruefen(path):
+def pruefen(path, lang=False):
     """Kurze Prüfung vor dem automatischen Upload. Gibt einen Fehlertext oder ""."""
     import videocheck
-    res = videocheck.check(path)
+    res = videocheck.check(path, short=not lang)
     if res.get("status") != "fehler":
         return ""
     return "; ".join(i["msg"] for i in res.get("issues", []) if i.get("level") == "fehler")[:200] or "Prüfung nicht bestanden"
@@ -167,7 +176,7 @@ def receive(auth_header, content_type, body):
 
 
 def aufnehmen(meta, path):
-    """Ein Video, das der Server selbst gebaut hat (serverbau.py): Datei übernehmen, danach derselbe Weg wie vom PC."""
+    """Ein Video, das der Server selbst gebaut hat (serverbau.py): Datei und Vorschaubild übernehmen, danach derselbe Weg wie vom PC."""
     name = meta["datei"]
     if not valid_name(name) or meta.get("kanal") not in KANAELE:
         raise ValueError("Name oder Kanal ungültig")
@@ -175,6 +184,8 @@ def aufnehmen(meta, path):
         raise ValueError("schon vorhanden")
     shutil.move(path, video_path(name) + ".part")
     os.replace(video_path(name) + ".part", video_path(name))
+    if os.path.exists(path[:-4] + ".jpg"):
+        shutil.move(path[:-4] + ".jpg", thumb_path(name))
     return _einordnen(name, meta)
 
 
@@ -185,7 +196,7 @@ def _einordnen(name, meta):
     if einstellungen(kanal)["freigabe"]:
         store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
         return {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
-    fehler = pruefen(video_path(name))
+    fehler = pruefen(video_path(name), **({"lang": True} if meta.get("laenge") == "lang" else {}))
     if fehler or meta.get("fuer_kinder"):
         meta["hinweis"] = fehler or "Für Kinder: bitte von Hand hochladen"
         store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
@@ -262,19 +273,22 @@ def freier_platz(kanal, now, data, ohne=""):
     """Nächster Sendeplatz, den noch kein geplantes Video desselben Kanals hat."""
     belegt = {v.get("zeit") for n, v in data.items()
               if n != ohne and v.get("status") == "geplant" and v.get("kanal", "durchblick") == kanal}
-    t = next_slot(now, einstellungen(kanal)["slots"])
+    e = einstellungen(kanal)
+    t = next_slot(now, e["slots"], e["tage"])
     while t in belegt:
-        t = next_slot(t, einstellungen(kanal)["slots"])
+        t = next_slot(t, e["slots"], e["tage"])
     return t
 
 
-def next_slot(now, slots):
+def next_slot(now, slots, tage=()):
+    """Nächste Sendezeit nach now. tage = erlaubte Wochentage (0 = Montag), leer = jeder Tag."""
     lt = time.localtime(now)
-    for h in sorted(slots):
-        t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, h, 0, 0, 0, 0, -1))
-        if t > now:
-            return t
-    return time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + 1, sorted(slots)[0], 0, 0, 0, 0, -1))
+    for i in range(9):
+        for h in sorted(slots):
+            t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + i, h, 0, 0, 0, 0, -1))
+            if t > now and (not tage or time.localtime(t).tm_wday in tage):
+                return t
+    raise ValueError("Kein Sendeplatz")
 
 
 def due(now=None):
@@ -307,6 +321,10 @@ def video_path(name):
     return os.path.join(inbox_dir(), name + ".mp4")
 
 
+def thumb_path(name):
+    return os.path.join(inbox_dir(), name + ".jpg")
+
+
 def meta_of(name):
     with open(os.path.join(inbox_dir(), name + ".json"), encoding="utf-8") as f:
         return json.load(f)
@@ -316,7 +334,7 @@ def spec_from_meta(meta):
     """YouTube-Angaben aus der JSON vom PC. Kein Abspann, das macht die Beschreibung selbst."""
     return {"title": meta.get("titel", ""), "description": meta.get("beschreibung", ""),
             "tags": meta.get("tags") or [], "category": str(meta.get("kategorie") or "27"),
-            "language": meta.get("sprache") or "de", "footer": ""}
+            "language": meta.get("sprache") or "de", "footer": "", **({"laenge": "lang"} if meta.get("laenge") == "lang" else {})}
 
 
 def upload_due(upload_fn, now=None, zugang_da=None):
@@ -364,6 +382,8 @@ def aufraeumen(now=None):
         if os.path.exists(p) and now - os.path.getmtime(p) > AUFHEBEN:
             os.remove(p)
             weg += 1
+            if os.path.exists(thumb_path(name)):
+                os.remove(thumb_path(name))
     return weg
 
 
@@ -406,7 +426,7 @@ def overview():
                         "naechstes": geplant[0] if geplant else None,
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
                         "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")),
-                        "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben)})
+                        "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben, *gewinner.grenzen(k))})
     return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele,
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
             "key_da": bool(store.config().get("durchblick_key"))}

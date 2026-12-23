@@ -106,4 +106,7 @@ rufe.clear(); pf.kanal({"gesucht": t0 - 3600}, sk, netz, lies, "KEY", t0)
 assert rufe == [], "nach einer erfolglosen Suche erst am nächsten Tag wieder"
 assert len(pf.skripte("ps1/skripte")) >= 10
 json.load(open(pf.DATEI, encoding="utf-8"))
+# Lange Videos kommen nur einmal pro Woche: Urteil schon nach 8, endgültig nach 12
+import gewinner as g
+assert g.grenzen("reich") == g.grenzen("rich") == (8, 12) and g.grenzen("schief") == (g.AB_VIDEOS, g.BIS_VIDEOS) == (20, 30)
 print("gewinner_test ok")

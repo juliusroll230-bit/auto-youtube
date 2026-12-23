@@ -9,6 +9,7 @@ import numpy as np
 
 SR = 44100
 PAUSE, SATZPAUSE = 0.10, 0.09
+LANG_PAUSE, LANG_SATZ, KAPITELPAUSE = 0.24, 0.20, 1.0   # lange Videos: ruhiger, vor jedem Kapitel Luft holen
 HOCH, LANG = 1.10, 0.80            # Piper: etwas höher und zügig (Julius' Testvideo vom 23.12.)
 EL_TEMPO = 1.12
 WEIBLICH = ("lang", "zopf", "dutt")
@@ -21,7 +22,7 @@ def saetze(text):
         an = stark or w.startswith("*")
         stark = an and not re.search(r"\*[^\w*]*$", w[1:] if w.startswith("*") else w)
         akt.append((w.replace("*", ""), an))
-        if re.search(r"[.!?][“\"]?$", akt[-1][0]):
+        if re.search(r"[.!?][“”\"]?$", akt[-1][0]):
             r.append(akt)
             akt = []
     if akt:
@@ -40,12 +41,18 @@ def _rand(x, sr):
     return x[max(0, e[0] - int(.02 * sr)):e[-1] + int(.05 * sr)] if len(e) else x
 
 
-def piper(tts):
+def piper(tts, sprache="de"):
     import make_short
+    if sprache == "en" and not make_short.voice_model("english"):
+        raise RuntimeError("Die englische Stimme fehlt")      # nie Englisch mit der deutschen Stimme
 
     def sag(text, wer, aussehen):
         h = float(aussehen.get("stimme", 1))
-        if wer == "ich":
+        if sprache == "en":        # eine englische Stimme für alle: Figuren unterscheiden sich in der Tonhöhe
+            art, hoch, lang = "english", 1.0 if wer in ("erzaehler", "ich") else (1.2 if weiblich(aussehen) else .93) * h, 1.26 if wer == "erzaehler" else .92
+        elif wer == "erzaehler":
+            art, hoch, lang = "klar", 1.0, .90
+        elif wer == "ich":
             art, hoch, lang = "aufgeregt", HOCH, LANG
         elif weiblich(aussehen):
             art, hoch, lang = "zweite", 1.04 * h, .86
@@ -56,16 +63,18 @@ def piper(tts):
     return sag
 
 
-def eleven(key):
+def eleven(key, kanal="schief", sprache="de"):
     import elevenlabs
     import make_short
     import stimmen
-    haupt, frau = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC["schief"], "alma"))
-    mann = stimmen.by_id("marius")["voice_id"]
+    eins, zwei, w = ("marius", "leo", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
+    haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], w, zwei if stimmen.PC[kanal] == eins else eins))
 
     def sag(text, wer, aussehen):
-        h = 1.0 if wer == "ich" else float(aussehen.get("stimme", 1))
-        x = elevenlabs.speak(text, key, haupt if wer == "ich" else frau if weiblich(aussehen) else mann, 24000, speed=min(1.2, max(.7, EL_TEMPO / h)), language="de")
+        haupt_ = wer in ("ich", "erzaehler")
+        h = 1.0 if haupt_ else float(aussehen.get("stimme", 1))
+        x = elevenlabs.speak(text, key, haupt if haupt_ else frau if weiblich(aussehen) else mann, 24000,
+                             speed=min(1.2, max(.7, (1.0 if wer == "erzaehler" else EL_TEMPO) / h)), language=sprache)
         return make_short._repitch(_rand(np.asarray(x, np.float32), 24000), h), 24000
     return sag
 
@@ -74,17 +83,18 @@ def sprich(d, sag):
     """Gibt (Ton mit SR, Zeilen [{a, b, worte: [[Wort, von, bis, stark]]}], Dauer)."""
     import make_short
     out, t, zeilen = [np.zeros(int(.04 * SR), np.float32)], .04, []
-    leute = d.get("figuren") or {}
-    for s in d["szenen"]:
-        wer = s.get("sagt") or "ich"
+    leute, lang = d.get("figuren") or {}, d.get("laenge") == "lang"
+    ruhe, satz = (LANG_PAUSE, LANG_SATZ) if lang else (PAUSE, SATZPAUSE)
+    for i_, s in enumerate(d["szenen"]):
+        wer = s.get("sagt") or ("erzaehler" if lang else "ich")
         a, worte = t, []
         ding = next((x for x in s.get("dinge", []) if x.get("gesicht") and wer in (x.get("name"), x.get("was"))), None)
         aus = leute.get(wer) or {"stimme": (ding or {}).get("stimme", 1.18)}
         for i, (text, ww) in enumerate(saetze(s["text"])):
             if i:
-                out.append(np.zeros(int(SATZPAUSE * SR), np.float32))
+                out.append(np.zeros(int(satz * SR), np.float32))
                 t += len(out[-1]) / SR
-            sprech = re.sub(r"[„“\"]", "", text)
+            sprech = re.sub(r"[„“”\"]", "", text)
             x, sr = sag(sprech if re.search(r"[.!?,:]$", sprech) else sprech + ",", wer, aus)
             x = make_short._resample(x, int(len(x) * SR / sr))
             x = x / max(1e-4, float(np.abs(x).max())) * .8
@@ -94,7 +104,8 @@ def sprich(d, sag):
             out.append(x.astype(np.float32))
             t += len(x) / SR
         zeilen.append({"a": round(a, 3), "b": round(t, 3), "worte": worte})
-        p = np.zeros(int(float(s.get("pause", PAUSE)) * SR), np.float32)
+        neu = lang and (d["szenen"][i_ + 1:i_ + 2] or [{"kapitel": 1}])[0].get("kapitel")
+        p = np.zeros(int(float(s.get("pause", KAPITELPAUSE if neu else ruhe)) * SR), np.float32)
         out.append(p)
         t += len(p) / SR
     x = np.concatenate(out)

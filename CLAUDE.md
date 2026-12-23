@@ -14,7 +14,11 @@ Julius 23.12.: „In dieser Stadt“ auf Deutsch in einem Look, den sonst keiner
   Server (`nachschub.py`) und PC (`einrichten.py`) holen sie von dort, **Julius muss keinen Skript-PR mergen**. main gewinnt bei gleichem Namen. Auf diesen Zweig gehören nur geprüfte Skript-Dateien, nie Code.
   Vorher `docs/pc.json` lesen (öffentliche Aufrufe, `tools/pc_feed.py`): steht dort ein Gewinner, sind die neuen Skripte dieses Kanals Varianten davon (gleiche Art Regel und gleicher Aufbau, neue Figur, neuer Ort, neue Wendung, nie dieselbe Geschichte mit anderen Namen).
   Vorrat: Schiefstadt, In this town und 3D-Vergleiche je bis 14 ungesendete, höchstens 4 neue am Tag je Kanal.
-- Lange Videos quer: `film.QUER` und `_packen(quer=True)` sind vorbereitet, das Format selbst kommt als eigener Schritt.
+- **Lange Videos (23.12., Julius: „auf jeden Fall Longform-Videos“, „etwas, was alle kennen“):** im selben PS1-Look, quer, 8 bis 10 Minuten, eins pro Woche und Kanal, gebaut und hochgeladen vom Server.
+  `reich` = **Klotz und Kohle** (deutsch, Samstag 17 Uhr, umgebauter Natur-Pixel) und `rich` = **Blocky Billions** (englisch, Sonntag 20 Uhr, umgebauter Nature Pixel): wie bekannte Marken reich wurden. Skripte in `ps1/lang/`, Regeln in `ps1/skript-lang.md`.
+  Geplant ist noch `kindheit` (das echte Buch hinter einer bekannten Serie, nur Bücher ohne Urheberrecht, Kanal entscheidet Julius). Keine Zusammenfassungen neuer Filme.
+  Kapitel, Quellen-Namen und Vorschaubild macht `serverbau.beschreibung` und `film.thumb` selbst. Eigene Vorschaubilder und Videos über 15 Minuten erlaubt YouTube nur nach youtube.com/verify (macht Julius je Kanal).
+  Urteil über die Nische hier schon nach 8 bis 12 Videos (`gewinner.LANG_AB`). **Tägliche Aufgabe:** höchstens ein neues langes Thema pro Woche (beide Sprachen), nur wenn je Kanal weniger als 4 ungesendete da sind, jede Tatsache mit zwei gelesenen Quellen.
 - Tests: `tests/gewinner_test.py`, `tests/serverbau_test.py`, `tests/ps1_test.py`, dazu die Tests unten bei „Videos vom PC“.
 
 ## Videos vom PC: Kugel-Mühle, In this town, 3D-Vergleiche, dazu mehrere TikTok-Konten (seit 22.12.2026, Julius' Wunsch, gilt vor allen Abschnitten zu Natur-Pixel, Nature Pixel, „Wie wird das gebaut?“ und „How Is It Built?“)
