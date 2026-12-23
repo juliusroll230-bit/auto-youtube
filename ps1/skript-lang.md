@@ -7,6 +7,7 @@ Datei `ps1/lang/<kanal>-NNNN-kurzer-name.json`. Vorbilder: `reich-0001-adidas-ge
 - `reich` („Klotz und Kohle“, deutsch, Samstag 17 Uhr) und `rich` („Blocky Billions“, englisch, Sonntag 20 Uhr): wie bekannte Marken und die Menschen dahinter reich wurden. **Nur Marken, die jedes Kind kennt.** Das englische Video ist dasselbe Thema mit denselben Szenen,
   aber neu erzählt in natürlichem Englisch: Text je Szene, Titel, Beschreibung, Kapitel, Schilder und Zahlen.
 - `kindheit` („Kindheit ungekürzt“, deutsch, jeden zweiten Sonntag 17 Uhr): „Du kennst die Serie. Das echte Buch ist ganz anders.“ Nur Bücher, deren Urheberrecht abgelaufen ist (Autor über 70 Jahre tot), eigene Figuren, nie Aussehen, Namen, Lieder oder Bilder aus einer Serie. Für Jugendliche und Erwachsene, nicht „für Kinder“.
+  Vorbild `kindheit-0001-pinocchio`. Nächste Bücher, je eins alle zwei Wochen: Heidi, In 80 Tagen um die Welt, Biene Maja, Nils Holgersson, Peter Pan, Das Dschungelbuch, Alice im Wunderland. Das Buch im Original oder in einer freien Fassung wirklich lesen, alles mit eigenen Worten.
 
 **Jedes Video braucht eine eigene Geschichte.** YouTube zahlt nichts für Massenware: nie denselben Aufbau mit anderen Namen. Vorher alle Titel und die Kapitel in `ps1/lang/` lesen und eine andere Frage, eine andere Reihenfolge und ein anderes Ende wählen.
 

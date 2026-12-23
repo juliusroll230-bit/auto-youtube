@@ -59,8 +59,7 @@
   "Carlo Collodi: The Adventures of Pinocchio (Project Gutenberg) https://www.gutenberg.org/files/500/500-h/500-h.htm",
   "Wikipedia: The Adventures of Pinocchio https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio",
   "Libreria Antiquaria Gonnelli: Giornale per i bambini https://www.gonnelli.it/it/asta-0025/giornale-per-i-bambini-.asp",
-  "Cinquantamila: Carlo Collodi e Pinocchio https://www.cinquantamila.it/storyTellerThread.php?threadId=pinocchio",
-  "Portale Antenati: Carlo Collodi https://antenati.cultura.gov.it/from-the-register-to-history-carlo-collodi/?lang=en"
+  "Cinquantamila: Carlo Collodi e Pinocchio https://www.cinquantamila.it/storyTellerThread.php?threadId=pinocchio"
  ],
  "figuren": {
   "pino": {
@@ -4574,7 +4573,23 @@
    "szenen": [
     {
      "szene": 2,
-     "text": "Im echten Buch ist Pinocchio nach fünfzehn Kapiteln *tot*."
+     "text": "Im echten Buch ist Pinocchio nach fünfzehn Kapiteln *tot*.",
+     "figuren": [
+      {
+       "wer": "pino",
+       "wo": [
+        0.1,
+        -1.1
+       ],
+       "tut": "erschrickt",
+       "gefuehl": "schock",
+       "nase": 2,
+       "blick": -15
+      }
+     ],
+     "kamera": "nah",
+     "kamera2": "halb",
+     "fokus": "pino"
     },
     {
      "szene": 5,
