@@ -132,7 +132,7 @@ function kamera(sh,B,t,d,zeit){const s=B.s,k=KAM[sh.kamera]?sh.kamera:'ganz',q=K
  const motiv=(k==='nah'||k==='halb')&&(sh.teil%2===1||k==='nah')&&(held||dg);
  if(motiv){if(dg&&(!held||dg.n===(s.fokus||s.sagt))){const b=dg.b;cx=(b.min.x+b.max.x)/2;kopf=b.min.y+(b.max.y-b.min.y)*.6;hh=Math.max(.7,(b.max.y-b.min.y)*.75,(b.max.x-b.min.x)*(dg.q.was==='vogel'?.42:.95))}else{cx=held.g.position.x;kopf=held.hoehe*.78*held.g.userData.w.s+held.g.position.y+(held.f.userData.hub||0)*.6;hh*=.55+.45*held.g.userData.gr/.9*held.g.userData.w.s;if(held.f.userData.liegt){kopf=1.0}if(held.an.some(a=>['kopf','ruecken'].includes(a.q.wo||'ruecken')))hh*=1.35}
   spann=0}
- else if(k==='halb')hh=Math.max(hh,(spann/2+.55)/.5625,B.oben*.62);else if(k!=='weit')hh=Math.max(hh,(spann/2+.6)/.5625,B.oben*.66);else hh=Math.max(hh,B.oben*.95);
+ else if(k==='halb')hh=Math.max(hh,(spann/2+.55)/SV,B.oben*.62);else if(k!=='weit')hh=Math.max(hh,(spann/2+.6)/SV,B.oben*.66);else hh=Math.max(hh,B.oben*.95);
  const lauf=held&&TEMPO[held.q.tut]&&!held.q.bewegt?held.g.position.x-held.g.userData.w.x:0;if(!motiv)cx+=lauf*.85;
  const oben=held?(held.f.userData.liegt?.8:held.hoehe*held.g.userData.w.s+held.g.position.y+(held.f.userData.hub||0)*.8):0,aufDing=dg&&(!held||dg.n===(s.fokus||s.sagt)),mitte=motiv?Math.max(kopf-hh*.32,aufDing?-9:oben+(held.s.hut?.34:.1)*held.g.userData.gr-hh*.92):k==='halb'?Math.max(hh*.44,kopf-hh*.36,oben+.2-hh*.92):k==='weit'?hh*.52:hh*.46;let fov=q.fov,dist=hh/Math.tan(fov*RAD/2);const innen=drin(s.ort),max=innen?4.7:s.ort==='dach'?7:30;
  // Fahrt: schnell hinein, dann ruhig weiter

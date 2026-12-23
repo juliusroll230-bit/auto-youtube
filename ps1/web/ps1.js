@@ -1,5 +1,6 @@
 // PS1-Baukasten für „In dieser Stadt“ (eigener Code, 23.12.2026): Texturen 64x64, Einrasten der Ecken, verzerrte Texturen, Punktmuster
-const W=270,H=480,TAU=Math.PI*2;
+// Größe kommt aus der Adresse (?w=640&h=360 für lange Videos im Querformat), ohne Angabe Hochformat für Shorts
+const GR_=new URLSearchParams(location.search),W=+GR_.get('w')||270,H=+GR_.get('h')||480,QUER=W>H,SV=W/H,TAU=Math.PI*2;
 function rnd(s){return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const TEX={};
 function tex(name,draw){
@@ -221,11 +222,12 @@ class Bild{constructor(cv){this.r=new THREE.WebGLRenderer({canvas:cv,antialias:f
 // ---------- Helfer, Untertitel (kleine Gruppen, Wort für Wort, *Schlüsselwörter* gelb)
 const FPS=30;const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,sm=k=>{k=cl(k);return k*k*(3-2*k)},raus=k=>1-Math.pow(1-cl(k),3),rein=k=>Math.pow(cl(k),2),feder=k=>k>=1?1:1-Math.exp(-6*k)*Math.cos(9*k);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-const UTY=262;
-function gruppen(zeilen){const R=[];for(const l of zeilen){let g=[];const zu=()=>{if(g.length)R.push({w:g,a:g[0][1],e:g[g.length-1][2]+.06});g=[]};for(const q of l.worte){const len=g.map(x=>x[0]).concat(q[0]).join(' ').length;if(g.length&&(len>15||g.length>2))zu();g.push(q);if(/[.,:!?]$/.test(q[0]))zu()}zu()}R.forEach((g,i)=>{if(i+1<R.length)g.e=Math.min(R[i+1].a,g.e+.12)});return R}
+// Untertitel: im Hochformat groß in der Mitte, im Querformat kleiner unten
+const UT=QUER?{y:H-112,gr:32,breit:W*.8,len:34,n:6}:{y:262,gr:46,breit:236,len:15,n:2};
+function gruppen(zeilen){const R=[];for(const l of zeilen){let g=[];const zu=()=>{if(g.length)R.push({w:g,a:g[0][1],e:g[g.length-1][2]+.06});g=[]};for(const q of l.worte){const len=g.map(x=>x[0]).concat(q[0]).join(' ').length;if(g.length&&(len>UT.len||g.length>UT.n))zu();g.push(q);if(/[.,:!?]$/.test(q[0]))zu()}zu()}R.forEach((g,i)=>{if(i+1<R.length)g.e=Math.min(R[i+1].a,g.e+.12)});return R}
 const TC={};
 function schrift(alle,n,gelb=[]){const key=alle.join(' ')+n+gelb;if(TC[key])return TC[key];const c=document.createElement('canvas');c.width=W;c.height=130;const g=c.getContext('2d',{willReadFrequently:true});g.textBaseline='alphabetic';g.textAlign='left';
- let gr=46;const f=()=>g.font=`${gr}px Pop`;f();let zeilen;for(;;){zeilen=[[]];let br=0;for(const w of alle){const b=g.measureText(w+' ').width;if(br+g.measureText(w).width>236&&zeilen[zeilen.length-1].length){zeilen.push([]);br=0}zeilen[zeilen.length-1].push(w);br+=b}if(zeilen.length<=2&&zeilen.every(z=>g.measureText(z.join(' ')).width<=240))break;gr-=2;f()}
+ let gr=UT.gr;const f=()=>g.font=`${gr}px Pop`;f();let zeilen;for(;;){zeilen=[[]];let br=0;for(const w of alle){const b=g.measureText(w+' ').width;if(br+g.measureText(w).width>UT.breit&&zeilen[zeilen.length-1].length){zeilen.push([]);br=0}zeilen[zeilen.length-1].push(w);br+=b}if(zeilen.length<=2&&zeilen.every(z=>g.measureText(z.join(' ')).width<=UT.breit+4))break;gr-=2;f()}
  const lh=gr*.98,y0=65+gr*.35-(zeilen.length-1)*lh/2;const mal=(st,nur)=>{let i=0;zeilen.forEach((z,q)=>{let x=(W-g.measureText(z.join(' ')).width)/2;for(const w of z){if(i++<n&&(!nur||gelb[i-1])){if(st){g.lineJoin='round';g.lineWidth=st;g.strokeText(w,x,y0+q*lh)}else g.fillText(w,x,y0+q*lh)}x+=g.measureText(w+' ').width}})};
  g.fillStyle=g.strokeStyle='#000';mal(9);const a=g.getImageData(0,0,W,130);g.clearRect(0,0,W,130);mal(0);const b=g.getImageData(0,0,W,130);g.clearRect(0,0,W,130);mal(0,1);const c2=g.getImageData(0,0,W,130);for(let i=3;i<a.data.length;i+=4){const w=b.data[i]>120,r=a.data[i]>110;const y=c2.data[i]>120;a.data[i-3]=w?255:12;a.data[i-2]=w?(y?214:255):12;a.data[i-1]=w?(y?46:255):12;a.data[i]=w||r?255:0}g.putImageData(a,0,0);return TC[key]=c}
-function untertitel(og,GR,t){for(const g of GR)if(t>=g.a-.02&&t<g.e-.02){const k=g.w.filter(q=>t>=q[1]-.02).length;if(k)og.drawImage(schrift(g.w.map(q=>q[0]),k,g.w.map(q=>q[3]?1:0)),0,UTY)}}
+function untertitel(og,GR,t){for(const g of GR)if(t>=g.a-.02&&t<g.e-.02){const k=g.w.filter(q=>t>=q[1]-.02).length;if(k)og.drawImage(schrift(g.w.map(q=>q[0]),k,g.w.map(q=>q[3]?1:0)),0,UT.y)}}

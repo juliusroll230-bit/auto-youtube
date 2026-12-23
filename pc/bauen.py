@@ -23,6 +23,7 @@ import stimme  # noqa: E402
 
 AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", "videos"))
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
+STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
 BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
 MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")      # wie kugeln/simulation.PLAN (dort braucht es numpy)
@@ -94,7 +95,7 @@ def stand_schreiben(stand):
     """stand.json neben pc/: was die Agenten zum Schreiben wissen müssen. Kein Schlüssel, keine Zugangsdaten."""
     out = {k: {"name": s["name"], "vorrat": s["vorrat"], "pro_tag": s["pro_tag"], "gewinner": s.get("gewinner") or [], "titel": s.get("titel") or []}
            for k, s in stand.items() if k in BAUEN}
-    with open(os.path.abspath(os.path.join(HIER, "..", "stand.json")), "w", encoding="utf-8") as f:
+    with open(STAND, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
 
 

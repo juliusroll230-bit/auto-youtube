@@ -47,6 +47,8 @@ if __name__ == "__main__":
     art, paar, name, sieger = simulation.video(3)
     assert (art, len(paar), name, sieger) == ("duell", 2, "zahl", 1), "rechts war schneller"
     assert [simulation.video(3 + 5 * k)[2] for k in range(5)] == [d[0] for d in simulation.DUELLE], "jeden Tag ein anderes Duell"
+    art, paar, name, sieger = simulation.video(1, art="duell")
+    assert art == "duell" and [simulation.video(k, art="duell")[2] for k in range(1, 6)] == [d[0] for d in simulation.DUELLE], "läuft nur noch das Duell, ist jedes Video ein anderes"
     simulation.lauf = echt
 
     for art in simulation.PLAN:
@@ -61,4 +63,11 @@ if __name__ == "__main__":
                     assert len(t["titel"]) <= 70 and len(t["haken"]) <= 34, t["titel"]
                 titel.add(t["titel"])
             assert len(titel) == 5, (art, sprache, "jeden Tag ein anderer Titel")
+    # Gewinner-Mühle: 13 Videos nacheinander derselben Art haben 13 verschiedene Titel
+    for sprache in ("en", "de"):
+        for art in simulation.PLAN:
+            alle = [texte.bauen(n, sprache, 300, "tetris" if "tetris" in texte.STUECK else list(texte.STUECK)[0], art, simulation.DUELLE[(n - 1) % 5][0] if art == "duell" else None, nur_diese=True) for n in range(1, 14)]
+            assert len({t["titel"] for t in alle}) == 13, (art, sprache, [t["titel"] for t in alle])
+            for t in alle:
+                assert len(t["titel"]) <= 70 and len(t["haken"]) <= 34 and not re.search(r"http|www\.|@|\{|\u2014|\u2013", t["titel"] + t["haken"]), t
     print("kugeln ok")

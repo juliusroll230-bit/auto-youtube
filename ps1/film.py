@@ -26,6 +26,7 @@ DATEIEN = {n: os.path.join(WEB, n) for n in ("index.html", "hochfallen.html", "p
 DATEIEN |= {"three.min.js": os.path.join(CARTOON, "vendor", "three.min.js"), "Poppins-Bold.ttf": os.path.join(CARTOON, "fonts", "Poppins-Bold.ttf")}
 TYP = {".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".ttf": "font/ttf"}
 ZWEITE = {"nah": "ganz", "halb": "nah", "ganz": "halb", "weit": "halb", "oben": "halb", "unten": "nah", "schraeg": "nah"}
+QUER = (640, 360)   # lange Videos: Querformat, dreifach vergrößert auf 1920x1080 (Shorts: 270x480, vierfach)
 STANDARD = ("ganz", "halb", "unten", "halb", "schraeg", "nah")
 
 
@@ -61,7 +62,7 @@ def plane(d, zeilen, dauer, lautstaerke):
             "schnitt": schnitt(szenen, zeilen), "laut": lautstaerke, "teile": pruefen.formen.DINGE}
 
 
-async def _zeichne(film, bilder, ordner, seite="index.html", seiten=None):
+async def _zeichne(film, bilder, ordner, seite="index.html", seiten=None, groesse=None):
     from playwright.async_api import async_playwright
     seiten = max(1, min(seiten or min(4, os.cpu_count() or 1), len(bilder)))
     chrome = os.environ.get("CHROME_PATH", "")
@@ -84,7 +85,7 @@ async def _zeichne(film, bilder, ordner, seite="index.html", seiten=None):
                 s = await b.new_page()
                 s.on("pageerror", lambda e: fehler.append(str(e)))
                 await s.route("http://ps1.test/**", datei)
-                await s.goto("http://ps1.test/" + seite)
+                await s.goto("http://ps1.test/" + seite + ("?w=%d&h=%d" % groesse if groesse else ""))
                 if fehler:
                     raise RuntimeError("PS1-Seite hat einen Fehler: " + fehler[0][:300])
                 await s.evaluate("() => start()")
@@ -101,8 +102,8 @@ async def _zeichne(film, bilder, ordner, seite="index.html", seiten=None):
         raise RuntimeError("PS1-Seite hat einen Fehler: " + fehler[0][:300])
 
 
-def zeichne(film, bilder, ordner, seite="index.html", seiten=None):
-    asyncio.run(_zeichne(film, bilder, ordner, seite, seiten))
+def zeichne(film, bilder, ordner, seite="index.html", seiten=None, groesse=None):
+    asyncio.run(_zeichne(film, bilder, ordner, seite, seiten, groesse))
 
 
 def sprecher(tts=None, cfg=None):
@@ -138,9 +139,9 @@ def _wav(pfad, x, sr=44100):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-def _packen(bilder, ton, ziel):
+def _packen(bilder, ton, ziel, quer=False):
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(bilder, "%05d.png"), "-i", ton,
-                        "-vf", "scale=1080:1920:flags=neighbor,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "26", "-tune", "animation",
+                        "-vf", f"scale={'1920:1080' if quer else '1080:1920'}:flags=neighbor,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "26", "-tune", "animation",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", ziel], capture_output=True, text=True)
     if r.returncode or not os.path.exists(ziel):
         raise RuntimeError("ffmpeg: " + r.stderr[-300:])
