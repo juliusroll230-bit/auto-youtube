@@ -262,5 +262,6 @@ Google schickt nach der Anmeldung zu `oauth.html`; die Seite leitet den Code an 
 - Solange die Google-App im Status „Test“ ist, läuft die Verbindung alle 7 Tage ab. Die Website zeigt das an, dann im Reiter **Kanal** einfach neu verbinden. Zum Veröffentlichen der Google-App braucht es eine Startseite mit Datenschutzerklärung.
 - Das kostenlose API-Kontingent reicht für bis zu 6 Uploads pro Tag.
 - Die Website nur im Heimnetz nutzen oder mit `PASSWORD` schützen.
+- Befehle von fremden Webseiten lehnt die Zentrale ab (`Handler.fremde_seite`, Test `tests/zugriff_test.py`).
 - Lokal starten ohne Docker: `pip install -r requirements.txt`, Stimme nach `models/` laden (siehe `Dockerfile`), dann `python3 server.py`.
 - Schriften: Inter und Noto Color Emoji (SIL Open Font License, siehe `fonts/`). Stimme: Piper "thorsten" (CC0).

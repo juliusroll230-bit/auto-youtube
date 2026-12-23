@@ -2869,12 +2869,31 @@ class Handler(BaseHTTPRequestHandler):
         if not PASSWORD:
             return True
         expected = "Basic " + base64.b64encode(f"admin:{PASSWORD}".encode()).decode()
-        if self.headers.get("Authorization") == expected:
+        given = self.headers.get("Authorization") or ""
+        if secrets.compare_digest(given.encode(), expected.encode()):
             return True
+        if given:   # falsches Passwort: Durchprobieren ausbremsen
+            time.sleep(1)
         self.send_response(401)
         self.send_header("WWW-Authenticate", 'Basic realm="Shorts-Zentrale"')
         self.end_headers()
         return False
+
+    def fremde_seite(self):
+        """Kommt der Befehl von einer anderen Webseite (CSRF)? Browser schicken bei jedem POST „Origin“ mit, Programme (PC, ntfy) nicht."""
+        origin = self.headers.get("Origin")
+        if not origin:
+            return False
+        eigene = {(self.headers.get(k) or "").strip().lower() for k in ("Host", "X-Forwarded-Host")} - {""}
+        return urllib.parse.urlsplit(origin).netloc.lower() not in eigene
+
+    def wegwerfen(self, n):
+        """Anfrage zu Ende lesen, ohne sie zu behalten (sonst bricht die Verbindung ab, bevor die Antwort ankommt)."""
+        while n > 0:
+            teil = self.rfile.read(min(n, 65536))
+            if not teil:
+                break
+            n -= len(teil)
 
     def send(self, code, body, ctype="application/json; charset=utf-8", cache="no-store"):
         if isinstance(body, (dict, list)):
@@ -3273,6 +3292,9 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if n > di.MAX_BYTES + 65536:
                 return self.send(413, {"ok": False, "fehler": "Datei zu groß"})
+            if not di.key_ok(di.bearer(self.headers.get("Authorization"))):   # erst der Schlüssel, dann bis zu 100 MB in den Speicher
+                self.wegwerfen(n)
+                return self.send(401, {"ok": False, "fehler": "Schlüssel falsch"})
             code, body = di.receive(self.headers.get("Authorization"), self.headers.get("Content-Type"),
                                     self.rfile.read(n) if n else b"")
             if code == 201:
@@ -3297,6 +3319,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(503, {"ok": False, "fehler": f"{e}. Das Video wartet, die Ersatz-Stimme spricht hier nie."})
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
+        if self.fremde_seite():
+            return self.send(403, {"error": "Diese Anfrage kommt von einer fremden Seite. Bitte die Zentrale direkt öffnen."})
         if not self.authorized():
             return
         if path == "/api/campaign/upload":
