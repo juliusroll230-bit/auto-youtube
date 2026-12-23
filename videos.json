@@ -6,11 +6,20 @@
  },
  "videos": [
   {
+   "id": "VPFPJMM3RTU",
+   "title": "In dieser Stadt wird jede Sandburg echt 🏖️",
+   "text": "In dieser Stadt wird jede Sandburg über Nacht ein echtes Haus. Und was baue ich für Oma auf der Insel? Eine ausgedachte Geschichte aus der Blockwelt.",
+   "niche": "Geschichte",
+   "views": 292,
+   "published": "2026-12-23T16:36:25+00:00",
+   "thumb": "thumbs/VPFPJMM3RTU.jpg"
+  },
+  {
    "id": "k0bqpejHi9s",
    "title": "Warum lässt Mama nachts das Radio an? 📻",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Jede Nacht spielt leise das Küchenradio, und ich finde heraus, für wen.",
    "niche": "Geschichte",
-   "views": 708,
+   "views": 969,
    "published": "2026-12-23T15:36:11+00:00",
    "thumb": "thumbs/k0bqpejHi9s.jpg"
   },
@@ -19,7 +28,7 @@
    "title": "Warum kocht Wasser auf dem Everest bei 70 Grad? ⛰️",
    "text": "Fakten in der Blockwelt: Warum Wasser hoch oben früher kocht und Nudeln dort nicht gar werden. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 307,
+   "views": 418,
    "published": "2026-12-23T14:36:35+00:00",
    "thumb": "thumbs/FPStm5s23Fw.jpg"
   },
@@ -28,7 +37,7 @@
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
    "text": "Was passiert in der Blockwelt, wenn dich eiskaltes Wasser trifft? Warum du plötzlich nach Luft schnappst. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 833,
+   "views": 1002,
    "published": "2026-12-23T13:36:01+00:00",
    "thumb": "thumbs/w3vG7XfGh04.jpg"
   },
@@ -37,7 +46,7 @@
    "title": "Warum sind Autoreifen schwarz? 🛞",
    "text": "Technik in der Blockwelt erklärt: Warum Reifen schwarz sind und was Ruß im Gummi macht. Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 752,
+   "views": 829,
    "published": "2026-12-23T10:36:35+00:00",
    "thumb": "thumbs/KO3-17TdTHc.jpg"
   },
@@ -46,7 +55,7 @@
    "title": "Warum malte man Kriegsschiffe knallbunt an? 🚢",
    "text": "Wahre Geschichte in der Blockwelt: Im Ersten Weltkrieg bekommen Schiffe wilde Streifen, und der Grund ist nicht Tarnung. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
    "niche": "Geschichte",
-   "views": 17,
+   "views": 16,
    "published": "2026-12-22T16:36:35+00:00",
    "thumb": "thumbs/wOUqwQFlYmk.jpg"
   },
@@ -55,7 +64,7 @@
    "title": "Warum haben Schiffe eine Beule unter Wasser? 🚢",
    "text": "Technik in der Blockwelt erklärt: Der Bugwulst vorn am Schiff spart bei großen Schiffen Treibstoff. Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 420,
+   "views": 434,
    "published": "2026-12-22T15:36:00+00:00",
    "thumb": "thumbs/ixLCnVWzOYg.jpg"
   },
@@ -64,7 +73,7 @@
    "title": "Warum blutet die Nase so schnell? 👃",
    "text": "Erklärt in der Blockwelt: Warum es vorn in der Nase so leicht blutet. Vereinfacht dargestellt, kein medizinischer Rat.",
    "niche": "Wissen",
-   "views": 811,
+   "views": 824,
    "published": "2026-12-22T14:35:51+00:00",
    "thumb": "thumbs/xmL6OZ65Zbg.jpg"
   },
@@ -82,7 +91,7 @@
    "title": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel 🚲",
    "text": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel. Und was, wenn ausgerechnet Klaras Klingel kaputtgeht? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 574,
+   "views": 596,
    "published": "2026-12-22T10:36:16+00:00",
    "thumb": "thumbs/yVM2NOjZJVE.jpg"
   },
@@ -91,7 +100,7 @@
    "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Papa geht jeden Morgen einen Umweg, und ich finde heraus, warum.",
    "niche": "Geschichte",
-   "views": 1062,
+   "views": 1075,
    "published": "2026-12-21T16:35:57+00:00",
    "thumb": "thumbs/nLs3acOAe40.jpg"
   },
@@ -100,7 +109,7 @@
    "title": "Warum steht Oma jeden Morgen am Gartentor? 🍎",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Oma wartet jeden Morgen am Gartentor, und ich finde heraus, auf wen.",
    "niche": "Geschichte",
-   "views": 1033,
+   "views": 1036,
    "published": "2026-12-21T15:36:13+00:00",
    "thumb": "thumbs/xRjpHhaKJCQ.jpg"
   },
@@ -127,18 +136,9 @@
    "title": "Wie heiß ist ein Blitz wirklich? ⚡",
    "text": "Fakten in der Blockwelt: Wie heiß ein Blitz wird, warum es donnert und wie du die Entfernung zum Gewitter schätzt.",
    "niche": "Wissen",
-   "views": 410,
+   "views": 408,
    "published": "2026-12-21T10:36:42+00:00",
    "thumb": "thumbs/qN6dGmMEcsA.jpg"
-  },
-  {
-   "id": "7hNHGuqFN18",
-   "title": "Warum wird Honig nie schlecht? 🍯",
-   "text": "Erklärt in der Blockwelt: Warum Honig im Schrank nicht verdirbt, obwohl er aus Nektar besteht.",
-   "niche": "Wissen",
-   "views": 1021,
-   "published": "2026-12-20T16:35:58+00:00",
-   "thumb": "thumbs/7hNHGuqFN18.jpg"
   }
  ]
 }
