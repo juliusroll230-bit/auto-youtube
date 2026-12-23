@@ -92,6 +92,14 @@ def _zeit(s):
     return f"{int(s) // 60}:{int(s) % 60:02d}"
 
 
+def katzenfrage(sk):
+    """Eine Zeile zum Suchen der Katze (Markenzeichen), nur wenn sie wirklich im Video sitzt."""
+    from ps1 import film
+    if sk.get("fest") or not film.verstecke_katze(sk, [dict(s) for s in sk.get("szenen") or []]):
+        return ""
+    return "Did you spot the cat with the blue bucket?" if sk.get("sprache") == "en" else "Hast du die Katze mit dem blauen Eimer gefunden?"
+
+
 def beschreibung(sk, mp4):
     """Beschreibung eines langen Videos: Text, Kapitel (YouTube macht daraus Sprungmarken) und die Namen der Quellen, nie eine Adresse."""
     en = sk.get("sprache") == "en"
@@ -100,7 +108,7 @@ def beschreibung(sk, mp4):
             kap = json.load(f)["kapitel"]
     except (OSError, ValueError, KeyError):
         kap = []
-    teile = [sk.get("beschreibung", "")]
+    teile = [sk.get("beschreibung", ""), katzenfrage(sk)]
     if kap:
         teile.append(("Chapters" if en else "Kapitel") + ":\n" + "\n".join(f"{_zeit(s)} {t}" for s, t in kap))
     if sk.get("quellen"):
@@ -119,6 +127,8 @@ def baue(kanal, sk, tts, cfg):
         meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge") if sk.get(k)}
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)
+        elif katzenfrage(sk):
+            meta["beschreibung"] = "\n".join(q for q in (sk.get("beschreibung"), katzenfrage(sk)) if q)
         return di.aufnehmen({**meta, "kanal": kanal, "sprache": sk.get("sprache", "de"), "kategorie": str(sk.get("kategorie") or ("27" if sk.get("laenge") == "lang" else "24")), "fuer_kinder": False}, mp4)
     except elevenlabs.Wartet as e:      # am Skript liegt es nicht, der Versuch zählt nicht
         stimmen.ausfall(str(e))
