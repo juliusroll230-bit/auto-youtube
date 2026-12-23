@@ -55,7 +55,8 @@ const EIGEN={auto:c=>auto(c||'#d9483b'),bank:()=>bank(),baum:c=>baum(c||'#6d9a3c
 function ding(d,TEILE){const c=d.farbe?F(d.farbe):null;let g;
  if(d.teile)g=ausTeilen(d.teile);
  else if(EIGEN[d.was]){const o=EIGEN[d.was](c);g=G(o);g.userData.kern=o;g.scale.setScalar(.92);g=G(g);g.userData.kern=o}
- else{let l=MEHR[d.was]||TEILE[d.was]||MEHR.paket;if(c){const haupt=l[0].farbe;l=l.map(t=>t.farbe===haupt?{...t,farbe:d.farbe}:t)}if(d.text)l=l.map(t=>t.form==='text'?{...t,text:d.text}:t);g=ausTeilen(l)}
+ else{let l=MEHR[d.was]||TEILE[d.was]||MEHR.paket;if(c){const haupt=l[0].farbe;l=l.map(t=>t.farbe===haupt?{...t,farbe:d.farbe}:t)}if(d.text&&d.was==='tafel')l=[...l,K('text',[0,-.085,1.3],[0,0,.62],'weiss',null,{text:d.text})];else if(d.text)l=l.map(t=>t.form==='text'?{...t,text:d.text}:t);g=ausTeilen(l)}
+ if(d.was==='fernseher'&&d.bild){const p=new THREE.Mesh(flach(new THREE.PlaneGeometry(.84,.66)),mat(TVBILD(d.bild),{voll:.9}));p.position.set(-.14,.74,.385);g.add(p)}
  if(d.gesicht){g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g),v=b.getSize(new THREE.Vector3()),m=b.getCenter(new THREE.Vector3());const s=Math.min(v.x*.78,v.y*.62,1.5);const p=new THREE.Mesh(flach(new THREE.PlaneGeometry(s,s)),mat(dinggesicht('auf',0)));p.position.set(m.x,b.min.y+v.y*.56,b.max.z+.025);g.add(p);g.userData.gesicht=p}
  return g}
 function person(n,s){const hell=F(s.haarfarbe||'braun'),gr={kind:.68,klein:.8,gross:1.02}[s.groesse]||.9;

@@ -25,7 +25,7 @@ LICHT = ("tag", "morgen", "abend", "nacht", "regen")
 KAMERA = ("nah", "halb", "ganz", "weit", "oben", "unten", "schraeg")
 BEWEGT = ("", "schwebt", "faehrt", "fliegt", "huepft", "steigt", "faellt", "dreht", "wackelt", "zittert", "waechst", "schrumpft", "kreist",
           "kommt", "geht_weg", "kippt", "platzt", "oeffnet")
-TUT = figur.TUT + ("staunt", "nickt", "zieht", "hebt", "schleppt", "niest", "springt", "schwebt", "zappelt", "kniet", "dreht", "haelt", "redet")
+TUT = figur.TUT + ("staunt", "nickt", "zieht", "hebt", "schleppt", "niest", "springt", "schwebt", "zappelt", "kniet", "dreht", "haelt", "redet", "bindet")
 FORM = ("strasse", "reihe", "kreis", "haufen", "himmel")
 EFFEKT = ("grau", "kopfueber", "blitz", "wackeln", "traum", "staub", "konfetti", "regen", "schnee")
 FARBEN = ("warm", "mint", "beere", "sand", "himmel")
