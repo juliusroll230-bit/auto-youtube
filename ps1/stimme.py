@@ -22,7 +22,7 @@ def saetze(text):
         an = stark or w.startswith("*")
         stark = an and not re.search(r"\*[^\w*]*$", w[1:] if w.startswith("*") else w)
         akt.append((w.replace("*", ""), an))
-        if re.search(r"[.!?][“\"]?$", akt[-1][0]):
+        if re.search(r"[.!?][“”\"]?$", akt[-1][0]):
             r.append(akt)
             akt = []
     if akt:
@@ -41,12 +41,16 @@ def _rand(x, sr):
     return x[max(0, e[0] - int(.02 * sr)):e[-1] + int(.05 * sr)] if len(e) else x
 
 
-def piper(tts):
+def piper(tts, sprache="de"):
     import make_short
+    if sprache == "en" and not make_short.voice_model("english"):
+        raise RuntimeError("Die englische Stimme fehlt")      # nie Englisch mit der deutschen Stimme
 
     def sag(text, wer, aussehen):
         h = float(aussehen.get("stimme", 1))
-        if wer == "erzaehler":
+        if sprache == "en":        # eine englische Stimme für alle: Figuren unterscheiden sich in der Tonhöhe
+            art, hoch, lang = "english", 1.0 if wer in ("erzaehler", "ich") else (1.2 if weiblich(aussehen) else .93) * h, .92
+        elif wer == "erzaehler":
             art, hoch, lang = "klar", 1.0, .90
         elif wer == "ich":
             art, hoch, lang = "aufgeregt", HOCH, LANG
@@ -90,7 +94,7 @@ def sprich(d, sag):
             if i:
                 out.append(np.zeros(int(satz * SR), np.float32))
                 t += len(out[-1]) / SR
-            sprech = re.sub(r"[„“\"]", "", text)
+            sprech = re.sub(r"[„“”\"]", "", text)
             x, sr = sag(sprech if re.search(r"[.!?,:]$", sprech) else sprech + ",", wer, aus)
             x = make_short._resample(x, int(len(x) * SR / sr))
             x = x / max(1e-4, float(np.abs(x).max())) * .8

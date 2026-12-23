@@ -56,7 +56,7 @@ assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"]) - len(ablauf.ALTE_
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 12 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 14 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -77,7 +77,7 @@ assert ch6["haupt"]["views"] == 5000 and ch6["haupt"]["subs"] == 250 and ch6["ha
 assert ch6["clipi"]["views"] == 1200 and ch6["wissen"]["name"] == "Pixelkörper", ch6
 assert ch6["pxen"]["status"] == "err" and ch6["pxen"]["expired"] and ch6["pxen"]["info"], ch6["pxen"]
 assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
-assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "durchblick", "kugeln", "stadt", "nische", "schief", "mia", "ki", "stimmen"], k6["kanaele"]
+assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "durchblick", "kugeln", "stadt", "nische", "schief", "reich", "rich", "mia", "ki", "stimmen"], k6["kanaele"]
 # 22.12.2026: Nature- und Bau-Kanäle sind raus, keine leere Bahn „Neue Kanäle“ mehr
 assert not [c for c in k6["kanaele"] if c.get("geplant")] and not any(l["id"] == "plan" for l in k6["lanes"]), k6["kanaele"]
 assert not {"natur", "nature", "gebaut", "built"} & ({c["id"] for c in k6["kanaele"]} | {p[0] for p in ablauf.PLAN_CHANNELS} | set(__import__("ki").PLUGGABLE))

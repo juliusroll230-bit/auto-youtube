@@ -11,13 +11,15 @@ import time
 
 import durchblick_inbox as di
 import gewinner
+import linkfrei
 import nachschub
 import store
 
-ORDNER = "ps1/skripte"
+ORDNER, LANG = "ps1/skripte", "ps1/lang"
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ps1", "skripte")
+DIR_LANG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ps1", "lang")
 STATE_FILE = "serverbau.json"     # {Skript: {versuche, fehler, zeit}}
-TAGE = 2                          # so viele Tage Vorrat an fertigen Videos
+TAGE = 2                          # so viele Tage Vorrat an fertigen Videos (mindestens eins: lange Videos kommen nur einmal pro Woche)
 VERSUCHE, PAUSE = 2, 3 * 3600     # so oft wird ein Skript probiert, mit so viel Abstand
 
 
@@ -32,7 +34,7 @@ def name(kanal):
 def skripte(kanal):
     """Alle lesbaren Skripte des Kanals, Nummer aufsteigend."""
     out = []
-    for p in nachschub.dateien(ORDNER, DIR):
+    for p in nachschub.dateien(*((LANG, DIR_LANG) if di.KANAELE[kanal].get("lang") else (ORDNER, DIR))):
         n = os.path.basename(p)[:-5]
         if not n.startswith(kanal + "-") or not di.valid_name(n):
             continue
@@ -71,8 +73,8 @@ def naechstes(now=None):
     dran = []
     for k in kanaele():
         e = di.einstellungen(k)
-        v, am_tag = vorrat(k), max(1, len(e["slots"]))
-        if e["pause"] or v >= TAGE * am_tag:
+        v, am_tag = vorrat(k), di.am_tag(k)
+        if e["pause"] or v >= max(1, TAGE * am_tag):
             continue
         gerade = store.read(STATE_FILE, {}) or {}
         for s in reihe(k):
@@ -82,6 +84,26 @@ def naechstes(now=None):
     return min(dran, key=lambda x: x[0])[1:] if dran else None
 
 
+def _zeit(s):
+    return f"{int(s) // 60}:{int(s) % 60:02d}"
+
+
+def beschreibung(sk, mp4):
+    """Beschreibung eines langen Videos: Text, Kapitel (YouTube macht daraus Sprungmarken) und die Namen der Quellen, nie eine Adresse."""
+    en = sk.get("sprache") == "en"
+    try:
+        with open(mp4[:-4] + ".json", encoding="utf-8") as f:
+            kap = json.load(f)["kapitel"]
+    except (OSError, ValueError, KeyError):
+        kap = []
+    teile = [sk.get("beschreibung", "")]
+    if kap:
+        teile.append(("Chapters" if en else "Kapitel") + ":\n" + "\n".join(f"{_zeit(s)} {t}" for s, t in kap))
+    if sk.get("quellen"):
+        teile.append(("Sources" if en else "Quellen") + ":\n" + "\n".join("• " + q for q in linkfrei.quellen(sk["quellen"])))
+    return "\n\n".join(t for t in teile if t)[:4900]
+
+
 def baue(kanal, sk, tts, cfg):
     """Video bauen und in die Annahmestelle legen. Gibt {ok, status, …} oder {ok: False, fehler}."""
     from ps1 import film
@@ -89,8 +111,10 @@ def baue(kanal, sk, tts, cfg):
     shutil.rmtree(ordner, ignore_errors=True)
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
-        meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von") if sk.get(k)}
-        return di.aufnehmen({**meta, "kanal": kanal, "sprache": sk.get("sprache", "de"), "kategorie": str(sk.get("kategorie") or "24"), "fuer_kinder": False}, mp4)
+        meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge") if sk.get(k)}
+        if sk.get("laenge") == "lang":
+            meta["beschreibung"] = beschreibung(sk, mp4)
+        return di.aufnehmen({**meta, "kanal": kanal, "sprache": sk.get("sprache", "de"), "kategorie": str(sk.get("kategorie") or ("27" if sk.get("laenge") == "lang" else "24")), "fuer_kinder": False}, mp4)
     except Exception as e:  # noqa: BLE001
         text = str(e).replace((cfg or {}).get("eleven_key") or "\0", "…")[:300]
         with store.LOCK:
@@ -105,4 +129,4 @@ def baue(kanal, sk, tts, cfg):
 
 def stand():
     """Für den Skript-Wächter: {Name: (sendet gerade, Skripte ohne Video + fertige Videos, Videos am Tag)}."""
-    return {name(k): (bool(di.zugang(k)) and not di.einstellungen(k)["pause"], len(offen(k)) + vorrat(k), len(di.einstellungen(k)["slots"])) for k in kanaele()}
+    return {name(k): (bool(di.zugang(k)) and not di.einstellungen(k)["pause"], len(offen(k)) + vorrat(k), di.am_tag(k)) for k in kanaele()}

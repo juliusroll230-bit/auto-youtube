@@ -19,6 +19,7 @@ FERTIG = 8                # so viele Varianten werden angesehen, bevor eine Fami
 MUEDE = 500               # laufen sie (Mitte) nicht besser als das und nicht besser als die anderen Videos, ist Schluss
 HOECHSTENS = 3
 AB_VIDEOS, BIS_VIDEOS = 20, 30          # Urteil: erste Antwort, letzte Antwort
+LANG_AB, LANG_BIS = 8, 12               # lange Videos kommen nur einmal pro Woche, sonst gäbe es erst nach 5 Monaten eine Antwort
 MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")     # wie pc/kugeln/simulation.PLAN
 GEMELDET = "gewinner_gemeldet.json"
 JE_KANAL = 100            # so viele neueste Videos werden gemessen
@@ -72,6 +73,12 @@ def aktiv(vids):
     return sorted(out, key=lambda g: -g["aufrufe"])[:HOECHSTENS]
 
 
+def grenzen(kanal):
+    """Nach wie vielen Videos es ein Urteil gibt: (erste Antwort, letzte Antwort)."""
+    import durchblick_inbox as di
+    return (LANG_AB, LANG_BIS) if (di.KANAELE.get(kanal) or {}).get("lang") else (AB_VIDEOS, BIS_VIDEOS)
+
+
 def urteil(vids, ab=AB_VIDEOS, bis=BIS_VIDEOS):
     """Läuft die Nische? {stand: sammelt|laeuft|mittel|laeuft_nicht, n, bis, text}. Gezählt werden nur Videos, die 2 Tage alt sind."""
     reif = [v for v in vids if v["reif"] is not None]
@@ -120,8 +127,9 @@ def messen(stats, now=None):
         vids = videos(kanal)
         for g in aktiv(vids):
             neu.append((f"gewinner:{kanal}:{g['familie']}", f"{k['name']}: „{g['titel']}“ hat {_zahl(g['aufrufe'])} Aufrufe. Ab jetzt kommen Varianten davon."))
-        u = urteil(vids)
-        if u["stand"] != "sammelt" and not (u["stand"] == "laeuft" and u["n"] < AB_VIDEOS):
+        ab, bis = grenzen(kanal)
+        u = urteil(vids, ab, bis)
+        if u["stand"] != "sammelt" and not (u["stand"] == "laeuft" and u["n"] < ab):
             neu.append((f"urteil:{kanal}:{u['stand']}:{u['bis']}", f"{k['name']} nach {u['n']} Videos. {u['text']}"))
     with store.LOCK:
         schon = store.read(GEMELDET, []) or []

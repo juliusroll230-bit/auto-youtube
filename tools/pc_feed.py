@@ -22,7 +22,8 @@ import gewinner  # noqa: E402
 DATEI = os.path.join(ROOT, "docs", "pc.json")
 API = "https://www.googleapis.com/youtube/v3/"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id="
-KANAELE = {"schief": ("Schiefstadt", "ps1/skripte"), "stadt": ("In this town", "pc/stadt/skripte"), "nische": ("3D-Vergleiche", "pc/vergleich/skripte")}
+KANAELE = {"schief": ("Schiefstadt", "ps1/skripte"), "stadt": ("In this town", "pc/stadt/skripte"), "nische": ("3D-Vergleiche", "pc/vergleich/skripte"),
+           "reich": ("Klotz und Kohle", "ps1/lang"), "rich": ("Blocky Billions", "ps1/lang")}
 SUCHE_PAUSE, STILL = 20 * 3600, 5 * 86400      # Suche höchstens einmal am Tag, neu suchen nach 5 Tagen ohne neues Video (Kanal gewechselt)
 
 
@@ -66,7 +67,7 @@ def aufrufe(get, key, ids):
     return out
 
 
-def kanal(alt, sk, get, parse, key, now):
+def kanal(alt, sk, get, parse, key, now, grenzen=(gewinner.AB_VIDEOS, gewinner.BIS_VIDEOS)):
     """Stand eines Kanals fortschreiben."""
     liste, cid = dict(alt.get("liste") or {}), alt.get("channel_id")
     neueste = max((v["zeit"] for v in liste.values()), default=0)
@@ -91,7 +92,7 @@ def kanal(alt, sk, get, parse, key, now):
         if v["reif"] is None and now - v["zeit"] >= gewinner.REIF:
             v["reif"] = v["aufrufe"]
     vids = sorted(liste.values(), key=lambda v: v["zeit"])
-    return {"channel_id": cid, "gesucht": gesucht, "gewinner": gewinner.aktiv(vids), "urteil": gewinner.urteil(vids), "liste": liste}
+    return {"channel_id": cid, "gesucht": gesucht, "gewinner": gewinner.aktiv(vids), "urteil": gewinner.urteil(vids, *grenzen), "liste": liste}
 
 
 def main():
@@ -105,7 +106,8 @@ def main():
     out, now = {}, time.time()
     for k, (name, ordner) in KANAELE.items():
         try:
-            out[k] = {"name": name, **kanal(alt.get(k) or {}, skripte(ordner), channel_feed.get, channel_feed.parse, key, now)}
+            out[k] = {"name": name, **kanal(alt.get(k) or {}, {t: s for t, s in skripte(ordner).items() if ordner != "ps1/lang" or s["name"].startswith(k + "-")},
+                                             channel_feed.get, channel_feed.parse, key, now, gewinner.grenzen(k))}
         except Exception as e:  # noqa: BLE001  ein Kanal hält die anderen nicht auf; nie die Adresse ausgeben, sie enthält den Schlüssel
             print(name, "diesmal nicht gelesen:", type(e).__name__, getattr(e, "code", ""))
             out[k] = alt.get(k) or {"name": name, "gewinner": [], "urteil": gewinner.urteil([]), "liste": {}}

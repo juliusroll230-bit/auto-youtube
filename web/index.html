@@ -5236,7 +5236,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   var ZB_CON = { haupt: ["api/connect", "connect"], clipi: ["api/clipchannel/connect", "connect_clip"], wissen: ["api/relax/connect", "connect_relax"],
     pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"],
     durchblick: ["api/xk/connect", "connect_xk", "durchblick"], kugeln: ["api/xk/connect", "connect_xk", "kugeln"],
-    stadt: ["api/xk/connect", "connect_xk", "stadt"], nische: ["api/xk/connect", "connect_xk", "nische"], schief: ["api/xk/connect", "connect_xk", "schief"] };
+    stadt: ["api/xk/connect", "connect_xk", "stadt"], nische: ["api/xk/connect", "connect_xk", "nische"], schief: ["api/xk/connect", "connect_xk", "schief"],
+    reich: ["api/xk/connect", "connect_xk", "reich"], rich: ["api/xk/connect", "connect_xk", "rich"] };
   function zbAdd(focus) {
     var body = zbSheet("Kanal hinzufügen", "Plätze verbinden oder neuen Kanal wünschen", "ok");
     ZB.sheet = "add"; ZB.addFocus = focus || "";
@@ -7997,7 +7998,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var kn = {}, kb = clear($("dbKan"));
       (D.kanaele || []).forEach(function (k) {
         kn[k.id] = k.name;
-        var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.slots || []).join(", ") + " Uhr";
+        var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.tage || []).map(function (t) { return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][t] + ", "; }).join("") + (k.slots || []).join(", ") + " Uhr";
         var info = !k.verbunden ? "Noch kein YouTube-Kanal verbunden" : k.pause ? "Angehalten" : k.geplant ? k.geplant + " geplant, " + when : (k.server ? "Der Server baut gerade das nächste Video" : "Wartet auf Videos vom PC") + ", Sendezeiten " + when;
         if (k.ersatz) info += " · läuft auf Tiny Town Tales";
         var set = function (body) { body.kanal = k.id; api("api/pc/kanal", body).then(renderDurchblick, function (e) { toast(e.message); }); };

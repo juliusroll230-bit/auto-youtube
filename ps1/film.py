@@ -150,7 +150,7 @@ def sprecher(tts=None, cfg=None, kanal="schief", sprache="de"):
     if tts is None:
         import make_short
         tts = make_short.load_tts()
-    return r + [stimme.piper(tts)]
+    return r + [stimme.piper(tts, sprache)]
 
 
 def _sprich(d, tts, cfg):
@@ -223,16 +223,16 @@ def baue(d, ordner, tts=None, cfg=None, seiten=None):
         _packen(tmp, wav, ziel, quer)
     if quer:
         with open(ziel[:-4] + ".json", "w", encoding="utf-8") as f:
-            json.dump({"kapitel": kapitel(film["szenen"]), "dauer": dauer}, f, ensure_ascii=False)
+            json.dump({"kapitel": kapitel(film["szenen"], d.get("sprache")), "dauer": dauer}, f, ensure_ascii=False)
         if d.get("thumb"):
             thumb(d, ziel[:-4] + ".jpg")
     return ziel
 
 
-def kapitel(szenen):
+def kapitel(szenen, sprache="de"):
     """[[Sekunde, Titel]] für die Beschreibung; YouTube will den ersten bei 0:00."""
     r = [[int(s["a"]), s["kapitel"]] for s in szenen if s.get("kapitel")]
-    return r if not r or r[0][0] == 0 else [[0, "Vorspann"]] + r
+    return r if not r or r[0][0] == 0 else [[0, "Intro" if sprache == "en" else "Vorspann"]] + r
 
 
 def thumb(d, bild):

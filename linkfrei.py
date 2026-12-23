@@ -62,6 +62,11 @@ def _site(url):
             "arxiv": "arXiv", "weather": "US Wetterdienst"}.get(name, name[:1].upper() + name[1:])
 
 
+def _nackt(s):
+    """Nur Buchstaben und Ziffern, damit „Mental Floss“ und „mentalfloss.com“ als gleich gelten."""
+    return re.sub(r"[^a-z0-9]", "", s.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"))
+
+
 def quelle(text):
     """Eine Quelle als Text ohne Link: Name der Seite plus Notiz in Klammern, falls vorhanden."""
     text = (text or "").strip()
@@ -74,7 +79,7 @@ def quelle(text):
         return site
     if rest.startswith("(") and rest.endswith(")"):
         rest = rest[1:-1].strip()
-    return f"{site} ({rest})" if site.lower() not in rest.lower() else rest
+    return f"{site} ({rest})" if _nackt(site) not in _nackt(rest) else rest
 
 
 def quellen(items):

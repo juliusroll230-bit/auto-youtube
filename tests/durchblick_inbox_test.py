@@ -126,11 +126,11 @@ print("pc-kanaele ok")
 
 # Umbau (22.12.2026): „How Is It Built?“ wird zum Kugel-Kanal, genau einmal und nie über eine bestehende Verbindung hinweg
 store.config, di.zugang = echt_config, echt_zugang
-store.save_config(xk={"built": {"token": {"t": 1}}, "natur": {"token": {"t": 2}}})
+store.save_config(xk={"built": {"token": {"t": 1}}, "wissen": {"token": {"t": 2}}})
 store.write("xkchannel_built.json", {"id": "UC1", "title": "How Is It Built?"})
 assert di.umwandeln() == [("Kugel-Mühle", "How Is It Built?")] and di.umwandeln() == []
 xk = store.config()["xk"]
-assert xk["kugeln"]["token"] == {"t": 1} and "built" not in xk and xk["natur"]["token"] == {"t": 2}, "nur dieser eine Kanal zieht um"
+assert xk["kugeln"]["token"] == {"t": 1} and "built" not in xk and xk["wissen"]["token"] == {"t": 2}, "nur dieser eine Kanal zieht um"
 assert store.xk_state()["kugeln"]["channel"]["id"] == "UC1" and di.zugang("kugeln")
 store.save_config(xk={"built": {"token": {"t": 3}}, "kugeln": {"token": {"t": 1}}})
 assert di.umwandeln() == [] and store.config()["xk"]["built"]["token"] == {"t": 3}
@@ -138,7 +138,7 @@ print("umbau ok")
 
 # Schiefstadt (23.12.2026): baut der Server selbst (serverbau.py), der PC darf dort nichts abgeben; Videos vom Server nehmen denselben Weg
 store.config = lambda: {"durchblick_key": "TESTSCHLUESSEL"}
-di.pruefen = lambda path: ""
+di.pruefen = lambda path, lang=False: ""
 assert sende("schief-0001-x", "schief")[0] == 400 and not os.path.exists(di.video_path("schief-0001-x"))
 quelle = os.path.join(os.environ["DATA_DIR"], "fertig.mp4")
 open(quelle, "wb").write(b"MP4")

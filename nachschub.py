@@ -13,7 +13,7 @@ import re
 
 import store
 
-ORDNER = ("seed-en", "pixelkoerper", "ps1/skripte")
+ORDNER = ("seed-en", "pixelkoerper", "ps1/skripte", "ps1/lang")
 ZWEIG = "claude/skripte"  # hier legt die tägliche Aufgabe neue Skripte ab (23.12.2026), die App nimmt sie ohne Merge. main gewinnt.
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,90}\.json$")   # nur einfache Dateinamen, nie ein Pfad
 MAX_JE_LAUF = 25          # GitHub erlaubt ohne Schlüssel nur 60 Abfragen pro Stunde, der Rest kommt beim nächsten Lauf
@@ -74,8 +74,9 @@ def sync(get, repo, image_dirs):
 
 
 def knapp(stand):
-    """Aus {Kanalname: (an, Anzahl, Videos am Tag)} die Kanäle, deren Vorrat keine WARN_TAGE mehr reicht: [(name, n, Tage)]."""
-    return [(name, n, n // max(1, am_tag)) for name, (an, n, am_tag) in stand.items() if an and n < WARN_TAGE * am_tag]
+    """Aus {Kanalname: (an, Anzahl, Videos am Tag)} die Kanäle, deren Vorrat keine WARN_TAGE mehr reicht: [(name, n, Tage)].
+    Kanäle mit weniger als einem Video am Tag (lange Videos) warnen, sobald nur noch eins da ist."""
+    return [(name, n, int(n / am_tag)) for name, (an, n, am_tag) in stand.items() if an and am_tag and n < max(WARN_TAGE * am_tag, 2 if am_tag < 1 else 0)]
 
 
 def strecken(stunden, n):

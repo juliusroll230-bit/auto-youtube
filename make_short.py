@@ -129,7 +129,8 @@ def spoken(text):
 def speak_piper(tts, text, voice=None, length_scale=1.0):
     """Ein Satz mit Piper, an Kommas und Doppelpunkten mit kurzer Atempause (klingt weniger wie vorgelesen).
     Kurze Teile (unter 3 Wörter) bleiben am Nachbarn, damit es nicht zerhackt klingt. Das Tempo bleibt gleich."""
-    text = spoken(text)
+    if voice != "english":      # „1948“ als „neunzehnhundert…“ nur auf Deutsch
+        text = spoken(text)
     parts = []
     for piece in re.split(r"(?<=[,:;])\s+", text.strip()):
         if parts and (len(piece.split()) < 3 or len(parts[-1].split()) < 3):
