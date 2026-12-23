@@ -1,6 +1,6 @@
 {
  "videos": 166,
- "median": 837,
+ "median": 839,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -62,7 +62,7 @@
    "value": "Natur & Erde",
    "videos": 10,
    "median": 758,
-   "faktor": 0.91
+   "faktor": 0.9
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -100,7 +100,7 @@
    "value": "mit",
    "videos": 90,
    "median": 868,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "ohne",
@@ -158,7 +158,7 @@
    "value": "stark (ab 8)",
    "videos": 138,
    "median": 867,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -197,17 +197,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+   "views": 1098,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Warum sind Flugzeugfenster rund? ✈️",
    "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1075,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
   },
   {
@@ -276,18 +276,18 @@
    "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
   },
   {
+   "slug": "fakten-block-eiffelturm-waechst",
+   "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
+   "views": 1024,
+   "typ": "Fakten-Short",
+   "skript": "seed/0479-fakten-block-eiffelturm-waechst.json"
+  },
+  {
    "slug": "erklaert-block-honig-verdirbt-nicht",
    "title": "Warum wird Honig nie schlecht? 🍯",
    "views": 1023,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
-  },
-  {
-   "slug": "fakten-block-eiffelturm-waechst",
-   "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
-   "views": 1017,
-   "typ": "Fakten-Short",
-   "skript": "seed/0479-fakten-block-eiffelturm-waechst.json"
   },
   {
    "slug": "witz-block-stadt-zehntausend-schritte",
@@ -297,6 +297,6 @@
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   }
  ],
- "updated_at": "2026-12-23T19:03:22+00:00",
+ "updated_at": "2026-12-23T23:02:11+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
