@@ -1,5 +1,15 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Ein Stil je Kanal, Katze, Stimme (seit 23.12.2026, Julius: „du managst das alles“, gilt vor den Abschnitten zu Pixelkörper und Tiny Town Tales)
+
+- **Pixelkörper heißt jetzt „Kindheit ungekürzt“** (id `kindheit`: das echte Buch hinter der Kinderserie, lang, quer, jeden zweiten Sonntag 17 Uhr, Wechsel mit Blocky Billions). Keine neuen Skripte in `pixelkoerper/` schreiben.
+  Die alten Videos stellt `server.alte_videos_privat` auf privat (30 am Tag, nichts wird gelöscht). Pixel Body läuft bis 30.12. allein als Test weiter.
+- **Tiny Town Tales: 1 Video am Tag** (`en_hours` 21 Uhr, `KANAELE["stadt"]` 18 Uhr, `ersatz_heute` verhindert zwei am selben Tag). Nur so viele Skripte in `seed-en/` nachlegen, dass 14 da sind.
+- **Markenzeichen:** orange Katze mit blauem Eimer auf dem Kopf, `film.verstecke_katze` setzt sie in jede PS1-Geschichte, nie in ernste Szenen. Die Beschreibung fragt danach (`serverbau.katzenfrage`).
+- **Stimme:** ElevenLabs Flash v2.5 (halber Preis). Alle Kanäle in `stimmen.PC` sprechen nie mit Piper: geht ElevenLabs nicht, kommt `elevenlabs.Wartet`, das Video wartet und die App meldet es einmal am Tag. Piper nur, wenn Julius den grünen Stecker zieht.
+  60 Sekunden Wissen und Tiny Town Tales nehmen bei einem Ausfall weiter Piper, damit kein Sendeplatz leer bleibt. `zahlen.py` schreibt Zahlen vor dem Sprechen aus, in Skripten dürfen also Ziffern stehen.
+- Auftritt je Kanal (Banner, Profilbild, Wasserzeichen, Text): `assets/pc-kanaele/<id>/`. Tests: `tests/zahlen_test.py`, `tests/elevenlabs_test.py`, `tests/ps1_test.py`, `tests/serverbau_test.py`.
+
 ## Schiefstadt und volle Automatik: Gewinner, Urteil, Skripte ohne Merge (seit 23.12.2026, Julius' Wunsch, gilt vor den Abschnitten darunter)
 
 Julius 23.12.: „In dieser Stadt“ auf Deutsch in einem Look, den sonst keiner hat; „dass das alles automatisiert durchlaufen kann“; „wenn ein Video 10.000 Aufrufe hat, dann mach nur noch solche Videos, in mehr Variationen“;

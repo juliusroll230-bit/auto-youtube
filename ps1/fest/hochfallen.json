@@ -1,0 +1,75 @@
+{
+ "figuren": {
+  "frau": {
+   "rock": "rot"
+  }
+ },
+ "musik": "light",
+ "szenen": [
+  {
+   "text": "In dieser Stadt fällt um sechs alles nach *oben*.",
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Der Bäcker nagelt seine Brötchen fest.",
+   "klang": "klopf"
+  },
+  {
+   "text": "Oma Gerda schläft an der *Decke*."
+  },
+  {
+   "text": "Und Hunde führt man wie *Luftballons*.",
+   "klang": "bellen"
+  },
+  {
+   "text": "Nur ich bleibe unten, mit meinen Eisenschuhen.",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Bis mein Hund Keks die Leine durchbeißt.",
+   "klang": "knarz"
+  },
+  {
+   "text": "Eins. Zwei. *Weg* ist er.",
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Alle sagen: Was oben ist, kommt nie zurück."
+  },
+  {
+   "text": "Also mache ich etwas *Dummes*. Ich ziehe die Schuhe aus.",
+   "klang": "klopf"
+  },
+  {
+   "text": "Ich falle am Kirchturm vorbei, an den Vögeln, durch die Wolken.",
+   "klang": "wind"
+  },
+  {
+   "text": "Und lande auf einer Straße.",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Da oben hängt noch eine *Stadt*!",
+   "wendung": true
+  },
+  {
+   "text": "Hier liegt alles, was wir je verloren haben. Und mittendrin: Keks!",
+   "klang": "bellen"
+  },
+  {
+   "text": "Ach, ihr seid das! Bei uns regnet es jeden Abend *Möbel*!",
+   "sagt": "frau"
+  },
+  {
+   "text": "Um sieben kippt alles zurück, und wir fallen nach *Hause*.",
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Seitdem lässt der Bäcker die Nägel weg.",
+   "klang": "glocke"
+  },
+  {
+   "text": "Die da oben warten schon, denn"
+  }
+ ]
+}

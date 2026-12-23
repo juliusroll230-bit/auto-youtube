@@ -10,6 +10,7 @@ Kanal mit Freigabe: wartet auf Julius. Kanal ohne Freigabe: kurze Prüfung (vide
 Fällt die Prüfung durch, wartet das Video auf Julius, statt kaputt online zu gehen.
 Schlüssel nur in der Konfiguration (durchblick_key), nie im Chat, Log oder Repo.
 """
+import datetime
 import hmac
 import json
 import os
@@ -33,15 +34,25 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „auftritt“: Name auf YouTube, Banner, Kanaltext und Wasserzeichen dazu liegen in assets/pc-kanaele/<kanal>/ (server.pc_auftritt).
 # „server“: das Video baut der Server selbst (serverbau.py), der PC wird dafür nicht gebraucht. „sprache“: Standard Englisch.
 # „lang“: lange Videos im Querformat (Skripte in ps1/lang/). „tage“: nur an diesen Wochentagen senden (0 = Montag), ohne Angabe jeden Tag.
+# „woche“: nur jede zweite Woche (0 oder 1, siehe woche()), so wechseln sich zwei Kanäle ab.
+# „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
-    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS},
+    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
-    "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token", "auftritt": "One Rule Town"},
+    "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "auftritt": "Size Ladder"},
     "schief": {"name": "Schiefstadt", "freigabe": False, "slots": (15, 20), "umbau": "gebaut", "auftritt": "Schiefstadt", "sprache": "de", "server": "ps1"},
     "reich": {"name": "Klotz und Kohle", "freigabe": False, "slots": (17,), "tage": (5,), "umbau": "natur", "auftritt": "Klotz und Kohle", "sprache": "de", "server": "ps1", "lang": True},
-    "rich": {"name": "Blocky Billions", "freigabe": False, "slots": (20,), "tage": (6,), "umbau": "nature", "auftritt": "Blocky Billions", "sprache": "en", "server": "ps1", "lang": True},
+    "rich": {"name": "Blocky Billions", "freigabe": False, "slots": (20,), "tage": (6,), "woche": 0, "umbau": "nature", "auftritt": "Blocky Billions", "sprache": "en", "server": "ps1", "lang": True},
+    "kindheit": {"name": "Kindheit ungekürzt", "freigabe": False, "slots": (17,), "tage": (6,), "woche": 1, "umbau": "relax", "auftritt": "Kindheit ungekürzt", "sprache": "de", "server": "ps1", "lang": True,
+                 "alt_privat": "UC5alA3gCs-uH1kEZAzSzGqQ"},
 }
+
+
+def woche(t):
+    """Gerade oder ungerade Woche (0 oder 1), Montag bis Sonntag. Nicht die Kalenderwoche: 2026 hat 53 davon, da käme zweimal dieselbe Seite."""
+    lt = time.localtime(t)
+    return (datetime.date(lt.tm_year, lt.tm_mon, lt.tm_mday).toordinal() - 1) // 7 % 2
 
 
 def einstellungen(kanal):
@@ -51,13 +62,13 @@ def einstellungen(kanal):
     own = (cfg.get("pc_kanaele") or {}).get(kanal) or {}
     slots = (cfg.get(SLOTS_KEY) if kanal == "durchblick" else None) or own.get("slots") or std["slots"]
     return {"name": std["name"], "freigabe": bool(own.get("freigabe", std["freigabe"])), "pause": bool(own.get("pause", False)),
-            "slots": [int(h) for h in slots], "tage": list(std.get("tage") or ()), "lang": bool(std.get("lang"))}
+            "slots": [int(h) for h in slots], "tage": list(std.get("tage") or ()), "woche": std.get("woche"), "lang": bool(std.get("lang"))}
 
 
 def am_tag(kanal):
     """Videos am Tag, bei Kanälen mit festen Wochentagen ein Bruchteil (1 pro Woche = 1/7)."""
     e = einstellungen(kanal)
-    return len(e["slots"]) * (len(e["tage"]) or 7) / 7
+    return len(e["slots"]) * (len(e["tage"]) or 7) / 7 / (1 if e["woche"] is None else 2)
 
 
 def set_einstellungen(kanal, freigabe=None, pause=None):
@@ -79,19 +90,26 @@ def umwandeln():
     """Einmal beim Start: Ist der alte Kanal („umbau“) noch verbunden und der neue nicht, gehört die Verbindung ab jetzt dem neuen. Gibt die Namen zurück."""
     fertig = []
     with store.LOCK:
-        xk = dict(store.config().get("xk") or {})
+        cfg = store.config()
+        xk, relax = dict(cfg.get("xk") or {}), False
         for kanal, k in KANAELE.items():
-            alt = xk.get(k.get("umbau")) or {}
+            if k.get("umbau") == "relax":        # der alte Pixelkörper-Kanal hat noch einen eigenen Platz in der Konfiguration
+                alt = {"token": cfg.get("relax_token")}
+            else:
+                alt = xk.get(k.get("umbau")) or {}
             if not alt.get("token") or (xk.get(kanal) or {}).get("token"):
                 continue
-            info = store.read(f"xkchannel_{k['umbau']}.json", None)
+            info = store.read("relaxchannel.json" if k["umbau"] == "relax" else f"xkchannel_{k['umbau']}.json", None)
             if info:
                 store.write(f"xkchannel_{kanal}.json", info)
             xk[kanal] = {**(xk.get(kanal) or {}), "token": alt["token"], "expired": False}
-            xk.pop(k["umbau"])
+            if k["umbau"] == "relax":
+                relax = True
+            else:
+                xk.pop(k["umbau"])
             fertig.append((k["name"], (info or {}).get("title") or k["umbau"]))
         if fertig:
-            store.save_config(xk=xk)
+            store.save_config(xk=xk, **({"relax_token": "", "relax_expired": False, "relax_umgebaut": KANAELE["kindheit"]["name"]} if relax else {}))
     return fertig
 
 
@@ -274,19 +292,19 @@ def freier_platz(kanal, now, data, ohne=""):
     belegt = {v.get("zeit") for n, v in data.items()
               if n != ohne and v.get("status") == "geplant" and v.get("kanal", "durchblick") == kanal}
     e = einstellungen(kanal)
-    t = next_slot(now, e["slots"], e["tage"])
+    t = next_slot(now, e["slots"], e["tage"], e["woche"])
     while t in belegt:
-        t = next_slot(t, e["slots"], e["tage"])
+        t = next_slot(t, e["slots"], e["tage"], e["woche"])
     return t
 
 
-def next_slot(now, slots, tage=()):
-    """Nächste Sendezeit nach now. tage = erlaubte Wochentage (0 = Montag), leer = jeder Tag."""
+def next_slot(now, slots, tage=(), jede=None):
+    """Nächste Sendezeit nach now. tage = erlaubte Wochentage (0 = Montag), leer = jeder Tag. jede = 0 oder 1: nur jede zweite Woche."""
     lt = time.localtime(now)
-    for i in range(9):
+    for i in range(16):
         for h in sorted(slots):
             t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + i, h, 0, 0, 0, 0, -1))
-            if t > now and (not tage or time.localtime(t).tm_wday in tage):
+            if t > now and (not tage or time.localtime(t).tm_wday in tage) and (jede is None or woche(t) == jede):
                 return t
     raise ValueError("Kein Sendeplatz")
 
@@ -369,6 +387,16 @@ def upload_due(upload_fn, now=None, zugang_da=None):
                 mark(name, "geplant", fehler=str(e)[:200], versuche=n,
                      zeit=freier_platz(kanal, now, store.read(STATE_FILE, {}) or {}, ohne=name))
     return done
+
+
+def ersatz_heute(kanal, now=None):
+    """Geht heute schon ein PC-Video auf den Ersatz-Kanal (In this town auf Tiny Town Tales)? Dann lässt der Ersatz-Kanal sein eigenes aus, 1 am Tag."""
+    now = now or time.time()
+    if not zugang(kanal) or ((store.config().get("xk") or {}).get(kanal) or {}).get("token") or einstellungen(kanal)["pause"]:
+        return False
+    tag = lambda t: datetime.date.fromtimestamp(float(t)) if t else None
+    return any(v.get("kanal") == kanal and tag({"geplant": v.get("zeit"), "hochgeladen": v.get("hochgeladen")}.get(v.get("status"))) == tag(now)
+               for v in (store.read(STATE_FILE, {}) or {}).values())
 
 
 def aufraeumen(now=None):

@@ -160,12 +160,69 @@ assert server.pc_upload("reich", {}, film_datei) == "lang1" and len(hoch) == 3, 
 print("vorschaubild ok")
 
 # Auftritt der zwei Kanäle mit langen Videos
-for kanal, name, land in (("reich", "Klotz und Kohle", "DE"), ("rich", "Blocky Billions", "US")):
+for kanal, name, land in (("reich", "Klotz und Kohle", "DE"), ("rich", "Blocky Billions", "US"), ("kindheit", "Kindheit ungekürzt", "DE"), ("durchblick", "Durchblick", "DE")):
     gesetzt.clear(); store.xk_set(kanal, token={"t": 1})
     server.yt.set_branding = lambda cfg, bild, text, worte, **kw: gesetzt.append((bild, text, worte, kw))
     server.pc_auftritt()
     assert len(gesetzt) == 2 and store.config()["xk"][kanal]["auftritt"] == name and gesetzt[0][3]["country"] == land, (kanal, gesetzt)
     (bild, text, worte, _), (zeichen,) = gesetzt
     assert Image.open(bild).size == (2560, 1440) and Image.open(zeichen).size == (150, 150) and os.path.getsize(bild) < 6e6 and os.path.getsize(zeichen) < 1e6
-    assert text.startswith(name) and len(text) <= 1000 and len(worte) <= 500 and not any(z in text + worte for z in ("http", "www.", "@", "\u2014", ".com"))
+    assert (kanal == "durchblick" or text.startswith(name)) and len(text) <= 1000 and len(worte) <= 500 and not any(z in text + worte for z in ("http", "www.", "@", "\u2014", ".com"))
 print("auftritt lange videos ok")
+
+# Alte Videos auf privat (Julius 23.12.2026): nur auf dem richtigen Kanal, höchstens 30 am Tag, neue Videos bleiben öffentlich, gelöscht wird nie
+class Ruf:
+    def __init__(self, r): self.r = r
+    def execute(self): return self.r
+
+
+class YT:
+    """Nachbau der YouTube-Schnittstelle. Kennt absichtlich kein delete()."""
+    def __init__(self): self.v = {f"v{i:02d}": {"privacyStatus": "public", "embeddable": True, "license": "youtube", "uploadStatus": "processed"} for i in range(70)}
+    def channels(self): return self
+    def playlistItems(self): return types.SimpleNamespace(list=self._liste)
+    def videos(self): return types.SimpleNamespace(list=self._status, update=self._update)
+    def list(self, **k): return Ruf({"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]})
+    def _liste(self, pageToken=None, **k):
+        a = int(pageToken or 0)
+        ids = sorted(self.v) + ["neu"]
+        return Ruf({"items": [{"snippet": {"publishedAt": "2099-01-01T00:00:00Z" if i == "neu" else "2026-12-20T10:00:00Z", "resourceId": {"videoId": i}}} for i in ids[a:a + 50]],
+                    **({"nextPageToken": str(a + 50)} if a + 50 < len(ids) else {})})
+    def _status(self, id, **k): return Ruf({"items": [{"id": i, "status": dict(self.v[i])} for i in id.split(",")]})
+    def _update(self, body, **k):
+        assert body["status"]["embeddable"] is True and "uploadStatus" not in body["status"], body
+        self.v[body["id"]] = {**self.v[body["id"]], **body["status"]}
+        return Ruf({})
+
+
+import time
+import types
+import yt as ytm
+fake = YT()
+server.yt.client = lambda cfg: fake
+privat = lambda: sum(v["privacyStatus"] == "private" for v in fake.v.values())
+server.yt.channel = lambda cfg: {"id": "UCfalsch"}
+store.save_config(xk={"kindheit": {"token": {"t": 1}}, "reich": {"token": {"t": 2}}})
+server.alte_videos_privat()
+assert privat() == 0 and store.config()["xk"]["kindheit"]["privat_fertig"], "auf einem anderen Kanal bleibt alles öffentlich"
+server.yt.channel = lambda cfg: {"id": di.KANAELE["kindheit"]["alt_privat"]}
+store.save_config(xk={"kindheit": {"token": {"t": 1}}, "reich": {"token": {"t": 2}}})
+stand = []
+for _ in range(4):
+    server.alte_videos_privat(); server.alte_videos_privat()      # zweimal am selben Tag: nur einmal
+    stand.append(privat())
+    store.xk_set("kindheit", privat_versuch=0)
+assert stand == [30, 60, 70, 70] and store.config()["xk"]["kindheit"]["privat_fertig"], stand
+print("alte videos privat ok")
+
+# Tiny Town Tales 1 am Tag: kommt heute schon ein Video vom PC dorthin, lässt der Kanal sein eigenes aus
+store.save_config(xk={}, en_token={"t": 3})
+jetzt = time.time()
+assert store.config()["en_hours"] == [21] and not di.ersatz_heute("stadt", jetzt)
+di.mark("stadt-0777-x", "hochgeladen", kanal="stadt", hochgeladen=jetzt - 86400 * 2)
+assert not di.ersatz_heute("stadt", jetzt)
+di.mark("stadt-0777-x", "hochgeladen", kanal="stadt", hochgeladen=jetzt)
+assert di.ersatz_heute("stadt", jetzt)
+store.xk_set("stadt", token={"t": 4})
+assert not di.ersatz_heute("stadt", jetzt), "eigener Kanal: Tiny Town Tales sendet normal"
+print("tiny town tales ok")

@@ -39,6 +39,8 @@ Datei `ps1/lang/<kanal>-NNNN-kurzer-name.json`. Vorbilder: `reich-0001-adidas-ge
 
 **Bilder:** Jeder Satz bekommt genau sein Bild. Wer „Bäcker“ hört, sieht einen Bäcker. Nie zwei gleiche Bilder hintereinander. Bei zwei Figuren `kamera` „ganz“, sonst sind Köpfe abgeschnitten.
 
+**Katze mit blauem Eimer** (unser Markenzeichen): versteckt die App selbst, etwa alle 25 Szenen einmal, nie in ernsten Szenen. Passt sie gar nicht: `"katze": false`.
+
 **Prüfen:** `python3 -m ps1.film check ps1/lang/<datei>.json` (ok und ohne Hinweise), dann `python3 -m ps1.film blatt <datei>.json bild.png`, jedes Bild ansehen und gegen den Satz halten.
 **Varianten:** Hat ein langes Video 10.000 Aufrufe, sind die nächsten Skripte Varianten davon (`"variante_von"`): gleiche Art Geschichte (z. B. zwei Familien im Streit), neue Marke, neuer Aufbau.
 **Vorrat:** je Kanal 2 bis 4 fertige Skripte, höchstens ein neues Thema pro Woche. Lieber eine Woche später als ein falscher Fakt.

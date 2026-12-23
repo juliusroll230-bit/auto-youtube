@@ -3,7 +3,8 @@
 So muss auf dem PC nichts installiert werden, und die Stimme kostet nichts. POST /api/pc/stimme mit demselben Schlüssel wie /api/pc/inbox.
 Anfrage: {"stimme": "english" | "klar", "tempo": 1.0, "saetze": [{"text": "…", "hoehe": 1.0}]}
 Mit "kanal": "stadt" | "nische" spricht ElevenLabs (Julius 22.12.), wenn der Schlüssel in der Zentrale steht und der grüne Stecker steckt.
-Klappt das nicht (Guthaben leer, kein Netz), spricht Piper das ganze Video, nie halb und halb.
+Klappt das nicht (Guthaben leer, kein Netz), wartet das Video (elevenlabs.Wartet, der PC versucht es beim nächsten Lauf wieder):
+Julius 23.12.2026, nie die Ersatz-Stimme. Piper spricht nur ohne Kanal oder wenn der Stecker gezogen ist.
 Antwort: {"rate": 22050, "wav": base64, "zeiten": [[von, bis], …]} (Sekunden je Satz)
 """
 import base64
@@ -36,23 +37,21 @@ def lesen(anfrage):
 
 def eleven_stimme(anfrage, cfg):
     """(Schlüssel, Stimmen-ID) von ElevenLabs für diese Anfrage oder None (dann spricht Piper)."""
+    import elevenlabs
     import stimmen
     kanal = anfrage.get("kanal")
     wahl = stimmen.by_id(stimmen.PC.get(kanal)) if isinstance(kanal, str) else None
-    if not wahl or not cfg.get("eleven_key") or not stimmen.plugged(cfg, kanal):
+    if not wahl or not stimmen.nur_eleven(cfg, kanal):
         return None
+    if not cfg.get("eleven_key"):
+        raise elevenlabs.Wartet("Kein ElevenLabs-Schlüssel eingetragen")
     return cfg["eleven_key"], wahl["voice_id"]
 
 
 def sprechen(anfrage, tts, cfg=None):
     lesen(anfrage)
     el = eleven_stimme(anfrage, cfg or {})
-    if el:
-        try:
-            return _eleven(anfrage, *el)
-        except Exception as e:   # noqa: BLE001  Guthaben leer, Netz weg: das Video soll trotzdem fertig werden
-            print("PC-Stimme: ElevenLabs ging nicht, Piper spricht:", str(e).replace(el[0], "…")[:150], flush=True)
-    return _piper(anfrage, tts)
+    return _eleven(anfrage, *el) if el else _piper(anfrage, tts)
 
 
 def _eleven(anfrage, key, vid):

@@ -2248,7 +2248,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <div class="head">
         <div>
           <h1>Englischer Kanal</h1>
-          <p>Deine besten deutschen Shorts auf Englisch, mit englischer Stimme und Untertiteln. 2 am Tag zu US- und UK-Abendzeiten, alles von selbst.</p>
+          <p>Deine besten deutschen Shorts auf Englisch, mit englischer Stimme und Untertiteln. 1 am Tag am Abend, alles von selbst.</p>
         </div>
       </div>
       <div class="qc-state" id="enState"></div>
@@ -2574,7 +2574,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           <div class="card">
             <div class="card-h"><div><h2>Stimme von ElevenLabs</h2><div class="sub">Sehr echte Sprecher-Stimme, geht vor Fish Audio</div></div><span class="pill" id="elStatus"></span></div>
             <form class="card-b form" id="elForm">
-              <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), spricht automatisch wieder die eingebaute Stimme.</p>
+              <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), warten die neuen Kanäle, nur 60 Sekunden Wissen und Tiny Town Tales sprechen so lange mit der eingebauten Stimme.</p>
               <ol class="steps">
                 <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen (Rechte: Text to Speech) und kopieren.</div></li>
                 <li><div>In der <a href="https://elevenlabs.io/app/voice-library" target="_blank" rel="noopener">Voice Library</a> eine Stimme aussuchen, zu „My Voices“ hinzufügen und mit „Copy voice ID“ die ID kopieren.</div></li>
@@ -8121,7 +8121,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     ].forEach(function (x) { k.appendChild(h("div", null, [h("b", { text: x[0] }), h("span", { text: x[1] })])); });
 
     var n = clear($("enNext")), nx = E.next ? new Date(E.next) : null;
-    $("enNextSub").textContent = "2 am Tag: " + (E.hours || [21, 1]).map(function (x) { return x + " Uhr"; }).join(" und ") + " (Abend in London und New York)";
+    $("enNextSub").textContent = (E.hours || [21]).length + " am Tag: " + (E.hours || [21]).map(function (x) { return x + " Uhr"; }).join(" und ");
     if (E.ready) n.appendChild(h("p", { cls: "label", text: "Fertig gerendert: „" + E.ready + "“" + (nx ? ", kommt " + whenTxt(nx) : "") + "." }));
     else if (E.waiting) n.appendChild(h("p", { cls: "label", text: E.connected ? "Das nächste Skript wird gerade oder bald gerendert (ca. 1 Stunde)." : nf.format(E.waiting) + " englische Skripte liegen bereit und warten auf den Kanal." }));
     else n.appendChild(h("p", { cls: "label", text: "Keine englischen Skripte. Die tägliche Skript-Aufgabe schreibt bis zu 2 am Tag aus deinen besten deutschen Shorts." }));

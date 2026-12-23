@@ -30,6 +30,7 @@ Wörter mit mehr als 12 Buchstaben meiden (der Untertitel wird sonst winzig). Ke
 - `effekt`: grau, kopfueber, blitz, wackeln, traum, staub, konfetti, regen, schnee. `klang`: glocke, klingel, bellen, dumpf, klopf, wind, pfiff_hoch, pfiff_runter, blop, puff, niesen, muenze, donner, tuer, vogel, trommel, zauber, knarz.
 - Maße: x rechts (sichtbar ca. -2 bis 2), y nach hinten, z oben, eine Figur ist 1.8 hoch.
 - Alle erlaubten Wörter für `tut`, `gefuehl`, `was` und so weiter nennt `check`, wenn eins nicht stimmt (Liste in `ps1/pruefen.py`).
+- Katze mit blauem Eimer (unser Markenzeichen): versteckt die App selbst in einer Szene, nie ins Skript schreiben. Passt sie gar nicht: `"katze": false`.
 
 **Bilder:** Man soll jeden Satz auch ohne Ton verstehen. Nie zweimal dasselbe Bild hintereinander. Kamera wechseln: nah für Gefühle, weit und oben für die Regel, unten für Riesiges.
 

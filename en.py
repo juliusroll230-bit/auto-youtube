@@ -8,8 +8,8 @@ Die Skripte schreibt die tägliche Skript-Aufgabe (höchstens 2 am Tag) nach `se
 "quelle" = slug des deutschen Shorts. Die App holt sie selbst von GitHub (nachschub.py).
 
 Die App rendert sie mit der englischen Piper-Stimme (en_GB, wie die Einschlaf-Geschichten) und englischen
-Untertiteln, lädt 2 am Tag zu US/UK-Abendzeiten hoch (21 Uhr = 20 Uhr London / 15 Uhr New York,
-1 Uhr = 19 Uhr New York / 16 Uhr Los Angeles) und lernt nur aus den eigenen EN-Uploads (eigener Lernmodus:
+Untertiteln, lädt 1 am Tag zur US/UK-Zeit hoch (21 Uhr = 20 Uhr London / 15 Uhr New York)
+und lernt nur aus den eigenen EN-Uploads (eigener Lernmodus:
 Soundeffekte, Musik, Übergang, Dranbleiben). Die Beschreibung sagt, dass die Stimme synthetisch ist.
 Ohne verbundenen Kanal passiert nichts. Die EN-Uploads stehen in en.json, nicht in den Uploads des Hauptkanals,
 damit sie dort weder den Lernmodus noch die 15-am-Tag-Grenze verfälschen.
@@ -26,7 +26,7 @@ import stimmen
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.environ.get("EN_SEED_DIR", os.path.join(HERE, "seed-en"))
 FILE = "en.json"
-HOURS = (21, 1)          # Berliner Zeit, siehe oben
+HOURS = (21,)            # Berliner Zeit, siehe oben. Seit 24.12.2026 nur noch 1 am Tag (Julius' Kanal-Plan), vorher auch 1 Uhr
 WINDOW_H = 3             # ein Sendeplatz bleibt 3 Stunden offen (Rendern kann dauern)
 PER_DAY_SCRIPTS = 2      # so viele Skripte schreibt die tägliche Aufgabe höchstens
 MIN_VIEWS = 1500

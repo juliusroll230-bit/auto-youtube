@@ -14,6 +14,7 @@ import asyncio
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -58,6 +59,38 @@ def schnitt(szenen, zeilen, lange=LANGE_SZENE):
     return r
 
 
+KATZE_GEHT = ("strasse", "platz", "park", "wiese", "strand", "fluss", "bahnhof", "zimmer", "kueche", "schule", "laden", "amt", "werkstatt", "buero", "wohnzimmer")
+
+
+# Bei ernsten Sätzen und in grauen Rückblenden hat eine Katze mit Eimer nichts zu suchen
+ERNST = {"de": r"krieg|nazi|hitler|bombe|gefängnis|gestorben|begraben|beerdig|\b(tot|tod|tote[nr]?|starb(en)?|stirbt|grab|gräber[n]?)\b",
+         "en": r"nazi|hitler|bomb|prison|buried|\b(wars?|dead|death|died|dies|graves?)\b"}
+
+
+def _ernst(text, sprache=None):
+    return bool(re.search(ERNST.get(sprache or "de", ERNST["de"]), text, re.I))
+
+
+def verstecke_katze(d, szenen):
+    """Markenzeichen der Geschichten-Kanäle: Die orange Katze mit dem blauen Eimer sitzt in genau einer Szene im Bild (lange Videos: je 25 Szenen einmal).
+    Immer dieselbe Szene beim selben Skript. Steht sie schon selbst im Skript oder steht dort "katze": false, passiert nichts."""
+    if d.get("katze") is False or any(q.get("was") == "eimerkatze" for s in szenen for q in s.get("dinge") or []):
+        return []
+    # nie in der ersten und letzten Szene (Haken und Pointe) und nicht auf Karten, in Massen oder ganz nah
+    gut = [i for i, s in enumerate(szenen) if 0 < i < len(szenen) - 1 and s.get("ort") in KATZE_GEHT and not any(s.get(q) for q in ("karte", "balken", "menge", "wendung"))
+           and "grau" not in (s.get("effekt") or "") and not _ernst(s.get("text") or "", d.get("sprache"))
+           and (s.get("kamera") or STANDARD[i % len(STANDARD)]) in ("ganz", "weit", "halb", "schraeg") and len(s.get("figuren") or []) + len(s.get("dinge") or []) <= 3 and s.get("figuren")]
+    teile, wahl = max(1, round(len(szenen) / 25)), []
+    for k in range(teile):
+        a, e = len(szenen) * k / teile, len(szenen) * (k + 1) / teile
+        hier = [i for i in gut if a <= i < e]
+        if hier:
+            wahl.append(hier[(nummer(d) * 7 + k * 3) % len(hier)])
+    for i in wahl:
+        szenen[i]["katze"] = 1
+    return wahl
+
+
 def plane(d, zeilen, dauer, lautstaerke):
     """Alles, was die Seite zum Zeichnen braucht."""
     from ps1 import pruefen
@@ -65,6 +98,7 @@ def plane(d, zeilen, dauer, lautstaerke):
     for i, s in enumerate(szenen):
         s["a"] = 0.0 if i == 0 else round(zeilen[i]["a"] - .04, 3)
         s["e"] = round(zeilen[i + 1]["a"] - .04, 3) if i + 1 < len(szenen) else round(dauer, 3)
+    verstecke_katze(d, szenen)
     return {"seed": nummer(d), "farben": d.get("farben"), "leute": d.get("leute"), "figuren": d["figuren"], "szenen": szenen, "zeilen": zeilen, "dauer": dauer,
             "schnitt": schnitt(szenen, zeilen, LANGE_SZENE_QUER if ist_lang(d) else LANGE_SZENE), "laut": lautstaerke, "teile": pruefen.formen.DINGE}
 
@@ -141,28 +175,26 @@ def zeichne(film, bilder, ordner, seite="index.html", seiten=None, groesse=None,
 
 
 def sprecher(tts=None, cfg=None, kanal="schief", sprache="de"):
-    """Liste der Stimmen, die nacheinander versucht werden (ElevenLabs, dann Piper)."""
+    """Wer spricht: in der App immer ElevenLabs (Julius 23.12.2026: nie die Ersatz-Stimme). Geht das gerade nicht, kommt elevenlabs.Wartet und
+    das Video wird später gebaut. Piper spricht nur ohne cfg (Probe von Hand) oder wenn Julius den grünen Stecker gezogen hat."""
     from ps1 import stimme
+    import elevenlabs
     import stimmen
-    r = []
-    if cfg and cfg.get("eleven_key") and stimmen.plugged(cfg, kanal):
-        r.append(stimme.eleven(cfg["eleven_key"], kanal, sprache))
+    if cfg is not None and stimmen.nur_eleven(cfg, kanal):
+        if not cfg.get("eleven_key"):
+            raise elevenlabs.Wartet("Kein ElevenLabs-Schlüssel eingetragen")
+        return stimme.eleven(cfg["eleven_key"], kanal, sprache)
     if tts is None:
         import make_short
         tts = make_short.load_tts()
-    return r + [stimme.piper(tts, sprache)]
+    return stimme.piper(tts, sprache)
 
 
 def _sprich(d, tts, cfg):
     from ps1 import stimme
-    fehler = None
-    for sag in sprecher(tts, cfg, d["datei"].split("-")[0] if ist_lang(d) else "schief", d.get("sprache", "de")):
-        try:
-            return stimme.sprich(d, sag)
-        except Exception as e:   # noqa: BLE001  Guthaben leer, Netz weg: dann spricht Piper alles
-            fehler = e
-            print("PS1-Stimme ging nicht, nächste:", str(e).replace((cfg or {}).get("eleven_key") or "\0", "…")[:150], flush=True)
-    raise fehler
+    import stimmen
+    kanal = d["datei"].split("-")[0]
+    return stimme.sprich(d, sprecher(tts, cfg, kanal if kanal in stimmen.PC else "schief", d.get("sprache", "de")))
 
 
 def _wav(pfad, x, sr=44100):
@@ -196,11 +228,14 @@ def lade(pfad):
         return json.load(f)
 
 
-def _fest(d):
-    """Das von Hand gebaute erste Video: Zeiten und Ton liegen fertig da, nur die Bilder werden gezeichnet."""
-    o = os.path.join(HIER, "fest", d["fest"])
-    z = lade(os.path.join(o, "zeiten.json"))
-    return z, os.path.join(o, "ton.m4a"), d["fest"] + ".html", z["dauer"]
+def _fest(d, tts, cfg):
+    """Das von Hand gebaute erste Video: Die Bilder stehen in einer eigenen Seite, gesprochen wird es wie jedes andere (Text in fest/<name>.json)."""
+    from ps1 import stimme
+    d = {**d, **lade(os.path.join(HIER, "fest", d["fest"] + ".json"))}
+    x, zeilen, dauer = _sprich(d, tts, cfg)
+    dauer = round(dauer * FPS) / FPS
+    szenen = [{**s, "a": z["a"], "e": n["a"] if n else dauer} for s, z, n in zip(d["szenen"], zeilen, zeilen[1:] + [None])]
+    return {"zeilen": zeilen, "laut": stimme.laut(x, dauer), "dauer": dauer}, x, szenen, d
 
 
 def baue(d, ordner, tts=None, cfg=None, seiten=None):
@@ -210,7 +245,9 @@ def baue(d, ordner, tts=None, cfg=None, seiten=None):
     ziel, quer = os.path.join(ordner, d["datei"] + ".mp4"), ist_lang(d)
     with tempfile.TemporaryDirectory(dir=ordner) as tmp:
         if d.get("fest"):
-            film, wav, seite, dauer = _fest(d)
+            film, x, szenen, f = _fest(d, tts, cfg)
+            dauer, seite, wav = film["dauer"], d["fest"] + ".html", os.path.join(tmp, "ton.wav")
+            _wav(wav, ton.mische(x, dauer, szenen, f.get("musik", "light"), nummer(d)))
         else:
             f, _ = pruefen.pruefe(d)
             if f:

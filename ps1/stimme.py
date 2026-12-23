@@ -1,7 +1,7 @@
 """Stimme der Schiefstadt-Videos: spricht die Szenen und merkt sich, wann jedes Wort kommt.
 
-Erzähler ist die Figur „ich“ (Thorsten, fröhlich, leicht höher). Mit ElevenLabs-Schlüssel spricht die Stimme aus stimmen.PC["schief"],
-geht dort etwas schief (Guthaben leer, kein Netz), spricht Piper das ganze Video, nie halb und halb.
+Erzähler ist die Figur „ich“. In der App spricht die ElevenLabs-Stimme aus stimmen.PC, geht sie gerade nicht, wartet das Video.
+Piper (Thorsten, fröhlich, leicht höher) spricht nur Proben von Hand.
 """
 import re
 
@@ -11,7 +11,7 @@ SR = 44100
 PAUSE, SATZPAUSE = 0.10, 0.09
 LANG_PAUSE, LANG_SATZ, KAPITELPAUSE = 0.24, 0.20, 1.0   # lange Videos: ruhiger, vor jedem Kapitel Luft holen
 HOCH, LANG = 1.10, 0.80            # Piper: etwas höher und zügig (Julius' Testvideo vom 23.12.)
-EL_TEMPO = 1.12
+EL_TEMPO = 1.0
 WEIBLICH = ("lang", "zopf", "dutt")
 
 
@@ -67,7 +67,7 @@ def eleven(key, kanal="schief", sprache="de"):
     import elevenlabs
     import make_short
     import stimmen
-    eins, zwei, w = ("marius", "leo", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
+    eins, zwei, w = ("marius", "julian", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
     haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], w, zwei if stimmen.PC[kanal] == eins else eins))
 
     def sag(text, wer, aussehen):

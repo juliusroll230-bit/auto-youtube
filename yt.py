@@ -385,6 +385,37 @@ def playlist_add(cfg, playlist_id, video_id):
     return client(cfg).playlistItems().insert(part="snippet", body=body).execute()["id"]
 
 
+def uploads_vor(cfg, bis):
+    """IDs aller eigenen Videos, die vor dem Zeitpunkt bis (Unix-Zeit) hochgeladen wurden (1 Einheit je 50)."""
+    import datetime
+    yt, out, token = client(cfg), [], None
+    liste = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    while True:
+        res = yt.playlistItems().list(part="snippet", playlistId=liste, maxResults=50, pageToken=token).execute()
+        for it in res.get("items", []):
+            s = it["snippet"]
+            if datetime.datetime.fromisoformat(s["publishedAt"].replace("Z", "+00:00")).timestamp() < bis:
+                out.append(s["resourceId"]["videoId"])
+        token = res.get("nextPageToken")
+        if not token:
+            return out
+
+
+def auf_privat(cfg, ids, hoechstens=30):
+    """Stellt eigene Videos auf privat, gelöscht wird nichts. Gibt (umgestellt, noch offen) zurück.
+    Jede Änderung kostet 50 Einheiten vom Tagestopf, darum höchstens so viele auf einmal. Die anderen Angaben im Status
+    (Einbetten, Lizenz, für Kinder …) müssen mitgeschickt werden, sonst setzt YouTube sie zurück."""
+    yt, offen = client(cfg), []
+    for i in range(0, len(ids), 50):
+        offen += [v for v in yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute().get("items", [])
+                  if v.get("status", {}).get("privacyStatus") != "private"]
+    behalten = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
+    for v in offen[:hoechstens]:
+        status = {k: v["status"][k] for k in behalten if k in v["status"]}
+        yt.videos().update(part="status", body={"id": v["id"], "status": {**status, "privacyStatus": "private"}}).execute()
+    return len(offen[:hoechstens]), max(0, len(offen) - hoechstens)
+
+
 def playlist_items(cfg, playlist_id):
     """video_id → Eintrag-ID in der Reihenfolge der Playlist (1 Einheit je 50)."""
     yt, out, token = client(cfg), {}, None

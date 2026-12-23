@@ -1,11 +1,15 @@
 """Stimmen-Register (seit 19.12.2026, Julius: jede Stimme mit Namen und Kanal, eine Woche messen, dann die besten behalten).
 Nur Anzeige und Zuordnung. Die Stimmen-IDs sind öffentliche ElevenLabs-Kennungen, keine Schlüssel."""
+import time
+
+import store
 
 VOICES = [
     # (id, Name, Sprache, Kanal, Rolle, ElevenLabs-Stimmen-ID, Test-Kandidat)
     ("marius", "Marius", "de", "Hauptkanal", "Erklärung", "JDXBO1etYlVlJZRMoYzH", False),
     ("alma", "Alma Geschichten", "de", "Hauptkanal", "Geschichten", "GU26r8Sjd5zvVOVOEBLm", False),
-    ("leo", "Leo", "de", "Pixelkörper", "Erklärung", "SFblooY4a0urfzDHoVuI", False),
+    ("leo", "Leo", "de", "Hauptkanal", "Gegenstimme im Test", "SFblooY4a0urfzDHoVuI", True),
+    ("julian", "Julian", "de", "Schiefstadt", "Geschichten", "Eg3QT8irxkeRRCznvYga", False),      # flott; Leo braucht für denselben Text fast doppelt so lang
     ("alan", "Alan", "en", "Tiny Town Tales", "Erklärung", "ezK7D7tSRUv1olFgpHa0", False),
     ("george", "George", "en", "Tiny Town Tales", "Geschichten", "JBFqnCBsd6RMkjVDRZzb", False),
     ("liam", "Liam", "en", "Tiny Town Tales", "Gegenstimme im Test", "TX3LPaxmHKxFdv7VOQHJ", True),
@@ -27,12 +31,19 @@ TEST = {
     ("en", "geschichten"): ["george", "alan", "liam"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "george", "nische": "alan", "schief": "leo", "reich": "marius", "rich": "george"}
+PC = {"stadt": "george", "nische": "alan", "schief": "julian", "reich": "marius", "rich": "george", "kindheit": "alma"}
 LANG = {"haupt": "de", "en": "en"}
 
 
 def by_id(i):
     return next((v for v in register() if v["id"] == i), None)
+
+
+def figuren(vid, lang="de"):
+    """Wer spricht, wenn eine Figur den Satz selbst sagt („sagt“ im Skript): nie dieselbe Stimme wie der Erzähler."""
+    rest = [by_id(i)["voice_id"] for i in (("julian", "leo", "marius") if lang == "de" else ("liam", "alan", "george"))]
+    rest = [v for v in rest if v != vid]
+    return {"held": rest[0], "zweite": rest[1]}
 
 
 def by_name(name):
@@ -44,10 +55,37 @@ def role(spec):
     return "geschichten" if (spec or {}).get("niche") == "Erzählung" else "erklaerung"
 
 
+# Diese Kanäle gab es, als Julius die Stecker zum ersten Mal gesteckt hat. Ältere gespeicherte Stecker sagen über neuere Kanäle nichts aus.
+ALTE_STECKER = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick")
+
+
 def plugged(cfg, chan):
-    """Ist die Stimmen-Reihe an diesen Kanal angesteckt? (Standard: ja, solange Julius nichts abgesteckt hat)"""
+    """Ist die Stimmen-Reihe an diesen Kanal angesteckt? Standard: ja. Ein Kanal, den es beim letzten Stecken noch nicht gab, gilt als angesteckt
+    (sonst spräche dort heimlich die Ersatz-Stimme)."""
     t = (cfg or {}).get("stimmen_ziele")
-    return t is None or chan in t
+    return t is None or chan in t or chan not in ((cfg or {}).get("stimmen_bekannt") or ALTE_STECKER)
+
+
+def nur_eleven(cfg, chan):
+    """Neue Kanäle posten nie mit der Ersatz-Stimme (Julius 23.12.2026). Nur wenn Julius den grünen Stecker selbst zieht, spricht dort Piper."""
+    return chan in PC and plugged(cfg, chan)
+
+
+# --- Ausfall: ElevenLabs geht gerade nicht, die neuen Kanäle warten ------------------------------
+AUSFALL = "stimme_ausfall.json"
+NEU_VERSUCHEN = 3600
+
+
+def ausfall(grund=""):
+    """Merkt, warum ElevenLabs nicht geht; leer = geht wieder."""
+    if grund or store.read(AUSFALL, None):
+        store.write(AUSFALL, {"grund": grund[:200], "zeit": time.time()} if grund else {})
+
+
+def ausgefallen(sekunden=NEU_VERSUCHEN):
+    """Grund des letzten Ausfalls, wenn er höchstens so lange her ist, sonst ""."""
+    a = store.read(AUSFALL, None) or {}
+    return a.get("grund", "") if time.time() - a.get("zeit", 0) < sekunden else ""
 
 
 def candidates(chan, spec):

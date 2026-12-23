@@ -37,6 +37,7 @@ import agents
 import ablauf
 import hilfe
 import ki
+import elevenlabs
 import stimmen
 import mia
 import nachschub
@@ -79,9 +80,16 @@ work_lock = threading.Lock()   # es läuft immer nur ein Upload gleichzeitig
 thumb_lock = threading.Lock()  # Thumbnails nacheinander bauen (Chromium)
 
 
+def _pixel_token(cfg):
+    """Zugang für die Pixel-Videos: Pixelkörper, oder seit dem Umbau (23.12.2026) nur noch Pixel Body."""
+    return cfg.get("relax_token") or (cfg.get("pxen_token") if cfg.get("pxen_on", True) and (cfg.get("relax_mode") or "pixel") == "pixel" else "") or ""
+
+
 def _qn(cfg):
     """Name des dritten Kanals für Meldungen (seit 14.12.2026 Pixelkörper, vorher Wissen-Kanal „Bohne erklärt“)."""
     if (cfg.get("relax_mode") or "pixel") == "pixel":
+        if not cfg.get("relax_token") and _pixel_token(cfg):
+            return "Pixel Body"
         return cfg.get("relax_name") or "Pixelkörper"
     if cfg.get("relax_mode") != "wissen":
         return "Quiet Corner"
@@ -169,14 +177,19 @@ def tts():
     return _tts
 
 
+def stimme_ausfall(grund, folge):
+    """ElevenLabs geht nicht: merken (Baukasten zeigt es) und einmal am Tag aufs Handy."""
+    stimmen.ausfall(grund)
+    push.alert(f"eleven:{store.now():%Y-%m-%d}", f"{grund}. {folge}", tag="microphone")
+
+
 def video_voice(vid="", lang="de"):
     """Stimme für die Videos: ElevenLabs oder Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme.
     vid: Stimmen-ID aus der Stimmen-Reihe (stimmen.py), dann braucht es keine feste Stimme in der Config."""
     cfg = store.config()
     if cfg.get("eleven_key") and (vid or cfg.get("eleven_voice")):
-        import elevenlabs
         v = elevenlabs.Voice(tts(), cfg["eleven_key"], vid or cfg["eleven_voice"], "", vid or cfg.get("eleven_voice_warm", ""))
-        v.language = lang
+        v.language, v.figuren = lang, stimmen.figuren(vid or cfg["eleven_voice"], lang)
         return v
     if cfg.get("fish_key") and cfg.get("fish_voice"):
         import fishtts
@@ -307,6 +320,8 @@ def render_short(spec):
                                             store.path("out"), voice, stock_key=key, info=info)
     if getattr(voice, "error", None):
         store.log("warn", f"{voice.error}. Dieses Video spricht die eingebaute Stimme.", agent="sprecher")
+        if getattr(voice, "name", "") == "ElevenLabs":
+            stimme_ausfall(voice.error, "Der Hauptkanal spricht so lange mit der Ersatz-Stimme, die neuen Kanäle warten.")
     if total and total <= videocheck.MAX_SECONDS and spec.get("laenge") != "lang":
         # Video-Prüfung (seit 28.11.2026, Idee aus contentskills): Format, Lautheit, Stille, schwarze/stehende Bilder.
         # Hochgeladen wird trotzdem, das Ergebnis steht am Upload (look["pruefung"]) und in der Zentrale.
@@ -794,11 +809,11 @@ def skript_stand():
     """Je Kanal mit eigenen Skripten: {name: (sendet gerade, Anzahl ungesendeter Skripte, Videos am Tag)}."""
     import pixelkoerper
     cfg = store.config()
-    pixel = bool(cfg["relax_token"]) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
+    pixel = bool(_pixel_token(cfg)) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
     return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or []), store.shorts_cap(cfg) or 5),
             cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or []), len(en.hours(cfg))),
             **store._safe(_server_skripte, {}),
-            cfg.get("relax_name") or "Pixelkörper": (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
+            _qn({**cfg, "relax_mode": "pixel"}): (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
                                                      len(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS))}
 
 
@@ -820,7 +835,7 @@ def relax_faellig(cfg, st):
     import pixelkoerper
 
     def offen(c):
-        return entspannung.is_due(c, st.get("relax_last"), store.now(), st.get("relax_tried"), st.get("relax_today_n"))
+        return entspannung.is_due({**c, "relax_token": _pixel_token(c)}, st.get("relax_last"), store.now(), st.get("relax_tried"), st.get("relax_today_n"))
     if not offen(cfg) or cfg.get("relax_mode", "pixel") != "pixel":
         return offen(cfg)
     stunden = nachschub.strecken(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS, pixel_vorrat())
@@ -1180,6 +1195,8 @@ def refresh_stats():
         if cfg.get("pxen_token"):   # Pixel Body: Abos und Aufrufe für die Startseite (17.12.2026)
             try:
                 store.write("pxenchannel.json", yt.channel({**cfg, "refresh_token": cfg["pxen_token"]}))
+                if not cfg["relax_token"] and _pixel_token(cfg):
+                    relax_refresh_stats(cfg)
             except Exception:  # noqa: BLE001
                 pass
         others = {k: store.read(f, None) for k, f, tok in (("wissen", "relaxchannel.json", "relax_token"), ("pxen", "pxenchannel.json", "pxen_token"),
@@ -1476,6 +1493,10 @@ def en_step():
         return
     d = en.load()
     slot = en.due_slot(cfg, d=d)
+    import durchblick_inbox as di
+    if slot and di.ersatz_heute("stadt"):      # heute kommt dort schon ein Video vom PC, 1 am Tag reicht
+        en.mark_done(slot)
+        slot = None
     if d.get("ready") and slot:
         try:
             upload_en(slot)
@@ -1592,6 +1613,30 @@ def pc_auftritt():
             store.log("warn", f"{k['name']}: Auftritt nicht ganz gesetzt: {e}")
 
 
+def alte_videos_privat():
+    """Umgebauter Kanal mit „alt_privat“ (Julius 23.12.2026: alte Pixelkörper-Videos auf privat, nichts löschen): stellt alles, was vor dem Umbau
+    hochgeladen wurde, einmal auf privat, höchstens 30 am Tag (YouTube-Tageslimit). Nur auf genau dem Kanal, dessen ID in KANAELE steht."""
+    import durchblick_inbox as di
+    for kanal, k in di.KANAELE.items():
+        x = (store.config().get("xk") or {}).get(kanal) or {}
+        if not k.get("alt_privat") or not x.get("token") or x.get("expired") or x.get("privat_fertig") or time.time() - (x.get("privat_versuch") or 0) < 86400:
+            continue
+        bis = x.get("privat_bis") or time.time()
+        store.xk_set(kanal, privat_versuch=time.time(), privat_bis=bis)
+        try:
+            cfg = di.zugang(kanal)
+            if yt.channel(cfg)["id"] != k["alt_privat"]:
+                store.xk_set(kanal, privat_fertig=True)          # ein anderer, neuer Kanal: dort bleibt alles, wie es ist
+                continue
+            n, offen = yt.auf_privat(cfg, yt.uploads_vor(cfg, bis))
+            if n:
+                store.log("ok", f"{k['name']}: {n} alte Videos auf privat gestellt" + (f", {offen} folgen in den nächsten Tagen." if offen else ". Das waren alle, gelöscht wurde nichts."))
+            if not offen:
+                store.xk_set(kanal, privat_fertig=True)
+        except Exception as e:  # noqa: BLE001
+            store.log("warn", f"{k['name']}: alte Videos noch nicht auf privat gestellt, morgen geht es weiter: {str(e)[:160]}")
+
+
 def _pc_kanaele():
     import durchblick_inbox as di
     try:
@@ -1631,6 +1676,9 @@ def serverbau_worker():
                         work_lock.release()
                     if r.get("ok"):
                         store.log("ok", f"{serverbau.name(kanal)}: Video fertig, {sk['titel']}" + (f" (wartet auf dich: {r['hinweis']})" if r.get("hinweis") else ""), agent="studio")
+                    elif r.get("wartet"):
+                        store.log("warn", f"{serverbau.name(kanal)} wartet: {r['fehler']}. In einer Stunde versucht es die App wieder.", agent="sprecher")
+                        stimme_ausfall(r["fehler"], "Die neuen Kanäle warten, bis die Stimme wieder geht.")
                     else:
                         store.log("warn", f"{serverbau.name(kanal)}: {sk['datei']} ging nicht: {r.get('fehler')}", agent="studio")
         except Exception as e:  # noqa: BLE001
@@ -1646,12 +1694,13 @@ def durchblick_worker():
     last_clean = last_stats = 0.0
     try:
         for neu, alt in di.umwandeln():
-            store.log("ok", f"Der Kanal „{alt}“ ist jetzt der Kanal für {neu}. Die Videos vom PC laufen ab sofort dort.")
+            store.log("ok", f"Der Kanal „{alt}“ ist jetzt der Kanal für {neu}. Neue Videos laufen ab sofort dort.")
     except Exception as e:  # noqa: BLE001
         print("PC-Kanal umwandeln:", repr(e), flush=True)
     while True:
         try:
             pc_auftritt()
+            alte_videos_privat()
             for name in di.upload_due(pc_upload):
                 meta = di.meta_of(name)
                 store.log("ok", f"Gepostet ({di.KANAELE[di.kanal_von(meta)]['name']}): {meta.get('titel', name)}", agent="publisher", kind="posted", source="youtube")
@@ -1660,6 +1709,7 @@ def durchblick_worker():
             if time.time() - last_clean > 6 * 3600:
                 last_clean = time.time()
                 di.aufraeumen()
+                elevenlabs.aufraeumen()
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
                 for key, text in gewinner.messen(pc_aufrufe):
@@ -1855,8 +1905,7 @@ def connect_pxen_channel():
 
 def stimmen_targets(cfg):
     """Kanäle, an die die Stimmen-Reihe angesteckt ist (nur Anzeige, Standard: alle Kanäle mit Stimme)."""
-    t = cfg.get("stimmen_ziele")
-    return list(ki.PLUGGABLE) if t is None else [x for x in t if x in ki.PLUGGABLE]
+    return [x for x in ki.PLUGGABLE if stimmen.plugged(cfg, x)]
 
 
 def connect_xk_channel(xid):
@@ -1930,7 +1979,8 @@ def post_relax_pixel(manual=False):
     folder = store.path("relax")
     try:
         cfg = store.config()
-        if not cfg["relax_token"]:
+        nur_en = not cfg["relax_token"]          # Pixelkörper ist umgebaut, nur Pixel Body läuft weiter (Test bis 30.12.2026)
+        if not _pixel_token(cfg):
             return False
         ups = (store.read("relax.json", {}) or {}).get("uploads") or []
         sk = pixelkoerper.pick(ups)
@@ -1956,13 +2006,13 @@ def post_relax_pixel(manual=False):
         finally:
             status["busy"] = ""
             work_lock.release()
-        rcfg = {**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}
         relax_phase("Lädt das Pixel-Video hoch")
+        rcfg, lang = (pxen_cfg(), "en") if nur_en else ({**cfg, "refresh_token": cfg["relax_token"], "privacy": "public"}, "de")
         with working("publisher", task=f"Lädt ein Pixel-Video auf {_qn(cfg)} hoch"):
-            video_id = yt.upload(rcfg, files["de"], pixelkoerper.meta(sk, "de"))
-        _pixel_comment(rcfg, video_id, pixelkoerper.frage(sk, "de"))
-        en_id, en_err = None, None
-        if cfg.get("pxen_token") and cfg.get("pxen_on", True):
+            video_id = yt.upload(rcfg, files[lang], pixelkoerper.meta(sk, lang))
+        _pixel_comment(rcfg, video_id, pixelkoerper.frage(sk, lang))
+        en_id, en_err = (video_id if nur_en else None), None
+        if not nur_en and cfg.get("pxen_token") and cfg.get("pxen_on", True):
             try:
                 ecfg = pxen_cfg()
                 en_id = yt.upload(ecfg, files["en"], pixelkoerper.meta(sk, "en"))
@@ -1981,14 +2031,14 @@ def post_relax_pixel(manual=False):
         info = store.read("relax.json", {}) or {}
         info["error"], info["notice"] = None, ""
         info["uploads"] = (info.get("uploads") or [])[-200:] + [{
-            "video_id": video_id, "title": sk["titel"]["de"], "idea": None, "scene": "pixel", "minutes": 0.3,
+            "video_id": video_id, "title": sk["titel"][lang], "idea": None, "scene": "pixel", "minutes": 0.3,
             "at": day, "hour": store.now().hour, "thumb": False, "teaser_id": None, "views": 0, "pixel": sk["id"],
-            "intro": sk["intro"], "stil": sk["stil"], "short": True, "lang": "de", "en_video_id": en_id, "en_error": en_err}]
+            "intro": sk["intro"], "stil": sk["stil"], "short": True, "lang": lang, "en_video_id": en_id, "en_error": en_err}]
         store.write("relax.json", info)
         relax_phase("")
-        store.log("ok", f"{_qn(cfg)}: Pixel-Video hochgeladen: {sk['titel']['de']}" + (" (auch auf Pixel Body)" if en_id else ""))
+        store.log("ok", f"{_qn(cfg)}: Pixel-Video hochgeladen: {sk['titel'][lang]}" + (" (auch auf Pixel Body)" if en_id and not nur_en else ""))
         br = info.get("branded") or {}
-        if br.get("mode") != "pixel" or br.get("name") != cfg.get("relax_name"):
+        if not nur_en and (br.get("mode") != "pixel" or br.get("name") != cfg.get("relax_name")):
             relax_apply_branding()   # Beschreibung, Banner und Wasserzeichen auf Pixelkörper umstellen
         if cfg.get("pxen_token") and not info.get("pxen_branded"):
             pxen_apply_branding()
@@ -2001,7 +2051,7 @@ def post_relax_pixel(manual=False):
         store.write("relax.json", info)
         _relax_tried()
         if yt.is_expired(e):
-            relax_connection_expired()
+            (relax_connection_expired if store.config()["relax_token"] else pxen_connection_expired)()
         store.log("error", f"Pixel-Video für {_qn(cfg)} fehlgeschlagen: {e}", kind="error")
         return False
     finally:
@@ -2503,11 +2553,12 @@ def relax_refresh_stats(cfg):
     ids = [u["video_id"] for u in ups] + [u["teaser_id"] for u in ups if u.get("teaser_id")]
     if not ids:
         return
-    try:
-        relax_check_uploads(cfg)
-    except Exception:
-        traceback.print_exc()
-    stats = yt.video_stats({**cfg, "refresh_token": cfg["relax_token"]}, ids)
+    if cfg["relax_token"]:
+        try:
+            relax_check_uploads(cfg)
+        except Exception:
+            traceback.print_exc()
+    stats = yt.video_stats({**cfg, "refresh_token": _pixel_token(cfg)}, ids)
     info = store.read("relax.json", {}) or {}
     for u in info.get("uploads") or []:
         if u["video_id"] in stats:
@@ -3057,7 +3108,6 @@ class Handler(BaseHTTPRequestHandler):
         which = q.get("fish", [""])[0]
         eleven = q.get("eleven", [""])[0]
         if eleven and conf.get("eleven_key"):  # Hörprobe der ElevenLabs-Stimme (normal oder warm)
-            import elevenlabs
             vid = (conf.get("eleven_voice_warm") if eleven == "warm" else "") or conf.get("eleven_voice")
             if not vid:
                 return self.send(400, {"error": "Bitte zuerst eine Stimme eintragen."})
@@ -3240,7 +3290,11 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/pc/stand":
                 return self.send(200, {"ok": True, "kanaele": di.stand()})
             try:
-                return self.send(200, pc_stimme.sprechen(json.loads(anfrage.decode("utf-8")), tts(), store.config()))
+                antwort = pc_stimme.sprechen(json.loads(anfrage.decode("utf-8")), tts(), store.config())
+                return self.send(200, antwort)
+            except elevenlabs.Wartet as e:
+                stimme_ausfall(str(e), "Die Videos vom PC warten, bis die Stimme wieder geht.")
+                return self.send(503, {"ok": False, "fehler": f"{e}. Das Video wartet, die Ersatz-Stimme spricht hier nie."})
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
         if not self.authorized():
@@ -3304,9 +3358,9 @@ class Handler(BaseHTTPRequestHandler):
                 changes["fish_key"] = data["fish_key"].strip()  # leer = eingebaute Stimme
             if isinstance(data.get("eleven_key"), str):
                 changes["eleven_key"] = data["eleven_key"].strip()  # leer = ElevenLabs aus
+                stimmen.ausfall("")                                  # neuer Schlüssel: gleich wieder versuchen
             for k in ("eleven_voice", "eleven_voice_warm"):
                 if isinstance(data.get(k), str):
-                    import elevenlabs
                     vid = elevenlabs.voice_id(data[k])
                     if data[k].strip() and not vid:
                         return self.send(400, {"error": "Das ist keine ElevenLabs-Stimme. Bitte die Voice ID "
@@ -3371,6 +3425,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True})
         if p == "/api/relax/connect":
             cfg = store.config()
+            if cfg.get("relax_umgebaut"):
+                return self.send(400, {"error": f"Pixelkörper heißt jetzt „{cfg['relax_umgebaut']}“. Verbinde ihn im Baukasten unter Kanal hinzufügen."})
             if not (cfg["client_id"] and cfg["client_secret"] and cfg["refresh_token"]):
                 return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
             status["connect_relax"] = {"status": "start"}
@@ -3393,7 +3449,7 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/stimmen/settings":
             import ablauf
             ids = [i for i, *_ in ablauf.PLAN_CHANNELS] + list(ki.PLUGGABLE)
-            store.save_config(stimmen_ziele=[x for x in (data.get("targets") or []) if x in ids])
+            store.save_config(stimmen_ziele=[x for x in (data.get("targets") or []) if x in ids], stimmen_bekannt=list(ids))
             return self.send(200, {"ok": True})
         if p in ("/api/xk/connect", "/api/xk/disconnect"):
             import ablauf
@@ -4225,6 +4281,7 @@ def kanalwunsch(name, idee):
 
 def main():
     store.init()
+    elevenlabs.MERKEN = store.path("stimmen")
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     ki.EXECUTOR = safe_run
     ki.ASK = ki_ask

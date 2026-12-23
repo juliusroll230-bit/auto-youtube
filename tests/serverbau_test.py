@@ -25,7 +25,7 @@ open(os.path.join(SK, "schief-0099-kaputt.json"), "w").write("{kein json")
 json.dump([1], open(os.path.join(SK, "schief-0098-liste.json"), "w"))
 json.dump({"titel": "x"}, open(os.path.join(SK, "schief-0097-leer.json"), "w"))
 json.dump({"titel": "x", "szenen": [1]}, open(os.path.join(SK, "andere-0001.json"), "w"))
-assert sb.kanaele() == ["schief", "reich", "rich"] and [s["datei"][7:11] for s in sb.offen("schief")] == [f"{n:04d}" for n in range(1, 9)], "nur lesbare Skripte dieses Kanals"
+assert sb.kanaele() == ["schief", "reich", "rich", "kindheit"] and [s["datei"][7:11] for s in sb.offen("schief")] == [f"{n:04d}" for n in range(1, 9)], "nur lesbare Skripte dieses Kanals"
 
 gebaut = []
 
@@ -54,7 +54,7 @@ assert all(a["ok"] and a["status"] == "geplant" for a in antw) and [g[7:11] for 
 assert runde() is None and len({a["zeit"] for a in antw}) == 4 and {time.localtime(a["zeit"]).tm_hour for a in antw} == {15, 20}
 meta = di.meta_of("schief-0001-test")
 assert meta["kanal"] == "schief" and meta["frage"] == "Und du?" and meta["fuer_kinder"] is False and not os.path.exists(store.path("serverbau")), meta
-assert sb.stand() == {"Schiefstadt": (False, 8, 2), "Klotz und Kohle": (False, 0, 1 / 7), "Blocky Billions": (False, 0, 1 / 7)}, "ohne verbundenen Kanal sendet er nicht, 4 Videos und 4 Skripte liegen bereit"
+assert sb.stand() == {"Schiefstadt": (False, 8, 2), "Klotz und Kohle": (False, 0, 1 / 7), "Blocky Billions": (False, 0, 1 / 14), "Kindheit ungekürzt": (False, 0, 1 / 14)}, "ohne verbundenen Kanal sendet er nicht, 4 Videos und 4 Skripte liegen bereit"
 print("vorrat ok")
 
 # Upload über denselben Weg wie die Videos vom PC, ohne verbundenen Kanal bleibt alles geplant
@@ -98,7 +98,24 @@ store.save_config(xk={"gebaut": {"token": {"t": 7}}})
 store.write("xkchannel_gebaut.json", {"id": "UC9", "title": "Wie wird das gebaut?"})
 assert ("Schiefstadt", "Wie wird das gebaut?") in di.umwandeln() and store.config()["xk"]["schief"]["token"] == {"t": 7} and "gebaut" not in store.config()["xk"]
 assert sb.stand()["Schiefstadt"][0] is True
+# Pixelkörper wird Kindheit ungekürzt: die Verbindung zieht einmal um, danach nie wieder
+store.save_config(relax_token={"t": 8}, pxen_token={"t": 9})
+store.write("relaxchannel.json", {"id": "UC8", "title": "Pixelkörper"})
+assert di.umwandeln() == [("Kindheit ungekürzt", "Pixelkörper")] and di.umwandeln() == []
+cfg = store.config()
+assert cfg["xk"]["kindheit"]["token"] == {"t": 8} and not cfg["relax_token"] and cfg["pxen_token"] == {"t": 9} and cfg["relax_umgebaut"] == "Kindheit ungekürzt"
+assert store.read("xkchannel_kindheit.json", {})["id"] == "UC8"
+store.xk_set("kindheit", token=None)
 print("umbau ok")
+
+# Jeder zweite Sonntag: Blocky Billions und Kindheit ungekürzt wechseln sich ab, nie am selben Tag
+sonntage = {}
+for k in ("rich", "kindheit"):
+    e, z, sonntage[k] = di.einstellungen(k), time.mktime((2026, 12, 24, 12, 0, 0, 0, 0, -1)), []
+    for _ in range(4):
+        z = di.next_slot(z, e["slots"], e["tage"], e["woche"])
+        sonntage[k].append(time.strftime("%d.%m. %H", time.localtime(z)))
+assert sonntage == {"rich": ["27.12. 20", "10.01. 20", "24.01. 20", "07.02. 20"], "kindheit": ["03.01. 17", "17.01. 17", "31.01. 17", "14.02. 17"]}, sonntage
 
 # Lange Videos: eigener Ordner, ein Video pro Woche an seinem Tag, Kapitel und Quellennamen in der Beschreibung, eigenes Vorschaubild
 for k, s in (("reich", "de"), ("rich", "en")):
@@ -136,3 +153,23 @@ z2 = di.next_slot(r["reich"]["zeit"] + 120, di.einstellungen("reich")["slots"], 
 assert z2 - r["reich"]["zeit"] == 7 * 86400, "das nächste kommt genau eine Woche später"
 print("lange videos ok")
 print("serverbau_test ok")
+
+# ElevenLabs geht nicht: das Video wartet eine Stunde, der Versuch zählt nicht, nie die Ersatz-Stimme (Julius 23.12.2026)
+import elevenlabs, stimmen
+di.pruefen, tage = (lambda p, lang=False: ""), sb.TAGE
+sb.TAGE = 9
+kanal, sk = sb.naechstes()
+def leer(*a, **k):
+    raise elevenlabs.Wartet("ElevenLabs: Guthaben leer")
+film.baue = leer
+r = sb.baue(kanal, sk, None, {"eleven_key": "k"})
+assert r == {"ok": False, "wartet": True, "fehler": "ElevenLabs: Guthaben leer"} and sk["datei"] not in json.dumps(store.read(sb.STATE_FILE, {}))
+assert sb.naechstes() is None and stimmen.ausgefallen() == "ElevenLabs: Guthaben leer"
+echt_zeit = time.time
+stimmen.time.time = lambda: echt_zeit() + 3700
+assert sb.naechstes()[1]["datei"] == sk["datei"] and stimmen.ausgefallen() == "" and stimmen.ausgefallen(86400)
+stimmen.time.time = echt_zeit
+film.baue = attrappe
+assert sb.baue(kanal, sk, None, {"eleven_key": "k"})["ok"] and stimmen.ausgefallen(86400) == ""
+sb.TAGE = tage
+print("warten auf die stimme ok")

@@ -111,4 +111,14 @@ with tempfile.TemporaryDirectory() as tmp:
     dunkel = lambda b, von, bis: int((np.abs(b[von:bis, 60:580] - (0x2b, 0x20, 0x40)).sum(2) < 12).sum())      # Farbe der Schilder
     assert dunkel(bilder[0], 0, 62) > 200, "ohne Banner steht das Schild ganz oben"
     assert dunkel(bilder[1], 0, 62) < 60 and dunkel(bilder[1], 62, 110) > 200, (dunkel(bilder[1], 0, 62), dunkel(bilder[1], 62, 110))
+# Markenzeichen: in jedem Skript sitzt die Katze mit dem blauen Eimer, nie am Anfang oder Ende, nie in ernsten Szenen
+
+for p in sorted(glob.glob(os.path.join(ROOT, "ps1", "skripte", "*.json")) + glob.glob(os.path.join(ROOT, "ps1", "lang", "*.json"))):
+    d = film.lade(p)
+    if d.get("fest"):
+        assert serverbau.katzenfrage(d) == ""
+        continue
+    wo = film.verstecke_katze(d, [dict(s) for s in d["szenen"]])
+    assert wo and 0 not in wo and len(d["szenen"]) - 1 not in wo and not any(film._ernst(d["szenen"][i]["text"], d.get("sprache")) for i in wo), (p, wo)
+    assert ("cat" if d.get("sprache") == "en" else "Katze") in serverbau.katzenfrage(d) and serverbau.katzenfrage({**d, "katze": False}) == ""
 print("ps1_test ok")
