@@ -308,23 +308,59 @@ const B3 = (() => {
     return FACES[k] = canvasTex(128, 128, (g, w, h) => drawFace(g, w, h, skin, mood, glow, 0, 0));
   }
   // blink 1 = Augen zu (Strich), open 0..1 = Mund offen beim Sprechen (nur Rundkopf-Figuren, siehe faceLive)
-  function drawFace(g, w, h, skin, mood, glow, blink, open) {
+  // Worauf der Gegenstand draußen steht: Baumstumpf mit Wurzeln, Holzkiste oder flacher Stein. Gibt die Höhe der Oberseite zurück.
+  function sockel(scene, art, dark) {
+    const put = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); at(o, x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
+    if (art === 1) {
+      const holz = cloth(dark ? '#5a4630' : '#a9793f'), leiste = cloth(dark ? '#43331f' : '#7d5527');
+      put(new THREE.BoxGeometry(2.3, 1.7, 2.1), holz, 0, .87, 0);
+      [.14, 1.6].forEach(y => put(new THREE.BoxGeometry(2.46, .26, 2.26), leiste, 0, y, 0)); [-1.1, 1.1].forEach(x => put(new THREE.BoxGeometry(.26, 1.3, .12), leiste, x * .96, .87, 1.08));
+      put(new THREE.BoxGeometry(.22, 2.2, .1), leiste, 0, .87, 1.07).rotation.z = 1.05; return 1.74;
+    }
+    if (art === 2) {
+      const s = put(new THREE.DodecahedronGeometry(1.5, 0), mat(dark ? '#5b5f66' : '#a7a49c', { roughness: 1, flatShading: true }), 0, .75, 0); s.scale.set(1.12, .68, 1); s.rotation.set(0, .5, 0);
+      const k = put(new THREE.DodecahedronGeometry(.6, 0), s.material, 1.65, .25, .5); k.scale.y = .7; s.updateMatrixWorld(); return new THREE.Box3().setFromObject(s).max.y - .1;
+    }
+    const rinde = cloth(dark ? '#4a3a2c' : '#7a5534'), H = 1.75;
+    put(new THREE.LatheGeometry([[0, 0], [1.75, 0], [1.42, .28], [1.22, .8], [1.16, H], [0, H]].map(q => new THREE.Vector2(q[0], q[1])), 14), rinde, 0, 0, 0);
+    [.4, 1.7, 2.9, 4.3, 5.4].forEach((w, i) => { const r = put(new THREE.ConeGeometry(.3, 1.3, 7), rinde, Math.cos(w) * 1.6, .12, Math.sin(w) * 1.6); r.rotation.set(0, -w, -Math.PI / 2); r.scale.x = .7; });
+    [[1.08, '#e2c494'], [.78, '#c99f68'], [.68, '#e2c494'], [.38, '#c99f68'], [.28, '#e2c494']].forEach(([r, c], i) => put(new THREE.CylinderGeometry(r, r, .03, 18), mat(dark ? '#8a7458' : c, { roughness: 1 }), 0, H + .015 + i * .012, 0));
+    return H + .07;
+  }
+  function drawFace(g, w, h, skin, mood, glow, blink, open, blick) {
     {
       g.clearRect(0, 0, w, h); g.fillStyle = skin; g.fillRect(0, 0, w, h);
       const ink = glow || '#141018';
       g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 7; g.lineCap = 'round';
       const eye = (x, y, rw, rh) => { g.beginPath(); g.ellipse(x, y, rw, rh, 0, 0, Math.PI * 2); g.fill(); };
-      const wide = mood === 'angst' || mood === 'staunen';
+      const wide = mood === 'angst' || mood === 'staunen' || mood === 'ruft';
+      const gx = blick ? blick[0] * 6 : 0, gy = blick ? blick[1] * 5 : 0;   // Blickrichtung: Augen wandern, Brauen und Mund ein Stück mit
+      if (blick && !glow) g.setTransform(w / 128, 0, 0, h / 128, gx * .45, gy * .4);
       if (glow) { eye(42, 56, 11, 9); eye(86, 56, 11, 9); return; }
-      if (blink && mood !== 'k_o') { g.lineWidth = 6; [42, 86].forEach(x => { g.beginPath(); g.arc(x, 50, 10, .2 * Math.PI, .8 * Math.PI); g.stroke(); }); g.lineWidth = 7; }
+      if (blink && mood !== 'k_o' || mood === 'schlaf' || mood === 'gaehn') { g.lineWidth = 6; [42, 86].forEach(x => { g.beginPath(); g.arc(x, 50, 10, .2 * Math.PI, .8 * Math.PI); g.stroke(); }); g.lineWidth = 7; }
       else if (mood === 'k_o') { [[42, 54], [86, 54]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }); }
-      else if (wide) { g.fillStyle = '#fff'; eye(42, 54, 14, 17); eye(86, 54, 14, 17); g.fillStyle = ink; eye(42, 56, 6, 7); eye(86, 56, 6, 7); }
-      else eye(42, 54, 7, 11), eye(86, 54, 7, 11);
+      else if (wide) { g.fillStyle = '#fff'; eye(42, 54, 14, 17); eye(86, 54, 14, 17); g.fillStyle = ink; eye(42 + gx * .8, 56 + gy * .8, 6, 7); eye(86 + gx * .8, 56 + gy * .8, 6, 7); }
+      else if (mood === 'lachen' || mood === 'geruehrt') [42, 86].forEach(x => { g.beginPath(); g.arc(x, 60, 11, 1.12 * Math.PI, 1.88 * Math.PI); g.stroke(); });   // Augen lachen mit
+      else if (mood === 'muede') [42, 86].forEach(x => { g.beginPath(); g.ellipse(x + gx, 55 + gy, 8, 9, 0, 0, Math.PI); g.fill(); g.lineWidth = 5; g.beginPath(); g.moveTo(x - 12, 54); g.lineTo(x + 12, 54); g.stroke(); g.lineWidth = 7; });
+      else eye(42 + gx, 54 + gy, 7, mood === 'skeptisch' ? 9 : 11), eye(86 + gx, 54 + gy, 7, 11);
+      if (mood === 'eile') { g.lineWidth = 6; g.beginPath(); g.moveTo(32, 37); g.lineTo(54, 41); g.moveTo(96, 37); g.lineTo(74, 41); g.stroke(); g.lineWidth = 7; }
+      if (mood === 'skeptisch') { g.lineWidth = 6; g.beginPath(); g.moveTo(30, 41); g.lineTo(54, 41); g.moveTo(74, 34); g.quadraticCurveTo(86, 24, 98, 32); g.stroke(); g.lineWidth = 7; }
+      if (mood === 'staunen') { g.lineWidth = 6; g.beginPath(); g.arc(42, 44, 16, 1.25 * Math.PI, 1.75 * Math.PI); g.moveTo(97, 33); g.arc(86, 44, 16, 1.75 * Math.PI, 1.25 * Math.PI, true); g.stroke(); g.lineWidth = 7; }
       if (mood === 'wut') { g.beginPath(); g.moveTo(30, 34); g.lineTo(54, 42); g.moveTo(98, 34); g.lineTo(74, 42); g.stroke(); }
       if (mood === 'traurig' || mood === 'angst') { g.beginPath(); g.moveTo(30, 40); g.lineTo(52, 34); g.moveTo(98, 40); g.lineTo(76, 34); g.stroke(); }
       g.beginPath();
       if (typeof open === 'string') { if (open !== 'X') { mouthShape(g, open); return; } open = 0; }
       if (open > .05) { g.fillStyle = '#5a1a22'; g.ellipse(64, 90, 10 + open * 5, 3 + open * 13, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(64, 93 + open * 8, 6 + open * 3, 1.5 + open * 4, 0, 0, Math.PI * 2); g.fill(); return; }
+      if (mood === 'lachen' || mood === 'ruft' || mood === 'gaehn') {   // Mund weit offen
+        const [ry, y] = mood === 'gaehn' ? [17, 94] : mood === 'ruft' ? [14, 93] : [13, 86];
+        g.fillStyle = '#5a1a22'; g.beginPath(); if (mood === 'lachen') g.arc(64, y, 20, 0, Math.PI); else g.ellipse(64, y, 12, ry, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(64, y + ry * .62, 8, 4.5, 0, 0, Math.PI * 2); g.fill(); return; }
+      if (mood === 'biss') { g.fillStyle = '#5a1a22'; g.ellipse(64, 91, 13, 11, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#f6f1e6'; g.fillRect(55, 81, 18, 4); return; }
+      if (mood === 'kaut') { const k = open ? 4 : 0; g.moveTo(54, 91); g.quadraticCurveTo(64, 97 - k, 76, 89 + k); g.stroke(); return; }
+      if (mood === 'schlaf') { g.fillStyle = '#5a1a22'; g.ellipse(66, 92, 6, 5, 0, 0, Math.PI * 2); g.fill(); return; }
+      if (mood === 'skeptisch') { g.moveTo(52, 93); g.quadraticCurveTo(66, 92, 78, 86); g.stroke(); return; }
+      if (mood === 'eile') { g.fillStyle = '#5a1a22'; g.ellipse(64, 91, 9, 6, 0, 0, Math.PI * 2); g.fill(); return; }
+      if (mood === 'geruehrt') { g.arc(64, 82, 16, .15 * Math.PI, .85 * Math.PI); g.stroke(); return; }
       if (mood === 'freude' || mood === 'cool' || mood === 'neutral') { g.arc(64, 80, 22, .15 * Math.PI, .85 * Math.PI); g.stroke(); }
       else if (mood === 'traurig') { g.arc(64, 104, 18, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
       else if (mood === 'staunen' || mood === 'k_o') { g.ellipse(64, 92, 9, 12, 0, 0, Math.PI * 2); g.fill(); }
@@ -362,11 +398,12 @@ const B3 = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
     drawFace(c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', mood, null, 0, 0); return { c, t, mood, key: '00' };
   }
-  function setFace(fig, blink, open) {
+  function setFace(fig, blink, open, mood, blick) {
     const F = fig.userData.faceL; if (!F) return;
-    const m = typeof open === 'string' ? open : Math.round(open * 4) / 4;
-    const key = (blink ? 1 : 0) + '' + m; if (key === F.key) return;
-    F.key = key; drawFace(F.c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', F.mood, null, blink, m); F.t.needsUpdate = true;
+    const m = typeof open === 'string' ? open : Math.round(open * 4) / 4, md = mood || F.mood, b = blick ? blick.map(v => Math.round(clamp(v, -1, 1) * 4) / 4) : null;
+    const key = (blink ? 1 : 0) + '' + m + md + (b || ''); if (key === F.key) return;
+    F.key = key; const g = F.c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0);
+    drawFace(g, 128, 128, 'rgba(0,0,0,0)', md, null, blink, m, b); g.setTransform(1, 0, 0, 1, 0, 0); F.t.needsUpdate = true;
   }
 
 
@@ -435,11 +472,17 @@ const B3 = (() => {
     const shirt = o.shirt || '#d63a2f', pants = o.pants || '#2b3550', skin = o.skin || SKIN;
     const thin = ROUND && !o.glow && !o.matOpts, lw = thin ? .32 : .95;   // „Wahre Geschichte“: dünne Arme und Beine
     const rod = (h, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.15, .13, h, 10), cloth(col)); m.castShadow = m.receiveShadow = true; return m; };
-    const limb = (x, y, h, col) => { const p = new THREE.Group(); at(p, x, y, 0); const m = thin ? rod(h, col) : box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
+    const gelenk = (x, y, L, col) => {   // Arm oder Bein aus zwei Stücken mit Ellbogen/Knie dazwischen (bewegt von stelle(), Posen in spiel.js)
+      const p = new THREE.Group(), q = new THREE.Group(), a = rod(L[0], col), b = rod(L[1], col); at(p, x, y, 0); at(a, 0, -L[0] / 2, 0); p.add(a);
+      b.scale.set(.93, 1, .93); at(b, 0, -L[1] / 2, 0); const k = new THREE.Mesh(new THREE.SphereGeometry(.152, 12, 10), a.material); k.castShadow = true;
+      at(q, 0, -L[0], 0); q.add(k, b); p.add(q); if (y > 3) { const s = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 10), a.material); s.castShadow = true; p.add(s); }   // runde Schulter
+      p.userData.unten = q; g.add(p); return p;
+    };
+    const limb = (x, y, h, col) => { if (thin) return gelenk(x, y, y > 3 ? SPIEL.ARM : SPIEL.BEIN, col); const p = new THREE.Group(); at(p, x, y, 0); const m = thin ? rod(h, col) : box(lw, h, lw, col, o.matOpts); at(m, 0, -h / 2, 0); p.add(m); g.add(p); return p; };
     const legL = limb(thin ? -.3 : -.5, 2, 2, pants), legR = limb(thin ? .3 : .5, 2, 2, pants);
     let torso;
     if (thin) {   // schlanker Oberkörper wie eine Jacke (oben schmaler), Gürtel, Schuhe
-      torso = new THREE.Mesh(new THREE.CylinderGeometry(.5, .62, 2.05, 18), cloth(shirt, { fold: true })); torso.scale.z = .72; torso.castShadow = torso.receiveShadow = true; at(torso, 0, 3, 0); g.add(torso);
+      torso = new THREE.Mesh(new THREE.LatheGeometry([[0, -1.03], [.6, -1.03], [.62, -.9], [.58, -.2], [.55, .4], [.52, .72], [.43, .93], [.27, 1.04], [0, 1.07]].map(q => new THREE.Vector2(q[0], q[1])), 20), cloth(shirt, { fold: true })); torso.scale.z = .72; torso.castShadow = torso.receiveShadow = true; at(torso, 0, 3, 0); g.add(torso);
       const belt = new THREE.Mesh(new THREE.CylinderGeometry(.63, .63, .2, 18), mat('#4a3424')); belt.scale.z = .74; at(belt, 0, 2.12, 0); g.add(belt);
       const buckle = new THREE.Mesh(new THREE.BoxGeometry(.2, .16, .06), mat('#c9a45a', { metalness: .4 })); at(buckle, 0, 2.12, .47); g.add(buckle);
       // Kragen und Knopfleiste: helle Linie vorn, drei Knöpfe, Kragen in dunklerem Ton (liest sich als Jacke, nicht als Röhre)
@@ -447,20 +490,25 @@ const B3 = (() => {
       const collar = new THREE.Mesh(new THREE.TorusGeometry(.4, .1, 8, 20), cloth(dk)); collar.rotation.x = Math.PI / 2; collar.scale.y = .78; at(collar, 0, 4.02, 0); g.add(collar);
       const placket = new THREE.Mesh(new THREE.BoxGeometry(.07, 1.7, .02), mat(dk)); at(placket, 0, 3.05, .425); placket.rotation.x = -.06; g.add(placket);
       [3.6, 3.1, 2.6].forEach(y => { const bt = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), mat('#efe6d2')); at(bt, .1, y, .43 + (3.6 - y) * .05); g.add(bt); });
-      [legL, legR].forEach(l => { const shoe = new THREE.Mesh(new THREE.SphereGeometry(.24, 12, 8), mat('#2b2420')); shoe.scale.set(1, .55, 1.6); at(shoe, 0, -2, .12); shoe.castShadow = true; l.add(shoe); });
+      [legL, legR].forEach(l => { const shoe = new THREE.Mesh(new THREE.SphereGeometry(.24, 12, 8), mat('#2b2420')); shoe.scale.set(1, .55, 1.6); at(shoe, 0, 0, .12); shoe.castShadow = true; const f = new THREE.Group(); at(f, 0, -SPIEL.BEIN[1], 0); f.add(shoe); l.userData.unten.add(f); l.userData.fuss = f; });
     } else { torso = box(2, 2, 1, shirt, o.matOpts); at(torso, 0, 3, 0); g.add(torso); }
-    const armL = limb(thin ? -.8 : -1.5, 3.9, 1.9, o.arms || shirt), armR = limb(thin ? .8 : 1.5, 3.9, 1.9, o.arms || shirt);
-    [armL, armR].forEach(a => { const hand = thin ? new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), mat(skin)) : box(.96, .45, .96, skin, o.matOpts); at(hand, 0, -1.75, 0); a.add(hand); });
+    const SX = thin ? SPIEL.SCHULTER[0] : 1.5, SY = thin ? SPIEL.SCHULTER[1] : 3.9, armL = limb(-SX, SY, 1.9, o.arms || shirt), armR = limb(SX, SY, 1.9, o.arms || shirt);
+    [armL, armR].forEach(a => { const hand = thin ? new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), mat(skin)) : box(.96, .45, .96, skin, o.matOpts); at(hand, 0, thin ? -SPIEL.ARM[1] : -1.75, 0); (thin ? a.userData.unten : a).add(hand); if (thin) a.userData.hand = hand; });
     if (thin) {   // „Wahre Geschichte“ (seit 08.12.2026): großer weißer runder Kopf, Gesicht als Kappe vorn, dicke Comic-Kontur
       const W = '#f7f6f1';
-      [armL, armR].forEach(a => a.children.forEach(c => { if (c !== a.children[0]) c.material = mat(W); }));
+      [armL, armR].forEach(a => { a.userData.hand.material = mat(W); });
+      const finger = new THREE.Mesh(new THREE.CylinderGeometry(.075, .085, .5, 8), mat(W)); at(finger, 0, -SPIEL.ARM[1] - .4, .04); finger.visible = false; armR.userData.unten.add(finger);   // Zeigefinger
       const head = new THREE.Mesh(new THREE.SphereGeometry(.82, 32, 24), mat(W)); head.castShadow = true; at(head, 0, 4.78, 0); g.add(head);
       const faceL = faceLive(o.mood || 'neutral');
       const face = new THREE.Mesh(new THREE.SphereGeometry(.84, 24, 16, Math.PI / 2 - .62, 1.24, Math.PI / 2 - .62, 1.24),
         new THREE.MeshBasicMaterial({ map: faceL.t, transparent: true, depthWrite: false }));
       head.add(face);
       roundLook(g, head, torso, o, shirt);
-      g.userData = { legL, legR, armL, armR, head, torso, faceL, headY: head.position.y, torsoSY: torso.scale.y };
+      // Alles über der Hüfte hängt an einem Drehpunkt: so lehnt, dreht und beugt sich der ganze Oberkörper
+      const ober = new THREE.Group(), q = new THREE.Group(); at(ober, 0, 2, 0); at(q, 0, -2, 0); ober.add(q);
+      g.children.slice().forEach(c => { if (c !== legL && c !== legR) q.add(c); }); g.add(ober);
+      g.userData = { legL, legR, armL, armR, head, torso, faceL, headY: head.position.y, torsoSY: torso.scale.y, ober, finger,
+        foreL: armL.userData.unten, foreR: armR.userData.unten, shinL: legL.userData.unten, shinR: legR.userData.unten, footL: legL.userData.fuss, footR: legR.userData.fuss };
       return g;
     }
     const headMats = Array.from({ length: 6 }, (_, k) => k === 4 ? new THREE.MeshStandardMaterial({ map: faceTex(skin, o.mood || 'neutral', o.glow), roughness: .8, ...(o.glow ? { emissive: '#ffffff', emissiveMap: faceTex(skin, o.mood || 'neutral', o.glow), emissiveIntensity: .9 } : {}), ...(o.matOpts || {}) }) : mat(skin, o.matOpts));
@@ -488,7 +536,23 @@ const B3 = (() => {
       brille: spec.brille ?? B.brille ?? L.brille, statur: spec.statur || L.statur, kleid: spec.kleid ?? L.kleid });
   }
   // Pose je Aktion (Winkel in Bogenmaß um die Schulter/Hüfte)
+  // Pose aus spiel.js auf die Figur legen: Ellbogen und Knie rechnet SPIEL.glied aus, die Hand trifft genau ihr Ziel
+  const RUNTER = new THREE.Vector3(0, -1, 0), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _x = new THREE.Vector3(1, 0, 0), _y = new THREE.Vector3(0, 1, 0);
+  function stelle(fig, p) {
+    const u = fig.userData, k = 1 / Math.sqrt(p.sq), dreh = (o, r) => o.quaternion.setFromUnitVectors(RUNTER, _v.set(r[0], r[1], r[2]).normalize());
+    const knochen = (a, b, s, z, pol, L) => { const r = SPIEL.glied(s, z, pol, L); a.position.set(...s); dreh(a, r.oben); dreh(b, r.unten); _q2.copy(b.quaternion); _q.copy(a.quaternion).invert(); b.quaternion.premultiply(_q); };
+    u.pose = p; u.ober.position.set(p.hip[0], 2 + p.hip[1], p.hip[2]); u.ober.rotation.set(p.body[0], p.body[1], p.body[2], 'YXZ'); u.ober.scale.set(k, p.sq, k);
+    knochen(u.armL, u.foreL, [-SPIEL.SCHULTER[0], SPIEL.SCHULTER[1], 0], p.hL, p.eL, SPIEL.ARM); knochen(u.armR, u.foreR, [SPIEL.SCHULTER[0], SPIEL.SCHULTER[1], 0], p.hR, p.eR, SPIEL.ARM);
+    [[-1, 'legL', 'shinL', 'footL', p.fL, p.kL, p.tL], [1, 'legR', 'shinR', 'footR', p.fR, p.kR, p.tR]].forEach(([sx, a, b, f, z, pol, t]) => {
+      knochen(u[a], u[b], [sx * SPIEL.HUEFTE[0] + p.hip[0], 2 + p.hip[1], p.hip[2]], z, pol, SPIEL.BEIN);
+      u[f].quaternion.copy(_q2).invert().multiply(_q.setFromAxisAngle(_y, sx * .2)).multiply(_q2.setFromAxisAngle(_x, t));   // Schuh bleibt flach am Boden, egal wie das Bein steht
+    });
+    u.head.rotation.set(p.head[0], p.head[1], p.head[2], 'YXZ'); u.head.position.x = -Math.sin(p.head[2]) * .4; u.head.position.z = Math.sin(p.head[0]) * .4;   // nickt um den Hals, nicht um die Nase
+    u.finger.visible = !!p.finger; fig.rotation.z = p.roll;
+    return p.y;
+  }
   function animate(fig, act, lt, seed = 0) {
+    if (fig.userData.foreL) return stelle(fig, SPIEL.pose([{ t: 0, akt: act }], lt, seed));
     const u = fig.userData, s = Math.sin(lt * 10 + seed);
     const set = (aL, aR, lL, lR, zL = 0, zR = 0) => { u.armL.rotation.set(aL, 0, zL); u.armR.rotation.set(aR, 0, zR); u.legL.rotation.x = lL; u.legR.rotation.x = lR; };
     fig.rotation.z = 0; u.head.rotation.set(0, 0, 0); u.torso.position.y = 3; let y = 0;
@@ -543,7 +607,8 @@ const B3 = (() => {
   }
   function acting(fig, act, lt, d, seed, idx, talks, vis) {
     const u = fig.userData; if (!u.faceL) return;
-    if (!['faellt', 'rennt', 'schlurft', 'versteckt'].includes(act)) {   // Pose mit Schwung einnehmen, wer später im Bild steht, reagiert etwas später
+    const ps = u.pose;
+    if (!ps && !['faellt', 'rennt', 'schlurft', 'versteckt'].includes(act)) {   // Pose mit Schwung einnehmen, wer später im Bild steht, reagiert etwas später
       const k = popK(lt - idx * .06);
       [u.armL, u.armR].forEach(a => { a.rotation.x *= k; a.rotation.z *= k; });
     }
@@ -552,7 +617,10 @@ const B3 = (() => {
     // blinzeln alle 0,9 bis 2,3 s, je Figur anders, ca. 4 Bilder lang (gemessene Werte aus mromidev/claude-animated-shorts, MIT; eigener Code)
     const p = BLINK_MIN + (seed % 5) * BLINK_STEP, ph = (lt + seed * 1.31 + .4) % p;
     const open = talks && vis ? vis : talks && lt < d * .92 ? clamp(Math.sin(lt * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(lt * 4.3 + seed))) : 0;
-    setFace(fig, ph < BLINK_LEN, open);
+    if (!ps) { setFace(fig, ph < BLINK_LEN, open); return; }
+    // Mimik gehört zur Geste. Was im Skript steht (gefuehl), gilt, bis die Figur etwas anderes macht; beim Wechsel blinzelt sie
+    const grund = u.faceL.mood, stark = ['biss', 'kaut', 'gaehn', 'schlaf', 'k_o', 'ruft', 'lachen'].includes(ps.miene), miene = ps.miene && (grund === 'neutral' || ps.schlag > 0 || stark) ? ps.miene : grund;
+    setFace(fig, ph < BLINK_LEN || (ps.schlag > 0 && ps.seit < BLINK_LEN), open, miene, ps.blick);   // blinzelt auch, wenn die Geste wechselt
   }
   // Staubwolken: unter den Füßen beim Rennen und beim Aufprall nach dem Fallen (nur draußen)
   const PUFF = canvasTex(96, 96, (g, w, h) => {   // gemalte Staubwolke: feste runde Ballen, unten etwas dunkler, weicher Rand
@@ -604,15 +672,18 @@ const B3 = (() => {
     ziege: { col: '#e8e2d4', len: 2, dick: 1, bein: 1.1, kopf: .42, ohr: 'seite', horn: 1, bart: 1, schwanz: 'kurz' },
     huhn: { vogel: 1, col: '#f4f1e8', kamm: '#c8382e', schnabel: '#e8a838', gr: .5 },
     ente: { vogel: 1, col: '#f2e6a0', schnabel: '#e8902e', gr: .55, flach: 1 },
-    vogel: { flieger: 1, col: '#4a4a5a' },
+    vogel: { flieger: 1, col: '#5b6b86' },
   };
   function animal(kind, seed = 1) {
     const T = TIERE[kind] || TIERE.hund, g = new THREE.Group(), u = { kind, legs: [], wings: [] };
     const add = (geo, m, x, y, z, par = g) => { const me = new THREE.Mesh(geo, m); at(me, x, y, z); me.castShadow = true; par.add(me); return me; };
     const fur = cloth(T.col), ink = mat('#1a1416');
     if (T.flieger) {   // Vogel am Himmel: Körper und zwei Flügel, die schlagen
-      add(new THREE.SphereGeometry(.35, 10, 8), mat(T.col), 0, 0, 0).scale.set(1.6, .8, .8);
-      [-1, 1].forEach(sz => { const w = new THREE.Group(); at(w, 0, 0, sz * .2); g.add(w); add(new THREE.BoxGeometry(.7, .06, 1.3), mat(T.col), 0, 0, sz * .65, w); w.userData.s = sz; u.wings.push(w); });
+      add(new THREE.SphereGeometry(.35, 12, 8), mat(T.col), 0, 0, 0).scale.set(1.7, .62, .62);
+      add(new THREE.SphereGeometry(.2, 10, 8), mat(T.col), .56, .1, 0); const sn = add(new THREE.ConeGeometry(.07, .26, 6), mat('#e0a030'), .82, .08, 0); sn.rotation.z = -Math.PI / 2;
+      const st = add(new THREE.ConeGeometry(.2, .6, 4), mat(T.col), -.72, .02, 0); st.rotation.z = -Math.PI / 2; st.scale.z = .5;
+      const fl = new THREE.Shape(); fl.moveTo(-.28, 0); fl.lineTo(.3, 0); fl.quadraticCurveTo(.26, .8, -.32, 1.5); fl.quadraticCurveTo(-.34, .7, -.28, 0);
+      [-1, 1].forEach(sz => { const w = new THREE.Group(); at(w, 0, 0, sz * .2); g.add(w); const fm = add(new THREE.ExtrudeGeometry(fl, { depth: .05, bevelEnabled: false }), mat(T.col), 0, 0, 0, w); fm.rotation.x = sz * Math.PI / 2; w.userData.s = sz; u.wings.push(w); });
       g.userData = u; return g;
     }
     if (T.vogel) {   // Huhn, Ente: runder Körper auf zwei dünnen Beinen
@@ -866,7 +937,7 @@ const B3 = (() => {
       const rim = new THREE.DirectionalLight(env.night || dark ? '#9fb4ff' : '#ffd9a8', env.night || dark ? .7 : 1.25); rim.position.set(-9, 11, -28); scene.add(rim);
       if (NEON) { const c1 = new THREE.DirectionalLight('#2de2ff', 1.5), c2 = new THREE.DirectionalLight('#ff2d95', 1.7); c1.position.set(-20, 6, -6); c2.position.set(20, 6, -6); scene.add(c1, c2); }
     }
-    const typ = sc.typ, act = sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
+    const typ = sc.typ, act = ROUND && sc.tat ? sc.tat : sc.aktion || (typ === 'horror' ? 'zittert' : typ === 'monster' ? 'rennt' : 'steht');
     world.dark = dark; world.act = act;
     if (ROUND && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && world.indoor) {   // drinnen: kleiner Holztisch statt Baumstumpf
       const top = new THREE.Mesh(new THREE.BoxGeometry(3.2, .3, 2.4), cloth('#8a5a36')); at(top, 0, 2.6, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
@@ -875,9 +946,7 @@ const B3 = (() => {
     }
     if (KINO && (typ === 'objekt' || typ === 'raetsel') && sc.objekt && !world.indoor) {   // Sockel aus Blöcken: das Bild steht im Raum statt zu schweben
       if (ROUND) {   // Wahre Geschichte: alter Baumstumpf statt Pixel-Sockel (passt zur gemalten Welt)
-        const st = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.5, 3, 12), mat(dark ? '#4a3a2c' : '#634631', { roughness: 1 })); at(st, 0, 1.5, 0); st.castShadow = st.receiveShadow = true; scene.add(st);
-        const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, .1, 12), mat(dark ? '#8a7458' : '#d9b886', { roughness: 1 })); at(ring, 0, 3.02, 0); scene.add(ring);
-        world.pedTop = new THREE.Vector3(0, 3.1, 0);
+        world.pedTop = new THREE.Vector3(0, sockel(scene, sc.i % 3, dark), 0);
       } else {
       const stone = box(2.6, 3, 2.6, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#3a3846' : '#8c8a86', 1), roughness: .95 })); at(stone, 0, 1.5, 0); stone.castShadow = stone.receiveShadow = true; scene.add(stone);
       const top = box(3, .35, 3, new THREE.MeshStandardMaterial({ map: pixTex(dark ? '#4a4858' : '#aeaaa2', 1), roughness: .9 })); at(top, 0, 3.17, 0); top.castShadow = top.receiveShadow = true; scene.add(top);
@@ -888,7 +957,7 @@ const B3 = (() => {
       if (!world.pedTop) world.pedTop = new THREE.Vector3(0, 0, 0);
       const c = cutout(sc.objekt, 2.7); c.position.copy(world.pedTop); scene.add(c); world.cut = c;
       if (typ === 'raetsel') { const q = cutout('?', 1.5); scene.add(q); world.qcut = q; }
-      const h = hero(sc, {}); scene.add(h); world.figs.push({ obj: h, act: sc.aktion || 'zeigt', x: -3.4, z: 1.2, seed: 0, ry: .7 }); world.midX = -.9; if (!world.indoor) world.groupW = 5.6;
+      const h = hero(sc, {}); scene.add(h); world.figs.push({ obj: h, act: ROUND && sc.tat ? sc.tat : sc.aktion || (ROUND ? ['zeigt', 'beugt', 'kratzt', 'huefte', 'klatscht', 'zaehlt'][(sc.i || 0) % 6] : 'zeigt'), x: -3.4, z: 1.2, seed: 0, ry: .7 }); world.midX = -.9; if (!world.indoor) world.groupW = 5.6;
     }
     if (typ !== 'objekt' && typ !== 'raetsel') {
       const h = hero(sc, { lamp: dark }); scene.add(h); world.figs.push({ obj: h, act, x: 0, z: 0, seed: 0 });
@@ -954,7 +1023,7 @@ const B3 = (() => {
       at(eyes, 4.5, 4.6, -8.5); eyes.visible = typ === 'horror'; scene.add(eyes); world.eyes = eyes;
     }
     if (ROUND && sc.objekt && typ !== 'objekt' && typ !== 'raetsel' && world.figs[0] && !world.figs[0].seat) {   // die Figur hält den Gegenstand in der rechten Hand
-      const hold = new THREE.Group(); at(hold, 0, -1.75, 0); world.figs[0].obj.userData.armR.add(hold);
+      const hu = world.figs[0].obj.userData, hold = new THREE.Group(); at(hold, 0, hu.foreR ? -SPIEL.ARM[1] : -1.75, 0); (hu.foreR || hu.armR).add(hold); world.figs[0].ding = true;
       const c = cutout(sc.objekt, 1.35); at(c, 0, .35, .45); hold.add(c); world.held = hold;
     }
     if (COMIC) inkLines(scene);
@@ -996,6 +1065,12 @@ const B3 = (() => {
       const o = f.obj;
       if (f.seat) {   // sitzt im Fahrzeug: fester Platz im Modell, Beine nach vorn (radelt: treten, rudert: Arme ziehen)
         const pl = f.seat, pose = pl.pose || 'sitzt', u = o.userData;
+        if (u.foreL) {
+          const frei = k === tIdx || ['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert', 'ruft', 'lacht', 'aha'].includes(f.act);
+          f.plan = f.plan || SPIEL.ablauf(k === tIdx ? 'redet' : frei || pose === 'steht' ? f.act : 'steht', d, k + (sc.i || 0), null, null);
+          const p = SPIEL.pose(f.plan, lt, f.seed, k * .06); stelle(o, pose === 'steht' ? p : Object.assign(SPIEL.sitz(p, pose, lt, frei), { schlag: p.schlag, akt: p.akt }));
+          o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0; acting(o, 'sitzt', lt, d, f.seed + k, k, k === tIdx, vis); return;
+        }
         o.position.set(...pl.p); animate(o, k === tIdx ? 'redet' : pose === 'steht' ? f.act : ['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act) ? f.act : 'steht', lt, f.seed);
         o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0;
         if (pose === 'sitzt') { u.legL.rotation.x = u.legR.rotation.x = -1.45; if (k !== tIdx && !['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act)) u.armL.rotation.x = u.armR.rotation.x = -1.05; }
@@ -1005,6 +1080,19 @@ const B3 = (() => {
         return;
       }
       o.position.set(f.x, 0, f.z);
+      if (o.userData.foreL) {   // Rundkopf: Ablauf mit mehreren Gesten je Szene, wer zuhört, hört wirklich zu
+        const egal = ['steht', 'zeigt', 'redet', 'winkt'].includes(f.act), spricht = k === tIdx;
+        const a = spricht && (egal || ['denkt', 'versteckt', 'haende'].includes(f.act)) ? 'redet' : tIdx >= 0 && !spricht && !f.extra && egal ? 'hoert' : f.act;
+        const auf = PLAN.aufloesung != null && !f.extra && !sc.rede && k === 0 ? PLAN.aufloesung - (sc.start || 0) : null;
+        if (!f.plan) { f.plan = SPIEL.ablauf(a, d, k + (sc.i || 0), auf, PLAN.sticker); o.updateMatrixWorld(true); f.oben = clamp(new THREE.Box3().setFromObject(o.userData.head).max.y - o.position.y + .15, 5.2, 7.6); if (sc.typ === 'figur' && k === 0 && f.act === 'geht') world.geht = true; }
+        const p = SPIEL.pose(f.plan, lt, f.seed, (f.extra ? 2 : k) * .09, f.ding);
+        if (tIdx >= 0 && !f.extra && world.figs[1]) p.blick = [clamp((world.figs[k ? 0 : tIdx || 1].x - f.x) * .3, -.8, .8) || p.blick[0], p.blick[1]];   // sehen sich an
+        if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
+        if (f.act === 'geht' && world.geht) { runZ = lt * 2.7; o.position.z = f.z + runZ; }
+        o.position.y = stelle(o, p); acting(o, a, lt, d, f.seed + k, f.extra ? 2 : k, spricht, vis);
+        o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 && f.act !== 'rennt' ? Math.PI : 0);
+        return;
+      }
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
       // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
       const act = k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act;
@@ -1013,8 +1101,14 @@ const B3 = (() => {
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });
     const talker = sc.rede ? world.figs[sc.rede.wer === 'zweite' ? 1 : 0] || world.figs[0] : null;
-    if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = Math.sin(lt * 13) * .07;   // nickt beim Sprechen
+    if (talker && lt < d * .92) talker.obj.userData.head.rotation.x = (talker.obj.userData.pose ? talker.obj.userData.pose.head[0] : 0) + Math.sin(lt * 13) * .05;   // nickt beim Sprechen
     const anchor = talker || world.figs[0];
+    const kasten = P => { const b = { x0: 9, x1: -9, y0: 9, y1: -9 }; P.forEach(p => { const v = p.clone().project(camera), x = (v.x + 1) / 2, y = (1 - v.y) / 2; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); }); return b; };
+    const teileImBild = () => {   // Köpfe (mit Hut) und der Gegenstand als Punkte im Raum, je Teil eine Liste
+      const kopf = (f, r) => { const q = wp(f), s = f.obj.scale.x || 1, o = f.oben || 5.7; return [[-r, o], [r, o], [-r, 3.4 * s], [r, 3.4 * s]].map(([x, y]) => new THREE.Vector3(q.x + x * s, q.y + y, q.z)); };
+      const F = world.figs.slice(0, sc.typ === 'gruppe' ? 9 : ['zwei', 'modell'].includes(sc.typ) ? 2 : 1), L = F.map(f => kopf(f, world.held && f === world.figs[0] ? 1.5 : 1.15));
+      if (world.cut) { const p = world.pedTop, h = world.cut.userData.lift; L.push([[-h, .2], [h, .2], [-h, h * 2], [h, h * 2]].map(([x, y]) => new THREE.Vector3(p.x + x * .95, p.y + y, p.z))); }
+      return L; };
     const wp = f => f.obj.getWorldPosition(new THREE.Vector3());   // auch für Figuren, die im Fahrzeug sitzen
     const ap = anchor ? wp(anchor) : null;
     const hx = world.midX != null && (!talker || COMIC) ? (talker ? world.midX + (ap.x - world.midX) * .35 : world.midX) : ap ? ap.x : 0, hz = ap ? ap.z : 0;
@@ -1044,7 +1138,10 @@ const B3 = (() => {
       if (world.qcut) { const k = clamp((lt - .7) / .3), pk = k * (1 + .25 * Math.sin(k * Math.PI)); world.qcut.scale.setScalar(Math.max(.001, pk));
         world.qcut.position.set(p.x + 1.1, p.y + world.cut.userData.lift * 2 + .9 + Math.sin(lt * 2.2) * .18, p.z + .3); world.qcut.rotation.y = Math.sin(lt * 1.3) * .3 - .25; }
     }
-    if (world.held) { const a = world.held.parent; world.held.rotation.set(-a.rotation.x, Math.sin(lt * 1.2) * .25, -a.rotation.z, 'ZYX'); }   // bleibt aufrecht, egal wie der Arm steht
+    if (world.held && world.held.parent.parent.isGroup && world.figs[0].obj.userData.foreR) {   // bleibt aufrecht, egal wie Ober- und Unterarm stehen; beim Essen kleiner, damit das Gesicht frei bleibt
+      const u = world.figs[0].obj.userData, mund = u.pose && ['isst', 'trinkt'].includes(u.pose.akt);
+      world.held.quaternion.copy(u.armR.quaternion).multiply(u.foreR.quaternion).invert().multiply(_q.setFromAxisAngle(_y, Math.sin(lt * 1.2) * .2)); world.held.scale.setScalar(mund ? .55 : .8);
+    } else if (world.held) { const a = world.held.parent; world.held.rotation.set(-a.rotation.x, Math.sin(lt * 1.2) * .25, -a.rotation.z, 'ZYX'); }   // bleibt aufrecht, egal wie der Arm steht
     if (ROUND && !world.indoor) puffs(world, lt);
     // Kamera
     const sh = world.dark ? shake(lt, .06, 1, sc.i) : [0, 0];
@@ -1102,6 +1199,18 @@ const B3 = (() => {
     if (ROUND && anchor && anchor.act === 'faellt' && !orbit) { kk = kick(lt, 1.45 / 2.2, .28); roll = ROLL * ease(clamp(lt * 2.2 / 1.45)); }   // Sturz: Stoß beim Aufprall, Bild kippt leicht
     if (ROUND && world.cut) kk += kick(lt, .55, .2);   // Gegenstand landet auf dem Stumpf
     camera.position.set(cp[0] + sh[0], cp[1] + sh[1] + kk, cp[2]); camera.lookAt(lk[0], lk[1] + kk * .5, lk[2]);
+    window.BOX3 = null;
+    if (ROUND && ck !== 'schulter' && !runs && anchor && anchor.act !== 'faellt') {
+      const teile = teileImBild(world, sc, talker), P = [].concat(...teile), tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect, ndc = () => { camera.updateMatrixWorld(); return kasten(P); };
+      if (!orbit) for (let n = 0; n < 3; n++) {
+        const b = ndc(), w = (b.x1 - b.x0) / .9, d3 = [camera.position.x - lk[0], camera.position.y - lk[1], camera.position.z - lk[2]];
+        if (w > 1.005) { camera.position.set(lk[0] + d3[0] * w, lk[1] + d3[1] * w, world.indoor ? Math.min(lk[2] + d3[2] * w, 15.5) : lk[2] + d3[2] * w); camera.lookAt(lk[0], lk[1], lk[2]); continue; }
+        const sx = b.x0 < .05 ? b.x0 - .05 : b.x1 > .95 ? b.x1 - .95 : 0, oben = sc.text ? .2 : .1, sy = b.y0 < oben ? oben - b.y0 : 0; if (!sx && !sy) break;
+        const tief = camera.position.distanceTo(P[0]), r = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(sx * 2 * th * tief); r.y += sy * 2 * tv * tief;
+        camera.position.add(r); lk = [lk[0] + r.x, lk[1] + r.y, lk[2] + r.z]; camera.lookAt(lk[0], lk[1], lk[2]);
+      }
+      camera.updateMatrixWorld(); window.BOX3 = { i: sc.i, alle: kasten(P), teile: teile.map(kasten) };
+    }
     if (roll) camera.rotateZ(roll * (sc.i % 2 ? 1 : -1));
     if (KINO) { kinoMotes(world, lt); renderer.toneMappingExposure = world.indoor ? 1.15 : world.kinoNight ? 1.3 : COMIC ? .78 : .95; }
     renderer.render(scene, camera);

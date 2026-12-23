@@ -54,7 +54,16 @@ function riseCam(t) {
   let f = j < 0 ? { z: 1 + .1 * prog, x: 0, y: .46, r: 0 }
     : { z: 1.08 + .34 * prog, x: RISE_X[(j + si) % RISE_X.length] * (.5 + prog), y: .45 - .06 * prog, r: ((j + si) % 2 ? .015 : -.015) * prog };
   if (sc && (TEXTY.has(sc.typ) || sc.text || sc.rede)) f = { z: j < 0 ? 1 : 1.05, x: 0, y: .47, r: 0 };   // Schrift und Sprechblasen nie abschneiden
-  const mx = (f.z - 1) * W * .45; f.x = Math.max(-mx, Math.min(mx, f.x));   // nie über den Bildrand hinaus schieben
+  const B = window.BOX3 && window.BOX3.i === si ? window.BOX3 : null;
+  if (B && f.z > 1.001) {   // Schnitt auf das, was zählt: erst alles, dann die Figur, dann der Gegenstand (oder die zweite Figur), nie angeschnitten
+    const n = B.teile.length, teil = j < 0 || n < 2 || f.z < 1.06 ? 0 : (j + si) % (n < 4 ? n + 1 : 1), b = teil ? B.teile[teil - 1] : B.alle;
+    f.z = Math.max(1, Math.min(teil ? f.z * 1.12 : f.z, .9 / (b.x1 - b.x0), .62 / (b.y1 - b.y0)));
+    const half = .5 / f.z, cx = .5 + f.x / W, lo = b.x1 + .04 / f.z - half, hi = b.x0 - .04 / f.z + half;
+    f.x = ((teil ? (b.x0 + b.x1) / 2 + (cx - .5) * .4 : lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, cx))) - .5) * W;
+    f.y = Math.min(b.y0 + .35 / f.z, Math.max(f.y, b.y1 - .2 / f.z));
+    f.y = Math.max(.47 / f.z, Math.min(1 - .53 / f.z, f.y));
+  }
+  const mx = (f.z - 1) * W * .5 / f.z; f.x = Math.max(-mx, Math.min(mx, f.x));   // nie über den Bildrand hinaus schieben
   const d = t - last, kick = j >= 0 && d < .45 ? .05 * Math.exp(-d * 11) : 0;
   return { z: f.z * (1 + kick), x: f.x, y: f.y, r: f.r, flash: 0 };
 }
@@ -305,7 +314,8 @@ function renderFrame(f) {
   out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const pat = out.createPattern(grains[f % 4], 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
   if (pt >= 0 && pt < .4) { out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'source-over'; out.globalAlpha = .45 * Math.exp(-pt * 12); out.fillStyle = '#fff'; out.fillRect(0, 0, W, H); }
   out.restore();
-  if (PLAN.sticker && pt >= .12 && pt < 1.9) {   // Reaktions-Sticker (selbst gezeichnet, Emoji-Schrift): springt rein, wackelt, blendet aus
+  if (PLAN.sticker && PLAN.kopf !== 'rund' && pt >= .12 && pt < 1.9) {   // Rundkopf: die Figur reagiert selbst (spiel.js ablauf), kein Emoji obendrauf
+      // Reaktions-Sticker (selbst gezeichnet, Emoji-Schrift): springt rein, wackelt, blendet aus
     const q = pt - .12, k = backOut(clamp(q / .25)), fade = 1 - clamp((q - 1.4) / .35);
     out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
     const vs = s.typ === 'vergleich';   // beim Vergleich nicht über das rechte Bild, sondern mittig darüber

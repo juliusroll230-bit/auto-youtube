@@ -387,6 +387,11 @@ def plan(spec, timings, total, cta_at=None):
         scenes.append(sc)
     for sc in scenes:  # gleiche Figur im ganzen Video, wenn die Szene nichts anderes sagt
         sc.setdefault("figur", spec.get("figur") or {"farbe": "rot"})
+    if head_style(spec) == "rund":
+        for seg, sc in zip(segs, scenes):   # was der Satz erzählt, macht die Figur auch (cartoon/web/spiel.js)
+            t = tat(seg.get("text"), sc)
+            if t:
+                sc["tat"] = t
     rede = []   # Sätze, die eine Figur selbst sagt: in der Blockwelt als Sprechblase statt Untertitel
     for i, (seg, sc) in enumerate(zip(segs, scenes)):
         if seg.get("sagt") in SPEAKERS and spec.get("welt") == "block" and sc.get("typ") in TALK_TYPES:
@@ -427,6 +432,47 @@ def plan(spec, timings, total, cta_at=None):
             "kino": spec["kino"] if spec.get("kino") in learn.KINO_LOOKS and spec.get("welt") == "block" and not is_long(spec) else "normal",
             "frage": question(spec) if not is_long(spec) else None,
             "aufloesung": make_short.accent_time(timings) or (round(timings[-1][0], 3) if timings else None)}
+
+
+# Bewegung aus dem Satz (seit 23.12.2026): steht im Skript keine oder nur eine allgemeine Aktion, macht die Figur, was erzählt wird.
+# Nur eindeutige Verben (deutsch und englisch), das erste passende gewinnt. Die Aktionen stehen in cartoon/web/spiel.js (AKT).
+TATEN = [
+    ("schlaeft", r"schl[aä]f(e|st|t|en)|schlief\w*|eingeschlafen|einschl[aä]f\w*|sleeps?|asleep|sleeping"),
+    ("gaehnt", r"g[aä]hn\w*|hundem[uü]de|todm[uü]de|yawn\w*"),
+    ("trinkt", r"trink\w*|trank\w*|getrunken|drinks?|drinking|drank"),
+    ("isst", r"isst|iss|esse|essen|a[sß]en?|gegessen|bei[sß]{1,2}t|bei[sß]{1,2}en|kau(e|st|t|en)|schluck(e|st|t|en)|eats?|eating|ate|bites?|chews?"),
+    ("weint", r"wein(e|st|t|te|ten)|geweint|cr(ies|ying|ied)"),
+    ("lacht", r"lach(e|st|t|te|ten|en)|gelacht|kicher\w*|laugh\w*|giggl\w*"),
+    ("ruft", r"ruf(e|st|t|en)|rief\w*|schrei(e|st|t|en)|schrie\w*|br[uü]ll\w*|shouts?|shouted|yell\w*|screams?|screamed"),
+    ("lauscht", r"h[oö]r(e|st|t|en|te|test|ten)|lausch\w*|hears?|heard|listens?|listening"),
+    ("wirft", r"wirfst?|wirft|werfen?|warf\w*|geworfen|throws?|threw"),
+    ("traegt", r"tr[aä]g(e|st|t|en)|trug\w*|schlepp\w*|bring(e|st|t|en)|brachte\w*|carr(y|ies|ied)|brings?|brought"),
+    ("stemmt", r"heb(e|st|t|en)|hob\w*|stemm\w*|lifts?|lifted"),
+    ("schiebt", r"schieb(e|st|t|en)|schob\w*|dr[uü]ck(e|st|t|en|te|ten)|push(es|ed)?"),
+    ("graebt", r"gr[aä]b(e|st|t|en)|grub\w*|buddel\w*|schaufel(n|t|te)|digs?|digging|dug"),
+    ("liest", r"lies|liest|lesen|las|lasen|gelesen|bl[aä]tter(t|te|n)|reads?|reading"),
+    ("tippt", r"tipp(e|st|t|te|en)|schreib(e|st|t|en)|schrieb\w*|types?|typing|writes?|wrote"),
+    ("zaehlt", r"z[aä]hl(e|st|t|te|ten|en)|gez[aä]hlt|counts?|counted|counting"),
+    ("sucht", r"such(e|st|t|te|ten|en)|gesucht|search\w*|looks? for"),
+    ("wischt", r"schwitz\w*|putz(e|st|t|te|en)|wisch\w*|sweat\w*|wipes?"),
+    ("zittert", r"zitter\w*|frier(e|st|t|en)|fror\w*|bibber\w*|shiver\w*|freez(e|es|ing)"),
+    ("kratzt", r"kratz(e|st|t|te|en)|juck(t|te|en)|scratch\w*|itch\w*"),
+    ("klatscht", r"klatsch\w*|applaus|claps?|clapped"),
+    ("geht", r"geh(e|st|t|en)|ging\w*|lauf(e|en)|l[aä]uf(st|t)|spazier\w*|walks?|walked|walking"),
+]
+ALLGEMEIN = {None, "", "steht", "zeigt"}   # sagt nichts über die Handlung
+
+
+def tat(text, sc):
+    """Aktion der Hauptfigur, die zum Satz passt, oder None. Eine echte Aktion im Skript (rennt, jubelt …) geht immer vor."""
+    import re
+    if sc.get("typ") not in ("figur", "zwei", "gruppe", "objekt", "raetsel") or sc.get("aktion") not in ALLGEMEIN:
+        return None
+    t = re.sub(r"\*", "", str(text or "")).lower()
+    funde = [(m.start(), a) for a, muster in TATEN for m in [re.search(r"\b(?:" + muster + r")\b", t)] if m]
+    funde = [f for f in funde if not re.search(r"\b(nicht|nie|niemand|kein\w*|never|nobody|not)\b", t[max(0, f[0] - 25):f[0] + 25])]
+    a = min(funde)[1] if funde else None
+    return a if a != "geht" or sc.get("typ") == "figur" else None
 
 
 def question(spec):
