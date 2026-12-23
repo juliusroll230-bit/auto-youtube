@@ -191,4 +191,5 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 ## Seit 22.12.2026: PC-Videos und TikTok-Konten
 
 - Kanäle > PC-Videos: je Kanal die Schalter „Hochladen“ und „Erst mich fragen“ (A), sonst nur „Freigeben“/„Ablehnen“, wenn etwas wartet.
+  Seit 23.12.2026: bei Shorts aus langen Geschichten „Studio öffnen“ und „Erledigt“ (A), nur solange das Feld „Ähnliches Video“ noch fehlt.
 - Kanäle > Insta & TikTok, Karte „TikTok-Konten“: je Konto Quelle, Anzahl am Tag und „Posten“ (A), oben „Konten neu laden“ (nur mit Buffer).

@@ -134,7 +134,7 @@ def baue(kanal, sk, tts, cfg):
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
         stimmen.ausfall("")
-        meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge") if sk.get(k)}
+        meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt") if sk.get(k)}
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)
         else:

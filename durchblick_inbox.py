@@ -47,10 +47,10 @@ KANAELE = {
     "kindheit": {"name": "Kindheit ungekürzt", "freigabe": False, "slots": (17,), "tage": (6,), "woche": 1, "umbau": "relax", "auftritt": "Kindheit ungekürzt", "sprache": "de", "server": "ps1", "lang": True,
                  "alt_privat": "UC5alA3gCs-uH1kEZAzSzGqQ"},
     # Shorts aus den langen Geschichten (Julius 23.12.2026: „das dann noch praktisch als Shorts“): derselbe YouTube-Kanal („zu“), eigene Sendezeiten.
-    # Bis zu vier je Geschichte, und erst, wenn das lange Video online ist.
-    "reichkurz": {"name": "Klotz und Kohle, Shorts", "freigabe": False, "slots": (17,), "tage": (0, 1, 3, 4), "sprache": "de", "server": "ps1", "zu": "reich"},
-    "richkurz": {"name": "Blocky Billions, Shorts", "freigabe": False, "slots": (20,), "tage": (2, 4), "sprache": "en", "server": "ps1", "zu": "rich"},
-    "kindheitkurz": {"name": "Kindheit ungekürzt, Shorts", "freigabe": False, "slots": (17,), "tage": (2, 4), "sprache": "de", "server": "ps1", "zu": "kindheit"},
+    # Sechs je Geschichte, und erst, wenn das lange Video online ist. „reich“ hat jede Woche eine Geschichte (täglich ein Short), die anderen jede zweite.
+    "reichkurz": {"name": "Klotz und Kohle, Shorts", "freigabe": False, "slots": (17,), "tage": (0, 1, 2, 3, 4, 6), "sprache": "de", "server": "ps1", "zu": "reich"},
+    "richkurz": {"name": "Blocky Billions, Shorts", "freigabe": False, "slots": (20,), "tage": (0, 2, 4), "sprache": "en", "server": "ps1", "zu": "rich"},
+    "kindheitkurz": {"name": "Kindheit ungekürzt, Shorts", "freigabe": False, "slots": (17,), "tage": (0, 2, 4), "sprache": "de", "server": "ps1", "zu": "kindheit"},
 }
 
 
@@ -436,6 +436,31 @@ def stand():
     return out
 
 
+def verlinken(states):
+    """Shorts, denen in YouTube Studio noch das Feld „Ähnliches Video“ fehlt (geht nicht per API). Nur Kanäle, deren langes Video online ist."""
+    out = []
+    for name, v in states.items():
+        if v.get("status") != "hochgeladen" or v.get("verlinkt") or not v.get("video_id") or not (KANAELE.get(v.get("kanal")) or {}).get("zu"):
+            continue
+        try:
+            m = meta_of(name)
+            lang = meta_of(m["ausschnitt"])
+        except (OSError, ValueError, KeyError):
+            continue
+        out.append({"name": name, "titel": m.get("titel", name), "lang": lang.get("titel", ""), "zeit": v.get("hochgeladen") or 0,
+                    "url": f"https://studio.youtube.com/video/{v['video_id']}/edit"})
+    return sorted(out, key=lambda x: -x["zeit"])[:8]
+
+
+def verlinkt(name):
+    """Julius hat das lange Video beim Short eingetragen: aus der Liste nehmen."""
+    v = (store.read(STATE_FILE, {}) or {}).get(name)
+    if not v or v.get("status") != "hochgeladen":
+        return {"ok": False, "error": "Dieses Video ist nicht hochgeladen."}
+    mark(name, "hochgeladen", verlinkt=True)
+    return {"ok": True}
+
+
 def overview():
     """Für die Zentrale: Kanäle, wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler, Gewinner und Urteil je Kanal."""
     import gewinner
@@ -460,6 +485,6 @@ def overview():
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
                         "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "zu": KANAELE[k].get("zu"),
                         "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben, *gewinner.grenzen(k))})
-    return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele,
+    return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele, "verlinken": verlinken(states),
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
             "key_da": bool(store.config().get("durchblick_key"))}

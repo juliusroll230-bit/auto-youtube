@@ -1,0 +1,4869 @@
+{
+ "datei": "kindheit-0001-pinocchio",
+ "laenge": "lang",
+ "sprache": "de",
+ "titel": "Im echten Buch stirbt Pinocchio in Kapitel 15 🪵",
+ "beschreibung": "Du kennst Pinocchio aus Serien und Filmen. Im Buch von 1883 erschlägt er die Grille, verbrennt sich die Füße und stirbt in Kapitel 15. Warum er trotzdem weiterlebt, haben Kinder mit Briefen entschieden.\n\nErzählt nach dem Buch „Die Abenteuer des Pinocchio“ von Carlo Collodi. Die Fakten zur Entstehung sind geprüft. Die Szenen sind nachgespielt und selbst animiert, die Figuren sind selbst gezeichnet. Die Stimme ist synthetisch.",
+ "tags": [
+  "pinocchio",
+  "collodi",
+  "geppetto",
+  "kindheit",
+  "buch",
+  "original",
+  "maerchen",
+  "düstere wahrheit",
+  "geschichte",
+  "italien",
+  "doku",
+  "kinderbuch"
+ ],
+ "frage": "Welche Geschichte aus deiner Kindheit soll ich als Nächstes im Original lesen?",
+ "farben": "warm",
+ "musik": "tension",
+ "thumb": {
+  "text": "DAS ECHTE|ENDE",
+  "wo": "unten",
+  "zeit": 1.1,
+  "szene": {
+   "ort": "wiese",
+   "licht": "nacht",
+   "kamera": "halb",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.75,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "nase": 5,
+     "blick": 62
+    },
+    {
+     "wer": "fee",
+     "wo": [
+      0.8,
+      0.1
+     ],
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "blick": -15
+    }
+   ]
+  }
+ },
+ "quellen": [
+  "Carlo Collodi: The Adventures of Pinocchio (Project Gutenberg) https://www.gutenberg.org/files/500/500-h/500-h.htm",
+  "Wikipedia: The Adventures of Pinocchio https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio",
+  "Libreria Antiquaria Gonnelli: Giornale per i bambini https://www.gonnelli.it/it/asta-0025/giornale-per-i-bambini-.asp",
+  "Cinquantamila: Carlo Collodi e Pinocchio https://www.cinquantamila.it/storyTellerThread.php?threadId=pinocchio"
+ ],
+ "figuren": {
+  "pino": {
+   "holz": true,
+   "haut": "#c98d52",
+   "jacke": "rot",
+   "muster": "creme",
+   "hose": "gruen",
+   "haare": "keine",
+   "hut": "teig",
+   "schuhe": "braun",
+   "groesse": "kind",
+   "stimme": 1.22
+  },
+  "pino_o": {
+   "holz": true,
+   "haut": "#c98d52",
+   "jacke": "rot",
+   "muster": "creme",
+   "hose": "gruen",
+   "haare": "keine",
+   "schuhe": "braun",
+   "groesse": "kind",
+   "stimme": 1.22
+  },
+  "junge": {
+   "jacke": "rot",
+   "muster": "creme",
+   "hose": "gruen",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "schuhe": "braun",
+   "groesse": "kind",
+   "stimme": 1.18
+  },
+  "gep": {
+   "jacke": "braun",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "gelb",
+   "brille": true,
+   "stimme": 0.86
+  },
+  "gep_k": {
+   "jacke": "weiss",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "gelb",
+   "brille": true,
+   "bart": "weiss",
+   "stimme": 0.86
+  },
+  "coll": {
+   "jacke": "schwarz",
+   "hose": "grau",
+   "haare": "kurz",
+   "haarfarbe": "grau",
+   "bart": true,
+   "hut": "zylinder",
+   "stimme": 0.84
+  },
+  "red": {
+   "jacke": "blau",
+   "hose": "schwarz",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "brille": true,
+   "bart": true
+  },
+  "kirsch": {
+   "jacke": "gelb",
+   "hose": "blau",
+   "haare": "keine",
+   "haut": "#f0a58c",
+   "bart": true,
+   "dick": true
+  },
+  "polizist": {
+   "jacke": "blau",
+   "hose": "schwarz",
+   "hut": "polizei",
+   "bart": true,
+   "groesse": "gross"
+  },
+  "fresser": {
+   "jacke": "schwarz",
+   "hose": "rot",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "bart": true,
+   "dick": true,
+   "groesse": "gross",
+   "stimme": 0.76
+  },
+  "fresser2": {
+   "jacke": "lila",
+   "hose": "schwarz",
+   "hut": "zylinder",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "bart": true,
+   "groesse": "gross"
+  },
+  "fuchs": {
+   "haut": "#dc7a2f",
+   "jacke": "tuerkis",
+   "hose": "braun",
+   "haare": "keine",
+   "ohren": "spitz",
+   "stimme": 0.95
+  },
+  "katzi": {
+   "haut": "#8a8792",
+   "jacke": "lila",
+   "hose": "schwarz",
+   "haare": "keine",
+   "ohren": "spitz",
+   "groesse": "klein"
+  },
+  "r1": {
+   "haut": "#2c2a36",
+   "jacke": "#24222c",
+   "hose": "#24222c",
+   "schuhe": "#24222c",
+   "haare": "keine",
+   "ohren": "spitz"
+  },
+  "r2": {
+   "haut": "#2c2a36",
+   "jacke": "#24222c",
+   "hose": "#24222c",
+   "schuhe": "#24222c",
+   "haare": "keine",
+   "ohren": "spitz",
+   "groesse": "klein"
+  },
+  "fee": {
+   "haut": "#efe9e6",
+   "jacke": "weiss",
+   "hose": "weiss",
+   "rock": true,
+   "haare": "lang",
+   "haarfarbe": "#3f86d8",
+   "schuhe": "weiss",
+   "groesse": "klein",
+   "stimme": 1.1
+  },
+  "richter": {
+   "jacke": "schwarz",
+   "hose": "schwarz",
+   "haare": "lang",
+   "haarfarbe": "weiss",
+   "bart": true,
+   "brille": true
+  },
+  "docht": {
+   "jacke": "gelb",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "orange",
+   "groesse": "kind",
+   "stimme": 1.12
+  },
+  "kutscher": {
+   "jacke": "orange",
+   "hose": "gruen",
+   "hut": "zylinder",
+   "hutfarbe": "lila",
+   "haare": "kurz",
+   "dick": true,
+   "groesse": "klein"
+  },
+  "mann": {
+   "jacke": "gruen",
+   "hose": "braun",
+   "hut": "muetze",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "bart": true
+  },
+  "bote": {
+   "jacke": "tuerkis",
+   "hose": "braun",
+   "haare": "dutt",
+   "haarfarbe": "grau",
+   "rock": true
+  },
+  "k1": {
+   "jacke": "blau",
+   "hose": "braun",
+   "haare": "kurz",
+   "haarfarbe": "schwarz",
+   "groesse": "kind"
+  },
+  "k2": {
+   "jacke": "rosa",
+   "hose": "lila",
+   "haare": "zopf",
+   "haarfarbe": "braun",
+   "rock": true,
+   "groesse": "kind",
+   "stimme": 1.25
+  },
+  "k3": {
+   "jacke": "gelb",
+   "hose": "grau",
+   "haare": "locken",
+   "haarfarbe": "orange",
+   "groesse": "kind"
+  }
+ },
+ "szenen": [
+  {
+   "text": "Diese Puppe hat gerade eine Grille mit dem *Hammer* erschlagen.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "traegt": {
+      "was": "hammer",
+      "wo": "hand",
+      "mass": 1.5
+     },
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "grille",
+     "wo": [
+      0.9,
+      0.1
+     ],
+     "dreh": 80,
+     "bewegt": "zittert"
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "dumpf",
+   "leute": 0,
+   "musik": "tension"
+  },
+  {
+   "text": "Gleich verbrennt sie sich beide Füße.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.2,
+      0
+     ],
+     "tut": "sitzt",
+     "gefuehl": "neutral",
+     "hoch": 0.35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "herd",
+     "wo": [
+      -0.9,
+      0.2
+     ]
+    },
+    {
+     "was": "stuhl",
+     "wo": [
+      0.2,
+      0.05
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "effekt": "staub"
+  },
+  {
+   "text": "Und in Kapitel fünfzehn ist sie *tot*.",
+   "ort": "wiese",
+   "dinge": [
+    {
+     "was": "eiche",
+     "wo": [
+      0,
+      0.4
+     ],
+     "mass": 1.25
+    }
+   ],
+   "kamera": "weit",
+   "licht": "nacht",
+   "leute": 0,
+   "klang": "wind",
+   "pause": 0.4
+  },
+  {
+   "text": "Ja, das ist *Pinocchio*. Der echte.",
+   "ort": "platz",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": "mitte",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "nase": [
+      1,
+      4
+     ]
+    }
+   ],
+   "kamera": "halb",
+   "leute": 0,
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Du kennst ihn aus Serien und Filmen. Aber das Buch von 1883 ist viel düsterer.",
+   "ort": "buero",
+   "dinge": [
+    {
+     "was": "buch",
+     "wo": [
+      0,
+      0,
+      0.75
+     ],
+     "mass": 2.2,
+     "bewegt": "oeffnet"
+    },
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0
+     ]
+    },
+    {
+     "was": "kerze",
+     "wo": [
+      0.9,
+      0,
+      0.75
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "zahl": "1883"
+  },
+  {
+   "text": "Sein Autor wollte ihn wirklich sterben lassen. Das war der Plan.",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      -0.7,
+      0.2
+     ],
+     "tut": "nickt",
+     "gefuehl": "schlau",
+     "blick": 25
+    }
+   ],
+   "dinge": [
+    {
+     "was": "papierstapel",
+     "wo": [
+      0.9,
+      0
+     ]
+    },
+    {
+     "was": "schreibtisch",
+     "wo": [
+      0.6,
+      0.3
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend"
+  },
+  {
+   "text": "Heute kennt ihn die ganze *Welt*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "karte": {
+    "von": [
+     12,
+     43,
+     14
+    ],
+    "nach": "welt",
+    "laender": {
+     "Italy": "gelb"
+    },
+    "orte": [
+     {
+      "name": "Italien",
+      "pos": [
+       12.5,
+       42.8
+      ],
+      "ab": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "text": "Also warum lebt Pinocchio überhaupt?",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      -0.2
+     ],
+     "tut": "denkt",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "frage",
+     "wo": [
+      0.9,
+      0.2
+     ],
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "eiche",
+     "wo": [
+      -1.3,
+      1.2
+     ],
+     "mass": 1.1
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "pause": 0.5
+  },
+  {
+   "text": "Wir sind in Florenz, in Italien. Hier wohnt Carlo Lorenzini.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "karte": {
+    "von": "europa",
+    "nach": [
+     11.8,
+     43,
+     9
+    ],
+    "laender": {
+     "Italy": "gelb"
+    },
+    "orte": [
+     {
+      "name": "Florenz",
+      "pos": [
+       11.25,
+       43.77
+      ],
+      "ab": 1.3
+     }
+    ]
+   },
+   "kapitel": "Eine Kinderei für Geld",
+   "musik": "light"
+  },
+  {
+   "text": "Er ist Journalist, schon über fünfzig, und schreibt eigentlich für Erwachsene.",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "denkt",
+     "gefuehl": "neutral",
+     "schild": "Carlo Lorenzini",
+     "blick": 20
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schreibtisch",
+     "wo": [
+      0.8,
+      0.3
+     ]
+    },
+    {
+     "was": "papierstapel",
+     "wo": [
+      0.8,
+      0.2,
+      0.8
+     ]
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "Auf seinen Büchern steht ein anderer Name: *Collodi*. So heißt das Dorf seiner Mutter.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "karte": {
+    "von": [
+     11.6,
+     43.6,
+     5
+    ],
+    "nach": [
+     10.95,
+     43.85,
+     2.2
+    ],
+    "laender": {
+     "Italy": "gelb"
+    },
+    "orte": [
+     {
+      "name": "Florenz",
+      "pos": [
+       11.25,
+       43.77
+      ],
+      "ab": 0.2,
+      "farbe": "weiss"
+     },
+     {
+      "name": "Collodi",
+      "pos": [
+       10.65,
+       43.9
+      ],
+      "ab": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "text": "1881 startet in Rom eine Zeitung nur für *Kinder*.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "k1",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "k2",
+     "wo": [
+      0,
+      0.1
+     ],
+     "tut": "haelt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "papierstapel",
+      "wo": "arm"
+     }
+    },
+    {
+     "wer": "k3",
+     "wo": [
+      1.0,
+      0
+     ],
+     "tut": "springt",
+     "gefuehl": "froh"
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "1881",
+   "leute": 2,
+   "klang": "klingel"
+  },
+  {
+   "text": "Collodi schickt ein paar Seiten hin. Und einen frechen Brief.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "karte": {
+    "von": [
+     11.8,
+     43,
+     6
+    ],
+    "laender": {
+     "Italy": "gelb"
+    },
+    "orte": [
+     {
+      "name": "Florenz",
+      "pos": [
+       11.25,
+       43.77
+      ],
+      "ab": 0.1,
+      "farbe": "weiss"
+     },
+     {
+      "name": "Rom",
+      "pos": [
+       12.5,
+       41.9
+      ],
+      "ab": 0.6
+     }
+    ],
+    "wege": [
+     {
+      "von": [
+       11.25,
+       43.77
+      ],
+      "nach": [
+       12.5,
+       41.9
+      ],
+      "ding": "brief",
+      "ab": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "text": "„Ich schicke dir diese Kinderei.“",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "schlau",
+     "traegt": {
+      "was": "brief",
+      "wo": "hand"
+     }
+    }
+   ],
+   "kamera": "ganz",
+   "sagt": "coll"
+  },
+  {
+   "text": "„Mach damit, was du willst.“",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "neutral",
+     "blick": -20
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schreibtisch",
+     "wo": [
+      1.0,
+      0.3
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "sagt": "coll"
+  },
+  {
+   "text": "„Aber wenn du sie druckst, bezahl mich *gut*.“",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "blick": 15
+    }
+   ],
+   "dinge": [
+    {
+     "was": "muenzen",
+     "wo": [
+      0.9,
+      0
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "sagt": "coll",
+   "klang": "muenze"
+  },
+  {
+   "text": "Die Zeitung druckt sie. Und die Kinder in Italien lesen etwas ziemlich Seltsames.",
+   "ort": "schule",
+   "figuren": [
+    {
+     "wer": "k1",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "staunt",
+     "gefuehl": "schock",
+     "blick": 25
+    },
+    {
+     "wer": "k2",
+     "wo": [
+      0.1,
+      0
+     ],
+     "tut": "schaut",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "buch",
+      "wo": "hand"
+     }
+    },
+    {
+     "wer": "k3",
+     "wo": [
+      1.1,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "Ein Tischler will aus einem Stück Holz ein *Tischbein* machen.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "kirsch",
+     "wo": [
+      -0.8,
+      0.1
+     ],
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "holzscheit",
+     "wo": [
+      0.7,
+      0
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "kapitel": "Das Holz, das schreit",
+   "musik": "light"
+  },
+  {
+   "text": "Er holt aus. Da ruft eine kleine Stimme:",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "kirsch",
+     "wo": [
+      -0.7,
+      0.1
+     ],
+     "tut": "hebt",
+     "gefuehl": "neutral",
+     "traegt": {
+      "was": "hammer",
+      "wo": "hand"
+     },
+     "blick": 35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "holzscheit",
+     "wo": [
+      0.7,
+      0
+     ],
+     "bewegt": "wackelt"
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "„Schlag mich nicht so *fest*!“",
+   "ort": "werkstatt",
+   "dinge": [
+    {
+     "was": "holzscheit",
+     "wo": [
+      0,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft",
+     "gesicht": true,
+     "name": "holz"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "holz"
+  },
+  {
+   "text": "Der Tischler fällt vor Schreck um.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "kirsch",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "faellt",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "holzscheit",
+     "wo": [
+      1.3,
+      0.2
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Dann schenkt er das Holz ganz schnell einem Freund. Der heißt *Geppetto*.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "kirsch",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "schiebt",
+     "gefuehl": "schock",
+     "blick": 40
+    },
+    {
+     "wer": "gep",
+     "wo": [
+      1.1,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "schild": "Geppetto",
+     "blick": -35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "holzscheit",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "Geppetto ist sehr arm. Das Feuer an seiner Wand ist nur *gemalt*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "feuerbild",
+     "wo": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0,
+   "fokus": "feuerbild"
+  },
+  {
+   "text": "Wegen seiner gelben Perücke nennen ihn die Kinder Maisbrei. Dann rastet er aus.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "schuettelt",
+     "gefuehl": "wuetend"
+    },
+    {
+     "wer": "k1",
+     "wo": [
+      -1.5,
+      0.3
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "blick": 40
+    },
+    {
+     "wer": "k2",
+     "wo": [
+      1.5,
+      0.3
+     ],
+     "tut": "ruft",
+     "gefuehl": "froh",
+     "blick": -40
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Aus dem Holz schnitzt er eine Puppe. Sie soll *tanzen* und ihm Brot verdienen.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "hammer",
+      "wo": "hand"
+     },
+     "blick": 35
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.7,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "nase": 0.6
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "Als die Nase dran ist, fängt sie an zu *wachsen*.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "nase": [
+      1,
+      6
+     ]
+    }
+   ],
+   "kamera": "halb",
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Er schneidet sie ab. Sie wächst weiter. Ganz ohne Lüge.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      -1.1,
+      0
+     ],
+     "tut": "schuettelt",
+     "gefuehl": "schock",
+     "blick": 45
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.5,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "froh",
+     "nase": [
+      2,
+      9
+     ],
+     "blick": -35
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Kaum sind die Füße fertig, *tritt* die Puppe ihn damit.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "faellt",
+     "gefuehl": "schock",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "springt",
+     "gefuehl": "schlau",
+     "blick": -50
+    }
+   ],
+   "kamera": "ganz",
+   "effekt": "wackeln",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Dann rennt sie einfach auf die Straße.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.3,
+      0
+     ],
+     "tut": "rennt",
+     "gefuehl": "froh",
+     "blick": 60
+    },
+    {
+     "wer": "gep",
+     "wo": [
+      -1.5,
+      0.3
+     ],
+     "tut": "rennt",
+     "gefuehl": "schock",
+     "blick": 60
+    }
+   ],
+   "kamera": "ganz",
+   "effekt": "staub",
+   "leute": 3
+  },
+  {
+   "text": "Geppetto fängt sie und schimpft. Die Leute haben Mitleid. Mit der *Puppe*.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "wuetend",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.1,
+      0
+     ],
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "blick": -20
+    },
+    {
+     "wer": "polizist",
+     "wo": [
+      1.3,
+      0.1
+     ],
+     "tut": "zeigt",
+     "gefuehl": "wuetend",
+     "blick": -40
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 5
+  },
+  {
+   "text": "Und wer kommt ins Gefängnis? *Geppetto*.",
+   "ort": "zelle",
+   "figuren": [
+    {
+     "wer": "gep",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "traurig",
+     "gefuehl": "traurig"
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "tuer",
+   "leute": 0,
+   "pause": 0.3
+  },
+  {
+   "text": "Pinocchio hat die Wohnung für sich. Denkt er.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "tanzt",
+     "gefuehl": "froh"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "kapitel": "Wer immer recht hat",
+   "musik": "light",
+   "leute": 0
+  },
+  {
+   "text": "An der Wand sitzt eine sprechende *Grille*. Sie wohnt hier seit über hundert Jahren.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": 35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.8,
+      0.2
+     ]
+    },
+    {
+     "was": "grille",
+     "wo": [
+      0.8,
+      0.2,
+      0.78
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Sie sagt: Wehe den Kindern, die nicht auf ihre Eltern hören.",
+   "ort": "zimmer",
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0
+     ]
+    },
+    {
+     "was": "grille",
+     "wo": [
+      0,
+      0,
+      0.78
+     ],
+     "mass": 1.3,
+     "bewegt": "wackelt"
+    }
+   ],
+   "kamera": "halb",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "„Ich will nur essen, trinken, schlafen und spielen.“",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "froh"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "pino",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Da sagt die Grille: Du tust mir leid. Dein Kopf ist aus *Holz*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "wuetend",
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.8,
+      0.2
+     ]
+    },
+    {
+     "was": "grille",
+     "wo": [
+      0.8,
+      0.2,
+      0.78
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Pinocchio nimmt den Hammer und wirft.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "hebt",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "was": "hammer",
+      "wo": "hand"
+     },
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.9,
+      0.2
+     ]
+    },
+    {
+     "was": "grille",
+     "wo": [
+      0.9,
+      0.2,
+      0.78
+     ],
+     "bewegt": "zittert"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Vielleicht wollte er gar nicht treffen, steht im Buch.",
+   "ort": "zimmer",
+   "dinge": [
+    {
+     "was": "hammer",
+     "wo": [
+      0,
+      0,
+      1.1
+     ],
+     "mass": 1.6,
+     "bewegt": "dreht"
+    }
+   ],
+   "kamera": "halb",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Aber er trifft. Das ist Kapitel *vier*. Und die Grille ist tot.",
+   "ort": "zimmer",
+   "dinge": [
+    {
+     "was": "grille",
+     "wo": [
+      0.3,
+      0
+     ],
+     "dreh": 90,
+     "bewegt": "kippt"
+    },
+    {
+     "was": "hammer",
+     "wo": [
+      -0.5,
+      0.1
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "effekt": "grau",
+   "klang": "dumpf",
+   "licht": "abend",
+   "leute": 0,
+   "pause": 0.4
+  },
+  {
+   "text": "In der Nacht hat er Hunger. Aber auch der *Topf* ist nur gemalt.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "tut": "zeigt",
+     "gefuehl": "traurig",
+     "blick": 60
+    }
+   ],
+   "dinge": [
+    {
+     "was": "feuerbild",
+     "wo": [
+      0.4,
+      0.3
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "fokus": "feuerbild"
+  },
+  {
+   "text": "Er legt die nassen Füße auf den Ofen und schläft ein.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.4,
+      -0.05
+     ],
+     "tut": "schlaeft",
+     "gefuehl": "neutral",
+     "hoch": 0.35,
+     "blick": -50
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0.4,
+      0
+     ]
+    },
+    {
+     "was": "herd",
+     "wo": [
+      -0.8,
+      0
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Am Morgen sind sie *verbrannt*. Er merkt es erst, als er hinfällt.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.3,
+      0
+     ],
+     "tut": "faellt",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "herd",
+     "wo": [
+      -1.2,
+      0.3
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "effekt": "staub",
+   "klang": "dumpf",
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Geppetto kommt frei und schnitzt ihm neue. Er verkauft sogar seine Jacke für ein *Schulbuch*.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "haelt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "buch",
+      "wo": "hand"
+     },
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "blick": -30
+    }
+   ],
+   "kamera": "ganz",
+   "effekt": "schnee",
+   "leute": 0
+  },
+  {
+   "text": "Und Pinocchio? Der verkauft das Buch. Für eine Karte im *Puppentheater*.",
+   "ort": "platz",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "marktstand",
+     "wo": [
+      1.0,
+      0.4
+     ]
+    },
+    {
+     "was": "buch",
+     "wo": [
+      0.7,
+      -0.1
+     ],
+     "mass": 1.2,
+     "bewegt": "geht_weg"
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "muenze"
+  },
+  {
+   "text": "Das Theater gehört einem Riesen mit langem Bart. Er heißt *Feuerfresser*.",
+   "ort": "buehne",
+   "figuren": [
+    {
+     "wer": "fresser",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "wuetend",
+     "schild": "Feuerfresser"
+    }
+   ],
+   "kamera": "weit",
+   "kapitel": "Fünf Goldstücke",
+   "musik": "tension",
+   "klang": "trommel",
+   "leute": 0,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Ihm fehlt Holz für seinen Braten. Und da steht eine *Holzpuppe*.",
+   "ort": "buehne",
+   "figuren": [
+    {
+     "wer": "fresser",
+     "wo": [
+      -0.8,
+      0.2
+     ],
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "blick": 35
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      1.0,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": -30
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Pinocchio schreit nach seinem Vater. Da muss der Riese *niesen*.",
+   "ort": "buehne",
+   "figuren": [
+    {
+     "wer": "fresser",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "niest",
+     "gefuehl": "traurig"
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "niesen",
+   "effekt": "wackeln",
+   "leute": 0
+  },
+  {
+   "text": "Andere weinen, wenn ihnen jemand leidtut. Er niest.",
+   "ort": "buehne",
+   "figuren": [
+    {
+     "wer": "fresser",
+     "wo": [
+      -0.7,
+      0.1
+     ],
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "blick": 25
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.9,
+      0
+     ],
+     "tut": "staunt",
+     "gefuehl": "froh",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Er lässt ihn leben. Und schenkt ihm fünf *Goldstücke* für Geppetto.",
+   "ort": "platz",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "muenzen",
+     "wo": [
+      0.7,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "5",
+   "klang": "muenze",
+   "leute": 0
+  },
+  {
+   "text": "Auf dem Heimweg trifft er einen lahmen *Fuchs* und eine blinde Katze.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "fuchs",
+     "wo": [
+      -1.2,
+      0
+     ],
+     "tut": "geht",
+     "gefuehl": "schlau",
+     "schild": "Fuchs",
+     "blick": 40
+    },
+    {
+     "wer": "katzi",
+     "wo": [
+      -0.1,
+      0.1
+     ],
+     "tut": "schleicht",
+     "gefuehl": "schlau",
+     "schild": "Katze",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      1.2,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "blick": -35
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Lahm und blind sind sie nicht. Das ist ihr *Trick*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "fuchs",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "tanzt",
+     "gefuehl": "schlau",
+     "blick": 20
+    },
+    {
+     "wer": "katzi",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "blick": -20
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "„Willst du aus fünf Goldstücken *zweitausend* machen?“",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "fuchs",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "schlau"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "fuchs",
+   "zahl": "5 → 2000",
+   "leute": 0
+  },
+  {
+   "text": "Er muss sie nur vergraben und gießen. Dann wächst ein Baum voller *Gold*.",
+   "ort": "wiese",
+   "dinge": [
+    {
+     "was": "eiche",
+     "wo": [
+      0,
+      0.3
+     ],
+     "mass": 0.95,
+     "bewegt": "waechst"
+    },
+    {
+     "was": "giesskanne",
+     "wo": [
+      -1.3,
+      -0.3
+     ]
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      -0.9,
+      -0.75,
+      2.1
+     ],
+     "spaeter": 0.6,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      -0.3,
+      -0.75,
+      2.5
+     ],
+     "spaeter": 0.72,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      0.35,
+      -0.75,
+      2.15
+     ],
+     "spaeter": 0.84,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      0.9,
+      -0.75,
+      2.45
+     ],
+     "spaeter": 0.96,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      0.1,
+      -0.75,
+      2.95
+     ],
+     "spaeter": 1.08,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      -0.65,
+      -0.75,
+      2.85
+     ],
+     "spaeter": 1.2,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      0.65,
+      -0.75,
+      2.9
+     ],
+     "spaeter": 1.3199999999999998,
+     "bewegt": "wackelt"
+    }
+   ],
+   "kamera": "weit",
+   "effekt": "traum",
+   "leute": 0,
+   "fokus": "eiche",
+   "kamera2": "weit"
+  },
+  {
+   "text": "Klingt dumm? Er geht mit. Im Gasthaus fressen die zwei sich satt, und er *bezahlt*.",
+   "ort": "kueche",
+   "figuren": [
+    {
+     "wer": "fuchs",
+     "wo": [
+      -1.1,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "blick": 30
+    },
+    {
+     "wer": "katzi",
+     "wo": [
+      1.1,
+      0
+     ],
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "blick": -30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.1
+     ]
+    },
+    {
+     "was": "pizza",
+     "wo": [
+      0,
+      0.1,
+      0.78
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "klang": "muenze",
+   "katze": false
+  },
+  {
+   "text": "In der Nacht leuchtet etwas im Wald. Es ist der *Geist* der Grille.",
+   "ort": "park",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "grille",
+     "wo": [
+      0.9,
+      0.2,
+      0.35
+     ],
+     "farbe": "hellblau",
+     "bewegt": "schwebt"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "klang": "zauber",
+   "leute": 0
+  },
+  {
+   "text": "Sie sagt: Geh nach Hause. Aber Pinocchio geht *weiter*.",
+   "ort": "park",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.4,
+      0
+     ],
+     "tut": "geht",
+     "gefuehl": "wuetend",
+     "blick": 60
+    }
+   ],
+   "dinge": [
+    {
+     "was": "grille",
+     "wo": [
+      -0.9,
+      0.2,
+      0.35
+     ],
+     "farbe": "hellblau",
+     "bewegt": "schwebt"
+    }
+   ],
+   "kamera": "weit",
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Hinter ihm tauchen zwei Gestalten auf. In schwarzen *Säcken*.",
+   "ort": "park",
+   "figuren": [
+    {
+     "wer": "r1",
+     "wo": [
+      -1.2,
+      0.6
+     ],
+     "tut": "schleicht",
+     "gefuehl": "schlau",
+     "blick": 40
+    },
+    {
+     "wer": "r2",
+     "wo": [
+      -0.2,
+      0.8
+     ],
+     "tut": "schleicht",
+     "gefuehl": "schlau",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      1.0,
+      -0.3
+     ],
+     "tut": "geht",
+     "gefuehl": "neutral",
+     "blick": 60
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "kapitel": "Die große Eiche",
+   "musik": "tension",
+   "klang": "wind",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Sie wollen sein Gold. Er versteckt es unter der *Zunge* und rennt.",
+   "ort": "park",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "rennt",
+     "gefuehl": "schock",
+     "blick": 60
+    },
+    {
+     "wer": "r1",
+     "wo": [
+      -1.0,
+      0.3
+     ],
+     "tut": "rennt",
+     "gefuehl": "wuetend",
+     "blick": 60
+    },
+    {
+     "wer": "r2",
+     "wo": [
+      -1.8,
+      0.6
+     ],
+     "tut": "rennt",
+     "gefuehl": "wuetend",
+     "blick": 60
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "effekt": "staub",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Zwischen den Bäumen steht ein kleines weißes Haus. Er klopft. Er *schreit*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.8,
+      -0.3
+     ],
+     "tut": "ruft",
+     "gefuehl": "schock",
+     "blick": 60
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0.9,
+      1.2
+     ],
+     "farbe": "weiss",
+     "mass": 0.85
+    }
+   ],
+   "kamera": "weit",
+   "licht": "nacht",
+   "klang": "klopf",
+   "leute": 0,
+   "katze": false,
+   "fokus": "pino"
+  },
+  {
+   "text": "Am Fenster steht ein Mädchen mit blauen Haaren. Weiß wie *Wachs*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      0,
+      0.1
+     ],
+     "tut": "steht",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fenster",
+     "wo": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "kamera": "halb",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "„In diesem Haus sind alle tot. Ich bin auch *tot*.“",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "neutral"
+    }
+   ],
+   "kamera": "nah",
+   "licht": "nacht",
+   "sagt": "fee",
+   "leute": 0,
+   "katze": false,
+   "klang": "wind"
+  },
+  {
+   "text": "„Und was machst du dann am Fenster?“",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "schock"
+    }
+   ],
+   "kamera": "halb",
+   "licht": "nacht",
+   "sagt": "pino",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "„Ich warte auf den *Sarg*, der mich abholt.“",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "steht",
+     "gefuehl": "traurig",
+     "blick": 15
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fenster",
+     "wo": [
+      0.7,
+      0.5
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "sagt": "fee",
+   "leute": 0,
+   "katze": false,
+   "pause": 0.5
+  },
+  {
+   "text": "Das stand so in einer Zeitung für *Kinder*.",
+   "ort": "schule",
+   "figuren": [
+    {
+     "wer": "k1",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": 20
+    },
+    {
+     "wer": "k3",
+     "wo": [
+      0.9,
+      0
+     ],
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "blick": -20
+    }
+   ],
+   "dinge": [
+    {
+     "was": "papierstapel",
+     "wo": [
+      0,
+      -0.1
+     ]
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "Das Fenster geht zu. Und hinter ihm stehen die zwei *Räuber*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      -0.4
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock"
+    },
+    {
+     "wer": "r1",
+     "wo": [
+      -0.9,
+      0.7
+     ],
+     "tut": "steht",
+     "gefuehl": "wuetend"
+    },
+    {
+     "wer": "r2",
+     "wo": [
+      0.9,
+      0.7
+     ],
+     "tut": "steht",
+     "gefuehl": "wuetend"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "klang": "tuer",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Sie hängen ihn an die große *Eiche*. Dann gehen sie einfach weg.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "r1",
+     "wo": [
+      -1.7,
+      -0.2
+     ],
+     "tut": "geht",
+     "gefuehl": "neutral",
+     "blick": -70
+    },
+    {
+     "wer": "r2",
+     "wo": [
+      -2.3,
+      0.1
+     ],
+     "tut": "geht",
+     "gefuehl": "neutral",
+     "blick": -70
+    }
+   ],
+   "dinge": [
+    {
+     "was": "eiche",
+     "wo": [
+      0,
+      0.6
+     ],
+     "mass": 1.3
+    }
+   ],
+   "kamera": "weit",
+   "licht": "nacht",
+   "klang": "donner",
+   "effekt": "blitz",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Pinocchio denkt an Geppetto. Seine letzten Worte sind:",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "hoch": 0.35,
+     "blick": 20
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      -0.5,
+      0.05
+     ]
+    },
+    {
+     "was": "tisch",
+     "wo": [
+      0.6,
+      0
+     ]
+    },
+    {
+     "was": "kerze",
+     "wo": [
+      0.6,
+      0,
+      0.78
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "„Ach, lieber *Vater*, wenn du jetzt hier wärst.“",
+   "ort": "wiese",
+   "dinge": [
+    {
+     "was": "eiche",
+     "wo": [
+      0,
+      0.8
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "mond",
+     "wo": [
+      1.6,
+      3,
+      3.6
+     ]
+    }
+   ],
+   "kamera": "unten",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false,
+   "musik": "warm",
+   "pause": 0.6
+  },
+  {
+   "text": "Und damit ist die Geschichte zu *Ende*. So hat Collodi sie abgegeben.",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "nickt",
+     "gefuehl": "neutral",
+     "blick": 25
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schreibtisch",
+     "wo": [
+      0.8,
+      0.3
+     ]
+    },
+    {
+     "was": "kerze",
+     "wo": [
+      0.8,
+      0.2,
+      0.8
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Die Puppe hat zu viele Fehler gemacht. Das sollte die *Lehre* sein.",
+   "ort": "friedhof",
+   "dinge": [
+    {
+     "was": "grabstein",
+     "wo": [
+      0,
+      0
+     ],
+     "mass": 1.2,
+     "text": "1881"
+    },
+    {
+     "was": "holzscheit",
+     "wo": [
+      0.9,
+      0.1
+     ],
+     "mass": 0.7
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "effekt": "grau",
+   "leute": 0,
+   "katze": false,
+   "pause": 0.4
+  },
+  {
+   "text": "Aber dann kommen in Rom *Briefe* an. Sehr viele Briefe.",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "red",
+     "wo": [
+      -1.0,
+      0.2
+     ],
+     "tut": "staunt",
+     "gefuehl": "schock",
+     "blick": 30
+    }
+   ],
+   "kamera": "ganz",
+   "menge": {
+    "n": 16,
+    "was": "brief",
+    "form": "haufen",
+    "bewegt": "faellt"
+   },
+   "kapitel": "Post für die Zeitung",
+   "musik": "light",
+   "klang": "klingel"
+  },
+  {
+   "text": "Kinder schreiben an die Zeitung. Sie wollen wissen, wie es *weitergeht*.",
+   "ort": "schule",
+   "figuren": [
+    {
+     "wer": "k2",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "tut": "haelt",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "brief",
+      "wo": "hand"
+     },
+     "blick": 20
+    },
+    {
+     "wer": "k3",
+     "wo": [
+      0.2,
+      0
+     ],
+     "tut": "denkt",
+     "gefuehl": "neutral"
+    },
+    {
+     "wer": "k1",
+     "wo": [
+      1.2,
+      0
+     ],
+     "tut": "haelt",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "was": "brief",
+      "wo": "hand"
+     },
+     "blick": -20
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "„Was ist mit Pinocchio passiert?“",
+   "ort": "schule",
+   "figuren": [
+    {
+     "wer": "k2",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "traurig"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "k2"
+  },
+  {
+   "text": "Auch der Chef der Zeitung will *mehr*.",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "red",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "was": "papierstapel",
+      "wo": "arm"
+     },
+     "blick": 25
+    },
+    {
+     "wer": "coll",
+     "wo": [
+      0.9,
+      0
+     ],
+     "tut": "denkt",
+     "gefuehl": "neutral",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz"
+  },
+  {
+   "text": "Fast vier Monate lang passiert nichts. Pinocchio ist ja tot.",
+   "ort": "wiese",
+   "dinge": [
+    {
+     "was": "eiche",
+     "wo": [
+      0,
+      0.4
+     ],
+     "mass": 1.25
+    }
+   ],
+   "kamera": "weit",
+   "effekt": "schnee",
+   "leute": 0,
+   "klang": "wind",
+   "katze": false
+  },
+  {
+   "text": "Dann, im Februar *1882*, steht er wieder in der Zeitung.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "k1",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "k2",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "springt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "buch",
+      "wo": "hand"
+     }
+    },
+    {
+     "wer": "k3",
+     "wo": [
+      1.0,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh"
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "1882",
+   "effekt": "konfetti",
+   "klang": "glocke"
+  },
+  {
+   "text": "Aber wie holt man eine tote *Puppe* zurück?",
+   "ort": "buero",
+   "figuren": [
+    {
+     "wer": "coll",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "denkt",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "frage",
+     "wo": [
+      0.9,
+      0.1
+     ],
+     "bewegt": "schwebt"
+    }
+   ],
+   "kamera": "halb",
+   "licht": "abend"
+  },
+  {
+   "text": "Mit dem toten Mädchen am Fenster. Das ist jetzt plötzlich eine *Fee*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "schwebt",
+     "gefuehl": "froh",
+     "hoch": 0.3
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.9,
+      0.2,
+      1.6
+     ],
+     "bewegt": "dreht"
+    },
+    {
+     "was": "stern",
+     "wo": [
+      -0.9,
+      0.2,
+      1.2
+     ],
+     "bewegt": "dreht"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "klang": "zauber",
+   "effekt": "traum",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Und sie wohnt schon seit über tausend Jahren hier. Praktisch.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      -0.8,
+      -0.2
+     ],
+     "tut": "verbeugt",
+     "gefuehl": "schlau",
+     "blick": 15
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      1.0,
+      1.3
+     ],
+     "farbe": "weiss",
+     "mass": 0.85
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "morgen",
+   "zahl": "1000 Jahre",
+   "leute": 0,
+   "fokus": "fee"
+  },
+  {
+   "text": "Drei *Ärzte* sollen helfen. Eine Krähe, eine Eule und eine Grille.",
+   "ort": "zimmer",
+   "dinge": [
+    {
+     "was": "kraehe",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "dreh": 15,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "eule",
+     "wo": [
+      0,
+      0.1
+     ]
+    },
+    {
+     "was": "grille",
+     "wo": [
+      1.1,
+      0
+     ],
+     "dreh": -15
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "vogel",
+   "leute": 0,
+   "kamera2": "weit"
+  },
+  {
+   "text": "Die Krähe sagt: Er ist tot. Falls nicht, dann *lebt* er.",
+   "ort": "zimmer",
+   "dinge": [
+    {
+     "was": "kraehe",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "dreh": 20,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "eule",
+     "wo": [
+      0.6,
+      0.2
+     ],
+     "dreh": -30
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "fokus": "kraehe"
+  },
+  {
+   "text": "Und die Grille? Die sagt: Den *kenne* ich.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "grille",
+     "wo": [
+      0.8,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft"
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Pinocchio lebt. Die Fee will wissen, wo sein *Gold* ist.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "neutral",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.8,
+      0
+     ],
+     "tut": "denkt",
+     "gefuehl": "schlau",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "kapitel": "Drei Lügen",
+   "musik": "light",
+   "leute": 0
+  },
+  {
+   "text": "Verloren, sagt er. Dabei steckt es in seiner Tasche. Die Nase *wächst*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "schlau",
+     "nase": [
+      1,
+      3
+     ]
+    }
+   ],
+   "kamera": "halb",
+   "zahl": "Lüge 1",
+   "klang": "pfiff_hoch",
+   "leute": 0
+  },
+  {
+   "text": "Im Wald verloren, sagt er. Sie wächst *weiter*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      -1.2,
+      0.1
+     ],
+     "tut": "schaut",
+     "gefuehl": "schlau",
+     "blick": 40
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.5,
+      0
+     ],
+     "tut": "zeigt",
+     "gefuehl": "schock",
+     "nase": [
+      3,
+      6
+     ],
+     "blick": -40
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "Lüge 2",
+   "klang": "pfiff_hoch",
+   "leute": 0,
+   "fokus": "pino"
+  },
+  {
+   "text": "Verschluckt, sagt er. Jetzt kann er sich nicht mal mehr *umdrehen*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "dreht",
+     "gefuehl": "schock",
+     "nase": [
+      6,
+      12
+     ],
+     "blick": -60
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "Lüge 3",
+   "klang": "pfiff_hoch",
+   "leute": 0
+  },
+  {
+   "text": "„Es gibt Lügen mit kurzen Beinen. Und Lügen mit langen *Nasen*.“",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "schlau"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "fee",
+   "leute": 0
+  },
+  {
+   "text": "Sie lässt ihn eine halbe Stunde lang heulen.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      -1.2,
+      0.2
+     ],
+     "tut": "sitzt",
+     "gefuehl": "neutral",
+     "hoch": 0.35,
+     "blick": 20
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "nase": 11,
+     "blick": -55
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      -1.2,
+      0.3
+     ]
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      1.5,
+      0.6
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Dann ruft sie tausend *Spechte*. Und die hacken die Nase kurz.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.5,
+      0
+     ],
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "nase": [
+      11,
+      1
+     ],
+     "blick": -50
+    }
+   ],
+   "dinge": [
+    {
+     "was": "vogel",
+     "wo": [
+      -0.9,
+      -0.3,
+      1.2
+     ],
+     "bewegt": "huepft",
+     "mass": 0.8
+    },
+    {
+     "was": "vogel",
+     "wo": [
+      -0.5,
+      -0.5,
+      1.45
+     ],
+     "bewegt": "wackelt",
+     "mass": 0.7
+    },
+    {
+     "was": "vogel",
+     "wo": [
+      -1.3,
+      0.2,
+      1.5
+     ],
+     "bewegt": "huepft",
+     "mass": 0.8
+    },
+    {
+     "was": "vogel",
+     "wo": [
+      0.0,
+      0.3,
+      1.8
+     ],
+     "bewegt": "wackelt",
+     "mass": 0.7
+    },
+    {
+     "was": "vogel",
+     "wo": [
+      1.2,
+      0.2,
+      1.6
+     ],
+     "bewegt": "huepft",
+     "mass": 0.8
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "klopf",
+   "leute": 0
+  },
+  {
+   "text": "Und das Gold? Das vergräbt er trotzdem auf dem *Feld*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "tut": "kniet",
+     "gefuehl": "froh",
+     "blick": 25
+    },
+    {
+     "wer": "fuchs",
+     "wo": [
+      -1.9,
+      1.2
+     ],
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "blick": 40
+    }
+   ],
+   "dinge": [
+    {
+     "was": "muenzen",
+     "wo": [
+      0.5,
+      -0.1
+     ],
+     "bewegt": "schrumpft"
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Als er wiederkommt, ist das Loch *leer*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "blick": 50
+    }
+   ],
+   "dinge": [
+    {
+     "was": "loch",
+     "wo": [
+      0.4,
+      -0.1
+     ],
+     "mass": 0.9
+    },
+    {
+     "was": "giesskanne",
+     "wo": [
+      1.5,
+      0.3
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Er geht zum Richter und erzählt alles. Der Richter hat *Mitleid*.",
+   "ort": "amt",
+   "figuren": [
+    {
+     "wer": "richter",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "nickt",
+     "gefuehl": "traurig",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.8,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "traurig",
+     "blick": -30
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Und steckt ihn vier Monate ins Gefängnis. Weil er sich *beklauen* ließ.",
+   "ort": "zelle",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "zappelt",
+     "gefuehl": "schock"
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "tuer",
+   "zahl": "4 Monate",
+   "leute": 0
+  },
+  {
+   "text": "Danach will er wirklich brav sein. Er lernt und wird der Beste der *Schule*.",
+   "ort": "schule",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "buch",
+      "wo": "hand"
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "medaille",
+     "wo": [
+      0.9,
+      0.1,
+      0.9
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "kapitel": "Das Land ohne Schule",
+   "musik": "warm"
+  },
+  {
+   "text": "Die Fee verspricht: *Morgen* wirst du ein echter Junge.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "fee",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "blick": 25
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.7,
+      0
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "zauber",
+   "leute": 0
+  },
+  {
+   "text": "Aber am Abend trifft er seinen besten Freund. Alle nennen ihn *Docht*.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "docht",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "schlau",
+     "schild": "Docht",
+     "blick": 25
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.8,
+      0
+     ],
+     "tut": "staunt",
+     "gefuehl": "neutral",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "„Dort hat die Woche sechs *Samstage* und einen Sonntag.“",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "docht",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "schlau"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "docht",
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Um Mitternacht kommt ein Wagen voller Kinder. Davor vierundzwanzig *Esel*.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "k1",
+     "wo": [
+      0.2,
+      0.2
+     ],
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "hoch": 0.7
+    },
+    {
+     "wer": "k2",
+     "wo": [
+      0.9,
+      0.3
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "hoch": 0.7
+    },
+    {
+     "wer": "kutscher",
+     "wo": [
+      1.7,
+      0.2
+     ],
+     "tut": "ruft",
+     "gefuehl": "schlau",
+     "hoch": 0.7
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kutsche",
+     "wo": [
+      0.9,
+      0.2
+     ]
+    },
+    {
+     "was": "esel",
+     "wo": [
+      -1.1,
+      0.0
+     ],
+     "dreh": -75
+    },
+    {
+     "was": "esel",
+     "wo": [
+      -2.1,
+      0.5
+     ],
+     "dreh": -75
+    }
+   ],
+   "kamera": "weit",
+   "licht": "nacht",
+   "klang": "glocke",
+   "leute": 0,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Die Esel tragen *Schuhe*. Wie Kinder.",
+   "ort": "strasse",
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      0,
+      0.2
+     ],
+     "dreh": 50
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      -0.9,
+      -0.3
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.9,
+      -0.3
+     ],
+     "farbe": "weiss"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Einer flüstert Pinocchio eine Warnung zu. Und er *weint* dabei.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "blick": 40
+    }
+   ],
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      0.6,
+      0.1
+     ],
+     "dreh": -35,
+     "bewegt": "zittert"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "musik": "tension"
+  },
+  {
+   "text": "Fünf Monate lang wird nur gespielt. Keine Bücher, keine Lehrer.",
+   "ort": "park",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.5,
+      -0.4
+     ],
+     "tut": "tanzt",
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "docht",
+     "wo": [
+      0.6,
+      -0.4
+     ],
+     "tut": "springt",
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      1.4,
+      -0.2
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "kamera": "ganz",
+   "menge": {
+    "n": 10,
+    "form": "kreis",
+    "tut": [
+     "springt",
+     "tanzt",
+     "jubelt"
+    ],
+    "gefuehl": "froh"
+   },
+   "effekt": "konfetti",
+   "leute": 0,
+   "musik": "light"
+  },
+  {
+   "text": "Dann wacht Pinocchio auf. Und fasst sich an den *Kopf*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino_o",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "ohren": "esel",
+     "waechst": true
+    }
+   ],
+   "kamera": "halb",
+   "licht": "morgen",
+   "klang": "pfiff_hoch",
+   "leute": 0
+  },
+  {
+   "text": "Docht hat auch welche. Erst lachen sie sich gegenseitig aus.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "docht",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "ohren": "esel",
+     "blick": 30
+    },
+    {
+     "wer": "pino_o",
+     "wo": [
+      0.7,
+      0
+     ],
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "ohren": "esel",
+     "blick": -30
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Dann wollen sie um Hilfe rufen. Und können nur noch schreien wie *Esel*.",
+   "ort": "zimmer",
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      -0.8,
+      0.1
+     ],
+     "dreh": 35,
+     "bewegt": "zittert"
+    },
+    {
+     "was": "esel",
+     "wo": [
+      0.9,
+      0.1
+     ],
+     "dreh": -35,
+     "bewegt": "zittert"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "morgen",
+   "effekt": "wackeln",
+   "leute": 0
+  },
+  {
+   "text": "Der Kutscher verkauft sie auf dem *Markt*. So ist er reich geworden.",
+   "ort": "platz",
+   "figuren": [
+    {
+     "wer": "kutscher",
+     "wo": [
+      0,
+      -0.1
+     ],
+     "tut": "jubelt",
+     "gefuehl": "schlau"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      -1.4,
+      0.3
+     ],
+     "dreh": 40
+    },
+    {
+     "was": "esel",
+     "wo": [
+      1.4,
+      0.3
+     ],
+     "dreh": -40
+    },
+    {
+     "was": "muenzen",
+     "wo": [
+      0.6,
+      -0.4
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "muenze"
+  },
+  {
+   "text": "Jetzt weißt du, wer da vor dem Wagen geweint hat.",
+   "ort": "strasse",
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      0,
+      0
+     ],
+     "dreh": 20
+    }
+   ],
+   "kamera": "nah",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false,
+   "pause": 0.5
+  },
+  {
+   "text": "Pinocchio muss im *Zirkus* durch Reifen springen. Bis er stürzt und lahmt.",
+   "ort": "buehne",
+   "figuren": [
+    {
+     "wer": "fresser2",
+     "wo": [
+      1.7,
+      0.5
+     ],
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "blick": -40
+    }
+   ],
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      -0.7,
+      0.2
+     ],
+     "dreh": 65,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "reifen",
+     "wo": [
+      0.7,
+      0
+     ],
+     "dreh": -60
+    }
+   ],
+   "kamera": "ganz",
+   "kapitel": "Kein Wal",
+   "musik": "tension",
+   "klang": "trommel",
+   "leute": 0,
+   "fokus": "esel"
+  },
+  {
+   "text": "Ein Mann kauft ihn billig. Er braucht nur seine Haut. Für eine *Trommel*.",
+   "ort": "platz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "wo": [
+      -1.2,
+      0
+     ],
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "blick": 35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      0.1,
+      0.2
+     ],
+     "dreh": -20
+    },
+    {
+     "was": "trommel",
+     "wo": [
+      1.3,
+      0
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Er bindet ihm einen Stein um und wirft ihn ins *Meer*.",
+   "ort": "strand",
+   "figuren": [
+    {
+     "wer": "mann",
+     "wo": [
+      -1.2,
+      0
+     ],
+     "tut": "zieht",
+     "gefuehl": "neutral",
+     "blick": 40
+    }
+   ],
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      0.5,
+      0.3
+     ],
+     "dreh": -50,
+     "bewegt": "zittert"
+    },
+    {
+     "was": "stein",
+     "wo": [
+      0.0,
+      -0.4
+     ],
+     "mass": 0.8
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "dumpf",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Nach fünfzig Minuten zieht er am Seil. Und dran hängt kein Esel, sondern *Pinocchio*.",
+   "ort": "strand",
+   "figuren": [
+    {
+     "wer": "mann",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "blick": 35
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.7,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "klang": "blop",
+   "leute": 0,
+   "fokus": "pino"
+  },
+  {
+   "text": "Fische haben ihm das Eselsfell abgefressen. Das *Holz* wollten sie nicht.",
+   "ort": "meer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "hoch": -0.6
+    }
+   ],
+   "kamera": "ganz",
+   "menge": {
+    "n": 10,
+    "was": "fisch",
+    "form": "kreis",
+    "bewegt": "huepft"
+   },
+   "leute": 0
+  },
+  {
+   "text": "Er springt zurück ins Wasser. Und dann kommt der *Hai*.",
+   "ort": "meer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      1.0,
+      -0.6
+     ],
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "hoch": -0.6,
+     "blick": -30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hai",
+     "wo": [
+      -2.4,
+      2.6
+     ],
+     "dreh": 35,
+     "bewegt": "kommt"
+    }
+   ],
+   "kamera": "weit",
+   "klang": "donner",
+   "leute": 0,
+   "katze": false,
+   "fokus": "hai",
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Kein Wal. Ein Hai, größer als ein Haus mit fünf *Stockwerken*.",
+   "ort": "meer",
+   "dinge": [
+    {
+     "was": "hai",
+     "wo": [
+      0.6,
+      2.4
+     ],
+     "dreh": -25,
+     "bewegt": "wackelt",
+     "mass": 1.15
+    },
+    {
+     "was": "haus",
+     "wo": [
+      -1.7,
+      1.0
+     ],
+     "mass": 0.5
+    }
+   ],
+   "kamera": "weit",
+   "leute": 0,
+   "katze": false,
+   "kamera2": "weit"
+  },
+  {
+   "text": "Er hat *Asthma*. Darum schläft er mit offenem Maul.",
+   "ort": "meer",
+   "dinge": [
+    {
+     "was": "hai",
+     "wo": [
+      0,
+      2.2
+     ],
+     "dreh": 20,
+     "bewegt": "wackelt"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Er schluckt Pinocchio. Und tief in seinem Bauch brennt ein kleines *Licht*.",
+   "ort": "haibauch",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.8,
+      -0.5
+     ],
+     "tut": "schleicht",
+     "gefuehl": "schock",
+     "blick": 160
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kerze",
+     "wo": [
+      -0.5,
+      1.8
+     ],
+     "mass": 1.4
+    }
+   ],
+   "kamera": "weit",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Da sitzt ein alter Mann am Tisch. Es ist *Geppetto*.",
+   "ort": "haibauch",
+   "figuren": [
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.6,
+      0.1
+     ],
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "hoch": 0.35,
+     "blick": 20
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      -0.6,
+      0.15
+     ]
+    },
+    {
+     "was": "tisch",
+     "wo": [
+      0.5,
+      0
+     ]
+    },
+    {
+     "was": "kerze",
+     "wo": [
+      0.5,
+      0,
+      0.78
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "katze": false,
+   "musik": "warm",
+   "pause": 0.4
+  },
+  {
+   "text": "Er hat ihn überall gesucht. Und sitzt hier seit zwei *Jahren*.",
+   "ort": "haibauch",
+   "figuren": [
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "hebt",
+     "gefuehl": "froh",
+     "blick": 30
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "springt",
+     "gefuehl": "froh",
+     "blick": -30
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "2 Jahre",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Er hat vom Essen auf einem verschluckten Schiff gelebt. Das ist die letzte *Kerze*.",
+   "ort": "haibauch",
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      -0.9,
+      0.3
+     ]
+    },
+    {
+     "was": "kiste",
+     "wo": [
+      1.0,
+      0.4
+     ],
+     "dreh": 30
+    },
+    {
+     "was": "kerze",
+     "wo": [
+      0,
+      0
+     ],
+     "mass": 1.5
+    }
+   ],
+   "kamera": "halb",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Jetzt trägt nicht der Vater das Kind. Jetzt trägt das Kind den *Vater*.",
+   "ort": "haibauch",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0,
+      -0.1
+     ],
+     "tut": "schleppt",
+     "gefuehl": "neutral",
+     "blick": 25
+    },
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.1,
+      0.35
+     ],
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "hoch": 0.65,
+     "blick": 25
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0,
+   "katze": false
+  },
+  {
+   "text": "Sie schleichen zum Maul. Da muss der Hai *niesen*, und sie fliegen zurück.",
+   "ort": "haibauch",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.6,
+      0
+     ],
+     "tut": "faellt",
+     "gefuehl": "schock",
+     "bewegt": "fliegt"
+    },
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.6,
+      0.1
+     ],
+     "tut": "faellt",
+     "gefuehl": "schock",
+     "bewegt": "fliegt"
+    }
+   ],
+   "kamera": "weit",
+   "effekt": "wackeln",
+   "klang": "niesen",
+   "leute": 0,
+   "katze": false,
+   "kamera2": "weit"
+  },
+  {
+   "text": "Beim zweiten Mal schaffen sie es.",
+   "ort": "meer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      0.2,
+      0
+     ],
+     "tut": "zappelt",
+     "gefuehl": "froh",
+     "hoch": -0.6,
+     "blick": 30
+    },
+    {
+     "wer": "gep_k",
+     "wo": [
+      -0.7,
+      0.1
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "hoch": -0.55,
+     "blick": 30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "mond",
+     "wo": [
+      1.8,
+      4,
+      3.2
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "nacht",
+   "leute": 0,
+   "katze": false,
+   "klang": "blop"
+  },
+  {
+   "text": "Geppetto ist krank. Er braucht jeden Tag ein Glas *Milch*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "gep_k",
+     "wo": [
+      0,
+      0.25
+     ],
+     "tut": "schlaeft",
+     "gefuehl": "traurig",
+     "hoch": 0.55
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bett",
+     "wo": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "was": "kerze",
+     "wo": [
+      1.4,
+      0.2
+     ]
+    }
+   ],
+   "kamera": "oben",
+   "licht": "abend",
+   "kapitel": "Fünfzig Münzen",
+   "musik": "warm",
+   "leute": 0,
+   "kamera2": "halb"
+  },
+  {
+   "text": "Dafür zieht Pinocchio jeden Tag hundert Eimer Wasser aus einem *Brunnen*.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "zieht",
+     "gefuehl": "neutral",
+     "blick": 35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brunnen",
+     "wo": [
+      0.6,
+      0.2
+     ]
+    },
+    {
+     "was": "waschzuber",
+     "wo": [
+      -1.5,
+      0.2
+     ],
+     "mass": 0.7
+    }
+   ],
+   "kamera": "ganz",
+   "zahl": "100 Eimer",
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Im Stall findet er einen sterbenden *Esel*. Es ist Docht.",
+   "ort": "werkstatt",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "kniet",
+     "gefuehl": "traurig",
+     "blick": 35
+    }
+   ],
+   "dinge": [
+    {
+     "was": "esel",
+     "wo": [
+      0.6,
+      0.1
+     ],
+     "dreh": -40,
+     "bewegt": "zittert"
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0,
+   "katze": false,
+   "pause": 0.5
+  },
+  {
+   "text": "Pinocchio macht weiter, über fünf Monate. Er spart *fünfzig* Münzen für eine neue Jacke.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "blick": 20
+    }
+   ],
+   "dinge": [
+    {
+     "was": "muenzen",
+     "wo": [
+      0.7,
+      0
+     ],
+     "mass": 1.2
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "klang": "muenze",
+   "zahl": "50",
+   "leute": 0
+  },
+  {
+   "text": "Dann hört er, dass die Fee krank ist und nichts zu essen hat.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "bote",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "traurig",
+     "blick": 25
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.7,
+      0
+     ],
+     "tut": "erschrickt",
+     "gefuehl": "traurig",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Er gibt alles her. Die *Jacke* ist ihm egal.",
+   "ort": "strasse",
+   "figuren": [
+    {
+     "wer": "pino",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "tut": "haelt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "muenzen",
+      "wo": "hand"
+     },
+     "blick": 25
+    },
+    {
+     "wer": "bote",
+     "wo": [
+      0.8,
+      0
+     ],
+     "tut": "verbeugt",
+     "gefuehl": "froh",
+     "blick": -25
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "abend",
+   "leute": 0,
+   "klang": "muenze"
+  },
+  {
+   "text": "Am nächsten Morgen wacht er auf. Und ist ein echter *Junge*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "junge",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "staunt",
+     "gefuehl": "froh"
+    }
+   ],
+   "kamera": "halb",
+   "licht": "morgen",
+   "klang": "zauber",
+   "leute": 0
+  },
+  {
+   "text": "Neben ihm lehnt eine alte Holzpuppe am Stuhl. Mit hängendem *Kopf*.",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "junge",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "tut": "schaut",
+     "gefuehl": "neutral",
+     "blick": 40
+    },
+    {
+     "wer": "pino",
+     "wo": [
+      0.7,
+      0.05
+     ],
+     "tut": "traurig",
+     "gefuehl": "neutral",
+     "hoch": 0.05
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0.7,
+      0.2
+     ]
+    }
+   ],
+   "kamera": "ganz",
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "„Wie *lächerlich* ich war, als ich eine Puppe war.“",
+   "ort": "zimmer",
+   "figuren": [
+    {
+     "wer": "junge",
+     "wo": [
+      0,
+      0
+     ],
+     "tut": "redet",
+     "gefuehl": "froh"
+    }
+   ],
+   "kamera": "halb",
+   "sagt": "junge",
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Das Buch gibt es heute in über zweihundert *Sprachen*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "karte": {
+    "von": [
+     12,
+     43,
+     40
+    ],
+    "nach": "welt",
+    "laender": {
+     "Italy": "gelb",
+     "Germany": "rot",
+     "Japan": "rot",
+     "Brazil": "rot",
+     "United States of America": "rot",
+     "India": "rot",
+     "France": "rot",
+     "China": "rot",
+     "Egypt": "rot"
+    }
+   },
+   "zahl": "über 200",
+   "zahl_text": "Sprachen"
+  },
+  {
+   "text": "Und warum lebt er nun? Weil Kinder einen *Brief* geschrieben haben.",
+   "ort": "schule",
+   "figuren": [
+    {
+     "wer": "k2",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "tut": "haelt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "brief",
+      "wo": "hand"
+     },
+     "blick": 15
+    },
+    {
+     "wer": "k1",
+     "wo": [
+      0.7,
+      0
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "brief",
+      "wo": "hand_l"
+     },
+     "blick": -15
+    }
+   ],
+   "kamera": "ganz",
+   "leute": 0
+  },
+  {
+   "text": "Ohne sie wäre an der großen Eiche *Schluss* gewesen.",
+   "ort": "wiese",
+   "figuren": [
+    {
+     "wer": "junge",
+     "wo": [
+      -0.5,
+      -0.2
+     ],
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "blick": 15
+    },
+    {
+     "wer": "gep",
+     "wo": [
+      0.5,
+      -0.2
+     ],
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "blick": -15
+    }
+   ],
+   "dinge": [
+    {
+     "was": "eiche",
+     "wo": [
+      0,
+      0.9
+     ],
+     "mass": 1.25
+    }
+   ],
+   "kamera": "weit",
+   "licht": "abend",
+   "leute": 0,
+   "pause": 0.6,
+   "kamera2": "ganz"
+  }
+ ],
+ "shorts": [
+  {
+   "datei": "kindheitkurz-0001-kapitel-fuenfzehn",
+   "titel": "Warum stirbt Pinocchio in Kapitel 15? 🪵",
+   "beschreibung": "In der ersten Fassung war Pinocchio tot. Kinder haben ihn mit Briefen zurückgeholt. Erzählt nach dem Buch von Carlo Collodi. Die Szenen sind nachgespielt. Die Stimme ist synthetisch.",
+   "tags": [
+    "pinocchio",
+    "collodi",
+    "kindheit",
+    "buch",
+    "original",
+    "maerchen",
+    "geschichte",
+    "briefe",
+    "italien"
+   ],
+   "frage": "Hättest du auch einen Brief geschrieben?",
+   "musik": "tension",
+   "szenen": [
+    {
+     "szene": 2,
+     "text": "Im echten Buch ist Pinocchio nach fünfzehn Kapiteln *tot*.",
+     "figuren": [
+      {
+       "wer": "pino",
+       "wo": [
+        0.1,
+        -1.1
+       ],
+       "tut": "erschrickt",
+       "gefuehl": "schock",
+       "nase": 2,
+       "blick": -15
+      }
+     ],
+     "kamera": "nah",
+     "kamera2": "halb",
+     "fokus": "pino"
+    },
+    {
+     "szene": 5,
+     "text": "Und sein Autor wollte das genau so."
+    },
+    11,
+    {
+     "szene": 13,
+     "text": "„Ich schicke dir diese Kinderei.“"
+    },
+    15,
+    {
+     "szene": 56,
+     "text": "Darin jagen zwei Räuber eine *Holzpuppe* durch die Nacht."
+    },
+    65,
+    68,
+    70,
+    71,
+    72,
+    74,
+    75,
+    {
+     "szene": 131,
+     "text": "Pinocchio lebt, weil *Kinder* Briefe geschrieben haben."
+    },
+    {
+     "szene": 3,
+     "text": "Sonst wüsste heute wohl keiner mehr:"
+    }
+   ]
+  },
+  {
+   "datei": "kindheitkurz-0002-die-grille",
+   "titel": "Was hat Pinocchio mit der Grille gemacht? 🦗",
+   "beschreibung": "Im Buch lebt die sprechende Grille nur bis Kapitel 4. Erzählt nach dem Buch von Carlo Collodi. Die Szenen sind nachgespielt. Die Stimme ist synthetisch.",
+   "tags": [
+    "pinocchio",
+    "collodi",
+    "kindheit",
+    "buch",
+    "original",
+    "maerchen",
+    "geschichte",
+    "grille",
+    "hammer"
+   ],
+   "frage": "Wusstest du, was mit der Grille passiert?",
+   "musik": "tension",
+   "szenen": [
+    0,
+    {
+     "szene": 3,
+     "text": "Es ist *Pinocchio*. Der aus dem Buch."
+    },
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    {
+     "szene": 54,
+     "text": "Später steht ihr *Geist* im Wald. Sie warnt ihn noch einmal."
+    },
+    {
+     "szene": 55,
+     "text": "Er hört wieder nicht."
+    },
+    {
+     "szene": 81,
+     "text": "Und eines Tages sitzt sie als Arzt an seinem Bett. Sie sagt: Den *kenne* ich."
+    },
+    {
+     "szene": 82,
+     "text": "Denn vergessen hat sie es nie:"
+    }
+   ]
+  },
+  {
+   "datei": "kindheitkurz-0003-die-nase",
+   "titel": "Wächst Pinocchios Nase nur beim Lügen? 👃",
+   "beschreibung": "Im Buch wächst die Nase schon, bevor Pinocchio überhaupt gelogen hat. Erzählt nach dem Buch von Carlo Collodi. Die Szenen sind nachgespielt. Die Stimme ist synthetisch.",
+   "tags": [
+    "pinocchio",
+    "collodi",
+    "kindheit",
+    "buch",
+    "original",
+    "maerchen",
+    "geschichte",
+    "nase",
+    "lügen"
+   ],
+   "frage": "Was war deine schlechteste Ausrede?",
+   "musik": "light",
+   "szenen": [
+    {
+     "szene": 25,
+     "text": "Pinocchios Nase wächst zuerst ganz ohne *Lüge*."
+    },
+    {
+     "szene": 26,
+     "text": "Geppetto schneidet sie ab. Sie wächst einfach *weiter*."
+    },
+    27,
+    {
+     "szene": 82,
+     "text": "Viel später fragt ihn eine Fee, wo sein *Gold* ist."
+    },
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    {
+     "szene": 89,
+     "text": "Und was macht er mit dem Gold? Er vergräbt es auf einem *Feld*."
+    },
+    90,
+    {
+     "szene": 22,
+     "text": "Und Geppetto? Der hätte es gleich wissen können:"
+    }
+   ]
+  },
+  {
+   "datei": "kindheitkurz-0004-maedchen-am-fenster",
+   "titel": "Wer ist das Mädchen am Fenster? 🌙",
+   "beschreibung": "Die unheimlichste Szene aus dem echten Pinocchio stand in einer Zeitung für Kinder. Erzählt nach dem Buch von Carlo Collodi. Die Szenen sind nachgespielt. Die Stimme ist synthetisch.",
+   "tags": [
+    "pinocchio",
+    "collodi",
+    "kindheit",
+    "buch",
+    "original",
+    "maerchen",
+    "geschichte",
+    "gruselig",
+    "fee"
+   ],
+   "frage": "Würdest du das Kindern vorlesen?",
+   "musik": "tension",
+   "szenen": [
+    {
+     "szene": 60,
+     "text": "Dieses Mädchen sagt, dass es *tot* ist.",
+     "sagt": ""
+    },
+    {
+     "szene": 63,
+     "text": "Und das steht in einem Buch für *Kinder*."
+    },
+    {
+     "szene": 56,
+     "text": "Pinocchio läuft nachts durch den Wald. Hinter ihm zwei schwarze *Säcke*."
+    },
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    {
+     "szene": 76,
+     "text": "Der Autor wollte hier aufhören. Aber die Kinder schreiben *Briefe*."
+    },
+    77,
+    78,
+    {
+     "szene": 7,
+     "text": "Seitdem weiß keiner mehr, was am Anfang stand:"
+    }
+   ]
+  },
+  {
+   "datei": "kindheitkurz-0005-land-ohne-schule",
+   "titel": "Was passiert im Land ohne Schule? 🫏",
+   "beschreibung": "Sechs Samstage, ein Sonntag, keine Lehrer. Der Preis dafür steht im echten Pinocchio. Erzählt nach dem Buch von Carlo Collodi. Die Szenen sind nachgespielt. Die Stimme ist synthetisch.",
+   "tags": [
+    "pinocchio",
+    "collodi",
+    "kindheit",
+    "buch",
+    "original",
+    "maerchen",
+    "geschichte",
+    "esel",
+    "schule",
+    "docht"
+   ],
+   "frage": "Wärst du mitgefahren?",
+   "musik": "light",
+   "szenen": [
+    {
+     "szene": 100,
+     "text": "In diesem Land gibt es keine *Schule*. Und das hat einen Haken."
+    },
+    {
+     "szene": 95,
+     "text": "Pinocchio hört davon von seinem besten Freund *Docht*."
+    },
+    96,
+    97,
+    98,
+    99,
+    {
+     "szene": 100,
+     "text": "Fünf Monate lang wird nur gespielt."
+    },
+    101,
+    102,
+    103,
+    104,
+    105,
+    {
+     "szene": 123,
+     "text": "Docht bleibt ein Esel. Für immer."
+    },
+    {
+     "szene": 97,
+     "text": "Und um Mitternacht hält der Wagen vor dem nächsten Kind:"
+    }
+   ]
+  },
+  {
+   "datei": "kindheitkurz-0006-kein-wal",
+   "titel": "War es bei Pinocchio wirklich ein Wal? 🦈",
+   "beschreibung": "Im Buch sitzt Geppetto zwei Jahre lang in einem Hai mit Asthma. Erzählt nach dem Buch von Carlo Collodi. Die Szenen sind nachgespielt. Die Stimme ist synthetisch.",
+   "tags": [
+    "pinocchio",
+    "collodi",
+    "kindheit",
+    "buch",
+    "original",
+    "maerchen",
+    "geschichte",
+    "hai",
+    "wal",
+    "meer"
+   ],
+   "frage": "Hast du auch immer an einen Wal gedacht?",
+   "musik": "tension",
+   "szenen": [
+    {
+     "szene": 112,
+     "text": "Das war nie ein Wal. Das war ein *Hai*."
+    },
+    111,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    {
+     "szene": 121,
+     "text": "Zu Hause pflegt Pinocchio ihn gesund."
+    },
+    {
+     "szene": 127,
+     "text": "Und wird dafür ein echter *Junge*."
+    },
+    {
+     "szene": 4,
+     "text": "So steht es im Buch von 1883. Da steht auch:"
+    }
+   ]
+  }
+ ]
+}

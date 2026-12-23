@@ -17,8 +17,8 @@ import pruefen as pc_pruefen  # noqa: E402
 
 VORNE = "schief"
 LANG = ("reich", "rich", "kindheit")   # Kanäle mit langen Videos im Querformat, so fängt auch der Dateiname an
-DRAUSSEN = ("strasse", "platz", "park", "wiese", "strand", "dach", "wolken", "stadion", "laufbahn", "fluss", "friedhof", "bahnhof")
-INNEN = ("zimmer", "kueche", "schule", "laden", "amt", "werkstatt", "fabrik", "buero", "kabine", "zelle", "bunker", "wohnzimmer", "buehne")
+DRAUSSEN = ("strasse", "platz", "park", "wiese", "strand", "dach", "wolken", "stadion", "laufbahn", "fluss", "friedhof", "bahnhof", "meer")
+INNEN = ("zimmer", "kueche", "schule", "laden", "amt", "werkstatt", "fabrik", "buero", "kabine", "zelle", "bunker", "wohnzimmer", "buehne", "haibauch")
 ORTE = DRAUSSEN + INNEN
 BLICKE = ("welt", "europa", "deutschland", "amerika", "asien", "afrika")   # Ausschnitte der Landkarte, sonst [Länge, Breite, Breite des Bilds in Grad]
 LICHT = ("tag", "morgen", "abend", "nacht", "regen")
@@ -62,6 +62,11 @@ def _trage(x, o, f):
             f.append(f"{o}: traegt „{q.get('was')}“ unbekannt")
         if q.get("wo", "ruecken") not in AN:
             f.append(f"{o}: traegt.wo: {', '.join(AN)}")
+
+
+def _nase(w):
+    w = w if isinstance(w, list) else [w, w]
+    return len(w) == 2 and all(isinstance(q, (int, float)) and .5 <= q <= 12 for q in w)
 
 
 def ist_lang(d):
@@ -149,12 +154,14 @@ def pruefe(d):
     if not 1 <= len(leute) <= (45 if lang else 14 if aus else 7):
         f.append("figuren: 1 bis " + ("45" if lang else "14" if aus else "7"))
     for n, x in leute.items():
-        for feld, ok in (("haare", figur.HAARE), ("hut", figur.HUETE), ("groesse", ("kind", "klein", "mittel", "gross"))):
+        for feld, ok in (("haare", figur.HAARE), ("hut", (*figur.HUETE, "teig")), ("ohren", ("esel", "spitz")), ("groesse", ("kind", "klein", "mittel", "gross"))):
             if x.get(feld) is not None and x[feld] not in ok:
                 f.append(f"Figur {n}: {feld} „{x[feld]}“ unbekannt, erlaubt: {', '.join(ok)}")
         for feld in FIGURFELDER:
             if x.get(feld) is not None and not pc_pruefen._farbe(x[feld]):
                 f.append(f"Figur {n}: Farbe „{x[feld]}“ unbekannt")
+        if not _nase(x.get("nase", 1)):
+            f.append(f"Figur {n}: nase 0.5 bis 12 oder [von, bis]")
         if not 0.75 <= float(x.get("stimme", 1)) <= 1.35:
             f.append(f"Figur {n}: stimme 0.75 bis 1.35")
         if x.get("traegt"):
@@ -197,6 +204,8 @@ def pruefe(d):
         for x in s.get("figuren", []):
             if x.get("wer") not in leute:
                 f.append(f"{o}: Figur „{x.get('wer')}“ fehlt oben unter figuren")
+            if not _nase(x.get("nase", 1)) or x.get("ohren", "esel") not in ("esel", "spitz"):
+                f.append(f"{o}: nase 0.5 bis 12 oder [von, bis], ohren „esel“ oder „spitz“")
             if x.get("als") and x["als"] not in leute:
                 f.append(f"{o}: als „{x['als']}“ fehlt oben unter figuren")
             if x.get("tut", "steht") not in TUT:
