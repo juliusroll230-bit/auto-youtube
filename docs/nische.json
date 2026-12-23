@@ -1,6 +1,6 @@
 {
- "videos": 163,
- "median": 839,
+ "videos": 166,
+ "median": 837,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -10,7 +10,7 @@
   },
   {
    "value": "Warum …?",
-   "videos": 59,
+   "videos": 62,
    "median": 882,
    "faktor": 1.05
   },
@@ -29,8 +29,8 @@
   {
    "value": "Aussage/Fakt",
    "videos": 49,
-   "median": 552,
-   "faktor": 0.66
+   "median": 562,
+   "faktor": 0.67
   },
   {
    "value": "Frage",
@@ -48,7 +48,7 @@
  "themenfeld": [
   {
    "value": "Körper & Sinne",
-   "videos": 61,
+   "videos": 63,
    "median": 890,
    "faktor": 1.06
   },
@@ -62,7 +62,7 @@
    "value": "Natur & Erde",
    "videos": 10,
    "median": 758,
-   "faktor": 0.9
+   "faktor": 0.91
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -84,7 +84,7 @@
   },
   {
    "value": "Weltall",
-   "videos": 7,
+   "videos": 8,
    "median": 487,
    "faktor": 0.58
   },
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 87,
+   "videos": 90,
    "median": 868,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "ohne",
@@ -112,14 +112,14 @@
  "hook_art": [
   {
    "value": "Zahl/Rekord",
-   "videos": 11,
+   "videos": 12,
    "median": 877,
    "faktor": 1.05
   },
   {
    "value": "Frage an dich",
-   "videos": 78,
-   "median": 885,
+   "videos": 80,
+   "median": 882,
    "faktor": 1.05
   },
   {
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 135,
-   "median": 868,
-   "faktor": 1.03
+   "videos": 138,
+   "median": 867,
+   "faktor": 1.04
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -211,17 +211,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+   "views": 1067,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
    "views": 1064,
    "typ": "Trend-Witz",
    "skript": "seed/0481-witz-block-stadt-baeume-haende.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "In dieser Stadt schaut niemand nach oben 👀",
-   "views": 1061,
-   "typ": "Horror",
-   "skript": "seed/0390-stadt-block-nicht-nach-oben.json",
    "welt": "Blockwelt"
   }
  ],
@@ -278,9 +278,16 @@
   {
    "slug": "erklaert-block-honig-verdirbt-nicht",
    "title": "Warum wird Honig nie schlecht? 🍯",
-   "views": 1021,
+   "views": 1023,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
+  },
+  {
+   "slug": "fakten-block-eiffelturm-waechst",
+   "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
+   "views": 1017,
+   "typ": "Fakten-Short",
+   "skript": "seed/0479-fakten-block-eiffelturm-waechst.json"
   },
   {
    "slug": "witz-block-stadt-zehntausend-schritte",
@@ -288,15 +295,8 @@
    "views": 1014,
    "typ": "Trend-Witz",
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
-  },
-  {
-   "slug": "erklaert-warum-augenringe",
-   "title": "Warum bekommst du Augenringe? 😴",
-   "views": 1014,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0374-erklaert-warum-augenringe.json"
   }
  ],
- "updated_at": "2026-12-23T10:14:41+00:00",
+ "updated_at": "2026-12-23T15:20:01+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
