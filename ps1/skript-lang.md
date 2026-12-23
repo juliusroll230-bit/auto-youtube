@@ -6,7 +6,7 @@ Datei `ps1/lang/<kanal>-NNNN-kurzer-name.json`. Vorbilder: `reich-0001-adidas-ge
 **Kanäle**
 - `reich` („Klotz und Kohle“, deutsch, Samstag 17 Uhr) und `rich` („Blocky Billions“, englisch, Sonntag 20 Uhr): wie bekannte Marken und die Menschen dahinter reich wurden. **Nur Marken, die jedes Kind kennt.** Das englische Video ist dasselbe Thema mit denselben Szenen,
   aber neu erzählt in natürlichem Englisch: Text je Szene, Titel, Beschreibung, Kapitel, Schilder und Zahlen.
-- `kindheit` (Kanal noch offen): „Du kennst die Serie. Das echte Buch ist ganz anders.“ Nur Bücher, deren Urheberrecht abgelaufen ist (Autor über 70 Jahre tot), eigene Figuren, nie Aussehen, Namen, Lieder oder Bilder aus einer Serie. Für Jugendliche und Erwachsene, nicht „für Kinder“.
+- `kindheit` („Kindheit ungekürzt“, deutsch, jeden zweiten Sonntag 17 Uhr): „Du kennst die Serie. Das echte Buch ist ganz anders.“ Nur Bücher, deren Urheberrecht abgelaufen ist (Autor über 70 Jahre tot), eigene Figuren, nie Aussehen, Namen, Lieder oder Bilder aus einer Serie. Für Jugendliche und Erwachsene, nicht „für Kinder“.
 
 **Jedes Video braucht eine eigene Geschichte.** YouTube zahlt nichts für Massenware: nie denselben Aufbau mit anderen Namen. Vorher alle Titel und die Kapitel in `ps1/lang/` lesen und eine andere Frage, eine andere Reihenfolge und ein anderes Ende wählen.
 
@@ -40,6 +40,12 @@ Datei `ps1/lang/<kanal>-NNNN-kurzer-name.json`. Vorbilder: `reich-0001-adidas-ge
 **Bilder:** Jeder Satz bekommt genau sein Bild. Wer „Bäcker“ hört, sieht einen Bäcker. Nie zwei gleiche Bilder hintereinander. Bei zwei Figuren `kamera` „ganz“, sonst sind Köpfe abgeschnitten.
 
 **Katze mit blauem Eimer** (unser Markenzeichen): versteckt die App selbst, etwa alle 25 Szenen einmal, nie in ernsten Szenen. Passt sie gar nicht: `"katze": false`.
+
+**Shorts aus der Geschichte (Pflicht, genau 4 je langes Video):** Feld `shorts`, eine Liste. Der Server baut sie selbst im Hochformat und postet sie auf demselben Kanal, sobald das lange Video online ist.
+Je Short: `datei` („reichkurz-0005-kurzer-name“, bei `rich` „richkurz-…“, bei `kindheit` „kindheitkurz-…“, Nummern laufen über alle Geschichten weiter), `titel`, `beschreibung`, `tags`, `frage`, `musik` und `szenen` (12 bis 17, 40 bis 58 Sekunden).
+`szenen` mischt Nummern aus der Geschichte (die erste Szene ist 0), `{"szene": 116, "text": "…"}` (dasselbe Bild, anderer Satz) und ganz eigene Szenen. Nimm möglichst viele Sätze unverändert: Die sind schon gesprochen und kosten nichts mehr.
+Jeder Short ist eine eigene kleine Geschichte, die man ohne das lange Video versteht: erster Satz = das seltsamste Bild (höchstens 14 Wörter), dann wer und wo, dann das Problem, die Auflösung kurz vor Schluss. Der letzte Satz endet mit Doppelpunkt und läuft in den ersten zurück.
+Ansehen: `python3 -m ps1.film blatt <datei>.json bild.png reichkurz-0001-peles-schuhe`.
 
 **Prüfen:** `python3 -m ps1.film check ps1/lang/<datei>.json` (ok und ohne Hinweise), dann `python3 -m ps1.film blatt <datei>.json bild.png`, jedes Bild ansehen und gegen den Satz halten.
 **Varianten:** Hat ein langes Video 10.000 Aufrufe, sind die nächsten Skripte Varianten davon (`"variante_von"`): gleiche Art Geschichte (z. B. zwei Familien im Streit), neue Marke, neuer Aufbau.

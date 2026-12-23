@@ -34,8 +34,18 @@ def name(kanal):
 
 
 def skripte(kanal):
-    """Alle lesbaren Skripte des Kanals, Nummer aufsteigend."""
-    out = []
+    """Alle lesbaren Skripte des Kanals, Nummer aufsteigend. Shorts-Reihe („zu“): die Shorts aller langen Geschichten, die schon online sind."""
+    zu, out = di.KANAELE[kanal].get("zu"), []
+    if zu:
+        from ps1 import film
+        online = {n for n, v in (store.read(di.STATE_FILE, {}) or {}).items() if v.get("status") == "hochgeladen"}
+        for d in skripte(zu):
+            if d["datei"] in online:
+                try:
+                    out += [k for k in film.kurz(d) if di.valid_name(k["datei"]) and k["datei"].startswith(kanal + "-")]
+                except (IndexError, KeyError, TypeError, AttributeError):      # kaputte Liste: nur die Shorts fallen aus
+                    continue
+        return out
     for p in nachschub.dateien(*((LANG, DIR_LANG) if di.KANAELE[kanal].get("lang") else (ORDNER, DIR))):
         n = os.path.basename(p)[:-5]
         if not n.startswith(kanal + "-") or not di.valid_name(n):
@@ -127,9 +137,10 @@ def baue(kanal, sk, tts, cfg):
         meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge") if sk.get(k)}
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)
-        elif katzenfrage(sk):
-            meta["beschreibung"] = "\n".join(q for q in (sk.get("beschreibung"), katzenfrage(sk)) if q)
-        return di.aufnehmen({**meta, "kanal": kanal, "sprache": sk.get("sprache", "de"), "kategorie": str(sk.get("kategorie") or ("27" if sk.get("laenge") == "lang" else "24")), "fuer_kinder": False}, mp4)
+        else:
+            ganz = ("The whole story is on the channel." if sk.get("sprache") == "en" else "Die ganze Geschichte gibt es auf dem Kanal.") if sk.get("ausschnitt") else ""
+            meta["beschreibung"] = "\n".join(q for q in (sk.get("beschreibung"), ganz, katzenfrage(sk)) if q)
+        return di.aufnehmen({**meta, "kanal": kanal, "sprache": sk.get("sprache", "de"), "kategorie": str(sk.get("kategorie") or ("27" if sk.get("laenge") == "lang" or sk.get("ausschnitt") else "24")), "fuer_kinder": False}, mp4)
     except elevenlabs.Wartet as e:      # am Skript liegt es nicht, der Versuch zählt nicht
         stimmen.ausfall(str(e))
         return {"ok": False, "wartet": True, "fehler": str(e)}
@@ -147,4 +158,5 @@ def baue(kanal, sk, tts, cfg):
 
 def stand():
     """Für den Skript-Wächter: {Name: (sendet gerade, Skripte ohne Video + fertige Videos, Videos am Tag)}."""
-    return {name(k): (bool(di.zugang(k)) and not di.einstellungen(k)["pause"], len(offen(k)) + vorrat(k), di.am_tag(k)) for k in kanaele()}
+    return {name(k): (bool(di.zugang(k)) and not di.einstellungen(k)["pause"], len(offen(k)) + vorrat(k), di.am_tag(k)) for k in kanaele()
+            if not di.KANAELE[k].get("zu")}

@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory() as ordner:
     assert len(zahl) == 2 and np.array_equal(a, b2) and len(os.listdir(elevenlabs.MERKEN)) == 2
     elevenlabs.aufraeumen()
     assert len(os.listdir(elevenlabs.MERKEN)) == 2
-    elevenlabs.aufraeumen(time.time() + 11 * 86400)
+    elevenlabs.aufraeumen(time.time() + (elevenlabs.MERKEN_TAGE + 1) * 86400)
     assert not os.listdir(elevenlabs.MERKEN)
     elevenlabs.MERKEN = None
 

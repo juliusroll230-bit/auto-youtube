@@ -46,6 +46,11 @@ KANAELE = {
     "rich": {"name": "Blocky Billions", "freigabe": False, "slots": (20,), "tage": (6,), "woche": 0, "umbau": "nature", "auftritt": "Blocky Billions", "sprache": "en", "server": "ps1", "lang": True},
     "kindheit": {"name": "Kindheit ungekürzt", "freigabe": False, "slots": (17,), "tage": (6,), "woche": 1, "umbau": "relax", "auftritt": "Kindheit ungekürzt", "sprache": "de", "server": "ps1", "lang": True,
                  "alt_privat": "UC5alA3gCs-uH1kEZAzSzGqQ"},
+    # Shorts aus den langen Geschichten (Julius 23.12.2026: „das dann noch praktisch als Shorts“): derselbe YouTube-Kanal („zu“), eigene Sendezeiten.
+    # Bis zu vier je Geschichte, und erst, wenn das lange Video online ist.
+    "reichkurz": {"name": "Klotz und Kohle, Shorts", "freigabe": False, "slots": (17,), "tage": (0, 1, 3, 4), "sprache": "de", "server": "ps1", "zu": "reich"},
+    "richkurz": {"name": "Blocky Billions, Shorts", "freigabe": False, "slots": (20,), "tage": (2, 4), "sprache": "en", "server": "ps1", "zu": "rich"},
+    "kindheitkurz": {"name": "Kindheit ungekürzt, Shorts", "freigabe": False, "slots": (17,), "tage": (2, 4), "sprache": "de", "server": "ps1", "zu": "kindheit"},
 }
 
 
@@ -61,7 +66,7 @@ def einstellungen(kanal):
     cfg = store.config()
     own = (cfg.get("pc_kanaele") or {}).get(kanal) or {}
     slots = (cfg.get(SLOTS_KEY) if kanal == "durchblick" else None) or own.get("slots") or std["slots"]
-    return {"name": std["name"], "freigabe": bool(own.get("freigabe", std["freigabe"])), "pause": bool(own.get("pause", False)),
+    return {"name": std["name"], "freigabe": bool(own.get("freigabe", std["freigabe"])), "pause": bool(own.get("pause", False)) or bool(std.get("zu") and einstellungen(std["zu"])["pause"]),
             "slots": [int(h) for h in slots], "tage": list(std.get("tage") or ()), "woche": std.get("woche"), "lang": bool(std.get("lang"))}
 
 
@@ -116,7 +121,7 @@ def umwandeln():
 def zugang(kanal, cfg=None):
     """YouTube-Zugang für den Kanal oder None. Fehlt der eigene, gilt „ersatz“ (In this town: Tiny Town Tales)."""
     cfg = cfg or store.config()
-    x = (cfg.get("xk") or {}).get(kanal) or {}
+    x = (cfg.get("xk") or {}).get(KANAELE[kanal].get("zu") or kanal) or {}
     tok = "" if x.get("expired") else x.get("token")
     ersatz = KANAELE[kanal].get("ersatz")
     if not tok and not x.get("expired") and ersatz:
@@ -449,11 +454,11 @@ def overview():
         oben = gewinner.videos(k, states)
         geplant = sorted(v["zeit"] for v in mine if v["status"] == "geplant" and v.get("zeit"))
         eigener = bool(((store.config().get("xk") or {}).get(k) or {}).get("token"))
-        kanaele.append({"id": k, **einstellungen(k), "verbunden": bool(zugang(k)), "ersatz": bool(zugang(k)) and not eigener,
+        kanaele.append({"id": k, **einstellungen(k), "verbunden": bool(zugang(k)), "ersatz": bool(zugang(k)) and not eigener and not KANAELE[k].get("zu"),
                         "wartet": sum(1 for w in waiting if w["kanal"] == k), "geplant": len(geplant),
                         "naechstes": geplant[0] if geplant else None,
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
-                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")),
+                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "zu": KANAELE[k].get("zu"),
                         "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben, *gewinner.grenzen(k))})
     return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele,
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
