@@ -1,0 +1,140 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-schotter-gleise",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum liegen unter Zügen lose Steine? 🚂",
+  "description": "Blockwelt-Technik: Tonnenschwere Züge fahren auf losen Steinen, und genau das hält das Gleis. Szene nachgespielt, die Fakten sind echt.\n\n#technik #zug #gleise #wissen #shorts",
+  "tags": [
+    "technik",
+    "zug",
+    "gleise",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau",
+    "beruf": "arbeiter"
+  },
+  "stimmung": "neugierig",
+  "frage": "Hast du dir die Steine schon mal genau angesehen?",
+  "thumb_text": [
+    "Lose Steine | halten Züge",
+    "Bis 60 Grad"
+  ],
+  "ende": "loop",
+  "format": "technik",
+  "quellen": [
+    "https://www.ingenieur.de/technik/fachbereiche/verkehr/wenn-schienen-60-c-heiss-werden-wie-hitzefest-ist-die-bahn/",
+    "https://www.srf.ch/news/schweiz/massnahmen-gegen-hitze-sbb-setzt-loeschzuege-zur-gleiskuehlung-ein",
+    "https://www.gamestar.de/artikel/steine-gleise-gleisbett,3441730.html"
+  ],
+  "segments": [
+    {
+      "text": "Niemand schraubt sie fest: Unter dem *Zug* liegen lose Steine. Warum?",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "zug",
+        "bewegung": "faehrt",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Lose Steine? Das rutscht doch alles weg!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "angst",
+          "aktion": "haende",
+          "beruf": "arbeiter"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Schau hin: Jeder Stein hat scharfe Kanten.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🪨",
+        "text": "Nie rund"
+      }
+    },
+    {
+      "text": "Aber dann kommt der Sommer, und die Schienen werden bis zu *60 Grad* heiß.",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "zug",
+        "bewegung": "wackelt",
+        "blick": "seite"
+      }
+    },
+    {
+      "text": "Heißer Stahl dehnt sich aus. Er will zur Seite.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🌡️"
+      }
+    },
+    {
+      "text": "Und was hält ihn jetzt fest?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "denkt",
+          "beruf": "arbeiter"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Regen läuft durch die Lücken, Stöße werden weicher.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "🌧️",
+        "text": "Wasser fließt ab"
+      }
+    },
+    {
+      "text": "Die Kanten *verhaken* sich, und so halten die losen Steine das Gleis an seinem Platz.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🪨"
+      }
+    },
+    {
+      "text": "Schau an der nächsten Schranke mal genau hin:",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "zug",
+        "bewegung": "faehrt",
+        "blick": "vorne"
+      }
+    }
+  ]
+}

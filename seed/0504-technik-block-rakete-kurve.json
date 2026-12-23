@@ -1,0 +1,148 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-rakete-kurve",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum fliegen Raketen nicht gerade nach oben? 🚀",
+  "description": "Blockwelt-Technik: Kurz nach dem Start kippt jede Rakete zur Seite, und das mit voller Absicht. Szene nachgespielt, die Fakten sind echt.\n\n#technik #rakete #weltall #wissen #shorts",
+  "tags": [
+    "technik",
+    "rakete",
+    "weltall",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Würdest du in einer Rakete mitfliegen?",
+  "thumb_text": [
+    "Sie kippt | mit Absicht",
+    "Hoch allein reicht nicht"
+  ],
+  "ende": "loop",
+  "format": "technik",
+  "quellen": [
+    "https://www.skyatnightmagazine.com/space-missions/why-do-rockets-not-launch-straight-up",
+    "https://www.scienceabc.com/nature/universe/why-do-rockets-follow-a-curved-trajectory-while-going-into-space"
+  ],
+  "segments": [
+    {
+      "text": "Warum kippt die *Rakete* plötzlich zur Seite?",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "rakete",
+        "bewegung": "hebt_ab",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Hilfe, sie fällt um!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "cool",
+          "aktion": "zeigt",
+          "beruf": "forscher"
+        }
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Nein. Das muss so sein.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "cool",
+          "aktion": "zeigt",
+          "beruf": "forscher"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber du willst doch nach oben. Oder?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🌌"
+      }
+    },
+    {
+      "text": "Stell dir vor, sie fliegt *gerade* hoch, bis der Treibstoff leer ist.",
+      "szene": {
+        "typ": "modell",
+        "ort": "weltall",
+        "modell": "rakete",
+        "bewegung": "hebt_ab",
+        "blick": "seite"
+      }
+    },
+    {
+      "text": "Aber dann passiert etwas Dummes: Sie fällt zurück.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "angst",
+        "aktion": "rennt",
+        "objekt": "🚀"
+      }
+    },
+    {
+      "text": "Hoch allein reicht nicht. Was fehlt ihr?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "weltall",
+        "objekt": "🌍",
+        "text": "Was fehlt?"
+      }
+    },
+    {
+      "text": "Tempo zur Seite, etwa *28.000 Kilometer pro Stunde*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "weltall",
+        "objekt": "💨",
+        "text": "Seitwärts!"
+      }
+    },
+    {
+      "text": "Dann fällt sie zwar weiter, aber immer *an der Erde vorbei*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "staunen",
+        "aktion": "jubelt",
+        "objekt": "🌍"
+      }
+    },
+    {
+      "text": "Und deshalb sieht jeder Start so aus:",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "rakete",
+        "bewegung": "hebt_ab",
+        "blick": "vorne"
+      }
+    }
+  ]
+}

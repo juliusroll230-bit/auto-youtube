@@ -37,7 +37,7 @@
       "text": "*70* Grad, und dein Nudelwasser auf dem Everest kocht schon!",
       "szene": {
         "typ": "figur",
-        "ort": "berg",
+        "ort": "feld",
         "gefuehl": "staunen",
         "aktion": "zeigt",
         "objekt": "⛰️",
@@ -48,7 +48,7 @@
       "text": "Warum werden die Nudeln trotzdem nie weich?",
       "szene": {
         "typ": "objekt",
-        "ort": "berg",
+        "ort": "feld",
         "objekt": "♨️",
         "text": "Kocht bei 70 Grad"
       }
@@ -57,7 +57,7 @@
       "text": "Dann koch ich sie einfach länger.",
       "szene": {
         "typ": "zwei",
-        "ort": "berg",
+        "ort": "feld",
         "gefuehl": "freude",
         "aktion": "zeigt",
         "zweite": {
@@ -72,7 +72,7 @@
       "text": "Sie bleiben hart wie Stöcke.",
       "szene": {
         "typ": "figur",
-        "ort": "berg",
+        "ort": "feld",
         "gefuehl": "angst",
         "aktion": "schockiert",
         "objekt": "🍝"
@@ -82,7 +82,7 @@
       "text": "Aber dann das Seltsamste: Oben drückt viel weniger Luft auf den Topf!",
       "szene": {
         "typ": "figur",
-        "ort": "berg",
+        "ort": "feld",
         "gefuehl": "denken",
         "aktion": "zeigt",
         "objekt": "💨"
@@ -92,7 +92,7 @@
       "text": "So fliegen die Teilchen früh davon, und das Wasser bleibt zu kalt.",
       "szene": {
         "typ": "objekt",
-        "ort": "berg",
+        "ort": "feld",
         "objekt": "🍲",
         "text": "Druck im Topf"
       }
@@ -101,7 +101,7 @@
       "text": "Aber dann die Rettung: ein *Schnellkochtopf*, der den Druck festhält!",
       "szene": {
         "typ": "objekt",
-        "ort": "berg",
+        "ort": "feld",
         "objekt": "🍲",
         "text": "Druck im Topf"
       }
@@ -110,7 +110,7 @@
       "text": "Darin steigt die Hitze wieder über *100* Grad, mitten auf dem Gipfel.",
       "szene": {
         "typ": "figur",
-        "ort": "berg",
+        "ort": "feld",
         "gefuehl": "staunen",
         "aktion": "jubelt",
         "objekt": "🔥"
@@ -120,7 +120,7 @@
       "text": "Also pack ihn ein, falls du ganz oben",
       "szene": {
         "typ": "figur",
-        "ort": "berg",
+        "ort": "feld",
         "gefuehl": "freude",
         "aktion": "winkt",
         "objekt": "⛰️"

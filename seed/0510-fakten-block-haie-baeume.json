@@ -1,0 +1,130 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "fakten-block-haie-baeume",
+  "niche": "Fakten",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was war zuerst da: Hai oder Baum? 🦈",
+  "description": "Blockwelt-Fakten: Die ersten Spuren von Haien sind älter als die ersten Bäume. Vereinfacht dargestellt.\n\n#fakten #haie #tiere #wissen #shorts",
+  "tags": [
+    "fakten",
+    "haie",
+    "tiere",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Was ist das älteste Ding, das du kennst?",
+  "thumb_text": [
+    "Kein Wald | aber Haie",
+    "Rate mal richtig"
+  ],
+  "ende": "loop",
+  "trend": "Mythos/Irrtum",
+  "quellen": [
+    "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+    "https://www.discoverwildlife.com/prehistoric-life/are-sharks-older-than-trees"
+  ],
+  "segments": [
+    {
+      "text": "450 Millionen Jahre alt: Da gab es noch *keinen* einzigen Baum!",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🦈",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Und trotzdem schwamm da schon etwas. Ein Hai?",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🦈"
+      }
+    },
+    {
+      "text": "Haie vor den Bäumen? Du machst mir Angst!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "haende"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Gefunden wurden nur winzige *Schuppen*. Kein ganzer Hai, nur Krümel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "🔎",
+        "text": "Winzig klein"
+      }
+    },
+    {
+      "text": "Aber dann fragen Forscher: Zählt das schon als Hai?",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🤔",
+        "text": "Hai oder nicht?"
+      }
+    },
+    {
+      "text": "Darüber streiten sie bis heute.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🦴"
+      }
+    },
+    {
+      "text": "Die ersten Bäume wuchsen vor etwa *385 Millionen* Jahren.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wald",
+        "objekt": "🌳",
+        "text": "Viel später"
+      }
+    },
+    {
+      "text": "Als der erste Wald rauschte, schwammen Haie oder ihre Verwandten längst im Meer.",
+      "szene": {
+        "typ": "figur",
+        "ort": "meer",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌊"
+      }
+    },
+    {
+      "text": "Schau den nächsten Baum an und denk daran:",
+      "szene": {
+        "typ": "figur",
+        "ort": "wald",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌳"
+      }
+    }
+  ]
+}

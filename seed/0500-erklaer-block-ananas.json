@@ -1,0 +1,139 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaer-block-ananas",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
+  "description": "Blockwelt-Erklärvideo: Warum frische Ananas auf der Zunge brennt und Ananas aus der Dose nicht. Vereinfacht dargestellt.\n\n#essen #ananas #körper #wissen #shorts",
+  "tags": [
+    "essen",
+    "ananas",
+    "körper",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Ananas auf Pizza: ja oder nein?",
+  "thumb_text": [
+    "Ananas | beißt zurück",
+    "Wer isst wen?"
+  ],
+  "ende": "loop",
+  "trend": "Was passiert, wenn …?",
+  "quellen": [
+    "https://www.srf.ch/news/dialog/frucht-mit-abwehrkraeften-wenn-wir-ananas-essen-isst-sie-ein-stueck-weit-auch-uns",
+    "https://www.mcgill.ca/oss/node/9520"
+  ],
+  "segments": [
+    {
+      "text": "Was passiert, wenn du eine ganze *Ananas* isst?",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🍍",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Die ersten Stücke: süß, saftig, pure Freude.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🍍"
+      }
+    },
+    {
+      "text": "Nach ein paar Minuten kribbelt deine Zunge.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "strand",
+        "objekt": "👅",
+        "text": "Kribbel, kribbel"
+      }
+    },
+    {
+      "text": "Die Ananas brennt ja!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "strand",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "staunen",
+          "aktion": "schockiert"
+        }
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Aber dann probierst du Ananas aus der *Dose*. Nichts brennt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🥫",
+        "text": "Kein Kribbeln?"
+      }
+    },
+    {
+      "text": "Gleiche Frucht, anderes Gefühl. Was fehlt?",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🍍"
+      }
+    },
+    {
+      "text": "In frischer Ananas steckt Bromelain. Es zerlegt Eiweiß.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🧪",
+        "text": "Bromelain"
+      }
+    },
+    {
+      "text": "Und deine Zunge? Besteht auch aus Eiweiß.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "👅",
+        "text": "Auch Eiweiß"
+      }
+    },
+    {
+      "text": "Die Ananas *verdaut* dich also ein kleines bisschen, während du sie isst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🍍"
+      }
+    },
+    {
+      "text": "Deine Zunge erholt sich schnell, darum fragst du bald wieder:",
+      "szene": {
+        "typ": "figur",
+        "ort": "strand",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "👅"
+      }
+    }
+  ]
+}

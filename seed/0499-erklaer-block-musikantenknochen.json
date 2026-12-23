@@ -1,0 +1,129 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaer-block-musikantenknochen",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was zuckt da am Musikantenknochen? ⚡",
+  "description": "Blockwelt-Erklärvideo: Warum ein Stoß am Ellenbogen bis in den kleinen Finger zuckt. Vereinfacht dargestellt.\n\n#körper #musikantenknochen #nerven #wissen #shorts",
+  "tags": [
+    "körper",
+    "musikantenknochen",
+    "nerven",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Wo hast du dir den Ellenbogen zuletzt gestoßen?",
+  "thumb_text": [
+    "Ellenbogen | wie Strom",
+    "Knochen unschuldig"
+  ],
+  "ende": "loop",
+  "trend": "Mythos/Irrtum",
+  "quellen": [
+    "https://flexikon.doccheck.com/de/Ulnarisrinnensyndrom",
+    "https://en.wikipedia.org/wiki/Ulnar_nerve"
+  ],
+  "segments": [
+    {
+      "text": "Du stößt dir den Ellenbogen, und plötzlich zuckt der *Finger*!",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "⚡",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Es fühlt sich an wie ein Stromschlag.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "⚡",
+        "text": "Bzzzt!"
+      }
+    },
+    {
+      "text": "Das war doch nur der Musikantenknochen!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber dann das Seltsame: Der Knochen hat damit wenig zu tun.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "🦴",
+        "text": "Unschuldig?"
+      }
+    },
+    {
+      "text": "Und warum kribbelt ausgerechnet der kleine Finger?",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "🤙"
+      }
+    },
+    {
+      "text": "Hinten am Ellenbogen läuft ein *Nerv* durch eine Rinne.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "💪",
+        "text": "Direkt unter der Haut"
+      }
+    },
+    {
+      "text": "Dort polstert ihn fast nichts.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🛡️",
+        "text": "Kein Schutz"
+      }
+    },
+    {
+      "text": "Du triffst den *Ellennerv*, und der meldet sich im kleinen Finger und halben Ringfinger.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "⚡"
+      }
+    },
+    {
+      "text": "Darum passiert es immer wieder:",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🚪"
+      }
+    }
+  ]
+}
