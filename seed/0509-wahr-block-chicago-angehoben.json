@@ -1,0 +1,177 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "wahr-block-chicago-angehoben",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum hob Chicago ganze Häuser in die Luft? 🏨",
+  "description": "Wahre Geschichte in der Blockwelt: Mitten im 19. Jahrhundert schrauben Arbeiter in Chicago ganze Häuser nach oben. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #chicago #technik #wissen #shorts",
+  "tags": [
+    "geschichte",
+    "chicago",
+    "technik",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau",
+    "beruf": "arbeiter",
+    "bart": "schnurrbart",
+    "kopf": "rund"
+  },
+  "stimmung": "neugierig",
+  "frage": "Wärst du im Hotel geblieben?",
+  "thumb_text": [
+    "Hotel schwebt | Gäste drin",
+    "Tausende Schrauben"
+  ],
+  "format": "wahr",
+  "dauer": 45,
+  "figur_text": "Vorarbeiter: großer weißer runder Kopf, Schnurrbart, blaue Arbeitsjacke, gelber Helm, dicke schwarze Kontur",
+  "wahr": {
+    "fakten": [
+      "Das Tremont House in Chicago wurde um 1860 (laut Wikipedia 1861) mit Schraubwinden angehoben, die Gäste blieben im Haus.",
+      "Die Quellen nennen verschiedene Höhen (4,5 bis 6 Fuß), darum steht im Text keine Höhe.",
+      "An der Lake Street hoben 600 Männer mit 6.000 Schraubwinden einen halben Straßenzug, die Geschäfte blieben offen.",
+      "Chicago lag nur wenig über dem Michigansee, das Abwasser floss schlecht ab, 1854 gab es eine schwere Cholera.",
+      "Das Anheben der Stadt zog sich über viele Jahre (WBEZ: fast zwanzig, nur eine Quelle, darum keine Zahl im Text)."
+    ],
+    "erfunden": [
+      "Der Vorarbeiter, der Hotelbesitzer und alle Sätze der Figuren sind ausgedacht.",
+      "Der Pfiff, die Suppe und das Frühstück sind ausgeschmückt, die Szenen sind vereinfacht dargestellt."
+    ]
+  },
+  "quellen": [
+    "https://en.wikipedia.org/wiki/Raising_of_Chicago",
+    "https://www.wbez.org/shows/wbez-news/raising-chicago/aae67013-459b-424d-850e-8d9cb6dcadbf",
+    "https://gizmodo.com/chicago-was-raised-more-than-4-feet-in-the-1800s-to-bui-1646409024",
+    "https://www.wttw.com/timemachine/tremont-house"
+  ],
+  "segments": [
+    {
+      "text": "Um 1860 schrauben Männer ein volles *Hotel* hoch, und niemand zieht aus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🏨",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Wir sind in Chicago. Drinnen schlafen die Gäste ruhig weiter, und morgens gibt es Frühstück.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "winkt"
+        }
+      }
+    },
+    {
+      "text": "Sie heben mein Hotel hoch? Sind Sie verrückt?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "wut",
+          "aktion": "haende"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Unter den Mauern stehen Schraubwinden. Jede dreht sich nur ein winziges Stück.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "keller",
+        "objekt": "🔩",
+        "text": "Dreh für Dreh"
+      }
+    },
+    {
+      "text": "Ein Pfiff, und alle drehen gleichzeitig. Oben wackelt nicht mal die Suppe.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "keller",
+        "anzahl": 4,
+        "gefuehl": "cool",
+        "aktion": "schlaegt"
+      }
+    },
+    {
+      "text": "Aber dann wird es noch verrückter: Jetzt kommt ein halber *Straßenzug* dran, auf einen Schlag.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "staunen",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "600 Männer, 6.000 Winden. Die Läden darin verkaufen weiter, als wäre nichts.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔩",
+        "text": "6.000 Winden"
+      }
+    },
+    {
+      "text": "Siehst du, Chicago lag kaum höher als der See. Das Abwasser blieb stehen. Viele Menschen wurden krank.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🌊",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Rohre brauchen *Gefälle*. Unter der Stadt war dafür kein Platz, also musste die ganze Stadt nach oben.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🚰",
+        "text": "Wohin mit dem Rohr?",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Rohre auf die alte Straße, Erde darüber, Häuser hinterher. Haus für Haus, jahrelang.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "cool",
+        "aktion": "schlaegt",
+        "licht": "nacht"
+      }
+    },
+    {
+      "text": "Sie konnten das Wasser nicht senken. Also hoben sie die Stadt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🏙️",
+        "licht": "nacht"
+      }
+    }
+  ]
+}

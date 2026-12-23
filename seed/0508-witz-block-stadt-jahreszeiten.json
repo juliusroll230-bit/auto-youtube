@@ -1,0 +1,278 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "witz-block-stadt-jahreszeiten",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt wechselt jede Stunde die Jahreszeit 🌻",
+  "description": "In dieser Stadt wechselt jede Stunde die Jahreszeit. Und dann bleibt die Uhr im Winter stehen. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #indieserstadt #geschichte #jahreszeiten #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "jahreszeiten",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Welche Jahreszeit dürfte bei dir für immer bleiben?",
+  "thumb_text": [
+    "Winter | um elf Uhr",
+    "Die Uhr steht"
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "segments": [
+    {
+      "text": "In dieser Stadt wechselt jede Stunde die *Jahreszeit*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🌻",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Um acht blüht alles. Um neun schwitzen alle.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    },
+    {
+      "text": "Um zehn fegen wir Laub, um elf bauen wir Schneemänner.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 3,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Jeder trägt Badehose, und darüber einen Wintermantel.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🧥",
+        "text": "Für alle Fälle"
+      }
+    },
+    {
+      "text": "Ich? Ich liebe nur *Greta*, meine Sonnenblume.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🌻"
+      }
+    },
+    {
+      "text": "Sie wächst im Sommer und duckt sich im Winter.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🌻",
+        "text": "Greta, zwei Blätter"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss. Achtmal am Tag gieße ich sie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Bis die Rathausuhr um elf stehen bleibt. Mitten im Winter.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🕚"
+      }
+    },
+    {
+      "text": "Eine Stunde Schnee. Zwei Stunden. Drei Stunden.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "angst",
+        "aktion": "zittert"
+      }
+    },
+    {
+      "text": "Der Brunnen friert zu, und der Eisverkäufer verkauft Suppe.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍲",
+        "text": "Suppe in der Waffel"
+      }
+    },
+    {
+      "text": "Greta lässt den Kopf hängen. Ein Blatt fällt ab.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "traurig",
+        "aktion": "zittert",
+        "objekt": "🌻"
+      }
+    },
+    {
+      "text": "Halt durch, Greta! Hier, mein Schal!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "traurig",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Die Uhr ist eingefroren. Da kommt keiner ran!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "traurig",
+          "aktion": "haende",
+          "haarfarbe": "grau"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Alle pusten sich in die kalten Hände.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "traurig",
+        "aktion": "zittert"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Pusten können wir doch alle.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich hole tief Luft und puste zur Uhr hinauf.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "💨"
+      }
+    },
+    {
+      "text": "Der Bäcker pustet mit. Sein Atem riecht nach *Zimt*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt",
+          "beruf": "koch"
+        }
+      }
+    },
+    {
+      "text": "Dann pustet die ganze Stadt, sogar der Hund.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "tiere": [
+          "hund"
+        ]
+      }
+    },
+    {
+      "text": "Oben knackt es. Ein Tropfen fällt.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "stadt",
+        "objekt": "🕚",
+        "text": "Tropf"
+      }
+    },
+    {
+      "text": "Tick. Der Zeiger springt, und es ist *Frühling*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🌷",
+        "text": "Endlich zwölf"
+      }
+    },
+    {
+      "text": "Greta hebt den Kopf und bekommt ein neues Blatt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🌻"
+      }
+    },
+    {
+      "text": "Jetzt treffen wir uns jeden Tag um elf und pusten.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    },
+    {
+      "text": "Denn in dieser Stadt macht jeder selbst die Jahreszeit",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌻"
+      }
+    }
+  ]
+}

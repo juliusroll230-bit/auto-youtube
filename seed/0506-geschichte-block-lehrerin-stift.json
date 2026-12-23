@@ -1,0 +1,143 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "geschichte-block-lehrerin-stift",
+  "niche": "Erzählung",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum verliert Frau Brandt jeden Tag einen Stift? ✏️",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Unsere Lehrerin verliert jeden Tag einen Stift, immer an derselben Stelle.\n\n#geschichte #erzählung #schule #freundlichkeit #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "schule",
+    "freundlichkeit",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "frage": "Welche Lehrerin oder welchen Lehrer vergisst du nie?",
+  "thumb_text": [
+    "Stift weg | jeden Tag",
+    "Immer dieselbe Stelle"
+  ],
+  "ende": "loop",
+  "nachbau": "geschichte-zwei-brote",
+  "segments": [
+    {
+      "text": "Jeden Tag verliert unsere *Lehrerin* einen Stift. Warum immer hier?",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "✏️",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Montag rot, Dienstag blau, Mittwoch grün.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🖍️",
+        "text": "Jeden Tag einer"
+      }
+    },
+    {
+      "text": "Oh, ich bin so schusselig!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "haende",
+          "beruf": "lehrer"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Alle lachen, und sie lacht am lautesten.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Aber dann hebe ich einen auf und will ihn *zurückgeben*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "✏️"
+      }
+    },
+    {
+      "text": "Behalt ihn nicht. Leg ihn wieder hin.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "zeigt",
+          "beruf": "lehrer"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Er liegt immer neben dem Platz von Emil.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "schule",
+        "objekt": "🪑",
+        "text": "Immer hier?"
+      }
+    },
+    {
+      "text": "Emil hatte nie eigene Stifte dabei. Er sagte, er male nicht gern.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "traurig",
+        "aktion": "denkt",
+        "objekt": "🎒"
+      }
+    },
+    {
+      "text": "Am Freitag hängt sein *Bild* an der Wand, mit allen Farben der Woche.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🖼️",
+        "text": "Von Emil"
+      }
+    },
+    {
+      "text": "Ich verrate nichts, wenn wieder jemand flüstert:",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "✏️"
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaer-block-weinen-weltall",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was passiert, wenn du im Weltall weinst? 😢",
+  "description": "Blockwelt-Erklärvideo: Ohne spürbare Schwerkraft fallen Tränen nicht. Ein Astronaut hat gezeigt, was sie stattdessen tun. Vereinfacht dargestellt.\n\n#weltall #tränen #astronaut #wissen #shorts",
+  "tags": [
+    "weltall",
+    "tränen",
+    "astronaut",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Würdest du gern einmal schweben?",
+  "thumb_text": [
+    "Tränen | fallen nicht",
+    "Wohin damit?"
+  ],
+  "ende": "loop",
+  "trend": "Was passiert, wenn …?",
+  "nachbau": "erklaert-tagelang-nicht-schlafen",
+  "quellen": [
+    "https://www.space.com/20597-how-astronauts-cry-space-video.html",
+    "https://www.universetoday.com/articles/theres-no-crying-in-space"
+  ],
+  "segments": [
+    {
+      "text": "Was passiert, wenn du im *Weltall* weinst?",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "traurig",
+        "aktion": "schockiert",
+        "objekt": "😢",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Auf der Erde kullert die Träne runter. Hier oben nicht.",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Aber dann bleibt plötzlich etwas an deinem Auge *kleben*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "weltall",
+        "objekt": "👁️",
+        "text": "Was ist das?"
+      }
+    },
+    {
+      "text": "Du hast da eine Wasserkugel im Gesicht!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "weltall",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Du weinst weiter, und die Kugel wächst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Irgendwann rutscht sie über deine Nase, ins andere Auge.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "weltall",
+        "objekt": "👃",
+        "text": "Einmal quer rüber"
+      }
+    },
+    {
+      "text": "Tränen fallen dort nicht. Sie sammeln sich zur *Wasserkugel*, bis du sie abtupfst.",
+      "szene": {
+        "typ": "figur",
+        "ort": "weltall",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "💧"
+      }
+    },
+    {
+      "text": "Also frag dich beim nächsten traurigen Film:",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🎬"
+      }
+    }
+  ]
+}

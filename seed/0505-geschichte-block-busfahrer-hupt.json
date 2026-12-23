@@ -1,0 +1,148 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "geschichte-block-busfahrer-hupt",
+  "niche": "Erzählung",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum hupt der Busfahrer an der leeren Haltestelle? 🚌",
+  "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Jeden Morgen hupt unser Busfahrer zweimal, obwohl niemand wartet.\n\n#geschichte #erzählung #schulbus #freundlichkeit #shorts",
+  "tags": [
+    "geschichte",
+    "erzählung",
+    "schulbus",
+    "freundlichkeit",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "warm",
+  "frage": "Wer hat dir zuletzt eine kleine Freude gemacht?",
+  "thumb_text": [
+    "Zweimal Hupen | für wen",
+    "Niemand steht da"
+  ],
+  "ende": "loop",
+  "nachbau": "geschichte-zwei-brote",
+  "segments": [
+    {
+      "text": "Niemand wartet, und trotzdem hupt unser *Busfahrer* jeden Morgen!",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🚌",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Zweimal, immer am gelben Haus. Warum *dort*?",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🏠",
+        "text": "Tut, tut"
+      }
+    },
+    {
+      "text": "Keiner steigt ein. Keiner steigt aus.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🚏"
+      }
+    },
+    {
+      "text": "Der übt bestimmt nur!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Aber dann bin ich krank und gehe später daran vorbei.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧣"
+      }
+    },
+    {
+      "text": "Am Fenster steht ein Stuhl. Auf dem Sims liegt eine *Schaffnermütze*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🪟",
+        "text": "Ein leerer Stuhl"
+      }
+    },
+    {
+      "text": "Vierzig Jahre bin ich diese Strecke gefahren.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "staunen",
+        "aktion": "denkt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "winkt",
+          "haarfarbe": "grau"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Heute kann Herr Lohmann kaum noch laufen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "🪑"
+      }
+    },
+    {
+      "text": "Das Hupen heißt: Guten Morgen, *Kollege*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt",
+          "haarfarbe": "grau"
+        }
+      }
+    },
+    {
+      "text": "Seitdem winke ich mit und warte auf den Moment:",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "winkt",
+        "objekt": "🚌"
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "technik-block-windrad-drei-fluegel",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Was wäre, wenn ein Windrad vier Flügel hätte? 🌬️",
+  "description": "Blockwelt-Technik: Mehr Flügel klingen nach mehr Strom, aber die Rechnung geht anders aus. Szene nachgespielt, die Fakten sind echt.\n\n#technik #windrad #energie #wissen #shorts",
+  "tags": [
+    "technik",
+    "windrad",
+    "energie",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Wie viele Flügel hättest du gebaut?",
+  "thumb_text": [
+    "Mehr Strom | oder Geldverbrennung",
+    "Zwei wackeln"
+  ],
+  "ende": "loop",
+  "format": "technik",
+  "trend": "Was wäre, wenn …?",
+  "quellen": [
+    "https://www.tuev-nord.de/de/wissen/explore/warum-haben-windkraftanlagen-nur-drei-fluegel/",
+    "https://www.wissenschaft.de/technik-digitales/warum-nur-drei-rotorblaetter/",
+    "https://www.tagesspiegel.de/gesundheit/warum-haben-windrader-meist-drei-flugel-1310995.html"
+  ],
+  "segments": [
+    {
+      "text": "Was wäre, wenn ein *Windrad* vier Flügel hätte?",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "windrad",
+        "bewegung": "dreht",
+        "blick": "schraeg",
+        "kamera": "weit"
+      }
+    },
+    {
+      "text": "Mehr Flügel, mehr Strom! Ist doch logisch.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt",
+          "beruf": "erfinder"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Klingt gut. Aber warum siehst du dann fast nur drei?",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🌬️"
+      }
+    },
+    {
+      "text": "Ein einziger Flügel kostet rund *200.000 Euro*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "feld",
+        "objekt": "💶",
+        "text": "Pro Flügel"
+      }
+    },
+    {
+      "text": "Und der vierte bringt kaum mehr Strom.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "haende",
+        "objekt": "🔌"
+      }
+    },
+    {
+      "text": "Dann bau ich eben nur zwei!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "cool",
+          "aktion": "zeigt",
+          "beruf": "erfinder"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Doch das Seltsame: Mit zweien fängt der *Turm* an zu schwingen.",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "windrad",
+        "bewegung": "wackelt",
+        "blick": "vorne"
+      }
+    },
+    {
+      "text": "Oben bläst der Wind stark, unten schwach. Zwei Flügel zerren ungleich.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "feld",
+        "objekt": "💨",
+        "text": "Oben stark"
+      }
+    },
+    {
+      "text": "Drei Flügel laufen *ruhig*, und jeder Euro lohnt sich.",
+      "szene": {
+        "typ": "modell",
+        "ort": "feld",
+        "modell": "windrad",
+        "bewegung": "dreht",
+        "blick": "seite"
+      }
+    },
+    {
+      "text": "Bleibt nur noch die Frage vom Anfang:",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🌬️"
+      }
+    }
+  ]
+}

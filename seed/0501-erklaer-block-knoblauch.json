@@ -1,0 +1,129 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "erklaer-block-knoblauch",
+  "niche": "Erklären",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "Warum riechst du nach dem Putzen noch nach Knoblauch? 🧄",
+  "description": "Blockwelt-Erklärvideo: Der Geruch kommt nach dem Essen auf einem Umweg zurück in deinen Atem. Vereinfacht dargestellt.\n\n#körper #knoblauch #essen #wissen #shorts",
+  "tags": [
+    "körper",
+    "knoblauch",
+    "essen",
+    "wissen",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Knoblauch: liebst du ihn oder nicht?",
+  "thumb_text": [
+    "Knoblauch | kommt zurück",
+    "Putzen reicht nicht"
+  ],
+  "ende": "loop",
+  "quellen": [
+    "https://www.popsci.com/why-is-it-so-hard-to-get-rid-garlic-breath/",
+    "https://www.livescience.com/65509-why-garlic-breath-smells-bad.html"
+  ],
+  "segments": [
+    {
+      "text": "Du putzt dreimal, und plötzlich riechst du wieder nach *Knoblauch*!",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🧄",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Puh! Ich bekomme gleich Angst vor dir!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "traurig",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "k_o",
+          "aktion": "zeigt"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Dabei ist dein Mund blitzblank.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "zeigt",
+        "objekt": "🪥"
+      }
+    },
+    {
+      "text": "Aber dann das Seltsame: Der Geruch kommt nicht nur aus dem *Mund*.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "labor",
+        "objekt": "👄",
+        "text": "Woher noch?"
+      }
+    },
+    {
+      "text": "Er ist längst auf Reisen durch deinen Körper.",
+      "szene": {
+        "typ": "figur",
+        "ort": "labor",
+        "gefuehl": "staunen",
+        "aktion": "rennt",
+        "objekt": "🧄"
+      }
+    },
+    {
+      "text": "Ein Schwefelstoff wandert vom Magen ins *Blut*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🩸",
+        "text": "Vom Magen ins Blut"
+      }
+    },
+    {
+      "text": "Das Blut trägt ihn weiter bis in die Lunge.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "labor",
+        "objekt": "🫁",
+        "text": "Nächster Halt: Lunge"
+      }
+    },
+    {
+      "text": "Du atmest den Knoblauch von innen aus, manchmal noch *24 Stunden* später.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "💨"
+      }
+    },
+    {
+      "text": "Und darum passiert dir morgen wieder das:",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "cool",
+        "aktion": "zeigt",
+        "objekt": "🪥"
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "witz-block-stadt-socken",
+  "niche": "Witz",
+  "colors": [
+    "#1b2a49",
+    "#7fc8f8"
+  ],
+  "accent": "#ffe14d",
+  "title": "In dieser Stadt laufen verlorene Socken nach Hause 🧦",
+  "description": "In dieser Stadt laufen verlorene Socken allein nach Hause. Nur meine grüne kommt nicht. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #indieserstadt #geschichte #socken #shorts",
+  "tags": [
+    "husshusshuss",
+    "in dieser stadt",
+    "geschichte",
+    "socken",
+    "shorts"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Wie viele einzelne Socken liegen bei dir zu Hause?",
+  "thumb_text": [
+    "Socke weg | sie läuft",
+    "Wer klopft da?"
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "trend": "sock",
+  "segments": [
+    {
+      "text": "In dieser Stadt laufen verlorene *Socken* allein nach Hause.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧦",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Morgens hüpfen sie über den Zebrastreifen. Die Autos warten.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    },
+    {
+      "text": "Manche nehmen sogar den Bus, hinten, ganz ohne Schuhe.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🚌",
+        "text": "Socken fahren gratis"
+      }
+    },
+    {
+      "text": "Ich? Ich liebe nur eine: die linke grüne mit der Ente.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🧦"
+      }
+    },
+    {
+      "text": "Oma hat sie gestrickt. Die *Ente* schielt ein bisschen.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "🧦",
+        "text": "Links, mit Ente"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🧦"
+      }
+    },
+    {
+      "text": "Links, rechts und ich! Alle drei tanzen!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "haus",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "freude",
+          "aktion": "jubelt"
+        }
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Bis sie eines Tages aus der Wäsche nicht zurückkommt.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "🧺"
+      }
+    },
+    {
+      "text": "Eine Nacht. Zwei Nächte. Drei Nächte. Keine Ente.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "traurig",
+        "aktion": "denkt",
+        "objekt": "🌙"
+      }
+    },
+    {
+      "text": "Die rechte sitzt am Fenster. Plötzlich seufzt sie.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "traurig",
+        "aktion": "zeigt",
+        "objekt": "🧦"
+      }
+    },
+    {
+      "text": "Hast du eine Ente gesehen? Sie schielt!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "angst",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "gelb",
+          "gefuehl": "staunen",
+          "aktion": "haende",
+          "beruf": "koch"
+        }
+      },
+      "sagt": "held"
+    },
+    {
+      "text": "Vielleicht hat sie ein neues Zuhause gefunden.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "traurig",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "zeigt",
+          "haarfarbe": "grau"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "Dann klopft es. Ganz leise, ganz unten.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "haus",
+        "objekt": "🚪",
+        "text": "Wer ist da?"
+      }
+    },
+    {
+      "text": "Vor mir steht eine fremde rote Socke, nass vom Regen.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "schockiert",
+        "objekt": "🌧️"
+      }
+    },
+    {
+      "text": "Auf ihr ist ein *Teich* gestickt. Ohne Ente.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🧦"
+      }
+    },
+    {
+      "text": "Da wurde mir klar: Auch sie hat jemanden verloren.",
+      "szene": {
+        "typ": "figur",
+        "ort": "haus",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "Ich hänge die beiden Einzelnen nebeneinander an die Leine.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "staunen",
+          "aktion": "zeigt",
+          "haarfarbe": "grau"
+        }
+      }
+    },
+    {
+      "text": "Rot und Grün. Teich und Ente. Es *passt*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "dorf",
+        "objekt": "🧦",
+        "text": "Ein neues Paar"
+      }
+    },
+    {
+      "text": "Doch am Morgen stehen plötzlich zwölf einzelne Socken vor der Tür!",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "dorf",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "Und ganz hinten, müde und staubig, die linke grüne.",
+      "szene": {
+        "typ": "figur",
+        "ort": "dorf",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "🧦"
+      }
+    },
+    {
+      "text": "Jetzt tanzen wir samstags alle zusammen, bunt gemischt.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "stadt",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "tanzt"
+      }
+    },
+    {
+      "text": "Denn in dieser Stadt laufen verlorene Socken allein zu *mir*",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "objekt": "🧦"
+      }
+    }
+  ]
+}
