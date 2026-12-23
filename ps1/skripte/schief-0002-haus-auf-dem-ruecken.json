@@ -1,0 +1,559 @@
+{
+ "datei": "schief-0002-haus-auf-dem-ruecken",
+ "titel": "Hier trägt jeder sein Haus auf dem Rücken 🏠",
+ "beschreibung": "Würdest du dein Zimmer jeden Tag mitnehmen? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "haus auf dem rücken",
+  "schiefstadt",
+  "shorts deutsch"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "warm",
+ "frage": "Würdest du dein Haus jeden Tag mitnehmen?",
+ "leute": {},
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "mann": {
+   "jacke": "blau",
+   "hose": "#4d3a4a",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "kurz",
+   "bart": true,
+   "groesse": "gross",
+   "stimme": 0.9
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#8d5a3c",
+   "groesse": "kind"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt trägt jeder sein Haus auf dem *Rücken*.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "kamera2": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schleppt",
+     "blick": "rechts",
+     "traegt": {
+      "was": "haus",
+      "farbe": "#e9a07c",
+      "mass": 1.3
+     }
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": [
+     "schleppt",
+     "geht"
+    ],
+    "traegt": {
+     "was": "haus",
+     "farbe": "creme",
+     "mass": 1.1
+    }
+   }
+  },
+  {
+   "text": "Zum Bäcker, in die Schule, sogar aufs *Klo*.",
+   "ort": "wiese",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "rennt",
+     "blick": "links",
+     "gefuehl": "schock",
+     "traegt": {
+      "was": "haus",
+      "farbe": "#9fd0e0",
+      "mass": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "Abends stellt man es hin und kriecht hinein.",
+   "ort": "wiese",
+   "licht": "abend",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "kniet",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "blick": 60
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      1.0,
+      0.3,
+      0
+     ],
+     "mass": 0.75,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Ich? Mein Haus war so klein wie ein *Schuhkarton*.",
+   "ort": "wiese",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "haelt",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "haus",
+      "wo": "arm",
+      "mass": 0.55,
+      "farbe": "#f0c4b0"
+     }
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "„Da passt ja nicht mal dein Kopf rein!“",
+   "sagt": "mann",
+   "ort": "wiese",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "wo": "links",
+     "gefuehl": "schlau",
+     "traegt": {
+      "was": "haus",
+      "farbe": "#e9a07c",
+      "mass": 1.3
+     }
+    },
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "rechts",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "haus",
+      "wo": "arm",
+      "mass": 0.5,
+      "farbe": "#f0c4b0"
+     }
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Nachts schaute mein halber Körper aus der Tür.",
+   "ort": "wiese",
+   "licht": "nacht",
+   "kamera": "oben",
+   "kamera2": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schlaeft",
+     "wo": [
+      0.0,
+      0.0
+     ],
+     "blick": 0
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0,
+      1.0,
+      0
+     ],
+     "mass": 0.42,
+     "farbe": "#f0c4b0"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Bis eines Morgens Frau Linde kam. *Ohne* Haus.",
+   "ort": "wiese",
+   "licht": "morgen",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "geht",
+     "blick": "rechts",
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Der Wind hatte es mitgenommen. Einfach *weg*.",
+   "ort": "wiese",
+   "licht": "regen",
+   "kamera": "weit",
+   "kamera2": "halb",
+   "klang": "wind",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "ruft",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      1.2,
+      1.5,
+      0.6
+     ],
+     "mass": 0.7,
+     "bewegt": "steigt",
+     "name": "haus"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Die anderen schüttelten nur den Kopf.",
+   "ort": "wiese",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schuettelt",
+     "wo": "links",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "was": "haus",
+      "farbe": "#e9a07c",
+      "mass": 1.2
+     }
+    },
+    {
+     "wer": "koch",
+     "tut": "schuettelt",
+     "wo": "rechts",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "was": "haus",
+      "farbe": "#c9d3a8",
+      "mass": 1.2
+     }
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Eins. Zwei. *Drei* Nächte saß sie auf der Bank.",
+   "ort": "wiese",
+   "licht": "nacht",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.2,
+      0
+     ]
+    }
+   ],
+   "leute": 0,
+   "effekt": "schnee"
+  },
+  {
+   "text": "Bei mir war nicht mal Platz für ihre Nase.",
+   "ort": "wiese",
+   "licht": "nacht",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "links",
+     "gefuehl": "traurig"
+    },
+    {
+     "wer": "oma",
+     "tut": "steht",
+     "wo": "rechts",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0,
+      0.5,
+      0
+     ],
+     "mass": 0.3,
+     "farbe": "#f0c4b0"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Häuser kann man *zusammenschieben*!",
+   "wendung": true,
+   "ort": "wiese",
+   "licht": "morgen",
+   "kamera": "nah",
+   "kamera2": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      -1.5,
+      0.8,
+      0
+     ],
+     "mass": 0.6,
+     "bewegt": "kommt"
+    },
+    {
+     "was": "haus",
+     "wo": [
+      1.5,
+      0.8,
+      0
+     ],
+     "mass": 0.7,
+     "farbe": "#e9a07c",
+     "bewegt": "kommt"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Ich schob meins neben ihre Bank.",
+   "ort": "wiese",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schiebt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0.5,
+      0,
+      0
+     ],
+     "mass": 0.4,
+     "farbe": "#f0c4b0"
+    },
+    {
+     "was": "bank",
+     "wo": [
+      1.9,
+      0.4,
+      0
+     ]
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Dann kam der Koch. Dann das Kind. Dann *alle*.",
+   "ort": "wiese",
+   "kamera": "schraeg",
+   "kamera2": "oben",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "schleppt",
+     "blick": "rechts",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "traegt": {
+      "was": "haus",
+      "farbe": "#c9d3a8",
+      "mass": 1.2
+     }
+    },
+    {
+     "wer": "kind",
+     "tut": "rennt",
+     "blick": "rechts",
+     "wo": [
+      -1.9,
+      0.6
+     ],
+     "traegt": {
+      "was": "haus",
+      "farbe": "#9fd0e0",
+      "mass": 1.1
+     }
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": "schleppt",
+    "traegt": {
+     "was": "haus",
+     "farbe": "creme",
+     "mass": 1.1
+    }
+   }
+  },
+  {
+   "text": "Haus an Haus, bis eine ganze *Straße* dastand.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "kamera2": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "blick": 160
+    },
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "wo": "rechts"
+    }
+   ],
+   "effekt": "konfetti",
+   "leute": 3
+  },
+  {
+   "text": "„So eine Straße hatte ich noch nie!“",
+   "sagt": "oma",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "tanzt",
+     "wo": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "klatscht",
+     "wo": "links"
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "Heute hat hier jeder den Rücken frei.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "tanzt",
+     "wo": "links"
+    },
+    {
+     "wer": "kind",
+     "tut": "springt",
+     "wo": "rechts"
+    }
+   ],
+   "leute": 3
+  },
+  {
+   "text": "Und wer neu ist, hört zuerst den alten Spruch:",
+   "ort": "strasse",
+   "licht": "abend",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "redet"
+    },
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": "rechts"
+    }
+   ],
+   "leute": 2
+  }
+ ]
+}

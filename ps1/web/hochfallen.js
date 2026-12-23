@@ -1,0 +1,111 @@
+// Das erste Video „Um sechs fällt hier alles nach oben“: 27 von Hand gebaute Einstellungen (Zeiten und Ton liegen in ps1/fest/hochfallen)
+let Z;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,W/H,.1,400);
+const abend=himmel('#5b4a8f','#ff8f6b','#ffd08a'),drueben=himmel('#2f5f9a','#f08fb0','#ffe0b0');sc.add(abend,drueben);
+const unten=stadt(UNTEN),oben=stadt(OBEN);sc.add(unten,oben);
+const A={};const neu=(n,o)=>{A[n]=o;o.userData.halter=1;sc.add(o);return o};
+for(const n of Object.keys(FIG))neu(n,FIG[n]());
+neu('keks',dackel());neu('hund2',dackel('#e6d3b5','#a98a62','#d9483b'));neu('hund3',dackel('#3a2c33','#231a20','#f2b52f'));
+neu('auto',auto());neu('auto2',auto('#3f8f6a'));neu('bank',bank());neu('rad',rad());neu('rad2',rad());neu('hut1',hut('#7a4f9a'));neu('hut2',hut('#2f8f9e'));neu('hut3',hut('#d9483b'));neu('stuhl1',stuhl());neu('stuhl2',stuhl('#d9783b'));neu('lampe',lampe());neu('sessel',sessel());neu('sessel2',sessel('#c84f56'));
+for(let i=0;i<9;i++)neu('br'+i,broetchen());for(let i=0;i<7;i++)neu('wo'+i,wolke(i+3));for(let i=0;i<6;i++)neu('vo'+i,vogel());
+neu('schirm',schirm('#d9483b','#fff0d0'));neu('schirm2',schirm('#2f8f9e','#fff0d0'));
+neu('sonne',G((()=>{const k=kugel(9,8,6,mat(plain('#fff0b0',.02),{voll:1,nebel:0}));return k})()));
+// Stand des Baeckers
+neu('stand',(()=>{const h=mat(T.holz('#b5713d')),g=G(at(kiste(3.2,.12,1.1,h),0,1.0,0),at(kiste(3.2,.9,.1,mat(T.streif('#d9483b','#fff0d0'))),0,.5,.5),at(kiste(.12,2.7,.12,h),-1.55,1.35,-.5),at(kiste(.12,2.7,.12,h),1.55,1.35,-.5));const d=kiste(3.7,.08,1.7,mat(T.streif('#fff0d0','#d9483b'),{rep:[1,1]}));d.position.set(0,2.75,0);d.rotation.x=.22;g.add(d);return obj('Marktstand',g)})());
+const nagel=[0,1,2].map(i=>neu('na'+i,obj('Nagel',G(at(rohr(.035,.02,.5,5,mat(plain('#9aa4b4'))),0,0,0),at(rohr(.1,.1,.04,6,mat(plain('#c8d0dc'))),0,.26,0)))));
+const hammer=obj('Hammer',G(at(rohr(.035,.04,.75,5,mat(T.holz('#b5713d'))),0,.1,0),at(kiste(.36,.17,.17,mat(plain('#6a7484'))),0,.48,0)));
+// Omas Zimmer
+const zimmer=(()=>{const g=new THREE.Group();const w=c=>mat(T.streif(c,shade(c,.9)),{beid:1,rep:[3,1]});const fl=(b,h,m)=>new THREE.Mesh(flach(new THREE.PlaneGeometry(b,h,4,4)),m);
+ g.add(at(fl(7,5,w('#8fb7a8')),0,2.5,-2.6),at(fl(6,5,w('#7ea898')),-3.5,2.5,.4,0,Math.PI/2),at(fl(6,5,w('#7ea898')),3.5,2.5,.4,0,-Math.PI/2),at(fl(7,6,mat(T.holz('#a9653c'),{rep:[2,2]})),0,0,.4,-Math.PI/2),at(fl(7,6,mat(plain('#f0dcc0'))),0,5,.4,Math.PI/2));
+ const bild=at(kiste(1.1,1.3,.08,mat(plain('#d9a03b'))),-1.9,2.6,-2.55);g.add(bild,at(kiste(.85,1.05,.1,mat(T.wand('#7fb7d9'))),-1.9,2.6,-2.52));
+ const f=at(kiste(1.5,1.7,.08,mat(plain('#4a2f2a'))),1.9,2.7,-2.56);g.add(f,at(kiste(1.25,1.45,.1,mat(plain('#ffb36b'),{voll:1})),1.9,2.7,-2.53),at(kiste(.08,1.45,.12,mat(plain('#4a2f2a'))),1.9,2.7,-2.52));return obj('Zimmer',g)})();neu('zimmer',zimmer);
+neu('bett',(()=>{const h=mat(T.holz('#8a4a32'));return obj('Bett',G(at(kiste(1.7,.35,2.9,h),0,.32,0),at(kiste(1.55,.25,2.75,mat(plain('#fff3e2'))),0,.6,0),at(kiste(1.8,1.3,.14,h),0,.75,-1.45),at(kiste(1.8,.8,.14,h),0,.5,1.45),at(kiste(1.1,.2,.5,mat(plain('#ffffff',.03)),{oben:.85}),0,.8,-1.0)))})());
+neu('decke',obj('Decke',G(at(kiste(1.68,.42,1.75,mat(T.streif('#d9483b','#f2b52f'),{rep:[2,2]}),{oben:.9}),0,.92,.45))));
+neu('tisch',(()=>{const h=mat(T.holz('#b5713d'));return obj('Tisch',G(at(kiste(1.6,.1,1.1,h),0,.9,0),...[[-.65,-.4],[.65,-.4],[-.65,.4],[.65,.4]].map(([x,z])=>at(kiste(.1,.9,.1,h),x,.45,z))))})());
+for(const s of[0,1])neu('schuh'+s,obj('Eisenschuh',G(at(kiste(.34,.26,.6,mat(T.eisen()),{oben:.85}),0,.13,0),at(kiste(.2,.14,.24,mat(plain('#2b2430'))),0,.27,-.12))));
+// Seile, Staub
+const seile=[...Array(8)].map(()=>{const m=kiste(1,1,1,mat(plain('#5a3a2a')));sc.add(m);return m});let si=0;
+function seil(a,b,d=.045,c){const m=seile[si++%8];m.visible=true;m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(d,a.distanceTo(b),d);m.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());}
+const staub=[...Array(26)].map((_,i)=>{const m=kiste(1,1,1,mat(plain(['#fff0d0','#e8c79a','#ffd34d'][i%3]),{voll:.6}));sc.add(m);return m});
+function puff(o,t,n=12,v=2.2,gr=.16,von=0){const r=rnd(5+von);for(let i=von;i<von+n;i++){const a=r()*TAU,q=.5+r()*.7,k=t*v*q;const m=staub[i%26];if(t<0||t>.75)continue;m.visible=true;m.position.set(o.x+Math.cos(a)*k,o.y+(.3+r())*k*.6,o.z+Math.sin(a)*k);m.scale.setScalar(gr*(1-t/.75)*(.6+r()));m.rotation.set(i,t*5,i*2)}}
+const wo=(o)=>{sc.updateMatrixWorld(true);return o.getWorldPosition(V(0,0,0))};
+const zeig=(n,x,y,z,rx=0,ry=0,rz=0,s=1)=>{const o=A[n];o.visible=true;o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.setScalar(s);return o};
+function blick(px,py,pz,tx,ty,tz,roll=0,fov=60){cam.position.set(px,py,pz);cam.up.set(0,1,0);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(tx,ty,tz);if(roll)cam.rotateZ(roll)}
+let laut=0;// Lautstaerke der Stimme im Bild
+const mund=()=>laut>.55?2:laut>.22?1:0;
+function eisen(an){for(const f of[A.held.userData.fL,A.held.userData.fR]){f.userData.schuh.visible=an;f.userData.socke.visible=!an}}
+const wolkenfeld=(k=0,y=38)=>{const p=[[-22,y,-40],[18,y+6,-52],[-34,y+9,-70],[34,y-3,-34],[4,y+16,-80],[-10,y+22,-30],[14,y+20,-18]];p.forEach((q,i)=>zeig('wo'+i,q[0]+k*(1+i%3),q[1],q[2],0,i,0,1.5))};
+const welt=w=>{unten.visible=oben.visible=false;unten.position.set(0,0,0);oben.position.set(0,0,0);unten.rotation.set(0,0,0);oben.rotation.set(0,0,0);unten.userData.boden.scale.setScalar(1);oben.userData.boden.scale.setScalar(1);abend.visible=w!=='oben';drueben.visible=w==='oben';U.nebel.value.set(w==='oben'?'#f3a3ae':'#ff9f74');U.schatt.value.set(w==='oben'?'#7f86c8':'#8b6aa0');U.licht.value.set(w==='oben'?'#ffe3c0':'#ffd9a8');U.nah.value=30;U.fern.value=115;drueben.material.uniforms.a.value.set('#2f5f9a');drueben.material.uniforms.b.value.set('#f08fb0');if(w==='oben')oben.visible=true;if(w==='unten')unten.visible=true;
+ if(w==='unten'||w==='oben')zeig('sonne',-16,13,-120)};
+const rosa=()=>{drueben.material.uniforms.a.value.set('#ec9db6');drueben.material.uniforms.b.value.set('#f3a3ae')};
+const uhr=(s,h)=>s.userData.turm.userData.uhr(h);
+const ziel={};
+// ================= Einstellungen: [Zeile, Startanteil, Name, Pose, Funktion(t,u,d)]
+const S=[
+[0,0,'Alles faellt hoch','zappel',(t,u)=>{welt('unten');uhr(unten,6);wolkenfeld(t);const y=.7+t*2.6+t*t*2.4;
+  const m=zeig('mann',.62,y*.8+.25,2.9,.25+t*.5,-.35+t*.6,-.5-t*.8);pose(m,'zappel',null,0,{aL:[Math.sin(t*20)*.6,0],aR:[Math.cos(t*19)*.6,0],bL:[Math.sin(t*17)*.5,0],bR:[-Math.sin(t*17)*.5,0]});mimik(m,'gross',2);
+  zeig('auto',-1.9,y*.8+.2,0,t*.9-.15,.7,.25+t*.7);zeig('bank',2.6,y*1.25,-4,t,1,t*.8);const da=zeig('dame',-1.2,y*1.5+1.4,-7,.2,t,.4+t);pose(da,'flug',null,0,{aL:[Math.sin(t*18)*.5,0]});mimik(da,'gross',2);
+  zeig('rad',1.0,y*1.7+2.2,-10,t,.4,t*2);zeig('hut1',.2,y*1.5+.8,1.5,t*3,0,t*2);zeig('stuhl1',-2.7,y*2+3,-12,t*2,1,t);
+  puff(V(-1.9,.1,0),t+.05,10,3,.3);blick(.15-t*.25,.75+t*.35,8.6-t*.9,.1,2.7+t*2.4,-8,-.04+t*.05,66)}],
+[0,.56,'Von oben','flug2',(t,u)=>{welt('unten');uhr(unten,6);const y=3+t*11;
+  const m=zeig('mann',-.9,y+1.2,.6,-1.1,.4+t,.2);pose(m,'flug2',null,0,{aL:[Math.sin(t*20)*.4,0],aR:[Math.cos(t*20)*.4,0]});mimik(m,'gross',2);
+  zeig('auto',1.9,y*.62,-1.8,-.5-t,t,.3);const da=zeig('dame',1.3,y*.85,3.1,-1.2,-.5,-.4);pose(da,'zappel');mimik(da,'gross',2);zeig('bank',-2.7,y*.6,-3.5,t,t*2,.5);zeig('rad',-.4,y*.45,-6,1,t*2,.3);zeig('hut1',.3,y*1.1,2,t*2,0,1);zeig('stuhl1',3,y*.4,3,t*2,0,1);
+  blick(.4,19-t*.6,3.6,0,0,-1.6,.35+t*.25,62)}],
+[1,0,'Baecker nagelt','hammer',(t,u,d)=>{welt('unten');uhr(unten,6);wolkenfeld();zeig('stand',0,0,2.2);const b=zeig('baecker',-.1,.2,1.35,0,.12,0);const k=Math.abs(Math.sin(t*9.5));pose(b,'hammer',null,0,{aR:[k*1.25,0],eR:[k*.5,0],rumpf:[k*.08,0],kopf:[-.2,0,-.25]});mimik(b,k>.8?'zu':'sauer',k>.8?3:1);b.userData.hR.add(hammer);hammer.visible=true;hammer.position.set(0,-.12,.02);hammer.rotation.set(1.45,0,0);
+  for(const i of[0,1,2]){const x=[-1.05,.42,1.15][i],w=Math.sin(t*26+i*2)*.05;zeig('br'+i,x,1.27+Math.abs(w)*.8,2.35,w,i,w);zeig('na'+i,x,1.55-(i===1?.12*sm(1-k):0),2.35)}
+  const f=cl((t-.55)/.7);zeig('br3',-.35+f*.3,1.25+rein(f)*4,2.7,f*5,0,f*4);zeig('br4',.9-f*.2,1.7+t*1.6,1.6,t*3,1,t*2);
+  if(k>.86)puff(V(.42,1.7,2.4),.12,6,2.5,.09);blick(-1.2+u*.9,2.35,6.3-u*.6,.05,1.1,1.9,-.05+u*.06,52)}],
+[2,0,'Oma an der Decke','schlaf',(t,u)=>{welt('innen');abend.visible=false;U.nebel.value.set('#5a4a5f');zeig('zimmer',0,0,0);const ry=Math.PI/2+.45;for(const n of['bett','decke'])zeig(n,.15,4.98,-.3,Math.PI,ry,0);
+  const o=A.oma;o.visible=true;o.scale.setScalar(1);o.position.set(.15,4.98,-.3);o.rotation.set(Math.PI,ry,0);o.translateY(1.0);o.translateZ(.3);o.rotateX(-Math.PI/2);o.rotateY(.55);pose(o,'schlaf',null,0,{});o.userData.j.h.position.y=.12;mimik(o,'zu',Math.sin(t*9)>0?2:1);
+  A.decke.scale.y=1+Math.sin(t*4)*.07;zeig('tisch',-1.6,0,-.7,0,.3,0);zeig('stuhl1',-.5,0,-.2,0,-.8,0);zeig('lampe',2.5,0,-1.5);zeig('hut2',-1.6,1.0,-.7);
+  const r=Math.PI*(1-sm((t-.35)/.65));blick(0,3.1-.3*Math.cos(r),5.6-u*.4,.1,3.35-.2*Math.cos(r)-.5*(1-Math.cos(r))*.5,-1,r,58)}],
+[3,0,'Hunde wie Ballons','leine',(t,u)=>{welt('unten');wolkenfeld();const x=-1.6+t*1.5;const da=zeig('dame',x,0,3,0,Math.PI/2-.5,0);pose(da,'leine');gang(da,t,9,.9);mimik(da,'froh',0);
+  const h=zeig('hund2',x+.35+Math.sin(t*3)*.15,3.55+Math.sin(t*5)*.12,3.1,-.25,Math.PI/2-.4,Math.sin(t*4)*.2);dackelAnim(h,t);seil(wo(da.userData.hR),V(h.position.x+.35,h.position.y+.45,3.2));
+  const op=zeig('opa',x-1.75,0,.6,0,Math.PI/2-.4,0);pose(op,'leine');gang(op,t+.4,8,.8);mimik(op,'auf',0);const h3=zeig('hund3',x-1.5+Math.sin(t*3+2)*.2,3.9+Math.sin(t*4+1)*.15,.6,-.2,Math.PI/2,Math.sin(t*4+1)*.2);dackelAnim(h3,t+.3);seil(wo(op.userData.hR),V(h3.position.x+.3,h3.position.y+.45,.7));
+  blick(x+1.1-u*.5,1.0,8.3,x-.2,2.35,2,.03,58)}],
+[4,0,'Held bleibt unten','stolz',(t,u)=>{welt('unten');wolkenfeld();eisen(true);const h=zeig('held',0,0,4.2,0,-.12+Math.sin(t*2)*.06,0);pose(h,'steh','stolz',feder(t/.4));mimik(h,'auf',mund());
+  const y=t*1.6;const m=zeig('mann',-1.9,2.4+y,-1,.3,t,.6+t*.4);pose(m,'zappel',null,0,{aL:[Math.sin(t*18)*.5,0],bR:[Math.sin(t*15)*.5,0]});mimik(m,'gross',2);const o=zeig('opa',2.0,1.2+y*1.2,-2.5,-.2,-t,-.7);pose(o,'flug',null,0,{aR:[Math.sin(t*16)*.5,0]});mimik(o,'gross',2);zeig('auto2',.4,4.7+y,-9,.4+t*.4,.6,.5);zeig('hut3',-1.2,3.8+y,0,t*2,0,1);
+  blick(.35,.42,7.7-u*.8,0,1.45,3,-.06,58)}],
+[4,.52,'Eisenschuhe','steh',(t,u)=>{welt('unten');wolkenfeld();const h=zeig('held',0,0,4.2,0,.35,0);pose(h,'steh');const k=t<.45?Math.sin(cl(t/.45)*Math.PI):0;h.userData.j.bR.rotation.x=-.9*k;h.userData.j.kR.rotation.x=1.0*k;h.position.x=t>.45?Math.sin(t*70)*.02*(1-cl((t-.45)/.25)):0;puff(V(.22,.05,4.5),t-.45,14,2.8,.09);const s=t>.45&&t<.6?.05*Math.sin(t*120):0;blick(1.05,.62+s,6.7-u*.35,.05,-.02,4.2,.07,46)}],
+[5,0,'Keks beisst durch','zappel',(t,u,d)=>{welt('unten');wolkenfeld(0,20);const ab=t>d*.72,q=cl((t-d*.72)/.4);const k=zeig('keks',.1,4.4+rein(q)*3.2,2+Math.sin(t*4)*.05,-.15-q*.4,.75+Math.sin(t*3)*.12,Math.sin(t*4)*.12);dackelAnim(k,t);k.userData.k.rotation.x=.45+Math.abs(Math.sin(t*15))*.35*(ab?0:1);const e=V(.42,4.55,2.62);
+  if(!ab)seil(V(.35,1.5,3.4),wo(k.userData.zu),.05);else{seil(V(.35,1.5,3.4),V(.6+q*.3,4.2-q*2.6,2.9),.05);puff(e,t-d*.72,10,2.2,.08)}
+  blick(1.5-u*.7,3.9,5.1,.15,4.6+rein(q)*1.2,2,.08-u*.1,52)}],
+[6,0,'Weg ist er','hoch',(t,u,d)=>{welt('unten');eisen(true);const h=zeig('held',.2,0,1.2,0,.2,0);pose(h,'hoch',null,0,{aL:[Math.sin(t*12)*.15,0],aR:[Math.cos(t*12)*.15,0]});mimik(h,'gross',2);const ky=2.7+t*3.9;const k=zeig('keks',.1+Math.sin(t*3)*.12,ky,.55+ky/8.9*3.1,-1.0,.5+t*1.2,.25);dackelAnim(k,t);seil(V(k.position.x,k.position.y-.1,k.position.z+.4),V(k.position.x+.25+Math.sin(t*9)*.12,k.position.y-1.4,k.position.z+.5),.05);
+  blick(.35,8.9,4.0,.15,0,.7,-.1+u*.2,60)}],
+[7,0,'Alle schuetteln den Kopf','nein',(t,u)=>{welt('unten');wolkenfeld();[['oma',-.98,.55,1.9,.3],['opa',.05,1.35,.6,0],['baecker',1.0,.4,1.8,-.3]].forEach(([n,x,y,z,r],i)=>{const f=zeig(n,x,y+Math.sin(t*4+i*2)*.1,z,-.05,r,Math.sin(t*3+i)*.08);pose(f,'nein',null,0,{kopf:[0,0,Math.sin(t*13+i*.8)*.5],bL:[Math.sin(t*6+i)*.3,0],bR:[-Math.sin(t*6+i)*.3,0]});mimik(f,i===1?'zu':'sauer',Math.sin(t*22+i*2)>0?2:3);seil(V(x,y+.75,z+.02),V(x*1.35,0,z+.5),.05)});
+  blick(-.4+u*.7,1.35,7.0-u*.6,0,1.62,1.5,-.04,58)}],
+[7,.55,'Zeigen nach oben','zeig',(t,u)=>{welt('unten');wolkenfeld();const o=zeig('oma',.05,.35+Math.sin(t*4)*.08,3.0,0,-.3,.05);pose(o,'steh','zeig',feder(t/.35),{kopf:[0,0,Math.sin(t*9)*.15]});mimik(o,'gross',Math.sin(t*22)>0?2:1);seil(V(.05,1.1,3.0),V(.8,0,3.4),.05);blick(-.9,.95+u*.2,5.6,.05,1.75,2.6,.09,52)}],
+[8,0,'Dumme Idee','denk',(t,u)=>{welt('unten');wolkenfeld();const h=zeig('held',0,0,4,0,.18,0);pose(h,'steh','denk',feder(t/.35));mimik(h,t>.75?'froh':'auf',Math.max(mund(),0));blick(-.3+u*.3,1.65,7.3-u*.7,0,1.42,4,.05-u*.07,48)}],
+[8,.5,'Schuhe aus','zieh',(t,u,d)=>{welt('unten');wolkenfeld();const los=cl((t-d*.48)/(d*.52));eisen(false);const h=zeig('held',0,.02+rein(los)*2.3,4,0,-.7,los*.35);pose(h,'zieh','flug',sm(los*2.2));if(t<d*.48)h.userData.fL.userData.schuh.visible=true,h.userData.fL.userData.socke.visible=false;mimik(h,los>0?'gross':'zu',los>0?2:3);zeig('schuh0',-.55,0,4.55,0,.4,0);if(t>=d*.48)zeig('schuh1',.35,0,4.35,0,-.7,0);puff(V(.2,.1,4.4),t-d*.48,9,2,.12);blick(.75,1.05+rein(los)*.7,7.9-u*.4,-.22,1.0+rein(los)*1.6,4,-.05,54)}],
+[9,0,'Am Turm vorbei','flug',(t,u,d)=>{welt('unten');uhr(unten,6.2);eisen(false);const y=6+t*9;const h=zeig('held',.9,y,-31.5,.35,.2+t*.6,-.5+t*.9);pose(h,'flug',null,0,{aL:[Math.sin(t*15)*.4,0],aR:[Math.cos(t*14)*.4,0],bL:[Math.sin(t*11)*.3,0]});mimik(h,'gross',2);zeig('hut3',-1.1,y+1.4,-32,t*3,0,t);blick(1.5,y-2.6,-25.4,-.1,y+1.6,-36,.14,64)}],
+[9,5,'An den Voegeln vorbei','zappel',(t,u)=>{welt('unten');unten.visible=false;const wz=.9+t*1.6;const h=zeig('held',Math.sin(wz)*1.15,.55-Math.cos(wz)*1.15,0,.1,.2,wz);pose(h,'zappel',null,0,{aL:[Math.sin(t*22)*.8,0],aR:[Math.cos(t*22)*.8,0]});mimik(h,'gross',2);for(let i=0;i<5;i++){const v=zeig('vo'+i,[-1.35,1.35,-1.2,1.3,-.1][i],[2.2,1.6,-.5,-1.0,3.2][i]-t*2.2,[.4,-.6,.6,.3,-1.4][i],0,[1,-1,.6,-.7,2.8][i]+t,0,1.25);v.userData.l.forEach((p,q)=>p.rotation.z=(q?1:-1)*Math.sin(t*24+i)*.8)}['wo0','wo1','wo2'].forEach((n,i)=>zeig(n,[-9,10,-3][i],8-t*14-i*5,-26,0,i,0));blick(0,-.5,5.4,0,.35,0,-.12,60)}],
+[9,8,'Durch die Wolken','flug2',(t,u)=>{welt('unten');unten.position.set(0,-78,14);U.fern.value=170;const h=zeig('held',.1,-1.2+t*1.2,0,-.55,.25+t*.5,.1);pose(h,'flug2',null,0,{aL:[Math.sin(t*9)*.15,0],bL:[Math.sin(t*12)*.3,0]});mimik(h,t<.5?'zu':'gross',2);for(let i=0;i<7;i++){const p=((i*.143+t*1.1)%1);zeig('wo'+i,[-3.2,3.3,-2.9,3.4,-5,5,-3.6][i],-24+p*31,[1.5,-2,-3.5,2.4,-5,-4,3.5][i],0,i,0,.62)}blick(.3,5.0,3.0,0,-.9,-.3,.1-u*.25,62)}],
+[10,0,'Landung','land',(t,u)=>{welt('oben');uhr(oben,6.4);wolkenfeld();eisen(false);rosa();unten.visible=true;unten.rotation.z=Math.PI;unten.position.set(0,75,-20);U.fern.value=140;const f=cl(t/.38);const h=zeig('held',0,(1-rein(f))*6,3.6,0,.25,0);pose(h,'flug','land',sm(t/.34));if(f>=1){h.userData.j.h.position.y=.78-.36*(1-.25*sm((t-.7)/.5))}mimik(h,f<1?'gross':t>.8?'auf':'zu',f<1?2:3);puff(V(0,.05,3.7),t-.38,22,3.4,.15);const s=t>.38&&t<.6?Math.sin(t*110)*.09:0;blick(.5,1.0+s,8.0-u*.5,0,1.35,3,Math.PI*(1-raus(t/.5))+.04,60)}],
+[11,0,'Zwei Staedte','staun',(t,u)=>{welt('unten');oben.visible=true;uhr(unten,6.4);uhr(oben,6.4);oben.rotation.set(0,0,Math.PI);oben.position.set(0,52,0);unten.userData.boden.scale.setScalar(.41);oben.userData.boden.scale.setScalar(.41);U.schatt.value.set('#b79cc4');U.nah.value=60;U.fern.value=190;zeig('sonne',0,26,-140);for(const[n,x,y,z]of[['auto',-3,20,-6],['bank',3,30,-10],['sessel',-1,34,0],['stuhl1',4,16,-3],['lampe',1.5,24,2],['rad',-5,27,-12]])zeig(n,x,y+t*3,z,t+x,x,t+y,1.5);['wo0','wo1','wo2','wo3'].forEach((n,i)=>zeig(n,[-24,24,-20,22][i],[24,30,34,20][i],[-50,-45,-20,-15][i],0,i,0,1.2));blick(2-u*4,26,45-u*7,0,26,-20,-.05+u*.1,80)}],
+[12,0,'Der Berg der Dinge','staun',(t,u)=>{welt('oben');uhr(oben,6.6);wolkenfeld();rosa();unten.visible=true;unten.rotation.z=Math.PI;unten.position.set(0,75,-20);haufen();eisen(false);const h=zeig('held',-.75,0,4.4,0,2.75-t*.2,0);pose(h,'steh','staun',feder(t/.4));mimik(h,'gross',mund());blick(-1.2+u*1.6,1.7+u*.6,9.4-u*1.0,.1,1.35,0,.05-u*.08,58)}],
+[12,8,'Keks gefunden','freu',(t,u)=>{welt('oben');wolkenfeld();haufen();const k=zeig('keks',.2,2.47+Math.abs(Math.sin(t*11))*.18,1.2,0,.35+Math.sin(t*6)*.15,0);dackelAnim(k,t,'froh');const hu=A.hut2;hu.visible=true;k.userData.k.updateWorldMatrix(true,false);hu.position.copy(k.userData.k.localToWorld(V(0,.3,.04)));hu.rotation.set(0,.4,.16+Math.sin(t*11)*.05);hu.scale.setScalar(.72);blick(1.15-u*.8,2.9,4.7-u*.7,.2,2.95,1.2,-.06+u*.08,48)}],
+[13,0,'Frau mit Schirm','schirm',(t,u)=>{welt('oben');wolkenfeld();const f=zeig('frau',0,0,4,0,-.1+Math.sin(t*3)*.08,0);pose(f,'steh','schirm',feder(t/.35),{kopf:[Math.sin(t*9)*.05,0,Math.sin(t*4)*.12]});mimik(f,t<.5?'gross':'auf',mund());schirmAn('schirm',f);blick(.25-u*.3,1.75,6.75-u*.6,0,1.82,4,.05,50)}],
+[13,.35,'Es regnet Moebel','angel',(t,u)=>{welt('oben');uhr(oben,6.7);wolkenfeld();const f=zeig('frau',-.2,0,3.2,0,.2,0);pose(f,'schirm',null,0,{aL:[-.9+Math.sin(t*8)*.35,-.2],kopf:[-.2,0,Math.sin(t*5)*.25]});mimik(f,'sauer',mund());schirmAn('schirm',f);const fall=(n,x,z,t0,r)=>{const q=t-t0,y=8-14*q*q-3*q;const l=y<=.0;zeig(n,x,Math.max(0,y),z,l?0:r+q*2,r,l?(n==='lampe'?1.35:.12):q*3);if(l){const tt=q-.66;puff(V(x,.1,z),tt,8,2.6,.2,(x*7+20|0)%18)}};fall('sessel',1.5,1.6,-.15,.5);fall('stuhl2',-1.8,2.2,.15,1);fall('lampe',-1.9,.2,.5,.2);fall('sessel2',-1.4,-1.5,.75,.4);fall('stuhl1',.9,-1.0,.95,2);fall('bank',.2,-3.4,.35,.3);const s=[.51,.81,1.16,1.41].some(a=>t>a&&t<a+.1)?.06*Math.sin(t*130):0;blick(.5-u*.7,1.25+s,8.9-u*.8,0,2.05,2,-.05,60)}],
+[14,0,'Sieben Uhr','halt',(t,u)=>{welt('oben');uhr(oben,7);wolkenfeld();eisen(false);const h=zeig('held',-.1,rein(cl((t-.7)/.5))*1.5,-23.5,0,.15,0);pose(h,'halt','haltflug',sm((t-.7)/.3));mimik(h,t>.7?'gross':'auf',Math.max(mund(),t>.7?2:0));arm(h,t);blick(.35,.55,-18.3-u*.3,-.05,4.3,-36,sm((t-.6)/.75)*1.1,68)}],
+[14,5,'Fall nach Hause','haltflug',(t,u)=>{welt('unten');eisen(false);const y=26-t*9;const h=zeig('held',0,y,1,-1.05,.2+t*.7,.12);pose(h,'haltflug',null,0,{bL:[Math.sin(t*13)*.35,0],bR:[-Math.sin(t*13)*.35,0]});mimik(h,'froh',2);arm(h,t);zeig('hut3',-1.3,y+1.6,1.5,t*3,0,t);zeig('stuhl2',1.5,y-2.4,-1.5,t*2,1,t*2);zeig('auto',-2.6,y-6,-3,t,.5,.4);blick(.35,y+4.9,3.4,0,y-3,-.4,.2-t*.35,62)}],
+[15,0,'Naegel weg','wink',(t,u)=>{welt('unten');uhr(unten,5.95);wolkenfeld();zeig('stand',0,0,2.2);const b=zeig('baecker',-.15,0,1.35,0,.08,0);pose(b,'steh','wink',feder(t/.35),{aR:[0,Math.sin(t*14)*.35]});mimik(b,'froh',2);for(let i=0;i<9;i++){const q=Math.max(0,t-.12-i*.09);zeig('br'+i,-1.25+(i%5)*.6+Math.sin(q*4+i)*.1,1.27+q*q*5+q*1.2+(i>4?.0:0),2.35+(i>4?-.35:0),q*4,i,q*3)}blick(.9-u*.7,2.3,6.5-u*.2,0,1.25+u*.45,1.9,.05,55)}],
+[16,0,'Die da oben warten','hoch',(t,u)=>{welt('oben');uhr(oben,5.98);wolkenfeld();rosa();unten.visible=true;unten.rotation.z=Math.PI;unten.position.set(0,75,-20);const f=zeig('frau',-.75,0,3.4,0,.3,0);pose(f,'steh','hoch',feder(t/.3),{aL:[Math.sin(t*10)*.12,0]});mimik(f,'froh',2);const m=zeig('mann',.85,0,2.8,0,-.3,0);pose(m,'steh','freu',feder((t-.08)/.3),{aR:[Math.sin(t*12)*.2,0]});mimik(m,'froh',2);for(let i=0;i<5;i++)zeig('br'+i,-1.6+i*.8,6.2+i%2*1.4-t*3.4,3.2-(i%3)*.5,t*4,i,t*3);blick(.1,.75,7.2,0,2.5,2.5,-.05+u*.05,62)}],
+[16,.56,'Gleich sechs','zaehl',(t,u)=>{welt('unten');uhr(unten,5.99);wolkenfeld();eisen(false);const h=zeig('held',.65,0,3.6,0,2.6,0);pose(h,'steh','zaehl',feder(t/.3));const k=zeig('keks',-.6,0,3.9,0,2.3,0);dackelAnim(k,t,'froh');zeig('auto',-2.6,0,-4,0,.7,0);zeig('bank',2.9,0,-6,0,1,0);blick(.15,.75,8.6,.1,2.7,-8,-.04,66)}],
+];
+function haufen(){zeig('auto',-.9,.35,-.4,.1,.8,.32);zeig('sessel',.3,1.5,.8,.12,.3,.05);zeig('sessel2',1.5,0,.9,0,-.4,0);zeig('rad',-1.6,.1,1.7,-.3,.4,.2);zeig('rad2',1.0,2.2,-.8,.2,.9,.5);zeig('stuhl1',-.6,1.9,-.2,.5,1,.6);zeig('stuhl2',2.3,.9,-.4,1,.4,.7);zeig('lampe',-1.7,1.0,-1.2,0,0,.35);zeig('hut1',-1.0,.1,2.6,.1,0,.1);zeig('hut3',1.3,1.45,1.0,.2,0,-.15);zeig('bank',.4,.2,-1.8,.3,.3,.5);zeig('tisch',.35,.2,1.0,0,.3,0)}
+function schirmAn(n,f){const s=A[n];s.visible=true;const p=wo(f.userData.hR);s.position.set(p.x,p.y-.15,p.z+.05);s.rotation.set(-.05,0,-.12);s.scale.setScalar(1.15)}
+function arm(h,t){const k=A.keks;k.visible=true;h.updateWorldMatrix(true,true);const r=h.userData.j.rumpf;k.position.copy(r.localToWorld(V(0,.12,.42)));r.getWorldQuaternion(k.quaternion);k.rotateY(Math.PI/2-.35);k.scale.setScalar(.8);dackelAnim(k,t,'froh')}
+// Schnittliste aus den Sprechzeiten
+let SCHNITT;function plan(){SCHNITT=S.map(([z,q,n,p,f],i)=>{const L=Z.zeilen,a0=z===0?0:L[z].a-.04,e=z+1<L.length?L[z+1].a-.04:Z.dauer;const w=L[z].worte;return{a:a0+(q?(q>=1?w[q][1]-a0:(L[z].b-L[z].a)*q):0),n,p,f,z}});SCHNITT.forEach((s,i)=>s.e=i+1<SCHNITT.length?SCHNITT[i+1].a:Z.dauer)
+ // Schnitte innerhalb einer Zeile auf Wortanfaenge legen
+ for(let i=0;i<S.length;i++)if(S[i][1]){const w=Z.zeilen[S[i][0]].worte;let b=w[0][1];for(const q of w)if(Math.abs(q[1]-SCHNITT[i].a)<Math.abs(b-SCHNITT[i].a))b=q[1];SCHNITT[i].a=b-.03;SCHNITT[i-1].e=SCHNITT[i].a}
+ GR=gruppen(Z.zeilen)}
+let GR;
+const cv3=document.createElement('canvas');const bild=new Bild(cv3);const out=document.getElementById('c');out.width=W;out.height=H;const og=out.getContext('2d');og.imageSmoothingEnabled=false;
+function male(n){const t=n/FPS;let s=SCHNITT[0];for(const q of SCHNITT)if(t>=q.a-1e-6)s=q;laut=Z.laut[n]||0;
+ for(const o of Object.values(A)){o.visible=false;o.scale.setScalar(1);if(o.userData.j)for(const g of Object.values(o.userData.j)){g.rotation.set(0,0,0)}if(o.userData.j)o.userData.j.h.position.y=.78}
+ seile.forEach(m=>m.visible=false);staub.forEach(m=>m.visible=false);si=0;hammer.visible=false;U.schatt.value.set('#8b6aa0');
+ const lt=t-s.a,d=s.e-s.a;s.f(lt,cl(lt/d),d);abend.position.copy(cam.position);drueben.position.copy(cam.position);
+ bild.p.uniforms.blitz.value=n>0&&lt<1/FPS?.12:0;bild.zeichne(sc,cam);og.drawImage(cv3,0,0);
+ untertitel(og,GR,t)
+ return s.n}

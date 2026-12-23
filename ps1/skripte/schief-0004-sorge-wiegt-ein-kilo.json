@@ -1,0 +1,502 @@
+{
+ "datei": "schief-0004-sorge-wiegt-ein-kilo",
+ "titel": "Hier wiegt jede Sorge genau ein Kilo 🎒",
+ "beschreibung": "Wie schwer wäre dein Rucksack heute? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "freundschaft"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "sand",
+ "frage": "Wie schwer wäre dein Rucksack heute?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "timo": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "locken",
+   "stimme": 1.0
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.22
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt wiegt jede Sorge ein *Kilo*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "schleppt",
+     "wo": "mitte",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "rucksack",
+      "mass": 1.15
+     },
+     "blick": "rechts"
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": [
+     "schleppt",
+     "geht"
+    ],
+    "traegt": {
+     "was": "rucksack",
+     "mass": 1.0
+    }
+   }
+  },
+  {
+   "text": "Mathetest? *Ein* Kilo.",
+   "ort": "schule",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "erschrickt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "gewicht",
+     "wo": [
+      0.85,
+      0
+     ],
+     "mass": 0.9,
+     "bewegt": "faellt"
+    }
+   ]
+  },
+  {
+   "text": "Sie hat gelesen und nicht geantwortet? *Zehn* Kilo.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "haelt",
+     "wo": "links",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "telefon",
+      "wo": "hand"
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "gewicht",
+     "wo": [
+      0.9,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "faellt"
+    }
+   ]
+  },
+  {
+   "text": "Und alles trägt man im Rucksack.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "schleppt",
+     "wo": "mitte",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "rucksack",
+      "mass": 1.15
+     },
+     "blick": "links"
+    }
+   ]
+  },
+  {
+   "text": "Ich? Meiner war federleicht.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "springt",
+     "wo": "mitte",
+     "traegt": {
+      "was": "rucksack",
+      "mass": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "text": "Ich sagte einfach immer: Mir geht es *super*.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "redet",
+     "wo": "links",
+     "gefuehl": "schlau"
+    },
+    {
+     "wer": "koch",
+     "tut": "nickt",
+     "wo": "rechts"
+    }
+   ]
+  },
+  {
+   "text": "Bis mein Freund Timo in die Knie ging.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "kniet",
+     "wo": "mitte",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "rucksack",
+      "mass": 1.5
+     },
+     "blick": "rechts"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "„Geh ruhig weiter. Ist gar nicht schwer.“",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "kniet",
+     "wo": "rechts",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "rucksack",
+      "mass": 1.5
+     },
+     "blick": -25
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "timo",
+   "leute": 0
+  },
+  {
+   "text": "Eins. Zwei. *Vierzig* Kilo.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "kniet",
+     "wo": [
+      0,
+      -0.2
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "menge": {
+    "was": "gewicht",
+    "n": 10,
+    "form": "kreis",
+    "bewegt": "faellt"
+   }
+  },
+  {
+   "text": "Ich zog. Ich schob. *Nichts*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schiebt",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "gefuehl": "wuetend",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "gewicht",
+     "wo": [
+      0.7,
+      0
+     ],
+     "mass": 2.2
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Also setzte ich mich einfach daneben.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      -0.6,
+      0
+     ]
+    },
+    {
+     "wer": "timo",
+     "tut": "sitzt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.25
+     ],
+     "mass": 1.15
+    }
+   ],
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Und er erzählte mir eine Sorge.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "redet",
+     "wo": "rechts",
+     "gefuehl": "traurig"
+    },
+    {
+     "wer": "ich",
+     "tut": "nickt",
+     "wo": "links",
+     "gefuehl": "neutral"
+    }
+   ],
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Geteilt wiegt sie nur die *Hälfte*!",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "gewicht",
+     "wo": [
+      0.75,
+      0.2
+     ],
+     "mass": 1.6,
+     "bewegt": "schrumpft"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Eine nahm ich. Eine nahm der Koch.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": "links",
+     "traegt": {
+      "was": "gewicht",
+      "wo": "arm",
+      "mass": 0.8
+     }
+    },
+    {
+     "wer": "koch",
+     "tut": "traegt",
+     "wo": "rechts",
+     "traegt": {
+      "was": "gewicht",
+      "wo": "arm",
+      "mass": 0.8
+     }
+    }
+   ],
+   "licht": "abend",
+   "leute": 1
+  },
+  {
+   "text": "Dann saß die ganze Straße da und *redete*.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "redet",
+     "wo": [
+      0,
+      -0.2
+     ]
+    }
+   ],
+   "menge": {
+    "n": 9,
+    "tut": [
+     "redet",
+     "nickt"
+    ],
+    "form": "kreis"
+   },
+   "licht": "abend"
+  },
+  {
+   "text": "Und Timos Rucksack? Der *flog* davon.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "timo",
+     "tut": "jubelt",
+     "wo": "mitte"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "rucksack",
+     "wo": [
+      0.9,
+      0.2,
+      1.0
+     ],
+     "mass": 1.2,
+     "bewegt": "steigt"
+    }
+   ],
+   "licht": "abend",
+   "leute": 2
+  },
+  {
+   "text": "Heute steht an jeder Ecke eine Bank.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      -0.5,
+      0
+     ]
+    },
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": [
+      0.55,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.25
+     ],
+     "mass": 1.1
+    }
+   ]
+  },
+  {
+   "text": "Und jedem Neuen sagen wir am ersten Tag:",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "redet",
+     "wo": "links"
+    },
+    {
+     "wer": "koch",
+     "tut": "winkt",
+     "wo": "rechts"
+    }
+   ]
+  }
+ ]
+}

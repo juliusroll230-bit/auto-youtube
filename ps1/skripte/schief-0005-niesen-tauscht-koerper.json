@@ -1,0 +1,442 @@
+{
+ "datei": "schief-0005-niesen-tauscht-koerper",
+ "titel": "Hier tauscht man beim Niesen den Körper 🤧",
+ "beschreibung": "Mit wem würdest du gern mal tauschen? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "bruder"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "warm",
+ "frage": "Mit wem würdest du gern mal tauschen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "bruder": {
+   "jacke": "#58a65c",
+   "hose": "#3b4f86",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true
+  },
+  "chef": {
+   "jacke": "#3b3350",
+   "hose": "#2a2438",
+   "haut": "#efc2a0",
+   "haarfarbe": "grau",
+   "haare": "kurz",
+   "hut": "zylinder",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.86
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt tauscht man beim Niesen den *Körper*.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "niest",
+     "wo": "links",
+     "gefuehl": "schock"
+    },
+    {
+     "wer": "ich",
+     "tut": "niest",
+     "wo": "rechts",
+     "gefuehl": "schock"
+    }
+   ]
+  },
+  {
+   "text": "*Hatschi!* Schon bin ich Oma Erna.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "als": "oma"
+    }
+   ],
+   "effekt": "blitz",
+   "leute": 0
+  },
+  {
+   "text": "*Hatschi!* Jetzt bin ich der Bürgermeister.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "als": "chef"
+    }
+   ],
+   "effekt": "blitz",
+   "leute": 1
+  },
+  {
+   "text": "Im Frühling weiß keiner mehr, wer er ist.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "niest",
+     "wo": [
+      0,
+      -0.3
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "menge": {
+    "n": 9,
+    "tut": [
+     "niest",
+     "erschrickt"
+    ],
+    "form": "kreis"
+   }
+  },
+  {
+   "text": "Ich? Ich niese nie. Ich passe *auf*.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "wo": "mitte",
+     "gefuehl": "schlau"
+    }
+   ]
+  },
+  {
+   "text": "Denn mein kleiner Bruder hat nur *einen* Wunsch.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "bruder",
+     "tut": "schaut",
+     "wo": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "links",
+     "gefuehl": "neutral"
+    }
+   ]
+  },
+  {
+   "text": "„Einmal groß sein! Nur *einmal*!“",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "bruder",
+     "tut": "springt",
+     "wo": "mitte"
+    }
+   ],
+   "sagt": "bruder"
+  },
+  {
+   "text": "Dann kam der Tag mit dem *Pfeffer*.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "bruder",
+     "tut": "rennt",
+     "wo": [
+      0.8,
+      0
+     ],
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0,
+      -0.5,
+      0
+     ],
+     "mass": 0.9,
+     "bewegt": "wackelt"
+    }
+   ],
+   "effekt": "staub"
+  },
+  {
+   "text": "Eins. Zwei. *Hatschi!*",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "niest",
+     "wo": "links",
+     "gefuehl": "schock"
+    },
+    {
+     "wer": "bruder",
+     "tut": "niest",
+     "wo": "rechts",
+     "gefuehl": "schock"
+    }
+   ]
+  },
+  {
+   "text": "Plötzlich war alles riesig. Sogar der *Stuhl*.",
+   "ort": "kueche",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "gefuehl": "schock",
+     "als": "bruder"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0.9,
+      0.6
+     ],
+     "mass": 2.0
+    }
+   ]
+  },
+  {
+   "text": "Und mein Bruder? Der rannte als *ich* davon.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "bruder",
+     "tut": "rennt",
+     "wo": "mitte",
+     "als": "ich",
+     "blick": "rechts"
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "„Endlich komme ich an die *Kekse*!“",
+   "ort": "laden",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "bruder",
+     "tut": "jubelt",
+     "wo": "mitte",
+     "als": "ich"
+    }
+   ],
+   "sagt": "bruder"
+  },
+  {
+   "text": "Den ganzen Tag sah mich keiner an. Nur *runter*.",
+   "ort": "strasse",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": [
+      0,
+      -0.4
+     ],
+     "gefuehl": "traurig",
+     "als": "bruder"
+    }
+   ],
+   "menge": {
+    "n": 7,
+    "tut": "steht",
+    "form": "kreis"
+   }
+  },
+  {
+   "text": "Mein Hals tat weh vom Hochschauen.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "links",
+     "gefuehl": "traurig",
+     "als": "bruder"
+    },
+    {
+     "wer": "chef",
+     "tut": "redet",
+     "wo": "rechts",
+     "gefuehl": "neutral"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: So lebt er *jeden* Tag.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "als": "bruder"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Also niesten wir uns zurück. Beim *zwölften* Mal.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "niest",
+     "wo": "links",
+     "gefuehl": "schock",
+     "als": "bruder"
+    },
+    {
+     "wer": "bruder",
+     "tut": "niest",
+     "wo": "rechts",
+     "gefuehl": "schock",
+     "als": "ich"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Seitdem gehe ich in die Knie, wenn er redet.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "blick": 50
+    },
+    {
+     "wer": "bruder",
+     "tut": "redet",
+     "wo": [
+      0.6,
+      0
+     ],
+     "blick": -45
+    }
+   ]
+  },
+  {
+   "text": "Und die Kekse? Stehen jetzt ganz *unten*.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "bruder",
+     "tut": "jubelt",
+     "wo": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "klatscht",
+     "wo": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      0,
+      -0.6
+     ],
+     "mass": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Und kitzelt einem die Nase, flüstern alle:",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "wo": "links",
+     "gefuehl": "schlau"
+    },
+    {
+     "wer": "oma",
+     "tut": "psst",
+     "wo": "rechts",
+     "gefuehl": "schlau"
+    }
+   ]
+  }
+ ]
+}

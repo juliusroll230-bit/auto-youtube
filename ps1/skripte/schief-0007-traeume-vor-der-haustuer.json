@@ -1,0 +1,526 @@
+{
+ "datei": "schief-0007-traeume-vor-der-haustuer",
+ "titel": "Hier stehen Träume morgens vor der Tür 🌟",
+ "beschreibung": "Was würde morgen vor deiner Tür stehen? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "traum"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "beere",
+ "frage": "Was würde morgen vor deiner Tür stehen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt stehen Träume morgens vor der *Tür*.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "erschrickt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fisch",
+     "wo": [
+      0.8,
+      0,
+      0.9
+     ],
+     "mass": 1.7,
+     "gesicht": true,
+     "bewegt": "schwebt"
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Und sie wollen *Frühstück*.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "traegt",
+     "wo": "links",
+     "traegt": {
+      "was": "kuchen",
+      "wo": "arm"
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fisch",
+     "wo": [
+      0.8,
+      0,
+      0.9
+     ],
+     "mass": 1.5,
+     "gesicht": true,
+     "gefuehl": "schlau",
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Beim Bäcker steht ein Huhn, *groß* wie ein Haus.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "staunt",
+     "wo": [
+      -1.1,
+      -0.4
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "huhn",
+     "wo": [
+      0.9,
+      5.5
+     ],
+     "mass": 8,
+     "dreh": -25
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Ich? Vor meiner Tür stand nie etwas.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tuer",
+     "wo": [
+      0.8,
+      0.3
+     ],
+     "offen": true
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Ich schlief früh. Ich schlief spät. *Nichts*.",
+   "ort": "zimmer",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schlaeft",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bett",
+     "wo": [
+      0,
+      0.2
+     ]
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Bis es eines Morgens ganz *leise* klopfte.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tuer",
+     "wo": [
+      0.9,
+      0.4
+     ]
+    }
+   ],
+   "licht": "morgen",
+   "klang": "klopf"
+  },
+  {
+   "text": "Ein Stern. So klein wie ein *Keks*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.6,
+      -0.4,
+      0.9
+     ],
+     "mass": 0.6,
+     "gesicht": true,
+     "bewegt": "schwebt",
+     "bunt": true
+    }
+   ],
+   "licht": "morgen",
+   "fokus": "stern"
+  },
+  {
+   "text": "„Hast du *Marmelade*?“",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0,
+      0,
+      0.8
+     ],
+     "mass": 0.8,
+     "gesicht": true,
+     "bewegt": "wackelt",
+     "stimme": 1.3
+    }
+   ],
+   "sagt": "stern",
+   "licht": "morgen"
+  },
+  {
+   "text": "Alle lachten. So ein *winziger* Traum!",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "jubelt",
+     "wo": "rechts"
+    },
+    {
+     "wer": "oma",
+     "tut": "jubelt",
+     "wo": "links"
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "Eins. Zwei. *Drei* Wochen aß er mein Brot.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "links",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.7,
+      -0.2,
+      0.9
+     ],
+     "mass": 0.55,
+     "gesicht": true,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "broetchen",
+     "wo": [
+      0.7,
+      0,
+      0.1
+     ],
+     "mass": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Und wurde kein bisschen *größer*.",
+   "ort": "kueche",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.7,
+      -0.2,
+      0.9
+     ],
+     "mass": 0.55,
+     "gesicht": true,
+     "gefuehl": "traurig"
+    }
+   ]
+  },
+  {
+   "text": "Da fragte ich: Wovon träumst eigentlich *du*?",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "redet",
+     "wo": "links",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.7,
+      -0.2,
+      1.0
+     ],
+     "mass": 0.6,
+     "gesicht": true,
+     "gefuehl": "schock",
+     "bewegt": "schwebt"
+    }
+   ],
+   "wendung": true,
+   "licht": "nacht"
+  },
+  {
+   "text": "„Dass mich mal einer mit *rausnimmt*.“",
+   "ort": "kueche",
+   "kamera": "nah",
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0,
+      0,
+      0.8
+     ],
+     "mass": 0.7,
+     "gesicht": true,
+     "gefuehl": "traurig",
+     "stimme": 1.3
+    }
+   ],
+   "sagt": "stern",
+   "licht": "nacht"
+  },
+  {
+   "text": "Also trug ich ihn aufs Dach.",
+   "ort": "dach",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": [
+      -0.2,
+      0
+     ],
+     "traegt": {
+      "was": "stern",
+      "wo": "arm",
+      "mass": 0.8,
+      "gesicht": true
+     }
+    }
+   ],
+   "licht": "nacht",
+   "leute": 0
+  },
+  {
+   "text": "Und er wuchs. Und wuchs. Und *wuchs*.",
+   "ort": "dach",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.9,
+      -0.3
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.6,
+      1.4,
+      1.3
+     ],
+     "mass": 3.0,
+     "gesicht": true,
+     "bewegt": "waechst",
+     "bunt": true
+    }
+   ],
+   "licht": "nacht",
+   "leute": 0,
+   "fokus": "stern",
+   "klang": [
+    "pfiff_hoch",
+    "zauber"
+   ]
+  },
+  {
+   "text": "Bis die ganze Stadt *hell* war.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      0,
+      -0.3
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0,
+      3,
+      4.2
+     ],
+     "mass": 3.4,
+     "gesicht": true,
+     "bewegt": "schwebt",
+     "bunt": true
+    }
+   ],
+   "licht": "abend",
+   "effekt": "konfetti",
+   "leute": 3
+  },
+  {
+   "text": "Seitdem lacht hier keiner mehr über kleine Träume.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "verbeugt",
+     "wo": "links"
+    },
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "wo": "rechts"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Und wenn es morgens klopft, weiß jeder:",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tuer",
+     "wo": [
+      0.9,
+      0.4
+     ],
+     "bewegt": "oeffnet"
+    }
+   ],
+   "licht": "morgen",
+   "klang": "klopf"
+  }
+ ]
+}
