@@ -23,3 +23,5 @@ Nicht: Horror, Tod, Waffen, echte Personen, Marken, fremde Figuren, Spielnamen. 
 - Maße: x rechts, y nach hinten, z oben, eine Figur ist 1.75 hoch. Neben die Figur gehört x = 0.6 bis 1.2. Ein Tisch ist 0.78 hoch.
 
 **Bilder:** Man soll jeden Satz auch ohne Ton verstehen. Nie zweimal dasselbe Bild hintereinander, Kamera wechseln (nah für Gefühle, ganz für Handlung, weit oder oben für Mengen), mindestens 3 Orte. Farben: siehe FARBEN in `pc/formen.py` oder #rrggbb.
+
+**Variante eines Gewinners:** Feld `variante_von` mit dem Namen des Videos, das über 10.000 Aufrufe hat (steht in `stand.json`). Regeln dazu in `CLAUDE.md`.

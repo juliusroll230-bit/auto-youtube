@@ -12,3 +12,5 @@ Englisch, 7 bis 12 Dinge von klein nach groß, ca. 18 bis 35 Sekunden. Die Kamer
 - Sprünge: jedes Ding mindestens 1,3-mal so groß wie das davor, der letzte Sprung am größten. Das letzte Ding ist die Überraschung und steht auch im allerersten Bild.
 
 **Zahlen:** jede Höhe mit zwei unabhängigen Quellen (WebSearch), bei Streit die vorsichtigere Zahl und „about“ im Satz. Ist die Größe eine Länge und keine Höhe (Schiff, Wal), das im `groesse_text` sagen („30 m long“) und das Ding hochkant nur zeigen, wenn es Sinn ergibt.
+
+**Variante eines Gewinners:** Feld `variante_von` mit dem Namen des Videos, das über 10.000 Aufrufe hat (steht in `stand.json`). Regeln dazu in `CLAUDE.md`.

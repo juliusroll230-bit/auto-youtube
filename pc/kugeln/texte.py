@@ -37,6 +37,16 @@ SPRUECHE = {
                ("Such dir eine Zahl aus", "Welche Zahl steht am Ende da? 🔢")]},
 }
 
+# Läuft eine Mühle so gut, dass nur noch sie kommt (gewinner.py), reichen fünf Sprüche nicht: diese kommen dazu.
+WEITER = {
+    "en": [("From 1 to {anzahl}", "1 ball turned into {anzahl} 😮"), ("Will it pass 200?", "Will it get past 200 balls? 👀"), ("Do not blink", "Watch the number, not the balls 🔢"),
+           ("Will the glass survive?", "Can the glass survive this? 🔮"), ("Listen to the tune", "Do you know this song? 🎵"), ("Before it bursts", "{anzahl} balls before it bursts 💥"),
+           ("Where is the first ball?", "Can you follow the first ball? 👀"), ("It starts slow", "It starts slow, then this happens 😮")],
+    "de": [("Von 1 auf {anzahl}", "Aus 1 Kugel wurden {anzahl} 😮"), ("Schafft sie 200?", "Werden es mehr als 200 Kugeln? 👀"), ("Nicht blinzeln", "Schau auf die Zahl, nicht auf die Kugeln 🔢"),
+           ("Hält das Glas?", "Hält das Glas das aus? 🔮"), ("Hör auf das Lied", "Kennst du dieses Lied? 🎵"), ("Bevor sie platzt", "{anzahl} Kugeln, dann platzt sie 💥"),
+           ("Wo ist die erste Kugel?", "Findest du die erste Kugel wieder? 👀"), ("Es fängt langsam an", "Erst langsam, dann passiert das 😮")],
+}
+
 # Duell: Name links, Name rechts, Titel
 DUELL = {
     "zahl": {"en": ("1 GEAR", "2 GEARS", "1 gear vs 2 gears: which bursts first? ⚙️"),
@@ -50,6 +60,8 @@ DUELL = {
     "ecken": {"en": ("BLADES", "MILL", "Blades vs mill: pick a side 👀"),
               "de": ("KLINGEN", "MÜHLE", "Klingen gegen Mühle: Für wen bist du? 👀")},
 }
+DUELL_WEITER = {"en": ["{l} vs {r}: pick a side 👀", "{l} or {r}: which one fills up first? 💥", "Would you bet on {l} or {r}? 🤔", "Left or right? {l} vs {r} ⚔️"],
+                "de": ["{l} gegen {r}: Für wen bist du? 👀", "{l} oder {r}: Was ist zuerst voll? 💥", "Auf wen tippst du: {l} oder {r}? 🤔", "Links oder rechts? {l} gegen {r} ⚔️"]}
 DUELL_HAKEN = {"en": ["Which one bursts first?", "Pick a side", "Left or right?"], "de": ["Welche platzt zuerst?", "Für wen bist du?", "Links oder rechts?"]}
 SIEG = {"en": "WINNER", "de": "SIEGER"}
 
@@ -73,14 +85,18 @@ TAGS = {
 EXTRA = {"sicheln": {"en": "blades", "de": "klingen"}, "duell": {"en": "versus", "de": "duell"}}
 
 
-def bauen(seed, sprache, anzahl, melodie, art="kranz", duell=None):
+def bauen(seed, sprache, anzahl, melodie, art="kranz", duell=None, nur_diese=False):
     st = STUECK[melodie][sprache]
-    runde = (seed - 1) // 5                        # jeden Tag ein anderer Spruch je Art
+    runde = seed - 1 if nur_diese else (seed - 1) // 5         # jeden Tag ein anderer Spruch je Art, bei nur einer Art jedes Video
     tags = TAGS[sprache][:-1] + ([EXTRA[art][sprache]] if art in EXTRA else []) + ["shorts"]
     if art == "duell":
         links, rechts, titel = DUELL[duell][sprache]
+        if nur_diese and runde // len(DUELL) % 5:
+            k = str.capitalize if sprache == "en" else str.title
+            titel = DUELL_WEITER[sprache][runde // len(DUELL) % 5 - 1].format(l=k(links), r=k(rechts))
         return {"haken": DUELL_HAKEN[sprache][runde % 3], "titel": titel, "beschreibung": TEXT_DUELL[sprache].format(stueck=st), "tags": tags,
                 "anzahl": anzahl, "namen": (links, rechts), "sieg": SIEG[sprache]}
-    haken, titel = SPRUECHE[art][sprache][runde % 5]
-    return {"haken": haken, "titel": titel.format(stueck=st), "tags": tags, "anzahl": anzahl,
+    alle = SPRUECHE[art][sprache] + (WEITER[sprache] if nur_diese else [])
+    haken, titel = (x.format(stueck=st, anzahl=anzahl) for x in alle[runde % len(alle)])
+    return {"haken": haken, "titel": titel, "tags": tags, "anzahl": anzahl,
             "beschreibung": TEXT[sprache].format(stueck=st, was=WAS[sprache][art == "sicheln"])}

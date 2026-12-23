@@ -2,6 +2,7 @@
 
 20.12.2026 Durchblick (Julius: „Freigabe in der Zentrale, dann automatisch hochladen“).
 22.12.2026 dazu Kugeln, In this town und der Nischen-Kanal (Julius: „nur auf meinem PC gerendert … auch automatisch hochgeladen“).
+23.12.2026 dazu Schiefstadt: diese Videos baut der Server selbst (serverbau.py) und legt sie mit aufnehmen() hier ab. Ab da läuft alles gleich.
 
 Der PC schickt fertige Videos: POST /api/pc/inbox (alter Weg: /api/durchblick/inbox), multipart mit „daten“ (JSON) und „video“ (mp4),
 Schlüssel als „Authorization: Bearer …“. Feld „kanal“ in den Daten sagt, wohin das Video gehört (KANAELE).
@@ -13,6 +14,7 @@ import hmac
 import json
 import os
 import re
+import shutil
 import time
 
 import store
@@ -29,11 +31,13 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # Kanäle, für die der PC baut. „freigabe“: erst Julius fragen. „ersatz“: Kanal, der genommen wird, solange kein eigener verbunden ist.
 # „umbau“: alter Kanal, der zu diesem wird (Julius 22.12.: „How Is It Built wandeln wir um“), siehe umwandeln().
 # „auftritt“: Name auf YouTube, Banner, Kanaltext und Wasserzeichen dazu liegen in assets/pc-kanaele/<kanal>/ (server.pc_auftritt).
+# „server“: das Video baut der Server selbst (serverbau.py), der PC wird dafür nicht gebraucht. „sprache“: Standard Englisch.
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18, 22), "ersatz": "en_token", "auftritt": "One Rule Town"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "auftritt": "Size Ladder"},
+    "schief": {"name": "Schiefstadt", "freigabe": False, "slots": (15, 20), "umbau": "gebaut", "auftritt": "Schiefstadt", "sprache": "de", "server": "ps1"},
 }
 
 
@@ -154,21 +158,41 @@ def receive(auth_header, content_type, body):
     if kanal not in KANAELE:
         return 400, {"ok": False, "fehler": "Kanal unbekannt, erlaubt: " + ", ".join(KANAELE)}
     meta["kanal"] = kanal
+    if KANAELE[kanal].get("server"):
+        return 400, {"ok": False, "fehler": "Diesen Kanal baut die Zentrale selbst"}
     if os.path.exists(os.path.join(inbox_dir(), name + ".json")):
         return 409, {"ok": False, "fehler": "schon vorhanden", "datei": name}
     store_file(name, "mp4", video)
+    return 201, _einordnen(name, meta)
+
+
+def aufnehmen(meta, path):
+    """Ein Video, das der Server selbst gebaut hat (serverbau.py): Datei übernehmen, danach derselbe Weg wie vom PC."""
+    name = meta["datei"]
+    if not valid_name(name) or meta.get("kanal") not in KANAELE:
+        raise ValueError("Name oder Kanal ungültig")
+    if os.path.exists(os.path.join(inbox_dir(), name + ".json")):
+        raise ValueError("schon vorhanden")
+    shutil.move(path, video_path(name) + ".part")
+    os.replace(video_path(name) + ".part", video_path(name))
+    return _einordnen(name, meta)
+
+
+def _einordnen(name, meta):
+    """Neues Video: wartet auf Julius (Kanal mit Freigabe, Prüfung nicht bestanden, für Kinder) oder bekommt den nächsten freien Sendeplatz."""
+    kanal = meta["kanal"]
     meta["status"] = "wartet auf Freigabe"
     if einstellungen(kanal)["freigabe"]:
         store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
-        return 201, {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
+        return {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
     fehler = pruefen(video_path(name))
     if fehler or meta.get("fuer_kinder"):
         meta["hinweis"] = fehler or "Für Kinder: bitte von Hand hochladen"
         store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
-        return 201, {"ok": True, "datei": name, "status": "wartet auf Freigabe", "hinweis": meta["hinweis"]}
+        return {"ok": True, "datei": name, "status": "wartet auf Freigabe", "hinweis": meta["hinweis"]}
     meta["status"] = "geplant"
     store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
-    return 201, {"ok": True, "datei": name, "status": "geplant", "zeit": approve(name)["zeit"]}
+    return {"ok": True, "datei": name, "status": "geplant", "zeit": approve(name)["zeit"]}
 
 
 def valid_name(name):
@@ -344,20 +368,24 @@ def aufraeumen(now=None):
 
 
 def stand():
-    """Für den PC (bauen.py): wie viele Videos je Kanal schon da sind, höchste Nummer und die letzten Titel (damit nichts doppelt kommt)."""
+    """Für den PC (bauen.py): wie viele Videos je Kanal schon da sind, höchste Nummer, die letzten Titel (damit nichts doppelt kommt)
+    und die Gewinner (gewinner.py: davon macht der PC Varianten). Kanäle, die der Server baut, gehen den PC nichts an."""
     o = overview()
     alle = [fn[:-5] for fn in os.listdir(inbox_dir()) if fn.endswith(".json")] + list(store.read(STATE_FILE, {}) or {})
     out = {}
     for k in o["kanaele"]:
+        if k["server"]:
+            continue
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
         out[k["id"]] = {"name": k["name"], "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
-                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0),
+                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"],
                         "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
     return out
 
 
 def overview():
-    """Für die Zentrale: Kanäle, wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler."""
+    """Für die Zentrale: Kanäle, wartet auf Freigabe, geplant, hochgeladen, abgelehnt, Fehler, Gewinner und Urteil je Kanal."""
+    import gewinner
     states = store.read(STATE_FILE, {}) or {}
     waiting = pending()
     rest = []
@@ -370,13 +398,15 @@ def overview():
     kanaele = []
     for k in KANAELE:
         mine = [v for v in rest if v["kanal"] == k]
+        oben = gewinner.videos(k, states)
         geplant = sorted(v["zeit"] for v in mine if v["status"] == "geplant" and v.get("zeit"))
         eigener = bool(((store.config().get("xk") or {}).get(k) or {}).get("token"))
         kanaele.append({"id": k, **einstellungen(k), "verbunden": bool(zugang(k)), "ersatz": bool(zugang(k)) and not eigener,
                         "wartet": sum(1 for w in waiting if w["kanal"] == k), "geplant": len(geplant),
                         "naechstes": geplant[0] if geplant else None,
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
-                        "fehler": sum(1 for v in mine if v["status"] == "fehler")})
+                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")),
+                        "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben)})
     return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele,
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
             "key_da": bool(store.config().get("durchblick_key"))}

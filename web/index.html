@@ -5236,7 +5236,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   var ZB_CON = { haupt: ["api/connect", "connect"], clipi: ["api/clipchannel/connect", "connect_clip"], wissen: ["api/relax/connect", "connect_relax"],
     pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"],
     durchblick: ["api/xk/connect", "connect_xk", "durchblick"], kugeln: ["api/xk/connect", "connect_xk", "kugeln"],
-    stadt: ["api/xk/connect", "connect_xk", "stadt"], nische: ["api/xk/connect", "connect_xk", "nische"] };
+    stadt: ["api/xk/connect", "connect_xk", "stadt"], nische: ["api/xk/connect", "connect_xk", "nische"], schief: ["api/xk/connect", "connect_xk", "schief"] };
   function zbAdd(focus) {
     var body = zbSheet("Kanal hinzufügen", "Plätze verbinden oder neuen Kanal wünschen", "ok");
     ZB.sheet = "add"; ZB.addFocus = focus || "";
@@ -7998,7 +7998,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       (D.kanaele || []).forEach(function (k) {
         kn[k.id] = k.name;
         var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.slots || []).join(", ") + " Uhr";
-        var info = !k.verbunden ? "Noch kein YouTube-Kanal verbunden" : k.pause ? "Angehalten" : k.geplant ? k.geplant + " geplant, " + when : "Wartet auf Videos vom PC, Sendezeiten " + when;
+        var info = !k.verbunden ? "Noch kein YouTube-Kanal verbunden" : k.pause ? "Angehalten" : k.geplant ? k.geplant + " geplant, " + when : (k.server ? "Der Server baut gerade das nächste Video" : "Wartet auf Videos vom PC") + ", Sendezeiten " + when;
         if (k.ersatz) info += " · läuft auf Tiny Town Tales";
         var set = function (body) { body.kanal = k.id; api("api/pc/kanal", body).then(renderDurchblick, function (e) { toast(e.message); }); };
         var sw = function (text, on, body) {
@@ -8007,7 +8007,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           return h("label", { cls: "db-sw" }, [c, h("span", { text: text })]);
         };
         kb.appendChild(h("div", { cls: "db-k" }, [
-          h("div", { cls: "db-kt" }, [h("b", { text: k.name }), h("small", { text: info })]),
+          h("div", { cls: "db-kt" }, [h("b", { text: k.name }), h("small", { text: info })].concat(
+            (k.gewinner || []).slice(0, 1).map(function (g) { return h("small", { cls: "db-win", text: "Gewinner: „" + g.titel + "“ mit " + nf.format(g.aufrufe) + " Aufrufen, es kommen Varianten davon" }); }),
+            k.hochgeladen && k.urteil ? [h("small", { cls: "db-u " + k.urteil.stand, text: "Nische: " + k.urteil.text })] : [])),
           h("div", { cls: "db-ks" }, [sw("Hochladen", !k.pause, function (v) { return { pause: !v }; }), sw("Erst mich fragen", k.freigabe, function (v) { return { freigabe: v }; })])
         ]));
       });
@@ -10309,7 +10311,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
 .db-k{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
     .db-k:last-child{border-bottom:0}.db-kt b{display:block}.db-kt small{opacity:.65}.db-ks{display:flex;gap:16px;flex-wrap:wrap}
-    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
+    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
     .db-sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
     .zb-add { display: flex; flex-direction: column; gap: 8px; }
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }

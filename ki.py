@@ -376,7 +376,7 @@ def _small(d, keys):
 # ---- Team laufen lassen ------------------------------------------------------------------------------------------
 
 CHANNELS_SOURCE = lambda: []   # vom Server gesetzt: Liste der Kanäle aus der Ablauf-Übersicht (ablauf.kanaele)
-PLUGGABLE = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick", "kugeln", "stadt", "nische")
+PLUGGABLE = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick", "kugeln", "stadt", "nische", "schief")
 
 
 def settings(cfg):

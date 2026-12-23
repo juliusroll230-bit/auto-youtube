@@ -797,8 +797,15 @@ def skript_stand():
     pixel = bool(cfg["relax_token"]) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
     return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or []), store.shorts_cap(cfg) or 5),
             cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or []), len(en.hours(cfg))),
+            **store._safe(_server_skripte, {}),
             cfg.get("relax_name") or "Pixelkörper": (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
                                                      len(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS))}
+
+
+def _server_skripte():
+    """Dasselbe für die Kanäle, deren Videos der Server baut (serverbau.py)."""
+    import serverbau
+    return serverbau.stand()
 
 
 def pixel_vorrat():
@@ -836,7 +843,7 @@ def script_guard(now=None):
     for name, n, tage in knapp:
         push.alert(f"skripte:{name}:" + store.now().strftime("%Y-%m-%d"),
                    f"Nur noch {n} Skripte für {name}" + (f", das reicht ca. {tage} Tag{'e' if tage != 1 else ''}" if n else "")
-                   + ". Gibt es einen offenen Skript-PR? Dann bitte mergen.")
+                   + ". Neue kommen jeden Morgen von selbst. Kommen morgen keine, sag Claude Bescheid.")
 
 
 def push_worker():
@@ -1568,7 +1575,8 @@ def pc_auftritt():
             with open(os.path.join(ordner, "text.json"), encoding="utf-8") as fh:
                 text = json.load(fh)
             cfg = di.zugang(kanal)
-            yt.set_branding(cfg, os.path.join(ordner, "banner.jpg"), text["beschreibung"], text["stichwoerter"], language="en", country="US")
+            yt.set_branding(cfg, os.path.join(ordner, "banner.jpg"), text["beschreibung"], text["stichwoerter"],
+                            **({"language": "de", "country": "DE"} if k.get("sprache") == "de" else {"language": "en", "country": "US"}))
             store.xk_set(kanal, auftritt=k["auftritt"])
             store.log("ok", f"{k['name']}: Banner und Kanaltext gesetzt. Name „{k['auftritt']}“ und Profilbild bitte selbst in YouTube Studio ändern.")
             yt.set_watermark(cfg, os.path.join(ordner, "wasserzeichen.png"))
@@ -1584,10 +1592,50 @@ def _pc_kanaele():
         return []
 
 
-def durchblick_worker():
-    """Jede Minute: Videos vom PC zur Sendezeit hochladen (Durchblick nach Freigabe, die anderen von selbst). Ohne verbundenen Kanal passiert nichts."""
+def pc_aufrufe(kanal, ids):
+    """Aufrufe der Videos eines PC-Kanals: {video_id: Aufrufe}. Ohne verbundenen Kanal leer."""
     import durchblick_inbox as di
-    last_clean = 0.0
+    cfg = di.zugang(kanal)
+    return {i: s["views"] for i, s in yt.video_stats(cfg, ids).items()} if cfg else {}
+
+
+def serverbau_worker():
+    """Baut die Videos der Kanäle, die der Server selbst rendert (serverbau.py), immer eins nach dem anderen, bis genug Vorrat da ist."""
+    import serverbau
+    time.sleep(180)               # erst den Rest der App hochkommen lassen
+    while True:
+        try:
+            dran = serverbau.naechstes()
+            if dran:
+                kanal, sk = dran
+                relax_waiting.set()       # der Hauptkanal rendert auf Vorrat: nach dem laufenden Short ist hier dran
+                try:
+                    got = work_lock.acquire(timeout=4 * 3600)
+                finally:
+                    relax_waiting.clear()
+                if got:
+                    try:
+                        status["busy"] = f"Baut {serverbau.name(kanal)}: {sk['titel']}"
+                        with working("studio", task=f"Baut ein Video für {serverbau.name(kanal)}"):
+                            r = serverbau.baue(kanal, sk, tts(), store.config())
+                    finally:
+                        status["busy"] = ""
+                        work_lock.release()
+                    if r.get("ok"):
+                        store.log("ok", f"{serverbau.name(kanal)}: Video fertig, {sk['titel']}" + (f" (wartet auf dich: {r['hinweis']})" if r.get("hinweis") else ""), agent="studio")
+                    else:
+                        store.log("warn", f"{serverbau.name(kanal)}: {sk['datei']} ging nicht: {r.get('fehler')}", agent="studio")
+        except Exception as e:  # noqa: BLE001
+            print("Server-Videos:", repr(e), flush=True)
+        time.sleep(120)
+
+
+def durchblick_worker():
+    """Jede Minute: Videos vom PC und vom Server zur Sendezeit hochladen (Durchblick nach Freigabe, die anderen von selbst). Ohne verbundenen Kanal passiert nichts.
+    Alle 3 Stunden: Aufrufe holen, Gewinner und Urteil melden (gewinner.py)."""
+    import durchblick_inbox as di
+    import gewinner
+    last_clean = last_stats = 0.0
     try:
         for neu, alt in di.umwandeln():
             store.log("ok", f"Der Kanal „{alt}“ ist jetzt der Kanal für {neu}. Die Videos vom PC laufen ab sofort dort.")
@@ -1599,9 +1647,16 @@ def durchblick_worker():
             for name in di.upload_due(pc_upload):
                 meta = di.meta_of(name)
                 store.log("ok", f"Gepostet ({di.KANAELE[di.kanal_von(meta)]['name']}): {meta.get('titel', name)}", agent="publisher", kind="posted", source="youtube")
+                if meta.get("frage"):
+                    _pixel_comment(di.zugang(di.kanal_von(meta)), (di.state_of(name) or {}).get("video_id"), meta["frage"])
             if time.time() - last_clean > 6 * 3600:
                 last_clean = time.time()
                 di.aufraeumen()
+            if time.time() - last_stats > 3 * 3600:
+                last_stats = time.time()
+                for key, text in gewinner.messen(pc_aufrufe):
+                    push.alert(key, text, tag="chart_with_upwards_trend")
+                    store.log("ok", text, agent="analyst")
         except Exception as e:  # noqa: BLE001
             print("PC-Upload:", repr(e), flush=True)
         time.sleep(60)
@@ -2488,11 +2543,11 @@ def connection_expired():
     store.log("warn", "Die Verbindung zu YouTube ist abgelaufen. Bitte im Reiter Kanal neu verbinden.")
 
 
-NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body"}
+NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt"}
 
 
 def sync_scripts():
-    """Holt neue Skripte aus dem GitHub-Repo: seed/ (Hauptkanal), dazu seed-en/ und pixelkoerper/ (nachschub.py)."""
+    """Holt neue Skripte aus dem GitHub-Repo: seed/ (Hauptkanal), dazu die anderen Kanäle (nachschub.py). Gelesen werden main und der Zweig claude/skripte."""
     if not SCRIPTS_REPO:
         return 0
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "shorts-zentrale"}
@@ -2516,7 +2571,7 @@ def sync_scripts():
 
     start_work("autor", task="Holt neue Skripte")
     try:
-        listing = get(f"https://api.github.com/repos/{SCRIPTS_REPO}/contents/seed")
+        listing = nachschub.listen(get, SCRIPTS_REPO, "seed")
         known = set(store.state()["known"])
         files = {}
         for item in listing:
@@ -2531,7 +2586,8 @@ def sync_scripts():
             warm_thumbs()
         try:   # die anderen Kanäle: ein Fehler hier hält den Hauptkanal nicht auf
             import pixelkoerper
-            for ordner, n in nachschub.sync(get, SCRIPTS_REPO, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR}).items():
+            import serverbau
+            for ordner, n in nachschub.sync(get, SCRIPTS_REPO, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR, "ps1/skripte": serverbau.DIR}).items():
                 store.log("ok", f"{n} neue Skripte für {NACHSCHUB_NAMEN[ordner]} geholt.", agent="autor", kind="scripts", source="github")
                 added += n
         except Exception as e:  # noqa: BLE001
@@ -4174,6 +4230,7 @@ def main():
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
     threading.Thread(target=durchblick_worker, daemon=True).start()
+    threading.Thread(target=serverbau_worker, daemon=True).start()
     threading.Thread(target=mia_worker, daemon=True).start()
     threading.Thread(target=ki_worker, daemon=True).start()
     threading.Thread(target=ready_worker, daemon=True).start()

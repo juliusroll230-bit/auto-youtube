@@ -211,7 +211,7 @@ def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal):
     mp4 = os.path.join(aus, name + ".mp4")
     video(ordner, ton, mp4 + ".teil.mp4", a, anzahl)
     os.replace(mp4 + ".teil.mp4", mp4)
-    felder = {k: daten[k] for k in ("datei", "titel", "beschreibung", "tags") if k in daten}
+    felder = {k: daten[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "art", "variante_von") if k in daten}
     with open(os.path.join(aus, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({**felder, "kanal": kanal, "sprache": daten.get("sprache", "en"), "kategorie": daten.get("kategorie", "24"), "fuer_kinder": False,
                    "laenge": round(dauer, 1)}, f, ensure_ascii=False, indent=1)
