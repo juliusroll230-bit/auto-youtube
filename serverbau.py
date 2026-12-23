@@ -48,7 +48,7 @@ def skripte(kanal):
 
 def offen(kanal):
     """Skripte ohne Video, die noch versucht werden dürfen."""
-    da = {f.split(".")[0] for f in os.listdir(di.inbox_dir())} | set(store.read(di.STATE_FILE, {}) or {})
+    da = {f[:-5] for f in os.listdir(di.inbox_dir()) if f.endswith(".json")} | set(store.read(di.STATE_FILE, {}) or {})
     kaputt = store.read(STATE_FILE, {}) or {}
     return [s for s in skripte(kanal) if s["datei"] not in da and (kaputt.get(s["datei"]) or {}).get("versuche", 0) < VERSUCHE]
 

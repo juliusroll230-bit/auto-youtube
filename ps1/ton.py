@@ -221,7 +221,9 @@ def musik(n, dauer, art="light", nummer=1, wende=None):
 
 
 def mische(stimme, dauer, szenen, art="light", nummer=1):
-    """Stimme, Musik und Geräusche zu einem Stereo-Ton mit -14 LUFS."""
+    """Stimme, Musik und Geräusche zu einem Stereo-Ton mit -14 LUFS. Dasselbe Skript klingt immer gleich."""
+    global _r
+    _r = np.random.default_rng(3)
     n = int(dauer * SR)
     wende = next((s["a"] for s in szenen if s.get("wendung")), None)
     m, g = musik(n, dauer, art, nummer, wende), np.zeros((n, 2))

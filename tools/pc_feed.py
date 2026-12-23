@@ -7,6 +7,7 @@ Ohne Schlüssel bleibt die Liste, wie sie ist.
 """
 import datetime as dt
 import glob
+import html
 import json
 import os
 import sys
@@ -26,7 +27,8 @@ SUCHE_PAUSE, STILL = 20 * 3600, 5 * 86400      # Suche höchstens einmal am Tag,
 
 
 def norm(t):
-    return " ".join(str(t or "").replace("#shorts", "").split()).lower()
+    """Titel zum Vergleichen: ohne #shorts, Groß- und Kleinschreibung egal, die Suche liefert &quot; und &#39; statt der Zeichen."""
+    return " ".join(html.unescape(str(t or "")).lower().replace("#shorts", "").split())
 
 
 def skripte(ordner):
