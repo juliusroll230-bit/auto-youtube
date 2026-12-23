@@ -1,6 +1,6 @@
 {
- "videos": 161,
- "median": 837,
+ "videos": 163,
+ "median": 839,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -10,7 +10,7 @@
   },
   {
    "value": "Warum …?",
-   "videos": 58,
+   "videos": 59,
    "median": 882,
    "faktor": 1.05
   },
@@ -28,9 +28,9 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 48,
-   "median": 562,
-   "faktor": 0.67
+   "videos": 49,
+   "median": 552,
+   "faktor": 0.66
   },
   {
    "value": "Frage",
@@ -55,14 +55,14 @@
   {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 17,
-   "median": 854,
-   "faktor": 1.02
+   "median": 862,
+   "faktor": 1.03
   },
   {
    "value": "Natur & Erde",
    "videos": 10,
    "median": 758,
-   "faktor": 0.91
+   "faktor": 0.9
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -72,7 +72,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 35,
+   "videos": 37,
    "median": 681,
    "faktor": 0.81
   },
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 85,
+   "videos": 87,
    "median": 868,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "ohne",
@@ -118,8 +118,8 @@
   },
   {
    "value": "Frage an dich",
-   "videos": 77,
-   "median": 882,
+   "videos": 78,
+   "median": 885,
    "faktor": 1.05
   },
   {
@@ -136,7 +136,7 @@
   },
   {
    "value": "Regel/Countdown",
-   "videos": 37,
+   "videos": 38,
    "median": 718,
    "faktor": 0.86
   },
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 133,
-   "median": 867,
-   "faktor": 1.04
+   "videos": 135,
+   "median": 868,
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -177,7 +177,7 @@
   },
   {
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1130,
+   "views": 1134,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json",
    "welt": "Blockwelt"
@@ -211,17 +211,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
+   "views": 1064,
+   "typ": "Trend-Witz",
+   "skript": "seed/0481-witz-block-stadt-baeume-haende.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "In dieser Stadt schaut niemand nach oben 👀",
    "views": 1061,
    "typ": "Horror",
    "skript": "seed/0390-stadt-block-nicht-nach-oben.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
-   "views": 1058,
-   "typ": "Trend-Witz",
-   "skript": "seed/0481-witz-block-stadt-baeume-haende.json",
    "welt": "Blockwelt"
   }
  ],
@@ -229,7 +229,7 @@
   {
    "slug": "erklaert-block-fingerknacken",
    "title": "Was knackt da in deinem Finger? 🤞",
-   "views": 1130,
+   "views": 1134,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0476-erklaert-block-fingerknacken.json"
   },
@@ -297,6 +297,6 @@
    "skript": "seed/0374-erklaert-warum-augenringe.json"
   }
  ],
- "updated_at": "2026-12-23T01:26:44+00:00",
+ "updated_at": "2026-12-23T10:14:41+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
