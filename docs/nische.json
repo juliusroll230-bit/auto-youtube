@@ -204,17 +204,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+   "views": 1075,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
    "views": 1071,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1067,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
   },
   {
@@ -297,6 +297,6 @@
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   }
  ],
- "updated_at": "2026-12-23T16:39:53+00:00",
+ "updated_at": "2026-12-23T19:03:22+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
