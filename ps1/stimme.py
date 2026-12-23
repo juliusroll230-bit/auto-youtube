@@ -1,7 +1,7 @@
 """Stimme der Schiefstadt-Videos: spricht die Szenen und merkt sich, wann jedes Wort kommt.
 
-Erzähler ist die Figur „ich“ (Thorsten, fröhlich, leicht höher). Mit ElevenLabs-Schlüssel spricht die Stimme aus stimmen.PC["schief"],
-geht dort etwas schief (Guthaben leer, kein Netz), spricht Piper das ganze Video, nie halb und halb.
+Erzähler ist die Figur „ich“. In der App spricht die ElevenLabs-Stimme aus stimmen.PC, geht sie gerade nicht, wartet das Video.
+Piper (Thorsten, fröhlich, leicht höher) spricht nur Proben von Hand.
 """
 import re
 

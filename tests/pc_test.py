@@ -44,6 +44,8 @@ print("prüfung ok")
 
 # 2. Stimme und Vorrat: nur mit Schlüssel, leere und falsche Anfragen sauber abgewiesen
 gesprochen = []
+code, d = stimme.fragen("/api/pc/stimme", json.dumps({"stimme": "english", "kanal": "stadt", "saetze": [{"text": "Hello."}]}).encode())
+assert code == 503 and "wartet" in d["fehler"], (code, d)      # ohne ElevenLabs-Schlüssel wartet das Video, die Ersatz-Stimme spricht nie
 pc_stimme_sprechen, pc_stimme.sprechen = pc_stimme.sprechen, lambda a, tts, cfg=None: gesprochen.append(a) or {"rate": 22050, "wav": "", "zeiten": []}
 assert stimme.fragen("/api/pc/stimme", b'{"saetze": []}')[0] == 200 and gesprochen
 pc_stimme.sprechen = pc_stimme_sprechen
@@ -57,7 +59,7 @@ echt = os.environ["DURCHBLICK_SCHLUESSEL"]
 os.environ["DURCHBLICK_SCHLUESSEL"] = "falsch"
 assert stimme.fragen("/api/pc/stand", b"{}")[0] == 401 and stimme.fragen("/api/pc/stimme", b"{}")[0] == 401
 os.environ["DURCHBLICK_SCHLUESSEL"] = echt
-# ElevenLabs nur mit Schlüssel, passendem Kanal und Stecker; geht es mitten im Video schief, spricht Piper alles
+# ElevenLabs nur mit Schlüssel, passendem Kanal und Stecker; geht es nicht, wartet das Video, die Ersatz-Stimme spricht nie (Julius 23.12.2026)
 import elevenlabs, numpy as np
 rufe, piper = [], []
 el_echt, pi_echt = elevenlabs.speak, pc_stimme._piper
@@ -67,14 +69,21 @@ frage = {"stimme": "english", "tempo": 0.84, "kanal": "stadt", "saetze": [{"text
 d = pc_stimme.sprechen(frage, None, {"eleven_key": "k"})
 assert d["rate"] == 24000 and len(d["zeiten"]) == 2 and abs(d["zeiten"][1][1] - d["zeiten"][1][0] - 0.8) < 0.01 and not piper, d["zeiten"]
 assert rufe == [("JBFqnCBsd6RMkjVDRZzb", 1.12, "en"), ("JBFqnCBsd6RMkjVDRZzb", 0.9, "en")], rufe
-for f, c in ((frage, {}), (dict(frage, kanal=""), {"eleven_key": "k"}), (dict(frage, kanal=["x"]), {"eleven_key": "k"}), (frage, {"eleven_key": "k", "stimmen_ziele": ["haupt"]})):
+for f, c in ((dict(frage, kanal=""), {"eleven_key": "k"}), (dict(frage, kanal=["x"]), {"eleven_key": "k"}), (frage, {"eleven_key": "k", "stimmen_ziele": ["haupt"], "stimmen_bekannt": ["haupt", "stadt"]})):
     assert pc_stimme.sprechen(f, None, c) == {"piper": True}
+def wartet(c):
+    try:
+        pc_stimme.sprechen(frage, None, c)
+    except elevenlabs.Wartet as e:
+        return str(e)
+assert "Schlüssel" in wartet({}) and len(piper) == 3
+assert pc_stimme.sprechen(frage, None, {"eleven_key": "k", "stimmen_ziele": ["haupt"]})["rate"] == 24000   # Stecker von früher, den Kanal gab es da noch nicht
 def leer(*a, **k):
     rufe.append(1)
-    if len(rufe) == 2: raise RuntimeError("ElevenLabs: Guthaben leer")
+    if len(rufe) == 2: raise elevenlabs.Wartet("ElevenLabs: Guthaben leer")
     return np.full(24000, 0.3, np.float32)
 rufe.clear(); elevenlabs.speak = leer
-assert pc_stimme.sprechen(frage, None, {"eleven_key": "k"}) == {"piper": True} and len(rufe) == 2
+assert wartet({"eleven_key": "k"}) == "ElevenLabs: Guthaben leer" and len(rufe) == 2 and len(piper) == 3
 elevenlabs.speak, pc_stimme._piper = el_echt, pi_echt
 print("stimme und stand ok")
 

@@ -2,23 +2,37 @@
 
 Julius trägt in der Zentrale (Kanal > „Stimme von ElevenLabs“) den API-Schlüssel und die ID einer Stimme ein
 (aus der Voice Library, „Copy voice ID“, oder dem Link elevenlabs.io/app/voice-lab/…/<ID>). Optional eine
-zweite Stimme für Geschichten. Klappt etwas nicht (Schlüssel falsch, Guthaben leer, kein Netz), spricht wieder
-Piper. Der Schlüssel steht nur in der Config auf dem Server, nie im Repo.
+zweite Stimme für Geschichten. Klappt etwas nicht (Schlüssel falsch, Guthaben leer, kein Netz), spricht auf dem Hauptkanal und
+auf Tiny Town Tales wieder Piper. Die neuen Kanäle (stimmen.PC) warten stattdessen: Julius 23.12.2026, nie die Ersatz-Stimme.
+Seit 24.12.2026 spricht Flash v2.5: halber Preis, damit das Monats-Guthaben für alle Kanäle reicht. Jeder Satz wird 10 Tage gemerkt,
+ein abgebrochenes Video kostet beim nächsten Versuch also nichts doppelt.
+Der Schlüssel steht nur in der Config auf dem Server, nie im Repo.
 ElevenLabs geht vor Fish Audio, wenn beide eingerichtet sind.
 """
+import hashlib
 import json
+import os
 import re
+import time
 import urllib.error
 import urllib.request
 
 import numpy as np
 
 import fishtts
+import zahlen
 
 URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_{rate}"
-MODEL = "eleven_multilingual_v2"   # spricht sauberes Deutsch
+MODEL = "eleven_flash_v2_5"        # 0,5 Credits je Zeichen (Multilingual v2 kostet 1)
+MIT_SPRACHE = ("eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3")   # nur diese nehmen language_code an, andere melden damit einen Fehler
+MERKEN, MERKEN_TAGE = None, 10     # Ordner für schon gesprochene Sätze (setzt der Server)
 SRC_RATE = 24000                   # pcm_24000 gibt es in allen Tarifen
 SPEED_RANGE = (0.7, 1.2)           # mehr erlaubt die API nicht
+PAUSE = 3                          # Sekunden bis zum zweiten Versuch
+
+
+class Wartet(RuntimeError):
+    """ElevenLabs kann gerade nicht (Guthaben leer, Schlüssel fehlt oder falsch, Netz weg). Später noch einmal, am Text liegt es nicht."""
 
 
 def voice_id(text):
@@ -30,9 +44,9 @@ def voice_id(text):
     return text if re.fullmatch(r"[A-Za-z0-9]{16,32}", text) else ""
 
 
-def body(text, speed=1.0):
+def body(text, speed=1.0, language="de"):
     lo, hi = SPEED_RANGE
-    return {"text": text, "model_id": MODEL, "language_code": "de",
+    return {"text": zahlen.ausgeschrieben(text, language), "model_id": MODEL, **({"language_code": language} if MODEL in MIT_SPRACHE else {}),
             "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15,
                                "use_speaker_boost": True, "speed": round(min(hi, max(lo, speed)), 2)}}
 
@@ -49,22 +63,59 @@ def decode(data, rate):
     return x
 
 
-def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
-    """Spricht einen Satz und gibt float32-Samples mit der Abtastrate rate zurück."""
-    b = body(text, speed)
-    b["language_code"] = language
+def _grund(code, text):
+    """Was ElevenLabs meldet, in einfachen Worten. Leeres Guthaben kommt als 401 mit „quota_exceeded“."""
+    if "quota_exceeded" in text:
+        return "Guthaben leer"
+    return {401: "Schlüssel ungültig", 402: "Tarif reicht nicht", 403: "Schlüssel darf das nicht", 404: "Stimme nicht gefunden",
+            429: "zu viele Anfragen oder Guthaben leer"}.get(code, f"Fehler {code}")
+
+
+def _holen(b, key, voice, timeout):
+    """Der rohe Ton von ElevenLabs. Bei Gedränge oder wackligem Netz genau ein zweiter Versuch."""
     req = urllib.request.Request(URL.format(voice=voice, rate=SRC_RATE), data=json.dumps(b).encode(), method="POST",
                                  headers={"xi-api-key": key, "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = r.read()
-    except urllib.error.HTTPError as e:
-        msg = {401: "Schlüssel ungültig", 402: "Tarif reicht nicht", 404: "Stimme nicht gefunden",
-               429: "zu viele Anfragen oder Guthaben leer"}.get(e.code, f"Fehler {e.code}")
-        raise RuntimeError(f"ElevenLabs: {msg}") from None
+    for versuch in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            text = e.read(2000).decode("utf-8", "replace") if e.fp else ""
+            if versuch == 1 and (e.code == 429 or e.code >= 500):
+                time.sleep(PAUSE)
+                continue
+            raise (RuntimeError if e.code in (400, 422) else Wartet)(f"ElevenLabs: {_grund(e.code, text)}") from None
+        except OSError:        # kein Netz, Zeit abgelaufen
+            if versuch == 2:
+                raise Wartet("ElevenLabs: nicht erreichbar") from None
+            time.sleep(PAUSE)
+
+
+def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
+    """Spricht einen Satz und gibt float32-Samples mit der Abtastrate rate zurück."""
+    b = body(text, speed, language)
+    datei = MERKEN and os.path.join(MERKEN, hashlib.sha1(json.dumps([voice, b], sort_keys=True).encode()).hexdigest() + ".pcm")
+    if datei and os.path.exists(datei):
+        with open(datei, "rb") as f:
+            return decode(f.read(), rate)
+    data = _holen(b, key, voice, timeout)
     if len(data) < 200:
-        raise RuntimeError("ElevenLabs: kein Ton bekommen")
+        raise Wartet("ElevenLabs: kein Ton bekommen")
+    if datei:
+        os.makedirs(MERKEN, exist_ok=True)
+        with open(datei + ".neu", "wb") as f:
+            f.write(data)
+        os.replace(datei + ".neu", datei)
     return decode(data, rate)
+
+
+def aufraeumen(jetzt=None):
+    """Gemerkte Sätze nach MERKEN_TAGE löschen."""
+    jetzt = jetzt or time.time()
+    for n in os.listdir(MERKEN) if MERKEN and os.path.isdir(MERKEN) else []:
+        p = os.path.join(MERKEN, n)
+        if n.endswith((".pcm", ".neu")) and jetzt - os.path.getmtime(p) > MERKEN_TAGE * 86400:
+            os.remove(p)
 
 
 class Voice(fishtts.Voice):

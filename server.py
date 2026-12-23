@@ -37,6 +37,7 @@ import agents
 import ablauf
 import hilfe
 import ki
+import elevenlabs
 import stimmen
 import mia
 import nachschub
@@ -176,12 +177,17 @@ def tts():
     return _tts
 
 
+def stimme_ausfall(grund, folge):
+    """ElevenLabs geht nicht: merken (Baukasten zeigt es) und einmal am Tag aufs Handy."""
+    stimmen.ausfall(grund)
+    push.alert(f"eleven:{store.now():%Y-%m-%d}", f"{grund}. {folge}", tag="microphone")
+
+
 def video_voice(vid="", lang="de"):
     """Stimme für die Videos: ElevenLabs oder Fish Audio, wenn eingerichtet, sonst die eingebaute Piper-Stimme.
     vid: Stimmen-ID aus der Stimmen-Reihe (stimmen.py), dann braucht es keine feste Stimme in der Config."""
     cfg = store.config()
     if cfg.get("eleven_key") and (vid or cfg.get("eleven_voice")):
-        import elevenlabs
         v = elevenlabs.Voice(tts(), cfg["eleven_key"], vid or cfg["eleven_voice"], "", vid or cfg.get("eleven_voice_warm", ""))
         v.language = lang
         return v
@@ -314,6 +320,8 @@ def render_short(spec):
                                             store.path("out"), voice, stock_key=key, info=info)
     if getattr(voice, "error", None):
         store.log("warn", f"{voice.error}. Dieses Video spricht die eingebaute Stimme.", agent="sprecher")
+        if getattr(voice, "name", "") == "ElevenLabs":
+            stimme_ausfall(voice.error, "Der Hauptkanal spricht so lange mit der Ersatz-Stimme, die neuen Kanäle warten.")
     if total and total <= videocheck.MAX_SECONDS and spec.get("laenge") != "lang":
         # Video-Prüfung (seit 28.11.2026, Idee aus contentskills): Format, Lautheit, Stille, schwarze/stehende Bilder.
         # Hochgeladen wird trotzdem, das Ergebnis steht am Upload (look["pruefung"]) und in der Zentrale.
@@ -1668,6 +1676,9 @@ def serverbau_worker():
                         work_lock.release()
                     if r.get("ok"):
                         store.log("ok", f"{serverbau.name(kanal)}: Video fertig, {sk['titel']}" + (f" (wartet auf dich: {r['hinweis']})" if r.get("hinweis") else ""), agent="studio")
+                    elif r.get("wartet"):
+                        store.log("warn", f"{serverbau.name(kanal)} wartet: {r['fehler']}. In einer Stunde versucht es die App wieder.", agent="sprecher")
+                        stimme_ausfall(r["fehler"], "Die neuen Kanäle warten, bis die Stimme wieder geht.")
                     else:
                         store.log("warn", f"{serverbau.name(kanal)}: {sk['datei']} ging nicht: {r.get('fehler')}", agent="studio")
         except Exception as e:  # noqa: BLE001
@@ -1698,6 +1709,7 @@ def durchblick_worker():
             if time.time() - last_clean > 6 * 3600:
                 last_clean = time.time()
                 di.aufraeumen()
+                elevenlabs.aufraeumen()
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
                 for key, text in gewinner.messen(pc_aufrufe):
@@ -1893,8 +1905,7 @@ def connect_pxen_channel():
 
 def stimmen_targets(cfg):
     """Kanäle, an die die Stimmen-Reihe angesteckt ist (nur Anzeige, Standard: alle Kanäle mit Stimme)."""
-    t = cfg.get("stimmen_ziele")
-    return list(ki.PLUGGABLE) if t is None else [x for x in t if x in ki.PLUGGABLE]
+    return [x for x in ki.PLUGGABLE if stimmen.plugged(cfg, x)]
 
 
 def connect_xk_channel(xid):
@@ -3097,7 +3108,6 @@ class Handler(BaseHTTPRequestHandler):
         which = q.get("fish", [""])[0]
         eleven = q.get("eleven", [""])[0]
         if eleven and conf.get("eleven_key"):  # Hörprobe der ElevenLabs-Stimme (normal oder warm)
-            import elevenlabs
             vid = (conf.get("eleven_voice_warm") if eleven == "warm" else "") or conf.get("eleven_voice")
             if not vid:
                 return self.send(400, {"error": "Bitte zuerst eine Stimme eintragen."})
@@ -3280,7 +3290,11 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/pc/stand":
                 return self.send(200, {"ok": True, "kanaele": di.stand()})
             try:
-                return self.send(200, pc_stimme.sprechen(json.loads(anfrage.decode("utf-8")), tts(), store.config()))
+                antwort = pc_stimme.sprechen(json.loads(anfrage.decode("utf-8")), tts(), store.config())
+                return self.send(200, antwort)
+            except elevenlabs.Wartet as e:
+                stimme_ausfall(str(e), "Die Videos vom PC warten, bis die Stimme wieder geht.")
+                return self.send(503, {"ok": False, "fehler": f"{e}. Das Video wartet, die Ersatz-Stimme spricht hier nie."})
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
         if not self.authorized():
@@ -3344,9 +3358,9 @@ class Handler(BaseHTTPRequestHandler):
                 changes["fish_key"] = data["fish_key"].strip()  # leer = eingebaute Stimme
             if isinstance(data.get("eleven_key"), str):
                 changes["eleven_key"] = data["eleven_key"].strip()  # leer = ElevenLabs aus
+                stimmen.ausfall("")                                  # neuer Schlüssel: gleich wieder versuchen
             for k in ("eleven_voice", "eleven_voice_warm"):
                 if isinstance(data.get(k), str):
-                    import elevenlabs
                     vid = elevenlabs.voice_id(data[k])
                     if data[k].strip() and not vid:
                         return self.send(400, {"error": "Das ist keine ElevenLabs-Stimme. Bitte die Voice ID "
@@ -3435,7 +3449,7 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/stimmen/settings":
             import ablauf
             ids = [i for i, *_ in ablauf.PLAN_CHANNELS] + list(ki.PLUGGABLE)
-            store.save_config(stimmen_ziele=[x for x in (data.get("targets") or []) if x in ids])
+            store.save_config(stimmen_ziele=[x for x in (data.get("targets") or []) if x in ids], stimmen_bekannt=list(ids))
             return self.send(200, {"ok": True})
         if p in ("/api/xk/connect", "/api/xk/disconnect"):
             import ablauf
@@ -4267,6 +4281,7 @@ def kanalwunsch(name, idee):
 
 def main():
     store.init()
+    elevenlabs.MERKEN = store.path("stimmen")
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     ki.EXECUTOR = safe_run
     ki.ASK = ki_ask

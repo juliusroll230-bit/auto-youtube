@@ -175,28 +175,26 @@ def zeichne(film, bilder, ordner, seite="index.html", seiten=None, groesse=None,
 
 
 def sprecher(tts=None, cfg=None, kanal="schief", sprache="de"):
-    """Liste der Stimmen, die nacheinander versucht werden (ElevenLabs, dann Piper)."""
+    """Wer spricht: in der App immer ElevenLabs (Julius 23.12.2026: nie die Ersatz-Stimme). Geht das gerade nicht, kommt elevenlabs.Wartet und
+    das Video wird später gebaut. Piper spricht nur ohne cfg (Probe von Hand) oder wenn Julius den grünen Stecker gezogen hat."""
     from ps1 import stimme
+    import elevenlabs
     import stimmen
-    r = []
-    if cfg and cfg.get("eleven_key") and stimmen.plugged(cfg, kanal):
-        r.append(stimme.eleven(cfg["eleven_key"], kanal, sprache))
+    if cfg is not None and stimmen.nur_eleven(cfg, kanal):
+        if not cfg.get("eleven_key"):
+            raise elevenlabs.Wartet("Kein ElevenLabs-Schlüssel eingetragen")
+        return stimme.eleven(cfg["eleven_key"], kanal, sprache)
     if tts is None:
         import make_short
         tts = make_short.load_tts()
-    return r + [stimme.piper(tts, sprache)]
+    return stimme.piper(tts, sprache)
 
 
 def _sprich(d, tts, cfg):
     from ps1 import stimme
-    fehler = None
-    for sag in sprecher(tts, cfg, d["datei"].split("-")[0] if ist_lang(d) else "schief", d.get("sprache", "de")):
-        try:
-            return stimme.sprich(d, sag)
-        except Exception as e:   # noqa: BLE001  Guthaben leer, Netz weg: dann spricht Piper alles
-            fehler = e
-            print("PS1-Stimme ging nicht, nächste:", str(e).replace((cfg or {}).get("eleven_key") or "\0", "…")[:150], flush=True)
-    raise fehler
+    import stimmen
+    kanal = d["datei"].split("-")[0]
+    return stimme.sprich(d, sprecher(tts, cfg, kanal if kanal in stimmen.PC else "schief", d.get("sprache", "de")))
 
 
 def _wav(pfad, x, sr=44100):
@@ -230,11 +228,14 @@ def lade(pfad):
         return json.load(f)
 
 
-def _fest(d):
-    """Das von Hand gebaute erste Video: Zeiten und Ton liegen fertig da, nur die Bilder werden gezeichnet."""
-    o = os.path.join(HIER, "fest", d["fest"])
-    z = lade(os.path.join(o, "zeiten.json"))
-    return z, os.path.join(o, "ton.m4a"), d["fest"] + ".html", z["dauer"]
+def _fest(d, tts, cfg):
+    """Das von Hand gebaute erste Video: Die Bilder stehen in einer eigenen Seite, gesprochen wird es wie jedes andere (Text in fest/<name>.json)."""
+    from ps1 import stimme
+    d = {**d, **lade(os.path.join(HIER, "fest", d["fest"] + ".json"))}
+    x, zeilen, dauer = _sprich(d, tts, cfg)
+    dauer = round(dauer * FPS) / FPS
+    szenen = [{**s, "a": z["a"], "e": n["a"] if n else dauer} for s, z, n in zip(d["szenen"], zeilen, zeilen[1:] + [None])]
+    return {"zeilen": zeilen, "laut": stimme.laut(x, dauer), "dauer": dauer}, x, szenen, d
 
 
 def baue(d, ordner, tts=None, cfg=None, seiten=None):
@@ -244,7 +245,9 @@ def baue(d, ordner, tts=None, cfg=None, seiten=None):
     ziel, quer = os.path.join(ordner, d["datei"] + ".mp4"), ist_lang(d)
     with tempfile.TemporaryDirectory(dir=ordner) as tmp:
         if d.get("fest"):
-            film, wav, seite, dauer = _fest(d)
+            film, x, szenen, f = _fest(d, tts, cfg)
+            dauer, seite, wav = film["dauer"], d["fest"] + ".html", os.path.join(tmp, "ton.wav")
+            _wav(wav, ton.mische(x, dauer, szenen, f.get("musik", "light"), nummer(d)))
         else:
             f, _ = pruefen.pruefe(d)
             if f:

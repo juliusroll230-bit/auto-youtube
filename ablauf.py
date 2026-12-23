@@ -330,8 +330,10 @@ def stimmen_lane(d, now):
     """Stimmen (seit 19.12.2026): jede ElevenLabs-Stimme mit Namen am Kanal, Test-Kandidaten markiert. Nur Anzeige."""
     import stimmen
     has_key = bool((d.get("eleven") or {}).get("has_key"))
-    nodes = [_node("el", "ElevenLabs", "key", "ok" if has_key else "warn", "Schlüssel da" if has_key else "kein Schlüssel",
-                   "Der Schlüssel steht in den Einstellungen." if has_key else "Schlüssel unter Kanäle > Erweitert eintragen.", "kanaele/erweitert")]
+    weg = (d.get("eleven") or {}).get("fehler") if has_key else ""
+    nodes = [_node("el", "ElevenLabs", "key", "err" if weg else "ok" if has_key else "warn", "geht nicht" if weg else "Schlüssel da" if has_key else "kein Schlüssel",
+                   f"{weg}. Die neuen Kanäle warten so lange." if weg else "Der Schlüssel steht in den Einstellungen." if has_key
+                   else "Schlüssel unter Kanäle > Erweitert eintragen. Ohne ihn bauen die neuen Kanäle keine Videos.", "kanaele/erweitert")]
     for v in stimmen.register():
         st = "ok" if has_key else "off"
         info = f"{v['role']} auf {v['channel']} ({'Deutsch' if v['lang'] == 'de' else 'Englisch'})."
@@ -374,7 +376,10 @@ def pc_lane(kid, d, now):
     if agent:
         nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "alle zwei Wochen" if pc.get("woche") is not None else "jede Woche" if pc.get("lang") else "jeden Morgen" if pc.get("server") else "auf deinem PC",
                            tut + ("" if pc.get("server") else " Die Zentrale sieht nur die fertigen Videos."), "durchblick"))
-    if pc.get("server"):
+    if pc.get("server") and (d.get("eleven") or {}).get("fehler"):
+        nodes.append(_node("bauen", "Video bauen", "film", "warn", "wartet auf die Stimme",
+                           f"{d['eleven']['fehler']}. Die App versucht es jede Stunde wieder, die Ersatz-Stimme spricht hier nie.", "kanal/erweitert"))
+    elif pc.get("server"):
         nodes.append(_node("bauen", "Video bauen", "film", "ok" if da else "off", "auf dem Server",
                            "Baut die Videos selbst, der PC muss dafür nicht an sein." if da else "Das erste Video kommt ein paar Minuten nach dem Start.", "durchblick"))
     else:

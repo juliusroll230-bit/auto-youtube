@@ -1,5 +1,8 @@
 """Stimmen-Register (seit 19.12.2026, Julius: jede Stimme mit Namen und Kanal, eine Woche messen, dann die besten behalten).
 Nur Anzeige und Zuordnung. Die Stimmen-IDs sind öffentliche ElevenLabs-Kennungen, keine Schlüssel."""
+import time
+
+import store
 
 VOICES = [
     # (id, Name, Sprache, Kanal, Rolle, ElevenLabs-Stimmen-ID, Test-Kandidat)
@@ -44,10 +47,37 @@ def role(spec):
     return "geschichten" if (spec or {}).get("niche") == "Erzählung" else "erklaerung"
 
 
+# Diese Kanäle gab es, als Julius die Stecker zum ersten Mal gesteckt hat. Ältere gespeicherte Stecker sagen über neuere Kanäle nichts aus.
+ALTE_STECKER = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick")
+
+
 def plugged(cfg, chan):
-    """Ist die Stimmen-Reihe an diesen Kanal angesteckt? (Standard: ja, solange Julius nichts abgesteckt hat)"""
+    """Ist die Stimmen-Reihe an diesen Kanal angesteckt? Standard: ja. Ein Kanal, den es beim letzten Stecken noch nicht gab, gilt als angesteckt
+    (sonst spräche dort heimlich die Ersatz-Stimme)."""
     t = (cfg or {}).get("stimmen_ziele")
-    return t is None or chan in t
+    return t is None or chan in t or chan not in ((cfg or {}).get("stimmen_bekannt") or ALTE_STECKER)
+
+
+def nur_eleven(cfg, chan):
+    """Neue Kanäle posten nie mit der Ersatz-Stimme (Julius 23.12.2026). Nur wenn Julius den grünen Stecker selbst zieht, spricht dort Piper."""
+    return chan in PC and plugged(cfg, chan)
+
+
+# --- Ausfall: ElevenLabs geht gerade nicht, die neuen Kanäle warten ------------------------------
+AUSFALL = "stimme_ausfall.json"
+NEU_VERSUCHEN = 3600
+
+
+def ausfall(grund=""):
+    """Merkt, warum ElevenLabs nicht geht; leer = geht wieder."""
+    if grund or store.read(AUSFALL, None):
+        store.write(AUSFALL, {"grund": grund[:200], "zeit": time.time()} if grund else {})
+
+
+def ausgefallen(sekunden=NEU_VERSUCHEN):
+    """Grund des letzten Ausfalls, wenn er höchstens so lange her ist, sonst ""."""
+    a = store.read(AUSFALL, None) or {}
+    return a.get("grund", "") if time.time() - a.get("zeit", 0) < sekunden else ""
 
 
 def candidates(chan, spec):

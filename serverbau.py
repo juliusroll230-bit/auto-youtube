@@ -10,9 +10,11 @@ import shutil
 import time
 
 import durchblick_inbox as di
+import elevenlabs
 import gewinner
 import linkfrei
 import nachschub
+import stimmen
 import store
 
 ORDNER, LANG = "ps1/skripte", "ps1/lang"
@@ -70,8 +72,10 @@ def vorrat(kanal):
 def naechstes(now=None):
     """(Kanal, Skript) für das nächste Video oder None. Der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst."""
     now = now or time.time()
-    dran = []
+    dran, cfg, still = [], store.config(), stimmen.ausgefallen()
     for k in kanaele():
+        if still and stimmen.nur_eleven(cfg, k):      # ElevenLabs geht gerade nicht: in einer Stunde wieder, nie mit der Ersatz-Stimme
+            continue
         e = di.einstellungen(k)
         v, am_tag = vorrat(k), di.am_tag(k)
         if e["pause"] or v >= max(1, TAGE * am_tag):
@@ -111,10 +115,14 @@ def baue(kanal, sk, tts, cfg):
     shutil.rmtree(ordner, ignore_errors=True)
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
+        stimmen.ausfall("")
         meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge") if sk.get(k)}
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)
         return di.aufnehmen({**meta, "kanal": kanal, "sprache": sk.get("sprache", "de"), "kategorie": str(sk.get("kategorie") or ("27" if sk.get("laenge") == "lang" else "24")), "fuer_kinder": False}, mp4)
+    except elevenlabs.Wartet as e:      # am Skript liegt es nicht, der Versuch zählt nicht
+        stimmen.ausfall(str(e))
+        return {"ok": False, "wartet": True, "fehler": str(e)}
     except Exception as e:  # noqa: BLE001
         text = str(e).replace((cfg or {}).get("eleven_key") or "\0", "…")[:300]
         with store.LOCK:

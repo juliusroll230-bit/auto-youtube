@@ -1,6 +1,8 @@
 """ElevenLabs-Stimme (elevenlabs.py): ID erkennen, Anfrage bauen, Ton lesen, Rückfall auf Piper. Kein Netz."""
 import io
 import json
+import time
+import tempfile
 import os
 import sys
 import urllib.error
@@ -18,7 +20,11 @@ assert elevenlabs.voice_id(f"https://elevenlabs.io/app/voice-lab/share/{VID}") =
 assert elevenlabs.voice_id("hallo welt") == ""
 
 b = elevenlabs.body("Hallo", speed=2.0)
-assert b["model_id"] == "eleven_multilingual_v2" and b["voice_settings"]["speed"] == 1.2
+assert b["model_id"] == "eleven_flash_v2_5" and b["voice_settings"]["speed"] == 1.2 and b["language_code"] == "de"
+assert elevenlabs.body("Es sind 3 Bälle.")["text"] == "Es sind drei Bälle." and elevenlabs.body("3 balls", 1, "en")["text"] == "three balls"
+elevenlabs.MODEL = "eleven_multilingual_v2"      # dieses Modell nimmt keine Sprache an
+assert "language_code" not in elevenlabs.body("Hallo")
+elevenlabs.MODEL = "eleven_flash_v2_5"
 assert elevenlabs.body("Hallo", speed=0.1)["voice_settings"]["speed"] == 0.7
 
 # Ton: 0,1 s Stille, 0,5 s Sinus, 0,1 s Stille in 24 kHz -> 22,05 kHz, Stille gekürzt
@@ -63,6 +69,49 @@ try:
     raise SystemExit("Fehler erwartet")
 except RuntimeError as e:
     assert "Schlüssel ungültig" in str(e)
+
+# Leeres Guthaben meldet ElevenLabs auch mit 401: das soll nicht „Schlüssel ungültig“ heißen
+elevenlabs.PAUSE, rufe = 0, []
+
+
+def fehler(code, text=""):
+    def f(req, timeout=0):
+        rufe.append(1)
+        raise urllib.error.HTTPError(req.full_url, code, "no", {}, io.BytesIO(text.encode()))
+    return f
+
+
+def grund(fn):
+    rufe.clear()
+    elevenlabs.urllib.request.urlopen = fn
+    try:
+        elevenlabs.speak("x", "k", VID, 22050)
+    except RuntimeError as e:
+        return str(e), type(e) is elevenlabs.Wartet, len(rufe)
+
+
+def netz_weg(req, timeout=0):
+    rufe.append(1)
+    raise TimeoutError("zu langsam")
+
+
+assert grund(fehler(401, '{"detail": {"status": "quota_exceeded"}}')) == ("ElevenLabs: Guthaben leer", True, 1)
+assert grund(fehler(500))[1:] == (True, 2) and grund(netz_weg) == ("ElevenLabs: nicht erreichbar", True, 2)
+assert grund(fehler(400))[1:] == (False, 1)       # am Text liegt es, warten hilft nicht
+
+# Ein Satz wird gemerkt: der zweite Versuch eines Videos kostet nichts. Nach MERKEN_TAGE ist er weg.
+with tempfile.TemporaryDirectory() as ordner:
+    elevenlabs.MERKEN = os.path.join(ordner, "stimmen")
+    zahl = []
+    elevenlabs.urllib.request.urlopen = lambda req, timeout=0: zahl.append(1) or fake_ok(req)
+    a, b2 = elevenlabs.speak("Hallo", "k", VID, 22050), elevenlabs.speak("Hallo", "k", VID, 22050)
+    elevenlabs.speak("Hallo", "k", VID, 22050, speed=1.1)
+    assert len(zahl) == 2 and np.array_equal(a, b2) and len(os.listdir(elevenlabs.MERKEN)) == 2
+    elevenlabs.aufraeumen()
+    assert len(os.listdir(elevenlabs.MERKEN)) == 2
+    elevenlabs.aufraeumen(time.time() + 11 * 86400)
+    assert not os.listdir(elevenlabs.MERKEN)
+    elevenlabs.MERKEN = None
 
 # make_short nimmt bei Fehler wieder Piper (gleicher Weg wie Fish Audio)
 src = open(os.path.join(os.path.dirname(__file__), "..", "make_short.py"), encoding="utf-8").read()

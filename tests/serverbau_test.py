@@ -153,3 +153,23 @@ z2 = di.next_slot(r["reich"]["zeit"] + 120, di.einstellungen("reich")["slots"], 
 assert z2 - r["reich"]["zeit"] == 7 * 86400, "das nächste kommt genau eine Woche später"
 print("lange videos ok")
 print("serverbau_test ok")
+
+# ElevenLabs geht nicht: das Video wartet eine Stunde, der Versuch zählt nicht, nie die Ersatz-Stimme (Julius 23.12.2026)
+import elevenlabs, stimmen
+di.pruefen, tage = (lambda p, lang=False: ""), sb.TAGE
+sb.TAGE = 9
+kanal, sk = sb.naechstes()
+def leer(*a, **k):
+    raise elevenlabs.Wartet("ElevenLabs: Guthaben leer")
+film.baue = leer
+r = sb.baue(kanal, sk, None, {"eleven_key": "k"})
+assert r == {"ok": False, "wartet": True, "fehler": "ElevenLabs: Guthaben leer"} and sk["datei"] not in json.dumps(store.read(sb.STATE_FILE, {}))
+assert sb.naechstes() is None and stimmen.ausgefallen() == "ElevenLabs: Guthaben leer"
+echt_zeit = time.time
+stimmen.time.time = lambda: echt_zeit() + 3700
+assert sb.naechstes()[1]["datei"] == sk["datei"] and stimmen.ausgefallen() == "" and stimmen.ausgefallen(86400)
+stimmen.time.time = echt_zeit
+film.baue = attrappe
+assert sb.baue(kanal, sk, None, {"eleven_key": "k"})["ok"] and stimmen.ausgefallen(86400) == ""
+sb.TAGE = tage
+print("warten auf die stimme ok")
