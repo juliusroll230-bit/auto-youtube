@@ -52,11 +52,11 @@ tr = a["track"]
 assert tr[0]["title"] == "B" and tr[0]["steps"][2] == "err", tr[0]
 first_q = next(r for r in tr if not r["done"])
 assert first_q["steps"][1] == "ok", first_q   # Q0 ist schon fertig
-assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"])
+assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"]) - len(ablauf.ALTE_KANAELE)
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 10 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 11 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -81,6 +81,14 @@ assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "cl
 # 22.12.2026: Nature- und Bau-Kanäle sind raus, keine leere Bahn „Neue Kanäle“ mehr
 assert not [c for c in k6["kanaele"] if c.get("geplant")] and not any(l["id"] == "plan" for l in k6["lanes"]), k6["kanaele"]
 assert not {"natur", "nature", "gebaut", "built"} & ({c["id"] for c in k6["kanaele"]} | {p[0] for p in ablauf.PLAN_CHANNELS} | set(__import__("ki").PLUGGABLE))
+# 23.12.2026: Die alten bleiben zum Nachsehen da, mit Grund, zählen aber nicht mit und lassen sich weder verbinden noch bespielen
+alt = {a["id"]: a for a in k6["alte"]}
+assert list(alt) == ["natur", "nature", "gebaut", "built"] and all("nicht funktioniert" in a["grund"] and a["views"] is None for a in alt.values()), alt
+altl = next(l for l in k6["lanes"] if l["id"] == "alt")
+assert altl["status"] == "off" and k6["total"] == sum(len(l["nodes"]) for l in k6["lanes"]) - 4 and not [h for h in k6["haken"] if h["lane"] == "Alte Kanäle"], altl
+assert not set(alt) & set(__import__("durchblick_inbox").KANAELE)
+ka = ablauf.build(dict(d6, xk={"natur": {"connected": True, "expired": True, "channel": {"title": "Natur", "subscribers": "2", "views": "31", "videos": "4"}}}), now)
+assert ka["alte"][0]["subs"] == 2 and ka["alte"][0]["views"] == 31 and [h for h in ka["haken"]] == [h for h in k6["haken"]], ka["alte"][0]
 # Ein verbundener PC-Kanal zeigt Name und Zahlen
 k7 = ablauf.build(dict(d6, xk={"kugeln": {"connected": True, "expired": False, "channel": {"title": "Kugel-Mühle", "subscribers": "5", "views": "40"}}},
                        pc=[{"id": "kugeln", "geplant": 2, "slots": [12, 17]}]), now)

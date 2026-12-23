@@ -1399,6 +1399,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#social" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Insta &amp; TikTok</span></a>
       <a href="#mia" data-tab="mia" data-ch="mia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M10 8.5h.01M14 8.5h.01M10.5 11a2 2 0 0 0 3 0"/></svg><span>Mia (Twitch)</span></a>
       <a href="#ruhe/look" data-tab="ruhe" data-sub="look" data-ch="pxen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM13 13h3v3h-3z"/></svg><span>Pixel Body</span></a>
+      <a href="#zentrale/heute" class="nav-alt" id="navAlt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v4h-17zM5 9v10h14V9M10 13h4"/></svg><span>Alte Kanäle</span></a>
       <a href="#kanal/kanaele" class="nav-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Kanal hinzufügen</span></a>
     </div>
     <div class="ng" data-g="geld"><div class="ng-h">Geld</div>
@@ -1477,6 +1478,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           <div class="zb-skel"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
           <div class="zb-skel"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
         </div>
+      </div>
+      <div class="card" id="altCard" hidden>
+        <div class="card-h"><div><h2>Alte Kanäle</h2><div class="sub">Hier wird nichts mehr gepostet.</div></div></div>
+        <div class="card-b alt-l" id="altBox"></div>
       </div>
 
       <div class="hello">
@@ -5096,7 +5101,25 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     if (animate) requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add("zb-in"); setTimeout(function () { svg.classList.remove("zb-draw", "zb-in"); }, 1100); }); });
   }
+  // Beendete Kanäle zum Nachsehen (23.12.2026), ohne Knöpfe und ohne Ampel: hier läuft nichts mehr
+  function renderAlt(d) {
+    var A = ((d && d.ablauf) || {}).alte || [], box = $("altBox"), key = JSON.stringify(A);
+    $("altCard").hidden = $("navAlt").hidden = !A.length;
+    if (box.dataset.k === key) return;
+    box.dataset.k = key;
+    clear(box);
+    A.forEach(function (c) {
+      var z = [c.subs != null ? nf.format(c.subs) + " Abos" : "", c.views != null ? nf.format(c.views) + " Aufrufe" : "", c.videos != null ? nf.format(c.videos) + " Videos" : ""].filter(Boolean).join(" · ");
+      box.appendChild(h("div", { cls: "alt-r" }, [zbAvatar(c), h("div", { cls: "alt-t" }, [
+        h("div", { cls: "alt-h" }, [h("b", { text: c.name }), h("span", { cls: "pill", text: "Beendet am " + c.seit })]),
+        h("small", { text: c.sub + (z ? " · Zuletzt " + z : "") }), h("p", { text: c.grund }), h("p", { text: c.bleibt })])]));
+    });
+  }
+  $("navAlt").addEventListener("click", function () {
+    setTimeout(function () { $("altCard").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 120);
+  });
   function renderZb(d) {
+    renderAlt(d);
     zbFilterUi(d);
     zbKpis(d);
     zbBoard(d);
@@ -5304,7 +5327,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     zbAdd("");
   });
   function renderSideChannels(d) {
-    var grp = $("ngCh"), add = grp.querySelector(".nav-add");
+    var grp = $("ngCh"), add = $("navAlt");   // neue Kanäle stehen vor „Alte Kanäle“ und „Kanal hinzufügen“
     zbChans(d).forEach(function (c) {
       var a = grp.querySelector('a[data-ch="' + c.id + '"]');
       if (!a) {
@@ -8490,7 +8513,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
   ];
   var PAGES = {
-    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
+    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
@@ -8886,6 +8909,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
       st: function (d) { var K = (d.ablauf || {}).kanaele || [], e = K.filter(function (c) { return c.status === "err"; }).length, w = K.filter(function (c) { return c.status === "warn"; }).length;
         return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant; }).length + " Kanäle"]; } },
+    { q: "#altCard", what: "Hier wird nichts mehr gepostet. Du siehst, warum es nicht funktioniert hat und was davon geblieben ist.",
+      st: function (d) { return ["off", "Beendet", (((d.ablauf || {}).alte || []).length) + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
     // Zentrale
     { q: "#vsCard", what: "Sucht alle 6 Stunden in der öffentlichen Übersicht von Content Rewards nach Kampagnen, die zu dir passen. Beitreten machst du selbst.",
@@ -10290,6 +10315,14 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
 .zb-add-r.focus { border-color: rgba(10, 132, 255, .6); box-shadow: 0 0 0 3px rgba(10, 132, 255, .14); }
 .zb-add-t { flex: 1; min-width: 0; }
+.alt-l { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; }
+.alt-r { display: flex; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line); }
+.alt-r .zb-av { filter: grayscale(1); opacity: .7; }
+.alt-t { flex: 1; min-width: 0; }
+.alt-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.alt-h b { font-size: 14px; color: var(--ink-2); }
+.alt-t small { display: block; margin: 3px 0 6px; font-size: 12px; color: var(--muted); }
+.alt-t p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .zb-add-t b { display: block; font-size: 14px; }
 .zb-add-t small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zb-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }

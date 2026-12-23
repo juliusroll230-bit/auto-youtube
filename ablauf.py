@@ -425,6 +425,12 @@ def plan_lane(d, now):
     return {"id": "plan", "name": "Neue Kanäle", "sub": "Geplant, noch nicht verbunden", "nodes": nodes} if nodes else None
 
 
+def alt_lane(d, now):
+    """Beendete Kanäle (23.12.2026, Julius: „die alten einfach drin lassen, da wird nichts gepostet“). Nur Anzeige, zählt nirgends mit."""
+    return {"id": "alt", "name": "Alte Kanäle", "sub": "Beendet, hier wird nichts gepostet",
+            "nodes": [_node(a["id"], a["name"], "yt", "off", "beendet", f"{a['grund']} {a['bleibt']}", "zentrale/heute") for a in alte_kanaele(d)]}
+
+
 def mehr_lane(d, now):
     """Weitere Teile der Zentrale als Module (Baukasten, 18.12.2026): Thumbnails, Kommentare, Community, Geld. Nur lesen, was das Dashboard hat."""
     th, cm, co, mo = d.get("thumbs") or {}, d.get("comments") or {}, d.get("community") or {}, d.get("money") or {}
@@ -479,7 +485,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, plan_lane, mehr_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, plan_lane, mehr_lane, alt_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -499,9 +505,9 @@ def build(d, now=None):
         kanaele = channels(d, lanes)
     except Exception:  # noqa: BLE001
         kanaele = []
-    return {"lanes": lanes, "haken": haken, "track": track, "kanaele": kanaele,
+    return {"lanes": lanes, "haken": haken, "track": track, "kanaele": kanaele, "alte": alte_kanaele(d),
             "ok": sum(1 for l in lanes for n in l["nodes"] if n["status"] in ("ok", "work")),
-            "total": sum(len(l["nodes"]) for l in lanes), "at": now.isoformat(timespec="seconds")}
+            "total": sum(len(l["nodes"]) for l in lanes if l["id"] != "alt"), "at": now.isoformat(timespec="seconds")}
 
 
 # --- Kanal-Liste für Startseite und Seitenleiste (seit 17.12.2026, Julius' Plan „Zentrale überarbeiten“) -------
@@ -518,6 +524,27 @@ PLAN_CHANNELS = [
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
 LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische")
+
+
+# Beendete Kanäle zum Nachsehen: (id, Name, Thema, seit wann, Grund, was davon geblieben ist). Stehen absichtlich weder in PLAN_CHANNELS
+# noch in CHANNELS: man kann sie nicht verbinden, nichts lädt dort hoch, sie zählen nicht mit und melden keine Fehler.
+_PIXEL_AUS = "Hat nicht funktioniert: Die Pixel-Videos bekamen fast keine Aufrufe."
+ALTE_KANAELE = [
+    ("natur", "Natur-Pixel", "Pflanzen, Vulkane, Natur", "22.12.2026", _PIXEL_AUS, "Geblieben: 5 fertige Skripte über Pflanzen. Die App hat hier kein Video hochgeladen."),
+    ("nature", "Nature Pixel", "Pflanzen, Vulkane, Natur auf Englisch", "22.12.2026", _PIXEL_AUS, "Geblieben: dieselben 5 Skripte auf Englisch. Die App hat hier kein Video hochgeladen."),
+    ("gebaut", "Wie wird das gebaut?", "Brücken, Tunnel, Autos von innen", "22.12.2026", _PIXEL_AUS, "Geblieben: 5 fertige Skripte über Motor und Technik. Die App hat hier kein Video hochgeladen."),
+    ("built", "How Is It Built?", "Brücken, Tunnel, Autos von innen auf Englisch", "22.12.2026", _PIXEL_AUS, "Geht weiter als Kugel-Kanal Marble Mill."),
+]
+
+
+def alte_kanaele(d):
+    """Beendete Kanäle mit Grund und den letzten bekannten Zahlen (nur wenn der Kanal einmal verbunden war)."""
+    out = []
+    for kid, name, thema, seit, grund, bleibt in ALTE_KANAELE:
+        ch = ((d.get("xk") or {}).get(kid) or {}).get("channel") or {}
+        out.append({"id": kid, "name": name, "sub": thema, "seit": seit, "grund": grund, "bleibt": bleibt, "avatar": ch.get("thumbnail") or "",
+                    "views": _num(ch.get("views")), "subs": _num(ch.get("subscribers")), "videos": _num(ch.get("videos"))})
+    return out
 
 
 def _xk(kid):
