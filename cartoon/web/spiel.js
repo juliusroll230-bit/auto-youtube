@@ -24,8 +24,8 @@ const SPIEL = (() => {
   function schwung(t) {
     if (t <= 0) return 0;
     if (t < .09) return -.1 * sin(t / .09 * PI / 2);
-    if (t < .3) { const q = (t - .09) / .21; return -.1 + 1.26 * (1 - Math.pow(1 - q, 3)); }
-    return 1 + .16 * Math.exp(-(t - .3) * 7) * cos((t - .3) * 13);
+    if (t < .34) return -.1 + 1.24 * sm(1 - Math.pow(1 - (t - .09) / .25, 1.35));   // weich anlaufen: keine Hand springt von einem Bild zum nächsten
+    return 1 + .14 * Math.exp(-(t - .34) * 7) * cos((t - .34) * 13);
   }
   // Ein Schritt beim Gehen/Rennen: Fuß am Boden zieht nach hinten, dann hebt er ab und schwingt nach vorn
   const fuss = (c, x, weit, hoch) => [x, max(0, -sin(c)) * hoch, cos(c) * weit];
@@ -75,7 +75,7 @@ const SPIEL = (() => {
     },
     jubelt(t, s) {   // in die Knie, Absprung mit beiden Armen, Landung federt, jeder zweite Sprung mit einer Faust
       const q = t / .68 + .12, n = Math.floor(q), u = q - n, air = u > .26 && u < .78 ? (u - .26) / .52 : -1, h = air >= 0 ? 4 * air * (1 - air) : 0;
-      const tief = u <= .26 ? sin(u / .26 * PI) : u >= .78 ? sin((u - .78) / .22 * PI) * .7 : 0, hoch = air >= 0 ? sm(air * 3.2) * (1 - sm((air - .75) * 4)) : 0, ein = n % 2 === 1;
+      const tief = u <= .26 ? sin(u / .26 * PI) : u >= .78 ? sin((u - .78) / .22 * PI) * .7 : 0, hoch = sm((u - .2) / .26) * (1 - sm((u - .62) / .34)), ein = n % 2 === 1;
       const p = P({ y: 1.05 * h, hip: [0, -.08 - .5 * tief, 0], body: [.18 * tief - .1 * h, ein ? .18 * h : 0, 0], head: [-.14 * h + .08 * tief, 0, ein ? -.08 : 0], sq: 1 - .05 * tief + .05 * h });
       p.hR = mix([.82, 3.2, .75], [1.12, 5.45, .25], hoch); p.hL = mix([-.82, 3.2, .75], ein ? [-.75, 2.9, .5] : [-1.12, 5.45, .25], hoch);
       p.eR = [1, -.5, .1]; p.eL = [-1, -.5, .1];
@@ -114,9 +114,9 @@ const SPIEL = (() => {
         fL: [-.5, 0, .4], fR: [.5, 0, -.3], blick: [.2, .5], miene: 'wut' });
     },
     tanzt(t, s) {
-      const b = t * PI * 2 + s, w = sin(b), h = abs(sin(b)), arm = sin(b * .5), v = Math.floor(t / 2.1) % 2;
+      const b = t * PI * 2 + s, w = sin(b), h = abs(sin(b)), arm = sin(b * .5), n = Math.floor(t / 2.1), v = n ? mix([1 - n % 2], [n % 2], sm((t / 2.1 - n) * 7))[0] : 0;
       const p = P({ hip: [.3 * w, -.1 - .16 * (1 - h), 0], body: [0, .22 * w, .12 * w], head: [.06 * h, -.14 * w, -.14 * w], miene: 'lachen' });
-      if (!v) { p.hR = [1.15, 4.1 + 1.15 * arm, .5]; p.hL = [-1.15, 4.1 - 1.15 * arm, .5]; } else { p.hR = [.95 + .3 * w, 3.35, .9]; p.hL = [-.95 + .3 * w, 3.35, .9]; }
+      p.hR = mix([1.15, 4.1 + 1.15 * arm, .5], [.95 + .3 * w, 3.35, .9], v); p.hL = mix([-1.15, 4.1 - 1.15 * arm, .5], [-.95 + .3 * w, 3.35, .9], v);   // zwei Tanzfiguren, weich gewechselt
       p.eR = [1, -.6, .1]; p.eL = [-1, -.6, .1]; p.fL = [-.46, w > .25 ? .3 * (w - .25) : 0, .05]; p.fR = [.46, w < -.25 ? .3 * (-w - .25) : 0, .05]; p.tL = p.tR = 0;
       return p;
     },
