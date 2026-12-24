@@ -33,7 +33,7 @@ INHALT = {
                 "9002-kaputt.json": None, sorted(os.listdir(en.DIR))[0]: {"slug": "alt"}},
     "pixelkoerper": {"9001-neu.json": {**pix, "id": "9001-neu"}},
     "ps1/skripte": {},
-    "pc/stadt/skripte": {}, "pc/vergleich/skripte": {}, "pc/technik/skripte": {"technik-9001-neu.json": {"datei": "technik-9001-neu", "titel": "Neu"}},
+    "pc/stadt/skripte": {}, "pc/vergleich/skripte": {}, "pc/durchblick/skripte": {}, "pc/technik/skripte": {"technik-9001-neu.json": {"datei": "technik-9001-neu", "titel": "Neu"}},
     "ps1/lang": {"reich-9001-neu.json": {**serverbau.skripte("reich")[0], "datei": "reich-9001-neu"}},
 }
 ZWEIG = {}      # Ordner -> Dateien, die nur im Zweig claude/skripte liegen
@@ -113,7 +113,7 @@ gemeldet, geholt = [], []
 server.push.alert = lambda key, text, **k: gemeldet.append((key, text))
 server.background = lambda f, *a: geholt.append(f)
 stand = server.skript_stand()
-check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 10 and all(len(v) == 3 and v[2] > 0 for v in stand.values()))
+check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 11 and all(len(v) == 3 and v[2] > 0 for v in stand.values()))
 check("Schiefstadt zählt mit, sendet aber erst nach dem Verbinden", stand["Schiefstadt"][0] is False and stand["Schiefstadt"][1] >= 10)
 server.skript_stand = lambda: {"Tiny Town Tales": (True, 0, 2), "den Hauptkanal": (True, 20, 5)}
 server._guard["t"] = 0.0

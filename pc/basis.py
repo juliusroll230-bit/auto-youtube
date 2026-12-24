@@ -114,6 +114,8 @@ def einstellen(s, a, anzahl):
         if "cycles" not in bpy.context.preferences.addons:
             bpy.ops.preferences.addon_enable(module="cycles")
         s.render.engine = "CYCLES"
+        if hasattr(s.render, "compositor_device"):
+            s.render.compositor_device = "CPU"                             # sonst sucht das Leuchten (durchblick) eine Grafikkarte
         s.cycles.samples, s.cycles.use_denoising = a.proben, True
         s.cycles.max_bounces, s.cycles.transparent_max_bounces, s.cycles.diffuse_bounces, s.cycles.glossy_bounces = 4, 8, 1, 2
     else:
@@ -172,8 +174,9 @@ def bilder(s, a, ordner, anzahl, setzen, titel=""):
             print(f"Bild {k} von {anzahl}, {(time.time() - t0) / neu:.2f} s je Bild", flush=True)
 
 
-def video(ordner, wav, ziel, a, anzahl):
-    """Bilder und Ton mit dem Videoschnitt von Blender zu einem MP4 verbinden (kein ffmpeg nötig)."""
+def video(ordner, wav, ziel, a, anzahl, schrift=None):
+    """Bilder und Ton mit dem Videoschnitt von Blender zu einem MP4 verbinden (kein ffmpeg nötig).
+    schrift(szene, streifen): legt Schrift über das Bild (durchblick/rendern.py), die anderen Kanäle haben sie schon in den Bildern."""
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
@@ -187,6 +190,8 @@ def video(ordner, wav, ziel, a, anzahl):
     for k in range(2, anzahl + 1):
         bild.elements.append(f"{k:04d}.jpg")
     streifen.new_sound("Ton", wav, 2, 1)
+    if schrift:
+        schrift(s, streifen)
     i = s.render.image_settings
     if hasattr(i, "media_type"):
         i.media_type = "VIDEO"
@@ -208,14 +213,14 @@ def wav(pfad, st):
         f.writeframes((st * 32767).astype("<i2").tobytes())
 
 
-def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal, ab=()):
+def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal, ab=(), schrift=None):
     """Ton schreiben, MP4 bauen, Daten für abgeben.py danebenlegen, Einzelbilder löschen.
     ab: wann jeder Satz anfängt (Sekunden). Damit sagt die Zentrale später, bei welchem Satz die Leute gehen (dranbleiben.py)."""
     name = daten["datei"]
     ton = os.path.join(ordner, "ton.wav")
     wav(ton, st)
     mp4 = os.path.join(aus, name + ".mp4")
-    video(ordner, ton, mp4 + ".teil.mp4", a, anzahl)
+    video(ordner, ton, mp4 + ".teil.mp4", a, anzahl, schrift)
     os.replace(mp4 + ".teil.mp4", mp4)
     felder = {k: daten[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "art", "variante_von", "anfang") if k in daten}
     if len(ab):

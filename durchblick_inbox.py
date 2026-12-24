@@ -39,7 +39,7 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „skripte“: Ordner mit den Skripten, die der PC baut. Der Server zählt sie nur (skripte_offen), damit die Zentrale zeigt, wie viele bereitliegen.
 # „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
-    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de"},
+    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de", "skripte": "pc/durchblick/skripte"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},

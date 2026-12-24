@@ -14,7 +14,7 @@ import re
 import store
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-PC = ("pc/stadt/skripte", "pc/vergleich/skripte", "pc/technik/skripte")   # baut der PC, der Server zählt sie nur (durchblick_inbox.skripte_offen)
+PC = ("pc/stadt/skripte", "pc/vergleich/skripte", "pc/technik/skripte", "pc/durchblick/skripte")   # baut der PC, der Server zählt sie nur (durchblick_inbox.skripte_offen)
 ORDNER = ("seed-en", "pixelkoerper", "ps1/skripte", "ps1/lang", *PC)
 ZWEIG = "claude/skripte"  # hier legt die tägliche Aufgabe neue Skripte ab (23.12.2026), die App nimmt sie ohne Merge. main gewinnt.
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,90}\.json$")   # nur einfache Dateinamen, nie ein Pfad

@@ -11,6 +11,7 @@ VOICES = [
     ("finn", "Finn", "de", "Hauptkanal", "Gegenstimme im Test", "6n4YmXLiuP4C7cZqYOJl", True),
     ("enniah", "Enniah", "de", "Hauptkanal", "Geschichten", "WHaUUVTDq47Yqc9aDbkH", False),
     ("julian", "Julian", "de", "Schiefstadt", "Geschichten", "Eg3QT8irxkeRRCznvYga", False),      # flott; Leo braucht für denselben Text fast doppelt so lang
+    ("kevin", "Kevin", "de", "Durchblick", "Erklärung", "smjqSjPUAZGM7nWgNEHZ", False),
     ("marcus", "Marcus", "en", "Tiny Town Tales", "Erklärung", "y0s2ExEMuum3muUnA6Zd", False),
     ("hope", "Hope", "en", "Tiny Town Tales", "Geschichten", "cVd39cx0VtXNC13y5Y7z", False),
     ("marius", "Marius", "de", "Nebenfiguren", "Männer in Szenen", "JDXBO1etYlVlJZRMoYzH", False),
@@ -37,7 +38,7 @@ TEST = {
     ("en", "geschichten"): ["hope", "marcus"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "hope", "nische": "marcus", "technik": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
+PC = {"durchblick": "kevin", "stadt": "hope", "nische": "marcus", "technik": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
 PC.update({k + "kurz": PC[k] for k in ("reich", "rich", "kindheit")})      # die Shorts aus den langen Geschichten: dieselbe Stimme
 LANG = {"haupt": "de", "en": "en"}
 

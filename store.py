@@ -216,6 +216,12 @@ def init():
         # 14.12.: „Bohne erklärt“ wird „Pixelkörper“ (Julius: nur Körper, Pixel-Look, 3 am Tag), einmalig umstellen.
         if not cfg.get("pixel_v1"):
             cfg["relax_mode"], cfg["relax_name"], cfg["pixel_v1"] = "pixel", "Pixelkörper", True
+        # 24.12.: Durchblick bekommt seine Stimme jetzt über die Zentrale (vorher sprach eine Claude-Sitzung am PC). Ein alter Stand der grünen Stecker sagt
+        # darüber nichts aus, darum einmal anstecken, sonst spräche dort die Ersatz-Stimme.
+        if not cfg.get("durchblick_stecker"):
+            if isinstance(cfg.get("stimmen_ziele"), list) and "durchblick" not in cfg["stimmen_ziele"]:
+                cfg["stimmen_ziele"] = [*cfg["stimmen_ziele"], "durchblick"]
+            cfg["durchblick_stecker"] = True
         # 24.12.: Tiny Town Tales nur noch 1 am Tag (Kanal-Plan vom 23.12.), einmalig umstellen; eigene Zeiten bleiben.
         if not cfg.get("en_v2"):
             if [int(h) for h in cfg.get("en_hours") or []] == [21, 1]:

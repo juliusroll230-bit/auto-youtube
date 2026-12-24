@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0009-abends-kleiner",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Abends bist du kleiner als morgens",
+ "titel_b": "Warum schrumpfst du jeden Tag ein bisschen?",
+ "beschreibung": "Die meisten Menschen sind morgens ein bis zwei Zentimeter größer als abends. Schuld sind die Bandscheiben, die tagsüber Flüssigkeit verlieren. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "körper", "gesundheit wissen", "biologie", "bandscheiben", "rücken", "körpergröße"],
+ "frage": "Hast du dich schon mal morgens und abends gemessen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Bist du morgens größer als abends?"},
+ "quellen": [
+  "https://www.pharmazeutische-zeitung.de/ausgabe-242016/die-koerpereigenen-stossdaempfer/",
+  "https://www.barmer.de/presse/presseinformationen/newsletter-gesundheit-im-blick/koerpergroesse-1126334",
+  "https://www.medi-karriere.de/wiki/bandscheibe/"
+ ],
+ "schnitte": [
+  {"text": "Abends bist du *kleiner* als morgens!", "hintergrund": "orange", "kamera": {"blick": "ganz", "bewegung": "wackeln"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "erschrecken", "x": -0.25}, "dinge": [{"name": "pfeil", "dreh": 90, "ort": [0.38, 1.3], "groesse": 0.35, "effekt": "huepfen"}]},
+  {"text": "Wirklich. Um ein bis zwei *Zentimeter*.", "hintergrund": "blau", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "zeigen"}, "dinge": [{"name": "text", "text": "2 cm", "ort": [0.18, 1.18], "groesse": 0.2, "effekt": "puls"}], "zahl": {"text": "1 bis 2 cm"}},
+  {"text": "Schuld sind deine *Bandscheiben*.", "vorlage": "verwandlung", "organ": "skelett", "typ": "kind", "hintergrund": "lila"},
+  {"text": "Sie liegen zwischen deinen Wirbeln", "vorlage": "reise", "organ": "skelett", "typ": "kind", "hintergrund": "rot"},
+  {"text": "wie kleine *Kissen*.", "vorlage": "maschine", "ding": "kugel", "farbe": "weiss", "ding2": "knochen", "hintergrund": "tuerkis"},
+  {"text": "Tagsüber drückt dein Gewicht auf sie.", "vorlage": "aufprall", "ding": "gewicht", "typ": "kind", "shirt": "rot", "hintergrund": "gelb"},
+  {"text": "Dabei verlieren sie *Flüssigkeit*", "hintergrund": "blau", "kamera": {"blick": "nah", "bewegung": "runter"}, "dinge": [{"name": "tropfen", "ort": [0, 1.0], "groesse": 0.12, "anzahl": 16, "muster": "regen"}, {"name": "kugel", "farbe": "weiss", "ort": [0, 0.8], "groesse": 0.35, "effekt": "schrumpfen"}]},
+  {"text": "und werden ein bisschen flacher.", "hintergrund": "gruen", "kamera": {"blick": "objekt", "bewegung": "ran"}, "dinge": [{"name": "kugel", "farbe": "weiss", "ort": [0, 0.95], "groesse": 0.26, "anzahl": 5, "muster": "reihe", "effekt": "schrumpfen"}]},
+  {"text": "Jede etwa einen *Millimeter*.", "vorlage": "turm", "ding": "wuerfel", "farbe": "weiss", "typ": "kind", "shirt": "rot", "hintergrund": "orange", "zahl": {"text": "1 mm"}},
+  {"text": "Nachts im Liegen saugen sie sich wieder voll.", "hintergrund": "dunkel", "kamera": {"blick": "oberkoerper", "bewegung": "weg"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "schlafen"}, "dinge": [{"name": "mond", "ort": [0.3, 1.5], "groesse": 0.2, "effekt": "schweben"}]},
+  {"text": "Am Morgen bist du wieder *gewachsen*!", "hintergrund": "gelb", "kamera": {"blick": "ganz", "bewegung": "hoch"}, "figur": {"typ": "kind", "aktion": "huepfen", "aussehen": "glas", "innen": ["skelett"], "x": -0.25}, "dinge": [{"name": "pfeil", "dreh": -90, "ort": [0.38, 1.2], "groesse": 0.35, "effekt": "huepfen"}]},
+  {"text": "Also miss dich lieber gleich nach dem Aufstehen.", "hintergrund": "tuerkis", "kamera": {"blick": "ganz", "bewegung": "links"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "winken", "x": -0.25}, "dinge": [{"name": "bett", "ort": [0.38, 0.3], "groesse": 0.5, "effekt": "huepfen"}]},
+  {"text": "Denn egal wie groß du bist:", "vorlage": "tanz", "organ": "skelett", "typ": "kind", "hintergrund": "lila"}
+ ]
+}
