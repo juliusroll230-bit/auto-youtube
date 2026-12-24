@@ -1,6 +1,6 @@
 {
- "videos": 166,
- "median": 839,
+ "videos": 167,
+ "median": 837,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -10,8 +10,8 @@
   },
   {
    "value": "Warum …?",
-   "videos": 62,
-   "median": 882,
+   "videos": 63,
+   "median": 879,
    "faktor": 1.05
   },
   {
@@ -62,7 +62,7 @@
    "value": "Natur & Erde",
    "videos": 10,
    "median": 758,
-   "faktor": 0.9
+   "faktor": 0.91
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -72,9 +72,9 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 37,
-   "median": 681,
-   "faktor": 0.81
+   "videos": 38,
+   "median": 721,
+   "faktor": 0.86
   },
   {
    "value": "Technik & Alltag",
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 90,
-   "median": 868,
-   "faktor": 1.03
+   "videos": 91,
+   "median": 867,
+   "faktor": 1.04
   },
   {
    "value": "ohne",
@@ -118,7 +118,7 @@
   },
   {
    "value": "Frage an dich",
-   "videos": 80,
+   "videos": 81,
    "median": 882,
    "faktor": 1.05
   },
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 138,
+   "videos": 139,
    "median": 867,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -183,17 +183,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+   "views": 1103,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Schule: 60 Sekunden bis zur Glocke 🔔",
    "views": 1103,
    "typ": "Horror",
    "skript": "seed/0305-horror-block-schule-sechzig-sekunden.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1099,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
   },
   {
@@ -297,6 +297,6 @@
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   }
  ],
- "updated_at": "2026-12-24T01:30:37+00:00",
+ "updated_at": "2026-12-24T08:57:31+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
