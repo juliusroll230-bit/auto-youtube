@@ -12,6 +12,13 @@ Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn 
   Stecker rechts in drei festen Spalten (blau KI, grün Stimmen, violett PC), je Spalte eine senkrechte Leitung. Violett ausstecken = Kanal pausiert auf dem PC (`/api/pc/kanal`, wie der Schalter bei den PC-Videos).
 - Neuer Anschluss: Eintrag in `ZB_SOCK` (web/index.html). Tests: `tests/pc_status_test.py`, `tests/pc_test.py`, `tests/ablauf_test.py`.
 
+## Bilder, alte Namen, Mia und KI-Team in der Zentrale (seit 24.12.2026, Julius' Wunsch)
+
+- **Profilbilder:** Kanäle mit `assets/pc-kanaele/<id>/profil.png` zeigen in Baukasten und Seitenleiste dieses Bild (`ablauf.profil_pfad`, `GET /api/pc/profil?id=…`, 160 px),
+  nicht das alte von YouTube. Weicht der YouTube-Name noch von `auftritt` ab, steht im Baukasten „Heißt auf YouTube noch …“ (`yt_alt`), bis Julius ihn ändert.
+- **Mia ist ausgeblendet** (Julius: „verschieben wir auf ein anderes Mal“): Config `mia_on` (Standard aus), Schalter Kanäle > Erweitert. Aus heißt: keine Bahn, kein Menüpunkt, keine Abfrage, kein Push. Nichts gelöscht.
+- **KI-Team aus** (`ki_on` false seit 18.12.): der Baukasten zeigt es grau als „ausgeschaltet“, nicht den Fehler vom letzten Lauf. Tests: `tests/ablauf_test.py`, `tests/pc_status_test.py`.
+
 ## Neue Kanäle lernen Titel und erste Sätze (seit 24.12.2026, Julius: „haben wir diese Ideen schon alle eingebaut, mit einem richtigen Lernsystem“)
 
 - **`kanal_lernen.py`** vergleicht alle 3 Stunden (nach `gewinner.messen`) jedes Video mit den anderen Videos **desselben Kanals** aus denselben Tagen und sammelt über alle Kurzvideo-Kanäle aus `KANAELE`:

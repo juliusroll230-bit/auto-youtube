@@ -2540,6 +2540,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                 </select>
               </div>
               <div class="field">
+                <label for="miaOn">Mia auf Twitch (seit 24.12. ausgeblendet, nichts ist gelöscht)</label>
+                <select id="miaOn">
+                  <option value="0">Ausgeblendet</option>
+                  <option value="1">Zeigen</option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="langOn">Lange Videos auf dem Hauptkanal (19 Uhr, Zusammenschnitt, ganze Geschichte; seit 5.12. pausiert)</label>
                 <select id="langOn">
                   <option value="0">Pausiert</option>
@@ -4993,7 +5000,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function zbBoard(d) {
     var board = $("zbBoard"), chans = zbChans(d);
     var shown = chans.filter(function (c) { return (!ZB.ch || c.id === ZB.ch) && (!ZB.err || c.status === "err" || c.status === "warn"); });
-    var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, zbPcAn(d), (d.pc_status || {}).live && d.pc_status.kanal, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
+    var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, zbPcAn(d), (d.pc_status || {}).live && d.pc_status.kanal, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.yt_alt, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
     var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
     $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
     if (board.dataset.k === key) return;
@@ -5019,10 +5026,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     shown.forEach(function (c) {
       var lane = zbLane(d, c.id) || { nodes: [] };
       var row = h("div", { cls: "zb-lane", "data-st": c.status, "data-id": c.id });
-      var nums = c.id === "ki" ? ((kiS.active || 0) + " Schlüssel ok") : c.id === "stimmen" || c.id === "rechner" ? c.sub : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : c.ueber ? "läuft auf " + c.ueber : "nicht verbunden")
+      var nums = c.id === "ki" ? ((kiS.settings || {}).on === false ? "ausgeschaltet" : (kiS.active || 0) + " Schlüssel ok") : c.id === "stimmen" || c.id === "rechner" ? c.sub : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : c.ueber ? "läuft auf " + c.ueber : "nicht verbunden")
         : (c.subs != null ? nf.format(c.subs) + " Follower" : c.connected ? "Twitch" : "nicht eingerichtet");
       var chKids = [h("div", { cls: "zb-ch-r" }, [zbAvatar(c), h("span", { style: "min-width:0;flex:1" }, [h("b", { text: c.short || c.name }), h("small", { text: nums || "Noch keine Zahlen" })]), zbDot(c.status)])];
       if (c.info && (c.status === "err" || c.status === "warn")) chKids.push(h("div", { cls: "zb-hint", text: c.info }));
+      else if (c.yt_alt) chKids.push(h("div", { cls: "zb-hint", style: "color:var(--muted)", text: "Heißt auf YouTube noch „" + c.yt_alt + "“" }));
       var chEl = zbNodeEl("ch", c.status, chKids, function () { zbOpen({ c: c }); }, idx++);
       chEl.setAttribute("aria-label", (c.short || c.name) + ", " + zbWort(c));
       row.appendChild(chEl);
@@ -7174,6 +7182,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     $("privacy").value = d.privacy || "public";
     if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
+    $("miaOn").value = d.mia_on ? "1" : "0";
+    document.documentElement.classList.toggle("mia-an", !!d.mia_on);
     if ($("horrorOn")) $("horrorOn").value = d.horror_on ? "1" : "0";
     if ($("rundkopfAlle")) $("rundkopfAlle").value = d.rundkopf_alle === false ? "0" : "1";
     if ($("langOn")) $("langOn").value = d.lang_on ? "1" : "0";
@@ -8668,7 +8678,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1", rundkopf_alle: $("rundkopfAlle").value === "1", lang_on: $("langOn").value === "1" })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", mia_on: $("miaOn").value === "1", horror_on: $("horrorOn").value === "1", rundkopf_alle: $("rundkopfAlle").value === "1", lang_on: $("langOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {
@@ -8940,7 +8950,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   var INTRO = {
     "zentrale/heute": "Hier siehst du alle Kanäle auf einen Blick: Zahlen, Stationen und wo es hakt.",
     "zentrale/mehr": "Hier siehst du den Plan für heute, deine besten Shorts und was gerade passiert.",
-    "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle und Mia. Rot oder Orange heißt: da hakt es.",
+    "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle. Rot oder Orange heißt: da hakt es.",
     "zentrale/ki": "Hier trägst du Schlüssel von KI-Anbietern ein. Ein Team aus KI-Agenten wertet damit jeden Tag die Videos aus und schreibt dir Vorschläge.",
     "zentrale/agenten": "Hier siehst du deine Agenten. Jeder erledigt eine Aufgabe der App von selbst. Tipp einen an, dann siehst du, was er gerade macht.",
     "zentrale/geld": "Hier siehst du, was deine Kampagnen-Clips ungefähr verdient haben und wie weit Clipi vom Werbegeld weg ist.",
@@ -9082,7 +9092,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var A = (d.mia || {}).affiliate || []; var ok = A.filter(function (a) { return a.ok; }).length; return [ok === 4 ? "done" : "todo", ok === 4 ? "Geschafft" : "Unterwegs", ok + " von 4 erfüllt"]; } },
     { q: "#miaSetup", what: "Hier trägst du einmal die Adresse vom Mia-PC und deinen Twitch-Namen ein." },
     // Zentrale > Ablauf (seit 12.12.2026)
-    { q: "#flowCard", what: "Zeigt alle Stationen von Skript bis Kanal für Hauptkanal, Clipi, Wissen, Englisch und Mia. Grün läuft, Blau arbeitet gerade, Orange wartet, Rot hakt.",
+    { q: "#flowCard", what: "Zeigt alle Stationen von Skript bis Kanal für alle Kanäle. Grün läuft, Blau arbeitet gerade, Orange wartet, Rot hakt.",
       st: function (d) { var A = d.ablauf || {}, H = A.haken || [], e = H.filter(function (x) { return x.status === "err"; }).length;
         return [e ? "err" : H.length ? "warn" : "ok", e ? "Hakt" : H.length ? "Prüfen" : "Läuft", (A.ok || 0) + " von " + (A.total || 0) + " Stationen ok"]; } },
     { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
@@ -9805,6 +9815,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   .tl li::before { left: 56px; }
   .tl a b, .best a b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
+html:not(.mia-an) a[href="#mia"] { display: none; }
 .mia-hero { display: flex; align-items: center; gap: 18px; padding: 22px 24px; margin-bottom: 18px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
 .mia-hero .big { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--muted); box-shadow: 0 0 0 6px rgba(255, 255, 255, .05); }
 .mia-hero.ok .big { background: #30d158; box-shadow: 0 0 0 6px rgba(48, 209, 88, .18), 0 0 24px rgba(48, 209, 88, .6); animation: miaPulse 2.4s ease-in-out infinite; }

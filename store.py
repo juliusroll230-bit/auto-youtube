@@ -83,6 +83,9 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "firma_hour": 20,
                   # 29.11.: Firmen-Spiel pausiert (Julius: Folgen bekamen 0 bis 8 Aufrufe). Schalter in Kanäle > Erweitert.
                   "firma_on": False,
+                  # 24.12.: Mia (Twitch) vorerst aus der Zentrale raus (Julius: „das verschieben wir auf ein anderes Mal“). Nichts gelöscht,
+                  # Schalter in Kanäle > Erweitert.
+                  "mia_on": False,
                   # 03.12.: Horror pausiert (Julius: „bringt nichts, lieber Erklärvideos oder Fakten“). Skripte mit
                   # "niche": "Horror" bleiben in der Warteschlange liegen, auch schon gerenderte im Vorrat. Schalter in Kanäle > Erweitert.
                   "horror_on": False,
@@ -1294,6 +1297,7 @@ def dashboard(extra=None, working=None, repo=True):
         "slots_weekday": cfg["post_hours"], "slots_weekend": cfg.get("post_hours_weekend") or cfg["post_hours"],
         "privacy": cfg["privacy"],
         "firma_on": bool(cfg.get("firma_on")),
+        "mia_on": bool(cfg.get("mia_on")),
         "horror_on": bool(cfg.get("horror_on")),
         "rundkopf_alle": rundkopf_on(cfg),
         "lang_on": bool(cfg.get("lang_on")),

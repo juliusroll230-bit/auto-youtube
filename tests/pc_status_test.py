@@ -106,6 +106,10 @@ assert call("/api/pc/bild")[0] == 401
 s, b = call("/api/pc/bild", Authorization=basic)
 assert s == 200 and b[:2] == b"\xff\xd8"
 assert call("/api/pc/bild?name=..%2f..%2fconfig", Authorization=basic)[0] == 404
+s, b = call("/api/pc/profil?id=technik", Authorization=basic)   # unser Profilbild, klein
+assert s == 200 and b[:4] == b"\x89PNG" and len(b) < 80_000, (s, len(b))
+assert call("/api/pc/profil?id=technik")[0] == 401
+assert call("/api/pc/profil?id=..%2f..%2fweb", Authorization=basic)[0] == 404 and call("/api/pc/profil?id=haupt", Authorization=basic)[0] == 404
 s, b = call("/api/dashboard", Authorization=basic)
 d = json.loads(b)
 assert d["pc_status"]["titel"] == "Zwei" and d["pc_videos"]["stadt"]["live"] and d["ablauf"]["videos"]["stadt"]["text"] == "25 %", d.get("pc_videos")
