@@ -199,5 +199,5 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 ## Seit 24.12.2026: Was läuft
 
 - Zentrale > Was läuft: kein Knopf außer „Kanäle freigeben“ (A), und der nur, solange ein Kanal seine Zuschauer-Zahlen noch nicht freigegeben hat.
-  Er öffnet das Seitenfenster: je Kanal „Freigeben“ (führt zu Google, nur lesen). Danach verschwindet der Kanal aus der Liste, nach dem letzten auch der Knopf.
+  Er öffnet das Seitenfenster: je Kanal „Freigeben“ (führt zu Google, nur lesen). Danach steht dort „Freigegeben“, nach dem letzten Kanal verschwindet der Knopf auf der Seite.
 - Videos und Kurven auf der Seite sind Links zu YouTube, keine Knöpfe.
