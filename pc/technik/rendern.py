@@ -11,6 +11,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.join(HIER, "themen"), os.path.dirname(HIER)]
 import basis  # noqa: E402
+import geraeusche  # noqa: E402
 import klang  # noqa: E402
 import stimme  # noqa: E402
 from untertitel import Untertitel, bloecke, worte  # noqa: E402
@@ -38,7 +39,7 @@ class Bild:
             import baukasten
             self.thema = baukasten.Thema(self.st, sk, plan["z"], plan["dauer"])
         self.titel = Untertitel(self.st.kamera, studio.LINSE, hoehe=0.33, gross=0.098)
-        self.unter = Untertitel(self.st.kamera, studio.LINSE, hoehe=-0.27, gross=0.070)
+        self.unter = Untertitel(self.st.kamera, studio.LINSE, hoehe=-0.255, gross=0.098, kontur=0.12)
         h = sk["haken"].split()
         self.haken = min((" ".join(h[:i]) + "\n" + " ".join(h[i:]) for i in range(1, len(h))), key=lambda x: max(map(len, x.split("\n"))))
 
@@ -78,7 +79,9 @@ def main():
     if a.bilder or a.stumm:
         return
     wendung = next((i for i, s in enumerate(sk.get("szenen", [])) if s.get("wendung")), 5)
-    st = klang.mischen(ton, rate, plan["bilder"] / a.fps, plan["z"][1:], sum(map(ord, name)), sk.get("musik", "tension"), plan["wichtig"], plan["z"][wendung])
+    samen, dauer = sum(map(ord, name)), plan["bilder"] / a.fps
+    laute = geraeusche.spur(sk["szenen"], plan["z"], [*plan["z"][1:], dauer], int(dauer * basis.SR) + 1, basis.SR, samen) if "szenen" in sk else None
+    st = klang.mischen(ton, rate, dauer, plan["z"][1:], samen, sk.get("musik", "tension"), plan["wichtig"], plan["z"][wendung], laute)
     basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "technik")
 
 

@@ -56,6 +56,7 @@ for name, aendern in {
     "Link im Text": lambda d: d.update(beschreibung="Mehr auf www.beispiel.de"),
     "kein Dateiname von hier": lambda d: d.update(datei="stadt-0001-x"),
     "zu wenig Text": lambda d: d.update(szenen=d["szenen"][:2]),
+    "am Anfang bewegt sich nichts": lambda d: [x.update(ab=0.5) for x in d["szenen"][0]["tut"]],
 }.items():
     assert kaputt(w, pruefen.technik, aendern), name
 assert any("Wendung" in x or "wendung" in x for x in pruefen.technik({**w, "szenen": [{k: v2 for k, v2 in z.items() if k != "wendung"} for z in w["szenen"]]})[1])
@@ -269,4 +270,22 @@ assert np.isfinite(lautheit.angleichen(np.zeros((sr, 2)), sr)).all(), "Stille bl
 import klang
 y = klang.mischen(np.sin(2 * np.pi * 220 * t[:3 * sr]) * 0.3, sr, 4.0, [0, 2.0], 7, "tension", [1.0], 3.0)
 assert abs(lautheit.lufs(y, sr) + 14) < 0.3, lautheit.lufs(y, sr)
+
+# Geräusche zum Bild (24.12.2026): kommen aus den Bewegungen im Skript, nie eine Szene lang mehrfach dasselbe
+import technik.geraeusche as ger
+sz = [{"tut": [{"teil": "a", "art": "faehrt", "nach": [1, 0, 0], "ab": 0.1, "dauer": 0.8}, {"teil": "b", "art": "faehrt", "nach": [1, 0, 0], "ab": 0.15, "dauer": 0.8}]},
+      {"tut": [{"teil": "c", "art": "dreht", "tempo": 2.0}, {"teil": "d", "art": "dreht", "tempo": 1.0}], "stroeme": [{"was": "wasser"}, {"was": "wasser"}, {"was": "strom"}]},
+      {"tut": [{"teil": f"t{i}", "art": "da", "ab": i * 0.05} for i in range(40)]}, {}]
+e = ger.ereignisse(sz, [0.0, 2.0, 4.0, 6.5], [2.0, 4.0, 6.5, 7.0])
+arten = [x[0] for x in e]
+assert (arten.count("wusch"), arten.count("klack"), arten.count("brummen"), arten.count("wasser")) == (1, 1, 1, 1) and 3 <= arten.count("tick") <= ger.MAX_TICKS, e
+assert next(x for x in e if x[0] == "brummen")[1:] == (2.0, 4.0, 2.0) and next(x for x in e if x[0] == "klack")[1] == 0.9, e
+g = ger.spur(sz, [0.0, 2.0, 4.0, 6.5], [2.0, 4.0, 6.5, 7.0], 7 * sr, sr, 5)
+assert len(g) == 7 * sr and 0.05 < np.abs(g).max() < 0.4 and np.abs(g[int(1.4 * sr):int(1.9 * sr)]).max() == 0 and np.abs(g[int(6.6 * sr):]).max() == 0, "Geräusche nur, wo etwas passiert"
+for p in SK["technik"][:3]:
+    d = lade(p)
+    k = len(d["szenen"])
+    assert ger.ereignisse(d["szenen"], [3.0 * i for i in range(k)], [3.0 * i + 3 for i in range(k)]), p
+y = klang.mischen(np.sin(2 * np.pi * 220 * t[:3 * sr]) * 0.3, sr, 4.0, [0, 2.0], 7, "tension", [1.0], 3.0, g[:4 * sr])
+assert abs(lautheit.lufs(y, sr) + 14) < 0.3 and np.isfinite(y).all(), lautheit.lufs(y, sr)
 print("pc ok")

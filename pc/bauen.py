@@ -113,7 +113,8 @@ def probe(pfad):
     if fehler:
         return 1
     n = len(d.get("szenen") or d.get("dinge"))
-    bilder = ",".join(str(int(10 + 60 * k * n / 8)) for k in range(8))
+    je = 100 if kanal == "technik" else 60                                 # Bilder je Szene, damit die Probe bis zum Schluss reicht
+    bilder = ",".join(str(int(10 + je * k * n / 8)) for k in range(8))
     ok = rendern(kanal, "--skript", os.path.abspath(pfad), "--breite", "360", "--proben", "8", "--bilder", bilder)
     print("Probebilder: " + os.path.join(AUSGABE, d["datei"] + "-probe"))
     return 0 if ok else 1

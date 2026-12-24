@@ -190,6 +190,7 @@ FORMFELDER = {"kiste": ("groesse", ""), "rolle": ("r laenge", "r2"), "rohr": ("r
               "drehteil": ("punkte", "offen"), "profil": ("punkte dicke", "ausschnitte"), "zahnrad": ("r zaehne dicke", "tiefe loch"), "riemen": ("scheiben dicke", "staerke"),
               "spirale": ("r hoehe", "windungen draht"), "schlauch": ("punkte r", ""), "klumpen": ("r", "nummer flach"), "wasser": ("", "r laenge groesse stand wellen"),
               "waesche": ("trommel r laenge farben", "anzahl stueck bogen"), "gruppe": ("", "")}
+SOFORT = 0.2                    # so früh muss sich im ersten Bild etwas bewegen (Machine Marrow), sonst wischen die Leute weg
 TUTFELDER = {"dreht": "tempo", "kippt": "grad", "faehrt": "nach", "fuellt": "auf", "da": "", "weg": "", "groesse": "auf", "wackelt": "", "glueht": ""}
 FOLGTFELDER = {"getriebe": "faktor", "kolben": "hub pleuel", "pleuel": "hub pleuel", "nocken": "von bis nach", "blitz": "von bis"}
 
@@ -292,6 +293,8 @@ def technik(d):
                     f.append(f"{wo}: Schildfarbe {', '.join(baukasten.SCHILDFARBEN)}")
         if s.get("gross") and not 1 <= len(str(s["gross"].get("text", ""))) <= 14:
             f.append(f"{wo}: gross.text 1 bis 14 Zeichen")
+    if szenen and not any(x.get("ab", 0) <= SOFORT for x in [*szenen[0].get("tut", []), *szenen[0].get("stroeme", [])]):
+        f.append(f"Szene 1: in der ersten Sekunde bewegt sich nichts, ein tut oder strom mit ab höchstens {SOFORT} setzen")
     text = " ".join(str(s.get("text", "")) for s in szenen)
     n = len(text.split())
     if not 70 <= n <= 170:
