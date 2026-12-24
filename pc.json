@@ -1,5 +1,17 @@
 {
  "stand": "2026-12-24",
+ "lernen": [
+  {
+   "key": "titel",
+   "label": "Titel",
+   "values": []
+  },
+  {
+   "key": "einstieg",
+   "label": "Erster Satz",
+   "values": []
+  }
+ ],
  "kanaele": {
   "schief": {
    "name": "Schiefstadt",
@@ -17,8 +29,9 @@
      "name": "schief-0001-alles-faellt-nach-oben",
      "titel": "Um sechs fällt hier alles nach oben 🙃",
      "familie": "schief-0001-alles-faellt-nach-oben",
+     "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1190,
+     "aufrufe": 1200,
      "reif": null
     }
    }
@@ -65,7 +78,7 @@
   "reich": {
    "name": "Klotz und Kohle",
    "channel_id": null,
-   "gesucht": 1798043993.993964,
+   "gesucht": 1798120463.2307098,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -78,7 +91,7 @@
   "rich": {
    "name": "Blocky Billions",
    "channel_id": null,
-   "gesucht": 1798043993.993964,
+   "gesucht": 1798120463.2307098,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",

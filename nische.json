@@ -1,5 +1,5 @@
 {
- "videos": 169,
+ "videos": 171,
  "median": 837,
  "titel_muster": [
   {
@@ -10,7 +10,7 @@
   },
   {
    "value": "Warum …?",
-   "videos": 64,
+   "videos": 65,
    "median": 882,
    "faktor": 1.05
   },
@@ -28,7 +28,7 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 49,
+   "videos": 50,
    "median": 562,
    "faktor": 0.67
   },
@@ -47,27 +47,27 @@
  ],
  "themenfeld": [
   {
+   "value": "Alltagsgeschichte (ausgedacht)",
+   "videos": 18,
+   "median": 973,
+   "faktor": 1.16
+  },
+  {
    "value": "Körper & Sinne",
    "videos": 63,
    "median": 890,
    "faktor": 1.06
   },
   {
-   "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 17,
-   "median": 862,
-   "faktor": 1.03
-  },
-  {
-   "value": "Natur & Erde",
-   "videos": 10,
-   "median": 758,
-   "faktor": 0.91
-  },
-  {
    "value": "Grusel (ausgedacht)",
    "videos": 14,
    "median": 718,
+   "faktor": 0.86
+  },
+  {
+   "value": "Natur & Erde",
+   "videos": 11,
+   "median": 722,
    "faktor": 0.86
   },
   {
@@ -98,7 +98,7 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 93,
+   "videos": 95,
    "median": 868,
    "faktor": 1.04
   },
@@ -112,7 +112,7 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 82,
+   "videos": 83,
    "median": 890,
    "faktor": 1.06
   },
@@ -136,9 +136,9 @@
   },
   {
    "value": "Regel/Countdown",
-   "videos": 38,
-   "median": 718,
-   "faktor": 0.86
+   "videos": 39,
+   "median": 700,
+   "faktor": 0.84
   },
   {
    "value": "Aussage",
@@ -156,7 +156,7 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 141,
+   "videos": 143,
    "median": 867,
    "faktor": 1.04
   },
@@ -184,7 +184,7 @@
   },
   {
    "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1105,
+   "views": 1106,
    "typ": "Erzählte Geschichte",
    "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
@@ -211,17 +211,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+   "views": 1073,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0490-erklaert-block-kalte-dusche.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
    "views": 1071,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1068,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0490-erklaert-block-kalte-dusche.json",
    "welt": "Blockwelt"
   }
  ],
@@ -248,18 +248,18 @@
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json"
   },
   {
+   "slug": "erklaert-block-kalte-dusche",
+   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+   "views": 1073,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0490-erklaert-block-kalte-dusche.json"
+  },
+  {
    "slug": "erklaert-block-nie-wieder-duschen",
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
    "views": 1071,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json"
-  },
-  {
-   "slug": "erklaert-block-kalte-dusche",
-   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1068,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0490-erklaert-block-kalte-dusche.json"
   },
   {
    "slug": "stadt-block-nicht-nach-oben",
@@ -297,6 +297,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-24T11:23:46+00:00",
+ "updated_at": "2026-12-24T13:54:22+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
