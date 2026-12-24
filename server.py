@@ -43,6 +43,7 @@ import dranbleiben
 import laeuft
 import ki
 import elevenlabs
+import guthaben
 import stimmen
 import mia
 import nachschub
@@ -1790,6 +1791,8 @@ def durchblick_worker():
                 last_clean = time.time()
                 di.aufraeumen()
                 elevenlabs.aufraeumen()
+            if guthaben.faellig():
+                guthaben.pruefen()
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
                 neues = gewinner.messen(pc_aufrufe)
@@ -3562,6 +3565,7 @@ class Handler(BaseHTTPRequestHandler):
             if isinstance(data.get("eleven_key"), str):
                 changes["eleven_key"] = data["eleven_key"].strip()  # leer = ElevenLabs aus
                 stimmen.ausfall("")                                  # neuer Schlüssel: gleich wieder versuchen
+                guthaben.vergessen()
             for k in ("eleven_voice", "eleven_voice_warm"):
                 if isinstance(data.get(k), str):
                     vid = elevenlabs.voice_id(data[k])

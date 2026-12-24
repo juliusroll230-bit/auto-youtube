@@ -1268,6 +1268,7 @@ def dashboard(extra=None, working=None, repo=True):
     """working: {agent: was er gerade tut} für alle Agenten, die gerade arbeiten."""
     import agents
     import clips
+    import guthaben
     import stimmen
 
     working = dict(working or {})
@@ -1308,7 +1309,8 @@ def dashboard(extra=None, working=None, repo=True):
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
                  "voice_dark": cfg.get("fish_voice_dark", ""), "voice_warm": cfg.get("fish_voice_warm", "")},
         "eleven": {"has_key": bool(cfg.get("eleven_key")), "voice": cfg.get("eleven_voice", ""),
-                   "voice_warm": cfg.get("eleven_voice_warm", ""), "fehler": stimmen.ausgefallen(86400)},
+                   "voice_warm": cfg.get("eleven_voice_warm", ""), "fehler": stimmen.ausgefallen(86400),
+                   "guthaben": guthaben.stand() if cfg.get("eleven_key") else {}},
         "connected": bool(cfg["refresh_token"]),
         "expired": bool(cfg["expired"]) and not cfg["refresh_token"],
         "channel": read("channel.json", None),

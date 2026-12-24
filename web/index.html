@@ -2603,9 +2603,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           <div class="card">
             <div class="card-h"><div><h2>Stimme von ElevenLabs</h2><div class="sub">Sehr echte Sprecher-Stimme, geht vor Fish Audio</div></div><span class="pill" id="elStatus"></span></div>
             <form class="card-b form" id="elForm">
+              <div id="elGut" hidden><div class="bar"><i id="elGutBar"></i></div><p class="label num" id="elGutTxt" style="margin-top:6px"></p></div>
               <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), warten die neuen Kanäle, nur 60 Sekunden Wissen und Tiny Town Tales sprechen so lange mit der eingebauten Stimme.</p>
               <ol class="steps">
-                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen (Rechte: Text to Speech) und kopieren.</div></li>
+                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen und kopieren. Rechte: Text to Speech an, bei „User“ auf „Read“ (damit die App das Guthaben sieht).</div></li>
                 <li><div>In der <a href="https://elevenlabs.io/app/voice-library" target="_blank" rel="noopener">Voice Library</a> eine Stimme aussuchen, zu „My Voices“ hinzufügen und mit „Copy voice ID“ die ID kopieren.</div></li>
                 <li><div>Optional eine zweite, warme Stimme für Geschichten. Leer lassen, dann gilt die erste.</div></li>
               </ol>
@@ -7235,6 +7236,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     pill($("pxStatus"), d.has_stock ? "ok" : "warn", d.has_stock ? "Aktiv" : "Aus");
     var el = d.eleven || {}; var elOn = el.has_key && el.voice;
     pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : (el.has_key ? "Stimme fehlt" : "Aus"));
+    var gut = el.guthaben || {}; $("elGut").hidden = !gut.text; $("elGutTxt").textContent = gut.text || "";
+    $("elGutBar").parentNode.hidden = gut.prozent == null; $("elGutBar").style.width = Math.max(1.5, gut.prozent || 0) + "%";
     if (document.activeElement !== $("elVoice")) $("elVoice").value = el.voice || "";
     if (document.activeElement !== $("elWarm")) $("elWarm").value = el.voice_warm || "";
     var fi = d.fish || {}; var fishOn = fi.has_key && fi.voice;

@@ -338,8 +338,11 @@ def stimmen_lane(d, now):
     import stimmen
     has_key = bool((d.get("eleven") or {}).get("has_key"))
     weg = (d.get("eleven") or {}).get("fehler") if has_key else ""
-    nodes = [_node("el", "ElevenLabs", "key", "err" if weg else "ok" if has_key else "warn", "geht nicht" if weg else "Schlüssel da" if has_key else "kein Schlüssel",
-                   f"{weg}. Die neuen Kanäle warten so lange." if weg else "Der Schlüssel steht in den Einstellungen." if has_key
+    import guthaben
+    gut = (d.get("eleven") or {}).get("guthaben") or {}
+    da = f"{gut['prozent']} % übrig" if "prozent" in gut else "Schlüssel da"
+    nodes = [_node("el", "ElevenLabs", "key", "err" if weg else "warn" if not has_key or guthaben.knapp(gut) else "ok", "geht nicht" if weg else da if has_key else "kein Schlüssel",
+                   f"{weg}. Die neuen Kanäle warten so lange." if weg else gut.get("text") or "Der Schlüssel steht in den Einstellungen." if has_key
                    else "Schlüssel unter Kanäle > Erweitert eintragen. Ohne ihn bauen die neuen Kanäle keine Videos.", "kanaele/erweitert")]
     neben = [v for v in stimmen.register() if v["channel"] == "Nebenfiguren"]
     for v in stimmen.register():
