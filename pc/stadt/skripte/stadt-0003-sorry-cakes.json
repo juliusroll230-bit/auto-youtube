@@ -1,0 +1,1044 @@
+{
+ "datei": "stadt-0003-sorry-cakes",
+ "titel": "In this town, you say sorry with a cake 🎂",
+ "beschreibung": "A tiny story about two brothers and way too much frosting. Who would you bake for?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "cake",
+  "brothers",
+  "sorry"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau",
+   "hut": "koch"
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  },
+  "otto": {
+   "jacke": "lila",
+   "haare": "kurz",
+   "haarfarbe": "hellgrau",
+   "bart": true,
+   "hose": "grau",
+   "stimme": 0.86
+  },
+  "emil": {
+   "jacke": "tuerkis",
+   "haare": "kurz",
+   "haarfarbe": "hellgrau",
+   "bart": true,
+   "hose": "grau",
+   "stimme": 0.92
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, you say *sorry* with a cake.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "traegt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "frau",
+     "tut": "schaut",
+     "gefuehl": "wuetend",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.42,
+      -0.1,
+      0.95
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Late for school? A cupcake.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "traegt",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.45,
+      0.72
+     ],
+     "mass": 0.55
+    }
+   ]
+  },
+  {
+   "text": "Forgot a birthday? *Three* floors of chocolate.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "verbeugt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.1,
+      0
+     ]
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0.1,
+      0.78
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0.1,
+      1.1
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0.1,
+      1.36
+     ],
+     "mass": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Me? I am the baker. I know all the secrets.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.2,
+      0
+     ]
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.66,
+      0.05,
+      0.78
+     ],
+     "mass": 1.0
+    }
+   ],
+   "sagt": "ich"
+  },
+  {
+   "text": "And nobody buys more cakes than old Otto.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "traegt",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.45,
+      -0.1,
+      0.95
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Every year, one big cake.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "geht",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.55,
+      0.8
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Until one morning, he ordered number twenty.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "zeigt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schild",
+     "wo": [
+      0.6,
+      -0.1,
+      0
+     ],
+     "mass": 1.3,
+     "text": "20"
+    }
+   ]
+  },
+  {
+   "text": "Twenty cakes? Who are you so sorry to?",
+   "ort": "laden",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "ich"
+  },
+  {
+   "text": "My brother. We had a fight. About a *spoon*.",
+   "ort": "laden",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "otto"
+  },
+  {
+   "text": "So I carried the cake to his house.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.42,
+      0.6
+     ],
+     "mass": 1.05
+    }
+   ]
+  },
+  {
+   "text": "And then I opened the kitchen door.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "hinten"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.1,
+      0.9,
+      0
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.1,
+      0.9,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "One cake. Two cakes. *Nineteen* cakes.",
+   "ort": "kueche",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      -0.5
+     ],
+     "blick": "hinten"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.35,
+      0.4,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.8,
+      0.4,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.27,
+      0.4,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.27,
+      0.4,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.8,
+      0.4,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.35,
+      0.4,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.35,
+      1.0,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.8,
+      1.0,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.27,
+      1.0,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.27,
+      1.0,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.8,
+      1.0,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.35,
+      1.0,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.35,
+      1.6,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.8,
+      1.6,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.27,
+      1.6,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.27,
+      1.6,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.8,
+      1.6,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.35,
+      1.6,
+      0
+     ],
+     "mass": 1.15
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      2.1,
+      0
+     ],
+     "mass": 1.15
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "He had never delivered a single one.",
+   "ort": "kueche",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "That's when I realized: the cakes were never too *small*!",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true,
+   "licht": "nacht"
+  },
+  {
+   "text": "They were just at the wrong house.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schiebt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "otto",
+     "tut": "schiebt",
+     "gefuehl": "schock",
+     "wo": [
+      -1.7,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      0.4,
+      0,
+      0
+     ],
+     "mass": 2.0
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.2,
+      0,
+      1.0
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.65,
+      0,
+      1.0
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.42,
+      0,
+      1.36
+     ],
+     "mass": 1.2
+    }
+   ]
+  },
+  {
+   "text": "We rang the bell. His brother opened.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "traegt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "emil",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.42,
+      -0.1,
+      0.95
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "glocke",
+     "wo": [
+      1.75,
+      0.4,
+      1.4
+     ],
+     "mass": 1.2,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "And behind him? *Twenty* cakes.",
+   "ort": "zimmer",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "emil",
+     "tut": "zeigt",
+     "gefuehl": "traurig",
+     "wo": [
+      0,
+      -0.4
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      -2.0,
+      0.6,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.45,
+      0.6,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.9,
+      0.6,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.9,
+      0.6,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.45,
+      0.6,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      2.0,
+      0.6,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -2.0,
+      1.3,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.45,
+      1.3,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.9,
+      1.3,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.9,
+      1.3,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.45,
+      1.3,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      2.0,
+      1.3,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.7,
+      0.95,
+      0.42
+     ],
+     "mass": 1.4
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.15,
+      0.95,
+      0.42
+     ],
+     "mass": 1.4
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.15,
+      0.95,
+      0.42
+     ],
+     "mass": 1.4
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.7,
+      0.95,
+      0.42
+     ],
+     "mass": 1.4
+    }
+   ]
+  },
+  {
+   "text": "The whole town had to help *eating*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "emil",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -1.6,
+      0.3
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      1.6,
+      0.3
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      -1.0,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      -1.0,
+      -0.5,
+      0.78
+     ],
+     "mass": 1.1
+    },
+    {
+     "was": "tisch",
+     "wo": [
+      1.0,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      1.0,
+      -0.5,
+      0.78
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Now the two of them share one spoon.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "otto",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.55,
+      0.1
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "emil",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.55,
+      0.1
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      -0.55,
+      0.15,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "stuhl",
+     "wo": [
+      0.55,
+      0.15,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.35,
+      0.35
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, you say sorry with a cake, and you bring it *warm*",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.42,
+      0.6
+     ],
+     "mass": 1.05
+    }
+   ]
+  }
+ ]
+}
