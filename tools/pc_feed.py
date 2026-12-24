@@ -41,8 +41,9 @@ def skripte(ordner):
         try:
             with open(p, encoding="utf-8") as f:
                 d = json.load(f)
+            a, b = kanal_lernen.einstieg_art(d), kanal_lernen.einstieg_art(kanal_lernen.zwei.nehmen(d, "b"))      # welcher Anfang gebaut wurde, weiß nur die Zentrale
             for t in filter(None, (d.get("titel_b"), d["titel"])):      # hochgeladen wird einer der beiden (kanal_lernen.titel)
-                out[norm(t)] = {"name": os.path.basename(p)[:-5], "titel": t, "familie": d.get("variante_von") or os.path.basename(p)[:-5], "einstieg": kanal_lernen.einstieg_art(d)}
+                out[norm(t)] = {"name": os.path.basename(p)[:-5], "titel": t, "familie": d.get("variante_von") or os.path.basename(p)[:-5], "einstieg": a if a == b else None}
         except (OSError, ValueError, KeyError):
             continue
     return out

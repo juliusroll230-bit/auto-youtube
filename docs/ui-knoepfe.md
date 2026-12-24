@@ -195,3 +195,9 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 - Kanäle > PC-Videos: je Kanal die Schalter „Hochladen“ und „Erst mich fragen“ (A), sonst nur „Freigeben“/„Ablehnen“, wenn etwas wartet.
   Seit 23.12.2026: bei Shorts aus langen Geschichten „Studio öffnen“ und „Erledigt“ (A), nur solange das Feld „Ähnliches Video“ noch fehlt.
 - Kanäle > Insta & TikTok, Karte „TikTok-Konten“: je Konto Quelle, Anzahl am Tag und „Posten“ (A), oben „Konten neu laden“ (nur mit Buffer).
+
+## Seit 24.12.2026: Was läuft
+
+- Zentrale > Was läuft: kein Knopf außer „Kanäle freigeben“ (A), und der nur, solange ein Kanal seine Zuschauer-Zahlen noch nicht freigegeben hat.
+  Er öffnet das Seitenfenster: je Kanal „Freigeben“ (führt zu Google, nur lesen). Danach verschwindet der Kanal aus der Liste, nach dem letzten auch der Knopf.
+- Videos und Kurven auf der Seite sind Links zu YouTube, keine Knöpfe.

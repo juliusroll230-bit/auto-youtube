@@ -19,11 +19,25 @@ Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn 
 - **Mia ist ausgeblendet** (Julius: „verschieben wir auf ein anderes Mal“): Config `mia_on` (Standard aus), Schalter Kanäle > Erweitert. Aus heißt: keine Bahn, kein Menüpunkt, keine Abfrage, kein Push. Nichts gelöscht.
 - **KI-Team aus** (`ki_on` false seit 18.12.): der Baukasten zeigt es grau als „ausgeschaltet“, nicht den Fehler vom letzten Lauf. Tests: `tests/ablauf_test.py`, `tests/pc_status_test.py`.
 
+## Der Selbst-Verbesserer: Wo schalten die Leute ab? (seit 24.12.2026, Julius: „welches große Projekt können wir jetzt angreifen“)
+
+- **`dranbleiben.py`** holt alle 3 Stunden je freigegebenem Kanal die Abschalt-Kurven der Kurzvideos, nennt je Video die schwache Stelle mit dem Satz dazu (Zentrale > Was läuft, Karte `#lfDran`)
+  und lernt über alle Kanäle, welche Art Satz Zuschauer kostet (lang, Zahl, Frage, Wendung). Eine Regel gibt es erst ab 10 Videos und nur, wenn der Unterschied mindestens 3-mal so groß ist wie die Streuung
+  (Probe mit Zufallsdaten: ca. 4 von 100 falsch). Regeln ändern nur, welches Skript zuerst gebaut wird (`kanal_lernen.reihe`), nie Uploads oder Einstellungen.
+- **Freigabe:** einmal je Kanal über „Kanäle freigeben“ (Google-Anmeldung, nur lesen, `yt.ZAHLEN_SCOPE`). Der Zugang steht in der Config unter `zahlen` und gilt nur für genau diesen YouTube-Kanal.
+  Nie ins Dashboard, in die Sicherungskopie, in Logs oder ins Repo. Trennt man den Kanal, wird er gelöscht (`tests/zahlen_zugang_test.py`).
+- **Zwei Anfänge (`pc/anfang.py`):** Jedes neue Skript für Schiefstadt, In this town, Size Ladder und Machine Marrow braucht neben `titel_b` auch `anfang_b` {"satz": …}: höchstens 14 Wörter, **andere Art** als der erste Satz
+  (Regel der Stadt, Frage, Zahl, spricht dich an, Aussage), bei `pc/vergleich` und `pc/technik` dazu "haken" (2 Wörter bis 34 Zeichen). Bilder und zweiter Satz bleiben gleich, beide Anfänge müssen ehrlich dazu passen.
+  **Nie dasselbe Video zweimal hochladen:** gebaut wird nur einer, die Zentrale wählt (`kanal_lernen.anfang`, auf dem PC `--anfang b`). Bewertet wird halb nach Aufrufen, halb danach, wie viele nach 3 Sekunden noch da sind.
+- Skripte, die schon in main liegen, holen App und PC nicht noch einmal vom Zweig `claude/skripte`. `anfang_b` darum gleich beim Schreiben mitgeben.
+- `docs/pc.json` kennt nur öffentliche Zahlen und nicht den gebauten Anfang, es schweigt über den ersten Satz, wenn beide Arten verschieden sind.
+- Noch nicht gebaut: zwei Anfänge für den Hauptkanal, Abschalten je Kapitel bei langen Videos. Ca. 15.1. ansehen, ob es schon Regeln gibt, und Julius sagen. Tests: `tests/dranbleiben_test.py`, `tests/anfang_test.py`.
+
 ## Neue Kanäle lernen Titel und erste Sätze (seit 24.12.2026, Julius: „haben wir diese Ideen schon alle eingebaut, mit einem richtigen Lernsystem“)
 
 - **`kanal_lernen.py`** vergleicht alle 3 Stunden (nach `gewinner.messen`) jedes Video mit den anderen Videos **desselben Kanals** aus denselben Tagen und sammelt über alle Kurzvideo-Kanäle aus `KANAELE`:
   Art des Titels (`TITEL`: Was passiert wenn, Warum, Wie, In dieser Stadt, Wahl, Frage, Zahl, Aussage) und Art des ersten Satzes (`EINSTIEG`). Deutsch und Englisch zählen zusammen. Karte „Was auf den neuen Kanälen zieht“ (Reiter PC-Videos).
-- **Jedes neue Kurzvideo-Skript braucht `titel_b`** (`ps1/skripte/schief-…`, `pc/stadt`, `pc/vergleich`, `pc/technik`): gleicher Inhalt, **andere Art** als `titel`, beide ehrlich. Beim Hochladen wählt die App (erst jede Art, dann meist die bessere),
+- **Jedes neue Kurzvideo-Skript braucht `titel_b`** (und `anfang_b`, siehe „Der Selbst-Verbesserer“) (`ps1/skripte/schief-…`, `pc/stadt`, `pc/vergleich`, `pc/technik`): gleicher Inhalt, **andere Art** als `titel`, beide ehrlich. Beim Hochladen wählt die App (erst jede Art, dann meist die bessere),
   der gewählte Titel steht danach überall als `titel`. Lange Videos und Kugeln haben keinen zweiten Titel.
 - **Reihenfolge:** Skripte mit einer Art, die ab 4 Videos besser läuft, werden zuerst gebaut (Server `serverbau.reihe`, PC über `reihe` in `/api/pc/stand`), Gewinner-Varianten bleiben davor, jedes vierte Mal kommt das älteste dran.
 - **Tägliche Aufgabe:** vor dem Schreiben `docs/pc.json` → `lernen` lesen und bei den freien Themen die Art bevorzugen, die mit mindestens 5 Videos vorn liegt (`rel` ab 1,3).

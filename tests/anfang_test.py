@@ -114,4 +114,14 @@ store.write(kl.DATEI, kl.auswerten({"schief": [V("Regel der Stadt", i, 300) for 
 assert sb.baue(*sb.naechstes(), None, {})["ok"]
 m = di.meta_of("schief-0001-test")
 assert gesprochen == [["Zähl hier bloß deine Schritte.", "Laut."]] and (m["anfang"], m["dauer"], m["saetze"][1]) == ("b", 12.5, [4.2, "Laut."]), m
+
+# 8. docs/pc.json zählt nur öffentliche Aufrufe und kennt den gebauten Anfang nicht: bei zwei Arten schweigt es über den ersten Satz
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import pc_feed  # noqa: E402
+with tempfile.TemporaryDirectory() as ordner:
+    ein = {"titel": "Ein Titel 🎈", "haken_satz": "How small is it?", "dinge": [{"satz": "Tiny."}]}
+    for name, zweiter in (("a", None), ("b", "How big is it?"), ("c", "You will feel small.")):
+        json.dump({**ein, "titel": f"Titel {name}", **({"anfang_b": {"satz": zweiter}} if zweiter else {})}, open(os.path.join(ordner, name + ".json"), "w", encoding="utf-8"))
+    pc_feed.ROOT = ordner
+    assert {v["name"]: v["einstieg"] for v in pc_feed.skripte("").values()} == {"a": "Frage", "b": "Frage", "c": None}
 print("anfang ok")
