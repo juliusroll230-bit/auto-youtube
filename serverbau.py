@@ -12,6 +12,7 @@ import time
 import durchblick_inbox as di
 import elevenlabs
 import gewinner
+import kanal_lernen
 import linkfrei
 import nachschub
 import stimmen
@@ -68,9 +69,9 @@ def offen(kanal):
 
 
 def reihe(kanal):
-    """offen(), Varianten der Gewinner zuerst (bester Gewinner vorn)."""
+    """offen(), Varianten der Gewinner zuerst (bester Gewinner vorn), dann nach dem, was bei Titel und Einstieg gut läuft (kanal_lernen.py)."""
     fam = [g["familie"] for g in gewinner.aktiv(gewinner.videos(kanal))]
-    return sorted(offen(kanal), key=lambda s: fam.index(s["variante_von"]) if s.get("variante_von") in fam else len(fam))
+    return sorted(kanal_lernen.sortieren(kanal, offen(kanal)), key=lambda s: fam.index(s["variante_von"]) if s.get("variante_von") in fam else len(fam))
 
 
 def vorrat(kanal):
@@ -134,7 +135,7 @@ def baue(kanal, sk, tts, cfg):
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
         stimmen.ausfall("")
-        meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt") if sk.get(k)}
+        meta = {k: sk[k] for k in ("datei", "titel", "titel_b", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt") if sk.get(k)}
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)
         else:

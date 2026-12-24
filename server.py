@@ -1732,6 +1732,7 @@ def durchblick_worker():
     Alle 3 Stunden: Aufrufe holen, Gewinner und Urteil melden (gewinner.py)."""
     import durchblick_inbox as di
     import gewinner
+    import kanal_lernen
     last_clean = last_stats = 0.0
     try:
         for neu, alt in di.umwandeln():
@@ -1753,7 +1754,9 @@ def durchblick_worker():
                 elevenlabs.aufraeumen()
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
-                for key, text in gewinner.messen(pc_aufrufe):
+                neues = gewinner.messen(pc_aufrufe)
+                kanal_lernen.rechnen()
+                for key, text in neues:
                     push.alert(key, text, tag="chart_with_upwards_trend")
                     store.log("ok", text, agent="analyst")
         except Exception as e:  # noqa: BLE001

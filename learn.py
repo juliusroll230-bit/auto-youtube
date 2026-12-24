@@ -36,15 +36,18 @@ EXPLORE_EVERY = 4   # jedes 4. Video testet ein anderes Thema
 RETENTION_REF = 80.0   # Ø angesehen in %, ab dem ein Video mehr zählt
 
 
-def video_score(views, age_h, avg_pct=None):
+WEITER_MIN = 5         # so viele Shorts mit „weitergeschaut“ braucht es, damit die Mitte des Kanals etwas aussagt
+
+
+def video_score(views, age_h, avg_pct=None, weiter=1.0):
     """Aufrufe, hochgerechnet auf 3 Tage, gewichtet mit der Zuschauerbindung (falls bekannt).
 
-    Unter einem Tag wird nicht weiter hochgerechnet.
+    Unter einem Tag wird nicht weiter hochgerechnet. weiter: wie viele nach dem Anfang dranbleiben, geteilt durch die Mitte des Kanals.
     """
     score = views * FULL_AGE_H / min(max(age_h, 24), FULL_AGE_H)
     if avg_pct:
         score *= min(1.5, max(0.5, avg_pct / RETENTION_REF))
-    return score
+    return score * min(1.4, max(0.7, weiter))
 
 
 # --- Fairer Vergleich und Sicherheit (seit 25.11.2026) ------------------------
@@ -57,8 +60,11 @@ DRAWS = 400          # Zufallsziehungen für „x % sicher“
 
 
 def _rated(posted, now):
-    """Alle bewertbaren Videos: (video, wert, alter in tagen, zeitpunkt). Zu junge Videos fehlen."""
-    out = []
+    """Alle bewertbaren Videos: (video, wert, alter in tagen, zeitpunkt). Zu junge Videos fehlen.
+    „weitergeschaut“ (weiter_pct, 24.12.2026) zählt mit: Aufrufe hängen stark am Zufall der ersten Testgruppe, der Anfang nicht.
+    Verglichen wird mit der Mitte des eigenen Kanals, Videos ohne die Zahl bleiben neutral."""
+    out, zahlen = [], [v["weiter_pct"] for v in posted if v.get("weiter_pct") and not v.get("lang")]
+    mitte = _median(zahlen) if len(zahlen) >= WEITER_MIN else None
     for v in posted:
         if v.get("views") is None or not v.get("posted_at"):
             continue
@@ -66,7 +72,7 @@ def _rated(posted, now):
         age_h = (now - at).total_seconds() / 3600
         if age_h < MIN_AGE_H:
             continue
-        out.append((v, video_score(v["views"], age_h, v.get("avg_pct")), age_h / 24, at))
+        out.append((v, video_score(v["views"], age_h, v.get("avg_pct"), v["weiter_pct"] / mitte if mitte and v.get("weiter_pct") and not v.get("lang") else 1.0), age_h / 24, at))
     return out
 
 

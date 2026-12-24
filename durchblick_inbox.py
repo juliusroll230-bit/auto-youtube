@@ -18,6 +18,7 @@ import re
 import shutil
 import time
 
+import kanal_lernen
 import store
 
 MAX_BYTES = 100 * 1024 * 1024
@@ -390,6 +391,10 @@ def upload_due(upload_fn, now=None, zugang_da=None):
             if meta.get("fuer_kinder"):
                 mark(name, "fehler", fehler="Für Kinder: bitte von Hand hochladen")
                 continue
+            titel = kanal_lernen.titel(kanal, name, meta)
+            if titel != meta.get("titel"):      # ab hier heißt das Video so, auch in der Zentrale und beim Auswerten
+                meta = {**meta, "titel": titel, "titel_b": meta.get("titel")}
+                store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode())
             video_id = upload_fn(kanal, spec_from_meta(meta), video_path(name))
             mark(name, "hochgeladen", video_id=video_id, hochgeladen=now, fehler=None)
             done.append(name)
@@ -457,7 +462,7 @@ def stand():
             continue
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
         out[k["id"]] = {"name": k["name"], "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
-                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"],
+                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else [],
                         "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
     return out
 
@@ -511,6 +516,6 @@ def overview():
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
                         "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "skripte": skripte_offen(k, namen), "zu": KANAELE[k].get("zu"),
                         "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben, *gewinner.grenzen(k))})
-    return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele, "verlinken": verlinken(states),
+    return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele, "verlinken": verlinken(states), "lernen": kanal_lernen.tabelle(),
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),
             "key_da": bool(store.config().get("durchblick_key"))}

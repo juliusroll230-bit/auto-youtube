@@ -28,13 +28,17 @@ def _kopf(d, vorne, f):
     t = str(d.get("titel", ""))
     if not 8 <= len(t) <= 70:
         f.append("titel: 8 bis 70 Zeichen")
+    b = d.get("titel_b")                  # zweiter Titel, anderer Aufbau: die Zentrale nimmt beim Hochladen den, der gerade besser läuft
+    if b is not None and not (isinstance(b, str) and 8 <= len(b) <= 70 and b != t):
+        f.append("titel_b: 8 bis 70 Zeichen und anders als titel")
+    t += str(b or "")
     if "–" in t or "—" in t:
         f.append("titel: kein Gedankenstrich")
     if not 20 <= len(str(d.get("beschreibung", ""))) <= 1500:
         f.append("beschreibung: 20 bis 1500 Zeichen")
     if not 4 <= len(d.get("tags") or []) <= 15:
         f.append("tags: 4 bis 15")
-    for feld in ("titel", "beschreibung"):
+    for feld in ("titel", "titel_b", "beschreibung"):
         if LINK.search(str(d.get(feld, ""))):
             f.append(f"{feld}: keine Links, Adressen oder @-Namen")
     if any(LINK.search(str(x)) for x in d.get("tags") or []):
