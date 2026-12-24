@@ -2,6 +2,7 @@
  "datei": "nische-0002-space-rocks",
  "titel": "How big was the rock that ended the dinosaurs? ☄️",
  "titel_b": "This rock ended the dinosaurs ☄️",
+ "anfang_b": {"satz": "One of these rocks ended the *dinosaurs*.", "haken": "One ended the dinosaurs."},
  "haken": "How big was the dinosaur rock?",
  "haken_satz": "How *big* was the rock that ended the dinosaurs?",
  "beschreibung": "Real asteroids side by side: Chelyabinsk, Dimorphos, Apophis, Bennu, the dinosaur asteroid and Ceres. Every step keeps the real proportions.\n\nWhich one would you visit?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: NASA, JPL, National Science Foundation, The Planetary Society, United Nations.",
