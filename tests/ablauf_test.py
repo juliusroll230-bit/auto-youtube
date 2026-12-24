@@ -99,7 +99,7 @@ sl = {l["id"]: {n["id"]: n for n in l["nodes"]} for l in ablauf.build(dict(d6, e
       pc=[{"id": "stadt", "ersatz": True, "geplant": 1, "slots": [18]}, {"id": "nische", "pause": True, "hochgeladen": 1}, {"id": "kugeln", "fehler": 1}]), now)["lanes"]}
 assert sl["stadt"]["kanal"]["status"] == "ok" and "Tiny Town Tales" in sl["stadt"]["kanal"]["info"], sl["stadt"]
 assert sl["nische"]["upload"]["status"] == "off" and sl["kugeln"]["upload"]["status"] == "err", sl
-assert sl["stadt"]["kanal"]["value"] == "läuft mit", "kein „nicht verbunden“, solange Tiny Town Tales einspringt"
+assert sl["stadt"]["kanal"]["value"] == "Ersatz-Kanal", "kein „nicht verbunden“, solange Tiny Town Tales einspringt"
 # 24.12.2026 (Julius: „warum ist das grau“): Skripte liegen bereit, der PC baut gerade etwas anderes -> kein Grau, sondern „wartet auf den PC“
 def pcbahn(live, **k):
     d7 = dict(d6, en={"connected": True, "channel": {"title": "Tiny Town Tales"}}, xk={"nische": {"connected": True, "channel": {"title": "Size Ladder"}}}, pc=[dict({"id": "nische", "slots": [14, 19]}, **k), {"id": "stadt", "ersatz": True, "skripte": 5}],

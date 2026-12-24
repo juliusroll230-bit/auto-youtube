@@ -462,7 +462,7 @@ def pc_lane(kid, d, now):
                            f"{len(g)} Gewinner" if g else "läuft nicht" if u.get("stand") == "laeuft_nicht" else f"{u.get('n', 0)} von {u.get('bis', 20)}",
                            (f"„{g[0]['titel']}“ hat über 10.000 Aufrufe, jetzt kommen Varianten davon. " if g else "") + u.get("text", ""), "durchblick"))
     nodes.append(_node("kanal", ch.get("title") or name, "yt", "err" if exp else "ok" if conn else "off",
-                       "läuft mit" if ersatz else "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
+                       "Ersatz-Kanal" if ersatz else "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
                        (f"Läuft auf {ch.get('title') or 'Tiny Town Tales'}, bis du einen eigenen Kanal verbindest." if ersatz else f"{name} ist verbunden.") if conn
                        else f"Im Baukasten auf Kanal hinzufügen tippen und bei Google deinen Kanal „{PC_UMBAU[kid]}“ auswählen, er wird umgebaut." if kid in PC_UMBAU
                        else "YouTube-Kanal anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
