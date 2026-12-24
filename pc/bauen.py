@@ -129,7 +129,7 @@ def probe(pfad):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--nur", choices=list(BAUEN))
-    p.add_argument("--hoechstens", type=int, default=14, help="so viele Videos in einem Lauf (gebraucht werden 9 am Tag)")
+    p.add_argument("--hoechstens", type=int, default=14, help="so viele Videos in einem Lauf (gebraucht werden ca. 11 am Tag)")
     p.add_argument("--probe")
     p.add_argument("--stand", action="store_true")
     a = p.parse_args()
