@@ -190,17 +190,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+   "views": 1099,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Drei Herzen im Oktopus 🐙",
    "views": 1099,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0426-natur-block-oktopus-drei-herzen.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1098,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
   },
   {
@@ -297,6 +297,6 @@
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   }
  ],
- "updated_at": "2026-12-23T23:02:11+00:00",
+ "updated_at": "2026-12-24T01:30:37+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
