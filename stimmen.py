@@ -6,14 +6,20 @@ import store
 
 VOICES = [
     # (id, Name, Sprache, Kanal, Rolle, ElevenLabs-Stimmen-ID, Test-Kandidat)
-    ("marius", "Marius", "de", "Hauptkanal", "Erklärung", "JDXBO1etYlVlJZRMoYzH", False),
-    ("alma", "Alma Geschichten", "de", "Hauptkanal", "Geschichten", "GU26r8Sjd5zvVOVOEBLm", False),
-    ("leo", "Leo", "de", "Hauptkanal", "Gegenstimme im Test", "SFblooY4a0urfzDHoVuI", True),
+    # Seit 24.12.2026 (Julius: „viel glücklicher“) erzählen nur noch fröhliche Stimmen, die ruhigen sprechen Nebenfiguren.
+    ("basti", "Basti Boom", "de", "Hauptkanal", "Erklärung", "VBhW9TV6mNHCxbcqSl17", False),
+    ("finn", "Finn", "de", "Hauptkanal", "Gegenstimme im Test", "6n4YmXLiuP4C7cZqYOJl", True),
+    ("enniah", "Enniah", "de", "Hauptkanal", "Geschichten", "WHaUUVTDq47Yqc9aDbkH", False),
     ("julian", "Julian", "de", "Schiefstadt", "Geschichten", "Eg3QT8irxkeRRCznvYga", False),      # flott; Leo braucht für denselben Text fast doppelt so lang
-    ("alan", "Alan", "en", "Tiny Town Tales", "Erklärung", "ezK7D7tSRUv1olFgpHa0", False),
-    ("george", "George", "en", "Tiny Town Tales", "Geschichten", "JBFqnCBsd6RMkjVDRZzb", False),
-    ("liam", "Liam", "en", "Tiny Town Tales", "Gegenstimme im Test", "TX3LPaxmHKxFdv7VOQHJ", True),
-    ("alice", "Alice", "en", "Lange Videos", "Frauen in Szenen", "Xb7hH8MSUJpSbSDYk0k2", False),
+    ("marcus", "Marcus", "en", "Tiny Town Tales", "Erklärung", "y0s2ExEMuum3muUnA6Zd", False),
+    ("hope", "Hope", "en", "Tiny Town Tales", "Geschichten", "cVd39cx0VtXNC13y5Y7z", False),
+    ("marius", "Marius", "de", "Nebenfiguren", "Männer in Szenen", "JDXBO1etYlVlJZRMoYzH", False),
+    ("leo", "Leo", "de", "Nebenfiguren", "Männer in Szenen", "SFblooY4a0urfzDHoVuI", False),
+    ("alma", "Alma Geschichten", "de", "Nebenfiguren", "Frauen in Szenen", "GU26r8Sjd5zvVOVOEBLm", False),
+    ("alan", "Alan", "en", "Nebenfiguren", "Männer in Szenen", "ezK7D7tSRUv1olFgpHa0", False),
+    ("george", "George", "en", "Nebenfiguren", "Männer in Szenen", "JBFqnCBsd6RMkjVDRZzb", False),
+    ("liam", "Liam", "en", "Nebenfiguren", "Männer in Szenen", "TX3LPaxmHKxFdv7VOQHJ", False),
+    ("alice", "Alice", "en", "Nebenfiguren", "Frauen in Szenen", "Xb7hH8MSUJpSbSDYk0k2", False),
 ]
 
 
@@ -25,13 +31,13 @@ def register():
 # Welche Stimmen an welchem Kanal gegeneinander laufen (seit 19.12.2026, Julius: „weise die Stimmen jedem Kanal zu“).
 # Die erste ist die Startstimme, die anderen sind Gegentests. Das Lernsystem (Merkmal „Stimme (ElevenLabs)“) wählt danach nach Aufrufen.
 TEST = {
-    ("haupt", "erklaerung"): ["marius", "leo"],
-    ("haupt", "geschichten"): ["alma", "marius"],
-    ("en", "erklaerung"): ["alan", "liam", "george"],
-    ("en", "geschichten"): ["george", "alan", "liam"],
+    ("haupt", "erklaerung"): ["basti", "finn"],
+    ("haupt", "geschichten"): ["enniah", "finn"],
+    ("en", "erklaerung"): ["marcus", "hope"],
+    ("en", "geschichten"): ["hope", "marcus"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "george", "nische": "alan", "schief": "julian", "reich": "marius", "rich": "george", "kindheit": "alma"}
+PC = {"stadt": "hope", "nische": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
 PC.update({k + "kurz": PC[k] for k in ("reich", "rich", "kindheit")})      # die Shorts aus den langen Geschichten: dieselbe Stimme
 LANG = {"haupt": "de", "en": "en"}
 
@@ -42,7 +48,7 @@ def by_id(i):
 
 def figuren(vid, lang="de"):
     """Wer spricht, wenn eine Figur den Satz selbst sagt („sagt“ im Skript): nie dieselbe Stimme wie der Erzähler."""
-    rest = [by_id(i)["voice_id"] for i in (("julian", "leo", "marius") if lang == "de" else ("liam", "alan", "george"))]
+    rest = [by_id(i)["voice_id"] for i in (("julian", "finn", "basti") if lang == "de" else ("liam", "hope", "marcus"))]
     rest = [v for v in rest if v != vid]
     return {"held": rest[0], "zweite": rest[1]}
 

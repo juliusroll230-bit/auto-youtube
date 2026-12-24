@@ -1,5 +1,5 @@
 """Blender-Kanäle auf dem PC: Skript-Prüfung, täglicher Lauf gegen einen echten Server, Auffrischen aus dem Repo (ohne Blender, ohne Netz)."""
-import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile
+import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TMP = tempfile.mkdtemp()
 os.environ.update(DATA_DIR=os.path.join(TMP, "data"), AUSGABE=os.path.join(TMP, "videos"))
@@ -68,7 +68,7 @@ pc_stimme._piper = lambda a, tts: piper.append(1) or {"piper": True}
 frage = {"stimme": "english", "tempo": 0.84, "kanal": "stadt", "saetze": [{"text": "Hello."}, {"text": "Quack!", "hoehe": 1.25}]}
 d = pc_stimme.sprechen(frage, None, {"eleven_key": "k"})
 assert d["rate"] == 24000 and len(d["zeiten"]) == 2 and abs(d["zeiten"][1][1] - d["zeiten"][1][0] - 0.8) < 0.01 and not piper, d["zeiten"]
-assert rufe == [("JBFqnCBsd6RMkjVDRZzb", 1.12, "en"), ("JBFqnCBsd6RMkjVDRZzb", 0.9, "en")], rufe
+assert rufe == [("cVd39cx0VtXNC13y5Y7z", 1.12, "en"), ("cVd39cx0VtXNC13y5Y7z", 0.9, "en")], rufe
 for f, c in ((dict(frage, kanal=""), {"eleven_key": "k"}), (dict(frage, kanal=["x"]), {"eleven_key": "k"}), (frage, {"eleven_key": "k", "stimmen_ziele": ["haupt"], "stimmen_bekannt": ["haupt", "stadt"]})):
     assert pc_stimme.sprechen(f, None, c) == {"piper": True}
 def wartet(c):
@@ -89,6 +89,11 @@ print("stimme und stand ok")
 
 # 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes
 bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "stand.json")
+# je Kanal ein Skript in einem eigenen Ordner: der Test hängt nicht davon ab, wie viele echte Skripte gerade daliegen
+bauen.HIER = os.path.join(TMP, "pc")
+for k, ordner in (("stadt", "stadt"), ("nische", "vergleich")):
+    os.makedirs(os.path.join(bauen.HIER, ordner, "skripte"))
+    shutil.copy(SK[k][0], os.path.join(bauen.HIER, ordner, "skripte"))
 laeufe = []
 
 
@@ -110,9 +115,30 @@ assert bauen.main() == 0
 n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische")}
 stand = stimme.fragen("/api/pc/stand", b"{}")[1]["kanaele"]
 assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n["kugeln"] - 1, (n, stand["kugeln"])
-assert n["stadt"] == len(SK["stadt"]) and n["nische"] == len(SK["nische"])
+assert n["stadt"] == n["nische"] == 1, n
 assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
 assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
+# die Zentrale weiß, was der PC macht: das letzte Video bleibt stehen, der Lauf ist fertig
+import base64, melden, pc_status
+from PIL import Image
+jetzt = pc_status.zeigen()
+assert jetzt["zustand"] == "fertig" and not jetzt["live"] and jetzt["titel"].startswith("Test ") and jetzt["datei"] in laeufe, jetzt
+bilder = os.path.join(TMP, "probe-bilder")
+assert melden.lage(bilder) == (0, 0, "", None), "Ordner fehlt noch"
+os.makedirs(bilder)
+json.dump({"von": 4, "titel": "Kugeln, live"}, open(os.path.join(bilder, melden.LIVE), "w", encoding="utf-8"))
+for i in (1, 2):
+    Image.new("RGB", (540, 960), "red").save(os.path.join(bilder, f"{i:04d}.jpg"))
+with melden.Melder("kugeln", "kugeln-0099", bilder) as m:
+    for _ in range(100):
+        if m.zuletzt:
+            break
+        threading.Event().wait(0.05)
+jetzt = pc_status.zeigen()
+assert jetzt["live"] and jetzt["prozent"] == 50 and jetzt["titel"] == "Kugeln, live" and jetzt["vorschau"] and jetzt["kanal"] == "kugeln", jetzt
+alt, stimme.ZENTRALE = stimme.ZENTRALE, "http://127.0.0.1:9"
+assert melden.sage("rendert", "kugeln", "kugeln-0099") is False, "Zentrale aus: kein Fehler, nur keine Anzeige"
+stimme.ZENTRALE = alt
 vorher = len(laeufe)
 assert bauen.main() == 0 and len(laeufe) == vorher, "zweiter Lauf baut nichts, solange der Vorrat reicht"
 assert stand["kugeln"]["nummer"] == max(int(x[-4:]) for x in laeufe if x.startswith("kugeln"))

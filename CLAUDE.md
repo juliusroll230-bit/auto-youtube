@@ -1,5 +1,27 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Dein PC live im Baukasten (seit 24.12.2026, Julius' Wunsch)
+
+Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn es zwischen den Apps läuft, was das für ein Video ist.“
+
+- **PC meldet sich** (`pc/melden.py`): `Melder` läuft in `bauen.rendern` nebenher und schickt alle 15 s Kanal, Titel, Bild n von m und das letzte fertige Bild an `POST /api/pc/status`
+  (gleicher Schlüssel wie die Videos). `basis.bilder` legt dafür `live.json` in den Bilder-Ordner. Jeder Fehler wird geschluckt, das Rendern darf nie daran hängen. Eigene Bau-Wege: `melden.sage(...)`.
+- **Zentrale** (`pc_status.py`): merkt nur den letzten Stand (`pc-status.json`) und ein kleines, neu gespeichertes Bild. Nach 3 Minuten ohne Meldung gilt er nicht mehr als „jetzt“, nach 26 Stunden als aus.
+  `video_je_kanal` sagt je Bahn, welches Video wo ist: wird gebaut > wartet auf dein Ja > nächstes geplantes > heute online. `GET /api/pc/bild` (nur angemeldet) liefert die kleinen Bilder.
+- **Baukasten:** Bahn „Dein PC“ ganz oben mit Bild, Titel und Fortschritt (`rechner_lane`), unter jeder Bahn mit Video eine Schiene mit Schildchen, das zur nächsten Station gleitet (`zbRails`, Daten `ablauf.videos`).
+  Stecker rechts in drei festen Spalten (blau KI, grün Stimmen, violett PC), je Spalte eine senkrechte Leitung. Violett ausstecken = Kanal pausiert auf dem PC (`/api/pc/kanal`, wie der Schalter bei den PC-Videos).
+- Neuer Anschluss: Eintrag in `ZB_SOCK` (web/index.html). Tests: `tests/pc_status_test.py`, `tests/pc_test.py`, `tests/ablauf_test.py`.
+
+## Fröhliche Stimmen auf allen Kanälen (seit 24.12.2026, Julius' Wunsch, gilt vor allen älteren Sätzen zu Stimmen)
+
+Julius 24.12.: „Die Stimmen müssen viel glücklicher sein, man muss merken, dass die glücklich sind.“
+- **Erzähler** (`stimmen.VOICES`, `TEST`, `PC`): Basti Boom gegen Finn (60 Sekunden Wissen), Enniah (Geschichten, Kindheit ungekürzt), Julian (Schiefstadt), Finn (Klotz und Kohle),
+  Marcus und Hope (Tiny Town Tales), Marcus (Blocky Billions, 3D-Vergleiche), Hope (In this town). Marius, Leo, Alma, Alan, George, Liam und Alice sprechen nur noch Figuren.
+- **Einstellungen** in `elevenlabs.LEBHAFT`, Modell Flash v2.5. v4 mit `[excited]` klingt gleich lebhaft, kostet aber doppelt und passt nicht in 131.000 Credits im Monat.
+- **Hänger:** `elevenlabs.stockt` erkennt über eine halbe Sekunde Stille mitten im Satz und holt den Satz einmal neu.
+- **Skripte dürfen helfen:** kurze Ausrufe, Staunen, Vorfreude, Fragen. Ernste Stellen (Tod, Unglück) nur kurz und ohne Jubel im Text.
+- Hörproben vorher und nachher hat Julius am 24.12. bekommen. Ist es ihm zu viel, zuerst `style` senken (0,5 auf 0,3).
+
 ## Ein Stil je Kanal, Katze, Stimme (seit 23.12.2026, Julius: „du managst das alles“, gilt vor den Abschnitten zu Pixelkörper und Tiny Town Tales)
 
 - **Pixelkörper heißt jetzt „Kindheit ungekürzt“** (id `kindheit`: das echte Buch hinter der Kinderserie, lang, quer, jeden zweiten Sonntag 17 Uhr, Wechsel mit Blocky Billions). Keine neuen Skripte in `pixelkoerper/` schreiben.
@@ -49,7 +71,7 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   aus `assets/pc-kanaele/<kanal>/` (Name und Profilbild macht Julius in YouTube Studio). Die Physik lässt sich ohne Blender testen: `tests/kugeln_test.py`.
 - **Namen und Auftritt der drei PC-Kanäle** (22.12. abends, Julius: „die brauchen alle noch ein Banner und Namen und Profil“): Kugeln = **Marble Mill**, In this town = **One Rule Town**, 3D-Vergleiche = **Size Ladder** (Feld `auftritt` in `KANAELE`).
   Bilder und Text je Kanal in `assets/pc-kanaele/<kanal>/`, gerendert mit den eigenen Figuren und Dingen aus `pc/`. One Rule Town gilt nur für einen eigenen Kanal, Tiny Town Tales behält seinen Auftritt.
-- **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt George, nische Alan), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.
+- **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt Hope, nische Marcus), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.
 - **Lautstärke aller PC-Videos:** `pc/lautheit.py` misst wie YouTube und bringt jeden Ton auf -14 LUFS, Spitzen höchstens -2 dB (nur numpy, auf dem PC gibt es kein ffmpeg). `ton.py` und `klang.py` rufen es am Ende auf.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.

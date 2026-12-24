@@ -415,8 +415,9 @@ def aufraeumen(now=None):
         if os.path.exists(p) and now - os.path.getmtime(p) > AUFHEBEN:
             os.remove(p)
             weg += 1
-            if os.path.exists(thumb_path(name)):
-                os.remove(thumb_path(name))
+            for bild in (thumb_path(name), thumb_path(name + ".klein")):
+                if os.path.exists(bild):
+                    os.remove(bild)
     return weg
 
 

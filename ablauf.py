@@ -334,27 +334,72 @@ def stimmen_lane(d, now):
     nodes = [_node("el", "ElevenLabs", "key", "err" if weg else "ok" if has_key else "warn", "geht nicht" if weg else "Schlüssel da" if has_key else "kein Schlüssel",
                    f"{weg}. Die neuen Kanäle warten so lange." if weg else "Der Schlüssel steht in den Einstellungen." if has_key
                    else "Schlüssel unter Kanäle > Erweitert eintragen. Ohne ihn bauen die neuen Kanäle keine Videos.", "kanaele/erweitert")]
+    neben = [v for v in stimmen.register() if v["channel"] == "Nebenfiguren"]
     for v in stimmen.register():
+        if v in neben:
+            continue
         st = "ok" if has_key else "off"
         info = f"{v['role']} auf {v['channel']} ({'Deutsch' if v['lang'] == 'de' else 'Englisch'})."
         if v["test"]:
             info += " Gegenstimme im Wochen-Test."
         nodes.append(_node("v_" + v["id"], v["name"], "mic", st, v["channel"], info, "kanaele/erweitert"))
+    if neben:
+        nodes.append(_node("v_neben", "Nebenfiguren", "mic", "ok" if has_key else "off", f"{len(neben)} Stimmen", "Sprechen nur Figuren in Szenen: " + ", ".join(v["name"] for v in neben) + ".", "kanaele/erweitert"))
     reg = stimmen.register()
     sub = f"{len(reg)} Stimmen, {sum(1 for v in reg if v['test'])} im Test"
     return {"id": "stimmen", "name": "Stimmen", "sub": sub, "nodes": nodes}
 
 
+def rechner_lane(d, now):
+    """Julius' PC (seit 24.12.2026): was Blender dort gerade rendert (pc_status.py, der PC meldet sich selbst). Prozent und Bild stehen in d["pc_status"],
+    hier nur Wörter, die sich selten ändern, damit das Board nicht alle paar Sekunden neu aufgebaut wird."""
+    s = d.get("pc_status") or {}
+    base = {"id": "rechner", "name": "Dein PC"}
+    if not s.get("da"):
+        return {**base, "sub": "rendert mit Blender", "nodes": [_node("rendern", "Rendern", "film", "off", "noch nie gemeldet",
+                "Der PC meldet sich, sobald dort der Schlüssel eingetragen ist und start.bat läuft (Kanäle > PC-Videos).", "durchblick")]}
+    was = s.get("zustand") if s.get("live") else ""
+    uhr = dt.datetime.fromtimestamp(s["gesehen"], now.tzinfo)
+    zuletzt = f"{uhr:%H:%M} Uhr" if uhr.date() == now.date() else f"{uhr:%d.%m.} um {uhr:%H:%M} Uhr"
+    nodes = []
+    for nid, name, icon, wort, info in (("rendert", "Rendern", "film", "läuft gerade", "Blender rechnet das Video Bild für Bild aus."),
+                                        ("schneidet", "Schneiden", "cut", "läuft gerade", "Bilder und Ton werden zu einem Video."),
+                                        ("schickt", "Schicken", "up", "läuft gerade", "Das fertige Video kommt in die Zentrale.")):
+        an = was == nid
+        nodes.append(_node(nid, name, icon, "work" if an else "warn" if s.get("still") and nid == "rendert" else "ok", wort if an else "–" if was else "Pause",
+                           info if an or not s.get("still") else f"Seit {zuletzt} nichts gehört. Der PC muss an sein, dann rendert er von selbst weiter.", "durchblick", fluss=1 if an else 0, was="Video"))
+    return {**base, "sub": "rendert gerade" if was else f"zuletzt an: {zuletzt}", "nodes": nodes}
+
+
+def videos(d, now):
+    """{Bahn: {titel, station, text, bild, prozent}}: das Video, das in dieser Bahn gerade unterwegs ist (fährt im Baukasten unter den Stationen mit)."""
+    out = {k: dict(v) for k, v in (d.get("pc_videos") or {}).items()}
+    q = d.get("queue") or []
+    if q:
+        fertig = next((x for x in q if x.get("ready")), None)
+        x = fertig or q[0]
+        baut = not fertig and _agent(d, "studio").get("state") == "arbeitet"
+        nxt = _when(_agent(d, "publisher").get("next_run"), now)
+        out["haupt"] = {"titel": x.get("title") or "", "station": "upload" if fertig else "render" if baut else "skript",
+                        "text": (nxt or "fertig") if fertig else "wird gebaut" if baut else "kommt als Nächstes", "bild": f"api/thumb/{x['slug']}.jpg" if x.get("slug") else ""}
+        if baut:
+            out["haupt"]["live"] = True
+    e = d.get("en") or {}
+    if e.get("ready") and e.get("on") and e.get("connected"):
+        out["en"] = {"titel": str(e["ready"]), "station": "upload", "text": _when(e.get("next"), now) or "fertig", "bild": f"api/thumb/{e['ready_slug']}.jpg" if e.get("ready_slug") else ""}
+    return out
+
+
 # Kanäle, deren Videos auf Julius' PC in Blender entstehen (22.12.2026): (id, Unterzeile, Agent, was er tut, Stimme)
 PC_BAHNEN = {
-    "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet-Agent", "Macht Thema, Text und Szenen und steuert Blender.", "Marius"),
+    "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet", "Macht Thema, Text und Szenen und steuert Blender.", "Kevin"),
     "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
-    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "George"),
-    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", "Alan"),
+    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet", "Schreibt jeden Tag neue Geschichten und startet Blender.", "Hope"),
+    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet", "Sucht echte Zahlen mit Quellen und startet Blender.", "Marcus"),
     "schief": ("Schiefstadt", "In dieser Stadt, im Look alter Konsolenspiele", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Julian"),
-    "reich": ("Klotz und Kohle", "Lange Videos: wie bekannte Marken reich wurden", "Claude", "Schreibt jede Woche eine wahre Geschichte und prüft sie mit zwei Quellen.", "Marius"),
-    "rich": ("Blocky Billions", "Dieselben langen Videos auf Englisch", "Claude", "Schreibt alle zwei Wochen die englische Fassung.", "George"),
-    "kindheit": ("Kindheit ungekürzt", "Lange Videos: das echte Buch hinter deiner Kinderserie", "Claude", "Liest das alte Buch nach und schreibt alle zwei Wochen eine Geschichte.", "Alma"),
+    "reich": ("Klotz und Kohle", "Lange Videos: wie bekannte Marken reich wurden", "Claude", "Schreibt jede Woche eine wahre Geschichte und prüft sie mit zwei Quellen.", "Finn"),
+    "rich": ("Blocky Billions", "Dieselben langen Videos auf Englisch", "Claude", "Schreibt alle zwei Wochen die englische Fassung.", "Marcus"),
+    "kindheit": ("Kindheit ungekürzt", "Lange Videos: das echte Buch hinter deiner Kinderserie", "Claude", "Liest das alte Buch nach und schreibt alle zwei Wochen eine Geschichte.", "Enniah"),
 }
 # Alter Kanal, der für diesen umgebaut wird (Text beim Verbinden)
 PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?", "reich": "Natur-Pixel", "rich": "Nature Pixel", "kindheit": "Pixelkörper"}
@@ -362,7 +407,7 @@ TAGE = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "S
 
 
 def pc_lane(kid, d, now):
-    """Bahn eines PC-Kanals: Agent, Blender, Videos in der Zentrale, Upload, Kanal. Die App sieht den PC nicht, nur was er schickt.
+    """Bahn eines PC-Kanals: Agent, Blender, Videos in der Zentrale, Upload, Kanal. Was der PC gerade rendert, steht in d["pc_status"] (pc_status.py).
     Kanäle mit „server“ baut die App selbst (serverbau.py)."""
     name, sub, agent, tut, stimme = PC_BAHNEN[kid]
     x = (d.get("xk") or {}).get(kid) or {}
@@ -372,22 +417,25 @@ def pc_lane(kid, d, now):
     ch = x.get("channel") or ((d.get("en") or {}).get("channel") if ersatz else None) or {}
     wartet, geplant, fehler, oben = (int(pc.get(k) or 0) for k in ("wartet", "geplant", "fehler", "hochgeladen"))
     da = wartet + geplant + oben
+    s = d.get("pc_status") or {}
+    rendert = bool(s.get("live")) and s.get("kanal") == kid and s.get("zustand") != "schickt"      # der PC sitzt gerade an einem Video für diesen Kanal
+    baut = ((d.get("pc_videos") or {}).get(kid) or {}).get("station") == "bauen"
     nodes = []
     if agent:
-        nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "alle zwei Wochen" if pc.get("woche") is not None else "jede Woche" if pc.get("lang") else "jeden Morgen" if pc.get("server") else "auf deinem PC",
+        nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "alle 2 Wo." if pc.get("woche") is not None else "jede Woche" if pc.get("lang") else "täglich" if pc.get("server") else "dein PC",
                            tut + ("" if pc.get("server") else " Die Zentrale sieht nur die fertigen Videos."), "durchblick"))
     if pc.get("server") and (d.get("eleven") or {}).get("fehler"):
-        nodes.append(_node("bauen", "Video bauen", "film", "warn", "wartet auf die Stimme",
+        nodes.append(_node("bauen", "Bauen", "film", "warn", "wartet auf die Stimme",
                            f"{d['eleven']['fehler']}. Die App versucht es jede Stunde wieder, die Ersatz-Stimme spricht hier nie.", "kanal/erweitert"))
     elif pc.get("server"):
-        nodes.append(_node("bauen", "Video bauen", "film", "ok" if da else "off", "auf dem Server",
+        nodes.append(_node("bauen", "Bauen", "film", "work" if baut else "ok" if da else "off", "baut gerade" if baut else "Server",
                            "Baut die Videos selbst, der PC muss dafür nicht an sein." if da else "Das erste Video kommt ein paar Minuten nach dem Start.", "durchblick"))
     else:
-        nodes.append(_node("blender", "Blender", "film", "ok" if da else "off", "auf deinem PC",
-                           "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
-    if stimme == "Marius" or pc.get("lang"):
+        nodes.append(_node("blender", "Blender", "film", "work" if rendert else "ok" if da else "off", "rendert" if rendert else "dein PC",
+                           f"Rendert gerade „{s.get('titel') or 'ein neues Video'}“." if rendert else "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
+    if stimme == "Kevin" or pc.get("lang"):
         key = bool((d.get("eleven") or {}).get("has_key"))
-        nodes.append(_node("stimme", f"Stimme {stimme}", "mic", "ok" if key else "off", "ElevenLabs",
+        nodes.append(_node("stimme", stimme, "mic", "ok" if key else "off", "Stimme",
                            ("Etwa 9.000 Credits je Video." if pc.get("lang") else "Etwa 400 Credits je Video.") if key else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"))
     if pc.get("freigabe"):
         nodes.append(_node("freigabe", "Freigabe", "check", "warn" if wartet else "ok", f"{wartet} warten" if wartet else "nichts offen",
@@ -524,7 +572,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, schief_lane, reich_lane, rich_lane, kindheit_lane, plan_lane, mehr_lane, alt_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, rechner_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, schief_lane, reich_lane, rich_lane, kindheit_lane, plan_lane, mehr_lane, alt_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -544,7 +592,11 @@ def build(d, now=None):
         kanaele = channels(d, lanes)
     except Exception:  # noqa: BLE001
         kanaele = []
-    return {"lanes": lanes, "haken": haken, "track": track, "kanaele": kanaele, "alte": alte_kanaele(d),
+    try:
+        unterwegs = videos(d, now)
+    except Exception:  # noqa: BLE001
+        unterwegs = {}
+    return {"lanes": lanes, "videos": unterwegs, "haken": haken, "track": track, "kanaele": kanaele, "alte": alte_kanaele(d),
             "ok": sum(1 for l in lanes for n in l["nodes"] if n["status"] in ("ok", "work")),
             "total": sum(len(l["nodes"]) for l in lanes if l["id"] != "alt"), "at": now.isoformat(timespec="seconds")}
 
@@ -555,14 +607,14 @@ def build(d, now=None):
 # 22.12.2026 Julius: Natur-Pixel, Nature Pixel, Wie wird das gebaut? und How Is It Built? sind raus („aufhören zu posten“).
 PLAN_CHANNELS = [
     # (id, Name, Art, Stimme, Themen)
-    ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Marius", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
+    ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Kevin", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
-    ("stadt", "In this town", "Englisch", "George", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
-    ("nische", "3D-Vergleiche", "Englisch", "Alan", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
+    ("stadt", "In this town", "Englisch", "Hope", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
+    ("nische", "3D-Vergleiche", "Englisch", "Marcus", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
     ("schief", "Schiefstadt", "Deutsch", "Julian", "In dieser Stadt: Geschichten mit einer verrückten Regel im Look alter Konsolenspiele"),
-    ("reich", "Klotz und Kohle", "Deutsch, lange Videos", "Marius", "Wie bekannte Marken reich wurden, 8 bis 10 Minuten im Look alter Konsolenspiele"),
-    ("rich", "Blocky Billions", "Englisch, lange Videos", "George", "Dieselben Geschichten auf Englisch"),
-    ("kindheit", "Kindheit ungekürzt", "Deutsch, lange Videos", "Alma", "Das echte Buch hinter deiner Kinderserie, 8 bis 10 Minuten im Look alter Konsolenspiele"),
+    ("reich", "Klotz und Kohle", "Deutsch, lange Videos", "Finn", "Wie bekannte Marken reich wurden, 8 bis 10 Minuten im Look alter Konsolenspiele"),
+    ("rich", "Blocky Billions", "Englisch, lange Videos", "Marcus", "Dieselben Geschichten auf Englisch"),
+    ("kindheit", "Kindheit ungekürzt", "Deutsch, lange Videos", "Enniah", "Das echte Buch hinter deiner Kinderserie, 8 bis 10 Minuten im Look alter Konsolenspiele"),
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
@@ -602,6 +654,7 @@ def _xk(kid):
 # Neuer Kanal: eine *_lane-Funktion oben und eine Zeile in CHANNELS.
 CHANNELS = [
     # (Bahn-id, Reiter, Kanaldaten im Dashboard, Ersatzname)
+    ("rechner", "durchblick", lambda d: (bool((d.get("pc_status") or {}).get("da")), False, None), "Dein PC"),
     ("haupt", "hauptkanal", lambda d: (bool(d.get("connected")), bool(d.get("expired")), d.get("channel")), "Hauptkanal"),
     ("clipi", "clipi", lambda d: ((d.get("clip_channel") or {}).get("connected"), (d.get("clip_channel") or {}).get("expired"),
                                   (d.get("clip_channel") or {}).get("channel")), "Clipi"),
@@ -655,7 +708,7 @@ def channels(d, lanes):
         out.append({"id": lid, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
                     "sub": lane.get("sub") or "", "tab": tab, "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
                     "connected": bool(conn), "expired": bool(exp), "views": views, "subs": subs,
-                    "youtube": lid not in ("mia", "ki", "stimmen"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
+                    "youtube": lid not in ("mia", "ki", "stimmen", "rechner"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
                     "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
                     "videos": _num(ch.get("videos"))})
     xk = d.get("xk") or {}

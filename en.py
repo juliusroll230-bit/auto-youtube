@@ -291,7 +291,7 @@ def overview(cfg, main_posted=None):
         "connected": bool(cfg.get("en_token")), "expired": bool(cfg.get("en_expired")) and not cfg.get("en_token"),
         "on": bool(cfg.get("en_on", True)), "channel": store.read("enchannel.json", None) if cfg.get("en_token") else None,
         "hours": hours(cfg), "next": nxt.isoformat(timespec="minutes") if nxt else None,
-        "ready": (d.get("ready") or {}).get("title"), "waiting": len(waiting(d)),
+        "ready": (d.get("ready") or {}).get("title"), "ready_slug": (d.get("ready") or {}).get("slug"), "waiting": len(waiting(d)),
         "uploads": [{k: u.get(k) for k in ("title", "video_id", "posted_at", "views", "quelle")} for u in ups[:10]],
         "total": len(d["uploads"]), "views": sum(int(u.get("views") or 0) for u in d["uploads"]),
         "learn": learn_rows(d), "sources": src, "error": d.get("error"),
