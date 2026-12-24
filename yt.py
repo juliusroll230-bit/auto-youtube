@@ -99,10 +99,14 @@ ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 REPLY_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 
 
-def analytics_auth_url(client_id, redirect_uri, state):
+# Freigabe der Zahlen eines weiteren Kanals (dranbleiben.py, 24.12.2026): nur lesen, dazu der Name des Kanals, damit der richtige gewählt wurde.
+ZAHLEN_SCOPE = ANALYTICS_SCOPE + " https://www.googleapis.com/auth/youtube.readonly"
+
+
+def analytics_auth_url(client_id, redirect_uri, state, scope=None):
     return "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": client_id, "redirect_uri": redirect_uri, "response_type": "code",
-        "scope": ANALYTICS_SCOPE + " " + REPLY_SCOPE, "access_type": "offline", "prompt": "consent", "state": state,
+        "scope": scope or ANALYTICS_SCOPE + " " + REPLY_SCOPE, "access_type": "offline", "prompt": "consent select_account" if scope else "consent", "state": state,
     })
 
 

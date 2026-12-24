@@ -461,8 +461,9 @@ def stand():
         if k["server"]:
             continue
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
+        reihe = kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else []
         out[k["id"]] = {"name": k["name"], "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
-                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else [],
+                        "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": reihe, "anfang_b": kanal_lernen.zweite_anfaenge(k["id"], reihe) if reihe else [],
                         "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
     return out
 

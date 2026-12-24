@@ -1493,6 +1493,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div class="card-h"><div><h2>Kanäle im Vergleich</h2><div class="sub">Was gut läuft, steht oben.</div></div></div>
         <div class="card-b" id="lfKanBox"></div>
       </div>
+      <div class="card" id="lfDran">
+        <div class="card-h"><div><h2>Hier schalten die Leute ab</h2><div class="sub">Die neuesten Shorts. Rot ist die schwächste Stelle.</div></div></div>
+        <div class="card-b" id="lfDranBox"></div>
+      </div>
 
       <div class="hello">
         <div>
@@ -5325,7 +5329,78 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         zahl(t == null ? null : t >= 1.15 ? "steigt" : t <= 0.85 ? "fällt" : "gleich", "Trend"), zahl(k.weiter == null ? null : k.weiter + " %", "schauen weiter")]),
         h("span", { cls: "lf-rat " + r[0] }, [h("i", { cls: "dot " + r[0], "aria-hidden": "true" }), r[1]])]));
     });
-    if (kan.length) box.appendChild(h("p", { cls: "label lf-fuss", text: "„Schauen weiter“ verrät YouTube bisher nur für den Hauptkanal. Bei den anderen steht es in YouTube Studio." }));
+    var D = L.dran || {}, zu = (D.zugang || []).filter(function (z) { return !z.da; });
+    if (kan.length && zu.length) box.appendChild(h("p", { cls: "label lf-fuss", text: "„Schauen weiter“ fehlt bei Kanälen, die du noch nicht freigegeben hast (siehe unten)." }));
+    lfDran(clear($("lfDranBox")), D, L.lernen || [], chan, img);
+    if (LF_NACH) { var N0 = LF_NACH; LF_NACH = null; lfNach(N0, chan(N0.kanal).name); }
+    lfFreiListe();
+  }
+
+  // „Hier schalten die Leute ab“ (dranbleiben.py): Kurve je Video mit der schwächsten Stelle, darunter was die App daraus gelernt hat
+  var LF_NACH = null, LF_FEHLER = { abgelaufen: "Die Freigabe ist abgelaufen.", "API aus": "Bei Google ist die „YouTube Analytics API“ noch ausgeschaltet.", Fehler: "Beim letzten Mal kam ein Fehler. In 3 Stunden versuche ich es wieder." };
+  function lfKurve(v) {
+    var n = v.kurve.length, W = 240, H = 52, X = function (r) { return (Math.max(0, Math.min(1, r)) * W).toFixed(1); }, e = document.createElementNS(SVGNS, "svg");
+    var l = v.kurve.map(function (p, i) { return X(i / (n - 1)) + " " + (3 + (100 - p) / 100 * (H - 6)).toFixed(1); }).join(" L");
+    e.setAttribute("viewBox", "0 0 " + W + " " + H); e.setAttribute("preserveAspectRatio", "none"); e.setAttribute("aria-hidden", "true");
+    e.innerHTML = '<path class="f" d="M0 ' + H + " L" + l + " L" + W + " " + H + ' Z"/>' + (v.sek == null ? "" : '<rect class="s" x="' + X(v.sek / v.dauer) + '" y="0" width="' + X(Math.max(0.03, (v.bis - v.sek) / v.dauer)) + '" height="' + H + '"/>') + '<path class="l" d="M' + l + '"/>';
+    return h("span", { cls: "lf-kurve" }, [e, h("small", null, [h("i", { text: "Start" }), h("i", { text: v.dauer + " s" })])]);
+  }
+  function lfDran(box, D, lernen, chan, img) {
+    var frei = (D.zugang || []).filter(function (z) { return z.da; }).length, alle = (D.zugang || []).length, V = D.stellen || [], R = D.regeln || [];
+    if (!V.length) box.appendChild(h("p", { cls: "label", text: frei ? "Die ersten Kurven kommen, sobald ein Video einen Tag online ist." : "YouTube weiß, bei welcher Sekunde die Leute gehen. Dafür gibst du jeden Kanal einmal frei." }));
+    V.forEach(function (v) {
+      var st = v.sek == null ? h("span", { text: "Keine schwache Stelle, die Leute gehen gleichmäßig." }) :
+        h("span", null, [h("b", { text: "Sekunde " + v.sek + " bis " + v.bis + ": " + v.verlust + " % gehen" }), v.satz ? " bei „" + v.satz + "“" : ""]);
+      box.appendChild(h("a", { cls: "lf-dr", href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener" }, [img(v), h("span", { cls: "lf-tt" }, [h("b", { text: v.titel }), h("small", { text: chan(v.kanal).name + " · " + lfWann(v.zeit) })]),
+        h("span", { cls: "lf-st" }, [st]), lfKurve(v), h("span", { cls: "lf-v" }, [h("b", { text: v.anfang + " %" }), h("small", { text: "nach 3 s noch da" })])]));
+    });
+    var E = lernen.find(function (r) { return r.key === "einstieg"; }), best = E && E.values.length > 1 && E.values[0].chance >= 70 ? E.values[0] : null;
+    var zeilen = R.map(function (r) { return [r.text, "aus " + r.videos + " Videos"]; });
+    if (best) zeilen.push(["Bester erster Satz bisher: „" + best.value + "“, " + best.rel.toFixed(1).replace(".", ",") + "-mal so gut wie der Schnitt.", best.chance + " % sicher"]);
+    if (V.length || zeilen.length) box.appendChild(h("div", { cls: "lf-lern" }, [h("b", { text: "Daraus gelernt" })].concat(zeilen.length ? zeilen.map(function (z) { return h("p", null, [z[0] + " ", h("small", { text: z[1] })]); })
+      .concat([h("small", { text: "Skripte, die dazu passen, baut die App jetzt zuerst." })]) : [h("p", { text: "Noch keine Regel. Dafür brauche ich mindestens " + (D.ab || 10) + " Videos mit Kurve, jetzt sind es " + (D.videos || 0) + "." })])));
+    if (alle > frei) {
+      var b = h("button", { type: "button", cls: "btn sm" + (frei > 1 ? "" : " primary"), text: "Kanäle freigeben" });
+      b.addEventListener("click", function () { lfFrei(); });
+      box.appendChild(h("div", { cls: "lf-frei" }, [h("span", { text: "Bei " + frei + " von " + alle + " Kanälen darf ich die Kurven lesen." }), b]));
+    }
+  }
+  // Seitenfenster: je Kanal einmal bei Google zulassen (nur lesen)
+  function lfFrei(fokus) {
+    var body = zbSheet("Kanäle freigeben", "Einmal je Kanal, etwa eine halbe Minute", "ok");
+    ZB.sheet = "frei"; ZB.addFocus = fokus || "";
+    body.appendChild(h("p", { cls: "zb-msg", text: "Du landest bei Google. Wähle dort genau diesen Kanal und tippe auf „Zulassen“. Ich kann damit nur lesen, nichts ändern." }));
+    body.appendChild(h("div", { id: "lfFreiL", cls: "zb-add" }));
+    body.appendChild(h("small", { cls: "label", text: "Sagt Google „App nicht überprüft“: auf „Erweitert“ tippen und weitergehen. Die App ist deine eigene." }));
+    lfFreiListe();
+    zbShow();
+  }
+  function lfFreiListe() {
+    var box = $("lfFreiL");
+    if (!box || ZB.sheet !== "frei" || !S.d) return;
+    var D = ((S.d.laeuft || {}).dran || {}), K = {};
+    zbChans(S.d).forEach(function (c) { K[c.id] = c; });
+    clear(box);
+    (D.zugang || []).forEach(function (z) {
+      var c = K[z.id] || { name: z.id }, rechts;
+      if (z.da) rechts = h("span", { cls: "zb-ok" }, [zbDot("ok"), "Freigegeben"]);
+      else {
+        rechts = h("button", { type: "button", cls: "btn sm primary", text: z.fehler === "abgelaufen" ? "Nochmal freigeben" : "Freigeben" });
+        rechts.disabled = !S.live;
+        rechts.addEventListener("click", function () {
+          rechts.disabled = true; rechts.textContent = "Öffnet Google …";
+          startAnalytics(z.id === "haupt" ? "" : z.id, function (err) { rechts.disabled = false; rechts.textContent = "Freigeben"; toast(err.message); });
+        });
+      }
+      box.appendChild(h("div", { cls: "zb-add-r" + (ZB.addFocus === z.id ? " focus" : "") }, [zbAvatar(c), h("span", { cls: "zb-add-t" }, [h("b", { text: c.name || c.short })]), rechts,
+        LF_FEHLER[z.fehler] ? h("p", { cls: "zb-add-e", text: LF_FEHLER[z.fehler] }) : z.id === "haupt" && !z.da ? h("p", { cls: "zb-add-e hin", text: "Hier darf ich danach auch auf Kommentare antworten." }) : null]));
+    });
+  }
+  // Zurück von Google: sagen, ob es geklappt hat, und gleich den nächsten Kanal anbieten
+  function lfNach(n, name) {
+    toast(n.zahlen === "ok" ? name + " ist freigegeben. Die ersten Kurven kommen gleich." : n.zahlen === "falsch" ? "Bei Google war „" + n.war + "“ ausgewählt. Bitte nochmal und dort „" + name + "“ nehmen." :
+      n.zahlen === "abgebrochen" ? "Freigabe abgebrochen." : "Das hat nicht geklappt. Bitte nochmal versuchen.");
+    if (n.zahlen !== "ok" || (((S.d.laeuft || {}).dran || {}).zugang || []).some(function (z) { return !z.da; })) lfFrei(n.zahlen === "ok" ? "" : n.kanal);
   }
   $("navAlt").addEventListener("click", function () {
     setTimeout(function () { $("altCard").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 120);
@@ -8663,10 +8738,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   }
   function flash(id, cls, text) { var m = $(id); m.className = "msg " + cls; m.textContent = text; setTimeout(function () { m.textContent = ""; }, 5000); }
   function toast(text) { var t = h("div", { cls: "toast", text: text }); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
-  function startAnalytics() {
-    fetch("api/analytics/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origin: location.origin }) })
+  function startAnalytics(kanal, beiFehler) {
+    fetch("api/analytics/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origin: location.origin, kanal: typeof kanal === "string" ? kanal : "" }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Fehler"); return j; }); })
-      .then(function (j) { location.href = j.url; }, function (err) { flash("aConMsg", "err", err.message); });
+      .then(function (j) { location.href = j.url; }, beiFehler || function (err) { flash("aConMsg", "err", err.message); });
   }
 
   $("credForm").addEventListener("submit", function (e) {
@@ -8756,7 +8831,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
   ];
   var PAGES = {
-    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["laeuft", "Was läuft", ["#lfHit", "#lfTop", "#lfKan"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
+    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["laeuft", "Was läuft", ["#lfHit", "#lfTop", "#lfKan", "#lfDran"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
@@ -9162,6 +9237,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#lfKan", what: "Nach 20 Videos gibt es einen klaren Rat, bei langen Videos nach 8. Gezählt werden nur Videos, die mindestens 2 Tage online sind.",
       st: function (d) { var K = (d.laeuft || {}).kanaele || [], n = function (r) { return K.filter(function (k) { return k.rat === r; }).length; };
         return [n("stopp") ? "err" : n("aendern") ? "warn" : "ok", K.length + (K.length === 1 ? " Kanal" : " Kanäle"), n("weiter") + " laufen gut", n("sammelt") + " sammeln noch"]; } },
+    { q: "#lfDran", what: "YouTube verrät, wie viele Leute in jeder Sekunde noch zuschauen. Die App sucht den Satz, bei dem die meisten gehen, und lernt aus allen Videos zusammen.",
+      st: function (d) { var D = (d.laeuft || {}).dran || {}, z = D.zugang || [], f = z.filter(function (x) { return x.da; }).length;
+        return [f ? "ok" : "todo", f ? "Lernt mit" : "Freigeben", (D.videos || 0) + " Videos mit Kurve", f + " von " + z.length + " Kanälen frei"]; } },
     { q: "#altCard", what: "Hier wird nichts mehr gepostet. Du siehst, warum es nicht funktioniert hat und was davon geblieben ist.",
       st: function (d) { return ["off", "Beendet", (((d.ablauf || {}).alte || []).length) + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
@@ -9547,6 +9625,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   var q = new URLSearchParams(location.search).get("analytics");
   if (q) {
     toast(q === "ok" ? "Zuschauer-Daten verbunden. Die ersten Werte kommen gleich." : q === "abgebrochen" ? "Anmeldung abgebrochen." : "Verbinden hat nicht geklappt. Bitte nochmal versuchen.");
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+
+  var qz = new URLSearchParams(location.search);
+  if (qz.get("zahlen")) {      // zurück von der Freigabe eines Kanals (lfNach zeigt es, sobald die Daten da sind)
+    LF_NACH = { zahlen: qz.get("zahlen"), kanal: qz.get("kanal") || "", war: qz.get("war") || "" };
     history.replaceState(null, "", location.pathname + location.hash);
   }
 
@@ -10639,6 +10723,16 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .lf-rat { display: inline-flex; align-items: center; gap: 8px; width: 138px; flex: none; justify-content: center; min-height: 30px; border-radius: 99px; background: rgba(255, 255, 255, .06); font-size: 13px; font-weight: 600; color: var(--ink); }
 .lf-rat.ok { background: rgba(48, 209, 88, .16); } .lf-rat.warn { background: rgba(255, 159, 10, .18); } .lf-rat.err { background: rgba(255, 69, 58, .2); }
 .lf-fuss { margin: 12px 0 0; }
+.lf-dr { display: grid; grid-template-columns: 84px minmax(0, 1fr) 240px 110px; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lf-dr img { grid-row: 1 / 3; width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; background: var(--surface-2); }
+.lf-dr small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.lf-dr .lf-st { grid-column: 2; grid-row: 2; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); } .lf-dr .lf-st b { color: var(--ink); }
+.lf-dr .lf-kurve { grid-column: 3; grid-row: 1 / 3; } .lf-dr .lf-v { grid-column: 4; grid-row: 1 / 3; } .lf-dr .lf-v b { font-size: 20px; }
+.lf-kurve svg { display: block; width: 100%; height: 52px; } .lf-kurve small { display: flex; justify-content: space-between; font-size: 11px; } .lf-kurve i { font-style: normal; }
+.lf-kurve .f { fill: rgba(10, 132, 255, .16); } .lf-kurve .l { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .lf-kurve .s { fill: rgba(255, 69, 58, .42); }
+.lf-lern { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .04); } .lf-lern b { font-size: 14.5px; color: var(--ink); }
+.lf-lern p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); } .lf-lern small { font-size: 12px; color: var(--muted); } .lf-lern > small { display: block; margin-top: 8px; }
+.lf-frei { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
 @media (max-width: 900px) {
   .lf-kan { display: grid; grid-template-columns: 30px 1fr auto; gap: 4px 12px; }
   .lf-kt { display: contents; }
@@ -10654,6 +10748,8 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
   .lf-big { flex-direction: column; align-items: stretch; gap: 12px; }
   .lf-big img { width: 100%; }
   .lf-row { gap: 10px; } .lf-row img { width: 64px; }
+  .lf-dr { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 12px; } .lf-dr img { grid-row: 1; width: 64px; }
+  .lf-dr .lf-tt { grid-column: 2; grid-row: 1; } .lf-dr .lf-v { grid-column: 3; grid-row: 1; max-width: 74px; } .lf-dr .lf-kurve { grid-column: 1 / -1; grid-row: 2; } .lf-dr .lf-st { grid-column: 1 / -1; grid-row: 3; }
 }
 .alt-l { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; }
 .alt-r { display: flex; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line); }
@@ -10670,6 +10766,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-code small { color: var(--muted); font-size: 12.5px; }
 .zb-code b { font: 700 20px/1 var(--f-display); letter-spacing: .08em; }
 .zb-add-e { flex-basis: 100%; margin: 0; font-size: 12.5px; color: #ff6961; }
+.zb-add-e.hin { color: var(--muted, #98989d); }
 .zb-new { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .zb-new b { font-size: 15px; }
 .zb-new small { color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }

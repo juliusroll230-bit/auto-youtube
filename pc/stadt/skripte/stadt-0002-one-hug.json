@@ -1,0 +1,810 @@
+{
+ "datei": "stadt-0002-one-hug",
+ "titel": "In this town, everything costs one hug 🤗",
+ "titel_b": "What if everything cost one hug? 🤗",
+ "anfang_b": {"satz": "Put your money away. Here, you pay with *hugs*."},
+ "beschreibung": "A tiny story from a town where nobody needs money. What would you buy with your first hug?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "hug",
+  "kindness",
+  "money"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  },
+  "fremd": {
+   "jacke": "schwarz",
+   "hut": "zylinder",
+   "haare": "kurz",
+   "haarfarbe": "grau",
+   "hose": "schwarz",
+   "groesse": "gross",
+   "stimme": 0.86
+  },
+  "froh": {
+   "jacke": "gelb",
+   "hut": "koch",
+   "haare": "kurz",
+   "haarfarbe": "grau",
+   "hose": "schwarz",
+   "groesse": "gross",
+   "stimme": 0.86
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, everything costs one *hug*.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.47,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "frau",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      0.47,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "eis",
+     "wo": [
+      1.3,
+      0,
+      0.0
+     ],
+     "mass": 1.6
+    }
+   ]
+  },
+  {
+   "text": "An ice cream? One hug.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "eis",
+     "wo": [
+      0.1,
+      -0.25,
+      0.75
+     ],
+     "mass": 1.5,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "A bus ride? One *hug*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.75,
+      -0.3
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "frau",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      0.17,
+      -0.3
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "auto",
+     "wo": [
+      1.3,
+      1.5,
+      0
+     ],
+     "mass": 1.2
+    }
+   ]
+  },
+  {
+   "text": "A house? Forty hugs, and your arms get tired.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "traegt",
+     "gefuehl": "schock",
+     "wo": [
+      -1.2,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "mann",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.27,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      1.5,
+      1.2,
+      0
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Me? I sell *bread*, so I am very rich.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.3,
+      0
+     ]
+    },
+    {
+     "wo": [
+      0.62,
+      0.1,
+      0.78
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.2
+       ],
+       "farbe": "#c98a45"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.08,
+        -0.02,
+        0.19
+       ],
+       "groesse": [
+        0.03,
+        0.13,
+        0.02
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.02,
+        0.19
+       ],
+       "groesse": [
+        0.03,
+        0.13,
+        0.02
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.08,
+        -0.02,
+        0.19
+       ],
+       "groesse": [
+        0.03,
+        0.13,
+        0.02
+       ],
+       "farbe": "creme"
+      }
+     ]
+    },
+    {
+     "wo": [
+      0.95,
+      0.25,
+      0.78
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.2
+       ],
+       "farbe": "#c98a45"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.08,
+        -0.02,
+        0.19
+       ],
+       "groesse": [
+        0.03,
+        0.13,
+        0.02
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.02,
+        0.19
+       ],
+       "groesse": [
+        0.03,
+        0.13,
+        0.02
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.08,
+        -0.02,
+        0.19
+       ],
+       "groesse": [
+        0.03,
+        0.13,
+        0.02
+       ],
+       "farbe": "creme"
+      }
+     ]
+    }
+   ],
+   "sagt": "ich"
+  },
+  {
+   "text": "Until one morning, a stranger stepped off the bus.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "koffer",
+     "wo": [
+      0.6,
+      -0.1,
+      0
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "auto",
+     "wo": [
+      -1.8,
+      1.4,
+      0
+     ],
+     "mass": 1.1
+    }
+   ]
+  },
+  {
+   "text": "He wanted one bread.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "zeigt",
+     "gefuehl": "neutral",
+     "wo": "rechts",
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ]
+  },
+  {
+   "text": "He put a *coin* on the table.",
+   "ort": "laden",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "schaut",
+     "gefuehl": "schlau",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      -0.1,
+      0,
+      0
+     ]
+    },
+    {
+     "was": "muenze",
+     "wo": [
+      -0.1,
+      -0.1,
+      0.95
+     ],
+     "mass": 1.6,
+     "bewegt": "dreht"
+    }
+   ]
+  },
+  {
+   "text": "Nobody knew what that was.",
+   "ort": "laden",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Then he tried a bigger coin.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "wo": [
+      1.05,
+      0
+     ],
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "schuettelt",
+     "gefuehl": "neutral",
+     "wo": [
+      -1.05,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "muenze",
+     "wo": [
+      0,
+      -0.2,
+      0.5
+     ],
+     "mass": 4.2,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "One day. Two days. *Three* days without breakfast.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "koffer",
+     "wo": [
+      0.75,
+      -0.1,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "So I asked him: why don't you just pay?",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "gefuehl": "neutral",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "fremd",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      -0.62,
+      -0.05,
+      0.55
+     ],
+     "mass": 1.25
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "I don't know how. Nobody ever showed me.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "regen",
+   "sagt": "fremd"
+  },
+  {
+   "text": "I put my umbrella down.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.3,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      0.75,
+      -0.2,
+      0.0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "And I hugged *him* first.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.46,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "fremd",
+     "tut": "traegt",
+     "gefuehl": "schock",
+     "wo": [
+      0.48,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "That's when I realized: a hug pays *both* people!",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "He was so rich, he laughed out loud.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "fremd",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      -1.1,
+      0.3,
+      0
+     ],
+     "mass": 1.2,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "ballon",
+     "wo": [
+      1.1,
+      0.3,
+      0
+     ],
+     "mass": 1.2,
+     "bewegt": "schwebt"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Now he runs the bakery with me.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "froh",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    },
+    {
+     "wer": "ich",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.3,
+      0
+     ]
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      0.3,
+      0.8
+     ],
+     "mass": 0.9
+    }
+   ]
+  },
+  {
+   "text": "And strangers eat *free* on the first day.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "froh",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "koffer",
+     "wo": [
+      1.55,
+      0.1,
+      0
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, everything costs one hug, and you always get one",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "froh",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.48,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": [
+      0.46,
+      0
+     ],
+     "blick": "links"
+    }
+   ]
+  }
+ ]
+}

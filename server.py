@@ -39,6 +39,7 @@ import abgabe
 import agents
 import ablauf
 import hilfe
+import dranbleiben
 import laeuft
 import ki
 import elevenlabs
@@ -1707,6 +1708,27 @@ def pc_aufrufe(kanal, ids):
     return {i: s["views"] for i, s in yt.video_stats(cfg, ids).items()} if cfg else {}
 
 
+_zahlen_lock = threading.Lock()
+
+
+def zahlen_holen():
+    """Der Selbst-Verbesserer (dranbleiben.py): Abschalt-Kurven der freigegebenen Kanäle holen und daraus lernen."""
+    if not _zahlen_lock.acquire(blocking=False):
+        return []
+    try:
+        import durchblick_inbox as di
+        xk = store.xk_state()
+        ersatz = tuple(k for k, d in di.KANAELE.items() if d.get("ersatz") and not (xk.get(k) or {}).get("connected"))
+        neu = dranbleiben.holen(laeuft.videos(ersatz), yt, str(store.now().date()))
+        laeuft.frisch()
+        return neu
+    except Exception as e:  # noqa: BLE001  Statistik darf den Upload nie aufhalten
+        print("Zuschauer-Zahlen:", repr(e)[:300], flush=True)
+        return []
+    finally:
+        _zahlen_lock.release()
+
+
 def serverbau_worker():
     """Baut die Videos der Kanäle, die der Server selbst rendert (serverbau.py), immer eins nach dem anderen, bis genug Vorrat da ist."""
     import serverbau
@@ -1771,6 +1793,7 @@ def durchblick_worker():
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
                 neues = gewinner.messen(pc_aufrufe)
+                neues += zahlen_holen() or []
                 kanal_lernen.rechnen()
                 for key, text in neues:
                     push.alert(key, text, tag="chart_with_upwards_trend")
@@ -3180,6 +3203,9 @@ class Handler(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
         nonce = (q.get("state", [""])[0]).split(".")[0]
         ok = nonce and status["oauth_states"].pop(nonce, None)
+        kanal = ok.get("kanal") if isinstance(ok, dict) else None
+        if kanal:
+            return self.zahlen_callback(kanal, q)
         note = ""
         if q.get("error"):
             note = "abgebrochen"
@@ -3201,6 +3227,31 @@ class Handler(BaseHTTPRequestHandler):
                 note = "fehler"
         self.send_response(303)
         self.send_header("Location", f"/?analytics={note}#zuschauer")
+        self.end_headers()
+
+    def zahlen_callback(self, kanal, q):
+        """Zuschauer-Zahlen eines weiteren Kanals (dranbleiben.py): nur merken, wenn bei Google der richtige Kanal gewählt wurde."""
+        cfg, note, mehr = store.config(), "abgebrochen", ""
+        if not q.get("error"):
+            try:
+                cid, secret = cfg["analytics_client_id"], cfg["analytics_client_secret"]
+                token, scopes = yt.analytics_exchange(cid, secret, OAUTH_PAGE, q.get("code", [""])[0])
+                if yt.ANALYTICS_SCOPE not in scopes:
+                    raise RuntimeError("Bei Google fehlte ein Haken")
+                ch, soll = yt.channel({**cfg, "refresh_token": token, "client_id": cid, "client_secret": secret}), dranbleiben.youtube_id(kanal)
+                if not soll or ch["id"] != soll:
+                    note, mehr = "falsch", ch.get("title", "")
+                else:
+                    dranbleiben.merken(kanal, token, soll)
+                    laeuft.frisch()
+                    store.log("ok", f"Zuschauer-Zahlen freigegeben: {ch.get('title', kanal)}. Die ersten Werte kommen in den nächsten Minuten.")
+                    background(zahlen_holen)
+                    note = "ok"
+            except Exception as e:  # noqa: BLE001
+                store.log("error", f"Zuschauer-Zahlen {kanal}: Freigabe fehlgeschlagen: {str(e)[:200]}")
+                note = "fehler"
+        self.send_response(303)
+        self.send_header("Location", "/?" + urllib.parse.urlencode({"zahlen": note, "kanal": kanal, **({"war": mehr[:60]} if mehr else {})}) + "#zentrale/laeuft")
         self.end_headers()
 
     def voice_sample(self):
@@ -3614,6 +3665,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "Unbekannter Kanal."})
             if p == "/api/xk/disconnect":
                 store.xk_set(xid, token="", expired=False)
+                dranbleiben.merken(xid, "", None)
                 store.write(f"xkchannel_{xid}.json", None)
                 status["connect_xk"][xid] = {"status": "idle"}
                 return self.send(200, {"ok": True})
@@ -3636,6 +3688,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True})
         if p == "/api/en/disconnect":
             store.save_config(en_token="", en_expired=False)
+            dranbleiben.merken("en", "", None)
             store.write("enchannel.json", None)
             status["connect_en"] = {"status": "idle"}
             store.log("warn", "Englischer Kanal getrennt.")
@@ -3858,10 +3911,13 @@ class Handler(BaseHTTPRequestHandler):
             origin = str(data.get("origin", ""))
             if not re.fullmatch(r"https?://[\w.\-\[\]:]+", origin):
                 return self.send(400, {"error": "Ungültige Adresse."})
+            kanal = str(data.get("kanal") or "")
+            if kanal and not dranbleiben.youtube_id(kanal):
+                return self.send(400, {"error": "Dieser Kanal ist noch nicht verbunden."})
             nonce = secrets.token_urlsafe(16)
-            status["oauth_states"] = {**dict(list(status["oauth_states"].items())[-5:]), nonce: origin}
+            status["oauth_states"] = {**dict(list(status["oauth_states"].items())[-5:]), nonce: {"origin": origin, "kanal": kanal}}
             state = nonce + "." + base64.urlsafe_b64encode(origin.encode()).decode().rstrip("=")
-            return self.send(200, {"url": yt.analytics_auth_url(cfg["analytics_client_id"], OAUTH_PAGE, state)})
+            return self.send(200, {"url": yt.analytics_auth_url(cfg["analytics_client_id"], OAUTH_PAGE, state, yt.ZAHLEN_SCOPE if kanal else None)})
         if p == "/api/comments/settings":
             try:
                 s = comments.set_settings(on=data.get("on"), mode=data.get("mode"), per_day=data.get("per_day"))

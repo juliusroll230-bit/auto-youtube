@@ -77,6 +77,8 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "relax_pixel_hours": [12, 16, 19], "pxen_token": "", "pxen_expired": False, "pxen_umgebaut": "", "pxen_name": "Pixel Body",
                   # 19.12.2026: vier weitere Pixel-Kanäle (Natur und Technik, DE und EN), je id {token, expired}, siehe ablauf.PLAN_CHANNELS
                   "xk": {},
+                  # 24.12.2026: Zuschauer-Zahlen je Kanal {Kanal: {token, id}}, nur lesen (dranbleiben.py)
+                  "zahlen": {},
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus

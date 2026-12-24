@@ -13,6 +13,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.dirname(HIER), os.path.join(os.path.dirname(HIER), "stadt")]
 import numpy as np  # noqa: E402
 
+import anfang  # noqa: E402
 import basis  # noqa: E402
 import figur  # noqa: E402
 import formen  # noqa: E402
@@ -198,7 +199,7 @@ def planen(sk, ton, rate, zeiten, fps):
 def main():
     a = basis.argumente(skript=dict(required=True))
     with open(a.skript, encoding="utf-8") as f:
-        sk = json.load(f)
+        sk = anfang.nehmen(json.load(f), a.anfang)
     import pruefen
     fehler, _ = pruefen.vergleich(sk)
     if fehler:
@@ -215,7 +216,7 @@ def main():
     if a.bilder:
         return
     st = klang.mischen(ton, rate, plan["bilder"] / a.fps, [x - 0.3 for x in plan["an"]], sum(map(ord, name)), sk.get("musik", "tension"), plan["an"], plan["an"][-1])
-    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "nische")
+    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "nische", [z[0] for z in zeiten])
 
 
 if __name__ == "__main__":

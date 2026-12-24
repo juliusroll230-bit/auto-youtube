@@ -10,6 +10,7 @@ import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.join(HIER, "themen"), os.path.dirname(HIER)]
+import anfang  # noqa: E402
 import basis  # noqa: E402
 import geraeusche  # noqa: E402
 import klang  # noqa: E402
@@ -58,7 +59,7 @@ class Bild:
 def main():
     a = basis.argumente(skript=dict(required=True), stumm=dict(action="store_true"))
     with open(a.skript, encoding="utf-8") as f:
-        sk = json.load(f)
+        sk = anfang.nehmen(json.load(f), a.anfang)
     aus, name = os.path.abspath(a.aus), sk["datei"]
     ordner = basis.bildordner(a, aus, name)
     if a.stumm:                                                            # Probe ohne Stimme: Zeiten geschätzt
@@ -82,7 +83,7 @@ def main():
     samen, dauer = sum(map(ord, name)), plan["bilder"] / a.fps
     laute = geraeusche.spur(sk["szenen"], plan["z"], [*plan["z"][1:], dauer], int(dauer * basis.SR) + 1, basis.SR, samen) if "szenen" in sk else None
     st = klang.mischen(ton, rate, dauer, plan["z"][1:], samen, sk.get("musik", "tension"), plan["wichtig"], plan["z"][wendung], laute)
-    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "technik")
+    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "technik", [z[0] for z in zeiten])
 
 
 if __name__ == "__main__":

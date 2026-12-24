@@ -1,0 +1,607 @@
+{
+ "datei": "schief-0013-boden-ist-trampolin",
+ "titel": "Hier ist der ganze Boden ein Trampolin 🎂",
+ "titel_b": "Was wäre, wenn der Boden ein Trampolin ist? 🎂",
+ "anfang_b": {"satz": "Pass auf, dein Boden ist ein *Trampolin*."},
+ "beschreibung": "Was würdest du hier als Erstes tun?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "trampolin",
+  "torte"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "mint",
+ "frage": "Was würdest du hier als Erstes tun?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "chef": {
+   "jacke": "#3b3350",
+   "hose": "#2a2438",
+   "haut": "#efc2a0",
+   "haarfarbe": "grau",
+   "haare": "kurz",
+   "hut": "zylinder",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.86
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt ist der ganze Boden ein *Trampolin*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "springt",
+     "wo": "links",
+     "gefuehl": "froh",
+     "bewegt": "huepft"
+    },
+    {
+     "wer": "koch",
+     "tut": "springt",
+     "wo": "rechts",
+     "gefuehl": "schock",
+     "bewegt": "huepft"
+    }
+   ],
+   "menge": {
+    "n": 6,
+    "tut": [
+     "springt"
+    ],
+    "bewegt": "huepft"
+   },
+   "klang": "blop"
+  },
+  {
+   "text": "Oma Erna kommt immer durchs Fenster.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "springt",
+     "wo": [
+      0.5,
+      0.2,
+      0.6
+     ],
+     "gefuehl": "froh",
+     "bewegt": "huepft"
+    },
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "ganzlinks",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fenster",
+     "wo": [
+      0.9,
+      1.0,
+      0.9
+     ],
+     "mass": 1.2
+    }
+   ],
+   "leute": 0,
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Suppe isst man hier nur an der Decke.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "haelt",
+     "wo": "mitte",
+     "gefuehl": "neutral",
+     "traegt": {
+      "was": "topf",
+      "wo": "hand"
+     }
+    }
+   ],
+   "effekt": "kopfueber",
+   "leute": 0
+  },
+  {
+   "text": "Ich? Ich trage *Torten* aus.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "kuchen",
+      "wo": "arm",
+      "mass": 1.0
+     }
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Die erste hing an der Lampe.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.8,
+      0.2
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.8,
+      0.1,
+      2.0
+     ],
+     "mass": 1.0,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0,
+   "klang": "dumpf"
+  },
+  {
+   "text": "Die zweite im Gesicht vom *Chef*.",
+   "ort": "amt",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.42,
+      1.25
+     ],
+     "mass": 0.8
+    }
+   ],
+   "leute": 0,
+   "klang": "puff"
+  },
+  {
+   "text": "Bis Oma Erna *hundert* wurde.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "jubelt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "menge": {
+    "was": "ballon",
+    "n": 8,
+    "form": "strasse",
+    "bewegt": "huepft"
+   },
+   "effekt": "konfetti",
+   "klang": "glocke"
+  },
+  {
+   "text": "„Eine Torte, die ganz ankommt. Mehr will ich nicht.“",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "redet",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "oma",
+   "leute": 0
+  },
+  {
+   "text": "Fünf Etagen. Eins. Zwei. *Boing*!",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "springt",
+     "wo": "links",
+     "gefuehl": "schock",
+     "bewegt": "huepft"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0,
+      0.0
+     ],
+     "mass": 1.8
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0,
+      0.55
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0,
+      1.0
+     ],
+     "mass": 1.2
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0,
+      1.38
+     ],
+     "mass": 0.9
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.75,
+      0,
+      1.66
+     ],
+     "mass": 0.6
+    }
+   ],
+   "leute": 0,
+   "klang": "blop"
+  },
+  {
+   "text": "Die Torte flog. Ich flog hinterher.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "wo": [
+      -0.6,
+      0,
+      1.1
+     ],
+     "gefuehl": "schock",
+     "bewegt": "fliegt"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.8,
+      0,
+      1.9
+     ],
+     "mass": 1.6,
+     "bewegt": "fliegt"
+    }
+   ],
+   "leute": 3,
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Von da oben sah ich die ganze Stadt *hüpfen*.",
+   "ort": "dach",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "neutral"
+    }
+   ],
+   "menge": {
+    "n": 12,
+    "tut": [
+     "springt"
+    ],
+    "form": "kreis",
+    "bewegt": "huepft"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Nicht tragen. *Werfen*!",
+   "ort": "wolken",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "links",
+     "gefuehl": "froh",
+     "bewegt": "schwebt"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.8,
+      0,
+      1.1
+     ],
+     "mass": 1.5,
+     "bewegt": "dreht"
+    }
+   ],
+   "wendung": true,
+   "leute": 0
+  },
+  {
+   "text": "Ich warf sie zum Koch.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "wo": "links",
+     "gefuehl": "froh",
+     "blick": "rechts"
+    },
+    {
+     "wer": "koch",
+     "tut": "springt",
+     "wo": "rechts",
+     "gefuehl": "froh",
+     "bewegt": "huepft"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.05,
+      -0.1,
+      1.9
+     ],
+     "mass": 1.4,
+     "bewegt": "fliegt"
+    }
+   ],
+   "leute": 0,
+   "klang": "blop"
+  },
+  {
+   "text": "Der Koch zum Kind. Das Kind über drei Dächer.",
+   "ort": "dach",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "springt",
+     "wo": "links",
+     "gefuehl": "froh",
+     "bewegt": "huepft"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.6,
+      0,
+      2.0
+     ],
+     "mass": 1.4,
+     "bewegt": "fliegt"
+    },
+    {
+     "was": "haus",
+     "wo": [
+      1.3,
+      1.2
+     ],
+     "mass": 1.0
+    }
+   ],
+   "leute": 0,
+   "klang": "blop"
+  },
+  {
+   "text": "Und Oma? Hielt nur den Teller hin.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "haelt",
+     "wo": "links",
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.7,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "kuchen",
+     "wo": [
+      0.7,
+      0,
+      0.8
+     ],
+     "mass": 1.5
+    }
+   ],
+   "klang": "glocke",
+   "leute": 0,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Kein Krümel fehlte. Na ja. *Fast*.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "redet",
+     "wo": "mitte",
+     "gefuehl": "schlau"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.42,
+      -0.3,
+      0.75
+     ],
+     "mass": 0.5
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Heute fliegt hier jede Torte.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "menge": {
+    "was": "kuchen",
+    "n": 12,
+    "mass": 2.4,
+    "form": "himmel",
+    "bewegt": "fliegt"
+   },
+   "leute": 0
+  },
+  {
+   "text": "Denn in dieser Stadt ist der Boden ein Trampolin, und Kuchen kommt von *oben*",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "springt",
+     "wo": "links",
+     "gefuehl": "froh",
+     "bewegt": "huepft"
+    },
+    {
+     "wer": "ich",
+     "tut": "springt",
+     "wo": "rechts",
+     "gefuehl": "froh",
+     "bewegt": "huepft"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0,
+      -0.1,
+      2.0
+     ],
+     "mass": 1.2,
+     "bewegt": "faellt"
+    }
+   ],
+   "leute": 2
+  }
+ ]
+}
