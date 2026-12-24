@@ -1484,6 +1484,16 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div class="card-b alt-l" id="altBox"></div>
       </div>
 
+      <div class="card" id="lfHit"><div class="card-b" id="lfHitBox"></div></div>
+      <div class="card" id="lfTop">
+        <div class="card-h"><div><h2>Die 5 besten Videos</h2><div class="sub">Alle Kanäle zusammen, letzte 14 Tage.</div></div></div>
+        <div class="card-b" id="lfTopBox"></div>
+      </div>
+      <div class="card" id="lfKan">
+        <div class="card-h"><div><h2>Kanäle im Vergleich</h2><div class="sub">Was gut läuft, steht oben.</div></div></div>
+        <div class="card-b" id="lfKanBox"></div>
+      </div>
+
       <div class="hello">
         <div>
           <div class="eyebrow" id="hiDate">60 Sekunden Wissen</div>
@@ -5272,6 +5282,51 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         h("small", { text: c.sub + (z ? " · Zuletzt " + z : "") }), h("p", { text: c.grund }), h("p", { text: c.bleibt })])]));
     });
   }
+  // „Was läuft“ (24.12.2026, laeuft.py): Treffer, die besten Videos, je Kanal ein Rat
+  var LF_RAT = { weiter: ["ok", "Weitermachen"], offen: ["", "Noch offen"], aendern: ["warn", "Ändern"], sammelt: ["", "Sammelt noch"], stopp: ["err", "Stoppen"] };
+  function lfWann(z) { var t = Math.floor((new Date().setHours(24, 0, 0, 0) / 1000 - z) / 86400); return t <= 0 ? "heute" : t === 1 ? "gestern" : "vor " + t + " Tagen"; }
+  function renderLaeuft(d) {
+    var L = d.laeuft || {}, K = {}, key;
+    zbChans(d).forEach(function (c) { K[c.id] = c; });
+    key = JSON.stringify([L, Object.keys(K).map(function (k) { return [K[k].name, K[k].avatar]; })]);
+    if ($("lfKan").dataset.k === key) return;
+    $("lfKan").dataset.k = key;
+    var chan = function (id) { return K[id] || { name: id }; };
+    var yt = function (v, kids, cls) { return h("a", { cls: cls, href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener" }, kids); };
+    var img = function (v) { return h("img", { src: "https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg", alt: "", loading: "lazy" }); };
+
+    var T = L.treffer || [], N = L.naechstes, box = clear($("lfHitBox"));
+    $("lfHit").classList.toggle("lf-hit", !!T.length);
+    if (T.length) T.forEach(function (v) {
+      box.appendChild(yt(v, [img(v), h("div", null, [h("span", { cls: "lf-k", text: "Treffer bei " + chan(v.kanal).name }), h("b", { cls: "lf-n", text: nf.format(v.aufrufe) + " Aufrufe" }),
+        h("span", { cls: "lf-t", text: v.titel }), h("small", { text: "Zeit für TikTok: Claude macht daraus eine Fassung über 1 Minute." })])], "lf-big"));
+    });
+    else box.appendChild(h("div", { cls: "lf-no" }, [
+      h("b", { text: "Noch kein Treffer" }), h("p", { text: "Ein Video ab " + nf.format(L.ziel || 20000) + " Aufrufen steht hier ganz groß." }),
+      N ? h("div", { cls: "lf-bar", role: "img", "aria-label": nf.format(N.aufrufe) + " von " + nf.format(L.ziel) }, [h("i", { style: "width:" + Math.max(1.5, Math.min(100, 100 * N.aufrufe / L.ziel)) + "%" })]) : null,
+      N ? h("small", { text: "Am nächsten dran: „" + N.titel + "“ (" + chan(N.kanal).name + ") mit " + nf.format(N.aufrufe) + " Aufrufen." }) : null]));
+
+    box = clear($("lfTopBox"));
+    var top = L.top || [];
+    if (!top.length) box.appendChild(h("p", { cls: "label", text: "Noch keine Aufrufe in den letzten 14 Tagen." }));
+    top.forEach(function (v, i) {
+      box.appendChild(yt(v, [h("span", { cls: "lf-p", text: String(i + 1) }), img(v), h("span", { cls: "lf-tt" }, [h("b", { text: v.titel }), h("small", { text: chan(v.kanal).name + " · " + lfWann(v.zeit) })]),
+        h("span", { cls: "lf-v" }, [h("b", { text: nf.format(v.aufrufe) }), h("small", { text: "Aufrufe" })])], "lf-row"));
+    });
+
+    box = clear($("lfKanBox"));
+    var kan = L.kanaele || [];
+    if (!kan.length) box.appendChild(h("p", { cls: "label", text: "Noch kein Kanal verbunden." }));
+    var zahl = function (wert, name, cls) { return h("span", { cls: "lf-z" + (wert == null ? " leer" : "") }, [h("b", { cls: cls, text: wert == null ? "–" : wert }), h("small", { text: name })]); };
+    kan.forEach(function (k) {
+      var c = chan(k.id), r = LF_RAT[k.rat] || LF_RAT.sammelt, t = k.trend;
+      box.appendChild(h("div", { cls: "lf-kan" }, [zbAvatar(c), h("div", { cls: "lf-kt" }, [h("b", { text: c.name }), h("small", { text: k.text })]), h("div", { cls: "lf-zs" }, [
+        zahl(k.mitte == null ? null : nf.format(k.mitte), "typisches Video"), zahl(k.best ? nf.format(k.best.aufrufe) : null, "bestes Video"),
+        zahl(t == null ? null : t >= 1.15 ? "steigt" : t <= 0.85 ? "fällt" : "gleich", "Trend"), zahl(k.weiter == null ? null : k.weiter + " %", "schauen weiter")]),
+        h("span", { cls: "lf-rat " + r[0] }, [h("i", { cls: "dot " + r[0], "aria-hidden": "true" }), r[1]])]));
+    });
+    if (kan.length) box.appendChild(h("p", { cls: "label lf-fuss", text: "„Schauen weiter“ verrät YouTube bisher nur für den Hauptkanal. Bei den anderen steht es in YouTube Studio." }));
+  }
   $("navAlt").addEventListener("click", function () {
     setTimeout(function () { $("altCard").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 120);
   });
@@ -7201,7 +7256,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     qcBrandName(d);
     // Nur der sichtbare Reiter zeichnet (Diagramme, Agenten-Dorf, Galerie); beim Reiterwechsel kommt render() erneut
     var pg = NAV.page;
-    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); renderCenter(d, sch); renderFlow(d); renderKi(d); }
+    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); if (NAV.sub === "laeuft") renderLaeuft(d); renderCenter(d, sch); renderFlow(d); renderKi(d); }
     renderMoney(d);
     renderCommunity(d);
     renderClipiMoney(d);
@@ -8701,7 +8756,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
   ];
   var PAGES = {
-    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
+    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["laeuft", "Was läuft", ["#lfHit", "#lfTop", "#lfKan"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
@@ -8799,6 +8854,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     g.style.transform = "translateX(" + nb.x + "px)";
     g._box = nb;
   }
+  // Schrift geladen oder Fenster geändert: Knöpfe sind dann anders breit, die Markierung muss mit
+  function gliderNach() { document.querySelectorAll(".glider").forEach(function (g) { moveGlider(g.parentNode, false); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gliderNach);
+  addEventListener("resize", gliderNach);
   function parseHash() {
     var t = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
     if (ALIAS[t]) t = ALIAS[t];
@@ -8949,6 +9008,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   S.open = {};
   var INTRO = {
     "zentrale/heute": "Hier siehst du alle Kanäle auf einen Blick: Zahlen, Stationen und wo es hakt.",
+    "zentrale/laeuft": "Hier siehst du, welche Kanäle und Videos gut laufen und was du mit jedem Kanal tun solltest.",
     "zentrale/mehr": "Hier siehst du den Plan für heute, deine besten Shorts und was gerade passiert.",
     "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle. Rot oder Orange heißt: da hakt es.",
     "zentrale/ki": "Hier trägst du Schlüssel von KI-Anbietern ein. Ein Team aus KI-Agenten wertet damit jeden Tag die Videos aus und schreibt dir Vorschläge.",
@@ -9098,6 +9158,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
       st: function (d) { var K = (d.ablauf || {}).kanaele || [], e = K.filter(function (c) { return c.status === "err"; }).length, w = K.filter(function (c) { return c.status === "warn"; }).length;
         return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant && c.youtube; }).length + " Kanäle"]; } },
+    { q: "#lfTop", what: "Die meistgesehenen Videos aller Kanäle. Antippen öffnet das Video auf YouTube." },
+    { q: "#lfKan", what: "Nach 20 Videos gibt es einen klaren Rat, bei langen Videos nach 8. Gezählt werden nur Videos, die mindestens 2 Tage online sind.",
+      st: function (d) { var K = (d.laeuft || {}).kanaele || [], n = function (r) { return K.filter(function (k) { return k.rat === r; }).length; };
+        return [n("stopp") ? "err" : n("aendern") ? "warn" : "ok", K.length + (K.length === 1 ? " Kanal" : " Kanäle"), n("weiter") + " laufen gut", n("sammelt") + " sammeln noch"]; } },
     { q: "#altCard", what: "Hier wird nichts mehr gepostet. Du siehst, warum es nicht funktioniert hat und was davon geblieben ist.",
       st: function (d) { return ["off", "Beendet", (((d.ablauf || {}).alte || []).length) + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
@@ -10547,6 +10611,50 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
 .zb-add-r.focus { border-color: rgba(10, 132, 255, .6); box-shadow: 0 0 0 3px rgba(10, 132, 255, .14); }
 .zb-add-t { flex: 1; min-width: 0; }
+.lf-big { display: flex; align-items: center; gap: 20px; color: inherit; text-decoration: none; }
+.lf-big + .lf-big { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.lf-big img { width: 220px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: var(--surface-2); flex: none; }
+.lf-big > div { min-width: 0; }
+.lf-big .lf-k { display: block; font-size: 13px; font-weight: 600; color: var(--ok); }
+.lf-big .lf-n { display: block; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.lf-big .lf-t { display: block; margin: 4px 0; font-size: 15px; color: var(--ink-2); }
+.lf-big small, .lf-no small { font-size: 13px; color: var(--muted); }
+#lfHit.lf-hit { border-color: rgba(48, 209, 88, .4); background: linear-gradient(120deg, rgba(48, 209, 88, .12), rgba(48, 209, 88, 0) 60%), var(--surface); }
+.lf-no b { font-size: 20px; color: var(--ink); }
+.lf-no p { margin: 4px 0 12px; font-size: 14px; color: var(--ink-2); }
+.lf-bar { height: 8px; margin-bottom: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.lf-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.lf-row, .lf-kan { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lf-row:last-child { border-bottom: 0; }
+.lf-row img { width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; background: var(--surface-2); flex: none; }
+.lf-p { width: 18px; flex: none; text-align: center; font-size: 15px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lf-tt, .lf-kt { flex: 1; min-width: 0; }
+.lf-tt b, .lf-kt b { display: block; font-size: 14.5px; line-height: 1.3; color: var(--ink); }
+.lf-row small, .lf-kan small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.lf-v, .lf-z { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.lf-zs { display: flex; gap: 14px; }
+.lf-z { width: 94px; }
+.lf-v b, .lf-z b { font-size: 15px; color: var(--ink); }
+.lf-z.leer b { color: var(--muted); font-weight: 500; }
+.lf-rat { display: inline-flex; align-items: center; gap: 8px; width: 138px; flex: none; justify-content: center; min-height: 30px; border-radius: 99px; background: rgba(255, 255, 255, .06); font-size: 13px; font-weight: 600; color: var(--ink); }
+.lf-rat.ok { background: rgba(48, 209, 88, .16); } .lf-rat.warn { background: rgba(255, 159, 10, .18); } .lf-rat.err { background: rgba(255, 69, 58, .2); }
+.lf-fuss { margin: 12px 0 0; }
+@media (max-width: 900px) {
+  .lf-kan { display: grid; grid-template-columns: 30px 1fr auto; gap: 4px 12px; }
+  .lf-kt { display: contents; }
+  .lf-kan .lf-rat { grid-row: 1; grid-column: 3; width: auto; padding: 0 12px; }
+  .lf-kt b { align-self: center; }
+  .lf-kt small { grid-row: 2; grid-column: 2 / -1; margin: 0; }
+  .lf-zs { grid-row: 3; grid-column: 2 / -1; flex-wrap: wrap; gap: 6px 20px; }
+  .lf-zs:has(.lf-z:not(.leer)) { margin-top: 6px; }
+  .lf-z { width: auto; text-align: left; }
+  .lf-z.leer { display: none; }
+}
+@media (max-width: 620px) {
+  .lf-big { flex-direction: column; align-items: stretch; gap: 12px; }
+  .lf-big img { width: 100%; }
+  .lf-row { gap: 10px; } .lf-row img { width: 64px; }
+}
 .alt-l { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; }
 .alt-r { display: flex; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line); }
 .alt-r .zb-av { filter: grayscale(1); opacity: .7; }

@@ -113,6 +113,13 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   Wird ein Kanal beendet: aus den aktiven Listen nehmen und dort mit ehrlichem Grund eintragen, nie einfach löschen.
 - Tests: `tests/pc_test.py`, `tests/kugeln_test.py`, `tests/durchblick_inbox_test.py`, `tests/nachschub_test.py`, `tests/tiktok_konten_test.py`.
 
+## Seite „Was läuft“ und Machine Marrow mit Geräuschen (seit 24.12.2026, Julius' Wunsch)
+
+- **Zentrale > Was läuft** (`laeuft.py`, Karten `#lfHit`, `#lfTop`, `#lfKan`): Treffer ab 20.000 Aufrufen groß oben, die 5 besten Videos aller Kanäle (14 Tage), je Kanal ein Rat
+  (Weitermachen, Noch offen, Ändern, Stoppen, Sammelt noch) aus `gewinner.urteil`. Rechnet nur mit vorhandenen Zahlen und schaltet nichts ab. Hauptkanal, Clipi und Englisch: nur die letzten 30 Tage.
+  Lange Kanäle werden nach den langen Videos beurteilt, ihre Shorts laufen in derselben Zeile mit. „Schauen weiter“ gibt es nur, wo die Zuschauer-Daten verbunden sind (bisher Hauptkanal). Test: `tests/laeuft_test.py`.
+- **Machine Marrow:** Geräusche kommen von selbst aus `tut` und `stroeme` (`pc/technik/geraeusche.py`: Wasser, Zischen, Brummen, Rumpeln, Klacken). In Szene 1 muss sich nach höchstens 0,2 s etwas bewegen (`pruefen.SOFORT`), sonst fällt das Skript durch.
+
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 
 Julius sah im Baukasten „Nur noch wenige Skripte, morgen früh kommen neue“ (Hauptkanal, 2 warten). **Ab jetzt gilt für die tägliche Aufgabe, vor allen Zahlen weiter unten:**

@@ -39,6 +39,7 @@ import abgabe
 import agents
 import ablauf
 import hilfe
+import laeuft
 import ki
 import elevenlabs
 import stimmen
@@ -3098,6 +3099,7 @@ class Handler(BaseHTTPRequestHandler):
             dash["ki"] = store._safe(lambda: ki.summary(store), {})  # KI-Team (17.12.2026), vor dem Ablauf, damit die KI-Bahn stimmt
             dash["ablauf"] = store._safe(lambda: ablauf.build(dash, store.now()), {})  # Ablauf-Übersicht wie n8n (12.12.2026)
             LAST["ablauf"] = dash["ablauf"]  # für den Knopf „Beheben“ (17.12.2026)
+            dash["laeuft"] = store._safe(lambda: laeuft.zeigen(dash["ablauf"].get("kanaele") or []), {})  # Seite „Was läuft“ (24.12.2026)
             dash["hilfe"] = (store.read("hilfe.json", []) or [])[-5:]
             return self.send(200, dash)
         if p == "/api/live":
