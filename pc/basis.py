@@ -13,6 +13,8 @@ import sys
 import time
 import wave
 
+import anfang
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 SCHRIFT = os.path.join(HIER, "..", "fonts", "InterDisplay-Black.otf")
 SR = 44100
@@ -24,6 +26,7 @@ def argumente(**zusatz):
     p = argparse.ArgumentParser()
     for name, w in zusatz.items():
         p.add_argument(w.pop("kurz", "--" + name), **w)
+    p.add_argument("--anfang", choices=["a", "b"], default="a", help="b = zweiter Anfang des Skripts (anfang.py)")
     p.add_argument("--aus", default="ausgabe")
     p.add_argument("--breite", type=int, default=1080)
     p.add_argument("--fps", type=int, default=30)
@@ -205,15 +208,18 @@ def wav(pfad, st):
         f.writeframes((st * 32767).astype("<i2").tobytes())
 
 
-def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal):
-    """Ton schreiben, MP4 bauen, Daten für abgeben.py danebenlegen, Einzelbilder löschen."""
+def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal, ab=()):
+    """Ton schreiben, MP4 bauen, Daten für abgeben.py danebenlegen, Einzelbilder löschen.
+    ab: wann jeder Satz anfängt (Sekunden). Damit sagt die Zentrale später, bei welchem Satz die Leute gehen (dranbleiben.py)."""
     name = daten["datei"]
     ton = os.path.join(ordner, "ton.wav")
     wav(ton, st)
     mp4 = os.path.join(aus, name + ".mp4")
     video(ordner, ton, mp4 + ".teil.mp4", a, anzahl)
     os.replace(mp4 + ".teil.mp4", mp4)
-    felder = {k: daten[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "art", "variante_von") if k in daten}
+    felder = {k: daten[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "art", "variante_von", "anfang") if k in daten}
+    if len(ab):
+        felder["saetze"] = [[round(float(t), 2), s] for t, s in zip(ab, anfang.saetze(daten))]
     with open(os.path.join(aus, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({**felder, "kanal": kanal, "sprache": daten.get("sprache", "en"), "kategorie": daten.get("kategorie", "24"), "fuer_kinder": False,
                    "laenge": round(dauer, 1)}, f, ensure_ascii=False, indent=1)

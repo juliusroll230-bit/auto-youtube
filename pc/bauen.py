@@ -62,10 +62,11 @@ def gebaut(name):
     return any(os.path.exists(os.path.join(AUSGABE, o, name + e)) for o in ("", "abgegeben") for e in (".json",))
 
 
-def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=()):
+def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=()):
     """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert.
     „gewinner“: Familien mit einem Video über 10.000 Aufrufen (gewinner.py), davon werden Varianten gebaut, bei Skripten zuerst.
-    „reihe“: Skriptnamen in der Reihenfolge der Zentrale (kanal_lernen.py: was gut läuft, zuerst). Unbekannte kommen danach."""
+    „reihe“: Skriptnamen in der Reihenfolge der Zentrale (kanal_lernen.py: was gut läuft, zuerst). Unbekannte kommen danach.
+    „anfang_b“: Skripte, die mit ihrem zweiten Anfang gebaut werden sollen (kanal_lernen.anfang)."""
     if kanal == "kugeln":
         n = nummer + 1
         while gebaut(f"kugeln-{n:04d}") or f"kugeln-{n:04d}" in kaputt:
@@ -83,7 +84,7 @@ def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=()):
         if fehler:
             print(f"{os.path.basename(p)} übersprungen: {fehler[0]}", flush=True)
             continue
-        return name, ["--skript", p]
+        return name, ["--skript", p, *(["--anfang", "b"] if name in anfang_b else [])]
     return None
 
 
@@ -148,7 +149,8 @@ def main():
         if not offen:
             break
         kanal = min(offen)[1]
-        was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []], stand[kanal].get("reihe") or [])
+        was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []], stand[kanal].get("reihe") or [],
+                        stand[kanal].get("anfang_b") or [])
         if not was:
             print(f"{stand[kanal]['name']}: kein neues Skript da.", flush=True)
             aus.add(kanal)

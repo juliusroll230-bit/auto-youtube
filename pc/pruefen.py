@@ -10,6 +10,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.join(HIER, "stadt")]
 sys.path.append(os.path.join(HIER, "technik"))
+import anfang  # noqa: E402
 import baukasten  # noqa: E402
 import figur  # noqa: E402
 import formen  # noqa: E402
@@ -31,6 +32,7 @@ def _kopf(d, vorne, f):
     b = d.get("titel_b")                  # zweiter Titel, anderer Aufbau: die Zentrale nimmt beim Hochladen den, der gerade besser läuft
     if b is not None and not (isinstance(b, str) and 8 <= len(b) <= 70 and b != t):
         f.append("titel_b: 8 bis 70 Zeichen und anders als titel")
+    f += anfang.fehler(d)
     t += str(b or "")
     if "–" in t or "—" in t:
         f.append("titel: kein Gedankenstrich")
