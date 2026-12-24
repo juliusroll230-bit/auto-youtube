@@ -112,6 +112,11 @@ um = ablauf.build(dict(d6, relax_channel=dict(d6["relax_channel"], umgebaut="Kin
                        eleven={"has_key": True}, pc=[{"id": "kindheit", "server": "ps1", "lang": True, "woche": 1, "tage": [6], "slots": [17], "geplant": 1}]), now)
 ids = [c["id"] for c in um["kanaele"]]
 assert "wissen" not in ids and {"pxen", "kindheit"} <= set(ids) and um["alte"][-1]["name"] == "Pixelkörper" and "wissen" not in [l["id"] for l in um["lanes"]], ids
+# 24.12.2026: auch Pixel Body ist umgebaut (Size Ladder): keine eigene Bahn mehr, steht bei den alten Kanälen
+r6 = d6["relax_channel"]
+ub = ablauf.build(dict(d6, relax_channel=dict(r6, umgebaut="Kindheit ungekürzt", pxen=dict(r6["pxen"], umgebaut="3D-Vergleiche"))), now)
+assert "pxen" not in [c["id"] for c in ub["kanaele"]] + [l["id"] for l in ub["lanes"]] and [a["name"] for a in ub["alte"][-2:]] == ["Pixelkörper", "Pixel Body"], ub["alte"]
+assert "Pixel Body" in {n["id"]: n for n in next(l for l in ub["lanes"] if l["id"] == "nische")["nodes"]}["kanal"]["info"]
 kn = {n["id"]: n for n in next(l for l in um["lanes"] if l["id"] == "kindheit")["nodes"]}
 assert list(kn) == ["agent", "bauen", "stimme", "upload", "kanal"] and kn["stimme"]["name"] == "Enniah" and kn["agent"]["value"] == "alle 2 Wo.", kn
 assert "jeder zweite Sonntag, 17 Uhr" in kn["upload"]["info"], kn["upload"]

@@ -247,7 +247,7 @@ def pxen_lane(d, now):
     """Pixel Body: dasselbe Pixel-Video mit englischen Texten auf eigenem Kanal (seit 14.12.2026)."""
     r = d.get("relax_channel") or {}
     px = r.get("pxen")
-    if not px:
+    if not px or px.get("umgebaut"):      # der Kanal läuft jetzt als Size Ladder (3D-Vergleiche)
         return None
     name = px.get("name") or "Pixel Body"
     conn, exp = bool(px.get("connected")), bool(px.get("expired"))
@@ -402,7 +402,7 @@ PC_BAHNEN = {
     "kindheit": ("Kindheit ungekürzt", "Lange Videos: das echte Buch hinter deiner Kinderserie", "Claude", "Liest das alte Buch nach und schreibt alle zwei Wochen eine Geschichte.", "Enniah"),
 }
 # Alter Kanal, der für diesen umgebaut wird (Text beim Verbinden)
-PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?", "reich": "Natur-Pixel", "rich": "Nature Pixel", "kindheit": "Pixelkörper"}
+PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?", "reich": "Natur-Pixel", "rich": "Nature Pixel", "kindheit": "Pixelkörper", "nische": "Pixel Body"}
 TAGE = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
 
 
@@ -635,11 +635,13 @@ ALTE_KANAELE = [
 # Erst beendet, wenn die Zentrale ihn wirklich umgebaut hat (durchblick_inbox.umwandeln)
 ALT_PIXELKOERPER = ("wissen", "Pixelkörper", "Körper-Videos im Pixel-Look", "24.12.2026", _PIXEL_AUS, "Geht weiter als Kindheit ungekürzt (lange Videos). Die alten Videos kommen nach und nach auf privat, gelöscht wird nichts.")
 
+ALT_PIXELBODY = ("pxen", "Pixel Body", "Körper-Videos im Pixel-Look auf Englisch", "24.12.2026", _PIXEL_AUS, "Geht weiter als Size Ladder (3D-Vergleiche vom PC). Die alten Videos kommen nach und nach auf privat, gelöscht wird nichts.")
+
 
 def alte_kanaele(d):
     """Beendete Kanäle mit Grund und den letzten bekannten Zahlen (nur wenn der Kanal einmal verbunden war)."""
-    out = []
-    for kid, name, thema, seit, grund, bleibt in ALTE_KANAELE + ([ALT_PIXELKOERPER] if (d.get("relax_channel") or {}).get("umgebaut") else []):
+    out, r = [], d.get("relax_channel") or {}
+    for kid, name, thema, seit, grund, bleibt in ALTE_KANAELE + ([ALT_PIXELKOERPER] if r.get("umgebaut") else []) + ([ALT_PIXELBODY] if (r.get("pxen") or {}).get("umgebaut") else []):
         ch = ((d.get("xk") or {}).get(kid) or {}).get("channel") or {}
         out.append({"id": kid, "name": name, "sub": thema, "seit": seit, "grund": grund, "bleibt": bleibt, "avatar": ch.get("thumbnail") or "",
                     "views": _num(ch.get("views")), "subs": _num(ch.get("subscribers")), "videos": _num(ch.get("videos"))})

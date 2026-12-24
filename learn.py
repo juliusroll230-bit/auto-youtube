@@ -108,7 +108,7 @@ def _belief(w, s, q):
 
 
 def _acc():
-    return {"total": 0.0, "videos": 0, "pct": 0.0, "pn": 0, "subs": 0, "sviews": 0, "sn": 0, "w": 0.0, "s": 0.0, "q": 0.0}
+    return {"total": 0.0, "videos": 0, "pct": 0.0, "pn": 0, "subs": 0, "sviews": 0, "sn": 0, "w": 0.0, "s": 0.0, "q": 0.0, "wp": 0.0, "wn": 0}
 
 
 def _add_video(e, v, score, lr, w):
@@ -120,6 +120,9 @@ def _add_video(e, v, score, lr, w):
     if v.get("avg_pct"):
         e["pct"] += v["avg_pct"]
         e["pn"] += 1
+    if v.get("weiter_pct") is not None and not v.get("lang"):   # wie viele nach dem Anfang dranbleiben (nur Shorts)
+        e["wp"] += v["weiter_pct"]
+        e["wn"] += 1
     if v.get("subs_gained") is not None and v.get("a_views"):   # neue Abos durch dieses Video (YouTube Analytics)
         e["subs"] += v["subs_gained"]
         e["sviews"] += v["a_views"]
@@ -130,6 +133,7 @@ def _finish(e):
     mu, sd = _belief(e["w"], e["s"], e["q"])
     return {"score": e["total"] / e["videos"], "videos": e["videos"],
             "avg_pct": e["pct"] / e["pn"] if e["pn"] else None,
+            "weiter": e["wp"] / e["wn"] if e["wn"] else None,
             "abo_1k": 1000 * e["subs"] / e["sviews"] if e["sviews"] else None, "sn": e["sn"],
             "mu": mu, "sd": sd, "rel": math.exp(mu)}
 
@@ -730,6 +734,7 @@ def feature_summary(fscores):
         rows.append({"key": name, "label": label,
                      "values": [{"value": v, "score": round(s["score"]), "videos": s["videos"],
                                  "avg_pct": round(s["avg_pct"], 1) if s["avg_pct"] else None,
+                                 "weiter": round(s["weiter"], 1) if s.get("weiter") is not None else None,
                                  "abo_1k": round(s["abo_1k"], 2) if s.get("abo_1k") is not None else None,
                                  "rel": round(s["rel"], 2) if s.get("rel") else None,
                                  "chance": round(100 * ch[v]) if v in ch and len(ch) > 1 else None}

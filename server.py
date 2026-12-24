@@ -19,6 +19,7 @@ import base64
 import datetime as dt
 import glob
 import http.client
+import ipaddress
 import json
 import os
 import random
@@ -42,6 +43,7 @@ import stimmen
 import mia
 import nachschub
 import push
+import sicherung
 import videocheck
 import vorschlaege
 import binge
@@ -861,6 +863,22 @@ def script_guard(now=None):
                    + ". Neue kommen jeden Morgen von selbst. Kommen morgen keine, sag Claude Bescheid.")
 
 
+_sicherung_pause = [0.0]
+
+
+def sicherung_tick():
+    """Nächtliche Sicherungskopie. Klappt sie nicht (Platte voll), steht es im Log und der nächste Versuch ist in 3 Stunden."""
+    if time.time() < _sicherung_pause[0]:
+        return
+    try:
+        if sicherung.tick():
+            store.log("ok", "Sicherungskopie von Einstellungen, Verlauf und Lernstand gemacht", agent="publisher")
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        _sicherung_pause[0] = time.time() + 3 * 3600
+        store.log("error", f"Die Sicherungskopie hat nicht geklappt ({type(e).__name__}). Ist die Festplatte voll?", agent="publisher", kind="error")
+
+
 def push_worker():
     """Eigener Faden: jede Minute Push-Prüfungen, Sofort-Meldungen (max. 1/Std.), Tages- und Wochenbericht."""
     store.LISTENERS.append(push.on_log)
@@ -870,6 +888,7 @@ def push_worker():
             script_guard()
         except Exception:  # noqa: BLE001
             traceback.print_exc()
+        sicherung_tick()
         time.sleep(60)
 
 
@@ -1177,6 +1196,12 @@ def refresh_stats():
             videos = yt.video_stats(cfg, ids) if ids else {}
         store.write("stats.json", {"updated_at": store.now().isoformat(timespec="seconds"), "videos": videos})
         own = {u["video_id"] for u in ups if u.get("channel") == "clips"}  # Clip-Kanal zählt nicht zum Hauptkanal
+        import gewinner
+        for key, text in gewinner.nur_neue(gewinner.tiktok(ch.get("title") or "60 Sekunden Wissen", [
+                {"id": u["video_id"], "titel": u.get("title") or "", "aufrufe": videos[u["video_id"]]["views"]} for u in ups
+                if u["video_id"] in videos and u.get("kind") != "clip" and u["video_id"] not in own])):
+            push.alert(key, text, tag="chart_with_upwards_trend")
+            store.log("ok", text, agent="analyst")
         cch = None
         if cfg["clip_token"]:
             try:
@@ -1615,17 +1640,19 @@ def pc_auftritt():
 
 def alte_videos_privat():
     """Umgebauter Kanal mit „alt_privat“ (Julius 23.12.2026: alte Pixelkörper-Videos auf privat, nichts löschen): stellt alles, was vor dem Umbau
-    hochgeladen wurde, einmal auf privat, höchstens 30 am Tag (YouTube-Tageslimit). Nur auf genau dem Kanal, dessen ID in KANAELE steht."""
+    hochgeladen wurde, einmal auf privat, höchstens 30 am Tag (YouTube-Tageslimit). Nur auf genau dem Kanal, dessen ID in KANAELE steht oder beim
+    Umbau gemerkt wurde (Pixel Body, Julius 24.12.2026)."""
     import durchblick_inbox as di
     for kanal, k in di.KANAELE.items():
         x = (store.config().get("xk") or {}).get(kanal) or {}
-        if not k.get("alt_privat") or not x.get("token") or x.get("expired") or x.get("privat_fertig") or time.time() - (x.get("privat_versuch") or 0) < 86400:
+        alt = k.get("alt_privat") or x.get("alt_privat")      # fest eingetragen oder beim Umbau gemerkt
+        if not alt or not x.get("token") or x.get("expired") or x.get("privat_fertig") or time.time() - (x.get("privat_versuch") or 0) < 86400:
             continue
         bis = x.get("privat_bis") or time.time()
         store.xk_set(kanal, privat_versuch=time.time(), privat_bis=bis)
         try:
             cfg = di.zugang(kanal)
-            if yt.channel(cfg)["id"] != k["alt_privat"]:
+            if yt.channel(cfg)["id"] != alt:
                 store.xk_set(kanal, privat_fertig=True)          # ein anderer, neuer Kanal: dort bleibt alles, wie es ist
                 continue
             n, offen = yt.auf_privat(cfg, yt.uploads_vor(cfg, bis))
@@ -1987,7 +2014,7 @@ def post_relax_pixel(manual=False):
     folder = store.path("relax")
     try:
         cfg = store.config()
-        nur_en = not cfg["relax_token"]          # Pixelkörper ist umgebaut, nur Pixel Body läuft weiter (Test bis 30.12.2026)
+        nur_en = not cfg["relax_token"]          # Pixelkörper ist umgebaut; ist auch Pixel Body umgebaut (24.12.2026), endet hier alles
         if not _pixel_token(cfg):
             return False
         ups = (store.read("relax.json", {}) or {}).get("uploads") or []
@@ -2867,6 +2894,10 @@ def scheduler():
 
 # --- Website -----------------------------------------------------------------
 
+FALSCHE_ADRESSE = ("Diese Adresse kennt die Shorts-Zentrale nicht. Bitte öffne sie über die Adresse deines Servers im Heimnetz, "
+                   "zum Beispiel mit der IP-Adresse und :8090 dahinter.")
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "ShortsZentrale"
 
@@ -2886,6 +2917,25 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("WWW-Authenticate", 'Basic realm="Shorts-Zentrale"')
         self.end_headers()
         return False
+
+    def adresse_ok(self):
+        """Wurde die Zentrale über ihre eigene Adresse geöffnet? Eine fremde Webseite kann ihren Namen auf eine Adresse im Heimnetz umbiegen
+        (DNS-Rebinding) und sähe dann aus wie die Zentrale. IP-Adressen und Namen aus dem Heimnetz kann sie nicht nachmachen.
+        Mit gesetztem PASSWORD ist das egal, dann kommt niemand ohne Passwort rein. Eigener Name im Internet: ERLAUBTE_HOSTS=name1,name2."""
+        host = (self.headers.get("Host") or "").strip().lower()
+        if PASSWORD or not host:          # Browser schicken Host immer mit
+            return True
+        name = urllib.parse.urlsplit("//" + host).hostname or ""
+        try:
+            ipaddress.ip_address(name)
+            return True
+        except ValueError:
+            pass
+        name = name.rstrip(".")
+        eigene = {urllib.parse.urlsplit(store.config().get("base_url") or "").hostname or ""}
+        eigene |= {n.strip().lower() for n in os.environ.get("ERLAUBTE_HOSTS", "").split(",")}
+        return bool(name) and ("." not in name or name.endswith((".local", ".lan", ".home", ".internal", ".home.arpa", ".fritz.box", ".localhost"))
+                               or name in eigene)
 
     def fremde_seite(self):
         """Kommt der Befehl von einer anderen Webseite (CSRF)? Browser schicken bei jedem POST „Origin“ mit, Programme (PC, ntfy) nicht."""
@@ -2964,6 +3014,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/webhook/"):
             return self.send(200, {"ok": True, "info": "Shorts-Zentrale: Video-Webhook. Videos per POST schicken."})
+        if not self.adresse_ok():
+            return self.send(403, FALSCHE_ADRESSE, "text/plain; charset=utf-8")
         if not self.authorized():
             return
         p = self.path.split("?")[0]
@@ -3327,6 +3379,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, pc_status.melden(self.rfile.read(n)))
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
+        if path == "/api/pc/sicherung":   # Sicherung ohne Zugänge für den PC (24.12.2026), gleicher Schlüssel
+            import durchblick_inbox as di
+            n = int(self.headers.get("Content-Length") or 0)
+            if not di.key_ok(di.bearer(self.headers.get("Authorization"))):
+                return self.send(401, {"ok": False, "fehler": "Schlüssel falsch"})
+            if n > 2048:
+                return self.send(413, {"ok": False, "fehler": "Anfrage zu groß"})
+            self.wegwerfen(n)
+            try:
+                inhalt = base64.b64encode(sicherung.fuer_pc()).decode()
+            except (OSError, RuntimeError) as e:
+                store.log("warn", f"Sicherung für den PC hat nicht geklappt ({type(e).__name__})", agent="publisher")
+                return self.send(500, {"ok": False, "fehler": "Sicherung hat nicht geklappt"})
+            sicherung.pc_geholt()
+            return self.send(200, {"ok": True, "zip": inhalt})
         if path in ("/api/pc/stimme", "/api/pc/stand"):   # Stimme und Vorrat für Blender-Videos: gleicher Schlüssel wie die Annahme
             import durchblick_inbox as di
             import pc_stimme
@@ -3348,6 +3415,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(503, {"ok": False, "fehler": f"{e}. Das Video wartet, die Ersatz-Stimme spricht hier nie."})
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
+        if not self.adresse_ok():
+            return self.send(403, {"error": FALSCHE_ADRESSE})
         if self.fremde_seite():
             return self.send(403, {"error": "Diese Anfrage kommt von einer fremden Seite. Bitte die Zentrale direkt öffnen."})
         if not self.authorized():
@@ -3494,6 +3563,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True})
         if p == "/api/pxen/connect":
             cfg = store.config()
+            if cfg.get("pxen_umgebaut"):
+                return self.send(400, {"error": f"Pixel Body ist jetzt der Kanal für {cfg['pxen_umgebaut']}. Verbinde ihn im Baukasten unter Kanal hinzufügen."})
             if not (cfg["client_id"] and cfg["client_secret"] and cfg["refresh_token"]):
                 return self.send(400, {"error": "Bitte zuerst deinen Hauptkanal verbinden."})
             status["connect_pxen"] = {"status": "start"}

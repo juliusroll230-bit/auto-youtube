@@ -53,6 +53,15 @@ Julius 23.12.: „In dieser Stadt“ auf Deutsch in einem Look, den sonst keiner
   Urteil über die Nische hier schon nach 8 bis 12 Videos (`gewinner.LANG_AB`). **Tägliche Aufgabe:** höchstens ein neues langes Thema pro Woche (beide Sprachen), nur wenn je Kanal weniger als 4 ungesendete da sind, jede Tatsache mit zwei gelesenen Quellen.
 - Tests: `tests/gewinner_test.py`, `tests/serverbau_test.py`, `tests/ps1_test.py`, dazu die Tests unten bei „Videos vom PC“.
 
+## Pixel Body ist jetzt Size Ladder, TikTok ab 20.000 Aufrufen (seit 24.12.2026, Julius' Entscheidung, gilt vor allen Pixelkörper-Abschnitten)
+
+- **Pixel Body** (Julius: „Ja, jetzt umbauen“): `KANAELE["nische"]["umbau"] = "pxen"`. Beim Start zieht die Verbindung einmal um (`umwandeln`, `EIGENER_PLATZ`), die Kanal-ID wird gemerkt (`xk.nische.alt_privat`)
+  und die alten Pixel-Videos gehen auf privat (30 am Tag, nichts wird gelöscht). Pixelkörper und Pixel Body posten damit nichts mehr.
+  **Tägliche Aufgabe: keine Skripte mehr nach `pixelkoerper/`**, dafür den Vorrat in `pc/vergleich/skripte/` halten (Size Ladder, 2 am Tag, eine Woche).
+- **TikTok:** Hat ein Video 20.000 Aufrufe (`gewinner.TIKTOK_AB`, alle Kanäle aus `KANAELE` und der Hauptkanal), kommt einmal ein Push. Claude schreibt dann vom selben Thema eine Fassung mit 65 bis 80 Sekunden
+  und weitere in der gleichen Art, für ein TikTok-Konto nur für diese Nische. TikTok bezahlt nur eigene Videos über 1 Minute auf persönlichen Konten (Inhaber ab 18, 10.000 Follower, 100.000 Aufrufe in 30 Tagen, keine Werbung).
+  Vorher keine 1-Minuten-Fassungen auf Verdacht und nicht mehr als ein TikTok-Konto. Tests: `tests/gewinner_test.py`, `tests/serverbau_test.py`, `tests/durchblick_server_test.py`.
+
 ## Videos vom PC: Kugel-Mühle, In this town, 3D-Vergleiche, dazu mehrere TikTok-Konten (seit 22.12.2026, Julius' Wunsch, gilt vor allen Abschnitten zu Natur-Pixel, Nature Pixel, „Wie wird das gebaut?“ und „How Is It Built?“)
 
 Julius 22.12.: Natur- und Bau-Kanäle nicht mehr posten, dafür ein Kugel-Kanal (Zahnrad in der Glaskugel, jedes Quetschen verdoppelt), ein Kanal „In this town“ mit Sonnet-Agent
@@ -1475,3 +1484,14 @@ Julius 21.12.: Fertige Blender-Videos kommen vom PC in die Zentrale, er gibt sie
 - Schlüssel `durchblick_key` nur in der Konfiguration (`ensure_key`), sichtbar nur für angemeldete Zentrale-Nutzer (Reiter Durchblick, Karte „Schlüssel für den PC“). Nie ins Repo, in Logs oder in den Chat schreiben.
 - Reiter Kanäle > Durchblick (`#durchblick`): Vorschau, Freigeben, Ablehnen, Verlauf (`/api/durchblick/liste`, `/durchblick/video/<name>.mp4`). `server.durchblick_worker` lädt jede Minute fällige Videos über die YouTube-Verbindung `xk.durchblick` hoch (`yt.upload`, kein Abspann, Link-Filter wie überall). Videos „für Kinder“ lädt die App nie selbst hoch.
 - Tests: `tests/durchblick_inbox_test.py`, `tests/durchblick_server_test.py`.
+
+## Schutz, Sicherungskopie und „schauen weiter“ (seit 24.12.2026, Julius fand die Ideen aus der zweiten Meinung gut)
+
+- **Zugänge:** `store.GEHEIM` (config.json, social.json, buffer.json) schreibt `store.write` immer nur für die App lesbar. Neue Datei mit Zugängen dort eintragen.
+- **Adresse:** Ohne PASSWORD nimmt die Zentrale nur Anfragen an ihre eigene Adresse an (`Handler.adresse_ok`: IP, Namen aus dem Heimnetz, die gemerkte `base_url`, `ERLAUBTE_HOSTS`). Schützt vor fremden Webseiten, die ihren Namen ins Heimnetz umbiegen.
+- **Sicherung** (`sicherung.py`): jede Nacht ab 3 Uhr `<DATA>/sicherung/sicherung-JJJJ-MM-TT.zip` (alle .json, 7 Tage). `pc/sichern.py` holt einmal am Tag eine Fassung **ohne Zugänge** auf den PC (`/api/pc/sicherung`, 14 Tage).
+  Neue Config-Felder mit Zugängen brauchen token, key, secret, topic oder passw im Namen, sonst kämen sie in die PC-Fassung. Karte „Sicherungskopie“ unter Kanäle.
+- **„Schauen weiter“** (`weiter_pct` = engagedViews / views, `yt.analytics_summary`): nur Shorts, im Reiter Zuschauer, an jedem Video und je Gruppe unter „Was am besten funktioniert“. Es ist nicht genau „Angesehen oder weggewischt“ aus YouTube Studio.
+  Bei neuen Skripten zuerst auf diese Zahl schauen (sie misst den Anfang), dann auf die Aufrufe. Das Lernsystem rechnet weiter mit Aufrufen und Ø angesehen.
+- **Neue Nischen** (Julius 24.12.): Läuft eine Nische bei anderen richtig gut, Julius Bescheid sagen oder Testvideos bauen. Jede neue Nische bekommt einen eigenen Kanal, höchstens eine neue gleichzeitig, Entscheidung nach 20 bis 30 Videos.
+- Test: `tests/schutz_test.py`.

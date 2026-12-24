@@ -40,7 +40,7 @@ KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town"},
-    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "auftritt": "Size Ladder"},
+    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder"},
     "schief": {"name": "Schiefstadt", "freigabe": False, "slots": (15, 20), "umbau": "gebaut", "auftritt": "Schiefstadt", "sprache": "de", "server": "ps1"},
     "reich": {"name": "Klotz und Kohle", "freigabe": False, "slots": (17,), "tage": (5,), "umbau": "natur", "auftritt": "Klotz und Kohle", "sprache": "de", "server": "ps1", "lang": True},
     "rich": {"name": "Blocky Billions", "freigabe": False, "slots": (20,), "tage": (6,), "woche": 0, "umbau": "nature", "auftritt": "Blocky Billions", "sprache": "en", "server": "ps1", "lang": True},
@@ -91,30 +91,37 @@ def set_einstellungen(kanal, freigabe=None, pause=None):
     return einstellungen(kanal)
 
 
+# Alte Kanäle mit eigenem Platz in der Konfiguration (<id>_token, <id>_expired, <id>_umgebaut) statt in „xk“: Datei mit den Kanaldaten
+EIGENER_PLATZ = {"relax": "relaxchannel.json", "pxen": "pxenchannel.json"}
+
+
 def umwandeln():
     """Einmal beim Start: Ist der alte Kanal („umbau“) noch verbunden und der neue nicht, gehört die Verbindung ab jetzt dem neuen. Gibt die Namen zurück."""
     fertig = []
     with store.LOCK:
         cfg = store.config()
-        xk, relax = dict(cfg.get("xk") or {}), False
+        xk, felder = dict(cfg.get("xk") or {}), {}
         for kanal, k in KANAELE.items():
-            if k.get("umbau") == "relax":        # der alte Pixelkörper-Kanal hat noch einen eigenen Platz in der Konfiguration
-                alt = {"token": cfg.get("relax_token")}
-            else:
-                alt = xk.get(k.get("umbau")) or {}
-            if not alt.get("token") or (xk.get(kanal) or {}).get("token"):
+            alt_id = k.get("umbau")
+            platz = EIGENER_PLATZ.get(alt_id)
+            alt = {"token": cfg.get(alt_id + "_token"), "expired": cfg.get(alt_id + "_expired")} if platz else xk.get(alt_id) or {}
+            # Pixel Body (Julius 24.12.2026: „Ja, jetzt umbauen“) endet auch, wenn seine Verbindung gerade abgelaufen ist
+            abgelaufen = alt_id == "pxen" and not alt.get("token") and bool(alt.get("expired"))
+            if not (alt.get("token") or abgelaufen) or (xk.get(kanal) or {}).get("token"):
                 continue
-            info = store.read("relaxchannel.json" if k["umbau"] == "relax" else f"xkchannel_{k['umbau']}.json", None)
+            info = store.read(platz or f"xkchannel_{alt_id}.json", None)
             if info:
                 store.write(f"xkchannel_{kanal}.json", info)
-            xk[kanal] = {**(xk.get(kanal) or {}), "token": alt["token"], "expired": False}
-            if k["umbau"] == "relax":
-                relax = True
+            xk[kanal] = {**(xk.get(kanal) or {}), "token": alt.get("token") or None, "expired": abgelaufen}
+            if alt_id == "pxen" and (info or {}).get("id"):
+                xk[kanal]["alt_privat"] = info["id"]      # die alten Pixel-Videos dieses Kanals gehen auf privat, siehe server.alte_videos_privat()
+            if platz:
+                felder.update({alt_id + "_token": "", alt_id + "_expired": False, alt_id + "_umgebaut": k["name"]})
             else:
-                xk.pop(k["umbau"])
-            fertig.append((k["name"], (info or {}).get("title") or k["umbau"]))
+                xk.pop(alt_id)
+            fertig.append((k["name"], (info or {}).get("title") or alt_id))
         if fertig:
-            store.save_config(xk=xk, **({"relax_token": "", "relax_expired": False, "relax_umgebaut": KANAELE["kindheit"]["name"]} if relax else {}))
+            store.save_config(xk=xk, **felder)
     return fertig
 
 

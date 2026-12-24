@@ -20,10 +20,12 @@ sys.path.insert(0, HIER)
 import abgeben  # noqa: E402
 import melden  # noqa: E402
 import pruefen  # noqa: E402
+import sichern  # noqa: E402
 import stimme  # noqa: E402
 
 AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", "videos"))
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
+SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
 BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
@@ -135,6 +137,7 @@ def main():
     stand_schreiben(stand)
     if a.stand:
         return 0
+    sichern.holen(SICHERUNG)
     while fertig < a.hoechstens:
         # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
         offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)

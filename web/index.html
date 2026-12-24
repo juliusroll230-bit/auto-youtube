@@ -2459,6 +2459,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           </div>
         </div>
       </div>
+      <div class="card" id="bkCard">
+        <div class="card-h"><div><h2>Sicherungskopie</h2><div class="sub"></div></div></div>
+        <div class="card-b"><p class="muted" id="bkSub" style="margin:0"></p></div>
+      </div>
       <div class="card shc">
         <div class="card-h"><div><h2>Für TikTok und Instagram</h2><div class="sub" id="shcSub">Clip herunterladen, Text kopieren, in der App posten und hier abhaken.</div></div>
           <div class="seg" role="group" aria-label="Clips filtern"><button type="button" aria-pressed="true" data-shf="offen">Offen</button><button type="button" aria-pressed="false" data-shf="alle">Alle</button></div></div>
@@ -3095,7 +3099,17 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var views = withStats.reduce(function (a, v) { return a + (v.views || 0); }, 0);
     var pcts = d.posted.filter(function (v) { return v.avg_pct != null; });
     var durs = d.posted.filter(function (v) { return v.avg_dur != null; });
+    function weiter(von, bis) {   // Anteil, der bei Shorts dranbleibt, nach Aufrufen gewichtet, Upload vor „von“ bis „bis“ Tagen
+      var a = 0, b = 0;
+      d.posted.forEach(function (v) {
+        var t = v.posted_at ? (Date.now() - new Date(v.posted_at)) / 864e5 : -1;
+        if (v.lang || v.weiter_pct == null || !v.a_views || t < von || t >= bis) return;
+        a += v.a_views * v.weiter_pct; b += v.a_views;
+      });
+      return b ? a / b : null;
+    }
     return {
+      weiter: weiter(0, 14), weiterVor: weiter(14, 28),
       has: withStats.length > 0, views: views,
       avgPct: pcts.length ? pcts.reduce(function (a, v) { return a + v.avg_pct; }, 0) / pcts.length : null,
       avgDur: durs.length ? durs.reduce(function (a, v) { return a + v.avg_dur; }, 0) / durs.length : null
@@ -3455,7 +3469,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       picker.appendChild(b);
     });
     var one = sorted.find(function (v) { return v.video_id === S.one; });
-    $("oneSub").textContent = one.title + " · " + nf.format(one.views || 0) + " Aufrufe · " + pct(one.avg_pct) + " angesehen";
+    $("oneSub").textContent = one.title + " · " + nf.format(one.views || 0) + " Aufrufe · " + pct(one.avg_pct) + " angesehen" + (one.weiter_pct != null && !one.lang ? " · " + Math.round(one.weiter_pct) + " % schauen weiter" : "");
     $("oneLink").hidden = !ytUrl(one); if (ytUrl(one)) $("oneLink").href = ytUrl(one);
     var pts = one.curve.map(function (p) { return { x: p[0], y: p[1] * 100 }; });
     var sl = sentenceLoss(one), dur = one.duration || (one.seconds || 30);
@@ -3536,7 +3550,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       g.values.forEach(function (x) {
         col.appendChild(h("div", { cls: "lr" + (x.value === best ? " best" : "") }, [
           h("b", { text: nice(x.value) + (x.value === best ? " ★" : "") }),
-          h("span", { cls: "meta", text: (x.rel != null && g.key !== "abo" && g.key !== "abo_text" ? String(x.rel).replace(".", ",") + "× Schnitt · " : nf.format(x.score) + " · ") + x.videos + " Vid." + (x.avg_pct != null ? " · " + Math.round(x.avg_pct) + " %" : "") + (x.chance != null && g.key !== "abo" && g.key !== "abo_text" ? " · " + x.chance + " % sicher" : "") + (x.abo_1k != null && (g.key === "abo" || g.key === "abo_text") ? " · " + String(x.abo_1k).replace(".", ",") + " Abos/1.000" : "") }),
+          h("span", { cls: "meta", text: (x.rel != null && g.key !== "abo" && g.key !== "abo_text" ? String(x.rel).replace(".", ",") + "× Schnitt · " : nf.format(x.score) + " · ") + x.videos + " Vid." + (x.avg_pct != null ? " · " + Math.round(x.avg_pct) + " %" : "") + (x.weiter != null ? " · " + Math.round(x.weiter) + " % schauen weiter" : "") + (x.chance != null && g.key !== "abo" && g.key !== "abo_text" ? " · " + x.chance + " % sicher" : "") + (x.abo_1k != null && (g.key === "abo" || g.key === "abo_text") ? " · " + String(x.abo_1k).replace(".", ",") + " Abos/1.000" : "") }),
           h("div", { cls: "bar" }, [h("i", { style: "width:" + Math.max(2, Math.round(100 * val(x) / max)) + "%" })])
         ]));
       });
@@ -5457,6 +5471,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   function renderSideChannels(d) {
     var grp = $("ngCh"), add = $("navAlt");   // neue Kanäle stehen vor „Alte Kanäle“ und „Kanal hinzufügen“
+    var RC = d.relax_channel || {}, aus = { wissen: RC.umgebaut, pxen: (RC.pxen || {}).umgebaut };   // umgebaute Kanäle stehen nur noch bei den alten
+    Object.keys(aus).forEach(function (id) { var a = grp.querySelector('a[data-ch="' + id + '"]'); if (a) a.style.display = aus[id] ? "none" : ""; });
     zbChans(d).forEach(function (c) {
       var a = grp.querySelector('a[data-ch="' + c.id + '"]');
       if (!a) {
@@ -6519,7 +6535,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           v.avg_pct != null ? h("span", { cls: "badge r", text: Math.round(v.avg_pct) + " %" }) : null
         ]),
         h("div", { cls: "t", text: v.title || v.slug }),
-        h("div", { cls: "m" }, [chip(v.niche), v.posted_at ? fDayS.format(new Date(v.posted_at)) : "", v.likes != null ? "· ♥ " + nf.format(v.likes) : ""]),
+        h("div", { cls: "m" }, [chip(v.niche), v.posted_at ? fDayS.format(new Date(v.posted_at)) : "", v.likes != null ? "· ♥ " + nf.format(v.likes) : "", v.weiter_pct != null && !v.lang ? "· " + Math.round(v.weiter_pct) + " % schauen weiter" : ""]),
         v.avg_pct != null ? h("div", { cls: "keep", title: "Ø angesehen" }, [h("i", { style: "width:" + Math.min(100, v.avg_pct) + "%" })]) : null
       ]);
       if (!ytUrl(v)) card.removeAttribute("href");
@@ -6781,7 +6797,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     } else {
       relaxConnectUI(d, r);
     }
-    g.appendChild(r);
+    if (!pixelAus(d)) g.appendChild(r);
     // TikTok und Instagram
     [["tiktok", "tt", "TikTok", "https://www.tiktok.com/@"], ["instagram", "ig", "Instagram", "https://www.instagram.com/"]].forEach(function (P) {
       var name = so[P[0]] || "", done = list.filter(function (x) { return (x[1].shared || {})[P[0]]; }).length;
@@ -6974,10 +6990,16 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (!(q.items || []).length) box.appendChild(h("p", { cls: "shempty", text: "Noch nichts in der Warteschlange." }));
     cqCheck();
   }
+  function renderSicherung(B) {
+    var tag = function (s) { return fDayS.format(new Date(s.length > 10 ? s : s + "T12:00")); };
+    $("bkSub").textContent = (B.tag ? "Am Server: zuletzt " + tag(B.tag) + " (die letzten 7 Tage bleiben)." : "Am Server: noch keine, die erste kommt heute Nacht um 3 Uhr.")
+      + (B.pc ? " Auf dem PC: zuletzt " + tag(B.pc) + "." : " Auf dem PC: noch keine. Sie kommt von selbst, sobald dein PC Videos baut.") + " In der Kopie auf dem PC stehen keine Zugänge.";
+  }
   // Push-Nachrichten über ntfy.sh (push.py): QR-Code, 3 Schritte, Test, Einstellungen
   function renderPush(d) {
     var P = d.push || {}, acts = $("pushActs");
     if (!acts) return;
+    renderSicherung(d.sicherung || {});
     $("pushSub").textContent = P.on ? "Tagesbericht um " + P.hour + " Uhr, Wichtiges sofort (höchstens 1 pro Stunde), sonntags um 18 Uhr der Wochenbericht" : "Ausgeschaltet. Es wird nichts gesendet.";
     $("pushTopic").textContent = P.topic || "–";
     var qr = $("pushQr");
@@ -8281,8 +8303,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
 
   // ---------- Quiet Corner (Entspannungskanal) ----------
   // Verbinden des Entspannungskanals (Kanäle-Karte und Reiter Quiet Corner): immer sichtbare Rückmeldung
+  function pixelAus(d) { var Q = d.relax_channel || {}; return !!(Q.umgebaut && (Q.pxen || {}).umgebaut); }   // beide Pixel-Kanäle sind umgebaut (24.12.2026)
   function relaxConnectUI(d, into) {
     var rl = d.connect_relax || { status: "idle" }, RC = d.relax_channel || {}, preview = !S.live;
+    if (pixelAus(d)) {
+      into.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm", href: "#durchblick", text: "Zu den neuen Kanälen" })]));
+      return;
+    }
     if (rl.status === "code") {
       into.appendChild(h("p", { text: "Schritt 1: Google-Seite öffnen und anmelden. Schritt 2: Diesen Code eingeben und bei Google deinen dritten Kanal (" + qcName(d) + ", früher Quiet Corner) wählen:" }));
       into.appendChild(h("div", { cls: "code", text: rl.user_code }));
@@ -8309,7 +8336,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var st = clear($("qcState"));
     if (!Q.connected) {
       st.appendChild(h("span", { cls: "dot", style: "background:var(--err)" }));
-      st.appendChild(h("p", { cls: "msg", text: Q.expired ? "Die Verbindung zum Kanal ist abgelaufen. Einmal neu verbinden, dann läuft alles weiter." : "Noch nicht verbunden. Unten auf „Dritten Kanal verbinden“ klicken und bei Google den Kanal " + qcName(d) + " (früher Quiet Corner) wählen." }));
+      st.appendChild(h("p", { cls: "msg", text: pixelAus(d) ? "Hier wird nichts mehr gepostet. Pixelkörper ist jetzt " + Q.umgebaut + ", Pixel Body ist jetzt Size Ladder (3D-Vergleiche)." : Q.expired ? "Die Verbindung zum Kanal ist abgelaufen. Einmal neu verbinden, dann läuft alles weiter." : "Noch nicht verbunden. Unten auf „Dritten Kanal verbinden“ klicken und bei Google den Kanal " + qcName(d) + " (früher Quiet Corner) wählen." }));
       var cw = h("div", { cls: "qc-connect" }); st.appendChild(cw); relaxConnectUI(d, cw);
     } else {
       st.appendChild(h("span", { cls: "dot", style: "background:" + (Q.error_text ? "var(--warn, #e7c98f)" : "var(--ok)") }));
@@ -8664,7 +8691,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
     zuschauer: { name: "Zuschauer", subs: [["best", "Was am besten funktioniert", ["@Lernmodus", "@Was am besten", "@Thumbnails"]], ["kompass", "Nischen-Kompass", ["#kompass"]], ["vorbilder", "Vorbilder", ["#vorbilder"]], ["hook", "Hook-Prüfung", ["@Hook-Prüfung"]], ["binge", "Mehr Videos am Stück", ["#bgCard", "#kmCard"]], ["abschalten", "Wo sie abschalten", ["#zSetup", "#zData"]]] },
-    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
+    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
   };
   var ALIAS = { plan: "hauptkanal/plan", videos: "hauptkanal/videos", gepostet: "hauptkanal/videos", bestenliste: "hauptkanal/videos", sendeplan: "hauptkanal/plan", einreichen: "kampagnen/einreichen", community: "hauptkanal/community", posts: "hauptkanal/community" };
   var GICON = {
@@ -8858,8 +8885,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var hooks = d.posted.filter(function (v) { return v.hook_check && v.hook_check.max; });
       var hk = hooks.length ? hooks.reduce(function (a, v) { return a + v.hook_check.score / v.hook_check.max; }, 0) / hooks.length * 8 : null;
       return [kpTile("Ø angesehen", T.avgPct != null ? Math.round(T.avgPct) + " %" : null, T.avgPct != null ? "der Videolänge" : "Zuschauer-Daten fehlen"),
-        kpTile("Liebling", L.off ? "aus" : L.favorite || null, "bestes Thema laut Lernmodus"),
-        kpTile("Bewertete Videos", nf.format(rated), "fließen ins Lernen ein"),
+        kpTile("Schauen weiter", T.weiter != null ? Math.round(T.weiter) + " %" : null, T.weiter != null ? "der Shorts-Starts, 14 Tage" + (T.weiterVor != null ? ", davor " + Math.round(T.weiterVor) + " %" : "") : d.analytics && d.analytics.connected ? "kommt mit den nächsten Zahlen" : "Zuschauer-Daten fehlen"),
+        kpTile("Liebling", L.off ? "aus" : L.favorite || null, "bestes Thema aus " + nf.format(rated) + " Videos"),
         kpTile("Hook-Note", hk != null ? nf1.format(hk) + " / 8" : null, "Ø der ersten 3 Sekunden")];
     }
     if (pg === "kanal") {
@@ -9056,6 +9083,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
     { q: "#pushCard", what: "Schickt dir Tagesbericht und wichtige Meldungen kostenlos aufs Handy, über die App ntfy.",
       st: function (d) { var P = d.push || {}; return P.on && P.topic ? ["ok", "Läuft", "Bericht um " + P.hour + " Uhr", P.pending ? stNum(P.pending, "Meldung wartet", "Meldungen warten") : null] : ["off", "Aus", "nichts wird gesendet"]; } },
+    { q: "#bkCard", what: "Jede Nacht eine Kopie von Einstellungen, Verlauf und Lernstand. Geht die Festplatte kaputt, ist nicht alles weg.",
+      st: function (d) { var B = d.sicherung || {}; return B.ok ? [B.pc_ok ? "ok" : "warn", B.pc_ok ? "Läuft" : "Nur am Server", stNum(B.anzahl, "Kopie", "Kopien")] : ["warn", "Fehlt", "die erste kommt heute Nacht"]; } },
     { q: "#abCard", what: "Späte Sendeplätze, die auf dem Hauptkanal kaum Aufrufe bekommen, gehen an Clipi für Kampagnen-Clips, die Geld bringen.",
       st: function (d) { var A = d.abgabe || {}; if (!A.on) return ["off", "Aus", "Einstellung im Publisher"]; if (!A.connected) return ["warn", "Wartet", "Clip-Kanal fehlt"];
         return [A.ready ? "ok" : "warn", A.ready ? "Läuft" : "Wartet", stNum(A.ready, "Clip bereit", "Clips bereit"), A.slots && A.slots.length ? "ab " + A.slots[0] + " Uhr" : null]; } },

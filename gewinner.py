@@ -14,6 +14,7 @@ import time
 import store
 
 AB = 10_000               # ab so vielen Aufrufen ist ein Video ein Gewinner
+TIKTOK_AB = 20_000        # ab so vielen Aufrufen geht die Nische auf TikTok weiter, mit Fassungen über 1 Minute (Julius 24.12.2026)
 REIF = 48 * 3600          # Aufrufe nach 2 Tagen zählen zum Vergleichen, vorher ist ein Video noch zu jung
 FERTIG = 8                # so viele Varianten werden angesehen, bevor eine Familie als ausgelaufen gilt
 MUEDE = 500               # laufen sie (Mitte) nicht besser als das und nicht besser als die anderen Videos, ist Schluss
@@ -100,6 +101,22 @@ def _zahl(x):
     return f"{int(x):,}".replace(",", ".")
 
 
+def tiktok(kanal_name, vids):
+    """Meldung ab TIKTOK_AB: vids mit id, titel, aufrufe. TikTok bezahlt nur eigene Videos über 1 Minute (ab 18 Jahren, 10.000 Follower)."""
+    return [(f"tiktok:{v['id']}", f"{kanal_name}: „{v['titel']}“ hat {_zahl(v['aufrufe'])} Aufrufe. Zeit für TikTok: Claude macht daraus eine Fassung über 1 Minute.")
+            for v in vids if v["aufrufe"] >= TIKTOK_AB]
+
+
+def nur_neue(neu):
+    """Jede Neuigkeit kommt nur einmal, auch nach einem Neustart."""
+    with store.LOCK:
+        schon = store.read(GEMELDET, []) or []
+        neu = [x for x in neu if x[0] not in schon]
+        if neu:
+            store.write(GEMELDET, (schon + [k for k, _ in neu])[-500:])
+    return neu
+
+
 def messen(stats, now=None):
     """Aufrufe holen. stats(kanal, [video_id]) -> {video_id: Aufrufe}. Gibt Neuigkeiten zurück, jede nur einmal:
     [(Schlüssel, Text)] (neuer Gewinner, neues Urteil)."""
@@ -127,13 +144,9 @@ def messen(stats, now=None):
         vids = videos(kanal)
         for g in aktiv(vids):
             neu.append((f"gewinner:{kanal}:{g['familie']}", f"{k['name']}: „{g['titel']}“ hat {_zahl(g['aufrufe'])} Aufrufe. Ab jetzt kommen Varianten davon."))
+        neu += tiktok(k["name"], vids)
         ab, bis = grenzen(kanal)
         u = urteil(vids, ab, bis)
         if u["stand"] != "sammelt" and not (u["stand"] == "laeuft" and u["n"] < ab):
             neu.append((f"urteil:{kanal}:{u['stand']}:{u['bis']}", f"{k['name']} nach {u['n']} Videos. {u['text']}"))
-    with store.LOCK:
-        schon = store.read(GEMELDET, []) or []
-        neu = [x for x in neu if x[0] not in schon]
-        if neu:
-            store.write(GEMELDET, (schon + [k for k, _ in neu])[-500:])
-    return neu
+    return nur_neue(neu)

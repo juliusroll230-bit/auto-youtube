@@ -98,14 +98,23 @@ store.save_config(xk={"gebaut": {"token": {"t": 7}}})
 store.write("xkchannel_gebaut.json", {"id": "UC9", "title": "Wie wird das gebaut?"})
 assert ("Schiefstadt", "Wie wird das gebaut?") in di.umwandeln() and store.config()["xk"]["schief"]["token"] == {"t": 7} and "gebaut" not in store.config()["xk"]
 assert sb.stand()["Schiefstadt"][0] is True
-# Pixelkörper wird Kindheit ungekürzt: die Verbindung zieht einmal um, danach nie wieder
+# Pixelkörper wird Kindheit ungekürzt, Pixel Body wird Size Ladder: die Verbindungen ziehen einmal um, danach nie wieder
 store.save_config(relax_token={"t": 8}, pxen_token={"t": 9})
 store.write("relaxchannel.json", {"id": "UC8", "title": "Pixelkörper"})
-assert di.umwandeln() == [("Kindheit ungekürzt", "Pixelkörper")] and di.umwandeln() == []
+store.write("pxenchannel.json", {"id": "UC10", "title": "Pixel Body"})
+assert di.umwandeln() == [("3D-Vergleiche", "Pixel Body"), ("Kindheit ungekürzt", "Pixelkörper")] and di.umwandeln() == []
 cfg = store.config()
-assert cfg["xk"]["kindheit"]["token"] == {"t": 8} and not cfg["relax_token"] and cfg["pxen_token"] == {"t": 9} and cfg["relax_umgebaut"] == "Kindheit ungekürzt"
-assert store.read("xkchannel_kindheit.json", {})["id"] == "UC8"
-store.xk_set("kindheit", token=None)
+assert cfg["xk"]["kindheit"]["token"] == {"t": 8} and not cfg["relax_token"] and cfg["relax_umgebaut"] == "Kindheit ungekürzt" and "alt_privat" not in cfg["xk"]["kindheit"]
+assert cfg["xk"]["nische"] == {"token": {"t": 9}, "expired": False, "alt_privat": "UC10"} and not cfg["pxen_token"] and cfg["pxen_umgebaut"] == "3D-Vergleiche"
+assert store.read("xkchannel_kindheit.json", {})["id"] == "UC8" and store.read("xkchannel_nische.json", {})["id"] == "UC10" and di.zugang("nische")["refresh_token"] == {"t": 9}
+# War die Verbindung von Pixel Body abgelaufen, endet er trotzdem; der neue Kanal wartet aufs Verbinden und weiß noch, wessen alte Videos privat werden
+store.save_config(xk={}, pxen_token="", pxen_expired=True, pxen_umgebaut="")
+assert di.umwandeln() == [("3D-Vergleiche", "Pixel Body")] and di.umwandeln() == []
+cfg = store.config()
+assert cfg["xk"]["nische"] == {"token": None, "expired": True, "alt_privat": "UC10"} and not cfg["pxen_expired"] and cfg["pxen_umgebaut"] and di.zugang("nische") is None
+assert store.xk_state()["nische"] == {"connected": False, "expired": True, "channel": None}
+store.save_config(xk={}, pxen_umgebaut="", relax_umgebaut="")
+assert di.umwandeln() == [], "nie verbunden: nichts zu tun"
 print("umbau ok")
 
 # Jeder zweite Sonntag: Blocky Billions und Kindheit ungekürzt wechseln sich ab, nie am selben Tag

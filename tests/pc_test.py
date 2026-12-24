@@ -89,6 +89,7 @@ print("stimme und stand ok")
 
 # 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes
 bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "stand.json")
+bauen.SICHERUNG = os.path.join(TMP, "sicherung")
 # je Kanal ein Skript in einem eigenen Ordner: der Test hängt nicht davon ab, wie viele echte Skripte gerade daliegen
 bauen.HIER = os.path.join(TMP, "pc")
 for k, ordner in (("stadt", "stadt"), ("nische", "vergleich")):
