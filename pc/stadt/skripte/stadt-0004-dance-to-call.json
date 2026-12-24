@@ -1,0 +1,654 @@
+{
+ "datei": "stadt-0004-dance-to-call",
+ "titel": "In this town, phones only work if you dance 📞",
+ "titel_b": "What if phones only worked when you dance? 📞",
+ "anfang_b": {"satz": "Your phone only works if you *dance*."},
+ "beschreibung": "A tiny story about two left feet and one phone call. Who would you dance for?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "dance",
+  "phone",
+  "dad"
+ ],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "vater": {
+   "jacke": "gruen",
+   "haare": "kurz",
+   "haarfarbe": "hellgrau",
+   "bart": true,
+   "hose": "braun",
+   "stimme": 0.86
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, your phone only works if you *dance*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      0.72,
+      -0.1,
+      0.0
+     ],
+     "mass": 2.8,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Want a pizza? Do the *robot*.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "tanzt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.7,
+      0.1,
+      0
+     ]
+    },
+    {
+     "was": "telefon",
+     "wo": [
+      0.55,
+      0,
+      0.78
+     ],
+     "mass": 1.8,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "pizza",
+     "wo": [
+      0.9,
+      -0.05,
+      0.78
+     ],
+     "mass": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Bad dance, bad *signal*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "tanzt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      -0.95,
+      0.1,
+      0
+     ],
+     "mass": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Every meeting looks like a party.",
+   "ort": "amt",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -1.2,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0.3
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "oma",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      1.2,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Me? I have two left *feet*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "faellt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "So nobody ever heard from me.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Until one morning, a *letter* came.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "neutral",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brief",
+     "wo": [
+      0.7,
+      -0.1,
+      0.9
+     ],
+     "mass": 2.2,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Why do you never call?",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "vater",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "vater",
+   "licht": "abend"
+  },
+  {
+   "text": "So I practiced.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      1.0,
+      0.1,
+      0
+     ],
+     "mass": 2.4
+    }
+   ]
+  },
+  {
+   "text": "One step. Two steps. *Ouch*.",
+   "ort": "zimmer",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "faellt",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      1.1,
+      0.3,
+      0
+     ],
+     "mass": 2.4
+    }
+   ]
+  },
+  {
+   "text": "The whole park was watching.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      -0.3
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": [
+      -1.6,
+      0.6
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": [
+      1.6,
+      0.6
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ente",
+     "wo": [
+      -0.8,
+      -0.5,
+      0
+     ],
+     "mass": 1.4,
+     "dreh": 150
+    },
+    {
+     "was": "ente",
+     "wo": [
+      0.8,
+      -0.5,
+      0
+     ],
+     "mass": 1.4,
+     "dreh": -150
+    }
+   ]
+  },
+  {
+   "text": "The phone did not even *blink*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      0.75,
+      -0.1,
+      0
+     ],
+     "mass": 3.2
+    }
+   ]
+  },
+  {
+   "text": "I almost gave up.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Then I remembered dad at my birthday.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "vater",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      -1.0,
+      0.3,
+      0
+     ],
+     "mass": 1.2
+    },
+    {
+     "was": "ballon",
+     "wo": [
+      1.0,
+      0.3,
+      0
+     ],
+     "mass": 1.2
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "He dances like a broken washing machine.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "vater",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      1.0,
+      0,
+      0
+     ],
+     "mass": 1.2
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "That's when I realized: it never had to be *good*!",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "So I danced like him.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      -1.0,
+      0.1,
+      0
+     ],
+     "mass": 2.6,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "And the phone *rang*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "telefon",
+     "wo": [
+      0.6,
+      -0.1,
+      0
+     ],
+     "mass": 3.4,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Is that you? I can hear your terrible feet!",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "vater",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "vater",
+   "licht": "abend"
+  },
+  {
+   "text": "Now we call every Sunday, and the whole street joins in.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      -0.3
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -1.3,
+      0.2
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      1.3,
+      0.2
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0.9
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "oma",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.7,
+      0.9
+     ],
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, your phone only works if you dance, and nobody does it right",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "vater",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ]
+  }
+ ]
+}

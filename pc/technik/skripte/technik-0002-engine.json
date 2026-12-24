@@ -2,6 +2,7 @@
  "datei": "technik-0002-engine",
  "titel": "What Happens Inside Your Engine 25 Times a Second? 🔥",
  "titel_b": "Your engine fires 25 times a second 🔥",
+ "anfang_b": {"satz": "Your car runs on *explosions*.", "haken": "Your car runs on this."},
  "haken": "25 times a second",
  "farbwelt": "nacht",
  "musik": "tension",

@@ -3665,6 +3665,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "Unbekannter Kanal."})
             if p == "/api/xk/disconnect":
                 store.xk_set(xid, token="", expired=False)
+                dranbleiben.merken(xid, "", None)
                 store.write(f"xkchannel_{xid}.json", None)
                 status["connect_xk"][xid] = {"status": "idle"}
                 return self.send(200, {"ok": True})
@@ -3687,6 +3688,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True})
         if p == "/api/en/disconnect":
             store.save_config(en_token="", en_expired=False)
+            dranbleiben.merken("en", "", None)
             store.write("enchannel.json", None)
             status["connect_en"] = {"status": "idle"}
             store.log("warn", "Englischer Kanal getrennt.")

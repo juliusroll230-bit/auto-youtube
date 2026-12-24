@@ -15,6 +15,7 @@ import json
 import math
 import os
 import re
+import statistics
 import time
 
 import learn
@@ -49,9 +50,7 @@ def titel_art(titel):
 
 
 def erster_satz(sk):
-    szenen = sk.get("szenen") or sk.get("dinge") or []
-    t = sk.get("haken_satz") or (szenen[0].get("text") or szenen[0].get("satz") if szenen and isinstance(szenen[0], dict) else "") or ""
-    return re.split(r"(?<=[.!?])\s", str(t).strip())[0]
+    return re.split(r"(?<=[.!?])\s", (zwei.saetze(sk) or [""])[0])[0]
 
 
 def einstieg_art(sk):
@@ -91,13 +90,14 @@ def auswerten(je_kanal, now=None):
                  "halt": v.get("halt")} for v in vids]
         if len(rows) < 2:             # ein Video allein hat nichts zum Vergleichen
             continue
-        halt = sorted(v["halt"] for v in vids if v.get("halt"))
+        halt = [v["halt"] for v in vids if v.get("halt")]
+        mitte = statistics.median(halt) if len(halt) >= 3 else 0
         for v, score, lr, w in learn.relative(rows, now):
             for m in NAMEN:
                 if v[m]:
                     x = lr
-                    if m == "einstieg" and v["halt"] and len(halt) >= 3:      # halb Aufrufe, halb „wie viele bleiben nach dem ersten Satz“
-                        x = lr / 2 + max(-1.0, min(1.0, HALT * math.log(v["halt"] / halt[len(halt) // 2]))) / 2
+                    if m == "einstieg" and v["halt"] and mitte:      # halb Aufrufe, halb „wie viele bleiben nach dem ersten Satz“
+                        x = lr / 2 + max(-1.0, min(1.0, HALT * math.log(v["halt"] / mitte))) / 2
                     learn._add_video(acc[m].setdefault(v[m], learn._acc()), v, score, x, w)
     return {m: {a: learn._finish(e) for a, e in arten.items()} for m, arten in acc.items()}
 

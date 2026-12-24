@@ -1,0 +1,593 @@
+{
+ "datei": "nische-0004-black-holes",
+ "titel": "How big is a black hole, really? 🕳️",
+ "titel_b": "What if Earth became a black hole? 🕳️",
+ "anfang_b": {"satz": "This black hole would fit in your *pocket*.", "haken": "It fits in your pocket."},
+ "haken": "How big is a black hole?",
+ "haken_satz": "How big is a *black* hole, really?",
+ "beschreibung": "Black holes next to things you know: Earth as a black hole, the Sun as a black hole, Sagittarius A* and the black hole in the Andromeda galaxy. The black ball shows the event horizon, the glowing ring is only decoration. Every step keeps the real proportions.\n\nWould you look inside if you could come back?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: NASA, JPL, ESA Hubble, AAS Nova.",
+ "tags": [
+  "size comparison",
+  "3d comparison",
+  "black hole",
+  "space",
+  "sagittarius a",
+  "andromeda",
+  "event horizon",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "nacht",
+ "musik": "tension",
+ "tempo": 0.88,
+ "quellen": [
+  "https://esahubble.org/images/heic0512a/",
+  "https://aasnova.org/2025/03/17/fifteen-years-of-x-rays-from-andromedas-supermassive-black-hole/",
+  "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+  "https://science.gsfc.nasa.gov/attic/spacemath.gsfc.nasa.gov/universe/4Page27.pdf",
+  "https://en.wikipedia.org/wiki/Sagittarius_A*",
+  "https://www.jpl.nasa.gov/edu/resources/teachable-moment/telescopes-get-extraordinary-view-of-milky-ways-black-hole/"
+ ],
+ "dinge": [
+  {
+   "name": "Earth, as a black hole",
+   "meter": 0.018,
+   "groesse_text": "1.8 cm",
+   "satz": "Squeeze the whole Earth into this, and it becomes a *black* hole.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#030305"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.3,
+      3.3,
+      0.1
+     ],
+     "farbe": "gelb",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.9,
+      3.9,
+      0.13
+     ],
+     "farbe": "orange",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      4.5,
+      4.5,
+      0.08
+     ],
+     "farbe": "#b3401a",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "This is you. Please don't *touch* it.",
+   "was": "mensch"
+  },
+  {
+   "name": "Sun, as a black hole",
+   "meter": 5900,
+   "groesse_text": "about 6 km",
+   "satz": "The Sun would have to shrink to the size of a *town*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#030305"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.3,
+      3.3,
+      0.1
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.9,
+      3.9,
+      0.13
+     ],
+     "farbe": "gelb",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      4.5,
+      4.5,
+      0.08
+     ],
+     "farbe": "#b3401a",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Earth",
+   "meter": 12742000,
+   "groesse_text": "12,742 km",
+   "satz": "This is the real *Earth*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#2f7fd0"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.42,
+      -0.748,
+      0.42
+     ],
+     "groesse": [
+      0.62,
+      0.3,
+      0.5
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.25,
+      -0.899,
+      0.05
+     ],
+     "groesse": [
+      0.3,
+      0.3,
+      0.42
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.12,
+      -0.837,
+      -0.42
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.62
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      -0.724,
+      0.38
+     ],
+     "groesse": [
+      0.55,
+      0.3,
+      0.46
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.55,
+      -0.776,
+      -0.02
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.5
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.12,
+      -0.636,
+      0.72
+     ],
+     "groesse": [
+      0.4,
+      0.3,
+      0.2
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.955
+     ],
+     "groesse": [
+      0.56,
+      0.56,
+      0.12
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.93,
+      -0.1
+     ],
+     "groesse": [
+      0.7,
+      0.22,
+      0.1
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.83,
+      0.62
+     ],
+     "groesse": [
+      0.5,
+      0.2,
+      0.08
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Sun",
+   "meter": 1391400000,
+   "groesse_text": "1.39 million km",
+   "satz": "And this is the real Sun, a *hundred* Earths wide.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#ffb21e",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.4,
+      -0.853,
+      0.3
+     ],
+     "groesse": [
+      0.2,
+      0.08,
+      0.12
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3,
+      -0.934,
+      0.1
+     ],
+     "groesse": [
+      0.14,
+      0.08,
+      0.084
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.874,
+      -0.45
+     ],
+     "groesse": [
+      0.24,
+      0.08,
+      0.144
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.907,
+      -0.25
+     ],
+     "groesse": [
+      0.12,
+      0.08,
+      0.072
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      -0.697,
+      0.5
+     ],
+     "groesse": [
+      0.12,
+      0.08,
+      0.072
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Sagittarius A*",
+   "meter": 25400000000,
+   "groesse_text": "about 25 million km",
+   "satz": "This black hole sits in the middle of *our* galaxy.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#030305"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.3,
+      3.3,
+      0.1
+     ],
+     "farbe": "gelb",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.9,
+      3.9,
+      0.13
+     ],
+     "farbe": "orange",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      4.5,
+      4.5,
+      0.08
+     ],
+     "farbe": "#b3401a",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Andromeda's black hole",
+   "meter": 830000000000,
+   "groesse_text": "about 830 million km",
+   "satz": "Put this one in place of our Sun, and it swallows Earth *and* Mars.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#030305"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.3,
+      3.3,
+      0.1
+     ],
+     "farbe": "#ffd27a",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      3.9,
+      3.9,
+      0.13
+     ],
+     "farbe": "orange",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      4.5,
+      4.5,
+      0.08
+     ],
+     "farbe": "#b3401a",
+     "dreh": [
+      7,
+      0,
+      0
+     ],
+     "leuchtet": true
+    }
+   ]
+  }
+ ]
+}

@@ -5392,8 +5392,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           startAnalytics(z.id === "haupt" ? "" : z.id, function (err) { rechts.disabled = false; rechts.textContent = "Freigeben"; toast(err.message); });
         });
       }
-      box.appendChild(h("div", { cls: "zb-add-r" + (ZB.addFocus === z.id ? " focus" : "") }, [zbAvatar(c), h("span", { cls: "zb-add-t" }, [h("b", { text: c.short || c.name })]), rechts,
-        LF_FEHLER[z.fehler] ? h("p", { cls: "zb-add-e", text: LF_FEHLER[z.fehler] }) : null]));
+      box.appendChild(h("div", { cls: "zb-add-r" + (ZB.addFocus === z.id ? " focus" : "") }, [zbAvatar(c), h("span", { cls: "zb-add-t" }, [h("b", { text: c.name || c.short })]), rechts,
+        LF_FEHLER[z.fehler] ? h("p", { cls: "zb-add-e", text: LF_FEHLER[z.fehler] }) : z.id === "haupt" && !z.da ? h("p", { cls: "zb-add-e hin", text: "Hier darf ich danach auch auf Kommentare antworten." }) : null]));
     });
   }
   // Zurück von Google: sagen, ob es geklappt hat, und gleich den nächsten Kanal anbieten
@@ -10766,6 +10766,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-code small { color: var(--muted); font-size: 12.5px; }
 .zb-code b { font: 700 20px/1 var(--f-display); letter-spacing: .08em; }
 .zb-add-e { flex-basis: 100%; margin: 0; font-size: 12.5px; color: #ff6961; }
+.zb-add-e.hin { color: var(--muted, #98989d); }
 .zb-new { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .zb-new b { font-size: 15px; }
 .zb-new small { color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }

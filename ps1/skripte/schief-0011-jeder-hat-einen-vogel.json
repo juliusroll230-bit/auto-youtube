@@ -1,0 +1,5196 @@
+{
+ "datei": "schief-0011-jeder-hat-einen-vogel",
+ "titel": "Hier hat wirklich jeder einen Vogel 🐦",
+ "titel_b": "Was wäre, wenn jeder einen Vogel hätte? 🐦",
+ "anfang_b": {"satz": "Du hast einen *Vogel*. Und der kann reden."},
+ "beschreibung": "Was würde dein Vogel laut sagen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "vogel",
+  "redewendung"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "himmel",
+ "frage": "Was würde dein Vogel laut sagen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt hat jeder einen *Vogel*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "steht",
+     "wo": "links",
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         0.04,
+         0.2
+        ],
+        "groesse": [
+         0.36,
+         0.44,
+         0.36
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.08,
+         0.17
+        ],
+        "groesse": [
+         0.26,
+         0.28,
+         0.28
+        ],
+        "farbe": "creme"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.1,
+         0.46
+        ],
+        "groesse": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kegel",
+        "pos": [
+         0,
+         -0.3,
+         0.45
+        ],
+        "groesse": [
+         0.1,
+         0.1,
+         0.16
+        ],
+        "farbe": "orange",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         -0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0,
+         0.32,
+         0.26
+        ],
+        "groesse": [
+         0.16,
+         0.26,
+         0.05
+        ],
+        "farbe": "blau",
+        "dreh": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "kopf",
+      "mass": 1.1
+     }
+    },
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": "rechts",
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         0.04,
+         0.2
+        ],
+        "groesse": [
+         0.36,
+         0.44,
+         0.36
+        ],
+        "farbe": "hellblau"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.08,
+         0.17
+        ],
+        "groesse": [
+         0.26,
+         0.28,
+         0.28
+        ],
+        "farbe": "creme"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.1,
+         0.46
+        ],
+        "groesse": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "farbe": "hellblau"
+       },
+       {
+        "form": "kegel",
+        "pos": [
+         0,
+         -0.3,
+         0.45
+        ],
+        "groesse": [
+         0.1,
+         0.1,
+         0.16
+        ],
+        "farbe": "orange",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         -0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0,
+         0.32,
+         0.26
+        ],
+        "groesse": [
+         0.16,
+         0.26,
+         0.05
+        ],
+        "farbe": "blau",
+        "dreh": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "kopf",
+      "mass": 1.1
+     }
+    }
+   ],
+   "menge": {
+    "n": 7,
+    "tut": [
+     "geht",
+     "winkt"
+    ],
+    "traegt": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": "kopf",
+     "mass": 1.1
+    }
+   },
+   "klang": "vogel",
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Er sitzt auf dem Kopf und sagt, was man wirklich *denkt*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "redet",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         0.04,
+         0.2
+        ],
+        "groesse": [
+         0.36,
+         0.44,
+         0.36
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.08,
+         0.17
+        ],
+        "groesse": [
+         0.26,
+         0.28,
+         0.28
+        ],
+        "farbe": "creme"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.1,
+         0.46
+        ],
+        "groesse": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kegel",
+        "pos": [
+         0,
+         -0.3,
+         0.45
+        ],
+        "groesse": [
+         0.1,
+         0.1,
+         0.16
+        ],
+        "farbe": "orange",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         -0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0,
+         0.32,
+         0.26
+        ],
+        "groesse": [
+         0.16,
+         0.26,
+         0.05
+        ],
+        "farbe": "blau",
+        "dreh": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "kopf",
+      "mass": 1.3
+     }
+    }
+   ],
+   "leute": 2,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "„Die Suppe schmeckt nach *Socke*!“",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": "links",
+     "gefuehl": "schlau"
+    },
+    {
+     "wer": "koch",
+     "tut": "erschrickt",
+     "wo": "rechts",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.72,
+      0,
+      1.22
+     ],
+     "mass": 1.0,
+     "name": "piep",
+     "gesicht": true,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.05,
+      -0.35,
+      0.0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "sagt": "piep"
+  },
+  {
+   "text": "Das gibt jeden Tag Ärger.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "ruft",
+     "wo": "links",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         0.04,
+         0.2
+        ],
+        "groesse": [
+         0.36,
+         0.44,
+         0.36
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.08,
+         0.17
+        ],
+        "groesse": [
+         0.26,
+         0.28,
+         0.28
+        ],
+        "farbe": "creme"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.1,
+         0.46
+        ],
+        "groesse": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kegel",
+        "pos": [
+         0,
+         -0.3,
+         0.45
+        ],
+        "groesse": [
+         0.1,
+         0.1,
+         0.16
+        ],
+        "farbe": "orange",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         -0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0,
+         0.32,
+         0.26
+        ],
+        "groesse": [
+         0.16,
+         0.26,
+         0.05
+        ],
+        "farbe": "blau",
+        "dreh": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "kopf",
+      "mass": 1.1
+     },
+     "blick": 25
+    },
+    {
+     "wer": "oma",
+     "tut": "ruft",
+     "wo": "rechts",
+     "gefuehl": "wuetend",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         0.04,
+         0.2
+        ],
+        "groesse": [
+         0.36,
+         0.44,
+         0.36
+        ],
+        "farbe": "hellblau"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.08,
+         0.17
+        ],
+        "groesse": [
+         0.26,
+         0.28,
+         0.28
+        ],
+        "farbe": "creme"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.1,
+         0.46
+        ],
+        "groesse": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "farbe": "hellblau"
+       },
+       {
+        "form": "kegel",
+        "pos": [
+         0,
+         -0.3,
+         0.45
+        ],
+        "groesse": [
+         0.1,
+         0.1,
+         0.16
+        ],
+        "farbe": "orange",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         -0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0,
+         0.32,
+         0.26
+        ],
+        "groesse": [
+         0.16,
+         0.26,
+         0.05
+        ],
+        "farbe": "blau",
+        "dreh": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "kopf",
+      "mass": 1.1
+     },
+     "blick": -25
+    }
+   ],
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Ich? Ich hatte als Einziger keinen.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "menge": {
+    "n": 6,
+    "tut": [
+     "geht"
+    ],
+    "traegt": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": "kopf",
+     "mass": 1.1
+    }
+   },
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Ich nahm ein Huhn. Zu schwer.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "traegt": {
+      "was": "huhn",
+      "wo": "kopf",
+      "mass": 1.9
+     }
+    }
+   ],
+   "leute": 0,
+   "kamera2": "ganz",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Bis eines Morgens alle Vögel *weg* waren.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "menge": {
+    "n": 9,
+    "tut": [
+     "staunt",
+     "schaut"
+    ],
+    "form": "kreis"
+   },
+   "licht": "morgen",
+   "klang": "wind"
+  },
+  {
+   "text": "Keiner wusste mehr, was er denkt.",
+   "ort": "strasse",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "denkt",
+     "wo": [
+      0,
+      -0.2
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": [
+     "denkt"
+    ],
+    "form": "kreis"
+   }
+  },
+  {
+   "text": "Der Koch stand drei Stunden vor dem Salz.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "denkt",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.15
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.75,
+      0.15,
+      0.78
+     ],
+     "mass": 0.9
+    }
+   ],
+   "uhr": 3
+  },
+  {
+   "text": "Und bei mir klopfte es auf dem Dach.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bett",
+     "wo": [
+      0.9,
+      0.5
+     ],
+     "mass": 1.0
+    }
+   ],
+   "licht": "nacht",
+   "klang": "klopf",
+   "leute": 0
+  },
+  {
+   "text": "Eins. Zwei. *Zweihundert* Vögel.",
+   "ort": "dach",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "blick": "hinten"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -1.0,
+      0.2
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      1.0,
+      0.3
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -1.7,
+      0.9
+     ],
+     "mass": 1.3,
+     "bewegt": "wackelt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      1.7,
+      0.9
+     ],
+     "mass": 1.3,
+     "bewegt": "wackelt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.7,
+      1.2
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.8,
+      1.3
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    }
+   ],
+   "menge": {
+    "was": "vogel",
+    "n": 14,
+    "form": "himmel",
+    "bewegt": "fliegt"
+   },
+   "licht": "morgen",
+   "klang": "vogel",
+   "leute": 0
+  },
+  {
+   "text": "„Endlich! Einer, bei dem es *leise* ist!“",
+   "ort": "dach",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "links",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.75,
+      0,
+      0.55
+     ],
+     "mass": 1.9,
+     "name": "piep",
+     "gesicht": true,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "kiste",
+     "wo": [
+      0.75,
+      0.0
+     ],
+     "mass": 0.95
+    }
+   ],
+   "sagt": "piep",
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Die hatten noch nie *frei*!",
+   "ort": "dach",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "wendung": true,
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Also gab es Kekse. Für alle.",
+   "ort": "dach",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": [
+      0,
+      -0.2
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "kuchen",
+      "wo": "arm",
+      "mass": 0.8
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -1.1,
+      0
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      1.1,
+      0
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.8,
+      1.0
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.8,
+      1.0
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      1.4
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.7,
+      -0.9
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.7,
+      -0.9
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Am Montag flogen sie zurück. Ganz vergnügt.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": "links",
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "koch",
+     "tut": "jubelt",
+     "wo": "rechts",
+     "gefuehl": "froh"
+    }
+   ],
+   "menge": {
+    "was": "vogel",
+    "n": 12,
+    "form": "himmel",
+    "bewegt": "fliegt"
+   }
+  },
+  {
+   "text": "„Die Suppe schmeckt! Na ja. *Fast*.“",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": "links",
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "koch",
+     "tut": "klatscht",
+     "wo": "rechts",
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.72,
+      0,
+      1.22
+     ],
+     "mass": 1.0,
+     "name": "piep",
+     "gesicht": true,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.05,
+      -0.35,
+      0.0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "sagt": "piep"
+  },
+  {
+   "text": "Heute haben alle Vögel sonntags frei.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mann",
+     "tut": "sitzt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.25
+     ],
+     "mass": 1.15
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Denn in dieser Stadt hat jeder einen Vogel, und sonntags habe ich sie *alle*",
+   "ort": "dach",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         0.04,
+         0.2
+        ],
+        "groesse": [
+         0.36,
+         0.44,
+         0.36
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.08,
+         0.17
+        ],
+        "groesse": [
+         0.26,
+         0.28,
+         0.28
+        ],
+        "farbe": "creme"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0,
+         -0.1,
+         0.46
+        ],
+        "groesse": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "farbe": "gelb"
+       },
+       {
+        "form": "kegel",
+        "pos": [
+         0,
+         -0.3,
+         0.45
+        ],
+        "groesse": [
+         0.1,
+         0.1,
+         0.16
+        ],
+        "farbe": "orange",
+        "dreh": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.225,
+         0.52
+        ],
+        "groesse": [
+         0.09,
+         0.06,
+         0.09
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         -0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kugel",
+        "pos": [
+         0.09,
+         -0.26,
+         0.52
+        ],
+        "groesse": [
+         0.045,
+         0.03,
+         0.045
+        ],
+        "farbe": "schwarz"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         -0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0.19,
+         0.06,
+         0.22
+        ],
+        "groesse": [
+         0.05,
+         0.28,
+         0.2
+        ],
+        "farbe": "blau"
+       },
+       {
+        "form": "kiste",
+        "pos": [
+         0,
+         0.32,
+         0.26
+        ],
+        "groesse": [
+         0.16,
+         0.26,
+         0.05
+        ],
+        "farbe": "blau",
+        "dreh": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "wo": "kopf",
+      "mass": 1.2
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -1.0,
+      0.1
+     ],
+     "mass": 1.4,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      1.0,
+      0.1
+     ],
+     "mass": 1.4,
+     "bewegt": "huepft"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "hellblau"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.6,
+      0.9
+     ],
+     "mass": 1.3,
+     "bewegt": "wackelt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.04,
+        0.2
+       ],
+       "groesse": [
+        0.36,
+        0.44,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.08,
+        0.17
+       ],
+       "groesse": [
+        0.26,
+        0.28,
+        0.28
+       ],
+       "farbe": "creme"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.1,
+        0.46
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        -0.3,
+        0.45
+       ],
+       "groesse": [
+        0.1,
+        0.1,
+        0.16
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.225,
+        0.52
+       ],
+       "groesse": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.09,
+        -0.26,
+        0.52
+       ],
+       "groesse": [
+        0.045,
+        0.03,
+        0.045
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19,
+        0.06,
+        0.22
+       ],
+       "groesse": [
+        0.05,
+        0.28,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.26
+       ],
+       "groesse": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "farbe": "blau",
+       "dreh": [
+        -20,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.7,
+      1.0
+     ],
+     "mass": 1.3,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0,
+   "kamera2": "ganz"
+  }
+ ]
+}

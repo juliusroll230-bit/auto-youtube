@@ -2,6 +2,7 @@
  "datei": "stadt-0001-duck-police",
  "titel": "In this town, the ducks are the police 🦆",
  "titel_b": "What if ducks were the police? 🦆",
+ "anfang_b": {"satz": "You just got arrested by a *duck*."},
  "beschreibung": "A tiny story from a town where the ducks make the rules. What would they arrest you for?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
  "tags": ["in this town", "animation", "3d animation", "funny story", "short story", "ducks", "blender", "storytime", "comedy", "shorts"],
  "sprache": "en",

@@ -3,6 +3,7 @@
  "thema": "schloss",
  "titel": "What Really Happens Inside a Lock? 🔑",
  "titel_b": "How does a lock know your key? 🔑",
+ "anfang_b": {"satz": "How does a lock know your *key*?", "haken": "How does it know?"},
  "haken": "What really opens your door?",
  "saetze": [
   "Your key never even *touches* the bolt.",

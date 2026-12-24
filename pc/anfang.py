@@ -7,8 +7,8 @@ Welcher Anfang gebaut wird, entscheidet die Zentrale (kanal_lernen.anfang): erst
 
 def saetze(sk):
     """Alle gesprochenen Sätze eines Skripts in Reihenfolge, je Szene einer (alle Kanäle vom PC und aus ps1/)."""
-    if sk.get("dinge") and sk.get("haken_satz"):
-        s = [sk["haken_satz"]] + [d.get("satz") for d in sk["dinge"]]
+    if sk.get("haken_satz"):
+        s = [sk["haken_satz"]] + [d.get("satz") for d in sk.get("dinge") or [] if isinstance(d, dict)]
     elif sk.get("saetze"):
         s = sk["saetze"]
     else:
@@ -21,10 +21,10 @@ def nehmen(sk, welcher):
     b = sk.get("anfang_b") or {}
     if welcher != "b" or not b.get("satz"):
         return sk
-    neu = {**sk, "anfang": "b"}
+    neu = {k: v for k, v in sk.items() if k != "anfang_b"} | {"anfang": "b"}
     if b.get("haken") and "haken" in sk:
         neu["haken"] = b["haken"]
-    if sk.get("dinge") and sk.get("haken_satz"):
+    if sk.get("haken_satz"):
         neu["haken_satz"] = b["satz"]
     elif sk.get("saetze"):
         neu["saetze"] = [b["satz"], *sk["saetze"][1:]]
