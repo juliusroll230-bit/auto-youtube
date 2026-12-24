@@ -220,7 +220,7 @@ def main():
     print(f"{name}: {plan['bilder']} Bilder, {plan['dauer']:.1f} s, {len(sk['szenen'])} Szenen", flush=True)
     b = Bild(a, sk, plan)
     basis.einstellen(b.s, a, plan["bilder"])
-    basis.bilder(b.s, a, ordner, plan["bilder"], b.bild)
+    basis.bilder(b.s, a, ordner, plan["bilder"], b.bild, sk["titel"])
     if a.bilder:
         return
     schlag = next((x["von"] for x in plan["szenen"] if x["schlag"]), None)

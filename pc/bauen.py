@@ -18,6 +18,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import abgeben  # noqa: E402
+import melden  # noqa: E402
 import pruefen  # noqa: E402
 import stimme  # noqa: E402
 
@@ -146,7 +147,9 @@ def main():
             print(f"{stand[kanal]['name']}: kein neues Skript da.", flush=True)
             aus.add(kanal)
             continue
-        if not rendern(kanal, *was[1]):
+        with melden.Melder(kanal, was[0], os.path.join(AUSGABE, was[0] + "-bilder")):
+            ok = rendern(kanal, *was[1])
+        if not ok:
             print(f"{stand[kanal]['name']}: {was[0]} abgebrochen, das nächste kommt dran.", flush=True)
             kaputt.append(was[0])
             if len(kaputt) >= 3:            # dann liegt es nicht am Skript (Zentrale aus, Platte voll …)
@@ -156,6 +159,7 @@ def main():
         abgeben.alle(AUSGABE)
         stand[kanal]["vorrat"] += 1
         fertig += 1
+    melden.sage("fertig")
     print("Stand: " + ", ".join(f"{s['name']} {s['vorrat']} auf Vorrat" for k, s in stand.items() if k in BAUEN) + f". Neu gebaut: {fertig}.", flush=True)
     return 0
 

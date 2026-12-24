@@ -1441,7 +1441,7 @@ def render_en(name, spec):
         video, total, timings = build_video({**spec, **look, "voice_speed": agents.voice_speed(ag)},
                                             store.path("out-en"), video_voice(vid, "en") if vid else tts())
     d = en.load()
-    d["ready"] = {"name": name, "title": spec["title"], "video": video, "total": total, "look": look,
+    d["ready"] = {"name": name, "slug": spec.get("slug"), "title": spec["title"], "video": video, "total": total, "look": look,
                   "timings": [list(t) for t in timings]}
     d["error"] = None
     en.save(d)
@@ -1637,12 +1637,18 @@ def alte_videos_privat():
             store.log("warn", f"{k['name']}: alte Videos noch nicht auf privat gestellt, morgen geht es weiter: {str(e)[:160]}")
 
 
-def _pc_kanaele():
+def _pc_lage():
+    """Für die Startseite: PC-Kanäle, was der PC gerade rendert und welches Video in welcher Bahn unterwegs ist."""
     import durchblick_inbox as di
-    try:
-        return di.overview()["kanaele"]
-    except Exception:  # noqa: BLE001  darf die Startseite nie leer machen
-        return []
+    import pc_status
+    out = {"pc": [], "pc_status": {}, "pc_videos": {}}
+    try:                         # darf die Startseite nie leer machen
+        out["pc"] = di.overview()["kanaele"]
+        out["pc_status"] = pc_status.zeigen()
+        out["pc_videos"] = pc_status.video_je_kanal(out["pc"], out["pc_status"], status.get("baut"))
+    except Exception as e:  # noqa: BLE001
+        print("PC-Übersicht:", repr(e), flush=True)
+    return out
 
 
 def pc_aufrufe(kanal, ids):
@@ -1669,10 +1675,12 @@ def serverbau_worker():
                 if got:
                     try:
                         status["busy"] = f"Baut {serverbau.name(kanal)}: {sk['titel']}"
+                        status["baut"] = {"kanal": kanal, "titel": sk["titel"]}      # für den Baukasten (pc_status.video_je_kanal)
                         with working("studio", task=f"Baut ein Video für {serverbau.name(kanal)}"):
                             r = serverbau.baue(kanal, sk, tts(), store.config())
                     finally:
                         status["busy"] = ""
+                        status["baut"] = None
                         work_lock.release()
                     if r.get("ok"):
                         store.log("ok", f"{serverbau.name(kanal)}: Video fertig, {sk['titel']}" + (f" (wartet auf dich: {r['hinweis']})" if r.get("hinweis") else ""), agent="studio")
@@ -2987,13 +2995,20 @@ class Handler(BaseHTTPRequestHandler):
             if not di.valid_name(name) or not os.path.exists(di.video_path(name)):
                 return self.send(404, {"error": "Nicht gefunden"})
             return self.send_file(di.video_path(name), "video/mp4")
+        if p == "/api/pc/bild":            # kleines Bild: letztes vom PC (ohne name) oder aus einem Video in der Annahmestelle
+            import pc_status
+            name = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("name", [""])[0]
+            bild = pc_status.bild_von(name)
+            if not bild:
+                return self.send(404, {"error": "Nicht gefunden"})
+            return self.send(200, open(bild, "rb").read(), "image/jpeg", cache="max-age=86400")
         if p == "/api/dashboard":
             remember_base(self.headers.get("Host"))
             if time.time() - _last_refresh[0] > 5 * 60:  # Website offen: Aufrufe frisch holen
                 _last_refresh[0] = time.time()
                 background(refresh_stats)
             dash = store.dashboard({"busy": status["busy"], "connect": status["connect"], "connect_clip": status["connect_clip"], "connect_relax": status["connect_relax"], "connect_en": status["connect_en"], "connect_pxen": status["connect_pxen"],
-                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(), "pc": _pc_kanaele(), "stimmen_ziele": stimmen_targets(store.config()),
+                                                   "connect_xk": status["connect_xk"], "xk": store.xk_state(), **_pc_lage(), "stimmen_ziele": stimmen_targets(store.config()),
                                                    "version": VERSION, "oauth_page": OAUTH_PAGE,
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
@@ -3300,6 +3315,18 @@ class Handler(BaseHTTPRequestHandler):
             if code == 201:
                 store.log("ok", f"Neues Video vom PC: {body['datei']}, {body['status']}", agent="publisher")
             return self.send(code, body)
+        if path == "/api/pc/status":   # was der PC gerade rendert (24.12.2026), gleicher Schlüssel
+            import durchblick_inbox as di
+            import pc_status
+            n = int(self.headers.get("Content-Length") or 0)
+            if not di.key_ok(di.bearer(self.headers.get("Authorization"))):
+                return self.send(401, {"ok": False, "fehler": "Schlüssel falsch"})
+            if not 0 < n <= pc_status.MAX_KOERPER:
+                return self.send(413, {"ok": False, "fehler": "Anfrage leer oder zu groß"})
+            try:
+                return self.send(200, pc_status.melden(self.rfile.read(n)))
+            except (ValueError, TypeError) as e:
+                return self.send(400, {"ok": False, "fehler": str(e)[:200]})
         if path in ("/api/pc/stimme", "/api/pc/stand"):   # Stimme und Vorrat für Blender-Videos: gleicher Schlüssel wie die Annahme
             import durchblick_inbox as di
             import pc_stimme
@@ -3309,6 +3336,8 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < n <= pc_stimme.MAX_KOERPER:
                 return self.send(413, {"ok": False, "fehler": "Anfrage leer oder zu groß"})
             anfrage = self.rfile.read(n)
+            import pc_status
+            pc_status.gesehen()
             if path == "/api/pc/stand":
                 return self.send(200, {"ok": True, "kanaele": di.stand()})
             try:

@@ -148,10 +148,12 @@ def bildordner(a, aus, name):
     return ordner
 
 
-def bilder(s, a, ordner, anzahl, setzen):
+def bilder(s, a, ordner, anzahl, setzen, titel=""):
     """Rendert Bild 1 bis anzahl nach ordner/NNNN.jpg. setzen(k) stellt die Szene auf Bild k (ab 0). Fertige Bilder bleiben."""
     import bpy
     os.makedirs(ordner, exist_ok=True)
+    with open(os.path.join(ordner, "live.json"), "w", encoding="utf-8") as f:      # für die Anzeige in der Zentrale (melden.py)
+        json.dump({"von": anzahl, "titel": titel}, f, ensure_ascii=False)
     wahl = [int(x) for x in a.bilder.split(",") if x] or range(1, anzahl + 1)
     t0, neu = time.time(), 0
     for k in wahl:

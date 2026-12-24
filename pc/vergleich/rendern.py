@@ -211,7 +211,7 @@ def main():
     print(f"{name}: {plan['bilder']} Bilder, {plan['dauer']:.1f} s, {len(sk['dinge'])} Dinge", flush=True)
     b = Bild(a, sk, plan)
     basis.einstellen(b.s, a, plan["bilder"])
-    basis.bilder(b.s, a, ordner, plan["bilder"], b.bild)
+    basis.bilder(b.s, a, ordner, plan["bilder"], b.bild, sk["titel"])
     if a.bilder:
         return
     st = klang.mischen(ton, rate, plan["bilder"] / a.fps, [x - 0.3 for x in plan["an"]], sum(map(ord, name)), sk.get("musik", "tension"), plan["an"], plan["an"][-1])
