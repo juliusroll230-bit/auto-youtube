@@ -12,6 +12,23 @@ Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn 
   Stecker rechts in drei festen Spalten (blau KI, grün Stimmen, violett PC), je Spalte eine senkrechte Leitung. Violett ausstecken = Kanal pausiert auf dem PC (`/api/pc/kanal`, wie der Schalter bei den PC-Videos).
 - Neuer Anschluss: Eintrag in `ZB_SOCK` (web/index.html). Tests: `tests/pc_status_test.py`, `tests/pc_test.py`, `tests/ablauf_test.py`.
 
+## Bilder, alte Namen, Mia und KI-Team in der Zentrale (seit 24.12.2026, Julius' Wunsch)
+
+- **Profilbilder:** Kanäle mit `assets/pc-kanaele/<id>/profil.png` zeigen in Baukasten und Seitenleiste dieses Bild (`ablauf.profil_pfad`, `GET /api/pc/profil?id=…`, 160 px),
+  nicht das alte von YouTube. Weicht der YouTube-Name noch von `auftritt` ab, steht im Baukasten „Heißt auf YouTube noch …“ (`yt_alt`), bis Julius ihn ändert.
+- **Mia ist ausgeblendet** (Julius: „verschieben wir auf ein anderes Mal“): Config `mia_on` (Standard aus), Schalter Kanäle > Erweitert. Aus heißt: keine Bahn, kein Menüpunkt, keine Abfrage, kein Push. Nichts gelöscht.
+- **KI-Team aus** (`ki_on` false seit 18.12.): der Baukasten zeigt es grau als „ausgeschaltet“, nicht den Fehler vom letzten Lauf. Tests: `tests/ablauf_test.py`, `tests/pc_status_test.py`.
+
+## Neue Kanäle lernen Titel und erste Sätze (seit 24.12.2026, Julius: „haben wir diese Ideen schon alle eingebaut, mit einem richtigen Lernsystem“)
+
+- **`kanal_lernen.py`** vergleicht alle 3 Stunden (nach `gewinner.messen`) jedes Video mit den anderen Videos **desselben Kanals** aus denselben Tagen und sammelt über alle Kurzvideo-Kanäle aus `KANAELE`:
+  Art des Titels (`TITEL`: Was passiert wenn, Warum, Wie, In dieser Stadt, Wahl, Frage, Zahl, Aussage) und Art des ersten Satzes (`EINSTIEG`). Deutsch und Englisch zählen zusammen. Karte „Was auf den neuen Kanälen zieht“ (Reiter PC-Videos).
+- **Jedes neue Kurzvideo-Skript braucht `titel_b`** (`ps1/skripte/schief-…`, `pc/stadt`, `pc/vergleich`, `pc/technik`): gleicher Inhalt, **andere Art** als `titel`, beide ehrlich. Beim Hochladen wählt die App (erst jede Art, dann meist die bessere),
+  der gewählte Titel steht danach überall als `titel`. Lange Videos und Kugeln haben keinen zweiten Titel.
+- **Reihenfolge:** Skripte mit einer Art, die ab 4 Videos besser läuft, werden zuerst gebaut (Server `serverbau.reihe`, PC über `reihe` in `/api/pc/stand`), Gewinner-Varianten bleiben davor, jedes vierte Mal kommt das älteste dran.
+- **Tägliche Aufgabe:** vor dem Schreiben `docs/pc.json` → `lernen` lesen und bei den freien Themen die Art bevorzugen, die mit mindestens 5 Videos vorn liegt (`rel` ab 1,3).
+- **„Weitergeschaut“** (`weiter_pct`) zählt beim Hauptkanal jetzt im Lernwert mit (`learn.video_score`, geteilt durch die Mitte des Kanals, höchstens 0,7 bis 1,4). Für die neuen Kanäle gibt es nur Aufrufe, diese Zahl liefert YouTube dort nicht. Test: `tests/kanal_lernen_test.py`.
+
 ## Fröhliche Stimmen auf allen Kanälen (seit 24.12.2026, Julius' Wunsch, gilt vor allen älteren Sätzen zu Stimmen)
 
 Julius 24.12.: „Die Stimmen müssen viel glücklicher sein, man muss merken, dass die glücklich sind.“

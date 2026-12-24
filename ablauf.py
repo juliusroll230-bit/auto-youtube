@@ -6,6 +6,7 @@ Stationen (Skript → Rendern → Prüfung → Upload → Kanal → Lernen), daz
 Liest nur, was das Dashboard schon hat (keine Dateien, kein Netz), damit /api/dashboard schnell bleibt.
 """
 import datetime as dt
+import os
 
 ORDER = {"err": 0, "warn": 1, "work": 2, "ok": 3, "off": 4}
 
@@ -264,6 +265,8 @@ def pxen_lane(d, now):
 
 def mia_lane(d, now):
     m = d.get("mia") or {}
+    if m.get("aus"):   # seit 24.12. ausgeblendet (config mia_on)
+        return None
     if not m.get("configured"):
         return {"id": "mia", "name": "Mia", "sub": "Twitch", "nodes": [
             _node("pc", "Mia-PC", "pc", "off", "–", "Noch nicht eingerichtet. Adresse im Reiter Mia eintragen.", "mia")]}
@@ -302,6 +305,10 @@ def ki_lane(d, now):
     if not keys:
         return {"id": "ki", "name": "KI-Team", "sub": "Berichte", "nodes": [
             _node("schluessel", "Schlüssel", "key", "off", "–", "Noch kein Schlüssel. Im Reiter KI-Team eintragen.", "zentrale/ki")]}
+    if (k.get("settings") or {}).get("on") is False and not run.get("on"):   # ausgeschaltet: grau, nicht der Fehler vom letzten Lauf
+        aus = "Das KI-Team ist ausgeschaltet. Einschalten geht im Reiter KI-Team."
+        return {"id": "ki", "name": "KI-Team", "sub": "ausgeschaltet", "nodes": [_node("schluessel", "Schlüssel", "key", "off", f"{len(keys)} da", aus, "zentrale/ki")]
+                + [_node(t["id"], t["name"], "brain" if t["id"] == "chef" else "spark", "off", "aus", aus, "zentrale/ki") for t in k.get("team") or []]}
     bad = [x for x in keys if x.get("test") and not x["test"].get("ok")]
     nodes = [_node("schluessel", "Schlüssel", "key", "ok" if active else "err", f"{active} von {len(keys)} ok",
                    "Alle Schlüssel funktionieren." if not bad else f"{bad[0]['label']}: {bad[0]['test'].get('msg', '')}"[:160], "zentrale/ki")]
@@ -700,6 +707,24 @@ def _num(x):
         return None
 
 
+PROFILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pc-kanaele")
+
+
+def profil_pfad(kid):
+    """Eigenes Profilbild eines PC-Kanals oder None. Nur bekannte Kanäle, nie ein Pfad von außen."""
+    import durchblick_inbox
+    pfad = os.path.join(PROFILE, kid, "profil.png") if kid in durchblick_inbox.KANAELE else ""
+    return pfad if pfad and os.path.exists(pfad) else None
+
+
+def _alter_name(kid, conn, ch):
+    """Heißt der umgebaute Kanal auf YouTube noch anders als geplant? Dann der alte Name (Name und Bild tauscht nur Julius)."""
+    import durchblick_inbox
+    soll = (durchblick_inbox.KANAELE.get(kid) or {}).get("auftritt") or ""
+    ist = (ch.get("title") or "").strip()
+    return ist if conn and soll and ist and ist.lower() != soll.lower() else ""
+
+
 def channels(d, lanes):
     """Alle Kanäle mit Ampel (schlechteste Station), Aufrufen und Abos. Hauptkanal-Aufrufe wie überall in der Zentrale
     (Summe der eigenen Shorts, letzter Verlaufspunkt), sonst die Aufrufe des YouTube-Kanals."""
@@ -722,11 +747,11 @@ def channels(d, lanes):
         worst = next((n for n in sorted(lane["nodes"], key=lambda n: ORDER.get(n["status"], 9))), None)
         ueber = next((((d.get("en") or {}).get("channel") or {}).get("title") or "Tiny Town Tales" for k in d.get("pc") or [] if k.get("id") == lid and k.get("ersatz")), "") if not conn else ""
         out.append({"id": lid, "ueber": ueber, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
-                    "sub": lane.get("sub") or "", "tab": tab, "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
+                    "sub": lane.get("sub") or "", "tab": tab, "avatar": f"api/pc/profil?id={lid}" if profil_pfad(lid) else ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
                     "connected": bool(conn), "expired": bool(exp), "views": views, "subs": subs,
                     "youtube": lid not in ("mia", "ki", "stimmen", "rechner"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
                     "info": (worst or {}).get("info") if worst and worst["status"] in ("err", "warn") else "",
-                    "videos": _num(ch.get("videos"))})
+                    "videos": _num(ch.get("videos")), "yt_alt": _alter_name(lid, conn, ch)})
     xk = d.get("xk") or {}
     for pid, name, paar, stimme, themen in PLAN_CHANNELS:
         if pid in LANE_KANAELE:

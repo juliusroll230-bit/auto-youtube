@@ -89,6 +89,21 @@ assert altl["status"] == "off" and k6["total"] == sum(len(l["nodes"]) for l in k
 assert not set(alt) & set(__import__("durchblick_inbox").KANAELE)
 ka = ablauf.build(dict(d6, xk={"natur": {"connected": True, "expired": True, "channel": {"title": "Natur", "subscribers": "2", "views": "31", "videos": "4"}}}), now)
 assert ka["alte"][0]["subs"] == 2 and ka["alte"][0]["views"] == 31 and [h for h in ka["haken"]] == [h for h in k6["haken"]], ka["alte"][0]
+# 24.12.2026: Mia ausgeblendet (config mia_on aus): keine Bahn, kein Kanal, auch kein Fehler
+ohne = ablauf.build(dict(d6, mia={"aus": True}), now)
+assert not [l for l in ohne["lanes"] if l["id"] == "mia"] and not [c for c in ohne["kanaele"] if c["id"] == "mia"], ohne["kanaele"]
+assert store.DEFAULT_CONFIG["mia_on"] is False and dash["mia_on"] is False
+# Neue Kanäle zeigen unser Profilbild statt des alten von YouTube, fremde Namen führen nie zu einer Datei
+neu = {c["id"]: c for c in ablauf.build(dict(d6, xk={"reich": {"connected": True, "channel": {"title": "Alt", "thumbnail": "alt.jpg"}}}), now)["kanaele"]}
+assert all(neu[i]["avatar"] == f"api/pc/profil?id={i}" for i in ("durchblick", "kugeln", "stadt", "nische", "technik", "schief", "reich", "rich", "kindheit")), neu["reich"]
+assert neu["reich"]["yt_alt"] == "Alt" and not neu["rich"]["yt_alt"] and not neu["haupt"]["yt_alt"], neu["reich"]   # Hinweis, bis der Name auf YouTube stimmt
+assert neu["haupt"]["avatar"] == "x.jpg" and ablauf.profil_pfad("../../ki") is None and ablauf.profil_pfad("haupt") is None
+# KI-Team ausgeschaltet: grau statt des Fehlers vom letzten Lauf
+kid = {"keys": [{"id": "k"}], "active": 1, "settings": {"on": False}, "team": [{"id": "analyst", "name": "A"}, {"id": "chef", "name": "Chef"}],
+       "last": {"at": "2026-12-12T07:00:00", "results": [{"agent": "analyst", "ok": False, "text": "Leere Antwort."}]}}
+kil = next(l for l in ablauf.build(dict(d6, ki=kid), now)["lanes"] if l["id"] == "ki")
+assert kil["status"] == "off" and all(n["status"] == "off" and "ausgeschaltet" in n["info"] for n in kil["nodes"]), kil
+assert next(l for l in ablauf.build(dict(d6, ki=dict(kid, settings={"on": True})), now)["lanes"] if l["id"] == "ki")["status"] == "warn"
 # Ein verbundener PC-Kanal zeigt Name und Zahlen
 k7 = ablauf.build(dict(d6, xk={"kugeln": {"connected": True, "expired": False, "channel": {"title": "Kugel-Mühle", "subscribers": "5", "views": "40"}}},
                        pc=[{"id": "kugeln", "geplant": 2, "slots": [12, 17]}]), now)

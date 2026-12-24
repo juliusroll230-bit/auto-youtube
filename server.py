@@ -17,8 +17,10 @@ Video-Webhook (für Kampagnen): POST /webhook/video mit dem Schlüssel aus dem B
 """
 import base64
 import datetime as dt
+import functools
 import glob
 import http.client
+import io
 import ipaddress
 import json
 import os
@@ -912,7 +914,7 @@ def mia_worker():
     """Eigener Faden: jede Minute Mia-PC und Twitch prüfen (Sendezeit mitzählen, Push wenn Mia ausfällt)."""
     while True:
         try:
-            if mia.settings()["host"] or mia.settings()["twitch"]:
+            if store.config().get("mia_on") and (mia.settings()["host"] or mia.settings()["twitch"]):
                 mia.refresh()
         except Exception:  # noqa: BLE001
             traceback.print_exc()
@@ -1621,6 +1623,19 @@ def pc_upload(kanal, spec, path):
 PC_AUFTRITT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pc-kanaele")
 
 
+@functools.lru_cache(maxsize=32)
+def profil_klein(kanal):
+    """Unser Profilbild eines Kanals als kleines PNG (YouTube zeigt das alte, bis Julius es in YouTube Studio tauscht)."""
+    pfad = ablauf.profil_pfad(kanal)
+    if not pfad:
+        return b""
+    from PIL import Image
+    aus = io.BytesIO()
+    with Image.open(pfad) as im:
+        im.convert("RGB").resize((160, 160), Image.LANCZOS).save(aus, "PNG", optimize=True)
+    return aus.getvalue()
+
+
 def pc_auftritt():
     """Banner, Wasserzeichen und Kanaltext für PC-Kanäle mit „auftritt“, je verbundenem Kanal einmal (bei Fehler einmal am Tag neu).
     Name und Profilbild gehen nur von Hand in YouTube Studio."""
@@ -1732,6 +1747,7 @@ def durchblick_worker():
     Alle 3 Stunden: Aufrufe holen, Gewinner und Urteil melden (gewinner.py)."""
     import durchblick_inbox as di
     import gewinner
+    import kanal_lernen
     last_clean = last_stats = 0.0
     try:
         for neu, alt in di.umwandeln():
@@ -1753,7 +1769,9 @@ def durchblick_worker():
                 elevenlabs.aufraeumen()
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
-                for key, text in gewinner.messen(pc_aufrufe):
+                neues = gewinner.messen(pc_aufrufe)
+                kanal_lernen.rechnen()
+                for key, text in neues:
                     push.alert(key, text, tag="chart_with_upwards_trend")
                     store.log("ok", text, agent="analyst")
         except Exception as e:  # noqa: BLE001
@@ -3061,6 +3079,9 @@ class Handler(BaseHTTPRequestHandler):
             if not bild:
                 return self.send(404, {"error": "Nicht gefunden"})
             return self.send(200, open(bild, "rb").read(), "image/jpeg", cache="max-age=86400")
+        if p == "/api/pc/profil":          # neues Profilbild eines Kanals (assets/pc-kanaele), klein für die Zentrale
+            bild = profil_klein(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("id", [""])[0])
+            return self.send(200, bild, "image/png", cache="max-age=3600") if bild else self.send(404, {"error": "Nicht gefunden"})
         if p == "/api/dashboard":
             remember_base(self.headers.get("Host"))
             if time.time() - _last_refresh[0] > 5 * 60:  # Website offen: Aufrufe frisch holen
@@ -3072,7 +3093,7 @@ class Handler(BaseHTTPRequestHandler):
                                                    "live_seq": live_since(10 ** 12)["seq"], "whop": whop.summary(), "einreichen": store._safe(einreichen.overview, {}),
                                                    "vorschlaege": store._safe(vorschlaege.overview, {}),
                                                    "social": social.summary(), "social_view": social.overview(), "tiktok_konten": store._safe(tiktok_konten.overview, {}) or {}, "vorbilder": vorbilder.summary(),
-                                                   "mia": store._safe(mia.summary, {})},
+                                                   "mia": store._safe(mia.summary, {}) if store.config().get("mia_on") else {"aus": True}},
                                                   working=tasks_now(), repo=bool(SCRIPTS_REPO))
             dash["ki"] = store._safe(lambda: ki.summary(store), {})  # KI-Team (17.12.2026), vor dem Ablauf, damit die KI-Bahn stimmt
             dash["ablauf"] = store._safe(lambda: ablauf.build(dash, store.now()), {})  # Ablauf-Übersicht wie n8n (12.12.2026)
@@ -3524,6 +3545,8 @@ class Handler(BaseHTTPRequestHandler):
                 changes["privacy"] = data["privacy"]
             if isinstance(data.get("firma_on"), bool):
                 changes["firma_on"] = data["firma_on"]  # Firmen-Spiel an/aus (Daten und Code bleiben)
+            if isinstance(data.get("mia_on"), bool):
+                changes["mia_on"] = data["mia_on"]  # Mia (Twitch) in der Zentrale zeigen (seit 24.12. aus, Daten und Code bleiben)
             if isinstance(data.get("lang_on"), bool):
                 changes["lang_on"] = data["lang_on"]  # lange Videos des Hauptkanals an/aus (seit 05.12. aus)
             if isinstance(data.get("rundkopf_alle"), bool):
