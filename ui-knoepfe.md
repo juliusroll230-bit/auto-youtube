@@ -187,6 +187,7 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 - Zentrale > KI-Team: „Schlüssel speichern und testen“ (A), je Schlüssel „Testen“ (A), „Pausieren“ und „Entfernen“ im „⋯“ (B). „Team jetzt arbeiten lassen“ (A), Automatik an/aus und „Sichere Schritte selbst tun“ im „⋯“ (B).
 - Fragen des Teams: je Frage „Ja“ und „Nein“ (A), auf Heute in der Karte „Die KI fragt dich“ (nur sichtbar, wenn etwas offen ist) und im Reiter KI-Team. „Prompt kopieren“ nur bei übernommenen Aufgaben für Claude.
 - Baukasten: KI-Stecker je Kanal (A, kleiner runder Knopf am Ende der Reihe). Dieselben Fragen kommen per ntfy mit den Knöpfen „Ja, umsetzen“, „Nein“, „Ansehen“.
+- Baukasten: drei Stecker je Kanal in festen Spalten (A): blau KI-Team, grün Stimmen, violett „Dein PC“ (nur bei Kanälen, die der PC rendert; ausstecken = Kanal pausiert, wie der Schalter bei den PC-Videos). Bahn „Dein PC“ und die Video-Schildchen unter den Stationen sind Anzeige, Antippen öffnet das Blatt.
 
 ## Seit 22.12.2026: PC-Videos und TikTok-Konten
 
