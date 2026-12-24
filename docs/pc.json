@@ -3,8 +3,8 @@
  "kanaele": {
   "schief": {
    "name": "Schiefstadt",
-   "channel_id": null,
-   "gesucht": 1798039202.5545304,
+   "channel_id": "UCngaYy83SyQrYhnNss2eWkg",
+   "gesucht": 1798111427.7472372,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -12,12 +12,21 @@
     "bis": 20,
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
-   "liste": {}
+   "liste": {
+    "rQBl-i_xUM8": {
+     "name": "schief-0001-alles-faellt-nach-oben",
+     "titel": "Um sechs fällt hier alles nach oben 🙃",
+     "familie": "schief-0001-alles-faellt-nach-oben",
+     "zeit": 1798056098.0,
+     "aufrufe": 1190,
+     "reif": null
+    }
+   }
   },
   "stadt": {
    "name": "In this town",
    "channel_id": null,
-   "gesucht": 1798039202.5545304,
+   "gesucht": 1798111427.7472372,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -30,7 +39,20 @@
   "nische": {
    "name": "3D-Vergleiche",
    "channel_id": null,
-   "gesucht": 1798039202.5545304,
+   "gesucht": 1798111427.7472372,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  },
+  "technik": {
+   "name": "Maschinen von innen",
+   "channel_id": null,
+   "gesucht": 1798111427.7472372,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
