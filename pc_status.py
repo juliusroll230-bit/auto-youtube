@@ -163,7 +163,9 @@ def video_je_kanal(kanaele, pc=None, baut=None, now=None):
 
 
 def _wann(t, now):
+    if t <= now:
+        return "gleich"
     a, b = time.localtime(t), time.localtime(now)
-    tage = (int(time.mktime(a[:3] + (12, 0, 0, 0, 0, -1))) - int(time.mktime(b[:3] + (12, 0, 0, 0, 0, -1)))) // 86400
-    tag = {0: "heute", 1: "morgen"}.get(tage) or ("gleich" if t <= now else ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")[a.tm_wday])
-    return tag if tag == "gleich" else f"{tag} {time.strftime('%H:%M', a)}"
+    tage = (int(time.mktime(a[:3] + (12, 0, 0, 0, 0, -1))) - int(time.mktime(b[:3] + (12, 0, 0, 0, 0, -1))) + 7200) // 86400
+    tag = {0: "heute", 1: "morgen"}.get(tage) or ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")[a.tm_wday]
+    return f"{tag} {time.strftime('%H:%M', a)}"

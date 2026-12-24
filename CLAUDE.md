@@ -1,5 +1,17 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Dein PC live im Baukasten (seit 24.12.2026, Julius' Wunsch)
+
+Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn es zwischen den Apps läuft, was das für ein Video ist.“
+
+- **PC meldet sich** (`pc/melden.py`): `Melder` läuft in `bauen.rendern` nebenher und schickt alle 15 s Kanal, Titel, Bild n von m und das letzte fertige Bild an `POST /api/pc/status`
+  (gleicher Schlüssel wie die Videos). `basis.bilder` legt dafür `live.json` in den Bilder-Ordner. Jeder Fehler wird geschluckt, das Rendern darf nie daran hängen. Eigene Bau-Wege: `melden.sage(...)`.
+- **Zentrale** (`pc_status.py`): merkt nur den letzten Stand (`pc-status.json`) und ein kleines, neu gespeichertes Bild. Nach 3 Minuten ohne Meldung gilt er nicht mehr als „jetzt“, nach 26 Stunden als aus.
+  `video_je_kanal` sagt je Bahn, welches Video wo ist: wird gebaut > wartet auf dein Ja > nächstes geplantes > heute online. `GET /api/pc/bild` (nur angemeldet) liefert die kleinen Bilder.
+- **Baukasten:** Bahn „Dein PC“ ganz oben mit Bild, Titel und Fortschritt (`rechner_lane`), unter jeder Bahn mit Video eine Schiene mit Schildchen, das zur nächsten Station gleitet (`zbRails`, Daten `ablauf.videos`).
+  Stecker rechts in drei festen Spalten (blau KI, grün Stimmen, violett PC), je Spalte eine senkrechte Leitung. Violett ausstecken = Kanal pausiert auf dem PC (`/api/pc/kanal`, wie der Schalter bei den PC-Videos).
+- Neuer Anschluss: Eintrag in `ZB_SOCK` (web/index.html). Tests: `tests/pc_status_test.py`, `tests/pc_test.py`, `tests/ablauf_test.py`.
+
 ## Fröhliche Stimmen auf allen Kanälen (seit 24.12.2026, Julius' Wunsch, gilt vor allen älteren Sätzen zu Stimmen)
 
 Julius 24.12.: „Die Stimmen müssen viel glücklicher sein, man muss merken, dass die glücklich sind.“

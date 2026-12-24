@@ -4940,7 +4940,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       chip.addEventListener("click", function () { zbOpen({ c: c }); });
       w2.appendChild(chip);
     });
-    $("zbSub").textContent = chans.length ? (chans.filter(function (c) { return !c.geplant; }).length) + " Kanäle" + (chans.some(function (c) { return c.geplant; }) ? " + " + chans.filter(function (c) { return c.geplant; }).length + " geplant" : "") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
+    $("zbSub").textContent = chans.length ? (chans.filter(function (c) { return !c.geplant && c.youtube; }).length) + " Kanäle" + (chans.some(function (c) { return c.geplant; }) ? " + " + chans.filter(function (c) { return c.geplant; }).length + " geplant" : "") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
   }
   function zbFilterUi(d) {
     var sel = $("zbCh"), chans = zbChans(d), key = chans.map(function (c) { return c.id + c.short; }).join(",");
@@ -5276,7 +5276,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       cb.addEventListener("click", function () { zbAdd(c.id); });
       acts.appendChild(cb);
     } else {
-      var a = h("a", { cls: "btn" + (st === "err" || st === "warn" ? "" : " primary"), href: "#" + go, text: n ? "Öffnen" : "Zum Kanal" });
+      var a = h("a", { cls: "btn" + (st === "err" || st === "warn" ? "" : " primary"), href: "#" + go, text: n ? "Öffnen" : c.id === "rechner" ? "Zu den PC-Videos" : "Zum Kanal" });
       a.addEventListener("click", function () { zbClose(true); });
       acts.appendChild(a);
     }
@@ -5316,7 +5316,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var cb = h("button", { type: "button", cls: "btn sm", text: "Verbinden" });
       cb.addEventListener("click", function () { zbAdd(c.id); });
       acts.appendChild(cb);
-    } else acts.appendChild(h("a", { cls: "btn sm ghost", href: "#" + c.tab, text: "Zum Kanal" }));
+    } else acts.appendChild(h("a", { cls: "btn sm ghost", href: "#" + c.tab, text: c.id === "rechner" ? "Zu den PC-Videos" : "Zum Kanal" }));
     head.appendChild(acts);
     var grid = h("div", { cls: "zb-pop-g" });
     lane.nodes.forEach(function (n) {
@@ -9047,7 +9047,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         return [e ? "err" : H.length ? "warn" : "ok", e ? "Hakt" : H.length ? "Prüfen" : "Läuft", (A.ok || 0) + " von " + (A.total || 0) + " Stationen ok"]; } },
     { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
       st: function (d) { var K = (d.ablauf || {}).kanaele || [], e = K.filter(function (c) { return c.status === "err"; }).length, w = K.filter(function (c) { return c.status === "warn"; }).length;
-        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant; }).length + " Kanäle"]; } },
+        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant && c.youtube; }).length + " Kanäle"]; } },
     { q: "#altCard", what: "Hier wird nichts mehr gepostet. Du siehst, warum es nicht funktioniert hat und was davon geblieben ist.",
       st: function (d) { return ["off", "Beendet", (((d.ablauf || {}).alte || []).length) + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
@@ -10561,6 +10561,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
   .zb-n:not(.ch) .m { margin: 0; }
   .zb-n:not(.ch) .zb-hint { display: none; }
   .zb-n.zb-stage { display: block; padding: 11px; }
+  .zb-n.zb-stage.zb-voices { display: flex; justify-content: flex-start; }
   .zb-lane.has-v { padding-bottom: 10px; }
   .zb-rail { position: static; height: auto; order: 1; }
   .zb-lane .zb-n:not(.ch), .zb-plugs { order: 2; }

@@ -113,6 +113,27 @@ assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n
 assert n["stadt"] == len(SK["stadt"]) and n["nische"] == len(SK["nische"])
 assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
 assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
+# die Zentrale weiß, was der PC macht: das letzte Video bleibt stehen, der Lauf ist fertig
+import base64, melden, pc_status
+from PIL import Image
+jetzt = pc_status.zeigen()
+assert jetzt["zustand"] == "fertig" and not jetzt["live"] and jetzt["titel"].startswith("Test ") and jetzt["datei"] in laeufe, jetzt
+bilder = os.path.join(TMP, "probe-bilder")
+assert melden.lage(bilder) == (0, 0, "", None), "Ordner fehlt noch"
+os.makedirs(bilder)
+json.dump({"von": 4, "titel": "Kugeln, live"}, open(os.path.join(bilder, melden.LIVE), "w", encoding="utf-8"))
+for i in (1, 2):
+    Image.new("RGB", (540, 960), "red").save(os.path.join(bilder, f"{i:04d}.jpg"))
+with melden.Melder("kugeln", "kugeln-0099", bilder) as m:
+    for _ in range(100):
+        if m.zuletzt:
+            break
+        threading.Event().wait(0.05)
+jetzt = pc_status.zeigen()
+assert jetzt["live"] and jetzt["prozent"] == 50 and jetzt["titel"] == "Kugeln, live" and jetzt["vorschau"] and jetzt["kanal"] == "kugeln", jetzt
+alt, stimme.ZENTRALE = stimme.ZENTRALE, "http://127.0.0.1:9"
+assert melden.sage("rendert", "kugeln", "kugeln-0099") is False, "Zentrale aus: kein Fehler, nur keine Anzeige"
+stimme.ZENTRALE = alt
 vorher = len(laeufe)
 assert bauen.main() == 0 and len(laeufe) == vorher, "zweiter Lauf baut nichts, solange der Vorrat reicht"
 assert stand["kugeln"]["nummer"] == max(int(x[-4:]) for x in laeufe if x.startswith("kugeln"))
