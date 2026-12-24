@@ -21,6 +21,7 @@ import sys
 import re
 import shutil
 import threading
+import time
 from zoneinfo import ZoneInfo
 
 import hookcheck
@@ -30,6 +31,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("DATA_DIR", os.path.join(HERE, "data"))
 SEED = os.path.join(HERE, "seed")
 TZ = ZoneInfo(os.environ.get("TZ_NAME", "Europe/Berlin"))
+if hasattr(time, "tzset"):     # Der Container kennt sonst nur Weltzeit: die Sendezeiten der PC-Kanäle lagen dadurch im Winter eine Stunde zu spät, im Sommer zwei
+    os.environ["TZ"] = TZ.key
+    time.tzset()
 EARLY_MIN = 25   # so früh vor dem Sendeplatz wird schon gerendert und hochgeladen
 LATE_MIN = 100   # bis so spät danach wird ein verpasster Platz nachgeholt
 
@@ -100,6 +104,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "lang_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
+                  "anruf_on": True, "anruf_topic": "", "anruf_von": 14, "anruf_we": 10, "anruf_bis": 20, "anruf_handy": "",   # Anruf aufs Handy (anruf.py)
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
                   "en_token": "", "en_expired": False, "en_name": "Tiny Town Tales", "en_on": True, "en_hours": [21],
                   # Adresse der Zentrale für Links in Nachrichten (merkt sich der Server beim Öffnen der Website)
@@ -123,7 +128,7 @@ def read(name, default):
 
 
 # Dateien mit Zugängen: nur die App darf sie lesen, auch nach jedem Speichern (vorher galt das nur bis zum ersten Speichern nach dem Start).
-GEHEIM = frozenset({"config.json", "social.json", "buffer.json"})
+GEHEIM = frozenset({"config.json", "social.json", "buffer.json", "anruf.json"})     # anruf.json: Einmal-Codes für Ja und Nein vom Handy
 
 
 def write(name, data):
@@ -1333,6 +1338,7 @@ def dashboard(extra=None, working=None, repo=True):
         "abgabe": _safe(lambda: __import__("abgabe").overview(cfg, st), {}),
         "sicherung": _safe(lambda: __import__("sicherung").stand(), {}),
         "push": _safe(lambda: __import__("push").overview(cfg), {}),
+        "anruf": _safe(lambda: __import__("anruf").overview(cfg), {}),
         "wochenschnitt": _safe(lambda: __import__("zusammenschnitt").overview(posted), {}),
         "ganze": _safe(lambda: __import__("ganze").overview(posted), {}),
         "en": _safe(lambda: __import__("en").overview(cfg, posted), {}),

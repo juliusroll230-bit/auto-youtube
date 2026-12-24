@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Zentrale ruft an</title>
+<style>
+  :root { color-scheme: dark; --gruen: #30d158; --rot: #ff453a; --leise: rgba(255, 255, 255, .62); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: radial-gradient(120% 70% at 50% 0%, #31408f 0%, #161b3d 46%, #0b0d1a 100%) #0b0d1a; color: #fff;
+    font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  main { min-height: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: calc(44px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom)); }
+  h1 { margin: 22px 0 2px; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+  #stand { margin: 0; color: var(--leise); font-size: 18px; min-height: 26px; font-variant-numeric: tabular-nums; }
+  .bild { position: relative; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(160deg, #6f86ff, #4b3bd8); transition: transform .35s ease; }
+  .bild svg { width: 62px; height: 62px; position: relative; }
+  .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(160, 175, 255, .7); opacity: 0; }
+  .klingelt .ring { animation: ring 2.1s ease-out infinite; }
+  .klingelt .ring + .ring { animation-delay: .7s; }
+  .klingelt .bild { animation: wackeln 2.1s ease-in-out infinite; }
+  @keyframes ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.75); opacity: 0; } }
+  @keyframes wackeln { 0%, 26%, 100% { transform: rotate(0); } 4%, 12%, 20% { transform: rotate(-5deg); } 8%, 16%, 24% { transform: rotate(5deg); } }
+  .wellen { display: flex; gap: 5px; height: 30px; align-items: center; margin-top: 18px; visibility: hidden; }
+  .wellen i { width: 5px; height: 30px; border-radius: 3px; background: #9fb0ff; transform: scaleY(.18); }
+  .spricht .wellen { visibility: visible; }
+  .spricht .wellen i { animation: welle .7s ease-in-out infinite alternate; }
+  .wellen i:nth-child(2) { animation-delay: -.45s !important; } .wellen i:nth-child(3) { animation-delay: -.2s !important; }
+  .wellen i:nth-child(4) { animation-delay: -.6s !important; } .wellen i:nth-child(5) { animation-delay: -.33s !important; }
+  @keyframes welle { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+  #text { margin: 14px 0 0; font-size: 21px; line-height: 1.4; text-wrap: pretty; }
+  #text span { color: var(--leise); transition: color .25s; }
+  #text span.jetzt, #text.ganz span { color: #fff; }
+  video { display: block; width: auto; max-width: 100%; max-height: 40vh; margin: 16px auto 0; border-radius: 16px; background: #000; }
+  .fuss { margin-top: auto; padding-top: 28px; width: 100%; }
+  .paar { display: flex; justify-content: space-between; max-width: 290px; margin: 0 auto; }
+  .paar button { background: none; border: 0; color: #fff; font: inherit; font-size: 15px; padding: 0; display: grid; justify-items: center; gap: 9px; cursor: pointer; }
+  .paar b { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; transition: transform .12s; }
+  .paar button:active b, .knopf:active { transform: scale(.96); }
+  .paar svg { width: 34px; height: 34px; fill: #fff; }
+  .an b { background: var(--gruen); } .ab b { background: var(--rot); } .ab svg { transform: rotate(135deg); }
+  .knopf { display: block; width: 100%; min-height: 58px; margin-top: 12px; border: 0; border-radius: 18px; font: inherit; font-size: 19px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .15); cursor: pointer; transition: transform .12s; }
+  .knopf.ja { background: var(--gruen); color: #04210d; }
+  .knopf.klein { min-height: 46px; background: none; font-size: 16px; font-weight: 500; color: var(--leise); }
+  .hin { margin: 14px 0 0; color: var(--leise); font-size: 15px; }
+  :focus-visible { outline: 3px solid #9fb0ff; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .fertig .bild { transform: scale(.62); } .gespraech .bild { width: 92px; height: 92px; } .gespraech .bild svg { width: 44px; height: 44px; }
+  @media (prefers-reduced-motion: reduce) { .ring, .bild, .wellen i { animation: none !important; } }
+</style>
+</head>
+<body>
+<main id="m">
+  <div class="bild"><span class="ring"></span><span class="ring"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M10.3 11.6v5l4.2-2.5z" fill="#fff"/></svg></div>
+  <h1>Zentrale</h1>
+  <p id="stand" aria-live="polite"></p>
+  <div class="wellen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="text" aria-live="polite"></p>
+  <div id="videos"></div>
+  <div class="fuss" id="fuss"></div>
+</main>
+<script>
+// Anruf-Seite der Shorts-Zentrale (anruf.py). Dieselbe Datei läuft an zwei Orten:
+// 1. auf der Homepage (GitHub Pages): geht überall auf. Ja und Nein führen von hier in die Zentrale im WLAN zu Hause,
+//    unterwegs stehen dieselben Knöpfe in der ntfy-Nachricht.
+// 2. in der Zentrale selbst (/anruf): antwortet direkt und zeigt das Video, nach dem gefragt wird.
+// Was gefragt wird, steht hinter dem # im Link. Das schickt der Browser an niemanden.
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var m = $("m"), HEIM = /^http:\/\/(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|[a-z0-9-]+(\.(local|lan|home|fritz\.box))?)(:\d{1,5})?$/i;
+  var zuHause = !/\.github\.io$/i.test(location.hostname);        // die Seite kommt aus der Zentrale selbst
+  var netz = navigator.connection || {}, unterwegs = !zuHause && netz.type === "cellular";
+  var HOERER = "M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z";
+
+  function lesen() {
+    try {
+      var b = atob(location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(b.length), i;
+      for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(u));
+      return o && typeof o === "object" ? o : {};
+    } catch (e) { return {}; }
+  }
+  function packen(o) { return btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }   // nur Code und ja/nein, kein Umlaut
+  function s(x, n) { return typeof x === "string" ? x.slice(0, n) : ""; }
+  function post(wohin, was) {
+    return fetch(wohin, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(was) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); });
+  }
+  function knopf(text, cls, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "knopf " + cls; b.textContent = text; b.addEventListener("click", fn);
+    return b;
+  }
+  function rund(text, cls, fn) {
+    var b = document.createElement("button"), k = document.createElement("b"), t = document.createElement("span"), ns = "http://www.w3.org/2000/svg";
+    var g = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+    g.setAttribute("viewBox", "0 0 24 24"); g.setAttribute("aria-hidden", "true"); p.setAttribute("d", HOERER); g.appendChild(p); k.appendChild(g);
+    b.type = "button"; b.className = cls; t.textContent = text; b.appendChild(k); b.appendChild(t); b.addEventListener("click", fn);
+    return b;
+  }
+  function hinweis(text) { var p = document.createElement("p"); p.className = "hin"; p.textContent = text; return p; }
+  function fuss() {
+    var f = $("fuss"), i;
+    f.textContent = "";
+    for (i = 0; i < arguments.length; i++) if (arguments[i]) f.appendChild(arguments[i]);
+  }
+
+  // --- Stimme: das Handy spricht selbst (kostet nichts), Satz für Satz, der gesprochene Satz leuchtet
+  var saetze = [], laeuft = 0;
+  function zeigen(text) {
+    var t = $("text");
+    t.textContent = ""; t.className = "";
+    saetze = (text.match(/[^.!?…]+[.!?…]+\s*|[^.!?…]+$/g) || [text]).map(function (x) {
+      var e = document.createElement("span"); e.textContent = x; t.appendChild(e); return e;
+    });
+  }
+  function still() { laeuft++; if (window.speechSynthesis) speechSynthesis.cancel(); m.classList.remove("spricht"); $("text").className = "ganz"; }
+  function sprechen() {
+    still();
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    var lauf = laeuft, stimmen = speechSynthesis.getVoices().filter(function (v) { return /^de/i.test(v.lang); });
+    var stimme = stimmen.filter(function (v) { return /natural|neural|premium|enhanced|google/i.test(v.name); })[0] || stimmen[0];
+    $("text").className = "";
+    saetze.forEach(function (e, i) {
+      var u = new SpeechSynthesisUtterance(e.textContent);
+      u.lang = "de-DE"; u.rate = 1.02;
+      if (stimme) u.voice = stimme;
+      u.onstart = function () { if (lauf !== laeuft) return; m.classList.add("spricht"); saetze.forEach(function (x) { x.className = x === e ? "jetzt" : ""; }); };
+      u.onend = u.onerror = function () { if (lauf === laeuft && i === saetze.length - 1) still(); };
+      speechSynthesis.speak(u);
+    });
+    setTimeout(function () { if (lauf === laeuft && !m.classList.contains("spricht")) $("text").className = "ganz"; }, 1500);   // keine Stimme da: Text lesen
+  }
+
+  // --- Ablauf
+  var d = lesen(), code = s(d.c, 64), uhr = 0;
+  function schluss(kopf, text, weiter) {
+    clearInterval(uhr); still();
+    m.className = "fertig"; $("stand").textContent = kopf; $("videos").textContent = ""; zeigen(text); $("text").className = "ganz";
+    fuss(weiter, hinweis("Du kannst dieses Fenster schließen."));
+  }
+  function spaeter() { schluss("Später", "Okay, ich rufe später noch einmal an."); }
+  function antworten(a) {
+    if (zuHause) {
+      still(); fuss(hinweis("Einen Moment …"));
+      return post("anruf/antwort", { c: code, a: a }).then(function (r) {
+        schluss(r.ok ? "Erledigt" : "Schon erledigt", r.text || r.error || "Diese Frage ist schon beantwortet.");
+      }, function () { schluss("Keine Verbindung", "Das ist gerade nicht angekommen. Bitte tippe Ja oder Nein in der ntfy-Nachricht."); });
+    }
+    schluss("Einen Moment …", "Ich gebe deine Antwort in der Zentrale ab.", hinweis("Dauert es länger? Dann bist du nicht im WLAN zu Hause. Tippe Ja oder Nein in der App ntfy, das geht überall."));
+    location.href = d.b + "/anruf#" + packen({ c: code, a: a });
+  }
+  function gespraech(q) {
+    var geht = zuHause || (!unterwegs && HEIM.test(s(d.b, 80))), start = Date.now(), i, v;
+    m.className = "gespraech"; $("stand").textContent = "0:00";
+    uhr = setInterval(function () { var t = Math.floor((Date.now() - start) / 1000); $("stand").textContent = Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }, 1000);
+    zeigen(q.text);
+    for (i = 0; zuHause && i < Math.min(q.videos || 0, 4); i++) {
+      v = document.createElement("video");
+      v.controls = true; v.preload = "metadata"; v.setAttribute("playsinline", ""); v.src = "anruf/video?c=" + encodeURIComponent(code) + "&n=" + i;
+      v.addEventListener("play", still);
+      $("videos").appendChild(v);
+    }
+    fuss(geht ? knopf(q.ja || "Ja", "ja", function () { antworten("ja"); }) : hinweis("Antworte in der App ntfy: Dort stehen „" + (q.ja || "Ja") + "“" + (q.nein ? " und „" + q.nein + "“" : "") + ". Das geht überall."),
+      geht && q.nein ? knopf(q.nein, "", function () { antworten("nein"); }) : null,
+      knopf("Später", "klein", spaeter), knopf("Noch einmal hören", "klein", sprechen),
+      geht && !zuHause ? hinweis("Nicht zu Hause im WLAN? Dann tippe Ja oder Nein in der App ntfy.") : null);
+    sprechen();
+  }
+  function klingeln(q) {
+    var p = document.createElement("div");
+    m.className = "klingelt"; $("stand").textContent = "ruft dich an …";
+    p.className = "paar";
+    p.appendChild(rund("Später", "ab", spaeter));
+    p.appendChild(rund("Annehmen", "an", function () { gespraech(q); }));
+    fuss(p);
+    if (window.speechSynthesis) speechSynthesis.getVoices();      // Stimmen laden, bevor gesprochen wird
+  }
+
+  if (!code) schluss("Gerade kein Anruf", "Diese Seite öffnet sich, wenn deine Shorts-Zentrale dich anruft.");
+  else if (zuHause && (d.a === "ja" || d.a === "nein")) { history.replaceState(null, "", location.pathname); antworten(d.a); }
+  else if (zuHause) post("anruf/frage", { c: code }).then(function (q) {
+    if (q.ok) klingeln(q); else schluss("Schon erledigt", q.error || "Diese Frage ist schon beantwortet.");
+  }, function () { schluss("Keine Verbindung", "Die Zentrale antwortet gerade nicht."); });
+  else klingeln({ text: s(d.t, 400) || "Hallo, hier ist deine Zentrale.", ja: s(d.j, 30), nein: s(d.n, 30) });
+})();
+</script>
+</body>
+</html>

@@ -47,6 +47,7 @@ import guthaben
 import stimmen
 import mia
 import nachschub
+import anruf
 import push
 import sicherung
 import videocheck
@@ -901,6 +902,17 @@ def push_worker():
             traceback.print_exc()
         sicherung_tick()
         time.sleep(60)
+
+
+def anruf_worker():
+    """Eigener Faden: ruft auf dem Handy an, wenn ohne Julius nichts weitergeht, und liest die Antworten (anruf.py)."""
+    while True:
+        warten = 60
+        try:
+            warten = anruf.tick()
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        time.sleep(warten)
 
 
 def ki_worker():
@@ -3068,9 +3080,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True, "info": "Shorts-Zentrale: Video-Webhook. Videos per POST schicken."})
         if not self.adresse_ok():
             return self.send(403, FALSCHE_ADRESSE, "text/plain; charset=utf-8")
+        p = self.path.split("?")[0]
+        if p == "/anruf":            # Anruf-Seite: ohne Passwort, sie zeigt nur etwas, wenn der Einmal-Code aus der Nachricht stimmt
+            return self.send(200, open(os.path.join(HERE, "docs", "anruf.html"), "rb").read(), "text/html; charset=utf-8")
+        if p == "/anruf/video":
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            nr = q.get("n", ["0"])[0]
+            datei = anruf.video(q.get("c", [""])[0], int(nr)) if re.fullmatch(r"\d", nr) else None
+            return self.send_file(datei, "video/mp4") if datei else self.send(404, {"error": "Nicht gefunden"})
         if not self.authorized():
             return
-        p = self.path.split("?")[0]
         if p in ("/", "/index.html"):
             page = PAGE_HEAD + open(os.path.join(WEB, "index.html"), encoding="utf-8").read() + "</body></html>"
             return self.send(200, page, "text/html; charset=utf-8")
@@ -3503,6 +3522,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403, {"error": FALSCHE_ADRESSE})
         if self.fremde_seite():
             return self.send(403, {"error": "Diese Anfrage kommt von einer fremden Seite. Bitte die Zentrale direkt öffnen."})
+        if path in ("/anruf/frage", "/anruf/antwort"):      # Anruf-Seite: ohne Passwort, nur mit dem Einmal-Code der Frage
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > 2048:
+                    return self.send(413, {"error": "Zu groß."})
+                data = json.loads(self.rfile.read(n) or b"{}") if n > 0 else {}
+                if not isinstance(data, dict):
+                    raise ValueError("kein Objekt")
+            except ValueError:
+                return self.send(400, {"error": "Kaputte Anfrage."})
+            if path == "/anruf/frage":
+                antwort = anruf.frage(data.get("c"))
+            else:
+                text = anruf.beantworten(data.get("c"), data.get("a"))
+                antwort = {"ok": True, "text": text} if text else None
+            return self.send(200, antwort) if antwort else self.send(404, {"error": "Diese Frage ist schon beantwortet oder abgelaufen."})
         if not self.authorized():
             return
         if path == "/api/campaign/upload":
@@ -4133,6 +4168,26 @@ class Handler(BaseHTTPRequestHandler):
                 changes["ntfy_topic"] = str(data["topic"]).strip()
             store.save_config(**changes)
             return self.send(200, {"ok": True, "push": push.overview(store.config())})
+        if p == "/api/anruf/settings":
+            changes = {}
+            if "on" in data:
+                changes["anruf_on"] = bool(data["on"])
+            if data.get("handy") in ("android", "iphone"):
+                changes["anruf_handy"] = data["handy"]
+            try:
+                z = {**anruf.zeiten(store.config()), **{k: int(data[k]) for k in ("von", "we", "bis") if k in data}}
+            except (TypeError, ValueError):
+                return self.send(400, {"error": "Bitte eine Uhrzeit angeben."})
+            if not (6 <= z["von"] < z["bis"] <= 22 and 6 <= z["we"] < z["bis"]):
+                return self.send(400, {"error": "Angerufen wird zwischen 6 und 22 Uhr, und das Ende muss nach dem Anfang liegen."})
+            store.save_config(**changes, anruf_von=z["von"], anruf_we=z["we"], anruf_bis=z["bis"])
+            return self.send(200, {"ok": True, "anruf": anruf.overview(store.config())})
+        if p == "/api/anruf/probe":
+            if not push.settings()["topic"]:
+                return self.send(400, {"error": "Erst die Nachrichten aufs Handy einrichten (Karte darüber)."})
+            if not anruf.probe():
+                return self.send(502, {"error": "ntfy.sh war gerade nicht erreichbar. Bitte gleich noch einmal versuchen."})
+            return self.send(200, {"ok": True, "anruf": anruf.overview(store.config())})
         if p == "/api/push/test":
             try:
                 ok = push.send("Test aus der Shorts-Zentrale", "Klappt! Ab jetzt kommen hier Tagesbericht und wichtige Meldungen.",
@@ -4497,6 +4552,8 @@ def kanalwunsch(name, idee):
 
 def main():
     store.init()
+    import durchblick_inbox
+    store._safe(durchblick_inbox.uhr_richten, 0)
     elevenlabs.MERKEN = store.path("stimmen")
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     ki.EXECUTOR = safe_run
@@ -4508,6 +4565,7 @@ def main():
     threading.Thread(target=clip_worker, daemon=True).start()
     threading.Thread(target=clipi_worker, daemon=True).start()
     threading.Thread(target=push_worker, daemon=True).start()
+    threading.Thread(target=anruf_worker, daemon=True).start()
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
     threading.Thread(target=durchblick_worker, daemon=True).start()

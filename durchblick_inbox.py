@@ -313,6 +313,23 @@ def freier_platz(kanal, now, data, ohne=""):
     return t
 
 
+def uhr_richten():
+    """Einmal beim Start: Bis 24.12.2026 rechnete der Server in Weltzeit. Schon geplante Videos auf die richtige Stunde ziehen, sonst kämen
+    die neuen auf die freien Plätze davor und es ginge zwei Tage lang doppelt so viel raus. Danach findet es nichts mehr."""
+    n = 0
+    with store.LOCK:
+        data = store.read(STATE_FILE, {}) or {}
+        for v in data.values():
+            if v.get("status") != "geplant" or not v.get("zeit") or v.get("kanal", "durchblick") not in KANAELE:
+                continue
+            slots, neu = einstellungen(v.get("kanal", "durchblick"))["slots"], v["zeit"] - time.localtime(v["zeit"]).tm_gmtoff
+            if time.localtime(v["zeit"]).tm_hour not in slots and time.localtime(neu).tm_hour in slots:
+                v["zeit"], n = neu, n + 1
+        if n:
+            store.write(STATE_FILE, data)
+    return n
+
+
 def next_slot(now, slots, tage=(), jede=None):
     """Nächste Sendezeit nach now. tage = erlaubte Wochentage (0 = Montag), leer = jeder Tag. jede = 0 oder 1: nur jede zweite Woche."""
     lt = time.localtime(now)

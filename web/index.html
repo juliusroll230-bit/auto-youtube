@@ -2477,6 +2477,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           </div>
         </div>
       </div>
+      <div class="card" id="anrufCard">
+        <div class="card-h"><div><h2>Anruf aufs Handy</h2><div class="sub" id="anrufSub"></div></div></div>
+        <div class="card-b">
+          <ol class="push-steps" id="anrufSteps"></ol>
+          <div class="row" id="anrufActs"></div>
+          <div class="anr-l" id="anrufLog"></div>
+        </div>
+      </div>
       <div class="card" id="bkCard">
         <div class="card-h"><div><h2>Sicherungskopie</h2><div class="sub"></div></div></div>
         <div class="card-b"><p class="muted" id="bkSub" style="margin:0"></p></div>
@@ -7149,6 +7157,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var P = d.push || {}, acts = $("pushActs");
     if (!acts) return;
     renderSicherung(d.sicherung || {});
+    renderAnruf(d);
     $("pushSub").textContent = P.on ? "Tagesbericht um " + P.hour + " Uhr, Wichtiges sofort (höchstens 1 pro Stunde), sonntags um 18 Uhr der Wochenbericht" : "Ausgeschaltet. Es wird nichts gesendet.";
     $("pushTopic").textContent = P.topic || "–";
     var qr = $("pushQr");
@@ -7181,6 +7190,49 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       h("div", { cls: "row", style: "margin-top:10px" }, [own, ownB]),
       h("p", { cls: "hint", text: "Mit einem eigenen Thema kommen die Meldungen der Zentrale und Nachrichten von Claude in derselben ntfy-App an." })],
       P.on ? "an · " + P.hour + " Uhr" : "aus"));
+  }
+  // Anruf aufs Handy (anruf.py): klingelt über ntfy, wenn ohne Julius nichts weitergeht
+  function renderAnruf(d) {
+    var A = d.anruf || {}, acts = $("anrufActs"), iph = A.handy === "iphone";
+    if (A.von == null) return;
+    $("anrufSub").textContent = A.on ? "Montag bis Freitag ab " + A.von + " Uhr, am Wochenende ab " + A.we + " Uhr, immer bis " + A.bis + " Uhr. Höchstens 4-mal am Tag." : "Ausgeschaltet. Es klingelt nicht.";
+    var key = [A.on, A.von, A.we, A.bis, A.handy, A.bereit, S.live, JSON.stringify([A.offen, A.letzte, A.probe])].join("|");
+    if (acts.dataset.k === key) return;
+    acts.dataset.k = key;
+    var steps = clear($("anrufSteps"));
+    [A.bereit ? "Die App ntfy ist schon eingerichtet." : "Zuerst die Karte „Nachrichten aufs Handy“ darüber einrichten.",
+      iph ? "Es klingelt einmal. Tippe auf die Nachricht, dann nimmst du an." : "Damit es weiterklingelt, bis du reagierst: in der App ntfy die Einstellungen öffnen und einschalten, dass Nachrichten mit höchster Priorität weiter klingeln (englisch: „Keep alerting for highest priority“).",
+      "Auf „Probe-Anruf“ tippen und das Handy annehmen."].forEach(function (t) { steps.appendChild(h("li", { text: t })); });
+    clear(acts);
+    var pr = h("button", { cls: "btn primary", type: "button", text: "Probe-Anruf" });
+    pr.disabled = !S.live || !A.bereit;
+    pr.addEventListener("click", function () {
+      pr.disabled = true;
+      api("api/anruf/probe", {}).then(function () { toast("Dein Handy klingelt gleich."); pr.disabled = false; soon(); }, function (e) { toast(e.message); pr.disabled = false; });
+    });
+    var save = function (body) { api("api/anruf/settings", body).then(function () { toast("Gespeichert"); soon(); }, function (e) { toast(e.message); soon(); }); };
+    var sw = h("button", { cls: "btn sm", type: "button", text: A.on ? "Anrufe aus" : "Anrufe an" });
+    sw.addEventListener("click", function () { save({ on: !A.on }); });
+    var wahl = function (label, k, von, bis, wert) {
+      var x = [], i;
+      for (i = von; i <= bis; i++) x.push(h("option", { value: i, text: label + " " + i + " Uhr" }));
+      var e = h("select", { "aria-label": label }, x);
+      e.value = String(wert);
+      e.addEventListener("change", function () { var b = {}; b[k] = Number(e.value); save(b); });
+      return e;
+    };
+    var tel = h("select", { "aria-label": "Welches Handy" }, [["android", "Handy: Android"], ["iphone", "Handy: iPhone"]].map(function (x) { return h("option", { value: x[0], text: x[1] }); }));
+    tel.value = A.handy;
+    tel.addEventListener("change", function () { save({ handy: tel.value }); });
+    var kids = [sw, tel, wahl("Montag bis Freitag ab", "von", 6, 21, A.von), wahl("Am Wochenende ab", "we", 6, 21, A.we), wahl("Bis", "bis", 7, 22, A.bis)];
+    kids.forEach(function (e) { e.disabled = !S.live; });
+    acts.appendChild(pr);
+    acts.appendChild(uiFold("anruf-set", "Einstellungen", [h("div", { cls: "row" }, kids),
+      h("p", { cls: "hint", text: "Es ist kein Anruf mit Telefonnummer und kostet nichts. Ja und Nein stehen auch in einer leisen Nachricht in der App ntfy, das geht auch unterwegs." })],
+      A.on ? "an · " + (iph ? "iPhone" : "Android") : "aus"));
+    var log = clear($("anrufLog")), art = { ja: "Ja", nein: "Nein", erledigt: "von selbst erledigt", "keine Antwort": "keine Antwort" };
+    (A.offen || []).forEach(function (f) { log.appendChild(h("div", { cls: "todo", text: "Offen: " + f.kurz + " Geklingelt " + whenTxt(new Date(f.zeit * 1000)) + "." })); });
+    (A.letzte || []).forEach(function (f) { log.appendChild(h("div", { text: f.kurz.replace(/\.$/, "") + ": " + (art[f.status] || f.status) + " · " + whenTxt(new Date(f.zeit * 1000)) })); });
   }
   function renderShareList(d, list) {
     var box = $("shList"), ae = document.activeElement;
@@ -8342,7 +8394,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-        box.appendChild(h("div", { cls: "row", text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
+        var row = h("div", { cls: "row" }, [h("span", { text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") })]);
+        if (v.status === "abgelehnt") {
+          var doch = h("button", { type: "button", cls: "btn sm", text: "Doch freigeben" });
+          doch.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
+          row.appendChild(doch);
+        }
+        box.appendChild(row);
       });
       var k = clear($("dbKey"));
       if (D.key_da) k.appendChild(h("div", { text: "Schlüssel ist angelegt. Zum Anzeigen klicken." }));
@@ -8846,7 +8904,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
     zuschauer: { name: "Zuschauer", subs: [["best", "Was am besten funktioniert", ["@Lernmodus", "@Was am besten", "@Thumbnails"]], ["kompass", "Nischen-Kompass", ["#kompass"]], ["vorbilder", "Vorbilder", ["#vorbilder"]], ["hook", "Hook-Prüfung", ["@Hook-Prüfung"]], ["binge", "Mehr Videos am Stück", ["#bgCard", "#kmCard"]], ["abschalten", "Wo sie abschalten", ["#zSetup", "#zData"]]] },
-    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
+    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#anrufCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
   };
   var ALIAS = { plan: "hauptkanal/plan", videos: "hauptkanal/videos", gepostet: "hauptkanal/videos", bestenliste: "hauptkanal/videos", sendeplan: "hauptkanal/plan", einreichen: "kampagnen/einreichen", community: "hauptkanal/community", posts: "hauptkanal/community" };
   var GICON = {
@@ -9251,6 +9309,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
     { q: "#pushCard", what: "Schickt dir Tagesbericht und wichtige Meldungen kostenlos aufs Handy, über die App ntfy.",
       st: function (d) { var P = d.push || {}; return P.on && P.topic ? ["ok", "Läuft", "Bericht um " + P.hour + " Uhr", P.pending ? stNum(P.pending, "Meldung wartet", "Meldungen warten") : null] : ["off", "Aus", "nichts wird gesendet"]; } },
+    { q: "#anrufCard", what: "Dein Handy klingelt, wenn ohne dich nichts weitergeht: ein Video wartet auf Freigabe, eine Verbindung ist weg oder der PC war lange aus. Eine Stimme sagt dir, was los ist.",
+      st: function (d) { var A = d.anruf || {}, n = (A.offen || []).length; return !A.on ? ["off", "Aus", "es klingelt nicht"] : !A.bereit ? ["todo", "Einrichten", "erst die App ntfy"] : [n ? "todo" : "ok", n ? "Wartet auf dich" : "Läuft", A.probe === "ja" ? "Probe hat geklappt" : "Probe-Anruf steht noch aus"]; } },
     { q: "#bkCard", what: "Jede Nacht eine Kopie von Einstellungen, Verlauf und Lernstand. Geht die Festplatte kaputt, ist nicht alles weg.",
       st: function (d) { var B = d.sicherung || {}; return B.ok ? [B.pc_ok ? "ok" : "warn", B.pc_ok ? "Läuft" : "Nur am Server", stNum(B.anzahl, "Kopie", "Kopien")] : ["warn", "Fehlt", "die erste kommt heute Nacht"]; } },
     { q: "#abCard", what: "Späte Sendeplätze, die auf dem Hauptkanal kaum Aufrufe bekommen, gehen an Clipi für Kampagnen-Clips, die Geld bringen.",
@@ -10286,6 +10346,9 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .push-qr img { display: block; width: 100%; height: 100%; }
 .push-steps { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
 .push-steps code { word-break: break-all; background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; }
+.anr-l { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.anr-l:empty { display: none; }
+.anr-l .todo { color: var(--ink); }
 @media (max-width: 640px) { .push-b { grid-template-columns: 1fr; } .push-qr { margin: 0 auto; } }
 /* Kampagnen-Vorschläge */
 .vs-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); }
