@@ -319,7 +319,7 @@ class Studio:
 class Schild:
     """Beschriftung an der Kamera mit Linie zu einem Punkt im Modell."""
 
-    def __init__(self, studio, inhalt, farbe=(1, 1, 1), gross=0.064):
+    def __init__(self, studio, inhalt, farbe=(1, 1, 1), gross=0.082):
         import bpy
         self.st, self.gross = studio, gross
         self.breite = 0.6 * 36 / LINSE

@@ -37,9 +37,9 @@ def bloecke(w):
 class Untertitel:
     """Schrift, die an der Kamera hängt: weiß, wichtige Wörter gelb, dicke schwarze Kontur."""
 
-    def __init__(self, kamera, linse, hoehe=-0.235, gross=0.135):
-        """hoehe: Lage im Bild (-0.5 unten bis 0.5 oben), gross: Schriftgröße als Anteil der Bildbreite."""
-        self.k, self.bild_breite, self.hoehe, self.max = kamera, 0.6 * 36 / linse, hoehe, gross
+    def __init__(self, kamera, linse, hoehe=-0.235, gross=0.135, kontur=0.085):
+        """hoehe: Lage im Bild (-0.5 unten bis 0.5 oben), gross: Schriftgröße als Anteil der Bildbreite, kontur: Dicke des schwarzen Rands."""
+        self.k, self.bild_breite, self.hoehe, self.max, self.kontur = kamera, 0.6 * 36 / linse, hoehe, gross, kontur
         self.weiss, self.gelb, self.schwarz = basis.leuchten("U-weiss", (1, 1, 1)), basis.leuchten("U-gelb", (1, 0.80, 0.02)), basis.leuchten("U-schwarz", (0.0, 0.0, 0.0))
         self.vorn = self._feld("vorn", [self.weiss, self.gelb], -0.600)
         self.rand = [self._feld("rand", [self.schwarz], -0.602)]              # Kontur: dieselbe Schrift, rundherum versetzt
@@ -83,4 +83,4 @@ class Untertitel:
         for i, o in enumerate(self.rand):
             w = 2 * math.pi * i / len(self.rand)
             o.hide_render, o.scale = False, (s,) * 3
-            o.location = (0.085 * s * math.cos(w), y + 0.085 * s * math.sin(w) - 0.012 * s, -0.602)
+            o.location = (self.kontur * s * math.cos(w), y + self.kontur * s * math.sin(w) - 0.012 * s, -0.602)
