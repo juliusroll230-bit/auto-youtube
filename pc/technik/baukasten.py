@@ -10,7 +10,7 @@ ARTEN = ("matt", "metall", "lack", "glas", "gummi", "stein", "tuch", "wasser", "
 TUT = ("dreht", "kippt", "faehrt", "da", "weg", "groesse", "wackelt", "glueht", "fuellt")
 FOLGT = ("getriebe", "kolben", "pleuel", "nocken", "blitz")
 STROEME = {"wasser": ((0.10, 0.45, 0.95), "wasser"), "luft": ((0.75, 0.92, 1.0), "leuchtet"), "benzin": ((1.0, 0.62, 0.10), "leuchtet"),
-           "abgas": ((0.16, 0.15, 0.15), "matt"), "strom": ((1.0, 0.85, 0.10), "leuchtet"), "waerme": ((1.0, 0.25, 0.05), "leuchtet"),
+           "abgas": ((0.16, 0.15, 0.15), "matt"), "strom": ((1.0, 0.85, 0.10), "leuchtet"), "waerme": ((1.0, 0.07, 0.01), "leuchtet"),
            "kaelte": ((0.30, 0.75, 1.0), "leuchtet"), "oel": ((0.75, 0.42, 0.05), "lack")}
 FARBWELTEN = {"petrol": ((0.02, 0.10, 0.17), (0.10, 0.44, 0.52)), "sand": ((0.80, 0.42, 0.12), (1.0, 0.80, 0.46)), "himmel": ((0.03, 0.17, 0.48), (0.30, 0.66, 0.95)),
               "beere": ((0.16, 0.03, 0.22), (0.62, 0.20, 0.50)), "nacht": ((0.01, 0.02, 0.07), (0.07, 0.12, 0.32)), "glut": ((0.18, 0.02, 0.02), (0.85, 0.30, 0.10))}

@@ -27,7 +27,7 @@
   {"id": "bottich", "form": "rohr", "an": "wanne", "pos": [0, 0.2, 0], "r": 2.78, "innen": 2.68, "laenge": 3.6, "boden": 0.1, "farbe": "#5f7f95", "art": "lack"},
   {"id": "trommel", "form": "rohr", "an": "wanne", "pos": [0, 0.1, 0], "r": 2.3, "innen": 2.22, "laenge": 3.2, "boden": 0.08, "farbe": "#d5dbe2", "art": "metall", "loecher": [36, 8, 0.055]},
   {"id": "rippen", "form": "kiste", "an": "trommel", "pos": [0, 0, -2.0], "groesse": [0.34, 2.8, 0.5], "farbe": "#aebac6", "art": "lack", "fase": 0.12, "mal": {"anzahl": 3}},
-  {"id": "waesche", "form": "waesche", "an": "wanne", "pos": [0, 0.0, 0], "trommel": "trommel", "r": 2.2, "laenge": 2.7, "anzahl": 9, "stueck": 0.34, "bogen": 215, "farben": ["rot", "gelb", "hellblau", "weiss", "rosa", "tuerkis"]},
+  {"id": "waesche", "form": "waesche", "an": "wanne", "pos": [0, 0.0, 0], "trommel": "trommel", "r": 2.2, "laenge": 2.2, "anzahl": 10, "stueck": 0.36, "bogen": 215, "farben": ["rot", "gelb", "hellblau", "weiss", "rosa", "tuerkis"]},
   {"id": "wasser", "form": "wasser", "an": "wanne", "pos": [0, 0.15, 0], "r": 2.66, "laenge": 3.4, "stand": 0, "farbe": "#2f9bff", "art": "wasser"},
   {"id": "beton", "form": "kiste", "an": "wanne", "pos": [0, 0.1, 3.02], "groesse": [3.9, 2.9, 1.5], "farbe": "#9a9a94", "art": "stein", "schnitt": [{"r": 2.8, "laenge": 6, "achse": "y", "pos": [0, 0, -3.02]}]},
   {"id": "federn", "form": "spirale", "an": "maschine", "pos": [-2.2, -0.6, 1.85], "dreh": [0, -14, 0], "r": 0.2, "hoehe": 2.35, "windungen": 11, "draht": 0.05, "farbe": "gold", "art": "metall"},

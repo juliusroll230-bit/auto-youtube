@@ -86,6 +86,12 @@ class Studio:
                 korn, bu = n.nodes.new("ShaderNodeTexNoise"), n.nodes.new("ShaderNodeBump")
                 korn.inputs["Scale"].default_value, korn.inputs["Detail"].default_value, bu.inputs["Strength"].default_value = 9.0, 8.0, 0.55
                 n.links.new(korn.outputs[0], bu.inputs["Height"])
+                fleck, mix = n.nodes.new("ShaderNodeTexVoronoi"), n.nodes.new("ShaderNodeValToRGB")
+                fleck.inputs["Scale"].default_value = 5.0
+                mix.color_ramp.elements[0].color, mix.color_ramp.elements[1].color = (*[0.35 * x for x in farbe], 1), (*farbe, 1)
+                mix.color_ramp.elements[0].position, mix.color_ramp.elements[1].position = 0.08, 0.2
+                n.links.new(fleck.outputs[0], mix.inputs[0])
+                n.links.new(mix.outputs[0], b.inputs["Base Color"])
                 n.links.new(bu.outputs[0], b.inputs["Normal"])
             self.stoffe[name] = (m, b)
         return self.stoffe[name][0]
@@ -237,10 +243,12 @@ class Studio:
         bm = bmesh.new()
         bmesh.ops.create_icosphere(bm, subdivisions=fein, radius=r)
         if flach < 1:
-            for v in bm.verts:
-                q = v.co / r * 1.6 + Vector((nummer * 7.3, 0, nummer))
-                v.co *= 1 + 0.42 * noise.noise(q) + 0.16 * noise.noise(q * 3.1)
+            for v in bm.verts:                       # weiche Beulen, dazu scharfe Falten wie bei zerknülltem Stoff
+                q = v.co / r * 1.3 + Vector((nummer * 7.3, 0, nummer))
+                v.co *= 0.94 + 0.34 * noise.noise(q) + 0.2 * (0.5 - 2.4 * abs(noise.noise(q * 2.1)))
                 v.co.z *= flach
+            for g in bm.faces:
+                g.smooth = True
         return self._aus_bmesh(name, bm, stoff)
 
     def wasser(self, name, d, stoff):
