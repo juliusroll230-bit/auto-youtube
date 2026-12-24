@@ -6,6 +6,15 @@
  },
  "videos": [
   {
+   "id": "S6Ql0JTCVO0",
+   "title": "Warum sind Kanaldeckel rund? 🕳️",
+   "text": "Technik in der Blockwelt erklärt: Warum ein runder Deckel nie durch sein eigenes Loch fällt. Szene nachgespielt, die Fakten sind echt.",
+   "niche": "Wissen",
+   "views": 83,
+   "published": "2026-12-24T10:35:58+00:00",
+   "thumb": "thumbs/S6Ql0JTCVO0.jpg"
+  },
+  {
    "id": "VPFPJMM3RTU",
    "title": "In dieser Stadt wird jede Sandburg echt 🏖️",
    "text": "In dieser Stadt wird jede Sandburg über Nacht ein echtes Haus. Und was baue ich für Oma auf der Insel? Eine ausgedachte Geschichte aus der Blockwelt.",
@@ -73,7 +82,7 @@
    "title": "Warum blutet die Nase so schnell? 👃",
    "text": "Erklärt in der Blockwelt: Warum es vorn in der Nase so leicht blutet. Vereinfacht dargestellt, kein medizinischer Rat.",
    "niche": "Wissen",
-   "views": 867,
+   "views": 972,
    "published": "2026-12-22T14:35:51+00:00",
    "thumb": "thumbs/xmL6OZ65Zbg.jpg"
   },
@@ -130,15 +139,6 @@
    "views": 1024,
    "published": "2026-12-21T13:35:43+00:00",
    "thumb": "thumbs/JsDkICp9aoM.jpg"
-  },
-  {
-   "id": "qN6dGmMEcsA",
-   "title": "Wie heiß ist ein Blitz wirklich? ⚡",
-   "text": "Fakten in der Blockwelt: Wie heiß ein Blitz wird, warum es donnert und wie du die Entfernung zum Gewitter schätzt.",
-   "niche": "Wissen",
-   "views": 408,
-   "published": "2026-12-21T10:36:42+00:00",
-   "thumb": "thumbs/qN6dGmMEcsA.jpg"
   }
  ]
 }
