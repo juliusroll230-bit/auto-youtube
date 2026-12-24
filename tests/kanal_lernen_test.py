@@ -98,4 +98,19 @@ assert fs["gut"]["rel"] > 1.05 > 0.95 > fs["schwach"]["rel"], fs
 gleich = learn.feature_scores([P(None, i) for i in range(4)] + [P(50, 5)], jetzt)["hook"]
 assert abs(gleich["schwach"]["rel"] - 1) < 1e-6, "zu wenig Zahlen: niemand wird bestraft"
 assert learn.video_score(1000, 72) == 1000 and learn.video_score(1000, 72, None, 9) == 1400 and learn.video_score(1000, 72, None, 0.1) == 700
+# 9. Jedes fertige Skript hat einen zweiten Titel anderer Art, sonst lernt der Kanal nichts
+import glob
+for p in sum((glob.glob(os.path.join(ROOT, g, "*.json")) for g in ("pc/technik/skripte", "pc/stadt/skripte", "pc/vergleich/skripte", "ps1/skripte")), []):
+    d = json.load(open(p, encoding="utf-8"))
+    if os.path.basename(p).split("-")[0] in ("reich", "rich", "kindheit"):
+        continue
+    assert d.get("titel_b") and kl.titel_art(d["titel_b"]) != kl.titel_art(d["titel"]), (p, d["titel"], d.get("titel_b"))
+import pruefen
+def kopf(**k):
+    f = []
+    pruefen._kopf({"datei": "technik-0001-x", "titel": "Why does it shake?", "beschreibung": "x", "tags": [], **k}, "technik", f)
+    return [x for x in f if "titel" in x]
+assert kopf() == [] and kopf(titel_b="What happens when it shakes?") == []
+for b in ("kurz", 5, "Why does it shake?", "What happens – and why?", "What happens on example.com?"):
+    assert kopf(titel_b=b), b
 print("kanal_lernen ok")

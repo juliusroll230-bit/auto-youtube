@@ -2279,6 +2279,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div class="card-h"><div><h2>Kanäle, die von selbst laufen</h2><div class="sub">PC und Server bauen, die Zentrale lädt hoch</div></div></div>
         <div class="card-b" id="dbKan"></div>
       </div>
+      <div class="card" id="dbLernCard">
+        <div class="card-h"><div><h2>Was auf den neuen Kanälen zieht</h2><div class="sub" id="dbLernSub">Verglichen mit den anderen Videos desselben Kanals</div></div></div>
+        <div class="card-b grid g-11" id="dbLern"></div>
+      </div>
       <div class="card" id="dbCard">
         <div class="card-h"><div><h2>Fertige Videos</h2><div class="sub" id="dbSub">Neue Videos warten hier auf deine Freigabe</div></div></div>
         <div class="card-b" id="dbList"></div>
@@ -3558,24 +3562,26 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
   }
 
+  // Eine Spalte „was läuft besser“: Art, Faktor zum Schnitt, wie viele Videos, wie sicher
+  function lernSpalte(r) {
+    var max = r.values.reduce(function (a, x) { return Math.max(a, x.rel); }, 0) || 1;
+    var col = h("div", null, [h("h3", { text: r.label })]);
+    r.values.forEach(function (x, i) {
+      col.appendChild(h("div", { cls: "lr" + (i === 0 ? " best" : "") }, [
+        h("b", { text: x.value + (i === 0 ? " ★" : "") }),
+        h("span", { cls: "meta", text: String(x.rel).replace(".", ",") + "×" + " · " + x.videos + " Vid." + (x.chance != null ? " · " + x.chance + " % sicher" : "") }),
+        h("div", { cls: "bar" }, [h("i", { style: "width:" + Math.max(2, Math.round(100 * x.rel / max)) + "%" })])
+      ]));
+    });
+    return col;
+  }
+
   function renderKompass(d) {
     var K = d.kompass || {}, rows = K.rows || [], adv = clear($("kpAdvice")), box = clear($("kpRows"));
-    var fx = function (x) { return String(x.rel).replace(".", ",") + "×"; };
     pill($("kpStatus"), rows.length ? "live" : "warn", rows.length ? "Aktiv" : "Sammelt noch");
     (K.advice || []).forEach(function (t) { adv.appendChild(h("li", { text: t })); });
     if (!(K.advice || []).length) adv.appendChild(h("li", { cls: "meta", text: rows.length ? "Noch kein klarer Gewinner. Die App testet weiter." : "Sobald je Gruppe mindestens 4 bewertete Shorts da sind, steht hier, was am besten läuft." }));
-    rows.forEach(function (r) {
-      var max = r.values.reduce(function (a, x) { return Math.max(a, x.rel); }, 0) || 1;
-      var col = h("div", null, [h("h3", { text: r.label })]);
-      r.values.forEach(function (x, i) {
-        col.appendChild(h("div", { cls: "lr" + (i === 0 ? " best" : "") }, [
-          h("b", { text: x.value + (i === 0 ? " ★" : "") }),
-          h("span", { cls: "meta", text: fx(x) + " · " + x.videos + " Vid." + (x.chance != null ? " · " + x.chance + " % sicher" : "") }),
-          h("div", { cls: "bar" }, [h("i", { style: "width:" + Math.max(2, Math.round(100 * x.rel / max)) + "%" })])
-        ]));
-      });
-      box.appendChild(col);
-    });
+    rows.forEach(function (r) { box.appendChild(lernSpalte(r)); });
   }
 
   function renderThumbs(d) {
@@ -8149,7 +8155,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (!$("dbList")) return;
     fetch("api/durchblick/liste", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
       var box = clear($("dbList")), wait = D.wartet || [], hist = D.verlauf || [];
-      var kn = {}, kb = clear($("dbKan"));
+      var kn = {}, kb = clear($("dbKan")), lb = clear($("dbLern")), lern = (D.lernen || []).filter(function (r) { return r.values.length; });
+      lern.forEach(function (r) { lb.appendChild(lernSpalte(r)); });
+      if (!lern.length) lb.appendChild(h("p", { cls: "meta", text: "Sammelt noch. Sobald auf einem Kanal zwei Videos älter als ein paar Stunden sind, steht hier, welche Titel und welche ersten Sätze mehr Aufrufe bringen." }));
       (D.kanaele || []).forEach(function (k) {
         kn[k.id] = k.name;
         var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.tage || []).map(function (t) { return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][t] + ", "; }).join("") + (k.slots || []).join(", ") + " Uhr";
@@ -9062,6 +9070,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#kiTeamCard", what: "Ein Team aus KI-Agenten liest täglich die Zahlen und schreibt Vorschläge zu Titeln, Themen und Problemen. Es ändert nichts von selbst." },
     // Durchblick (seit 21.12.2026)
     { q: "#dbKanCard", what: "Dein PC baut die Videos, bei Schiefstadt, Klotz und Kohle und Blocky Billions der Server. „Hochladen“ aus hält den Kanal an, „Erst mich fragen“ an heißt: Nichts geht ohne deine Freigabe online." },
+    { q: "#dbLernCard", what: "Jedes Skript hat zwei Titel. Die App nimmt beim Hochladen den, der gerade besser läuft, und baut gute Themen zuerst." },
     { q: "#dbCard", what: "Videos, die auf dich warten, und was zuletzt passiert ist. Alles andere lädt die App von selbst zu den Sendezeiten hoch." },
     { q: "#dbKeyCard", what: "Der Schlüssel, mit dem dein PC Videos an die Zentrale schicken darf. Nur du siehst ihn hier." },
     // Mia (Twitch)
