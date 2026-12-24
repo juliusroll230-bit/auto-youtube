@@ -1,0 +1,1542 @@
+{
+ "datei": "nische-0003-to-a-virus",
+ "titel": "How big are you to a virus? 🦠",
+ "haken": "How big are you to a virus?",
+ "haken_satz": "How *big* are you to a virus?",
+ "beschreibung": "From a flu virus to a human: virus, bacterium, red blood cell, hair, grain of sand, raindrop, golf ball, you. Every step keeps the real proportions.\n\nWhat is the smallest thing you have ever seen?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: National Nanotechnology Initiative, Khan Academy, NASA, USGS.",
+ "tags": [
+  "size comparison",
+  "3d comparison",
+  "virus",
+  "microscopic world",
+  "bacteria",
+  "red blood cell",
+  "how small",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "wiese",
+ "musik": "tension",
+ "tempo": 0.88,
+ "quellen": [
+  "https://www.nano.gov/about-nanotechnology/just-how-small-is-nano/",
+  "https://nanosense.sri.com/activities/sizematters/sizeandscale/SM_Lesson2Student.pdf",
+  "https://www.khanacademy.org/science/ap-biology/cell-structure-and-function/cell-size/v/scale-of-cells",
+  "https://science.nasa.gov/science-research/earth-science/climate-science/nasa-solves-a-drizzle-riddle/",
+  "https://www.nasa.gov/technology/size-matters-nasa-measures-raindrop-sizes-from-space-to-understand-storms/",
+  "https://pubs.usgs.gov/of/2006/1195/htmldocs/nomenclature.htm"
+ ],
+ "dinge": [
+  {
+   "name": "Flu virus",
+   "meter": 1e-07,
+   "groesse_text": "0.0001 mm",
+   "satz": "This is a *flu* virus.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#8f6bd6"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.272,
+      0.0,
+      1.097
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.342,
+      0.313,
+      1.03
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.052,
+      -0.588,
+      0.964
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.754,
+      -0.133,
+      0.831
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.702,
+      -0.447,
+      0.764
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.432,
+      -0.832,
+      0.631
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.919,
+      0.336,
+      0.565
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.937,
+      0.387,
+      0.499
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.443,
+      -0.946,
+      0.432
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.943,
+      -0.546,
+      0.299
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      1.08,
+      -0.237,
+      0.233
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.145,
+      -1.116,
+      0.1
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -1.129,
+      0.047,
+      -0.033
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.798,
+      -0.794,
+      -0.1
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.709,
+      -0.849,
+      -0.233
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      1.08,
+      0.145,
+      -0.299
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.229,
+      -1.019,
+      -0.432
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.932,
+      -0.297,
+      -0.565
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.851,
+      -0.393,
+      -0.631
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.282,
+      -0.783,
+      -0.764
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.678,
+      0.356,
+      -0.831
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.664,
+      0.175,
+      -0.897
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.319,
+      -0.496,
+      -0.964
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.079,
+      0.457,
+      -1.03
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.215,
+      -0.167,
+      -1.097
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "farbe": "rosa"
+    }
+   ]
+  },
+  {
+   "name": "Bacterium",
+   "meter": 2e-06,
+   "groesse_text": "0.002 mm",
+   "satz": "A bacterium is twenty times *taller*.",
+   "teile": [
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      1,
+      1,
+      1.6
+     ],
+     "farbe": "gruen"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.8
+     ],
+     "groesse": [
+      1,
+      1,
+      1
+     ],
+     "farbe": "gruen"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      -0.8
+     ],
+     "groesse": [
+      1,
+      1,
+      1
+     ],
+     "farbe": "gruen"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.36,
+      0.05
+     ],
+     "groesse": [
+      0.42,
+      0.36,
+      1.2
+     ],
+     "farbe": "hellgruen"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.62,
+      -0.1,
+      -0.9
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      72,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.62,
+      -0.1,
+      -0.68
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      108,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.62,
+      -0.1,
+      -0.46
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      72,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.62,
+      -0.1,
+      -0.24
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      108,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.62,
+      -0.1,
+      -0.02
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      72,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.62,
+      -0.1,
+      0.2
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      108,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.62,
+      -0.1,
+      0.42
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      72,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.62,
+      -0.1,
+      0.64
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      108,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.62,
+      -0.1,
+      0.86
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "hellgruen",
+     "dreh": [
+      0,
+      72,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Red blood cell",
+   "meter": 7.5e-06,
+   "groesse_text": "0.0075 mm",
+   "satz": "This is swimming through your *blood* right now.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2,
+      0.62,
+      2
+     ],
+     "farbe": "#c8202c"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      -0.05,
+      0
+     ],
+     "groesse": [
+      2,
+      2,
+      0.55
+     ],
+     "farbe": "#d93a3f",
+     "dreh": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.24,
+      0
+     ],
+     "groesse": [
+      0.95,
+      0.2,
+      0.95
+     ],
+     "farbe": "#9c1420"
+    }
+   ]
+  },
+  {
+   "name": "One human hair",
+   "meter": 8e-05,
+   "groesse_text": "0.08 mm thick",
+   "satz": "Eight hundred viruses fit across a single *hair*.",
+   "teile": [
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2,
+      2,
+      4.4
+     ],
+     "farbe": "#5a3a22",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -1.9,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -1.28,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.66,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.04,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.58,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      1.82,
+      0,
+      0
+     ],
+     "groesse": [
+      2.07,
+      2.07,
+      0.1
+     ],
+     "farbe": "#7a5232",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Grain of sand",
+   "meter": 0.0005,
+   "groesse_text": "0.5 mm",
+   "satz": "A grain of sand is already a *mountain*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      1.8,
+      1.7,
+      1.6
+     ],
+     "farbe": "#e0bb74"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.35,
+      -0.089,
+      0.235
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#e0bb74",
+     "dreh": [
+      5.09,
+      7.638,
+      75.195
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -0.04,
+      -0.387,
+      0.094
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#d1a75b",
+     "dreh": [
+      27.732,
+      54.535,
+      54.612
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -0.349,
+      -0.173,
+      -0.184
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#edd09a",
+     "dreh": [
+      38.76,
+      35.418,
+      65.071
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.364,
+      -0.012,
+      0.235
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#e0bb74",
+     "dreh": [
+      48.976,
+      40.037,
+      24.142
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.346,
+      0.071,
+      -0.246
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#d1a75b",
+     "dreh": [
+      41.84,
+      28.662,
+      34.201
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.349,
+      -0.252,
+      0.014
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#edd09a",
+     "dreh": [
+      50.446,
+      21.251,
+      2.147
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -0.178,
+      0.311,
+      -0.195
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#e0bb74",
+     "dreh": [
+      45.92,
+      89.882,
+      60.703
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.159,
+      0.31,
+      0.209
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#d1a75b",
+     "dreh": [
+      71.708,
+      66.096,
+      81.593
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.032,
+      -0.366,
+      0.158
+     ],
+     "groesse": [
+      1,
+      1,
+      0.95
+     ],
+     "farbe": "#edd09a",
+     "dreh": [
+      31.841,
+      88.288,
+      86.571
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Raindrop",
+   "meter": 0.002,
+   "groesse_text": "2 mm",
+   "satz": "And a raindrop is an *ocean*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2.1,
+      2.1,
+      1.9
+     ],
+     "farbe": "#4aa3e8"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.35,
+      -0.72,
+      0.36
+     ],
+     "groesse": [
+      0.46,
+      0.3,
+      0.36
+     ],
+     "farbe": "weiss",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.4,
+      -0.82,
+      -0.32
+     ],
+     "groesse": [
+      0.2,
+      0.14,
+      0.14
+     ],
+     "farbe": "weiss",
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Golf ball",
+   "meter": 0.043,
+   "groesse_text": "4.3 cm",
+   "satz": "A golf ball? For a virus, that is a *planet*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.283,
+      -0.072,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.225,
+      -0.186,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.125,
+      -0.264,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.292,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.124,
+      -0.264,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.225,
+      -0.186,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.283,
+      -0.073,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.371,
+      -0.179,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.26,
+      -0.321,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.098,
+      -0.401,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.082,
+      -0.404,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.246,
+      -0.331,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.364,
+      -0.195,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.412,
+      -0.021,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.453,
+      -0.116,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.361,
+      -0.298,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2,
+      -0.423,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.468,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.199,
+      -0.423,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.36,
+      -0.298,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.453,
+      -0.116,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.404,
+      -0.195,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.283,
+      -0.349,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.107,
+      -0.436,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.089,
+      -0.44,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.268,
+      -0.36,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.396,
+      -0.212,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.448,
+      -0.023,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.348,
+      -0.089,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.277,
+      -0.229,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.153,
+      -0.325,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.359,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.153,
+      -0.325,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.277,
+      -0.229,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.348,
+      -0.089,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.192,
+      -0.093,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.134,
+      -0.166,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.051,
+      -0.207,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.042,
+      -0.209,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.127,
+      -0.171,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.188,
+      -0.101,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.213,
+      -0.011,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    }
+   ]
+  },
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "And you are seventeen *million* viruses tall.",
+   "was": "mensch"
+  }
+ ]
+}

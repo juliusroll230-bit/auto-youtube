@@ -1,0 +1,1675 @@
+{
+ "datei": "nische-0002-space-rocks",
+ "titel": "How big was the rock that ended the dinosaurs? ☄️",
+ "haken": "How big was the dinosaur rock?",
+ "haken_satz": "How *big* was the rock that ended the dinosaurs?",
+ "beschreibung": "Real asteroids side by side: Chelyabinsk, Dimorphos, Apophis, Bennu, the dinosaur asteroid and Ceres. Every step keeps the real proportions.\n\nWhich one would you visit?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: NASA, JPL, National Science Foundation, The Planetary Society, United Nations.",
+ "tags": [
+  "size comparison",
+  "3d comparison",
+  "asteroid",
+  "dinosaurs",
+  "apophis",
+  "bennu",
+  "ceres",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "nacht",
+ "musik": "tension",
+ "tempo": 0.88,
+ "quellen": [
+  "https://www.planetary.org/articles/what-was-the-chelyabinsk-meteor-event",
+  "https://en.wikipedia.org/wiki/Chelyabinsk_meteor",
+  "https://lpl.arizona.edu/missions/dart",
+  "https://www.jpl.nasa.gov/edu/resources/teachable-moment/the-science-behind-nasas-first-attempt-at-redirecting-an-asteroid/",
+  "https://science.nasa.gov/solar-system/asteroids/apophis-facts/",
+  "https://www.un.org/en/observances/asteroid-awareness-year",
+  "https://science.nasa.gov/solar-system/asteroids/101955-bennu/facts/",
+  "https://en.wikipedia.org/wiki/101955_Bennu",
+  "https://www.nsf.gov/science-matters/moment-changed-earth",
+  "https://en.wikipedia.org/wiki/Chicxulub_crater",
+  "https://science.nasa.gov/dwarf-planets/ceres/facts/",
+  "https://sos.noaa.gov/catalog/datasets/ceres-dwarf-planet/"
+ ],
+ "dinge": [
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "This is you.",
+   "was": "mensch"
+  },
+  {
+   "name": "Chelyabinsk, 2013",
+   "meter": 20,
+   "groesse_text": "about 20 m",
+   "satz": "This one exploded over Russia and broke thousands of *windows*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2,
+      2,
+      2
+     ],
+     "farbe": "#7a5f4c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.046,
+      0.602,
+      0.043
+     ],
+     "groesse": [
+      0.848,
+      0.848,
+      0.848
+     ],
+     "farbe": "#7a5f4c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.363,
+      -0.367,
+      -0.43
+     ],
+     "groesse": [
+      0.705,
+      0.705,
+      0.705
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.026,
+      0.445,
+      -0.202
+     ],
+     "groesse": [
+      1.098,
+      1.098,
+      1.098
+     ],
+     "farbe": "#7a5f4c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.287,
+      -0.475,
+      -0.021
+     ],
+     "groesse": [
+      0.956,
+      0.956,
+      0.956
+     ],
+     "farbe": "#7a5f4c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.318,
+      -0.36,
+      0.321
+     ],
+     "groesse": [
+      0.909,
+      0.909,
+      0.909
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.194,
+      -0.36,
+      -0.343
+     ],
+     "groesse": [
+      1.003,
+      1.003,
+      1.003
+     ],
+     "farbe": "#7a5f4c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.119,
+      0.356,
+      -0.35
+     ],
+     "groesse": [
+      1.046,
+      1.046,
+      1.046
+     ],
+     "farbe": "#7a5f4c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.087,
+      -0.437,
+      0.309
+     ],
+     "groesse": [
+      0.986,
+      0.986,
+      0.986
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.158,
+      -0.896,
+      0.451
+     ],
+     "groesse": [
+      0.249,
+      0.199,
+      0.249
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.096,
+      -0.997,
+      0.19
+     ],
+     "groesse": [
+      0.22,
+      0.176,
+      0.22
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.011,
+      -1.005,
+      -0.171
+     ],
+     "groesse": [
+      0.23,
+      0.184,
+      0.23
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.128,
+      -1.003,
+      0.126
+     ],
+     "groesse": [
+      0.341,
+      0.273,
+      0.341
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.273,
+      -0.729,
+      0.643
+     ],
+     "groesse": [
+      0.331,
+      0.265,
+      0.331
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.736,
+      -0.638,
+      0.257
+     ],
+     "groesse": [
+      0.193,
+      0.154,
+      0.193
+     ],
+     "farbe": "#57432f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.607,
+      -0.804,
+      0.104
+     ],
+     "groesse": [
+      0.303,
+      0.242,
+      0.303
+     ],
+     "farbe": "#57432f"
+    }
+   ]
+  },
+  {
+   "name": "Dimorphos",
+   "meter": 160,
+   "groesse_text": "about 160 m",
+   "satz": "NASA crashed a spacecraft into this one. On *purpose*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2.2,
+      2,
+      1.9
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.526,
+      0.147,
+      0.046
+     ],
+     "groesse": [
+      1.177,
+      1.07,
+      1.016
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.696,
+      -0.031,
+      0.085
+     ],
+     "groesse": [
+      0.851,
+      0.774,
+      0.735
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.442,
+      -0.427,
+      0.282
+     ],
+     "groesse": [
+      0.811,
+      0.738,
+      0.701
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.445,
+      0.259,
+      0.246
+     ],
+     "groesse": [
+      1.075,
+      0.977,
+      0.929
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.445,
+      -0.045,
+      0.356
+     ],
+     "groesse": [
+      1.058,
+      0.962,
+      0.913
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.248,
+      0.344,
+      -0.383
+     ],
+     "groesse": [
+      1.002,
+      0.911,
+      0.866
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.247,
+      0.57,
+      -0.255
+     ],
+     "groesse": [
+      0.783,
+      0.712,
+      0.676
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.505,
+      0.18,
+      0.286
+     ],
+     "groesse": [
+      0.998,
+      0.908,
+      0.862
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.627,
+      0.001,
+      0.144
+     ],
+     "groesse": [
+      0.971,
+      0.883,
+      0.839
+     ],
+     "farbe": "#8d8a86"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.561,
+      -0.818,
+      0.296
+     ],
+     "groesse": [
+      0.245,
+      0.178,
+      0.212
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.446,
+      -0.875,
+      -0.301
+     ],
+     "groesse": [
+      0.191,
+      0.139,
+      0.165
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.439,
+      -0.923,
+      -0.142
+     ],
+     "groesse": [
+      0.362,
+      0.263,
+      0.313
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.187,
+      -0.721,
+      0.653
+     ],
+     "groesse": [
+      0.362,
+      0.264,
+      0.313
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.677,
+      -0.803,
+      -0.043
+     ],
+     "groesse": [
+      0.392,
+      0.285,
+      0.338
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.169,
+      -0.767,
+      -0.608
+     ],
+     "groesse": [
+      0.314,
+      0.229,
+      0.272
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.46,
+      -0.857,
+      -0.328
+     ],
+     "groesse": [
+      0.195,
+      0.142,
+      0.169
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.276,
+      -0.686,
+      0.661
+     ],
+     "groesse": [
+      0.343,
+      0.249,
+      0.296
+     ],
+     "farbe": "#64615e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.63,
+      -0.74,
+      -0.361
+     ],
+     "groesse": [
+      0.198,
+      0.144,
+      0.171
+     ],
+     "farbe": "#64615e"
+    }
+   ]
+  },
+  {
+   "name": "Apophis",
+   "meter": 340,
+   "groesse_text": "about 340 m",
+   "satz": "This one flies past us in 2029. Don't worry, it *misses*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2.5,
+      2,
+      1.8
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.338,
+      0.457,
+      0.15
+     ],
+     "groesse": [
+      1.192,
+      0.954,
+      0.859
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.124,
+      0.457,
+      0.213
+     ],
+     "groesse": [
+      1.279,
+      1.023,
+      0.921
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.768,
+      -0.02,
+      -0.249
+     ],
+     "groesse": [
+      0.877,
+      0.701,
+      0.631
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.437,
+      -0.208,
+      -0.302
+     ],
+     "groesse": [
+      1.272,
+      1.018,
+      0.916
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.049,
+      0.361,
+      -0.294
+     ],
+     "groesse": [
+      1.374,
+      1.099,
+      0.989
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.581,
+      -0.464,
+      0.111
+     ],
+     "groesse": [
+      0.892,
+      0.714,
+      0.642
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.508,
+      0.006,
+      -0.258
+     ],
+     "groesse": [
+      1.351,
+      1.081,
+      0.973
+     ],
+     "farbe": "#a08a72"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.4,
+      0.47,
+      0.285
+     ],
+     "groesse": [
+      0.937,
+      0.75,
+      0.675
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.088,
+      -1.014,
+      0.07
+     ],
+     "groesse": [
+      0.286,
+      0.183,
+      0.206
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.029,
+      -0.9,
+      -0.423
+     ],
+     "groesse": [
+      0.209,
+      0.134,
+      0.151
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.686,
+      -0.75,
+      -0.358
+     ],
+     "groesse": [
+      0.395,
+      0.253,
+      0.284
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.739,
+      -0.725,
+      0.344
+     ],
+     "groesse": [
+      0.391,
+      0.25,
+      0.281
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.151,
+      -0.95,
+      0.31
+     ],
+     "groesse": [
+      0.231,
+      0.148,
+      0.166
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.044,
+      -0.888,
+      0.441
+     ],
+     "groesse": [
+      0.25,
+      0.16,
+      0.18
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.169,
+      -0.989,
+      -0.182
+     ],
+     "groesse": [
+      0.313,
+      0.2,
+      0.225
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.214,
+      -0.661,
+      0.668
+     ],
+     "groesse": [
+      0.297,
+      0.19,
+      0.214
+     ],
+     "farbe": "#6f5d4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.007,
+      -1.02,
+      -0.011
+     ],
+     "groesse": [
+      0.338,
+      0.216,
+      0.243
+     ],
+     "farbe": "#6f5d4a"
+    }
+   ]
+  },
+  {
+   "name": "Bennu",
+   "meter": 490,
+   "groesse_text": "about 490 m",
+   "satz": "From this one, NASA brought a handful of dust *home*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2.1,
+      2.1,
+      2
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.485,
+      -0.229,
+      0.11
+     ],
+     "groesse": [
+      1.078,
+      1.078,
+      1.027
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.249,
+      -0.351,
+      0.296
+     ],
+     "groesse": [
+      1.117,
+      1.117,
+      1.064
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.347,
+      -0.489,
+      0.108
+     ],
+     "groesse": [
+      0.946,
+      0.946,
+      0.901
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.514,
+      -0.092,
+      -0.044
+     ],
+     "groesse": [
+      1.131,
+      1.131,
+      1.077
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.185,
+      0.553,
+      -0.175
+     ],
+     "groesse": [
+      0.943,
+      0.943,
+      0.898
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.453,
+      -0.364,
+      0.219
+     ],
+     "groesse": [
+      0.914,
+      0.914,
+      0.87
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.515,
+      -0.25,
+      0.049
+     ],
+     "groesse": [
+      1.021,
+      1.021,
+      0.973
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.441,
+      0.162,
+      0.432
+     ],
+     "groesse": [
+      0.854,
+      0.854,
+      0.814
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.502,
+      -0.381,
+      0.254
+     ],
+     "groesse": [
+      0.787,
+      0.787,
+      0.749
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.03,
+      0.66,
+      -0.24
+     ],
+     "groesse": [
+      0.738,
+      0.738,
+      0.703
+     ],
+     "farbe": "#4b4d52"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.308,
+      -1.01,
+      -0.159
+     ],
+     "groesse": [
+      0.207,
+      0.166,
+      0.197
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.587,
+      -0.794,
+      0.371
+     ],
+     "groesse": [
+      0.286,
+      0.228,
+      0.272
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.592,
+      -0.681,
+      -0.527
+     ],
+     "groesse": [
+      0.193,
+      0.155,
+      0.184
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.289,
+      -0.745,
+      -0.664
+     ],
+     "groesse": [
+      0.226,
+      0.181,
+      0.215
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.468,
+      -0.822,
+      -0.461
+     ],
+     "groesse": [
+      0.305,
+      0.244,
+      0.291
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.066,
+      -1.068,
+      -0.04
+     ],
+     "groesse": [
+      0.243,
+      0.195,
+      0.232
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.061,
+      -0.966,
+      0.428
+     ],
+     "groesse": [
+      0.233,
+      0.186,
+      0.222
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.677,
+      -0.818,
+      -0.028
+     ],
+     "groesse": [
+      0.248,
+      0.198,
+      0.236
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.442,
+      -0.744,
+      -0.584
+     ],
+     "groesse": [
+      0.351,
+      0.281,
+      0.335
+     ],
+     "farbe": "#33353a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.764,
+      -0.731,
+      0.063
+     ],
+     "groesse": [
+      0.261,
+      0.209,
+      0.249
+     ],
+     "farbe": "#33353a"
+    }
+   ]
+  },
+  {
+   "name": "The dinosaur rock",
+   "meter": 10000,
+   "groesse_text": "about 10 km",
+   "satz": "And this one ended the *dinosaurs*. It was taller than Everest.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      2.1,
+      2,
+      2
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.368,
+      0.47,
+      -0.066
+     ],
+     "groesse": [
+      0.926,
+      0.881,
+      0.881
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.688,
+      -0.051,
+      -0.114
+     ],
+     "groesse": [
+      0.752,
+      0.716,
+      0.716
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.522,
+      0.075,
+      -0.372
+     ],
+     "groesse": [
+      0.846,
+      0.806,
+      0.806
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.524,
+      0.058,
+      0.038
+     ],
+     "groesse": [
+      1.12,
+      1.067,
+      1.067
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.502,
+      -0.216,
+      -0.242
+     ],
+     "groesse": [
+      0.955,
+      0.909,
+      0.909
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.45,
+      -0.116,
+      -0.411
+     ],
+     "groesse": [
+      0.892,
+      0.85,
+      0.85
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.449,
+      -0.314,
+      0.049
+     ],
+     "groesse": [
+      1.055,
+      1.005,
+      1.005
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.298,
+      -0.443,
+      0.412
+     ],
+     "groesse": [
+      0.75,
+      0.714,
+      0.714
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.386,
+      0.428,
+      -0.106
+     ],
+     "groesse": [
+      0.962,
+      0.916,
+      0.916
+     ],
+     "farbe": "#6b3f2c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.257,
+      -0.331,
+      0.288
+     ],
+     "groesse": [
+      1.124,
+      1.071,
+      1.071
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.443,
+      -0.846,
+      0.366
+     ],
+     "groesse": [
+      0.33,
+      0.252,
+      0.315
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.165,
+      -0.971,
+      0.262
+     ],
+     "groesse": [
+      0.228,
+      0.174,
+      0.217
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.43,
+      -0.841,
+      -0.392
+     ],
+     "groesse": [
+      0.285,
+      0.217,
+      0.271
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.375,
+      -0.951,
+      0.049
+     ],
+     "groesse": [
+      0.176,
+      0.134,
+      0.168
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.296,
+      -0.88,
+      0.419
+     ],
+     "groesse": [
+      0.223,
+      0.17,
+      0.212
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.363,
+      -0.84,
+      0.449
+     ],
+     "groesse": [
+      0.295,
+      0.225,
+      0.281
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.201,
+      -0.895,
+      -0.439
+     ],
+     "groesse": [
+      0.27,
+      0.206,
+      0.257
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.091,
+      -1.012,
+      -0.084
+     ],
+     "groesse": [
+      0.374,
+      0.285,
+      0.356
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.074,
+      -0.905,
+      0.456
+     ],
+     "groesse": [
+      0.185,
+      0.141,
+      0.177
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.369,
+      -0.827,
+      0.469
+     ],
+     "groesse": [
+      0.283,
+      0.215,
+      0.269
+     ],
+     "farbe": "#43251a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.445,
+      -0.919,
+      -0.097
+     ],
+     "groesse": [
+      0.361,
+      0.275,
+      0.344
+     ],
+     "farbe": "#43251a"
+    }
+   ]
+  },
+  {
+   "name": "Ceres",
+   "meter": 940000,
+   "groesse_text": "about 940 km",
+   "satz": "But next to Ceres, even that rock is just a *crumb*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#6d6a68"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.197,
+      -0.892,
+      0.387
+     ],
+     "groesse": [
+      0.227,
+      0.08,
+      0.227
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.708,
+      -0.587,
+      0.384
+     ],
+     "groesse": [
+      0.248,
+      0.087,
+      0.248
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.754,
+      -0.648,
+      -0.055
+     ],
+     "groesse": [
+      0.251,
+      0.088,
+      0.251
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.238,
+      -0.722,
+      0.641
+     ],
+     "groesse": [
+      0.118,
+      0.041,
+      0.118
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.049,
+      -0.904,
+      -0.405
+     ],
+     "groesse": [
+      0.187,
+      0.065,
+      0.187
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.118,
+      -0.61,
+      -0.779
+     ],
+     "groesse": [
+      0.135,
+      0.047,
+      0.135
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.353,
+      -0.651,
+      0.666
+     ],
+     "groesse": [
+      0.223,
+      0.078,
+      0.223
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.545,
+      -0.684,
+      0.475
+     ],
+     "groesse": [
+      0.122,
+      0.043,
+      0.122
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.188,
+      -0.772,
+      -0.597
+     ],
+     "groesse": [
+      0.1,
+      0.035,
+      0.1
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.594,
+      -0.65,
+      -0.465
+     ],
+     "groesse": [
+      0.134,
+      0.047,
+      0.134
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.337,
+      -0.578,
+      0.738
+     ],
+     "groesse": [
+      0.186,
+      0.065,
+      0.186
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.285,
+      -0.826,
+      -0.472
+     ],
+     "groesse": [
+      0.251,
+      0.088,
+      0.251
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.305,
+      -0.585,
+      0.747
+     ],
+     "groesse": [
+      0.243,
+      0.085,
+      0.243
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.322,
+      -0.911,
+      -0.222
+     ],
+     "groesse": [
+      0.127,
+      0.044,
+      0.127
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.22,
+      -0.955,
+      0.2
+     ],
+     "groesse": [
+      0.09,
+      0.05,
+      0.07
+     ],
+     "farbe": "weiss",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.33,
+      -0.93,
+      0.17
+     ],
+     "groesse": [
+      0.05,
+      0.04,
+      0.04
+     ],
+     "farbe": "weiss",
+     "leuchtet": true
+    }
+   ]
+  }
+ ]
+}
