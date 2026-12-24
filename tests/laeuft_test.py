@@ -31,7 +31,7 @@ posted = [alt(f"h{i}", 20 - i * 0.5, 800, weiter_pct=60 + i % 3) for i in range(
 posted += [alt(f"c{i}", 6, 5, kind="clip") for i in range(3)] + [alt("k1", 5, 7, channel="clips"), alt("ohne", 0.1, 0)]
 en = [alt("e1", 4, 300), alt("e_alt", 60, 9000)]
 da = ("haupt", "clipi", "en", "kugeln", "schief", "nische", "durchblick", "reich")
-d = laeuft.bauen(posted, en, da, JETZT, ("stadt",))
+d = laeuft.bauen(laeuft.sammeln(posted, en, JETZT, ("stadt",)), da, JETZT)
 k = {x["id"]: x for x in d["kanaele"]}
 
 assert set(k) == set(da), "nur verbundene Kanäle, Shorts und Ersatz laufen unter ihrem echten Kanal"
@@ -48,7 +48,7 @@ assert k["durchblick"]["text"] == f"{k['durchblick']['n']} von 20 Videos gezähl
 assert [t["aufrufe"] for t in d["treffer"]] == [21000] and d["treffer"][0]["kanal"] == "kugeln" and d["ziel"] == 20000
 assert len(d["top"]) == 5 and d["top"][0]["aufrufe"] == 21000 and [t["aufrufe"] for t in d["top"]] == sorted((t["aufrufe"] for t in d["top"]), reverse=True)
 assert {t["kanal"] for t in d["top"][1:4]} == {"reich"} and all(JETZT - t["zeit"] <= laeuft.FRISCH for t in d["top"]), d["top"]
-leer = laeuft.bauen([], [], ("haupt",), JETZT)
+leer = laeuft.bauen({"haupt": []}, ("haupt",), JETZT)
 assert leer["treffer"] == [] and leer["naechstes"] is None and leer["top"] == [] and leer["kanaele"][0]["rat"] == "sammelt"
 
 # Dashboard: aus der Kanalliste, höchstens alle 2 Minuten neu gerechnet

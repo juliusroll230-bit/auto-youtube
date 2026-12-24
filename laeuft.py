@@ -3,12 +3,15 @@
 Rechnet nur mit Zahlen, die schon da sind (kein Netz). Die Kanäle vom PC und Schiefstadt kommen aus gewinner.py, Hauptkanal, Clipi und
 Englisch aus den Uploads der App. Bei diesen drei zählen nur die letzten 30 Tage, sonst entscheiden alte Videos über den Kanal von heute.
 Es wird nichts abgeschaltet: das Urteil ist ein Rat, entscheiden tut Julius.
+„Hier schalten die Leute ab“ kommt aus dranbleiben.py (nur Kanäle, die Julius einmal bei Google freigegeben hat).
 """
 import datetime
 import time
 
+import dranbleiben
 import durchblick_inbox as di
 import gewinner
+import kanal_lernen
 import store
 
 FENSTER = 30 * 86400        # Hauptkanal, Clipi, Englisch: so weit zurück zählen Videos fürs Urteil
@@ -34,7 +37,20 @@ def _alt(u, now):
     """Upload aus state.json oder en.json in derselben Form wie gewinner.videos."""
     zeit, n = _zeit(u.get("posted_at")), int(u.get("views") or 0)
     return {"id": u.get("video_id"), "titel": u.get("title") or "", "zeit": zeit, "aufrufe": n, "reif": n if zeit and now - zeit >= gewinner.REIF else None,
-            "weiter": u.get("weiter_pct"), "lang": bool(u.get("lang"))}
+            "weiter": u.get("weiter_pct"), "lang": bool(u.get("lang")), "marks": u.get("marks") or [], "saetze": u.get("sentences") or [], "dauer": u.get("duration")}
+
+
+def _englisch():
+    """en.json kennt nur Titel und Länge. Die Sätze stehen im Skript, wann sie kommen, wird geschätzt."""
+    import en
+    skripte = {s["slug"]: s for _, s in en.scripts()}
+    mit = lambda u, s: {**u, "marks": store.sentence_marks(s), "sentences": [x["text"].replace("*", "") for x in s["segments"]]}  # noqa: E731
+    return [mit(u, skripte[u["slug"]]) if u.get("slug") in skripte else u for u in en.load()["uploads"]]
+
+
+def videos(ersatz=(), now=None):
+    """sammeln() mit allem, was die App gespeichert hat."""
+    return sammeln(store.posted_items(), _englisch(), now or time.time(), ersatz)
 
 
 def sammeln(posted, en_uploads, now, ersatz=()):
@@ -47,6 +63,9 @@ def sammeln(posted, en_uploads, now, ersatz=()):
     for k, d in di.KANAELE.items():        # Shorts aus langen Geschichten („zu“) laufen auf demselben YouTube-Kanal
         ziel = "en" if k in ersatz else d.get("zu", k)
         je.setdefault(ziel, []).extend({**v, "weiter": None, "lang": bool(d.get("lang"))} for v in gewinner.videos(k, states))
+    zahlen = dranbleiben.zahlen()
+    for v in (v for vs in je.values() for v in vs if v["weiter"] is None):
+        v["weiter"] = (zahlen.get(v["id"]) or {}).get("weiter_pct")
     return {k: sorted((v for v in vs if v["id"] and v["zeit"]), key=lambda v: v["zeit"]) for k, vs in je.items()}
 
 
@@ -74,13 +93,14 @@ def kanal(kid, vids):
             "best": {k: best[k] for k in ("id", "titel", "aufrufe")} if best and best["aufrufe"] else None}
 
 
-def bauen(posted, en_uploads, da, now, ersatz=()):
-    """da: ids der verbundenen Kanäle. {ziel, treffer, naechstes, top, kanaele} für die Zentrale."""
-    je = {k: vs for k, vs in sammeln(posted, en_uploads, now, ersatz).items() if k in da}
+def bauen(je, da, now):
+    """je: {Kanal: Videos} aus sammeln, da: ids der verbundenen Kanäle. {ziel, treffer, naechstes, top, dran, kanaele} für die Zentrale."""
+    je = {k: vs for k, vs in je.items() if k in da}
     alle = sorted(({"kanal": k, **{f: v[f] for f in ("id", "titel", "zeit", "aufrufe")}} for k, vs in je.items() for v in vs
                    if v["aufrufe"] and now - v["zeit"] <= FENSTER), key=lambda v: -v["aufrufe"])
     return {"ziel": gewinner.TIKTOK_AB, "treffer": [v for v in alle if v["aufrufe"] >= gewinner.TIKTOK_AB][:3], "naechstes": alle[0] if alle else None,
-            "top": [v for v in alle if now - v["zeit"] <= FRISCH][:TOP],
+            "top": [v for v in alle if now - v["zeit"] <= FRISCH][:TOP], "dran": dranbleiben.zeigen(je, sorted(je, key=lambda k: -len(je[k]))),
+            "lernen": kanal_lernen.tabelle(),
             "kanaele": sorted((kanal(k, vs) for k, vs in je.items()), key=lambda k: (RANG[k["rat"]], -(k["mitte"] or 0), -k["n"]))}
 
 
@@ -90,6 +110,10 @@ def zeigen(kanaele, now=None):
     da = tuple(k["id"] for k in kanaele if k.get("youtube") and k.get("connected") and not k.get("ueber"))
     ersatz = tuple(k["id"] for k in kanaele if k.get("ueber"))
     if _letzte.get("fuer") != (da, ersatz) or not 0 <= now - _letzte.get("um", 0) < HALTEN:
-        import en
-        _letzte.update(fuer=(da, ersatz), um=now, daten=bauen(store.posted_items(), en.load()["uploads"], da, now, ersatz))
+        _letzte.update(fuer=(da, ersatz), um=now, daten=bauen(videos(ersatz, now), da, now))
     return _letzte["daten"]
+
+
+def frisch():
+    """Neue Zuschauer-Zahlen sind da: beim nächsten Mal sofort neu rechnen."""
+    _letzte.clear()

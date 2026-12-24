@@ -1719,8 +1719,9 @@ def zahlen_holen():
         import durchblick_inbox as di
         xk = store.xk_state()
         ersatz = tuple(k for k, d in di.KANAELE.items() if d.get("ersatz") and not (xk.get(k) or {}).get("connected"))
-        videos = laeuft.sammeln(store.posted_items(), en.load()["uploads"], time.time(), ersatz)
-        return dranbleiben.holen(videos, yt, str(store.now().date()))
+        neu = dranbleiben.holen(laeuft.videos(ersatz), yt, str(store.now().date()))
+        laeuft.frisch()
+        return neu
     except Exception as e:  # noqa: BLE001  Statistik darf den Upload nie aufhalten
         print("Zuschauer-Zahlen:", repr(e)[:300], flush=True)
         return []
@@ -3242,6 +3243,7 @@ class Handler(BaseHTTPRequestHandler):
                     note, mehr = "falsch", ch.get("title", "")
                 else:
                     dranbleiben.merken(kanal, token, soll)
+                    laeuft.frisch()
                     store.log("ok", f"Zuschauer-Zahlen freigegeben: {ch.get('title', kanal)}. Die ersten Werte kommen in den nächsten Minuten.")
                     background(zahlen_holen)
                     note = "ok"

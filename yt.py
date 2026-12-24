@@ -106,7 +106,7 @@ ZAHLEN_SCOPE = ANALYTICS_SCOPE + " https://www.googleapis.com/auth/youtube.reado
 def analytics_auth_url(client_id, redirect_uri, state, scope=None):
     return "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": client_id, "redirect_uri": redirect_uri, "response_type": "code",
-        "scope": scope or ANALYTICS_SCOPE + " " + REPLY_SCOPE, "access_type": "offline", "prompt": "consent", "state": state,
+        "scope": scope or ANALYTICS_SCOPE + " " + REPLY_SCOPE, "access_type": "offline", "prompt": "consent select_account" if scope else "consent", "state": state,
     })
 
 

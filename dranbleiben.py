@@ -17,13 +17,14 @@ import store
 from pc import anfang
 
 DATEI = "dranbleiben.json"
-START = 3.0                 # Sekunden: bis hier ist es „der Anfang“
+START, SCHLUSS = 3.0, 0.8   # „der Anfang“ sind die ersten 3 Sekunden, ab 80 % ist Schluss: da gehen immer viele, das sagt nichts
 AB = 86400                  # so alt muss ein Video sein, vorher hat YouTube keine Kurve
 ALLE = 12 * 3600            # Kurve je Video höchstens so oft holen
 JE_LAUF, JE_KANAL = 12, 60  # Kurven je Kanal und Lauf, Videos je Kanal, die aufgehoben werden
-MIN_VIDEOS = 8              # so viele Videos braucht eine Regel
+MIN_VIDEOS = 10             # so viele Videos braucht eine Regel …
+KLAR, SICHER = 1.25, 3.0    # … einen Unterschied von mindestens 25 % und das 3-fache der Streuung (Probe mit Zufallsdaten: ca. 5 von 100 Mal eine falsche Regel)
 MIN_KURVE = 10              # weniger Messpunkte sagen nichts
-SCHWACH, SCHWACH_AB = 1.6, 0.04      # eine Stelle ist schwach: 1,6-mal so viel Verlust je Sekunde wie üblich und mindestens 4 %
+SCHWACH, SCHWACH_AB = 1.6, 0.04      # eine Stelle ist schwach: 1,6-mal so viel Verlust je Sekunde wie im Rest und mindestens 4 %
 ZAHL = re.compile(r"\d|\b(two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|fifty|hundred|thousand|million|billion|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwanzig|hundert|tausend|millionen?|milliarden?)", re.I)
 WENDE = re.compile(r"^(aber|doch|bis|plötzlich|dann|but|until|then|suddenly|except)\b", re.I)
 MERKMALE = {"lang": ("Sätze mit mehr als 14 Wörtern", lambda s: len(s.split()) > 14), "zahl": ("Sätze mit einer Zahl", lambda s: bool(ZAHL.search(s))),
@@ -70,13 +71,16 @@ def _bei(kurve, x):
 
 
 def abschnitte(kurve, dauer, saetze):
-    """[(von s, bis s, Satz, Verlust 0..1)]. saetze: [(Anteil 0..1, Text)], ohne Stimme (Kugeln) alle 2 Sekunden einer."""
+    """[(von s, bis s, Satz, Verlust 0..1)] zwischen Anfang und Schluss. saetze: [(Anteil 0..1, Text)], ohne Stimme (Kugeln) alle 2 Sekunden einer.
+    Verlust: so viele von denen, die am Anfang des Satzes noch da waren, sind an seinem Ende weg."""
     if not saetze:
         n = max(1, round(dauer / 2))
         saetze = [(i / n, "") for i in range(n)]
-    enden = [a for a, _ in saetze[1:]] + [1.0]
     out = []
-    for (a, text), b in zip(saetze, enden):
+    for (a, text), b in zip(saetze, [x for x, _ in saetze[1:]] + [1.0]):
+        b = min(b, SCHLUSS)
+        if a * dauer < START - 0.5 or (b - a) * dauer < 0.6:
+            continue
         va, vb = _bei(kurve, a), _bei(kurve, b)
         out.append((a * dauer, b * dauer, text, max(0.0, (va - vb) / va) if va > 0 else 0.0))
     return out
@@ -87,43 +91,55 @@ def stelle(kurve, dauer, saetze):
     if len(kurve or []) < MIN_KURVE or not dauer or dauer < 5:
         return None
     vorn = max(v for _, v in kurve[:2])
-    out = {"anfang": round(min(100.0, 100 * _bei(kurve, START / dauer) / vorn))} if vorn > 0 else None
-    if not out:
+    if vorn <= 0:
         return None
-    mitte = [x for x in abschnitte(kurve, dauer, saetze)[:-1] if x[0] >= START - 0.5 and x[1] - x[0] >= 0.4]      # am Schluss gehen immer viele
-    je_s = sorted(v / (b - a) for a, b, _, v in mitte)
-    if len(je_s) >= 3:
-        ueblich = je_s[len(je_s) // 2]
-        auf = [x for x in mitte if x[3] >= SCHWACH_AB and x[3] / (x[1] - x[0]) >= SCHWACH * ueblich]
+    out, teile = {"anfang": round(min(100.0, 100 * _bei(kurve, START / dauer) / vorn))}, abschnitte(kurve, dauer, saetze)
+    if len(teile) >= 3:
+        je_s = [v / (b - a) for a, b, _, v in teile]
+        auf = [x for x, r in zip(teile, je_s) if x[3] >= SCHWACH_AB and r >= SCHWACH * (sum(je_s) - r) / (len(je_s) - 1)]
         if auf:
             a, b, text, v = max(auf, key=lambda x: x[3])
             out.update(sek=round(a), bis=round(b), satz=text, verlust=round(100 * v))
     return out
 
 
+def _bild(kurve, punkte=30):
+    """Die Kurve klein fürs Bild auf der Seite: 30 Werte in % vom Anfang."""
+    vorn = max(v for _, v in kurve[:2])
+    return [round(max(0.0, min(100.0, 100 * _bei(kurve, i / (punkte - 1)) / vorn))) for i in range(punkte)]
+
+
 def lernen(videos):
-    """Welche Art Satz kostet Zuschauer? videos: [(kurve, dauer, saetze)]. Verglichen wird immer nur innerhalb eines Videos."""
-    je = {k: [] for k in MERKMALE}
-    for kurve, dauer, saetze in videos:
-        if len(kurve or []) < MIN_KURVE or not dauer or len(saetze or []) < 5:
-            continue
-        teile = [(t, v / (b - a)) for a, b, t, v in abschnitte(kurve, dauer, saetze)[:-1] if a >= START - 0.5 and b - a >= 0.4]
+    """Welche Art Satz kostet Zuschauer? videos: [(kurve, dauer, saetze)]. Verglichen wird immer nur innerhalb eines Videos.
+    Die deutlichste Art zuerst. Ihre Sätze zählen danach nicht mehr mit, sonst sehen alle anderen nur neben ihr gut aus."""
+    rest = [[(t, v / (b - a)) for a, b, t, v in abschnitte(kurve, dauer, saetze)] for kurve, dauer, saetze in videos
+            if len(kurve or []) >= MIN_KURVE and dauer and len(saetze or []) >= 5]
+    offen, out = list(MERKMALE), []
+    while True:
+        beste = max((r for r in (_vergleich(k, rest) for k in offen) if r), key=lambda r: abs(math.log(r["faktor"])), default=None)
+        if not beste:
+            return out
+        out.append(beste)
+        offen.remove(beste["key"])
+        rest = [[x for x in teile if not MERKMALE[beste["key"]][1](x[0])] for teile in rest]
+
+
+def _vergleich(key, videos):
+    """Verlust je Sekunde bei Sätzen mit diesem Merkmal gegen die anderen Sätze desselben Videos. None, solange es Zufall sein kann."""
+    name, hat = MERKMALE[key]
+    f = []
+    for teile in videos:
         schnitt = sum(r for _, r in teile) / len(teile) if teile else 0
-        if schnitt <= 0:
-            continue
-        for k, (_, hat) in MERKMALE.items():
-            mit, ohne = [r / schnitt for t, r in teile if hat(t)], [r / schnitt for t, r in teile if not hat(t)]
-            if mit and ohne:
-                je[k].append((sum(mit) / len(mit) + 0.2) / (sum(ohne) / len(ohne) + 0.2))      # +0.2: ein Abschnitt ganz ohne Verlust macht sonst alles unendlich
-    out = []
-    for k, f in je.items():
-        if len(f) < MIN_VIDEOS:
-            continue
-        mitte = math.exp(sum(map(math.log, f)) / len(f))
-        einig = sum(1 for x in f if (x > 1) == (mitte > 1)) / len(f)
-        if einig >= 0.65 and (mitte >= 1.25 or mitte <= 0.8):
-            out.append({"key": k, "faktor": round(mitte, 2), "videos": len(f), "text": _regel(MERKMALE[k][0], mitte)})
-    return sorted(out, key=lambda r: -abs(math.log(r["faktor"])))
+        mit, ohne = [r for t, r in teile if hat(t)], [r for t, r in teile if not hat(t)]
+        if schnitt > 0 and mit and ohne:
+            f.append(math.log((sum(mit) / len(mit) / schnitt + 0.2) / (sum(ohne) / len(ohne) / schnitt + 0.2)))      # +0.2: ein Satz ganz ohne Verlust macht sonst alles unendlich
+    if len(f) < MIN_VIDEOS:
+        return None
+    m = sum(f) / len(f)
+    streuung = math.sqrt(sum((x - m) ** 2 for x in f) / (len(f) - 1) / len(f))
+    if abs(m) < math.log(KLAR) or abs(m) < SICHER * streuung:
+        return None
+    return {"key": key, "faktor": round(math.exp(m), 2), "videos": len(f), "text": _regel(name, math.exp(m))}
 
 
 def _regel(name, f):
@@ -258,7 +274,7 @@ def zeigen(videos, kanaele, d=None):
         dauer, s = plan(v, cache)
         x = stelle(e["curve"], laenge(dauer, e), s)
         if x:
-            stellen.append({"kanal": k, "id": v["id"], "titel": v["titel"], "zeit": v["zeit"], **x})
+            stellen.append({"kanal": k, "id": v["id"], "titel": v["titel"], "zeit": v["zeit"], "dauer": round(laenge(dauer, e)), "kurve": _bild(e["curve"]), **x})
         if len(stellen) >= 6:
             break
     return {"stellen": stellen, "regeln": d["regeln"], "videos": len(alle), "ab": MIN_VIDEOS,
