@@ -13,7 +13,7 @@ Englisch, 110 bis 170 Wörter, 18 bis 24 Szenen, ca. 35 bis 55 Sekunden. Eine Sz
 
 Nicht: Horror, Tod, Waffen, echte Personen, Marken, fremde Figuren, Spielnamen. Keine Regel, die es im Ordner schon gibt.
 
-**Felder:** `datei` (stadt-NNNN-name), `titel` (Englisch, höchstens 60 Zeichen, 1 Emoji am Ende), `beschreibung` (Englisch, eine Frage an die Zuschauer, am Ende „An invented story, animated by us in Blender. Voice is synthetic.“), `tags` (8 bis 12), `sprache` „en“, `musik` (light, warm, tension), `figuren`, `szenen`.
+**Felder:** `datei` (stadt-NNNN-name), `titel` (Englisch, höchstens 60 Zeichen, 1 Emoji am Ende), `titel_b` (Pflicht: zweiter Titel zum selben Inhalt, aber anders gebaut, z. B. einmal „What happens if …“, einmal eine Aussage oder „How …“; die Zentrale nimmt den, der gerade besser läuft; beide müssen halten, was das Video zeigt), `beschreibung` (Englisch, eine Frage an die Zuschauer, am Ende „An invented story, animated by us in Blender. Voice is synthetic.“), `tags` (8 bis 12), `sprache` „en“, `musik` (light, warm, tension), `figuren`, `szenen`.
 
 **figuren** (1 bis 6): `jacke`, `hose`, `schuhe`, `haut`, `haarfarbe` (Farben), `haare` (kurz, lang, zopf, dutt, locken, keine), `hut` (zylinder, muetze, koch, polizei, krone, stroh, keiner), `brille`, `bart` (true), `groesse` (kind, klein, gross), `stimme` (0.8 tief bis 1.3 hoch). Ändert sich eine Figur (neuer Hut), eine zweite Figur anlegen.
 

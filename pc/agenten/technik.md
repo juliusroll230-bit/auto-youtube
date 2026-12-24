@@ -9,7 +9,7 @@ Keine Waffen, keine Anleitung zum Nachbauen oder Umgehen, keine Marken.
 **Aufbau:** Satz 1 = etwas Verrücktes, das man sofort sieht (Beton in der Waschmaschine, 25 Explosionen pro Sekunde). Dann ein Teil nach dem anderen, immer erst zeigen, dann erklären. Bei ca. 55 % die Wendung (`"wendung": true`, dort kommt ein Schlag im Ton).
 Der letzte Satz bleibt offen und läuft in den ersten zurück. Kurze Sätze, höchstens 18 Wörter, 2 bis 14 `*Schlüsselwörter*`. Titel: „What happens …“ läuft 2,5-mal so gut wie der Schnitt, „Why …“ schwach.
 
-**Kopf:** `datei` (technik-NNNN-name), `titel` (höchstens 60 Zeichen, 1 Emoji am Ende), `haken` (höchstens 34 Zeichen, steht im ersten Bild), `beschreibung` (Englisch, Frage an die Zuschauer, Namen der Quellen ohne Links, „Simplified model, animated by us in Blender, voice is synthetic.“),
+**Kopf:** `datei` (technik-NNNN-name), `titel` (höchstens 60 Zeichen, 1 Emoji am Ende), `titel_b` (Pflicht: zweiter Titel zum selben Inhalt, aber anders gebaut, z. B. einmal „What happens if …“, einmal eine Aussage oder „How …“; die Zentrale nimmt den, der gerade besser läuft; beide müssen halten, was das Video zeigt), `haken` (höchstens 34 Zeichen, steht im ersten Bild), `beschreibung` (Englisch, Frage an die Zuschauer, Namen der Quellen ohne Links, „Simplified model, animated by us in Blender, voice is synthetic.“),
 `tags` (8 bis 12), `quellen` (mindestens 2 Adressen, nur zum Prüfen, jede Zahl belegt), `farbwelt` (petrol, sand, himmel, beere, nacht, glut), `musik` (tension, light, warm), `kategorie` „27“, `teile`, `szenen`. `szenen` und `teile` je ein Eintrag pro Zeile.
 
 ## Raum
