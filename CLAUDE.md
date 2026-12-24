@@ -1,5 +1,15 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Fröhliche Stimmen auf allen Kanälen (seit 24.12.2026, Julius' Wunsch, gilt vor allen älteren Sätzen zu Stimmen)
+
+Julius 24.12.: „Die Stimmen müssen viel glücklicher sein, man muss merken, dass die glücklich sind.“
+- **Erzähler** (`stimmen.VOICES`, `TEST`, `PC`): Basti Boom gegen Finn (60 Sekunden Wissen), Enniah (Geschichten, Kindheit ungekürzt), Julian (Schiefstadt), Finn (Klotz und Kohle),
+  Marcus und Hope (Tiny Town Tales), Marcus (Blocky Billions, 3D-Vergleiche), Hope (In this town). Marius, Leo, Alma, Alan, George, Liam und Alice sprechen nur noch Figuren.
+- **Einstellungen** in `elevenlabs.LEBHAFT`, Modell Flash v2.5. v4 mit `[excited]` klingt gleich lebhaft, kostet aber doppelt und passt nicht in 131.000 Credits im Monat.
+- **Hänger:** `elevenlabs.stockt` erkennt über eine halbe Sekunde Stille mitten im Satz und holt den Satz einmal neu.
+- **Skripte dürfen helfen:** kurze Ausrufe, Staunen, Vorfreude, Fragen. Ernste Stellen (Tod, Unglück) nur kurz und ohne Jubel im Text.
+- Hörproben vorher und nachher hat Julius am 24.12. bekommen. Ist es ihm zu viel, zuerst `style` senken (0,5 auf 0,3).
+
 ## Ein Stil je Kanal, Katze, Stimme (seit 23.12.2026, Julius: „du managst das alles“, gilt vor den Abschnitten zu Pixelkörper und Tiny Town Tales)
 
 - **Pixelkörper heißt jetzt „Kindheit ungekürzt“** (id `kindheit`: das echte Buch hinter der Kinderserie, lang, quer, jeden zweiten Sonntag 17 Uhr, Wechsel mit Blocky Billions). Keine neuen Skripte in `pixelkoerper/` schreiben.
@@ -49,7 +59,7 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   aus `assets/pc-kanaele/<kanal>/` (Name und Profilbild macht Julius in YouTube Studio). Die Physik lässt sich ohne Blender testen: `tests/kugeln_test.py`.
 - **Namen und Auftritt der drei PC-Kanäle** (22.12. abends, Julius: „die brauchen alle noch ein Banner und Namen und Profil“): Kugeln = **Marble Mill**, In this town = **One Rule Town**, 3D-Vergleiche = **Size Ladder** (Feld `auftritt` in `KANAELE`).
   Bilder und Text je Kanal in `assets/pc-kanaele/<kanal>/`, gerendert mit den eigenen Figuren und Dingen aus `pc/`. One Rule Town gilt nur für einen eigenen Kanal, Tiny Town Tales behält seinen Auftritt.
-- **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt George, nische Alan), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.
+- **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt Hope, nische Marcus), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.
 - **Lautstärke aller PC-Videos:** `pc/lautheit.py` misst wie YouTube und bringt jeden Ton auf -14 LUFS, Spitzen höchstens -2 dB (nur numpy, auf dem PC gibt es kein ffmpeg). `ton.py` und `klang.py` rufen es am Ende auf.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.

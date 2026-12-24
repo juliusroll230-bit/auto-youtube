@@ -347,14 +347,14 @@ def stimmen_lane(d, now):
 
 # Kanäle, deren Videos auf Julius' PC in Blender entstehen (22.12.2026): (id, Unterzeile, Agent, was er tut, Stimme)
 PC_BAHNEN = {
-    "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet-Agent", "Macht Thema, Text und Szenen und steuert Blender.", "Marius"),
+    "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet-Agent", "Macht Thema, Text und Szenen und steuert Blender.", "Kevin"),
     "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
-    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "George"),
-    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", "Alan"),
+    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet-Agent", "Schreibt jeden Tag neue Geschichten und startet Blender.", "Hope"),
+    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet-Agent", "Sucht echte Zahlen mit Quellen und startet Blender.", "Marcus"),
     "schief": ("Schiefstadt", "In dieser Stadt, im Look alter Konsolenspiele", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Julian"),
-    "reich": ("Klotz und Kohle", "Lange Videos: wie bekannte Marken reich wurden", "Claude", "Schreibt jede Woche eine wahre Geschichte und prüft sie mit zwei Quellen.", "Marius"),
-    "rich": ("Blocky Billions", "Dieselben langen Videos auf Englisch", "Claude", "Schreibt alle zwei Wochen die englische Fassung.", "George"),
-    "kindheit": ("Kindheit ungekürzt", "Lange Videos: das echte Buch hinter deiner Kinderserie", "Claude", "Liest das alte Buch nach und schreibt alle zwei Wochen eine Geschichte.", "Alma"),
+    "reich": ("Klotz und Kohle", "Lange Videos: wie bekannte Marken reich wurden", "Claude", "Schreibt jede Woche eine wahre Geschichte und prüft sie mit zwei Quellen.", "Finn"),
+    "rich": ("Blocky Billions", "Dieselben langen Videos auf Englisch", "Claude", "Schreibt alle zwei Wochen die englische Fassung.", "Marcus"),
+    "kindheit": ("Kindheit ungekürzt", "Lange Videos: das echte Buch hinter deiner Kinderserie", "Claude", "Liest das alte Buch nach und schreibt alle zwei Wochen eine Geschichte.", "Enniah"),
 }
 # Alter Kanal, der für diesen umgebaut wird (Text beim Verbinden)
 PC_UMBAU = {"kugeln": "How Is It Built?", "schief": "Wie wird das gebaut?", "reich": "Natur-Pixel", "rich": "Nature Pixel", "kindheit": "Pixelkörper"}
@@ -385,7 +385,7 @@ def pc_lane(kid, d, now):
     else:
         nodes.append(_node("blender", "Blender", "film", "ok" if da else "off", "auf deinem PC",
                            "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
-    if stimme == "Marius" or pc.get("lang"):
+    if stimme == "Kevin" or pc.get("lang"):
         key = bool((d.get("eleven") or {}).get("has_key"))
         nodes.append(_node("stimme", f"Stimme {stimme}", "mic", "ok" if key else "off", "ElevenLabs",
                            ("Etwa 9.000 Credits je Video." if pc.get("lang") else "Etwa 400 Credits je Video.") if key else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"))
@@ -555,14 +555,14 @@ def build(d, now=None):
 # 22.12.2026 Julius: Natur-Pixel, Nature Pixel, Wie wird das gebaut? und How Is It Built? sind raus („aufhören zu posten“).
 PLAN_CHANNELS = [
     # (id, Name, Art, Stimme, Themen)
-    ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Marius", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
+    ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Kevin", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
-    ("stadt", "In this town", "Englisch", "George", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
-    ("nische", "3D-Vergleiche", "Englisch", "Alan", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
+    ("stadt", "In this town", "Englisch", "Hope", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
+    ("nische", "3D-Vergleiche", "Englisch", "Marcus", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
     ("schief", "Schiefstadt", "Deutsch", "Julian", "In dieser Stadt: Geschichten mit einer verrückten Regel im Look alter Konsolenspiele"),
-    ("reich", "Klotz und Kohle", "Deutsch, lange Videos", "Marius", "Wie bekannte Marken reich wurden, 8 bis 10 Minuten im Look alter Konsolenspiele"),
-    ("rich", "Blocky Billions", "Englisch, lange Videos", "George", "Dieselben Geschichten auf Englisch"),
-    ("kindheit", "Kindheit ungekürzt", "Deutsch, lange Videos", "Alma", "Das echte Buch hinter deiner Kinderserie, 8 bis 10 Minuten im Look alter Konsolenspiele"),
+    ("reich", "Klotz und Kohle", "Deutsch, lange Videos", "Finn", "Wie bekannte Marken reich wurden, 8 bis 10 Minuten im Look alter Konsolenspiele"),
+    ("rich", "Blocky Billions", "Englisch, lange Videos", "Marcus", "Dieselben Geschichten auf Englisch"),
+    ("kindheit", "Kindheit ungekürzt", "Deutsch, lange Videos", "Enniah", "Das echte Buch hinter deiner Kinderserie, 8 bis 10 Minuten im Look alter Konsolenspiele"),
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.

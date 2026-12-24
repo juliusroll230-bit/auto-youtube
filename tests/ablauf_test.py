@@ -113,7 +113,7 @@ um = ablauf.build(dict(d6, relax_channel=dict(d6["relax_channel"], umgebaut="Kin
 ids = [c["id"] for c in um["kanaele"]]
 assert "wissen" not in ids and {"pxen", "kindheit"} <= set(ids) and um["alte"][-1]["name"] == "Pixelkörper" and "wissen" not in [l["id"] for l in um["lanes"]], ids
 kn = {n["id"]: n for n in next(l for l in um["lanes"] if l["id"] == "kindheit")["nodes"]}
-assert list(kn) == ["agent", "bauen", "stimme", "upload", "kanal"] and kn["stimme"]["name"] == "Stimme Alma" and kn["agent"]["value"] == "alle zwei Wochen", kn
+assert list(kn) == ["agent", "bauen", "stimme", "upload", "kanal"] and kn["stimme"]["name"] == "Stimme Enniah" and kn["agent"]["value"] == "alle zwei Wochen", kn
 assert "jeder zweite Sonntag, 17 Uhr" in kn["upload"]["info"], kn["upload"]
 
 # 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)

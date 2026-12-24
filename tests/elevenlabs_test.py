@@ -113,12 +113,25 @@ with tempfile.TemporaryDirectory() as ordner:
     assert not os.listdir(elevenlabs.MERKEN)
     elevenlabs.MERKEN = None
 
+# Hänger mitten im Satz: genau ein neuer, ruhigerer Versuch. Eine Pause an einem Satzzeichen ist keiner.
+ton = (0.5 * np.sin(2 * np.pi * 220 * np.arange(12000) / 24000) * 32767).astype("<i2")
+haenger, gut = np.concatenate([ton, np.zeros(15000, "<i2"), ton]).tobytes(), ton.tobytes()
+assert elevenlabs.stockt(haenger, "Sie hängen ihn an die Eiche.") and not elevenlabs.stockt(gut, "Sie hängen ihn an die Eiche.")
+assert not elevenlabs.stockt(haenger, "Dann, im Februar, steht er wieder da.")
+bodies = []
+def antwort(req, timeout=0):
+    bodies.append(json.loads(req.data))
+    return Resp(haenger if len(bodies) == 1 else gut)
+elevenlabs.urllib.request.urlopen = antwort
+assert len(elevenlabs.speak("Sie hängen ihn an die Eiche.", "k", VID, 24000)) < 16000
+assert [b["voice_settings"]["stability"] for b in bodies] == [0.3, 0.5]
+
 # make_short nimmt bei Fehler wieder Piper (gleicher Weg wie Fish Audio)
 src = open(os.path.join(os.path.dirname(__file__), "..", "make_short.py"), encoding="utf-8").read()
 assert ".say(" in src and "tts.name" in src
 # Sätze, die eine Figur selbst sagt, spricht nie der Erzähler
 import stimmen
-for lang, vid in (("de", "marius"), ("de", "julian"), ("de", "leo"), ("de", "alma"), ("en", "liam"), ("en", "george")):
+for lang, vid in (("de", "marius"), ("de", "julian"), ("de", "leo"), ("de", "alma"), ("de", "basti"), ("de", "finn"), ("de", "enniah"), ("en", "liam"), ("en", "marcus"), ("en", "hope")):
     f = stimmen.figuren(stimmen.by_id(vid)["voice_id"], lang)
     assert len({f["held"], f["zweite"], stimmen.by_id(vid)["voice_id"]}) == 3, (vid, f)
 v = object.__new__(elevenlabs.Voice)
