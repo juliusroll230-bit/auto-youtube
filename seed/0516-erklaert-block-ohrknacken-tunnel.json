@@ -1,0 +1,360 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaert-block-ohrknacken-tunnel",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was knackt im Tunnel in deinem Ohr? 🚄",
+ "description": "Blockwelt-Erklärvideo: Der Zug fährt in den Tunnel, und plötzlich ist dein Ohr zu. Vereinfacht dargestellt.\n\n#wissen #körper #ohr #zug #shorts",
+ "tags": [
+  "wissen",
+  "körper",
+  "ohr",
+  "zug",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was hilft bei dir am besten: schlucken oder gähnen?",
+ "thumb_text": [
+  "Knack | im Tunnel",
+  "Dein geheimes Rohr"
+ ],
+ "ende": "loop",
+ "nachbau": "erklaert-block-fingerknacken",
+ "trend": "Frage",
+ "quellen": [
+  "https://my.clevelandclinic.org/health/body/22072-eustachian-tubes",
+  "https://www.webmd.com/a-to-z-guides/eustachian-tubes-what-to-know",
+  "https://www.tagesspiegel.de/gesundheit/mit-dem-zug-durch-den-tunnel-woher-kommt-der-druck-auf-den-ohren-13927651.html",
+  "https://acibademinternational.com/blog/ear-pressure-and-popping-eustachian-tube-problems-explained/"
+ ],
+ "segments": [
+  {
+   "text": "Plötzlich ist dein Ohr zu, mitten im *Tunnel*!",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -5.2,
+        1.2,
+        0
+       ],
+       "groesse": [
+        8,
+        13,
+        13
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        2.6,
+        -2.7
+       ],
+       "groesse": [
+        1.6,
+        5.2,
+        1.3
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        2.6,
+        2.7
+       ],
+       "groesse": [
+        1.6,
+        5.2,
+        1.3
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        5.8,
+        0
+       ],
+       "groesse": [
+        1.8,
+        1.4,
+        6.9
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.9,
+        2.6,
+        0
+       ],
+       "groesse": [
+        1,
+        5.2,
+        4.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        2.3,
+        0
+       ],
+       "groesse": [
+        5.6,
+        2.9,
+        2.9
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4,
+        2.05,
+        0
+       ],
+       "groesse": [
+        3,
+        2.4,
+        2.9
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.2,
+        2.9,
+        0
+       ],
+       "groesse": [
+        1.9,
+        1.1,
+        2.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        1.7,
+        0
+       ],
+       "groesse": [
+        5.65,
+        0.35,
+        2.98
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.1,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4.6,
+        0.8,
+        2.96
+       ],
+       "farbe": "navy"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.6,
+        0.5,
+        0
+       ],
+       "groesse": [
+        6,
+        0.8,
+        2.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.3,
+        1.7,
+        0.8
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.3,
+        1.7,
+        -0.8
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        0.1,
+        1
+       ],
+       "groesse": [
+        13,
+        0.16,
+        0.25
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        0.1,
+        -1
+       ],
+       "groesse": [
+        13,
+        0.16,
+        0.25
+       ],
+       "farbe": "silber"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Hallo? Warum klingt alles wie unter Wasser?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "feld",
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Keine Angst, das ist ganz normal.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "👂"
+   }
+  },
+  {
+   "text": "Der Zug schiebt Luft vor sich her, und der *Druck* springt.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "💨",
+    "text": "Zusammengedrückt"
+   }
+  },
+  {
+   "text": "Dein Trommelfell biegt sich wie ein Segel im Wind.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🥁",
+    "text": "Dein Trommelfell"
+   }
+  },
+  {
+   "text": "Aber dann schluckst du, und es macht *knack*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "👂"
+   }
+  },
+  {
+   "text": "Wo kam das her?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "labor",
+    "objekt": "👂",
+    "text": "Knack?"
+   }
+  },
+  {
+   "text": "Vom Ohr läuft ein Röhrchen in den Rachen, nur *3,5 Zentimeter* lang.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "cool",
+     "aktion": "zeigt",
+     "beruf": "arzt",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Beim Schlucken springt es kurz auf, und der Druck ist weg.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "👂"
+   }
+  },
+  {
+   "text": "Gähn schon mal, gleich passiert es wieder:",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "feld",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaert-block-nasenloch",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Welches Nasenloch schläft bei dir gerade? 👃",
+ "description": "Blockwelt-Experiment zum Mitmachen: Deine Nase arbeitet in Schichten. Vereinfacht dargestellt.\n\n#wissen #körper #nase #experiment #shorts",
+ "tags": [
+  "wissen",
+  "körper",
+  "nase",
+  "experiment",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Links oder rechts: Welches Nasenloch ist bei dir gerade zu?",
+ "thumb_text": [
+  "Links | oder rechts?",
+  "Eins schläft immer"
+ ],
+ "ende": "loop",
+ "trend": "Mitmachen/Wahl",
+ "nachbau": "erklaert-block-nie-wieder-duschen",
+ "quellen": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5053491/",
+  "https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril",
+  "https://link.springer.com/article/10.1186/s12938-015-0034-4",
+  "https://www.utmb.edu/mdnews/welcome/episode/little-known-nose-facts"
+ ],
+ "segments": [
+  {
+   "text": "Eine Hälfte deiner *Nase* schläft gerade. Welche?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "👃"
+   }
+  },
+  {
+   "text": "Halt dir ein Nasenloch zu und atme ein. Dann das andere.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "👃"
+   }
+  },
+  {
+   "text": "Oh nein, rechts ist alles zu!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "cool",
+     "aktion": "denkt",
+     "beruf": "arzt",
+     "brille": true
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Keine Angst. Deine Nase arbeitet in *Schichten*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "beruf": "arzt",
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "In jeder Seite sitzt ein Polster. Eins ist dick, eins ist schmal.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🎈",
+    "text": "Dick und dünn"
+   }
+  },
+  {
+   "text": "Aber dann, alle paar Stunden, tauschen sie *heimlich*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "⏰"
+   }
+  },
+  {
+   "text": "Wozu der Aufwand?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "labor",
+    "objekt": "👃",
+    "text": "Wozu?"
+   }
+  },
+  {
+   "text": "Forscher vermuten: Eine Seite arbeitet, die andere wird wieder *feucht*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "beruf": "forscher"
+    }
+   }
+  },
+  {
+   "text": "Atme heute Abend noch mal durch und denk daran:",
+   "szene": {
+    "typ": "figur",
+    "ort": "kinderzimmer",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🌙"
+   }
+  }
+ ]
+}

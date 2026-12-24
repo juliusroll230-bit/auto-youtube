@@ -1,0 +1,1491 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "wahr-block-biber-fallschirm",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum warf er Biber aus dem Flugzeug? 🦫",
+ "description": "Wahre Geschichte in der Blockwelt: 1948 schweben in Idaho Biber am Fallschirm in die Wildnis. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #biber #tiere #wissen #shorts",
+ "tags": [
+  "geschichte",
+  "biber",
+  "tiere",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "beruf": "forscher",
+  "hut": "tropenhelm",
+  "bart": "schnurrbart",
+  "farbe": "gruen",
+  "kopf": "rund"
+ },
+ "stimmung": "neugierig",
+ "frage": "Hättest du dem Biber die Tür aufgemacht?",
+ "thumb_text": [
+  "Biber | am Fallschirm",
+  "Mit voller Absicht"
+ ],
+ "format": "wahr",
+ "dauer": 60,
+ "figur_text": "Wildhüter: großer weißer runder Kopf, Schnurrbart, grüne Jacke, Tropenhelm, dicke schwarze Kontur",
+ "wahr": {
+  "fakten": [
+   "1948 ließ die Wildbehörde von Idaho 76 Biber in Holzkisten am Fallschirm ins Chamberlain Basin schweben, 75 überlebten.",
+   "Die Fallschirme waren Restbestände aus dem Zweiten Weltkrieg.",
+   "Vorher trugen Pferde und Maultiere die Biber; manche überhitzten, fraßen nicht und starben.",
+   "Eine Kiste aus Weidenzweigen fiel durch, weil Biber sie zu früh durchnagen können. Die zweite Kiste sprang erst am Boden auf.",
+   "Der Testbiber hieß Geronimo und kletterte nach vielen Landungen von selbst zurück in die Kiste.",
+   "Der erste Flug war am 14. August 1948, im Zielgebiet entstanden neue Dämme und Feuchtgebiete."
+  ],
+  "erfunden": [
+   "Die Sätze der Figuren und das Aussehen des Wildhüters sind ausgedacht.",
+   "Das Flugzeug war in echt eine zweimotorige Maschine, im Bild ist es vereinfacht."
+  ]
+ },
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Beaver_drop",
+  "https://www.discovermagazine.com/beavers-once-parachuted-from-planes-in-1948-to-relocate-their-legacy-still-shapes-the-idaho-wilderness-today-49501",
+  "https://conservationevidencejournal.com/individual-study/7607"
+ ],
+ "segments": [
+  {
+   "text": "1948 wirft ein Wildhüter *Biber* aus dem Flugzeug. Niemand stoppt ihn.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.3000000000000003,
+        0
+       ],
+       "groesse": [
+        2.8,
+        0.25,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.2,
+        -1
+       ],
+       "groesse": [
+        2.8,
+        1.8,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.3,
+        3.2,
+        0
+       ],
+       "groesse": [
+        0.2,
+        1.8,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.3,
+        3.2,
+        0
+       ],
+       "groesse": [
+        0.2,
+        1.8,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.6500000000000004,
+        1
+       ],
+       "groesse": [
+        2.8,
+        0.4,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.95,
+        1
+       ],
+       "groesse": [
+        2.8,
+        0.3,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.1500000000000004,
+        0.2
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        1.3
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.5500000000000003,
+        0.7
+       ],
+       "groesse": [
+        0.95,
+        0.85,
+        0.8
+       ],
+       "farbe": "#8a5a34"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.2,
+        3.7,
+        1.08
+       ],
+       "groesse": [
+        0.14,
+        0.16,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.2,
+        3.7,
+        1.08
+       ],
+       "groesse": [
+        0.14,
+        0.16,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.52,
+        1.12
+       ],
+       "groesse": [
+        0.26,
+        0.18,
+        0.14
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.2800000000000002,
+        1.1
+       ],
+       "groesse": [
+        0.26,
+        0.24,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.2,
+        5.5,
+        0
+       ],
+       "groesse": [
+        0.07,
+        3,
+        0.07
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        5.5,
+        0
+       ],
+       "groesse": [
+        0.07,
+        3,
+        0.07
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7.2,
+        0
+       ],
+       "groesse": [
+        5.6,
+        2.6,
+        5.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7.45,
+        0
+       ],
+       "groesse": [
+        4.2,
+        2.3,
+        5.7
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7.65,
+        0
+       ],
+       "groesse": [
+        2,
+        2.1,
+        5.75
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -3.6,
+        10.6,
+        -5
+       ],
+       "groesse": [
+        1,
+        1,
+        1
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.6,
+        10.6,
+        -5
+       ],
+       "groesse": [
+        5.6,
+        1,
+        1
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.4,
+        11.2,
+        -5
+       ],
+       "groesse": [
+        1.4,
+        0.16,
+        7
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.4,
+        10,
+        -5
+       ],
+       "groesse": [
+        1.4,
+        0.16,
+        7
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -6.2,
+        11.2,
+        -5
+       ],
+       "groesse": [
+        0.8,
+        1.2,
+        0.16
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.7,
+        10.6,
+        -5
+       ],
+       "groesse": [
+        0.14,
+        2.2,
+        0.3
+       ],
+       "farbe": "holz"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "seite",
+    "kamera": "weit"
+   }
+  },
+  {
+   "text": "Wir sind in Idaho, in Amerika. Am See stehen neue Häuser, und nebenan bauen Biber ihre Dämme.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "objekt": "🦫"
+   }
+  },
+  {
+   "text": "Mein ganzer Garten steht unter Wasser! Die müssen weg!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "wut",
+     "aktion": "haende",
+     "beruf": "bauer"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Weit oben in den Bergen wäre Platz genug. Nur führt keine Straße dorthin.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "wald",
+    "objekt": "🏔️",
+    "text": "Keine Straße"
+   }
+  },
+  {
+   "text": "Also tragen Pferde die Kisten. In der Hitze, stundenlang. Manche Biber überleben das nicht.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "traurig",
+    "aktion": "schlurft",
+    "objekt": "📦",
+    "tiere": [
+     "pferd"
+    ]
+   }
+  },
+  {
+   "text": "Da sieht er im Lager alte *Fallschirme* aus dem Krieg. Und bekommt eine Idee.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "buero",
+    "objekt": "🪂",
+    "text": "Aus dem Krieg"
+   }
+  },
+  {
+   "text": "Biber am Fallschirm? Du spinnst doch!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "buero",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "staunen",
+     "aktion": "haende",
+     "beruf": "pilot"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Erster Versuch: eine Kiste aus Weidenzweigen. Aber dann nagt der Biber schon los, bevor er überhaupt fliegt.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🦫",
+    "text": "Knabber, knabber"
+   }
+  },
+  {
+   "text": "Zweiter Versuch: eine Holzkiste, die erst am Boden aufspringt. Testpilot wird ein alter Biber namens Geronimo.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.09999999999999998,
+        0
+       ],
+       "groesse": [
+        2.8,
+        0.25,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1,
+        -1
+       ],
+       "groesse": [
+        2.8,
+        1.8,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.3,
+        1,
+        0
+       ],
+       "groesse": [
+        0.2,
+        1.8,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.3,
+        1,
+        0
+       ],
+       "groesse": [
+        0.2,
+        1.8,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.44999999999999996,
+        1
+       ],
+       "groesse": [
+        2.8,
+        0.4,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.75,
+        1
+       ],
+       "groesse": [
+        2.8,
+        0.3,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.95,
+        0.2
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        1.3
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        1.35,
+        0.7
+       ],
+       "groesse": [
+        0.95,
+        0.85,
+        0.8
+       ],
+       "farbe": "#8a5a34"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.2,
+        1.5,
+        1.08
+       ],
+       "groesse": [
+        0.14,
+        0.16,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.2,
+        1.5,
+        1.08
+       ],
+       "groesse": [
+        0.14,
+        0.16,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        1.32,
+        1.12
+       ],
+       "groesse": [
+        0.26,
+        0.18,
+        0.14
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.08,
+        1.1
+       ],
+       "groesse": [
+        0.26,
+        0.24,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.2,
+        3.3,
+        0
+       ],
+       "groesse": [
+        0.07,
+        3,
+        0.07
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        3.3,
+        0
+       ],
+       "groesse": [
+        0.07,
+        3,
+        0.07
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        5,
+        0
+       ],
+       "groesse": [
+        5.6,
+        2.6,
+        5.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        5.25,
+        0
+       ],
+       "groesse": [
+        4.2,
+        2.3,
+        5.7
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        5.45,
+        0
+       ],
+       "groesse": [
+        2,
+        2.1,
+        5.75
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "staunen",
+     "aktion": "denkt",
+     "beruf": "pilot"
+    },
+    "text": "Für Geronimo"
+   }
+  },
+  {
+   "text": "Kiste fällt, Kiste auf, Biber raus. Wieder und wieder. Am Ende klettert er sogar *von selbst* zurück hinein.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "feld",
+    "objekt": "🦫",
+    "text": "Noch mal, bitte?"
+   }
+  },
+  {
+   "text": "Siehst du, genau das war der Trick: kein langer Weg, keine Hitze, keine Pferde. Nur ein kurzer Flug.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": "doppeldecker",
+    "bewegung": "schwebt",
+    "blick": "seite",
+    "sitzt": true,
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Im August 1948 schweben *76 Biber* in die Wildnis. 75 kommen heil unten an.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.3000000000000003,
+        0
+       ],
+       "groesse": [
+        2.8,
+        0.25,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.2,
+        -1
+       ],
+       "groesse": [
+        2.8,
+        1.8,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.3,
+        3.2,
+        0
+       ],
+       "groesse": [
+        0.2,
+        1.8,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.3,
+        3.2,
+        0
+       ],
+       "groesse": [
+        0.2,
+        1.8,
+        2.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.6500000000000004,
+        1
+       ],
+       "groesse": [
+        2.8,
+        0.4,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.95,
+        1
+       ],
+       "groesse": [
+        2.8,
+        0.3,
+        0.2
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.1500000000000004,
+        0.2
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        1.3
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.5500000000000003,
+        0.7
+       ],
+       "groesse": [
+        0.95,
+        0.85,
+        0.8
+       ],
+       "farbe": "#8a5a34"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.2,
+        3.7,
+        1.08
+       ],
+       "groesse": [
+        0.14,
+        0.16,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.2,
+        3.7,
+        1.08
+       ],
+       "groesse": [
+        0.14,
+        0.16,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.52,
+        1.12
+       ],
+       "groesse": [
+        0.26,
+        0.18,
+        0.14
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.2800000000000002,
+        1.1
+       ],
+       "groesse": [
+        0.26,
+        0.24,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.2,
+        5.5,
+        0
+       ],
+       "groesse": [
+        0.07,
+        3,
+        0.07
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        5.5,
+        0
+       ],
+       "groesse": [
+        0.07,
+        3,
+        0.07
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7.2,
+        0
+       ],
+       "groesse": [
+        5.6,
+        2.6,
+        5.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7.45,
+        0
+       ],
+       "groesse": [
+        4.2,
+        2.3,
+        5.7
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7.65,
+        0
+       ],
+       "groesse": [
+        2,
+        2.1,
+        5.75
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "seite",
+    "text": "75 von 76",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Und dort bauen sie sofort, was im Dorf alle gestört hat: Dämme.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "wald",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Bäche werden zu Teichen. Fische, Frösche und Vögel ziehen ein.",
+   "szene": {
+    "typ": "modell",
+    "ort": "wald",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.2,
+        1.2
+       ],
+       "groesse": [
+        9,
+        0.35,
+        5
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        1.4,
+        0.2,
+        0.9
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.6,
+        0.5,
+        3
+       ],
+       "groesse": [
+        1.1,
+        0.2,
+        0.8
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.6,
+        0.7,
+        -1.2
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.7,
+        0.8999999999999999,
+        -0.7999999999999999
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.8,
+        1.1,
+        -1.2
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.8999999999999999,
+        0.7,
+        -0.7999999999999999
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.0,
+        0.8999999999999999,
+        -1.2
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.8999999999999999,
+        1.1,
+        -0.7999999999999999
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.8000000000000003,
+        0.7,
+        -1.2
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.6999999999999997,
+        0.8999999999999999,
+        -0.7999999999999999
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.6,
+        1.1,
+        -1.2
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.8,
+        1.35,
+        -1.0
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.9,
+        1.55,
+        -0.8
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.9999999999999998,
+        1.35,
+        -0.6
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.09999999999999964,
+        1.55,
+        -1.0
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.8000000000000003,
+        1.35,
+        -0.8
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7000000000000002,
+        1.55,
+        -0.6
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.6000000000000005,
+        1.35,
+        -1.0
+       ],
+       "groesse": [
+        1.6,
+        0.35,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        2.0,
+        -0.9
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.7000000000000001,
+        2.15,
+        -0.9
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.19999999999999996,
+        2.0,
+        -0.9
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.1,
+        2.15,
+        -0.9
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.1,
+        -0.8
+       ],
+       "groesse": [
+        1.7,
+        1.9,
+        1.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        4.2,
+        -0.5
+       ],
+       "groesse": [
+        1.3,
+        1.15,
+        1.1
+       ],
+       "farbe": "#8a5a34"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.28,
+        4.4,
+        0.02
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        0.12
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.28,
+        4.4,
+        0.02
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        0.12
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        4.15,
+        0.08
+       ],
+       "groesse": [
+        0.34,
+        0.24,
+        0.18
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.86,
+        0.06
+       ],
+       "groesse": [
+        0.34,
+        0.32,
+        0.1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        4.75,
+        -0.5
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.3
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.5,
+        4.75,
+        -0.5
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.3
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.3,
+        2.6,
+        -0.9
+       ],
+       "groesse": [
+        1.4,
+        0.2,
+        0.8
+       ],
+       "farbe": "#4a3222"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "tiere": [
+     "ente",
+     "vogel"
+    ],
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Niemand musste die Biber ändern. Nur ihre Adresse.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🦫",
+    "licht": "nacht"
+   }
+  }
+ ]
+}

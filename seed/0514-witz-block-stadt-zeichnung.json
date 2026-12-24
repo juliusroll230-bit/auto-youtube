@@ -1,0 +1,2477 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "witz-block-stadt-zeichnung",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In dieser Stadt wird jede Zeichnung echt 🖍️",
+ "description": "In dieser Stadt wird jede Zeichnung nach einer Stunde echt. Und mein kleiner Bruder malt nur Krikelkrakel. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #indieserstadt #geschichte #malen #shorts",
+ "tags": [
+  "husshusshuss",
+  "in dieser stadt",
+  "geschichte",
+  "malen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was würdest du als Erstes malen?",
+ "thumb_text": [
+  "Gemalt | und dann echt",
+  "Oje, er lebt"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "segments": [
+  {
+   "text": "In dieser Stadt wird jede *Zeichnung* nach einer Stunde echt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🖍️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Wer ein Eis malt, darf es essen. Wer ein Auto malt, fährt los.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Nur einer hat die Räder vergessen. Er schiebt bis heute.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.9,
+        0
+       ],
+       "groesse": [
+        4.6,
+        1.4,
+        2.2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        2.1,
+        0
+       ],
+       "groesse": [
+        2.4,
+        1.1,
+        2
+       ],
+       "farbe": "glas"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.3,
+        1,
+        0.7
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.3,
+        1,
+        -0.7
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "wut",
+     "aktion": "haende"
+    }
+   }
+  },
+  {
+   "text": "Seitdem malen alle ganz ordentlich, mit Lineal.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "📏",
+    "text": "Bloß kein Fehler"
+   }
+  },
+  {
+   "text": "Ich? Ich liebe meinen kleinen Bruder Ben.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "statur": "kind",
+     "haare": "locken",
+     "haarfarbe": "braun",
+     "bart": "",
+     "brille": false
+    }
+   }
+  },
+  {
+   "text": "Ben malt nur Krikelkrakel und schnauft dabei wie eine Lok.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🖍️"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss. Fertig ist ein Klecks mit Zähnen.",
+   "szene": {
+    "typ": "modell",
+    "ort": "haus",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.1,
+        -0.1
+       ],
+       "groesse": [
+        6.4,
+        5.6,
+        0.16
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.3,
+        -0.4
+       ],
+       "groesse": [
+        6.8,
+        0.3,
+        1.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.1,
+        0.05
+       ],
+       "groesse": [
+        3.8,
+        3.4,
+        0.3
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.5,
+        4.2,
+        0.05
+       ],
+       "groesse": [
+        1.4,
+        1.3,
+        0.3
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.5,
+        4.3,
+        0.05
+       ],
+       "groesse": [
+        1.2,
+        1.2,
+        0.3
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.65,
+        3.7,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.1,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.65,
+        3.7,
+        0.2
+       ],
+       "groesse": [
+        0.8,
+        0.9,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.6,
+        3.65,
+        0.32
+       ],
+       "groesse": [
+        0.4,
+        0.45,
+        0.14
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.65,
+        3.65,
+        0.32
+       ],
+       "groesse": [
+        0.34,
+        0.4,
+        0.14
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        0.5,
+        0.12
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.7,
+        2.7,
+        0.28
+       ],
+       "groesse": [
+        0.24,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.35,
+        2.7,
+        0.28
+       ],
+       "groesse": [
+        0.24,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.0,
+        2.7,
+        0.28
+       ],
+       "groesse": [
+        0.24,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.34999999999999987,
+        2.7,
+        0.28
+       ],
+       "groesse": [
+        0.24,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.7,
+        2.7,
+        0.28
+       ],
+       "groesse": [
+        0.24,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.6,
+        0.62,
+        -0.1
+       ],
+       "groesse": [
+        1.5,
+        0.3,
+        0.3
+       ],
+       "farbe": "rot"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "text": "Der Klecks"
+   }
+  },
+  {
+   "text": "Bis ich eines Tages vergesse, das Blatt wegzuräumen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "⏰"
+   }
+  },
+  {
+   "text": "Eine Stunde später klopft es. Draußen steht der Klecks, groß wie ein Bus.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "groesse": [
+        5.6,
+        5,
+        4.4
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.3,
+        4.9,
+        0
+       ],
+       "groesse": [
+        2.2,
+        2,
+        2
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.2,
+        5.2,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        1.8,
+        1.6
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.7,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.9,
+        1.6,
+        1.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        2.4,
+        0.3
+       ],
+       "groesse": [
+        1.6,
+        1.4,
+        1.5
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.95,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.5,
+        1.6,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.2,
+        1.3,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.85,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.6,
+        0.7,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.5,
+        0.6,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.7,
+        2
+       ],
+       "groesse": [
+        2.6,
+        0.75,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "statur": "kind",
+     "haare": "locken",
+     "haarfarbe": "braun",
+     "bart": "",
+     "brille": false
+    },
+    "text": "Er ist echt!"
+   }
+  },
+  {
+   "text": "Alle rennen. Er knabbert an den Laternen. Eins. Zwei. Drei.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "groesse": [
+        5.6,
+        5,
+        4.4
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.3,
+        4.9,
+        0
+       ],
+       "groesse": [
+        2.2,
+        2,
+        2
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.2,
+        5.2,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        1.8,
+        1.6
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.7,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.9,
+        1.6,
+        1.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        2.4,
+        0.3
+       ],
+       "groesse": [
+        1.6,
+        1.4,
+        1.5
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.95,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.5,
+        1.6,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.2,
+        1.3,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.85,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.6,
+        0.7,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.5,
+        0.6,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.7,
+        2
+       ],
+       "groesse": [
+        2.6,
+        0.75,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -4.6,
+        2.4,
+        0.8
+       ],
+       "groesse": [
+        0.35,
+        4.8,
+        0.35
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -4.6,
+        5.1,
+        0.8
+       ],
+       "groesse": [
+        1,
+        1,
+        1
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "angst",
+     "aktion": "haende",
+     "hut": "zylinder"
+    }
+   }
+  },
+  {
+   "text": "Schnell, radier ihn weg!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "angst",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "wut",
+     "aktion": "zeigt",
+     "hut": "zylinder"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Ich hole den Radiergummi. Ben hält meinen Ärmel fest.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "traurig",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende",
+     "statur": "kind",
+     "haare": "locken",
+     "haarfarbe": "braun",
+     "bart": "",
+     "brille": false
+    }
+   }
+  },
+  {
+   "text": "Und der Klecks lässt den Kopf hängen.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "groesse": [
+        5.6,
+        5,
+        4.4
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.3,
+        4.9,
+        0
+       ],
+       "groesse": [
+        2.2,
+        2,
+        2
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.2,
+        5.2,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        1.8,
+        1.6
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.7,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.9,
+        1.6,
+        1.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        2.4,
+        0.3
+       ],
+       "groesse": [
+        1.6,
+        1.4,
+        1.5
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.95,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.5,
+        1.6,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.2,
+        1.3,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.85,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.6,
+        0.7,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.5,
+        0.6,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.7,
+        2
+       ],
+       "groesse": [
+        2.6,
+        0.75,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    },
+    "bewegung": "kippt",
+    "blick": "seite",
+    "text": "Ganz still"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Der ist gar nicht böse. Der ist nur *nicht fertig*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🖍️"
+   }
+  },
+  {
+   "text": "Mal weiter, Ben!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "statur": "kind",
+     "haare": "locken",
+     "haarfarbe": "braun",
+     "bart": "",
+     "brille": false
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Huss. Huss. Huss. Ein Strohhut. Eine Gießkanne. Ein Lächeln.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "👒",
+    "text": "Fast fertig"
+   }
+  },
+  {
+   "text": "Eine Stunde. Nichts. Der Klecks kaut an einer Parkbank.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "groesse": [
+        5.6,
+        5,
+        4.4
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.3,
+        4.9,
+        0
+       ],
+       "groesse": [
+        2.2,
+        2,
+        2
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.2,
+        5.2,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        1.8,
+        1.6
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.7,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.9,
+        1.6,
+        1.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        2.4,
+        0.3
+       ],
+       "groesse": [
+        1.6,
+        1.4,
+        1.5
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.95,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.5,
+        1.6,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.2,
+        1.3,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.85,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.6,
+        0.7,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.5,
+        0.6,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.7,
+        2
+       ],
+       "groesse": [
+        2.6,
+        0.75,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.0,
+        2.85,
+        2.25
+       ],
+       "groesse": [
+        0.34,
+        0.42,
+        0.2
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Kommt da noch was?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "wut",
+     "aktion": "haende",
+     "hut": "zylinder"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "*Plopp!* Der Hut sitzt, die Kanne tropft.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "groesse": [
+        5.6,
+        5,
+        4.4
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.3,
+        4.9,
+        0
+       ],
+       "groesse": [
+        2.2,
+        2,
+        2
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.2,
+        5.2,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        1.8,
+        1.6
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.7,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.9,
+        1.6,
+        1.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        2.4,
+        0.3
+       ],
+       "groesse": [
+        1.6,
+        1.4,
+        1.5
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.95,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.5,
+        1.6,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.2,
+        1.3,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.85,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.6,
+        0.7,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.5,
+        0.6,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.55,
+        2.05
+       ],
+       "groesse": [
+        1.6,
+        0.3,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        2.8,
+        2
+       ],
+       "groesse": [
+        0.36,
+        0.45,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        2.8,
+        2
+       ],
+       "groesse": [
+        0.36,
+        0.45,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        5.9,
+        0
+       ],
+       "groesse": [
+        5,
+        0.3,
+        5
+       ],
+       "farbe": "#e8c15a"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        6.6,
+        0
+       ],
+       "groesse": [
+        2.8,
+        1.4,
+        2.8
+       ],
+       "farbe": "#e8c15a"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        6.2,
+        0
+       ],
+       "groesse": [
+        2.95,
+        0.4,
+        2.95
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        3.9,
+        1.6,
+        1.6
+       ],
+       "groesse": [
+        1.3,
+        1.4,
+        1.3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        4.8,
+        1.9,
+        1.6
+       ],
+       "groesse": [
+        1,
+        0.25,
+        0.25
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        5.3,
+        2.1,
+        1.6
+       ],
+       "groesse": [
+        0.25,
+        0.5,
+        0.5
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.9,
+        2.5,
+        1.6
+       ],
+       "groesse": [
+        0.9,
+        0.2,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -4.0,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -4.0,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.9,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.9,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        4.2,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.2,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        5.300000000000001,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.300000000000001,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        6.4,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        6.4,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "rot"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "text": "Plopp!"
+   }
+  },
+  {
+   "text": "Und der Klecks gießt die Blumen der ganzen Straße.",
+   "szene": {
+    "typ": "modell",
+    "ort": "dorf",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.4,
+        0
+       ],
+       "groesse": [
+        5.6,
+        5,
+        4.4
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.3,
+        4.9,
+        0
+       ],
+       "groesse": [
+        2.2,
+        2,
+        2
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.2,
+        5.2,
+        0.2
+       ],
+       "groesse": [
+        1.8,
+        1.8,
+        1.6
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.7,
+        2.6,
+        0.2
+       ],
+       "groesse": [
+        1.9,
+        1.6,
+        1.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        2.4,
+        0.3
+       ],
+       "groesse": [
+        1.6,
+        1.4,
+        1.5
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        0.6,
+        0.2
+       ],
+       "groesse": [
+        1,
+        1.2,
+        1
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.95,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.5,
+        1.6,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.3,
+        1.75
+       ],
+       "groesse": [
+        1.2,
+        1.3,
+        1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.85,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.6,
+        0.7,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1,
+        4.2,
+        2.2
+       ],
+       "groesse": [
+        0.5,
+        0.6,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.55,
+        2.05
+       ],
+       "groesse": [
+        1.6,
+        0.3,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        2.8,
+        2
+       ],
+       "groesse": [
+        0.36,
+        0.45,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        2.8,
+        2
+       ],
+       "groesse": [
+        0.36,
+        0.45,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        5.9,
+        0
+       ],
+       "groesse": [
+        5,
+        0.3,
+        5
+       ],
+       "farbe": "#e8c15a"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        6.6,
+        0
+       ],
+       "groesse": [
+        2.8,
+        1.4,
+        2.8
+       ],
+       "farbe": "#e8c15a"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        6.2,
+        0
+       ],
+       "groesse": [
+        2.95,
+        0.4,
+        2.95
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        3.9,
+        1.6,
+        1.6
+       ],
+       "groesse": [
+        1.3,
+        1.4,
+        1.3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        4.8,
+        1.9,
+        1.6
+       ],
+       "groesse": [
+        1,
+        0.25,
+        0.25
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        5.3,
+        2.1,
+        1.6
+       ],
+       "groesse": [
+        0.25,
+        0.5,
+        0.5
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.9,
+        2.5,
+        1.6
+       ],
+       "groesse": [
+        0.9,
+        0.2,
+        0.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -4.0,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -4.0,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.9,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.9,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        4.2,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.2,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        5.300000000000001,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.300000000000001,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        6.4,
+        0.5,
+        2.6
+       ],
+       "groesse": [
+        0.14,
+        1,
+        0.14
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        6.4,
+        1.2,
+        2.6
+       ],
+       "groesse": [
+        0.75,
+        0.6,
+        0.75
+       ],
+       "farbe": "rot"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Heute ist er unser *Gärtner*, und Ben malt ihm jeden Sonntag neue Schuhe.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "statur": "kind",
+     "haare": "locken",
+     "haarfarbe": "braun",
+     "bart": "",
+     "brille": false
+    }
+   }
+  },
+  {
+   "text": "Denn in dieser Stadt wird jedes Krikelkrakel nach einer Stunde geliebt",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🌻"
+   }
+  }
+ ]
+}

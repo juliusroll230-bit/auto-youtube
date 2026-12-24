@@ -1,0 +1,367 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-ampel-aus",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was wäre, wenn alle Ampeln ausgehen? 🚦",
+ "description": "Blockwelt-Technik: Eine Stadt in Holland hat ihre Ampeln an einer großen Kreuzung abgebaut. Szene nachgespielt, die Fakten sind echt. Das klappt nicht an jeder Kreuzung.\n\n#technik #ampel #verkehr #wissen #shorts",
+ "tags": [
+  "technik",
+  "ampel",
+  "verkehr",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Kreisel oder Ampel: Was ist dir lieber?",
+ "thumb_text": [
+  "Alle aus | und jetzt?",
+  "Kein Rot mehr"
+ ],
+ "ende": "loop",
+ "format": "technik",
+ "trend": "Was wäre, wenn …?",
+ "quellen": [
+  "https://www.shareable.net/wp-content/uploads/2015/09/www.cyclox.org_wp-content_uploads_2010_03_Evaluation-Laweiplein.pdf",
+  "https://mefvic.com.au/wp-content/uploads/2022/10/2008shared_space100809.pdf",
+  "https://www.facebook.com/ADAC/posts/was-gilt-denn-nun-polizei-ampel-verkehrszeichen-oder-doch-rechts-vor-links-vorfa/1638059381693298/"
+ ],
+ "segments": [
+  {
+   "text": "Plötzlich gehen alle *Ampeln* aus. Kracht es jetzt überall?",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": "ampel",
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Hilfe, wer darf jetzt fahren?",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": "auto",
+    "bewegung": "wackelt",
+    "blick": "schraeg",
+    "sitzt": true,
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt",
+     "beruf": "arbeiter"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Erst die Schilder. Ohne Schild gilt rechts vor links!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt",
+     "beruf": "arbeiter"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Aber dann hat eine Stadt in Holland das mit *Absicht* gemacht.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🚦"
+   }
+  },
+  {
+   "text": "In Drachten kamen an einer großen Kreuzung alle Ampeln weg. Dafür kam ein Kreisel.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": {
+     "teile": [
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        0.1,
+        0
+       ],
+       "groesse": [
+        11,
+        0.2,
+        11
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        0.35,
+        0
+       ],
+       "groesse": [
+        4.6,
+        0.5,
+        4.6
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        2.1,
+        0
+       ],
+       "groesse": [
+        2.4,
+        2.4,
+        2.4
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        0.9,
+        0
+       ],
+       "groesse": [
+        0.4,
+        1.2,
+        0.4
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.6,
+        0.85,
+        1.2
+       ],
+       "groesse": [
+        2,
+        0.7,
+        1.1
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.7,
+        1.4,
+        1.2
+       ],
+       "groesse": [
+        1.1,
+        0.6,
+        1
+       ],
+       "farbe": "glas"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -4.2,
+        0.45,
+        1.2
+       ],
+       "groesse": [
+        0.45,
+        0.5,
+        1.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.0,
+        0.45,
+        1.2
+       ],
+       "groesse": [
+        0.45,
+        0.5,
+        1.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.6,
+        0.85,
+        2.7
+       ],
+       "groesse": [
+        2,
+        0.7,
+        1.1
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.5,
+        1.4,
+        2.7
+       ],
+       "groesse": [
+        1.1,
+        0.6,
+        1
+       ],
+       "farbe": "glas"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.0,
+        0.45,
+        2.7
+       ],
+       "groesse": [
+        0.45,
+        0.5,
+        1.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.2,
+        0.45,
+        2.7
+       ],
+       "groesse": [
+        0.45,
+        0.5,
+        1.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.4,
+        0.85,
+        -3.4
+       ],
+       "groesse": [
+        2,
+        0.7,
+        1.1
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2999999999999998,
+        1.4,
+        -3.4
+       ],
+       "groesse": [
+        1.1,
+        0.6,
+        1
+       ],
+       "farbe": "glas"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.7999999999999999,
+        0.45,
+        -3.4
+       ],
+       "groesse": [
+        0.45,
+        0.5,
+        1.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.0,
+        0.45,
+        -3.4
+       ],
+       "groesse": [
+        0.45,
+        0.5,
+        1.3
+       ],
+       "farbe": "schwarz"
+      }
+     ]
+    },
+    "bewegung": "dreht",
+    "blick": "schraeg",
+    "text": "Kreisel statt Rot"
+   }
+  },
+  {
+   "text": "Was glaubst du: Stau oder Chaos?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "stadt",
+    "objekt": "🚗",
+    "text": "Stau? Chaos?"
+   }
+  },
+  {
+   "text": "Busse warteten dort rund *50 Sekunden*. Danach nur noch 10 bis 30.",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": "auto",
+    "bewegung": "faehrt",
+    "blick": "seite",
+    "sitzt": true
+   }
+  },
+  {
+   "text": "Und es krachte seltener. Die Idee: Jeder schaut *selbst* hin.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Also keine Panik, falls es bei dir mal heißt:",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🚦"
+   }
+  }
+ ]
+}

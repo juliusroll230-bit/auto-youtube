@@ -1,0 +1,569 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "fakten-block-samoa-freitag",
+ "niche": "Fakten",
+ "accent": "#ffe14d",
+ "title": "Welcher Tag ist auf Samoa nie passiert? 📅",
+ "description": "Blockwelt-Fakten: Auf Samoa fiel ein ganzer Tag aus, einfach so. Vereinfacht dargestellt.\n\n#fakten #samoa #zeit #wissen #shorts",
+ "tags": [
+  "fakten",
+  "samoa",
+  "zeit",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Welchen Tag würdest du ausfallen lassen?",
+ "thumb_text": [
+  "Freitag | fällt aus",
+  "Ein Tag fehlt"
+ ],
+ "ende": "loop",
+ "quellen": [
+  "https://www.bbc.com/news/world-asia-16351377",
+  "https://www.theguardian.com/world/2011/dec/30/samoa-loses-day-date-line",
+  "https://www.npr.org/sections/thetwo-way/2011/05/09/136142635/samoa-decides-to-leap-international-date-line-into-the-future"
+ ],
+ "segments": [
+  {
+   "text": "Den 30. Dezember 2011 gab es auf dieser Insel *nie*!",
+   "szene": {
+    "typ": "modell",
+    "ort": "strand",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.9,
+        0
+       ],
+       "groesse": [
+        4.4,
+        5.2,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        5,
+        0.05
+       ],
+       "groesse": [
+        4.4,
+        1.1,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.1,
+        5.7,
+        0.05
+       ],
+       "groesse": [
+        0.25,
+        0.7,
+        0.25
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.1,
+        5.7,
+        0.05
+       ],
+       "groesse": [
+        0.25,
+        0.7,
+        0.25
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.875,
+        3.65,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.25,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.25,
+        1.775,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.875,
+        1.15,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.875,
+        2.4,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.875,
+        3.65,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.5,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.5,
+        1.775,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.875,
+        1.15,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.25,
+        1.775,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.25,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "kamera": "nah",
+    "text": "30. Dezember 2011"
+   }
+  },
+  {
+   "text": "Donnerstag gehen alle ins Bett, am Morgen ist Samstag. Wie geht das?",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strand",
+    "anzahl": 4,
+    "gefuehl": "staunen",
+    "aktion": "haende"
+   }
+  },
+  {
+   "text": "Moment, mein Geburtstag ist weg!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strand",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "haende",
+     "haare": "locken"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Kein Witz. Das war auf *Samoa*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "meer",
+    "objekt": "🏝️",
+    "text": "Mitten im Pazifik"
+   }
+  },
+  {
+   "text": "Aber dann wird es noch verrückter: 1892 gab es dort den 4. Juli *zweimal*.",
+   "szene": {
+    "typ": "modell",
+    "ort": "strand",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -2.1,
+        2.9,
+        0
+       ],
+       "groesse": [
+        3.4,
+        5.2,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.1,
+        5,
+        0.05
+       ],
+       "groesse": [
+        3.4,
+        1.1,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.95,
+        5.7,
+        0.05
+       ],
+       "groesse": [
+        0.25,
+        0.7,
+        0.25
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.25,
+        5.7,
+        0.05
+       ],
+       "groesse": [
+        0.25,
+        0.7,
+        0.25
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.475,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.475,
+        1.775,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.725,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.1,
+        2.4,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.1,
+        2.9,
+        0
+       ],
+       "groesse": [
+        3.4,
+        5.2,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.1,
+        5,
+        0.05
+       ],
+       "groesse": [
+        3.4,
+        1.1,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.25,
+        5.7,
+        0.05
+       ],
+       "groesse": [
+        0.25,
+        0.7,
+        0.25
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.95,
+        5.7,
+        0.05
+       ],
+       "groesse": [
+        0.25,
+        0.7,
+        0.25
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.725,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.725,
+        1.775,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.475,
+        3.025,
+        0.25
+       ],
+       "groesse": [
+        0.275,
+        1.375,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.1,
+        2.4,
+        0.25
+       ],
+       "groesse": [
+        1.5,
+        0.275,
+        0.16
+       ],
+       "farbe": "schwarz"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite",
+    "text": "Zweimal 4. Juli"
+   }
+  },
+  {
+   "text": "Wo ist er hin?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "strand",
+    "objekt": "❓",
+    "text": "Wo ist er hin?"
+   }
+  },
+  {
+   "text": "Neben Samoa läuft die Datumsgrenze. Drüben war schon Montag, hier noch Sonntag.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "weltall",
+    "objekt": "🌏",
+    "text": "Montag oder Sonntag?"
+   }
+  },
+  {
+   "text": "Das nervte beim Handeln. Also *hüpfte* die Insel über die Linie.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strand",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Frag auf Samoa mal nach diesem Freitag, und du hörst:",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🌴"
+   }
+  }
+ ]
+}

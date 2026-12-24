@@ -1,0 +1,149 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "geschichte-block-postkarte",
+ "niche": "Erzählung",
+ "accent": "#ffe14d",
+ "title": "Warum schreibt sich Herr Klein jeden Tag selbst? 📮",
+ "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Herr Klein schickt sich jeden Tag eine Postkarte.\n\n#geschichte #erzählung #nachbarn #freundlichkeit #shorts",
+ "tags": [
+  "geschichte",
+  "erzählung",
+  "nachbarn",
+  "freundlichkeit",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "warm",
+ "frage": "Wem würdest du heute eine Karte schreiben?",
+ "thumb_text": [
+  "Post | von mir an mich",
+  "Nur ein Satz drauf"
+ ],
+ "ende": "loop",
+ "nachbau": "geschichte-zwei-brote",
+ "segments": [
+  {
+   "text": "Warum schreibt Herr Klein jeden Tag eine *Postkarte* an sich selbst?",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "objekt": "📮"
+   }
+  },
+  {
+   "text": "Abends wirft er sie ein, morgens liegt sie im Briefkasten.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "📬",
+    "text": "Jeden Tag eine"
+   }
+  },
+  {
+   "text": "Haben Sie niemanden zum Schreiben?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haarfarbe": "grau",
+     "haare": "kurz",
+     "brille": true
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Doch. Genau eine.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haarfarbe": "grau",
+     "haare": "kurz",
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Um 9 bringt er der Briefträgerin Tee ans Tor.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "☕",
+    "text": "Jeden Tag um neun"
+   }
+  },
+  {
+   "text": "Aber dann weht mir eine Karte vor die Füße, und ich *lese* sie.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "rennt",
+    "objekt": "💌"
+   }
+  },
+  {
+   "text": "Danke, dass du trotz Regen gekommen bist.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "dorf",
+    "objekt": "🌧️",
+    "text": "Für wen ist das?"
+   }
+  },
+  {
+   "text": "Da verstehe ich: Postkarten liest *jemand* mit.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🚲"
+   }
+  },
+  {
+   "text": "Unsere *Briefträgerin*. Sie hatte mal erzählt, dass ihr nie jemand schreibt.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haare": "zopf",
+     "hut": "muetze",
+     "bart": ""
+    }
+   }
+  },
+  {
+   "text": "Seitdem lächle ich nur, wenn mich jemand fragt:",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  }
+ ]
+}
