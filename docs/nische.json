@@ -11,7 +11,7 @@
   {
    "value": "Warum …?",
    "videos": 63,
-   "median": 879,
+   "median": 882,
    "faktor": 1.05
   },
   {
@@ -99,7 +99,7 @@
   {
    "value": "mit",
    "videos": 91,
-   "median": 867,
+   "median": 868,
    "faktor": 1.04
   },
   {
@@ -111,15 +111,15 @@
  ],
  "hook_art": [
   {
+   "value": "Frage an dich",
+   "videos": 81,
+   "median": 885,
+   "faktor": 1.06
+  },
+  {
    "value": "Zahl/Rekord",
    "videos": 12,
    "median": 877,
-   "faktor": 1.05
-  },
-  {
-   "value": "Frage an dich",
-   "videos": 81,
-   "median": 882,
    "faktor": 1.05
   },
   {
@@ -184,7 +184,7 @@
   },
   {
    "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1103,
+   "views": 1105,
    "typ": "Erzählte Geschichte",
    "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
@@ -297,6 +297,6 @@
    "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   }
  ],
- "updated_at": "2026-12-24T08:57:31+00:00",
+ "updated_at": "2026-12-24T09:35:43+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
