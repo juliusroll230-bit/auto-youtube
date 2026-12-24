@@ -1,5 +1,5 @@
 """Blender-Kanäle auf dem PC: Skript-Prüfung, täglicher Lauf gegen einen echten Server, Auffrischen aus dem Repo (ohne Blender, ohne Netz)."""
-import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile
+import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TMP = tempfile.mkdtemp()
 os.environ.update(DATA_DIR=os.path.join(TMP, "data"), AUSGABE=os.path.join(TMP, "videos"))
@@ -89,6 +89,11 @@ print("stimme und stand ok")
 
 # 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes
 bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "stand.json")
+# je Kanal ein Skript in einem eigenen Ordner: der Test hängt nicht davon ab, wie viele echte Skripte gerade daliegen
+bauen.HIER = os.path.join(TMP, "pc")
+for k, ordner in (("stadt", "stadt"), ("nische", "vergleich")):
+    os.makedirs(os.path.join(bauen.HIER, ordner, "skripte"))
+    shutil.copy(SK[k][0], os.path.join(bauen.HIER, ordner, "skripte"))
 laeufe = []
 
 
@@ -110,7 +115,7 @@ assert bauen.main() == 0
 n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische")}
 stand = stimme.fragen("/api/pc/stand", b"{}")[1]["kanaele"]
 assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n["kugeln"] - 1, (n, stand["kugeln"])
-assert n["stadt"] == len(SK["stadt"]) and n["nische"] == len(SK["nische"])
+assert n["stadt"] == n["nische"] == 1, n
 assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
 assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
 # die Zentrale weiß, was der PC macht: das letzte Video bleibt stehen, der Lauf ist fertig
