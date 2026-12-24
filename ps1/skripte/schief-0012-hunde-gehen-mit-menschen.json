@@ -1,0 +1,629 @@
+{
+ "datei": "schief-0012-hunde-gehen-mit-menschen",
+ "titel": "Hier gehen die Hunde mit den Menschen raus 🐕",
+ "beschreibung": "Wohin würde dein Hund dich führen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "hund",
+  "tiere"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "warm",
+ "frage": "Wohin würde dein Hund dich führen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#6b5a78",
+   "hut": "keiner",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92,
+   "haare": "kurz"
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt gehen die Hunde mit den *Menschen* raus.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "wo": [
+      0.8,
+      0.25
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.5,
+      -0.2
+     ],
+     "mass": 2.0,
+     "name": "wau",
+     "gesicht": true,
+     "bewegt": "wackelt",
+     "dreh": 18
+    }
+   ],
+   "faden": [
+    [
+     "wau",
+     "mann"
+    ]
+   ],
+   "klang": "bellen",
+   "leute": 3,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Jeden Morgen um sieben. An der Leine.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "geht",
+     "wo": [
+      0.8,
+      0.2
+     ],
+     "gefuehl": "neutral",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.6,
+      -0.1
+     ],
+     "mass": 1.6,
+     "name": "wau",
+     "bewegt": "huepft",
+     "dreh": -35
+    }
+   ],
+   "faden": [
+    [
+     "wau",
+     "frau"
+    ]
+   ],
+   "licht": "morgen",
+   "uhr": 7,
+   "leute": 2,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Wer brav ist, bekommt einen *Keks*.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "kniet",
+     "wo": "rechts",
+     "gefuehl": "froh",
+     "blick": -30
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.75,
+      -0.1
+     ],
+     "mass": 1.5,
+     "bewegt": "wackelt",
+     "dreh": 60
+    },
+    {
+     "was": "broetchen",
+     "wo": [
+      0.05,
+      -0.3,
+      0.75
+     ],
+     "mass": 0.9,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Wer aufs Handy starrt, wird *gezogen*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "zappelt",
+     "wo": [
+      0.75,
+      0.1,
+      0.45
+     ],
+     "gefuehl": "schock",
+     "traegt": {
+      "was": "telefon",
+      "wo": "hand"
+     },
+     "bewegt": "wackelt"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.75,
+      -0.1
+     ],
+     "mass": 1.7,
+     "name": "wau",
+     "bewegt": "huepft",
+     "dreh": -90
+    }
+   ],
+   "faden": [
+    [
+     "wau",
+     "frau"
+    ]
+   ],
+   "klang": "pfiff_hoch",
+   "leute": 2,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Ich? Mein Hund heißt Bruno. Bruno ist streng.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "rechts",
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.6,
+      -0.2
+     ],
+     "mass": 2.3,
+     "name": "bruno",
+     "gesicht": true,
+     "dreh": 15
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "„Nicht trödeln! Da vorne ist noch ein Busch!“",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      0.8,
+      0.2
+     ],
+     "gefuehl": "schock",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.5,
+      -0.2
+     ],
+     "mass": 1.9,
+     "name": "bruno",
+     "gesicht": true,
+     "bewegt": "huepft",
+     "dreh": 12
+    }
+   ],
+   "sagt": "bruno",
+   "leute": 0,
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Bis er eines Morgens einfach liegen blieb.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "links",
+     "gefuehl": "neutral",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      0.75,
+      -0.1
+     ],
+     "mass": 1.5,
+     "name": "bruno",
+     "gesicht": true,
+     "dreh": -40
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Kein Bellen. Keine Leine. *Nichts*.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Eins. Zwei. Drei Tage lag er vor der Tür.",
+   "ort": "zimmer",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      -0.7,
+      0.1
+     ],
+     "gefuehl": "traurig",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      0.5,
+      -0.1
+     ],
+     "mass": 1.5,
+     "name": "bruno",
+     "gesicht": true,
+     "dreh": -60
+    },
+    {
+     "was": "tuer",
+     "wo": [
+      0.9,
+      1.0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "licht": "regen",
+   "leute": 0
+  },
+  {
+   "text": "Draußen zeigten alle auf mich.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": [
+     "zeigt"
+    ],
+    "form": "strasse"
+   }
+  },
+  {
+   "text": "„Guck mal! Ein Mensch ganz *allein*!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "zeigt",
+     "wo": "links",
+     "gefuehl": "schock",
+     "blick": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "rechts",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "kind",
+   "leute": 0
+  },
+  {
+   "text": "Ich brachte ihm seinen Ball. Er sah nur zum Fenster.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "haelt",
+     "wo": "links",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "ball",
+      "wo": "hand"
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      0.6,
+      -0.1
+     ],
+     "mass": 1.5,
+     "name": "bruno",
+     "gesicht": true,
+     "dreh": 150
+    },
+    {
+     "was": "fenster",
+     "wo": [
+      0.9,
+      1.0,
+      0.9
+     ],
+     "mass": 1.0
+    }
+   ],
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Da wurde mir klar: Müde sind nur seine *Beine*!",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": "links",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      0.75,
+      -0.1
+     ],
+     "mass": 1.6,
+     "name": "bruno",
+     "gesicht": true,
+     "dreh": -20
+    }
+   ],
+   "wendung": true,
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Also hob ich ihn hoch.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "hund",
+      "wo": "arm",
+      "mass": 0.95
+     }
+    }
+   ],
+   "leute": 0,
+   "licht": "morgen",
+   "klang": "blop"
+  },
+  {
+   "text": "Zum Bäcker. Zum Busch. Und bis ans *Meer*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "hund",
+      "wo": "arm",
+      "mass": 0.95
+     },
+     "blick": "rechts"
+    }
+   ],
+   "leute": 0,
+   "licht": "abend",
+   "klang": "wind"
+  },
+  {
+   "text": "„Schneller! Da vorne ist eine *Ente*!“",
+   "ort": "strand",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": [
+      -0.4,
+      0.1
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -0.4,
+      -0.38,
+      0.72
+     ],
+     "mass": 0.95,
+     "name": "bruno",
+     "gesicht": true,
+     "dreh": 25
+    },
+    {
+     "was": "ente",
+     "wo": [
+      0.95,
+      -0.3
+     ],
+     "mass": 1.7,
+     "bewegt": "huepft"
+    }
+   ],
+   "sagt": "bruno",
+   "leute": 0,
+   "licht": "abend",
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Heute trage ich ihn jeden Morgen um sieben.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "wo": "links",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "hund",
+      "wo": "arm",
+      "mass": 0.95
+     }
+    },
+    {
+     "wer": "kind",
+     "tut": "klatscht",
+     "wo": "rechts",
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 2,
+   "uhr": 7,
+   "licht": "morgen"
+  },
+  {
+   "text": "Denn in dieser Stadt gehen die Hunde mit den Menschen raus, und manchmal auch *andersherum*",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "was": "hund",
+      "wo": "arm",
+      "mass": 0.95
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "hund",
+     "wo": [
+      -1.3,
+      0.3
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "hund",
+     "wo": [
+      1.3,
+      0.3
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 3
+  }
+ ]
+}
