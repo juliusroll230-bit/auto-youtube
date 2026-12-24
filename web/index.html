@@ -5432,8 +5432,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       if (S.d) { zbFilterUi(S.d); zbKpis(S.d); }
     });
   });
-  $("zbCh").addEventListener("change", function () { ZB.ch = $("zbCh").value; ZB.anim = true; if (S.d) zbBoard(S.d); });
-  $("zbErr").addEventListener("click", function () { ZB.err = !ZB.err; ZB.anim = true; if (S.d) { zbFilterUi(S.d); zbBoard(S.d); } });
+  $("zbCh").addEventListener("change", function () { ZB.ch = $("zbCh").value; ZB.anim = true; if (S.d) { zbBoard(S.d); zbVideos(S.d); } });
+  $("zbErr").addEventListener("click", function () { ZB.err = !ZB.err; ZB.anim = true; if (S.d) { zbFilterUi(S.d); zbBoard(S.d); zbVideos(S.d); } });
   // Fehlerleiste oben: nur bei Rot, auf jeder Seite
   function renderErrBar(d) {
     var bad = zbChans(d).filter(function (c) { return c.status === "err"; }), bar = $("errBar");
