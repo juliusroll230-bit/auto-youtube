@@ -74,6 +74,11 @@ assert di.state_of("schief-0001-a")["reif"] == 700 and g.messen(stats, jetzt + 7
 o = {k["id"]: k for k in di.overview()["kanaele"]}
 assert o["schief"]["gewinner"][0]["familie"] == "schief-0001-a" and o["schief"]["gewinner"][0]["varianten"] == 1 and o["schief"]["urteil"]["stand"] == "laeuft"
 assert o["stadt"]["gewinner"] == [] and "schief" not in di.stand(), "der PC baut Schiefstadt nicht"
+# Ab 20.000 Aufrufen: einmal melden, dass die Nische auf TikTok weitergeht (Julius 24.12.2026)
+zahlen["id-a"] = 20_000
+neu = g.messen(stats, jetzt + 10_800)
+assert [k for k, _ in neu] == ["tiktok:id-a"] and "20.000" in neu[0][1] and "über 1 Minute" in neu[0][1] and g.messen(stats, jetzt + 14_400) == [], neu
+assert g.tiktok("x", [{"id": "1", "titel": "t", "aufrufe": 19_999}]) == []
 print("messen ok")
 
 # docs/pc.json: findet den Kanal über den genauen Titel, zählt nur Videos mit Skript, rechnet wie die Zentrale, sucht höchstens einmal am Tag
