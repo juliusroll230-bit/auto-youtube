@@ -35,12 +35,14 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „server“: das Video baut der Server selbst (serverbau.py), der PC wird dafür nicht gebraucht. „sprache“: Standard Englisch.
 # „lang“: lange Videos im Querformat (Skripte in ps1/lang/). „tage“: nur an diesen Wochentagen senden (0 = Montag), ohne Angabe jeden Tag.
 # „woche“: nur jede zweite Woche (0 oder 1, siehe woche()), so wechseln sich zwei Kanäle ab.
+# „skripte“: Ordner mit den Skripten, die der PC baut. Der Server zählt sie nur (skripte_offen), damit die Zentrale zeigt, wie viele bereitliegen.
 # „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
-    "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town"},
-    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder"},
+    "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
+    "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},
+    "technik": {"name": "Maschinen von innen", "freigabe": False, "slots": (21,), "tage": (0, 2, 4, 6), "auftritt": "Machine Marrow", "skripte": "pc/technik/skripte"},
     "schief": {"name": "Schiefstadt", "freigabe": False, "slots": (15, 20), "umbau": "gebaut", "auftritt": "Schiefstadt", "sprache": "de", "server": "ps1"},
     "reich": {"name": "Klotz und Kohle", "freigabe": False, "slots": (17,), "tage": (5,), "umbau": "natur", "auftritt": "Klotz und Kohle", "sprache": "de", "server": "ps1", "lang": True},
     "rich": {"name": "Blocky Billions", "freigabe": False, "slots": (20,), "tage": (6,), "woche": 0, "umbau": "nature", "auftritt": "Blocky Billions", "sprache": "en", "server": "ps1", "lang": True},
@@ -428,6 +430,22 @@ def aufraeumen(now=None):
     return weg
 
 
+def skripte_offen(kanal, namen):
+    """Wie viele Skripte eines PC-Kanals noch kein Video haben. None, wenn der Kanal keine Skripte aus dem Repo nutzt."""
+    ordner = KANAELE[kanal].get("skripte")
+    if not ordner:
+        return None
+    import nachschub
+    hier = os.path.join(os.path.dirname(os.path.abspath(__file__)), *ordner.split("/"))
+    return sum(1 for p in nachschub.dateien(ordner, hier) if os.path.basename(p)[:-5] not in namen)
+
+
+def skript_stand():
+    """Für die Warnung „Skripte gehen aus“ (nachschub.knapp): {Name: (sendet, ungebaute Skripte und fertige Videos, Videos am Tag)}."""
+    return {k["name"]: (k["verbunden"] and not k["pause"], k["skripte"] + k["wartet"] + k["geplant"], am_tag(k["id"]))
+            for k in overview()["kanaele"] if k.get("skripte") is not None}
+
+
 def stand():
     """Für den PC (bauen.py): wie viele Videos je Kanal schon da sind, höchste Nummer, die letzten Titel (damit nichts doppelt kommt)
     und die Gewinner (gewinner.py: davon macht der PC Varianten). Kanäle, die der Server baut, gehen den PC nichts an."""
@@ -481,7 +499,7 @@ def overview():
         except (OSError, ValueError):
             title = name
         rest.append({"name": name, "titel": title, **v, "kanal": v.get("kanal", "durchblick")})
-    kanaele = []
+    kanaele, namen = [], {w["name"] for w in waiting} | set(states)
     for k in KANAELE:
         mine = [v for v in rest if v["kanal"] == k]
         oben = gewinner.videos(k, states)
@@ -491,7 +509,7 @@ def overview():
                         "wartet": sum(1 for w in waiting if w["kanal"] == k), "geplant": len(geplant),
                         "naechstes": geplant[0] if geplant else None,
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
-                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "zu": KANAELE[k].get("zu"),
+                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "skripte": skripte_offen(k, namen), "zu": KANAELE[k].get("zu"),
                         "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben, *gewinner.grenzen(k))})
     return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele, "verlinken": verlinken(states),
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),

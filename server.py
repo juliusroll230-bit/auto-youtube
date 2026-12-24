@@ -814,7 +814,7 @@ def skript_stand():
     pixel = bool(_pixel_token(cfg)) and bool(cfg["relax_on"]) and cfg.get("relax_mode", "pixel") == "pixel"
     return {"den Hauptkanal": (True, len(store._safe(store.planned_queue, []) or []), store.shorts_cap(cfg) or 5),
             cfg.get("en_name") or "Tiny Town Tales": (en.active(cfg), len(store._safe(en.waiting, []) or []), len(en.hours(cfg))),
-            **store._safe(_server_skripte, {}),
+            **store._safe(_server_skripte, {}), **store._safe(_pc_skripte, {}),
             _qn({**cfg, "relax_mode": "pixel"}): (pixel, store._safe(pixel_vorrat, 0) if pixel else 0,
                                                      len(cfg.get("relax_pixel_hours") or pixelkoerper.HOURS))}
 
@@ -823,6 +823,12 @@ def _server_skripte():
     """Dasselbe für die Kanäle, deren Videos der Server baut (serverbau.py)."""
     import serverbau
     return serverbau.stand()
+
+
+def _pc_skripte():
+    """Und für die Kanäle, deren Videos Julius' PC baut."""
+    import durchblick_inbox
+    return durchblick_inbox.skript_stand()
 
 
 def pixel_vorrat():
@@ -2637,7 +2643,8 @@ def connection_expired():
     store.log("warn", "Die Verbindung zu YouTube ist abgelaufen. Bitte im Reiter Kanal neu verbinden.")
 
 
-NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt", "ps1/lang": "die langen Videos"}
+NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt", "ps1/lang": "die langen Videos",
+                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow"}
 
 
 def sync_scripts():
