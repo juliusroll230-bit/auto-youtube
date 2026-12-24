@@ -4,7 +4,14 @@
   {
    "key": "titel",
    "label": "Titel",
-   "values": []
+   "values": [
+    {
+     "value": "Aussage",
+     "rel": 1.0,
+     "videos": 1,
+     "chance": null
+    }
+   ]
   },
   {
    "key": "einstieg",
@@ -32,6 +39,15 @@
      "einstieg": null,
      "zeit": 1798056098.0,
      "aufrufe": 1200,
+     "reif": null
+    },
+    "6i_xtc1QrMg": {
+     "name": "schief-0002-haus-auf-dem-ruecken",
+     "titel": "Hier trägt jeder sein Haus auf dem Rücken 🏠",
+     "familie": "schief-0002-haus-auf-dem-ruecken",
+     "einstieg": "Regel der Stadt",
+     "zeit": 1798124501.0,
+     "aufrufe": 248,
      "reif": null
     }
    }
