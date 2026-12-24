@@ -1,4 +1,4 @@
-"""Prüft Skripte vor dem Rendern (ohne Blender): python pruefen.py stadt/skripte/*.json vergleich/skripte/*.json
+"""Prüft Skripte vor dem Rendern (ohne Blender): python pruefen.py stadt/skripte/*.json vergleich/skripte/*.json technik/skripte/*.json
 
 Fehler halten das Rendern an, Hinweise (·) sind Tipps für besseres Dranbleiben.
 """
@@ -9,6 +9,8 @@ import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.join(HIER, "stadt")]
+sys.path.append(os.path.join(HIER, "technik"))
+import baukasten  # noqa: E402
 import figur  # noqa: E402
 import formen  # noqa: E402
 import orte  # noqa: E402
@@ -178,12 +180,154 @@ def vergleich(d):
     return f, h
 
 
+# Technik: welche Felder jede Form braucht und welche sie kennt (falsch geschriebene Felder fallen so sofort auf)
+IMMER = {"id", "form", "pos", "farbe", "art", "dreh", "achse", "an", "mal", "schnitt", "versteckt", "folgt", "phase", "fase"}
+FORMFELDER = {"kiste": ("groesse", ""), "rolle": ("r laenge", "r2"), "rohr": ("r innen laenge", "boden offen loecher"), "kugel": ("r", "offen"), "ring": ("r dick", "offen"),
+              "drehteil": ("punkte", "offen"), "profil": ("punkte dicke", "ausschnitte"), "zahnrad": ("r zaehne dicke", "tiefe loch"), "riemen": ("scheiben dicke", "staerke"),
+              "spirale": ("r hoehe", "windungen draht"), "schlauch": ("punkte r", ""), "klumpen": ("r", "nummer flach"), "wasser": ("", "r laenge groesse stand wellen"),
+              "waesche": ("trommel r laenge farben", "anzahl stueck bogen"), "gruppe": ("", "")}
+TUTFELDER = {"dreht": "tempo", "kippt": "grad", "faehrt": "nach", "fuellt": "auf", "da": "", "weg": "", "groesse": "auf", "wackelt": "", "glueht": ""}
+FOLGTFELDER = {"getriebe": "faktor", "kolben": "hub pleuel", "pleuel": "hub pleuel", "nocken": "von bis nach", "blitz": "von bis"}
+
+
+def _punkt(x, n=3):
+    return isinstance(x, (list, tuple)) and len(x) == n and all(isinstance(v, (int, float)) for v in x)
+
+
+def _felder(wo, d, pflicht, erlaubt, f):
+    fehlt = [k for k in pflicht if k not in d]
+    fremd = sorted(set(d) - set(pflicht) - set(erlaubt))
+    if fehlt:
+        f.append(f"{wo}: {', '.join(fehlt)} fehlt")
+    if fremd:
+        f.append(f"{wo}: Feld {', '.join(fremd)} gibt es nicht")
+    return not fehlt and not fremd
+
+
+def _maschinenteil(t, i, ids, f):
+    wo = f"Teil {t.get('id') or i}"
+    if not NAME.match(str(t.get("id", ""))) or t["id"] in ids:
+        f.append(f"{wo}: id fehlt, ist doppelt oder hat falsche Zeichen (a-z, 0-9, -)")
+    form = t.get("form")
+    if form not in FORMFELDER:
+        f.append(f"{wo}: form muss eine von {', '.join(baukasten.FORMEN)} sein")
+        return
+    pflicht, darf = FORMFELDER[form]
+    _felder(wo, t, ["id", *pflicht.split()], IMMER | set(darf.split()), f)
+    if form == "wasser" and not ("groesse" in t or {"r", "laenge"} <= set(t)):
+        f.append(f"{wo}: wasser braucht groesse oder r und laenge")
+    if not _farbe(t.get("farbe", "grau")) or not all(_farbe(x) for x in t.get("farben", ())):
+        f.append(f"{wo}: Farbe unbekannt (Name oder #rrggbb)")
+    if t.get("art", "matt") not in baukasten.ARTEN:
+        f.append(f"{wo}: art muss eine von {', '.join(baukasten.ARTEN)} sein")
+    if not _punkt(t.get("pos", (0, 0, 0))) or not _punkt(t.get("dreh", (0, 0, 0))) or ("groesse" in t and not _punkt(t["groesse"])):
+        f.append(f"{wo}: pos, dreh und groesse sind Listen mit 3 Zahlen")
+    if t.get("achse", "y") not in ("x", "y", "z"):
+        f.append(f"{wo}: achse x, y oder z")
+    if t.get("an") and t["an"] not in ids:
+        f.append(f"{wo}: hängt an „{t['an']}“, das muss weiter oben in teile stehen")
+    if form == "waesche" and t.get("trommel") not in ids:
+        f.append(f"{wo}: trommel „{t.get('trommel')}“ muss weiter oben in teile stehen")
+    g = t.get("folgt")
+    if g:
+        if g.get("art") not in FOLGTFELDER:
+            f.append(f"{wo}: folgt.art muss eine von {', '.join(baukasten.FOLGT)} sein")
+        elif _felder(f"{wo}, folgt", g, ["art", "teil", *FOLGTFELDER[g["art"]].split()], {"phase", "faktor", "hub", "pleuel"}, f) and g["teil"] not in ids:
+            f.append(f"{wo}: folgt „{g['teil']}“, das muss weiter oben in teile stehen")
+
+
+def technik(d):
+    """Maschinen von innen (Kanal Machine Marrow): ein Skript für pc/technik/baukasten.py."""
+    f, h = [], []
+    _kopf(d, "technik", f)
+    if d.get("thema"):                          # altes Thema mit eigenem Code in technik/themen/
+        return f, h
+    teile_, szenen, ids = d.get("teile") or [], d.get("szenen") or [], []
+    if not 3 <= len(teile_) <= 120:
+        f.append(f"{len(teile_)} Teile, gut sind 10 bis 60 (höchstens 120)")
+    for i, t in enumerate(teile_, 1):
+        _maschinenteil(t, i, ids, f)
+        ids.append(t.get("id"))
+    if not 6 <= len(szenen) <= 16:
+        f.append(f"{len(szenen)} Szenen, nötig sind 6 bis 16")
+    for i, s in enumerate(szenen, 1):
+        wo = f"Szene {i}"
+        if not _felder(wo, s, ["text"], {"kamera", "tut", "stroeme", "schilder", "gross", "farbwelt", "wendung"}, f):
+            continue
+        n = len(str(s["text"]).split())
+        if not 2 <= n <= 24:
+            f.append(f"{wo}: text mit 2 bis 24 Wörtern")
+        elif n > 18:
+            h.append(f"{wo}: {n} Wörter auf einem Bild, lieber teilen")
+        k = s.get("kamera") or {}
+        _felder(f"{wo}, kamera", k, [], {"auf", "weit", "dreh", "hoch", "hart"}, f)
+        if "auf" in k and not (_punkt(k["auf"]) or k["auf"] in ids):
+            f.append(f"{wo}: kamera.auf ist ein Punkt [x, y, z] oder ein Teil")
+        if s.get("farbwelt", "petrol") not in baukasten.FARBWELTEN:
+            f.append(f"{wo}: farbwelt muss eine von {', '.join(baukasten.FARBWELTEN)} sein")
+        for x in s.get("tut", []):
+            if x.get("art") not in TUTFELDER:
+                f.append(f"{wo}: tut.art muss eine von {', '.join(baukasten.TUT)} sein")
+            elif _felder(f"{wo}, {x['art']}", x, ["teil", "art", *TUTFELDER[x["art"]].split()], {"ab", "dauer", "bis", "feder", "farbe", "weite", "tempo"}, f) and x["teil"] not in ids:
+                f.append(f"{wo}: Teil „{x['teil']}“ gibt es nicht")
+        for x in s.get("stroeme", []):
+            if _felder(f"{wo}, strom", x, ["was", "weg"], {"an", "mal", "menge", "dick", "tempo", "breit", "ab", "bis"}, f):
+                if x["was"] not in baukasten.STROEME:
+                    f.append(f"{wo}: strom.was muss eins von {', '.join(baukasten.STROEME)} sein")
+                if len(x["weg"]) < 2 or not all(_punkt(p) for p in x["weg"]):
+                    f.append(f"{wo}: strom.weg braucht mindestens 2 Punkte [x, y, z]")
+                if x.get("an") and x["an"] not in ids:
+                    f.append(f"{wo}: strom.an „{x['an']}“ gibt es nicht")
+        for x in s.get("schilder", []):
+            if _felder(f"{wo}, schild", x, ["text"], {"teil", "punkt", "wo", "farbe", "ab", "bis", "dreht_mit"}, f):
+                if not 1 <= len(str(x["text"])) <= 16:
+                    f.append(f"{wo}: Schild „{x['text']}“ ist zu lang (höchstens 16 Zeichen)")
+                if x.get("teil") and x["teil"] not in ids:
+                    f.append(f"{wo}: Schild zeigt auf „{x['teil']}“, das gibt es nicht")
+                if x.get("farbe", "weiss") not in baukasten.SCHILDFARBEN:
+                    f.append(f"{wo}: Schildfarbe {', '.join(baukasten.SCHILDFARBEN)}")
+        if s.get("gross") and not 1 <= len(str(s["gross"].get("text", ""))) <= 14:
+            f.append(f"{wo}: gross.text 1 bis 14 Zeichen")
+    text = " ".join(str(s.get("text", "")) for s in szenen)
+    n = len(text.split())
+    if not 70 <= n <= 170:
+        f.append(f"{n} Wörter, nötig sind 70 bis 170 (gut: 100 bis 140)")
+    if LINK.search(text):
+        f.append("text: keine Links oder @-Namen")
+    if not d.get("haken") or len(d["haken"]) > 34:
+        f.append("haken: 1 bis 34 Zeichen, steht im ersten Bild")
+    if len(d.get("quellen") or []) < 2:
+        f.append("quellen: mindestens 2, jede Zahl belegt")
+    if d.get("farbwelt", "petrol") not in baukasten.FARBWELTEN:
+        f.append("farbwelt: " + ", ".join(baukasten.FARBWELTEN))
+    if d.get("musik", "tension") not in MUSIK:
+        f.append("musik: " + ", ".join(MUSIK))
+    if not f:
+        if not any(s.get("wendung") for s in szenen):
+            h.append("keine Szene mit wendung: die stärkste bekommt so einen Schlag im Ton")
+        if not 2 <= len(re.findall(r"\*[^*]+\*", text)) <= 14:
+            h.append("2 bis 14 *Schlüsselwörter* setzen")
+        if str(szenen[-1]["text"]).rstrip().endswith((".", "!")):
+            h.append("letzter Satz offen enden lassen, damit das Short in den Anfang läuft")
+        if re.match(r"(why|how)\b", str(d["titel"]), re.I):
+            h.append("titel: „What happens …“ läuft besser als „Why …“ oder „How …“")
+    return f, h
+
+
+PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik}
+
+
+def skript(d):
+    """(Fehler, Hinweise) für ein Skript, der Kanal steht vorne im Dateinamen."""
+    return PRUEFER.get(str(d.get("datei", "")).split("-")[0], stadt)(d)
+
+
 def main(pfade):
     schlecht = 0
     for p in pfade:
         with open(p, encoding="utf-8") as x:
             d = json.load(x)
-        f, h = (vergleich if str(d.get("datei", "")).startswith("nische") else stadt)(d)
+        f, h = skript(d)
         schlecht += bool(f)
         print(("FEHLER " if f else "ok     ") + os.path.basename(p))
         for x in f:

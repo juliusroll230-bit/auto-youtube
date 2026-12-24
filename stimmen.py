@@ -37,7 +37,7 @@ TEST = {
     ("en", "geschichten"): ["hope", "marcus"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"stadt": "hope", "nische": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
+PC = {"stadt": "hope", "nische": "marcus", "technik": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
 PC.update({k + "kurz": PC[k] for k in ("reich", "rich", "kindheit")})      # die Shorts aus den langen Geschichten: dieselbe Stimme
 LANG = {"haupt": "de", "en": "en"}
 

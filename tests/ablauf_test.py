@@ -56,7 +56,7 @@ assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"]) - len(ablauf.ALTE_
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 16 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 17 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -77,7 +77,7 @@ assert ch6["haupt"]["views"] == 5000 and ch6["haupt"]["subs"] == 250 and ch6["ha
 assert ch6["clipi"]["views"] == 1200 and ch6["wissen"]["name"] == "Pixelkörper", ch6
 assert ch6["pxen"]["status"] == "err" and ch6["pxen"]["expired"] and ch6["pxen"]["info"], ch6["pxen"]
 assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
-assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["rechner", "haupt", "clipi", "wissen", "pxen", "durchblick", "kugeln", "stadt", "nische", "schief", "reich", "rich", "kindheit", "mia", "ki", "stimmen"], k6["kanaele"]
+assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["rechner", "haupt", "clipi", "wissen", "pxen", "durchblick", "kugeln", "stadt", "nische", "technik", "schief", "reich", "rich", "kindheit", "mia", "ki", "stimmen"], k6["kanaele"]
 # 22.12.2026: Nature- und Bau-Kanäle sind raus, keine leere Bahn „Neue Kanäle“ mehr
 assert not [c for c in k6["kanaele"] if c.get("geplant")] and not any(l["id"] == "plan" for l in k6["lanes"]), k6["kanaele"]
 assert not {"natur", "nature", "gebaut", "built"} & ({c["id"] for c in k6["kanaele"]} | {p[0] for p in ablauf.PLAN_CHANNELS} | set(__import__("ki").PLUGGABLE))
@@ -99,6 +99,23 @@ sl = {l["id"]: {n["id"]: n for n in l["nodes"]} for l in ablauf.build(dict(d6, e
       pc=[{"id": "stadt", "ersatz": True, "geplant": 1, "slots": [18]}, {"id": "nische", "pause": True, "hochgeladen": 1}, {"id": "kugeln", "fehler": 1}]), now)["lanes"]}
 assert sl["stadt"]["kanal"]["status"] == "ok" and "Tiny Town Tales" in sl["stadt"]["kanal"]["info"], sl["stadt"]
 assert sl["nische"]["upload"]["status"] == "off" and sl["kugeln"]["upload"]["status"] == "err", sl
+assert sl["stadt"]["kanal"]["value"] == "Ersatz-Kanal", "kein „nicht verbunden“, solange Tiny Town Tales einspringt"
+# 24.12.2026 (Julius: „warum ist das grau“): Skripte liegen bereit, der PC baut gerade etwas anderes -> kein Grau, sondern „wartet auf den PC“
+def pcbahn(live, **k):
+    d7 = dict(d6, en={"connected": True, "channel": {"title": "Tiny Town Tales"}}, xk={"nische": {"connected": True, "channel": {"title": "Size Ladder"}}}, pc=[dict({"id": "nische", "slots": [14, 19]}, **k), {"id": "stadt", "ersatz": True, "skripte": 5}],
+              pc_status={"da": live, "live": live, "kanal": "kugeln", "titel": "How many balls?", "kanalname": "Marble Mill"} if live else {})
+    e = ablauf.build(d7, now)
+    return {n["id"]: n for n in next(l for l in e["lanes"] if l["id"] == "nische")["nodes"]}, e
+b, e = pcbahn(True, skripte=5)
+assert b["agent"]["value"] == "5 Skripte bereit" and b["agent"]["status"] == "ok" and b["blender"]["value"] == "wartet auf den PC" and b["blender"]["status"] == "ok" and b["upload"]["value"] == "wartet auf Videos", b
+assert "Marble Mill" in b["blender"]["info"], b["blender"]
+assert next(c for c in e["kanaele"] if c["id"] == "stadt")["ueber"] == "Tiny Town Tales" and not next(c for c in e["kanaele"] if c["id"] == "nische")["ueber"]
+b, e = pcbahn(True, skripte=1, geplant=2)
+assert b["agent"]["value"] == "1 Skript bereit" and b["blender"]["value"] == "dein PC" and b["upload"]["value"] == "2 geplant", b
+b, e = pcbahn(True, skripte=0)
+assert b["agent"]["status"] == "warn" and b["agent"]["value"] == "keine Skripte" and b["blender"]["value"] == "dein PC", b
+b, e = pcbahn(False, skripte=5)
+assert b["agent"]["status"] == "ok" and b["blender"]["status"] == "off" and b["upload"]["status"] == "off", b
 # 23.12.2026: Schiefstadt baut der Server, ohne PC und ohne Freigabe; Gewinner und Urteil stehen in der Station „Lernen“
 gw = {"familie": "schief-0002-x", "titel": "Haus auf dem Rücken", "aufrufe": 12000, "varianten": 0}
 bahn = lambda **k: {n["id"]: n for n in next(l for l in ablauf.build(dict(d6, xk={"schief": {"connected": True, "channel": {"title": "Schiefstadt"}}},

@@ -5,7 +5,7 @@
     python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
     python bauen.py --stand               nur nachsehen und stand.json schreiben (Gewinner und Vorrat für die Agenten, ohne Schlüssel)
 Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
-Kugeln brauchen kein Skript. „stadt“ und „nische“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
+Kugeln brauchen kein Skript. „stadt“, „nische“ und „technik“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
 """
 import argparse
 import glob
@@ -27,7 +27,7 @@ AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", 
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
 SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
-BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich"}
+BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
 MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")      # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
@@ -51,10 +51,9 @@ def rendern(kanal, *extra):
 
 def skripte(kanal):
     """Alle Skripte eines Kanals, Nummer aufsteigend, eigene vor denen aus dem Repo."""
-    vorn = {"stadt": "stadt-", "nische": "nische-"}[kanal]
     out = {}
     for ordner in (os.path.join(HIER, BAUEN[kanal], "skripte"), SKRIPTE):
-        for p in glob.glob(os.path.join(ordner, vorn + "*.json")):
+        for p in glob.glob(os.path.join(ordner, kanal + "-*.json")):
             out[os.path.basename(p)[:-5]] = p
     return [out[n] for n in sorted(out)]
 
@@ -78,7 +77,7 @@ def naechstes(kanal, nummer, kaputt=(), gewinner=()):
         if gebaut(name) or name in kaputt:
             continue
         with open(p, encoding="utf-8") as f:
-            fehler, _ = (pruefen.stadt if kanal == "stadt" else pruefen.vergleich)(json.load(f))
+            fehler, _ = pruefen.PRUEFER[kanal](json.load(f))
         if fehler:
             print(f"{os.path.basename(p)} übersprungen: {fehler[0]}", flush=True)
             continue
@@ -103,10 +102,11 @@ def stand_schreiben(stand):
 
 
 def probe(pfad):
-    kanal = "nische" if os.path.basename(pfad).startswith("nische") else "stadt"
+    kanal = os.path.basename(pfad).split("-")[0]
+    kanal = kanal if kanal in pruefen.PRUEFER else "stadt"
     with open(pfad, encoding="utf-8") as f:
         d = json.load(f)
-    fehler, hinweise = (pruefen.stadt if kanal == "stadt" else pruefen.vergleich)(d)
+    fehler, hinweise = pruefen.PRUEFER[kanal](d)
     print("\n".join(["Fehler: " + x for x in fehler] + ["· " + x for x in hinweise]) or "Skript ok")
     if fehler:
         return 1

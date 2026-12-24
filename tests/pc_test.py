@@ -16,15 +16,15 @@ os.environ["DURCHBLICK_SCHLUESSEL"] = di.ensure_key()
 import abgeben, bauen, einrichten, pruefen, stimme, untertitel
 
 # 1. Vorbild-Skripte sind sauber, kaputte werden erkannt
-SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json"))}
+SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json")), "technik": sorted(glob.glob(ROOT + "/pc/technik/skripte/*.json"))}
 lade = lambda p: json.load(open(p, encoding="utf-8"))
-for kanal, fn in (("stadt", pruefen.stadt), ("nische", pruefen.vergleich)):
+for kanal, fn in pruefen.PRUEFER.items():
     assert SK[kanal], kanal
     for p in SK[kanal]:
         d = lade(p)
         assert d["datei"] == os.path.basename(p)[:-5], p
-        assert fn(d) == ([], []), (p, fn(d))
-s, v = lade(SK["stadt"][0]), lade(SK["nische"][0])
+        assert fn(d)[0] == [] and (kanal == "technik" or fn(d)[1] == []), (p, fn(d))
+s, v, w = lade(SK["stadt"][0]), lade(SK["nische"][0]), lade(SK["technik"][0])
 
 
 def kaputt(d, fn, aendern):
@@ -40,6 +40,25 @@ assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0]["figuren"][0].update(tu
 assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0]["figuren"][0].update(wer="niemand"))
 assert kaputt(v, pruefen.vergleich, lambda d: d["dinge"].reverse())
 assert kaputt(v, pruefen.vergleich, lambda d: d.update(quellen=[]))
+# Machine Marrow (24.12.2026): das Modell kommt ganz aus dem Skript, darum prüft pruefen.technik jedes Teil und jede Bewegung
+beispiel = lambda art: next(t for z in w["szenen"] for t in z.get("tut") or [] if t["art"] == art)
+for name, aendern in {
+    "unbekannte Form": lambda d: d["teile"][0].update(form="toaster"),
+    "Maß fehlt": lambda d: d["teile"].append({"id": "x1", "form": "rolle", "r": 1}),
+    "Teil doppelt": lambda d: d["teile"].append(dict(d["teile"][0])),
+    "hängt an einem Teil, das es nicht gibt": lambda d: d["teile"][0].update(an="geist"),
+    "unbekannte Bewegung": lambda d: d["szenen"][1].setdefault("tut", []).append({"teil": d["teile"][0]["id"], "art": "explodiert"}),
+    "bewegt ein Teil, das es nicht gibt": lambda d: d["szenen"][1].setdefault("tut", []).append({"teil": "geist", "art": "dreht", "tempo": 1}),
+    "unbekannter Strom": lambda d: d["szenen"][1].setdefault("stroeme", []).append({"was": "lava", "weg": [[0, 0, 0], [1, 0, 0]]}),
+    "Schild zu lang": lambda d: d["szenen"][1].update(schilder=[{"text": "viel zu langer Text für ein Schild", "teil": d["teile"][0]["id"]}]),
+    "Kamera auf nichts": lambda d: d["szenen"][1].update(kamera={"auf": "geist", "weit": 5}),
+    "eine Quelle": lambda d: d.update(quellen=d["quellen"][:1]),
+    "Link im Text": lambda d: d.update(beschreibung="Mehr auf www.beispiel.de"),
+    "kein Dateiname von hier": lambda d: d.update(datei="stadt-0001-x"),
+    "zu wenig Text": lambda d: d.update(szenen=d["szenen"][:2]),
+}.items():
+    assert kaputt(w, pruefen.technik, aendern), name
+assert any("Wendung" in x or "wendung" in x for x in pruefen.technik({**w, "szenen": [{k: v2 for k, v2 in z.items() if k != "wendung"} for z in w["szenen"]]})[1])
 print("prüfung ok")
 
 # 2. Stimme und Vorrat: nur mit Schlüssel, leere und falsche Anfragen sauber abgewiesen
@@ -92,7 +111,7 @@ bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "st
 bauen.SICHERUNG = os.path.join(TMP, "sicherung")
 # je Kanal ein Skript in einem eigenen Ordner: der Test hängt nicht davon ab, wie viele echte Skripte gerade daliegen
 bauen.HIER = os.path.join(TMP, "pc")
-for k, ordner in (("stadt", "stadt"), ("nische", "vergleich")):
+for k, ordner in (("stadt", "stadt"), ("nische", "vergleich"), ("technik", "technik")):
     os.makedirs(os.path.join(bauen.HIER, ordner, "skripte"))
     shutil.copy(SK[k][0], os.path.join(bauen.HIER, ordner, "skripte"))
 laeufe = []
@@ -113,10 +132,10 @@ def rendern(kanal, *extra):
 bauen.rendern = rendern
 sys.argv = ["bauen.py", "--hoechstens", "30"]
 assert bauen.main() == 0
-n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische")}
+n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische", "technik")}
 stand = stimme.fragen("/api/pc/stand", b"{}")[1]["kanaele"]
 assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n["kugeln"] - 1, (n, stand["kugeln"])
-assert n["stadt"] == n["nische"] == 1, n
+assert n["stadt"] == n["nische"] == n["technik"] == 1, n
 assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
 assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
 # die Zentrale weiß, was der PC macht: das letzte Video bleibt stehen, der Lauf ist fertig
@@ -151,7 +170,7 @@ bauen.main()
 assert laeufe[vorher:] == ["stadt-0002-test"], laeufe[vorher:]
 # stand.json für die Agenten: Vorrat und Gewinner je Kanal, kein Schlüssel
 st = json.load(open(bauen.STAND, encoding="utf-8"))
-assert set(st) == {"kugeln", "stadt", "nische"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
+assert set(st) == {"kugeln", "stadt", "nische", "technik"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
 # Video liegt schon in der Zentrale (Abbruch nach dem Hochladen): gilt als abgegeben
 rendern("stadt", "--skript", "stadt-0002-test.json")
 assert abgeben.alle(bauen.AUSGABE) == 0

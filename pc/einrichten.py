@@ -15,7 +15,7 @@ import zipfile
 
 ZIP = "https://github.com/juliusroll230-bit/auto-youtube/archive/refs/heads/main.zip"
 SKRIPTE = "https://api.github.com/repos/juliusroll230-bit/auto-youtube/contents/{}?ref=claude/skripte"
-SKRIPT_ORDNER = {"pc/stadt/skripte": "stadt-", "pc/vergleich/skripte": "nische-"}
+SKRIPT_ORDNER = {"pc/stadt/skripte": "stadt-", "pc/vergleich/skripte": "nische-", "pc/technik/skripte": "technik-"}
 MIT = ("pc/", "fonts/InterDisplay-Black.otf", "fonts/LICENSE-Inter.txt", "audio.py")
 
 

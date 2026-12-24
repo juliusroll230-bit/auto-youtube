@@ -77,7 +77,7 @@ assert store.config()["xk"]["kugeln"]["auftritt"] == "Marble Mill"
 gesetzt.clear(); store.save_config(en_token={"t": 2})
 server.pc_auftritt()
 assert gesetzt == [], "ohne eigenen Kanal bleibt Tiny Town Tales, wie es ist"
-for kanal, name in (("stadt", "One Rule Town"), ("nische", "Size Ladder")):
+for kanal, name in (("stadt", "One Rule Town"), ("nische", "Size Ladder"), ("technik", "Machine Marrow")):
     gesetzt.clear(); store.xk_set(kanal, token={"t": 1})
     server.pc_auftritt()
     assert len(gesetzt) == 2 and store.config()["xk"][kanal]["auftritt"] == name, (kanal, gesetzt)

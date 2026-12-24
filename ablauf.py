@@ -394,8 +394,9 @@ def videos(d, now):
 PC_BAHNEN = {
     "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet", "Macht Thema, Text und Szenen und steuert Blender.", "Kevin"),
     "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
-    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Sonnet", "Schreibt jeden Tag neue Geschichten und startet Blender.", "Hope"),
-    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Sonnet", "Sucht echte Zahlen mit Quellen und startet Blender.", "Marcus"),
+    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Hope"),
+    "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Claude", "Sucht jeden Morgen echte Zahlen mit Quellen und schreibt daraus Vergleiche.", "Marcus"),
+    "technik": ("Maschinen von innen", "Was in Waschmaschine, Motor und Co. passiert", "Claude", "Baut Maschinen aus Einzelteilen und prüft jede Zahl mit zwei Quellen.", "Marcus"),
     "schief": ("Schiefstadt", "In dieser Stadt, im Look alter Konsolenspiele", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Julian"),
     "reich": ("Klotz und Kohle", "Lange Videos: wie bekannte Marken reich wurden", "Claude", "Schreibt jede Woche eine wahre Geschichte und prüft sie mit zwei Quellen.", "Finn"),
     "rich": ("Blocky Billions", "Dieselben langen Videos auf Englisch", "Claude", "Schreibt alle zwei Wochen die englische Fassung.", "Marcus"),
@@ -420,8 +421,13 @@ def pc_lane(kid, d, now):
     s = d.get("pc_status") or {}
     rendert = bool(s.get("live")) and s.get("kanal") == kid and s.get("zustand") != "schickt"      # der PC sitzt gerade an einem Video für diesen Kanal
     baut = ((d.get("pc_videos") or {}).get(kid) or {}).get("station") == "bauen"
+    n = pc.get("skripte")                                            # so viele Skripte warten auf den PC (None: dieser Kanal hat keine aus dem Repo)
+    dran = not pc.get("server") and bool(s.get("da")) and not s.get("still") and (n is None or n > 0) and kid != "durchblick"   # der PC lebt und hat hier Arbeit
     nodes = []
-    if agent:
+    if agent and n is not None:
+        nodes.append(_node("agent", agent, "brain", "ok" if n else "warn" if conn and not pc.get("pause") else "off", f"{n} Skript{'e' if n != 1 else ''} bereit" if n else "keine Skripte",
+                           tut + (" Der PC holt sie sich von selbst." if n else " Gerade sind alle verbraucht, morgen früh kommen neue."), "durchblick", fluss=min(n, 4), was="Skripte"))
+    elif agent:
         nodes.append(_node("agent", agent, "brain", "ok" if da else "off", "alle 2 Wo." if pc.get("woche") is not None else "jede Woche" if pc.get("lang") else "täglich" if pc.get("server") else "dein PC",
                            tut + ("" if pc.get("server") else " Die Zentrale sieht nur die fertigen Videos."), "durchblick"))
     if pc.get("server") and (d.get("eleven") or {}).get("fehler"):
@@ -431,8 +437,9 @@ def pc_lane(kid, d, now):
         nodes.append(_node("bauen", "Bauen", "film", "work" if baut else "ok" if da else "off", "baut gerade" if baut else "Server",
                            "Baut die Videos selbst, der PC muss dafür nicht an sein." if da else "Das erste Video kommt ein paar Minuten nach dem Start.", "durchblick"))
     else:
-        nodes.append(_node("blender", "Blender", "film", "work" if rendert else "ok" if da else "off", "rendert" if rendert else "dein PC",
-                           f"Rendert gerade „{s.get('titel') or 'ein neues Video'}“." if rendert else "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
+        nodes.append(_node("blender", "Blender", "film", "work" if rendert else "ok" if da or dran else "off", "rendert" if rendert else "wartet auf den PC" if dran and not wartet + geplant else "dein PC",
+                           f"Rendert gerade „{s.get('titel') or 'ein neues Video'}“." if rendert else
+                           "Der PC baut immer nur ein Video auf einmal. " + (f"Gerade ist {s['kanalname']} dran, danach kommt dieser Kanal." if s.get("live") and s.get("kanalname") else "Dieser Kanal kommt beim nächsten Lauf dran.") if dran and not wartet + geplant else "Rendert die Videos und schickt sie her. Der PC muss dafür an sein." if da else "Noch kein Video angekommen. Der PC muss an sein und die Aufgabe dort laufen.", "durchblick"))
     if stimme == "Kevin" or pc.get("lang"):
         key = bool((d.get("eleven") or {}).get("has_key"))
         nodes.append(_node("stimme", stimme, "mic", "ok" if key else "off", "Stimme",
@@ -447,7 +454,7 @@ def pc_lane(kid, d, now):
     elif wartet and not pc.get("freigabe"):
         up = ("warn", f"{wartet} prüfen", "Die Prüfung hat etwas gefunden. Bitte ansehen und freigeben oder ablehnen.")
     else:
-        up = ("ok" if conn and da else "off", f"{geplant} geplant", "Läuft von selbst zu den Sendezeiten" + (": " + ("jeder zweite " if pc.get("woche") is not None else "") + "".join(TAGE[t] + ", " for t in pc.get("tage") or []) + ", ".join(str(h) for h in pc["slots"]) + " Uhr." if pc.get("slots") else "."))
+        up = ("ok" if conn and (da or dran) else "off", f"{geplant} geplant" if geplant or not dran else "wartet auf Videos", "Läuft von selbst zu den Sendezeiten" + (": " + ("jeder zweite " if pc.get("woche") is not None else "") + "".join(TAGE[t] + ", " for t in pc.get("tage") or []) + ", ".join(str(h) for h in pc["slots"]) + " Uhr." if pc.get("slots") else "."))
     nodes.append(_node("upload", "Upload", "up", up[0], up[1], up[2], "durchblick", fluss=min(geplant, 4), was="Videos"))
     u, g = pc.get("urteil") or {}, pc.get("gewinner") or []
     if oben:
@@ -455,7 +462,7 @@ def pc_lane(kid, d, now):
                            f"{len(g)} Gewinner" if g else "läuft nicht" if u.get("stand") == "laeuft_nicht" else f"{u.get('n', 0)} von {u.get('bis', 20)}",
                            (f"„{g[0]['titel']}“ hat über 10.000 Aufrufe, jetzt kommen Varianten davon. " if g else "") + u.get("text", ""), "durchblick"))
     nodes.append(_node("kanal", ch.get("title") or name, "yt", "err" if exp else "ok" if conn else "off",
-                       "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
+                       "Ersatz-Kanal" if ersatz else "verbunden" if conn else "getrennt" if exp else "nicht verbunden",
                        (f"Läuft auf {ch.get('title') or 'Tiny Town Tales'}, bis du einen eigenen Kanal verbindest." if ersatz else f"{name} ist verbunden.") if conn
                        else f"Im Baukasten auf Kanal hinzufügen tippen und bei Google deinen Kanal „{PC_UMBAU[kid]}“ auswählen, er wird umgebaut." if kid in PC_UMBAU
                        else "YouTube-Kanal anlegen, dann im Baukasten auf Kanal hinzufügen tippen.", "kanal/kanaele"))
@@ -476,6 +483,10 @@ def stadt_lane(d, now):
 
 def nische_lane(d, now):
     return pc_lane("nische", d, now)
+
+
+def technik_lane(d, now):
+    return pc_lane("technik", d, now)
 
 
 def schief_lane(d, now):
@@ -572,7 +583,7 @@ def video_track(d, now, n_next=5, n_done=3):
 def build(d, now=None):
     now = now or dt.datetime.now()
     lanes = []
-    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, rechner_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, schief_lane, reich_lane, rich_lane, kindheit_lane, plan_lane, mehr_lane, alt_lane):
+    for fn in (main_lane, clipi_lane, wissen_lane, pxen_lane, en_lane, mia_lane, rechner_lane, ki_lane, stimmen_lane, durchblick_lane, kugeln_lane, stadt_lane, nische_lane, technik_lane, schief_lane, reich_lane, rich_lane, kindheit_lane, plan_lane, mehr_lane, alt_lane):
         try:
             lane = fn(d, now)
         except Exception as e:  # noqa: BLE001  Eine kaputte Bahn darf die Übersicht nicht leer machen
@@ -611,6 +622,7 @@ PLAN_CHANNELS = [
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
     ("stadt", "In this town", "Englisch", "Hope", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
     ("nische", "3D-Vergleiche", "Englisch", "Marcus", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
+    ("technik", "Maschinen von innen", "Englisch", "Marcus", "Aufgeschnittene Maschinen, die jeder kennt, Blender-Videos"),
     ("schief", "Schiefstadt", "Deutsch", "Julian", "In dieser Stadt: Geschichten mit einer verrückten Regel im Look alter Konsolenspiele"),
     ("reich", "Klotz und Kohle", "Deutsch, lange Videos", "Finn", "Wie bekannte Marken reich wurden, 8 bis 10 Minuten im Look alter Konsolenspiele"),
     ("rich", "Blocky Billions", "Englisch, lange Videos", "Marcus", "Dieselben Geschichten auf Englisch"),
@@ -618,7 +630,7 @@ PLAN_CHANNELS = [
 ]
 
 # Plan-Kanäle mit eigener Bahn (stehen in CHANNELS, nicht in der grauen Bahn „Neue Kanäle“). Verbinden läuft weiter über PLAN_CHANNELS / xk.
-LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische", "schief", "reich", "rich", "kindheit")
+LANE_KANAELE = ("durchblick", "kugeln", "stadt", "nische", "technik", "schief", "reich", "rich", "kindheit")
 
 
 # Beendete Kanäle zum Nachsehen: (id, Name, Thema, seit wann, Grund, was davon geblieben ist). Stehen absichtlich weder in PLAN_CHANNELS
@@ -670,6 +682,7 @@ CHANNELS = [
     ("kugeln", "durchblick", _xk("kugeln"), "Kugel-Mühle"),
     ("stadt", "durchblick", _xk("stadt"), "In this town"),
     ("nische", "durchblick", _xk("nische"), "3D-Vergleiche"),
+    ("technik", "durchblick", _xk("technik"), "Maschinen von innen"),
     ("schief", "durchblick", _xk("schief"), "Schiefstadt"),
     ("reich", "durchblick", _xk("reich"), "Klotz und Kohle"),
     ("rich", "durchblick", _xk("rich"), "Blocky Billions"),
@@ -707,7 +720,8 @@ def channels(d, lanes):
             m = d.get("mia") or {}
             subs = _num(m.get("follower"))
         worst = next((n for n in sorted(lane["nodes"], key=lambda n: ORDER.get(n["status"], 9))), None)
-        out.append({"id": lid, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
+        ueber = next((((d.get("en") or {}).get("channel") or {}).get("title") or "Tiny Town Tales" for k in d.get("pc") or [] if k.get("id") == lid and k.get("ersatz")), "") if not conn else ""
+        out.append({"id": lid, "ueber": ueber, "name": (ch.get("title") or lane.get("name") or fallback), "short": lane.get("name") or fallback,
                     "sub": lane.get("sub") or "", "tab": tab, "avatar": ch.get("thumbnail") or "", "handle": ch.get("handle") or "",
                     "connected": bool(conn), "expired": bool(exp), "views": views, "subs": subs,
                     "youtube": lid not in ("mia", "ki", "stimmen", "rechner"), "ki_ziel": lid in (d.get("ki") or {}).get("targets", []), "status": lane.get("status") or "off",
