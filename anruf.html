@@ -54,6 +54,7 @@
   .filme.eins { justify-content: center; }
   #fuss { margin-top: auto; padding-top: 24px; width: 100%; }
   .klingelt #fuss { padding-bottom: 26px; }
+  .gespraech #fuss { position: sticky; bottom: 0; padding-bottom: 14px; background: linear-gradient(transparent, #0b0d1a 26px); }    /* Ja und Nein sind immer zu sehen, auch auf kleinen Handys */
   .reihe { display: flex; justify-content: space-between; max-width: 290px; margin: 0 auto; }
   .reihe button { background: none; border: 0; color: #fff; font: inherit; font-size: 15px; min-width: 78px; padding: 0; display: grid; justify-items: center; gap: 9px; cursor: pointer; }
   .reihe b { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: var(--glas); transition: transform .12s; }
@@ -88,8 +89,8 @@
 <audio id="ton" preload="auto"></audio>
 <script>
 // Anruf-Seite der Shorts-Zentrale (anruf.py). Dieselbe Datei läuft an zwei Orten:
-// 1. auf der Homepage (GitHub Pages): geht überall auf. Ja und Nein führen von hier in die Zentrale im WLAN zu Hause,
-//    unterwegs stehen dieselben Knöpfe in der ntfy-Nachricht.
+// 1. auf der Homepage (GitHub Pages): geht überall auf. Ja, Nein und Ablehnen führen von hier in die Zentrale im WLAN zu Hause.
+//    Unterwegs gehen dieselben Knöpfe in der ntfy-App (ntfy.sh nimmt von fremden Webseiten nichts an, darum nicht direkt von hier).
 // 2. in der Zentrale selbst (/anruf): antwortet direkt und zeigt das Video, nach dem gefragt wird.
 // Was gefragt wird, steht hinter dem # im Link. Das schickt der Browser an niemanden.
 // Beim Klingeln macht diese Seite keinen Ton: Ob das Handy stumm ist, weiß nur das Handy, und der Klingelton kommt von der ntfy-App.
@@ -184,9 +185,16 @@
     $("wer").textContent = kopf; $("stand").textContent = ""; $("karte").hidden = true; text(was);
     fuss(...weiter, el("p", "hin", "Du kannst dieses Fenster schließen."));
   }
-  function antworten(a) {
+  const geht = zuHause || (!unterwegs && HEIM.test(s(d.b, 80)));                // von hier aus kommt eine Antwort in der Zentrale an
+  const APP = "Öffne die App ntfy und tippe auf die Nachricht der Zentrale. Dort stehen Ja und Nein, sie gehen überall.";
+  function antworten(a, trotzdem) {
+    if (!zuHause && !geht && !trotzdem) {
+      schluss("Noch nicht angekommen", "Dein Handy ist gerade nicht im WLAN zu Hause, darum erreiche ich die Zentrale von hier nicht. " + APP, false,
+        HEIM.test(s(d.b, 80)) ? el("button", "knopf", "Ich bin im WLAN, abschicken", () => antworten(a, true)) : null);
+      return;
+    }
     if (!zuHause) {
-      schluss("Einen Moment …", "Ich gebe deine Antwort in der Zentrale ab.", false, el("p", "hin", "Dauert es länger? Dann bist du nicht im WLAN zu Hause. Antworte in der Nachricht von ntfy, das geht überall."));
+      schluss("Einen Moment …", "Ich gebe deine Antwort in der Zentrale ab.", false, el("p", "hin", "Dauert es länger? Dann bist du nicht im WLAN zu Hause. " + APP));
       location.href = d.b + "/anruf#" + packen({ c: code, a: a });
       return;
     }
@@ -195,7 +203,7 @@
       const url = s(r.url, 200), weiter = /^(\/#|https:\/\/)/.test(url) ? el("button", "knopf", s(r.weiter, 40), () => { location.href = url; }) : null;
       schluss(r.ok ? "Erledigt" : "Schon erledigt", r.text || r.error || "Diese Frage ist schon beantwortet.", !!r.ok, weiter);
       if (/^[a-z]{2,20}$/.test(r.spruch || "") && !leise()) { ton.src = "anruf/" + r.spruch + ".mp3"; ton.muted = false; ton.volume = .7; ton.play().catch(() => {}); }
-    }, () => schluss("Keine Verbindung", "Das ist gerade nicht angekommen. Antworte in der Nachricht von ntfy, das geht überall.", false));
+    }, () => schluss("Keine Verbindung", "Das ist gerade nicht angekommen. " + APP, false));
   }
   function karte(q) {
     const k = $("karte"), n = zuHause ? Math.min(q.videos || 0, 4) : 0;
@@ -214,7 +222,7 @@
     return k;
   }
   function gespraech(q, stumm) {
-    const geht = zuHause || (!unterwegs && HEIM.test(s(d.b, 80))), start = Date.now(), laut = rund(leise() ? "Ton an" : "Ton aus", "", leise() ? STUMM : LAUT, () => {
+    const start = Date.now(), laut = rund(leise() ? "Ton an" : "Ton aus", "", leise() ? STUMM : LAUT, () => {
       try { localStorage.setItem("ton", leise() ? "an" : "aus"); } catch (e) { /* dann gilt es eben nur jetzt */ }
       ton.muted = leise(); laut.firstChild.innerHTML = svg(leise() ? STUMM : LAUT); laut.lastChild.textContent = leise() ? "Ton an" : "Ton aus";
     });
@@ -224,19 +232,19 @@
     const k = karte(q);
     k.classList.add("rein");
     if (geht && !zuHause && d.p) k.append(el("button", "knopf", "Erst ansehen", () => { still(); location.href = d.b + "/anruf#" + packen({ c: code, a: "zeig" }); }));
-    fuss(geht ? gruppe("antwort", ...(q.n ? [el("button", "knopf", s(q.n, 30), () => antworten("nein"))] : []), el("button", "knopf ja", s(q.j, 30) || "Ja", () => antworten("ja")))
-              : el("p", "hin", "Antworten kannst du in der Nachricht von ntfy. Zieh dafür die Leiste oben am Handy herunter."),
+    fuss(gruppe("antwort", ...(q.n ? [el("button", "knopf", s(q.n, 30), () => antworten("nein"))] : []), el("button", "knopf ja", s(q.j, 30) || "Ja", () => antworten("ja"))),
       stumm ? el("button", "knopf link", "Später entscheiden", () => auflegen(q))
             : gruppe("reihe klein", laut, rund("Nochmal", "", NOCHMAL, () => sprechen(q.s)), rund("Auflegen", "ab", HOERER, () => auflegen(q))),
-      geht && !zuHause ? el("p", "hin", "Nicht im WLAN zu Hause? Dann antworte in der Nachricht von ntfy.") : null);
+      zuHause ? null : el("p", "hin", "Unterwegs? Ja und Nein stehen auch in der App ntfy."));
     if (!stumm) sprechen(q.s);
   }
   function auflegen(q) {
-    schluss("Aufgelegt", "Die Frage bleibt offen. Antworten kannst du in der Nachricht von ntfy.", false, el("button", "knopf link", "Noch einmal anhören", () => { zeigen(q); gespraech(q); }));
+    schluss("Aufgelegt", "Die Frage bleibt offen. Antworten kannst du später in der App ntfy.", false, el("button", "knopf link", "Noch einmal anhören", () => { zeigen(q); gespraech(q); }));
   }
   function ablehnen() {
-    if (zuHause) post("anruf/antwort", { c: code, a: "ablehnen" }).catch(() => {});
-    schluss("Abgelehnt", "Okay. Worum es geht, steht gleich in der Nachricht von ntfy, ganz ohne Ton.", false);
+    const okay = r => schluss("Abgelehnt", "Okay. Worum es geht, steht gleich in der Nachricht von ntfy, ganz ohne Ton." + (r && r.ok && r.ruhe ? " Ich klingle frühestens in vier Stunden wieder." : ""), false);
+    if (zuHause) post("anruf/antwort", { c: code, a: "ablehnen" }).then(okay, okay);
+    else { okay(); if (geht) location.href = d.b + "/anruf#" + packen({ c: code, a: "ablehnen" }); }     // die Zentrale muss es wissen, sonst klingelt sie zu früh wieder
   }
   function zeigen(q) { bild(s(q.p, 20)); $("wer").textContent = s(q.w, 40) || "Zentrale"; document.title = $("wer").textContent + " ruft an"; }
   function klingeln(q) {
@@ -251,6 +259,7 @@
   if (!code) schluss("Gerade kein Anruf", "Diese Seite geht auf, wenn deine Zentrale dich anruft.", false);
   else if (!zuHause) los(d);
   else if (d.a === "ja" || d.a === "nein") { history.replaceState(null, "", location.pathname); antworten(d.a); }
+  else if (d.a === "ablehnen") { history.replaceState(null, "", location.pathname); ablehnen(); }
   else post("anruf/frage", { c: code }).then(q => { if (q.ok) los(q); else schluss("Schon erledigt", q.error || "Diese Frage ist schon beantwortet.", true); },
     () => schluss("Keine Verbindung", "Die Zentrale antwortet gerade nicht.", false));
 })();
