@@ -21,6 +21,7 @@ import sys
 import re
 import shutil
 import threading
+import time
 from zoneinfo import ZoneInfo
 
 import hookcheck
@@ -30,6 +31,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("DATA_DIR", os.path.join(HERE, "data"))
 SEED = os.path.join(HERE, "seed")
 TZ = ZoneInfo(os.environ.get("TZ_NAME", "Europe/Berlin"))
+if hasattr(time, "tzset"):     # Der Container kennt sonst nur Weltzeit: die Sendezeiten der PC-Kanäle lagen dadurch im Winter eine Stunde zu spät, im Sommer zwei
+    os.environ["TZ"] = TZ.key
+    time.tzset()
 EARLY_MIN = 25   # so früh vor dem Sendeplatz wird schon gerendert und hochgeladen
 LATE_MIN = 100   # bis so spät danach wird ein verpasster Platz nachgeholt
 
@@ -100,6 +104,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "lang_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
+                  "anruf_on": True, "anruf_topic": "", "anruf_von": 14, "anruf_we": 10, "anruf_bis": 20,   # Anruf aufs Handy (anruf.py)
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
                   "en_token": "", "en_expired": False, "en_name": "Tiny Town Tales", "en_on": True, "en_hours": [21],
                   # Adresse der Zentrale für Links in Nachrichten (merkt sich der Server beim Öffnen der Website)
@@ -123,7 +128,7 @@ def read(name, default):
 
 
 # Dateien mit Zugängen: nur die App darf sie lesen, auch nach jedem Speichern (vorher galt das nur bis zum ersten Speichern nach dem Start).
-GEHEIM = frozenset({"config.json", "social.json", "buffer.json"})
+GEHEIM = frozenset({"config.json", "social.json", "buffer.json", "anruf.json"})     # anruf.json: Einmal-Codes für Ja und Nein vom Handy
 
 
 def write(name, data):
@@ -211,6 +216,12 @@ def init():
         # 14.12.: „Bohne erklärt“ wird „Pixelkörper“ (Julius: nur Körper, Pixel-Look, 3 am Tag), einmalig umstellen.
         if not cfg.get("pixel_v1"):
             cfg["relax_mode"], cfg["relax_name"], cfg["pixel_v1"] = "pixel", "Pixelkörper", True
+        # 24.12.: Durchblick bekommt seine Stimme jetzt über die Zentrale (vorher sprach eine Claude-Sitzung am PC). Ein alter Stand der grünen Stecker sagt
+        # darüber nichts aus, darum einmal anstecken, sonst spräche dort die Ersatz-Stimme.
+        if not cfg.get("durchblick_stecker"):
+            if isinstance(cfg.get("stimmen_ziele"), list) and "durchblick" not in cfg["stimmen_ziele"]:
+                cfg["stimmen_ziele"] = [*cfg["stimmen_ziele"], "durchblick"]
+            cfg["durchblick_stecker"] = True
         # 24.12.: Tiny Town Tales nur noch 1 am Tag (Kanal-Plan vom 23.12.), einmalig umstellen; eigene Zeiten bleiben.
         if not cfg.get("en_v2"):
             if [int(h) for h in cfg.get("en_hours") or []] == [21, 1]:
@@ -562,13 +573,14 @@ def next_clipi(per_day, at=None):
     return tomorrow.replace(hour=m // 60, minute=m % 60).isoformat(timespec="minutes")
 
 
-PROJECT_DAILY = 100   # YouTube-Upload-Topf pro Google-Projekt und Tag, Hauptkanal und Clipi teilen ihn
+PROJECT_DAILY = 100   # YouTube-Upload-Topf pro Google-Projekt und Tag, alle Kanäle teilen ihn (kontingent.py zählt mit)
 
 
 def clipi_room(cfg, st, at=None):
-    """Wie viele Clipi-Uploads heute noch Platz haben, ohne dem Hauptkanal den Tagestopf wegzunehmen.
+    """Wie viele Clipi-Uploads heute noch Platz haben, ohne den anderen Kanälen den Tagestopf wegzunehmen.
 
-    Der Hauptkanal (KI-Shorts, langes Video, Firmen-Folge) behält seine Plätze für heute reserviert."""
+    Der Hauptkanal (KI-Shorts, langes Video, Firmen-Folge) und alle geplanten Videos der neuen Kanäle behalten ihre Plätze."""
+    import kontingent
     at = at or now()
     today = at.date().isoformat()
     ups = [u for u in st.get("uploads", []) if (u.get("posted_at") or "")[:10] == today]
@@ -576,7 +588,8 @@ def clipi_room(cfg, st, at=None):
     main_done = len(ups) - clip_done
     main_total = len(hours_for(cfg, at) or []) + 1 + (firma_hour(cfg) is not None)  # + langes Video (+ Firmen-Folge)
     main_left = max(0, main_total - main_done)
-    return max(0, PROJECT_DAILY - main_done - main_left - clip_done)
+    weg = max(main_done + clip_done, kontingent.heute(at.timestamp()))
+    return 0 if kontingent.stand(at.timestamp())["voll"] else max(0, PROJECT_DAILY - weg - main_left - kontingent.reserviert(cfg, at.timestamp()))
 
 
 def clipi_overview(cfg, st):
@@ -597,7 +610,7 @@ def clipi_overview(cfg, st):
         why = "YouTube nimmt auf dem Clip-Kanal heute nichts mehr an (Tageslimit). Weiter am %s um %s Uhr." % (
             pause[8:10] + "." + pause[5:7] + ".", pause[11:16])
     elif clipi_room(cfg, st) <= 0:
-        why = "Heute ist der YouTube-Tagestopf fast voll (100 Uploads für beide Kanäle). Der Rest ist für den Hauptkanal reserviert. Morgen geht es weiter."
+        why = "Heute ist der YouTube-Tagestopf fast voll (100 Uploads für alle Kanäle zusammen). Der Rest ist für die anderen Kanäle reserviert. Morgen früh geht es weiter."
     elif done >= per:
         why = "Heute sind schon %d von %d Clips online. Morgen ab 7 Uhr geht es weiter." % (done, per)
     return {**info, "per_day": per, "why": why, "times": ["%02d:%02d" % (m // 60, m % 60) for m in clipi_times(per)],
@@ -1131,11 +1144,13 @@ def relax_overview(cfg, st):
         nxt = wissen.pending(sent)[:8]
         plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short", "art": wissen.art(x),
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
+    umgebaut = cfg.get("relax_umgebaut") or ""      # neuer Name des alten Pixelkörper-Kanals (durchblick_inbox.umwandeln)
     if mode == "pixel":   # seit 14.12.2026: Pixelkörper, die nächsten ungesendeten Pixel-Videos (je Deutsch + Englisch)
         import pixelkoerper
         sent = {u.get("pixel") for u in ups if u.get("pixel")}
         hrs = entspannung.slots(cfg)
-        offen = pixelkoerper.pending(sent)
+        # Sind beide Pixel-Kanäle umgebaut, wird nichts mehr geladen: das erste Mal kostete sonst über 10 Sekunden und die Zentrale blieb so lange leer
+        offen = [] if umgebaut and cfg.get("pxen_umgebaut") else pixelkoerper.pending(sent)
         nxt = offen[:9]
         plan = [{"title": x["titel"]["de"], "scene": "pixel", "scene_name": "Pixel-Short", "art": x["intro"],
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
@@ -1147,7 +1162,6 @@ def relax_overview(cfg, st):
         extra = {"gewinner": wissen.gewinner(ups, today), "name": cfg.get("relax_name") or wissen.NAME, "names": wissen.NAMES,
                  "arten": wissen.ARTEN, "open_by_art": {a: sum(1 for x in wissen.pending(sent) if wissen.art(x) == a and x.get("laenge") != "lang")
                                                        for a in wissen.ARTEN}}
-    umgebaut = cfg.get("relax_umgebaut") or ""      # neuer Name des alten Pixelkörper-Kanals (durchblick_inbox.umwandeln)
     if mode == "pixel":
         import pixelkoerper
         learnt = {**learnt, **pixelkoerper.learn_rows(ups, today)}
@@ -1268,6 +1282,7 @@ def dashboard(extra=None, working=None, repo=True):
     """working: {agent: was er gerade tut} für alle Agenten, die gerade arbeiten."""
     import agents
     import clips
+    import guthaben
     import stimmen
 
     working = dict(working or {})
@@ -1308,7 +1323,9 @@ def dashboard(extra=None, working=None, repo=True):
         "fish": {"has_key": bool(cfg.get("fish_key")), "voice": cfg.get("fish_voice", ""),
                  "voice_dark": cfg.get("fish_voice_dark", ""), "voice_warm": cfg.get("fish_voice_warm", "")},
         "eleven": {"has_key": bool(cfg.get("eleven_key")), "voice": cfg.get("eleven_voice", ""),
-                   "voice_warm": cfg.get("eleven_voice_warm", ""), "fehler": stimmen.ausgefallen(86400)},
+                   "voice_warm": cfg.get("eleven_voice_warm", ""), "fehler": stimmen.ausgefallen(86400),
+                   "guthaben": guthaben.stand() if cfg.get("eleven_key") else {}},
+        "uploads_tag": _safe(lambda: __import__("kontingent").stand(), {}),
         "connected": bool(cfg["refresh_token"]),
         "expired": bool(cfg["expired"]) and not cfg["refresh_token"],
         "channel": read("channel.json", None),
@@ -1331,6 +1348,7 @@ def dashboard(extra=None, working=None, repo=True):
         "abgabe": _safe(lambda: __import__("abgabe").overview(cfg, st), {}),
         "sicherung": _safe(lambda: __import__("sicherung").stand(), {}),
         "push": _safe(lambda: __import__("push").overview(cfg), {}),
+        "anruf": _safe(lambda: __import__("anruf").overview(cfg), {}),
         "wochenschnitt": _safe(lambda: __import__("zusammenschnitt").overview(posted), {}),
         "ganze": _safe(lambda: __import__("ganze").overview(posted), {}),
         "en": _safe(lambda: __import__("en").overview(cfg, posted), {}),

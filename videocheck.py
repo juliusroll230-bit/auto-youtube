@@ -27,6 +27,12 @@ PAUSE_MAX = 1.5
 FREEZE_S = 2.0
 BLACK_S = 0.5
 MAX_SECONDS = 180
+# Die ersten Sekunden (anfang). Grenzen an 15 eigenen Videos gemessen (25.12.2026): gute liegen weit darüber
+ANFANG = 3
+DUNKEL, LEER = 35, 12         # Helligkeit und Kontrast des ersten Bildes (0 bis 255)
+STEHT, GLEICH = 0.6, 14       # Unterschied von Bild zu Bild und vom ersten zum letzten
+SPAET = 0.4                   # so lange darf es am Anfang still sein
+SATZ = 5.0                    # so lang darf der erste Satz dauern
 
 
 def _probe(path):
@@ -128,6 +134,41 @@ def check(path, short=True):
     levels = {i["level"] for i in issues}
     status = "fehler" if "fehler" in levels else "hinweis" if issues else "ok"
     return {"status": status, "issues": issues, "seconds": round(dur, 1), "lufs": lufs, "size": f"{w}x{h}"}
+
+
+def anfang(path, saetze=None):
+    """Die ersten 3 Sekunden, am fertigen Video gemessen: Dort entscheidet sich, ob jemand bleibt.
+    saetze: [[Sekunde, Satz], …] wie im Begleitzettel. Gibt {"stark": bool, "punkte": [was stört], "worte": Wörter bis Sekunde 3} oder None."""
+    import numpy as np
+    def lesen(*was):
+        return subprocess.run(["ffmpeg", "-v", "error", "-t", str(ANFANG), "-i", path, *was, "-"], capture_output=True, timeout=60).stdout
+    try:
+        roh = lesen("-an", "-vf", "fps=10,scale=96:96,format=gray", "-f", "rawvideo")
+        ton = np.frombuffer(lesen("-vn", "-ac", "1", "-ar", "8000", "-f", "s16le"), np.int16).astype(float) / 32768
+    except (OSError, subprocess.SubprocessError):
+        return None
+    bilder = np.frombuffer(roh[:len(roh) // 9216 * 9216], np.uint8).reshape(-1, 96, 96).astype(float)
+    if len(bilder) < 10:
+        return None
+    punkte, stufen = [], np.abs(np.diff(bilder, axis=0)).mean((1, 2))
+    if bilder[0].mean() < DUNKEL:
+        punkte.append("Das erste Bild ist sehr dunkel.")
+    if bilder[0].std() < LEER:
+        punkte.append("Auf dem ersten Bild ist fast nichts zu sehen.")
+    if (stufen < STEHT).mean() > 0.6:
+        punkte.append("Am Anfang bewegt sich kaum etwas.")
+    elif np.abs(bilder[-1] - bilder[0]).mean() < GLEICH:
+        punkte.append("Nach 3 Sekunden sieht man noch fast dasselbe Bild.")
+    laut = [i * 0.05 for i in range(len(ton) // 400) if np.sqrt((ton[i * 400:i * 400 + 400] ** 2).mean()) > 0.018]      # -35 dB
+    if not laut or laut[0] > SPAET:
+        punkte.append(f"Der Ton fängt erst nach {laut[0]:.1f} Sekunden an.".replace(".", ",", 1) if laut else "Am Anfang ist kein Ton zu hören.")
+    saetze, worte = [(float(t), str(x)) for t, x in saetze or []], None
+    if saetze:
+        enden = [t for t, _ in saetze[1:]] + [saetze[-1][0] + 0.4 * len(saetze[-1][1].split())]
+        worte = round(sum(len(x.split()) * max(0.0, min(1.0, (ANFANG - t) / ((b - t) or 1))) for (t, x), b in zip(saetze, enden)))
+        if enden[0] - saetze[0][0] > SATZ:
+            punkte.append(f"Der erste Satz dauert {enden[0] - saetze[0][0]:.1f} Sekunden.".replace(".", ",", 1))
+    return {"stark": not punkte, "punkte": punkte, **({"worte": worte} if worte is not None else {})}
 
 
 def summary(result):

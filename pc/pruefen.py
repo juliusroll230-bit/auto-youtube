@@ -1,4 +1,4 @@
-"""Prüft Skripte vor dem Rendern (ohne Blender): python pruefen.py stadt/skripte/*.json vergleich/skripte/*.json technik/skripte/*.json
+"""Prüft Skripte vor dem Rendern (ohne Blender): python pruefen.py stadt/skripte/*.json vergleich/skripte/*.json technik/skripte/*.json durchblick/skripte/*.json
 
 Fehler halten das Rendern an, Hinweise (·) sind Tipps für besseres Dranbleiben.
 """
@@ -9,12 +9,13 @@ import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HIER, os.path.join(HIER, "stadt")]
-sys.path.append(os.path.join(HIER, "technik"))
+sys.path += [os.path.join(HIER, "technik"), os.path.join(HIER, "durchblick")]
 import anfang  # noqa: E402
 import baukasten  # noqa: E402
 import figur  # noqa: E402
 import formen  # noqa: E402
 import orte  # noqa: E402
+import regeln  # noqa: E402
 
 LINK = re.compile(r"https?:|www\.|@\w|\b[\w-]+\.(com|de|net|org|be|ly|io|tv)\b", re.I)
 KAMERAS, BEWEGT = ("nah", "halb", "ganz", "weit", "oben"), ("", "schwebt", "faehrt", "huepft", "steigt", "faellt", "dreht", "wackelt")
@@ -323,7 +324,25 @@ def technik(d):
     return f, h
 
 
-PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik}
+def durchblick(d):
+    """Durchblick (Körper, Natur und Weltall von innen): ein Skript für pc/durchblick. Was es alles gibt, steht in durchblick/regeln.py."""
+    f, h = [], []
+    _kopf(d, "durchblick", f)
+    regeln.pruefen(d, f, h)
+    if d.get("musik", "light") not in MUSIK:
+        f.append("musik: " + ", ".join(MUSIK))
+    schnitte = [s for s in d.get("schnitte") or [] if isinstance(s, dict)]
+    text = " ".join(str(s.get("text", "")) for s in schnitte)
+    if LINK.search(text):
+        f.append("text: keine Links oder @-Namen")
+    if d.get("anfang_b") and schnitte and not str(schnitte[0].get("text", "")).rstrip("* ").endswith((".", "!", "?")):
+        f.append("anfang_b ersetzt nur die erste Einstellung, ihr Text muss darum ein ganzer Satz sein")
+    if not f and not 2 <= len(re.findall(r"\*[^*]+\*", text)) <= 14:
+        h.append("2 bis 14 *Schlüsselwörter* setzen")
+    return f, h
+
+
+PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik, "durchblick": durchblick}
 
 
 def skript(d):

@@ -1,0 +1,16 @@
+{
+  "name": "Zentrale ruft an",
+  "short_name": "Anruf",
+  "lang": "de",
+  "start_url": "../anruf.html",
+  "scope": "../anruf",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d1a",
+  "theme_color": "#0b0d1a",
+  "icons": [
+    { "src": "zeichen-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "zeichen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "zeichen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

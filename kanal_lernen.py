@@ -7,6 +7,7 @@ Alle Kurzvideo-Kanäle lernen zusammen, sonst dauert es mit 1 bis 5 Videos am Ta
 - Zwei Titel je Skript („titel“ und „titel_b“, verschiedene Art): Beim Hochladen nimmt die App einen davon (titel()), erst jede Art zweimal, dann meist die bessere.
 - Zwei Anfänge je Skript („anfang_b“, pc/anfang.py): genauso, nur schon vor dem Bauen (anfang()). Hier zählt neben den Aufrufen auch, wie viele nach
   3 Sekunden noch da sind (dranbleiben.halten), sobald der Kanal seine Zuschauer-Zahlen freigegeben hat.
+- Zwei Erzähler auf einem Kanal (stimmen.PC_TEST): erst gleich viele Videos je Stimme, dann meist die, bei der mehr angesehen wird (erzaehler()).
 - Reihenfolge der Skripte: was gerade gut läuft, wird zuerst gebaut (sortieren()), jedes vierte Mal das älteste, damit weiter getestet wird.
 - rechnen() läuft nach jedem Aufrufe-Holen und schreibt kanal_lernen.json, alle anderen lesen nur.
 """
@@ -19,13 +20,15 @@ import statistics
 import time
 
 import learn
+import stimmen
 import store
 from pc import anfang as zwei
 
 DATEI = "kanal_lernen.json"
 AB = 4                    # so viele Videos braucht eine Art, bevor sie die Reihenfolge der Skripte ändert
 HALT = 4.0                # wie stark der Halt nach 3 Sekunden beim ersten Satz zählt (er schwankt viel weniger als die Aufrufe)
-NAMEN = {"titel": "Titel", "einstieg": "Erster Satz"}
+NAMEN = {"titel": "Titel", "einstieg": "Erster Satz", "stimme": "Stimme"}
+BLEIBEN = {"einstieg": "halt", "stimme": "gesehen"}      # was neben den Aufrufen zur Hälfte zählt: % noch da nach 3 Sekunden, % angesehen
 TITEL = [("Was passiert, wenn …", r"^(was passiert|was wäre|what (really |actually )?happens|what if)\b"),
          ("Warum …", r"^(warum|wieso|weshalb|why)\b"),
          ("Wie …", r"^(wie|how)\b"),
@@ -82,22 +85,22 @@ def skripte(kanal):
 
 
 def auswerten(je_kanal, now=None):
-    """je_kanal: {Kanal: [{titel, einstieg, aufrufe, zeit}]}. Gibt {titel: {Art: Werte}, einstieg: {…}} zurück, Werte wie learn._finish.
+    """je_kanal: {Kanal: [{titel, einstieg, stimme, aufrufe, zeit, halt, gesehen}]}. Gibt {titel: {Art: Werte}, einstieg: {…}, stimme: {…}} zurück, Werte wie learn._finish.
     Verglichen wird immer nur innerhalb eines Kanals, gesammelt über alle."""
     now, acc = dt.datetime.fromtimestamp(now or time.time()), {k: {} for k in NAMEN}
     for vids in je_kanal.values():
         rows = [{"views": v["aufrufe"], "posted_at": dt.datetime.fromtimestamp(v["zeit"]).isoformat(), "titel": titel_art(v.get("titel")), "einstieg": v.get("einstieg"),
-                 "halt": v.get("halt")} for v in vids]
+                 "stimme": v.get("stimme"), "halt": v.get("halt"), "gesehen": v.get("gesehen")} for v in vids]
         if len(rows) < 2:             # ein Video allein hat nichts zum Vergleichen
             continue
-        halt = [v["halt"] for v in vids if v.get("halt")]
-        mitte = statistics.median(halt) if len(halt) >= 3 else 0
+        da = {f: [v[f] for v in rows if v[f]] for f in BLEIBEN.values()}
+        mitte = {f: statistics.median(x) if len(x) >= 3 else 0 for f, x in da.items()}
         for v, score, lr, w in learn.relative(rows, now):
             for m in NAMEN:
                 if v[m]:
-                    x = lr
-                    if m == "einstieg" and v["halt"] and mitte:      # halb Aufrufe, halb „wie viele bleiben nach dem ersten Satz“
-                        x = lr / 2 + max(-1.0, min(1.0, HALT * math.log(v["halt"] / mitte))) / 2
+                    x, f = lr, BLEIBEN.get(m)
+                    if f and v[f] and mitte[f]:      # halb Aufrufe, halb wie lange die Leute bleiben
+                        x = lr / 2 + max(-1.0, min(1.0, HALT * math.log(v[f] / mitte[f]))) / 2
                     learn._add_video(acc[m].setdefault(v[m], learn._acc()), v, score, x, w)
     return {m: {a: learn._finish(e) for a, e in arten.items()} for m, arten in acc.items()}
 
@@ -107,12 +110,13 @@ def rechnen(now=None):
     import dranbleiben
     import durchblick_inbox as di
     import gewinner
-    states, je, halt = store.read(di.STATE_FILE, {}) or {}, {}, dranbleiben.halten()
+    states, je, halt, zahlen = store.read(di.STATE_FILE, {}) or {}, {}, dranbleiben.halten(), dranbleiben.zahlen()
     for kanal in di.KANAELE:
         vids = gewinner.videos(kanal, states) if _kurz(kanal) else []
         if vids:
             sk = skripte(kanal)
-            je[kanal] = [{**v, "einstieg": einstieg_art(zwei.nehmen(sk[v["name"]], v.get("anfang"))) if v["name"] in sk else None, "halt": halt.get(v["id"])}
+            je[kanal] = [{**v, "einstieg": einstieg_art(zwei.nehmen(sk[v["name"]], v.get("anfang"))) if v["name"] in sk else None, "halt": halt.get(v["id"]),
+                          "stimme": (stimmen.by_id(v.get("erzaehler")) or {}).get("name"), "gesehen": (zahlen.get(v["id"]) or {}).get("avg_pct")}
                          for v in vids if v.get("aufrufe")]
     w = auswerten(je, now)
     store.write(DATEI, w)
@@ -128,6 +132,8 @@ def tabelle(w=None):
     w, out = werte() if w is None else w, []
     for m, label in NAMEN.items():
         arten = w.get(m) or {}
+        if m == "stimme" and not arten:      # kein Kanal testet gerade Stimmen
+            continue
         sicher = learn.chances(arten, seed=len(m))
         out.append({"key": m, "label": label, "values": [
             {"value": a, "rel": round(s["rel"], 2), "videos": s["videos"], "chance": round(100 * sicher[a]) if a in sicher and len(sicher) > 1 else None}
@@ -166,6 +172,22 @@ def anfang(sk, n=None, w=None):
     except Exception as e:  # noqa: BLE001  das Lernen darf nie ein Video aufhalten
         print("Anfang wählen:", repr(e)[:200], flush=True)
         return "a"
+
+
+def erzaehler(kanal):
+    """Kürzel der Stimme für das nächste Video, wenn der Kanal zwei Stimmen testet (stimmen.PC_TEST), sonst None. Fertige Videos, die noch warten, zählen mit."""
+    import durchblick_inbox as di
+    if len(stimmen.PC_TEST.get(kanal, ())) < 2:
+        return None
+    bisher = []
+    for f in os.listdir(di.inbox_dir()):
+        try:
+            m = di.meta_of(f[:-5]) if f.endswith(".json") else {}
+        except (OSError, ValueError):
+            continue
+        if m.get("kanal") == kanal and m.get("erzaehler"):
+            bisher.append(m["erzaehler"])
+    return stimmen.erzaehler(kanal, bisher, werte().get("stimme"), _online())
 
 
 def _punkte(sk, w, regeln=()):

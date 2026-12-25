@@ -5,7 +5,10 @@ Jede Nacht ab 3 Uhr packt die App alle Einstellungen, den Verlauf und den Lernst
 eine zweite Fassung (`pc/sichern.py`). In der zweiten Fassung stehen KEINE Zugänge: keine Tokens, Schlüssel oder Passwörter.
 Nach einem Plattenschaden müssen darum nur die Kanäle neu verbunden werden, alles andere ist da.
 
-Zurückspielen: App anhalten, ZIP in den Datenordner entpacken, App starten.
+Zurückspielen: App anhalten, ZIP in den leeren Datenordner entpacken, App starten (tests/sicherung_zurueck_test.py macht genau das).
+Videos stehen nicht drin. Beim Start merkt die App das (durchblick_inbox.verlorene): Was noch nicht dran war, baut der Server neu oder der PC
+schickt es noch einmal, was schon dran war, geht nie doppelt raus. Bei der Fassung vom PC danach: Kanäle neu verbinden, Schlüssel neu eintragen.
+Videos, die in Clipi hochgeladen waren, muss Julius noch einmal hochladen.
 """
 import datetime as dt
 import io

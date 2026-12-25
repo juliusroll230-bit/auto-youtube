@@ -338,8 +338,11 @@ def stimmen_lane(d, now):
     import stimmen
     has_key = bool((d.get("eleven") or {}).get("has_key"))
     weg = (d.get("eleven") or {}).get("fehler") if has_key else ""
-    nodes = [_node("el", "ElevenLabs", "key", "err" if weg else "ok" if has_key else "warn", "geht nicht" if weg else "Schlüssel da" if has_key else "kein Schlüssel",
-                   f"{weg}. Die neuen Kanäle warten so lange." if weg else "Der Schlüssel steht in den Einstellungen." if has_key
+    import guthaben
+    gut = (d.get("eleven") or {}).get("guthaben") or {}
+    da = f"{gut['prozent']} % übrig" if "prozent" in gut else "Schlüssel da"
+    nodes = [_node("el", "ElevenLabs", "key", "err" if weg else "warn" if not has_key or guthaben.knapp(gut) else "ok", "geht nicht" if weg else da if has_key else "kein Schlüssel",
+                   f"{weg}. Die neuen Kanäle warten so lange." if weg else gut.get("text") or "Der Schlüssel steht in den Einstellungen." if has_key
                    else "Schlüssel unter Kanäle > Erweitert eintragen. Ohne ihn bauen die neuen Kanäle keine Videos.", "kanaele/erweitert")]
     neben = [v for v in stimmen.register() if v["channel"] == "Nebenfiguren"]
     for v in stimmen.register():
@@ -399,7 +402,7 @@ def videos(d, now):
 
 # Kanäle, deren Videos auf Julius' PC in Blender entstehen (22.12.2026): (id, Unterzeile, Agent, was er tut, Stimme)
 PC_BAHNEN = {
-    "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Sonnet", "Macht Thema, Text und Szenen und steuert Blender.", "Kevin"),
+    "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Claude", "Schreibt neue Videos und prüft jede Zahl mit zwei Quellen.", "Kevin"),
     "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
     "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Hope"),
     "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Claude", "Sucht jeden Morgen echte Zahlen mit Quellen und schreibt daraus Vergleiche.", "Marcus"),
@@ -429,7 +432,7 @@ def pc_lane(kid, d, now):
     rendert = bool(s.get("live")) and s.get("kanal") == kid and s.get("zustand") != "schickt"      # der PC sitzt gerade an einem Video für diesen Kanal
     baut = ((d.get("pc_videos") or {}).get(kid) or {}).get("station") == "bauen"
     n = pc.get("skripte")                                            # so viele Skripte warten auf den PC (None: dieser Kanal hat keine aus dem Repo)
-    dran = not pc.get("server") and bool(s.get("da")) and not s.get("still") and (n is None or n > 0) and kid != "durchblick"   # der PC lebt und hat hier Arbeit
+    dran = not pc.get("server") and bool(s.get("da")) and not s.get("still") and (n is None or n > 0)   # der PC lebt und hat hier Arbeit
     nodes = []
     if agent and n is not None:
         nodes.append(_node("agent", agent, "brain", "ok" if n else "warn" if conn and not pc.get("pause") else "off", f"{n} Skript{'e' if n != 1 else ''} bereit" if n else "keine Skripte",
@@ -450,7 +453,7 @@ def pc_lane(kid, d, now):
     if stimme == "Kevin" or pc.get("lang"):
         key = bool((d.get("eleven") or {}).get("has_key"))
         nodes.append(_node("stimme", stimme, "mic", "ok" if key else "off", "Stimme",
-                           ("Etwa 9.000 Credits je Video." if pc.get("lang") else "Etwa 400 Credits je Video.") if key else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"))
+                           ("Etwa 9.000 Credits je Video." if pc.get("lang") else "Etwa 230 Credits je Video.") if key else "Noch kein ElevenLabs-Schlüssel eingetragen.", "kanal/erweitert"))
     if pc.get("freigabe"):
         nodes.append(_node("freigabe", "Freigabe", "check", "warn" if wartet else "ok", f"{wartet} warten" if wartet else "nichts offen",
                            "Ansehen und freigeben, dann lädt die App sie von selbst hoch." if wartet else "Nichts wartet auf dich.", "durchblick", fluss=min(wartet, 4), was="Videos"))

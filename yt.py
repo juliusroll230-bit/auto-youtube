@@ -205,10 +205,25 @@ def upload(cfg, video_path, spec):
     # große Dateien (Entspannungsvideos, mehrere GB) in Stücken senden, sonst liegt alles im Arbeitsspeicher
     media = MediaFileUpload(video_path, mimetype="video/mp4", chunksize=spec.get("chunksize", -1), resumable=True)
     request = client(cfg).videos().insert(part="snippet,status", body=body, media_body=media)
+    _zaehlen()
     response = None
-    while response is None:
-        _, response = request.next_chunk()
+    try:
+        while response is None:
+            _, response = request.next_chunk()
+    except Exception as e:
+        if any(k in str(e) for k in ("quotaExceeded", "dailyLimitExceeded")):
+            _zaehlen(voll=True)
+        raise
     return response["id"]
+
+
+def _zaehlen(**was):
+    """Alle Kanäle teilen sich 100 Uploads am Tag (kontingent.py). Das Zählen hält nie einen Upload auf."""
+    try:
+        import kontingent
+        kontingent.zaehlen(**was)
+    except Exception as e:  # noqa: BLE001
+        print("Upload-Zähler:", repr(e), flush=True)
 
 
 def set_thumbnail(cfg, video_id, path):

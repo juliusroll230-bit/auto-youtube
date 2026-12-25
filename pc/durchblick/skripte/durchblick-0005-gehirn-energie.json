@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0005-gehirn-energie",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dein Gehirn frisst ein Fünftel deiner Energie",
+ "titel_b": "Wie viel Strom braucht dein Gehirn?",
+ "beschreibung": "Dein Gehirn macht nur etwa 2 Prozent deines Gewichts aus, verbraucht aber rund 20 Prozent deiner Energie. Das sind etwa 20 Watt, Tag und Nacht. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "gehirn", "körper", "biologie", "energie", "nervenzellen", "denken"],
+ "frage": "Wann hast du das Gefühl, dass dein Gehirn am meisten arbeitet?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Wie viel Energie frisst dein Kopf?"},
+ "quellen": [
+  "https://www.mpg.de/571562/energiesparen-beginnt-im-kopf",
+  "https://www.spektrum.de/lexikon/neurowissenschaft/gehirnstoffwechsel/4122",
+  "https://wissenschaft.de/artikel/das-gehirn-in-zahlen"
+ ],
+ "schnitte": [
+  {"text": "Ein echter *Energiefresser* in deinem Kopf!", "vorlage": "ueberschuettet", "ding": "burger", "typ": "frau", "hintergrund": "orange", "figur": {"aussehen": "glas", "innen": ["gehirn"]}},
+  {"text": "Dabei ist dein Gehirn ganz schön klein.", "hintergrund": "blau", "kamera": {"blick": "objekt", "bewegung": "ran"}, "dinge": [{"name": "gehirn", "ort": [0, 0.95], "groesse": 0.7, "effekt": "drehen"}]},
+  {"text": "Nur *zwei* Prozent von deinem Gewicht.", "hintergrund": "gelb", "kamera": {"blick": "ganz", "bewegung": "links"}, "figur": {"typ": "frau", "shirt": "lila", "aktion": "zeigen", "x": -0.28}, "dinge": [{"name": "gewicht", "ort": [0.4, 0.3], "groesse": 0.45, "effekt": "huepfen", "text": "2 %"}], "zahl": {"text": "2 %"}},
+  {"text": "Aber es frisst ein *Fünftel* deiner Energie!", "vorlage": "verschmelzen", "ding": "burger", "ding2": "gehirn", "hintergrund": "lila", "zahl": {"text": "20 %"}},
+  {"text": "Jeder fünfte *Bissen* geht an deinen Kopf.", "vorlage": "maschine", "ding": "apfel", "ding2": "gehirn", "hintergrund": "tuerkis"},
+  {"text": "Auch wenn du gar nichts tust.", "hintergrund": "dunkel", "kamera": {"blick": "oberkoerper", "bewegung": "weg"}, "figur": {"typ": "frau", "shirt": "lila", "aktion": "schlafen"}},
+  {"text": "Denn deine Nervenzellen funken ständig.", "vorlage": "explosion", "ding": "nerv", "hintergrund": "koerper"},
+  {"text": "Das ergibt rund *zwanzig* Watt.", "hintergrund": "gruen", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "batterie", "ort": [-0.2, 0.9], "groesse": 0.5, "effekt": "puls"}, {"name": "blitz", "ort": [0.3, 1.25], "groesse": 0.3, "effekt": "zittern"}], "zahl": {"von": 0, "bis": 20, "einheit": " Watt"}},
+  {"text": "Und zwar Tag und Nacht.", "vorlage": "umkreist", "ding": "uhr", "typ": "frau", "shirt": "lila"},
+  {"text": "Dein Gehirn kriegt also Vorfahrt.", "vorlage": "reise", "organ": "gehirn", "typ": "frau", "hintergrund": "rot"},
+  {"text": "Es schluckt auch ein Fünftel vom *Sauerstoff*.", "hintergrund": "blau", "kamera": {"blick": "nah", "bewegung": "ran"}, "dinge": [{"name": "gehirn", "ort": [0, 1.0], "groesse": 0.45, "effekt": "puls"}, {"name": "blutzelle", "ort": [0, 0.95], "groesse": 0.12, "anzahl": 18, "muster": "schwarm", "effekt": "kreisen"}]},
+  {"text": "Ein kleines Organ mit riesigem *Hunger*.", "vorlage": "winzig", "ding": "gehirn", "typ": "frau", "shirt": "lila"},
+  {"text": "Und deshalb ist dein Gehirn:", "vorlage": "tanz", "organ": "gehirn", "typ": "frau", "hintergrund": "lila"}
+ ]
+}

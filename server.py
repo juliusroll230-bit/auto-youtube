@@ -43,9 +43,11 @@ import dranbleiben
 import laeuft
 import ki
 import elevenlabs
+import guthaben
 import stimmen
 import mia
 import nachschub
+import anruf
 import push
 import sicherung
 import videocheck
@@ -900,6 +902,18 @@ def push_worker():
             traceback.print_exc()
         sicherung_tick()
         time.sleep(60)
+
+
+def anruf_worker():
+    """Eigener Faden: ruft auf dem Handy an, wenn ohne Julius nichts weitergeht (anruf.py). Ein zweiter hört zu, was er antwortet."""
+    threading.Thread(target=anruf.zuhoeren, daemon=True).start()
+    while True:
+        pause = 60
+        try:
+            pause = anruf.tick()
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        anruf.warten(pause)
 
 
 def ki_worker():
@@ -1790,6 +1804,8 @@ def durchblick_worker():
                 last_clean = time.time()
                 di.aufraeumen()
                 elevenlabs.aufraeumen()
+            if guthaben.faellig():
+                guthaben.pruefen()
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
                 neues = gewinner.messen(pc_aufrufe)
@@ -2686,7 +2702,7 @@ def connection_expired():
 
 
 NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt", "ps1/lang": "die langen Videos",
-                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow"}
+                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow", "pc/durchblick/skripte": "Durchblick"}
 
 
 def sync_scripts():
@@ -3065,9 +3081,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True, "info": "Shorts-Zentrale: Video-Webhook. Videos per POST schicken."})
         if not self.adresse_ok():
             return self.send(403, FALSCHE_ADRESSE, "text/plain; charset=utf-8")
+        p = self.path.split("?")[0]
+        if p == "/anruf":            # Anruf-Seite: ohne Passwort, sie zeigt nur etwas, wenn der Einmal-Code aus der Nachricht stimmt
+            return self.send(200, open(os.path.join(HERE, "docs", "anruf.html"), "rb").read(), "text/html; charset=utf-8")
+        if p == "/anruf/film":       # Vorschau des Videos, nach dem gefragt wird, auch nur mit dem Code
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            nr = q.get("n", ["0"])[0]
+            datei = anruf.video(q.get("c", [""])[0], int(nr)) if re.fullmatch(r"\d", nr) else None
+            return self.send_file(datei, "video/mp4") if datei else self.send(404, {"error": "Nicht gefunden"})
+        if re.fullmatch(r"/anruf/[a-z0-9-]{2,30}\.(mp3|jpg|png|webmanifest)", p):       # Stimme und Bilder der Anruf-Seite, dieselben Dateien liegen auf der Homepage
+            datei = os.path.join(HERE, "docs", *p.split("/"))
+            art = {"mp3": "audio/mpeg", "jpg": "image/jpeg", "png": "image/png"}.get(p.rsplit(".", 1)[1], "application/manifest+json")
+            return self.send_file(datei, art) if os.path.exists(datei) else self.send(404, {"error": "Nicht gefunden"})
         if not self.authorized():
             return
-        p = self.path.split("?")[0]
         if p in ("/", "/index.html"):
             page = PAGE_HEAD + open(os.path.join(WEB, "index.html"), encoding="utf-8").read() + "</body></html>"
             return self.send(200, page, "text/html; charset=utf-8")
@@ -3103,6 +3130,10 @@ class Handler(BaseHTTPRequestHandler):
             if not bild:
                 return self.send(404, {"error": "Nicht gefunden"})
             return self.send(200, open(bild, "rb").read(), "image/jpeg", cache="max-age=86400")
+        if p == "/api/pc/bogen":           # Bilder-Übersicht: ein ganzes Video auf einen Blick
+            import pc_status
+            bogen = pc_status.bogen_von(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("name", [""])[0])
+            return self.send(200, open(bogen, "rb").read(), "image/jpeg", cache="max-age=86400") if bogen else self.send(404, {"error": "Nicht gefunden"})
         if p == "/api/pc/profil":          # neues Profilbild eines Kanals (assets/pc-kanaele), klein für die Zentrale
             bild = profil_klein(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("id", [""])[0])
             return self.send(200, bild, "image/png", cache="max-age=3600") if bild else self.send(404, {"error": "Nicht gefunden"})
@@ -3500,6 +3531,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403, {"error": FALSCHE_ADRESSE})
         if self.fremde_seite():
             return self.send(403, {"error": "Diese Anfrage kommt von einer fremden Seite. Bitte die Zentrale direkt öffnen."})
+        if path in ("/anruf/frage", "/anruf/antwort"):      # Anruf-Seite: ohne Passwort, nur mit dem Einmal-Code der Frage
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > 2048:
+                    return self.send(413, {"error": "Zu groß."})
+                data = json.loads(self.rfile.read(n) or b"{}") if n > 0 else {}
+                if not isinstance(data, dict):
+                    raise ValueError("kein Objekt")
+            except ValueError:
+                return self.send(400, {"error": "Kaputte Anfrage."})
+            antwort = anruf.frage(data.get("c")) if path == "/anruf/frage" else anruf.antwort_seite(data.get("c"), data.get("a"))
+            return self.send(200, antwort) if antwort else self.send(404, {"error": "Diese Frage ist schon beantwortet oder abgelaufen."})
         if not self.authorized():
             return
         if path == "/api/campaign/upload":
@@ -3562,6 +3605,7 @@ class Handler(BaseHTTPRequestHandler):
             if isinstance(data.get("eleven_key"), str):
                 changes["eleven_key"] = data["eleven_key"].strip()  # leer = ElevenLabs aus
                 stimmen.ausfall("")                                  # neuer Schlüssel: gleich wieder versuchen
+                guthaben.vergessen()
             for k in ("eleven_voice", "eleven_voice_warm"):
                 if isinstance(data.get(k), str):
                     vid = elevenlabs.voice_id(data[k])
@@ -4129,6 +4173,24 @@ class Handler(BaseHTTPRequestHandler):
                 changes["ntfy_topic"] = str(data["topic"]).strip()
             store.save_config(**changes)
             return self.send(200, {"ok": True, "push": push.overview(store.config())})
+        if p == "/api/anruf/settings":
+            changes = {}
+            if "on" in data:
+                changes["anruf_on"] = bool(data["on"])
+            try:
+                z = {**anruf.zeiten(store.config()), **{k: int(data[k]) for k in ("von", "we", "bis") if k in data}}
+            except (TypeError, ValueError):
+                return self.send(400, {"error": "Bitte eine Uhrzeit angeben."})
+            if not (6 <= z["von"] < z["bis"] <= 22 and 6 <= z["we"] < z["bis"]):
+                return self.send(400, {"error": "Angerufen wird zwischen 6 und 22 Uhr, und das Ende muss nach dem Anfang liegen."})
+            store.save_config(**changes, anruf_von=z["von"], anruf_we=z["we"], anruf_bis=z["bis"])
+            return self.send(200, {"ok": True, "anruf": anruf.overview(store.config())})
+        if p == "/api/anruf/probe":
+            if not push.settings()["topic"]:
+                return self.send(400, {"error": "Erst die Nachrichten aufs Handy einrichten (Karte darüber)."})
+            if not anruf.probe():
+                return self.send(502, {"error": "ntfy.sh war gerade nicht erreichbar. Bitte gleich noch einmal versuchen."})
+            return self.send(200, {"ok": True, "anruf": anruf.overview(store.config())})
         if p == "/api/push/test":
             try:
                 ok = push.send("Test aus der Shorts-Zentrale", "Klappt! Ab jetzt kommen hier Tagesbericht und wichtige Meldungen.",
@@ -4448,7 +4510,7 @@ def ki_ask(v, cfg):
                    {"action": "view", "label": "Ansehen", "url": push.link(base, "#zentrale/heute")}]
     else:
         text += "\nAntworten bitte in der Zentrale unter Heute (die Adresse der Zentrale kennt die App noch nicht)."
-    return push.send("Die KI fragt: Darf ich?", text, tags=["robot"], click=push.link(base, "#zentrale/heute"), priority=4, actions=actions)
+    return push.send("Die KI fragt: Darf ich?", text, tags=["robot"], click=push.link(base, "#zentrale/heute"), actions=actions)
 
 
 def beheben(lane_id, node_id):
@@ -4466,7 +4528,7 @@ def beheben(lane_id, node_id):
     sent = False
     try:
         sent = push.send(f"Beheben: {lane.get('name')}", hilfe.message(lane, node, did, errors), tags=["wrench"],
-                         click=push.link((cfg.get("base_url") or "").rstrip("/"), "#zentrale/heute"), priority=4, force=True)
+                         click=push.link((cfg.get("base_url") or "").rstrip("/"), "#zentrale/heute"), force=True)
     except Exception as e:  # ntfy nicht erreichbar: dann eben nur der Prompt
         store.log("warn", f"Beheben-Nachricht ging nicht raus: {e}")
     hilfe.record(store, {"at": store.now().isoformat(timespec="seconds"), "lane": lane["id"], "node": node.get("id"),
@@ -4493,6 +4555,11 @@ def kanalwunsch(name, idee):
 
 def main():
     store.init()
+    import durchblick_inbox
+    store._safe(durchblick_inbox.uhr_richten, 0)
+    neu, online = store._safe(durchblick_inbox.verlorene, ([], []))
+    if neu or online:
+        store.log("warn", f"Sicherung zurückgespielt: {len(neu)} geplante Videos fehlen, Server und PC liefern sie neu. {len(online)} sind wahrscheinlich schon online und kommen nicht noch einmal.")
     elevenlabs.MERKEN = store.path("stimmen")
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     ki.EXECUTOR = safe_run
@@ -4504,6 +4571,7 @@ def main():
     threading.Thread(target=clip_worker, daemon=True).start()
     threading.Thread(target=clipi_worker, daemon=True).start()
     threading.Thread(target=push_worker, daemon=True).start()
+    threading.Thread(target=anruf_worker, daemon=True).start()
     threading.Thread(target=relax_worker, daemon=True).start()
     threading.Thread(target=en_worker, daemon=True).start()
     threading.Thread(target=durchblick_worker, daemon=True).start()

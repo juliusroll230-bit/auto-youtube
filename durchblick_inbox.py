@@ -19,13 +19,16 @@ import shutil
 import time
 
 import kanal_lernen
+import kontingent
 import store
+import yt
 
 MAX_BYTES = 100 * 1024 * 1024
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 SLOTS_KEY = "durchblick_slots"          # Sendezeiten von Durchblick, Standard 10 und 16 Uhr
 DEFAULT_SLOTS = (10, 16)
 STATE_FILE = "durchblick_freigaben.json"
+FEHLT_FILE = "fehlt.json"            # {Video: Kanal}: der PC soll es noch einmal schicken (verlorene)
 VERSUCHE = 3                            # so oft wird ein Upload probiert, danach „fehler“
 ZU_SPAET = 3 * 3600                     # Platz länger verpasst (Server aus): neuer Platz statt alles auf einmal
 AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange behalten (TikTok nimmt sie von hier)
@@ -39,7 +42,7 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „skripte“: Ordner mit den Skripten, die der PC baut. Der Server zählt sie nur (skripte_offen), damit die Zentrale zeigt, wie viele bereitliegen.
 # „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
-    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de"},
+    "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de", "skripte": "pc/durchblick/skripte"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},
@@ -226,6 +229,9 @@ def _einordnen(name, meta):
     """Neues Video: wartet auf Julius (Kanal mit Freigabe, Prüfung nicht bestanden, für Kinder) oder bekommt den nächsten freien Sendeplatz."""
     kanal = meta["kanal"]
     meta["status"] = "wartet auf Freigabe"
+    start = store._safe(lambda: _start(name, meta), None)      # die ersten 3 Sekunden: nur ein Hinweis, hält nie ein Video auf
+    if start:
+        meta["start"] = start
     if einstellungen(kanal)["freigabe"]:
         store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
         return {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
@@ -237,6 +243,11 @@ def _einordnen(name, meta):
     meta["status"] = "geplant"
     store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
     return {"ok": True, "datei": name, "status": "geplant", "zeit": approve(name)["zeit"]}
+
+
+def _start(name, meta):
+    import videocheck
+    return videocheck.anfang(video_path(name), meta.get("saetze"))
 
 
 def valid_name(name):
@@ -270,7 +281,7 @@ def pending():
                 with open(os.path.join(inbox_dir(), fn), encoding="utf-8") as f:
                     meta = json.load(f)
                 out.append({"name": name, "titel": meta.get("titel", name), "beschreibung": meta.get("beschreibung", ""),
-                            "kanal": kanal_von(meta), **({"hinweis": meta["hinweis"]} if meta.get("hinweis") else {})})
+                            "kanal": kanal_von(meta), **{k: meta[k] for k in ("hinweis", "start") if meta.get(k)}})
     return out
 
 
@@ -311,6 +322,49 @@ def freier_platz(kanal, now, data, ohne=""):
     while t in belegt:
         t = next_slot(t, e["slots"], e["tage"], e["woche"])
     return t
+
+
+def uhr_richten():
+    """Einmal beim Start: Bis 24.12.2026 rechnete der Server in Weltzeit. Schon geplante Videos auf die richtige Stunde ziehen, sonst kämen
+    die neuen auf die freien Plätze davor und es ginge zwei Tage lang doppelt so viel raus. Danach findet es nichts mehr."""
+    n = 0
+    with store.LOCK:
+        data = store.read(STATE_FILE, {}) or {}
+        for v in data.values():
+            if v.get("status") != "geplant" or not v.get("zeit") or v.get("kanal", "durchblick") not in KANAELE:
+                continue
+            slots, neu = einstellungen(v.get("kanal", "durchblick"))["slots"], v["zeit"] - time.localtime(v["zeit"]).tm_gmtoff
+            if time.localtime(v["zeit"]).tm_hour not in slots and time.localtime(neu).tm_hour in slots:
+                v["zeit"], n = neu, n + 1
+        if n:
+            store.write(STATE_FILE, data)
+    return n
+
+
+def verlorene(now=None):
+    """Einmal beim Start: Videos, die noch raus sollten, deren Datei aber weg ist (nach dem Zurückspielen einer Sicherung, Videos stehen da nicht drin).
+    Lag ihre Sendezeit noch vor uns, vergisst die App sie: Der Server baut sie neu, der PC schickt sie noch einmal (stand, „fehlt“).
+    War die Zeit schon vorbei, sind sie sehr wahrscheinlich online: Die kommen nie ein zweites Mal. Gibt (neu, wohl_online)."""
+    now, neu, online = now or time.time(), {}, []
+    with store.LOCK:
+        data = store.read(STATE_FILE, {}) or {}
+        for n in [n for n, v in data.items() if v.get("status") == "geplant" and valid_name(n) and not os.path.exists(video_path(n))]:
+            if (data[n].get("zeit") or 0) > now:
+                neu[n] = data.pop(n).get("kanal", "durchblick")
+            else:
+                data[n].update(status="abgelehnt", fehler="Die Datei fehlt nach dem Zurückspielen der Sicherung. Das Video ist wahrscheinlich schon online.")
+                online.append(n)
+        for n in [f[:-5] for f in os.listdir(inbox_dir()) if f.endswith(".json")]:      # wartete noch auf deine Freigabe
+            if valid_name(n) and n not in data and n not in neu and not os.path.exists(video_path(n)):
+                neu[n] = kanal_von(store._safe(lambda n=n: meta_of(n), {}))
+        if neu or online:
+            store.write(STATE_FILE, data)
+            store.write(FEHLT_FILE, {**(store.read(FEHLT_FILE, {}) or {}), **{n: k for n, k in neu.items() if not KANAELE.get(k, {}).get("server")}})
+            for n in neu:
+                for e in (".json", ".jpg"):
+                    if os.path.exists(os.path.join(inbox_dir(), n + e)):
+                        os.remove(os.path.join(inbox_dir(), n + e))
+    return sorted(neu), sorted(online)
 
 
 def next_slot(now, slots, tage=(), jede=None):
@@ -399,6 +453,10 @@ def upload_due(upload_fn, now=None, zugang_da=None):
             mark(name, "hochgeladen", video_id=video_id, hochgeladen=now, fehler=None)
             done.append(name)
         except Exception as e:  # noqa: BLE001  ein Fehler stoppt nicht die anderen Videos
+            if yt.is_limit(e):      # für heute ist Schluss, das Video kann nichts dafür: morgen, ohne einen Versuch zu verbrauchen
+                mark(name, "geplant", fehler="YouTube nimmt heute nichts mehr an",
+                     zeit=freier_platz(kanal, kontingent.neu_um(now), store.read(STATE_FILE, {}) or {}, ohne=name))
+                continue
             n = int(v.get("versuche") or 0) + 1
             if n >= VERSUCHE:
                 mark(name, "fehler", fehler=str(e)[:200], versuche=n)
@@ -429,7 +487,7 @@ def aufraeumen(now=None):
         if os.path.exists(p) and now - os.path.getmtime(p) > AUFHEBEN:
             os.remove(p)
             weg += 1
-            for bild in (thumb_path(name), thumb_path(name + ".klein")):
+            for bild in (thumb_path(name), thumb_path(name + ".klein"), thumb_path(name + ".bogen")):
                 if os.path.exists(bild):
                     os.remove(bild)
     return weg
@@ -456,13 +514,13 @@ def stand():
     und die Gewinner (gewinner.py: davon macht der PC Varianten). Kanäle, die der Server baut, gehen den PC nichts an."""
     o = overview()
     alle = [fn[:-5] for fn in os.listdir(inbox_dir()) if fn.endswith(".json")] + list(store.read(STATE_FILE, {}) or {})
-    out = {}
+    out, fehlt = {}, store.read(FEHLT_FILE, {}) or {}
     for k in o["kanaele"]:
         if k["server"]:
             continue
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
         reihe = kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else []
-        out[k["id"]] = {"name": k["name"], "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
+        out[k["id"]] = {"name": k["name"], "fehlt": sorted(n for n, kanal in fehlt.items() if kanal == k["id"] and n not in alle), "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
                         "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": reihe, "anfang_b": kanal_lernen.zweite_anfaenge(k["id"], reihe) if reihe else [],
                         "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
     return out
@@ -501,10 +559,10 @@ def overview():
     rest = []
     for name, v in sorted(states.items(), key=lambda kv: -(kv[1].get("zeit") or 0)):
         try:
-            title = meta_of(name).get("titel", name)
+            meta = meta_of(name)
         except (OSError, ValueError):
-            title = name
-        rest.append({"name": name, "titel": title, **v, "kanal": v.get("kanal", "durchblick")})
+            meta = {}
+        rest.append({"name": name, "titel": meta.get("titel", name), "start": meta.get("start"), "da": os.path.exists(video_path(name)), **v, "kanal": v.get("kanal", "durchblick")})
     kanaele, namen = [], {w["name"] for w in waiting} | set(states)
     for k in KANAELE:
         mine = [v for v in rest if v["kanal"] == k]

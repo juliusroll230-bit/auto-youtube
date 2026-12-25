@@ -24,7 +24,7 @@ DATEI = os.path.join(ROOT, "docs", "pc.json")
 API = "https://www.googleapis.com/youtube/v3/"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id="
 KANAELE = {"schief": ("Schiefstadt", "ps1/skripte"), "stadt": ("In this town", "pc/stadt/skripte"), "nische": ("3D-Vergleiche", "pc/vergleich/skripte"),
-           "technik": ("Maschinen von innen", "pc/technik/skripte"),
+           "technik": ("Maschinen von innen", "pc/technik/skripte"), "durchblick": ("Durchblick", "pc/durchblick/skripte"),
            "reich": ("Klotz und Kohle", "ps1/lang"), "rich": ("Blocky Billions", "ps1/lang")}
 SUCHE_PAUSE, STILL = 20 * 3600, 5 * 86400      # Suche höchstens einmal am Tag, neu suchen nach 5 Tagen ohne neues Video (Kanal gewechselt)
 

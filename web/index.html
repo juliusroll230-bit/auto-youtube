@@ -2477,6 +2477,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           </div>
         </div>
       </div>
+      <div class="card" id="anrufCard">
+        <div class="card-h"><div><h2>Anruf aufs Handy</h2><div class="sub" id="anrufSub"></div></div></div>
+        <div class="card-b">
+          <ol class="push-steps" id="anrufSteps"></ol>
+          <div class="row" id="anrufActs"></div>
+          <div class="anr-l" id="anrufLog"></div>
+        </div>
+      </div>
       <div class="card" id="bkCard">
         <div class="card-h"><div><h2>Sicherungskopie</h2><div class="sub"></div></div></div>
         <div class="card-b"><p class="muted" id="bkSub" style="margin:0"></p></div>
@@ -2603,9 +2611,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           <div class="card">
             <div class="card-h"><div><h2>Stimme von ElevenLabs</h2><div class="sub">Sehr echte Sprecher-Stimme, geht vor Fish Audio</div></div><span class="pill" id="elStatus"></span></div>
             <form class="card-b form" id="elForm">
+              <div id="elGut" hidden><div class="bar"><i id="elGutBar"></i></div><p class="label num" id="elGutTxt" style="margin-top:6px"></p></div>
               <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), warten die neuen Kanäle, nur 60 Sekunden Wissen und Tiny Town Tales sprechen so lange mit der eingebauten Stimme.</p>
               <ol class="steps">
-                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen (Rechte: Text to Speech) und kopieren.</div></li>
+                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen und kopieren. Rechte: Text to Speech an, bei „User“ auf „Read“ (damit die App das Guthaben sieht).</div></li>
                 <li><div>In der <a href="https://elevenlabs.io/app/voice-library" target="_blank" rel="noopener">Voice Library</a> eine Stimme aussuchen, zu „My Voices“ hinzufügen und mit „Copy voice ID“ die ID kopieren.</div></li>
                 <li><div>Optional eine zweite, warme Stimme für Geschichten. Leer lassen, dann gilt die erste.</div></li>
               </ol>
@@ -5017,6 +5026,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, zbPcAn(d), (d.pc_status || {}).live && d.pc_status.kanal, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.yt_alt, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
     var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
     $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
+    var up = d.uploads_tag || {};      // alle Kanäle teilen sich 100 Uploads am Tag (kontingent.py)
+    if (up.heute || up.voll) $("zbCardSub").textContent += up.voll ? " · YouTube nimmt heute nichts mehr an, weiter ab " + up.neu + " Uhr" : " · Heute " + up.heute + " von " + up.von + " Uploads";
+    $("zbCardSub").title = up.von ? "YouTube lässt alle Kanäle zusammen " + up.von + " Videos am Tag hochladen. Ab " + up.neu + " Uhr zählt es von vorn." : "";
     if (board.dataset.k === key) return;
     board.dataset.k = key;
     clear(board);
@@ -5357,6 +5369,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var E = lernen.find(function (r) { return r.key === "einstieg"; }), best = E && E.values.length > 1 && E.values[0].chance >= 70 ? E.values[0] : null;
     var zeilen = R.map(function (r) { return [r.text, "aus " + r.videos + " Videos"]; });
     if (best) zeilen.push(["Bester erster Satz bisher: „" + best.value + "“, " + best.rel.toFixed(1).replace(".", ",") + "-mal so gut wie der Schnitt.", best.chance + " % sicher"]);
+    var T = lernen.find(function (r) { return r.key === "stimme"; });      // zwei Erzähler auf einem Kanal (stimmen.PC_TEST)
+    if (T && T.values.length > 1) zeilen.push(["Stimmen-Test: " + T.values.map(function (v) { return v.value + " (" + v.videos + (v.videos === 1 ? " Video)" : " Videos)"); }).join(" gegen ") + ".",
+      T.values[0].chance >= 80 ? T.values[0].value + " liegt vorn, " + T.values[0].chance + " % sicher" : "noch offen"]);
     if (V.length || zeilen.length) box.appendChild(h("div", { cls: "lf-lern" }, [h("b", { text: "Daraus gelernt" })].concat(zeilen.length ? zeilen.map(function (z) { return h("p", null, [z[0] + " ", h("small", { text: z[1] })]); })
       .concat([h("small", { text: "Skripte, die dazu passen, baut die App jetzt zuerst." })]) : [h("p", { text: "Noch keine Regel. Dafür brauche ich mindestens " + (D.ab || 10) + " Videos mit Kurve, jetzt sind es " + (D.videos || 0) + "." })])));
     if (alle > frei) {
@@ -7148,6 +7163,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var P = d.push || {}, acts = $("pushActs");
     if (!acts) return;
     renderSicherung(d.sicherung || {});
+    renderAnruf(d);
     $("pushSub").textContent = P.on ? "Tagesbericht um " + P.hour + " Uhr, Wichtiges sofort (höchstens 1 pro Stunde), sonntags um 18 Uhr der Wochenbericht" : "Ausgeschaltet. Es wird nichts gesendet.";
     $("pushTopic").textContent = P.topic || "–";
     var qr = $("pushQr");
@@ -7180,6 +7196,50 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       h("div", { cls: "row", style: "margin-top:10px" }, [own, ownB]),
       h("p", { cls: "hint", text: "Mit einem eigenen Thema kommen die Meldungen der Zentrale und Nachrichten von Claude in derselben ntfy-App an." })],
       P.on ? "an · " + P.hour + " Uhr" : "aus"));
+  }
+  // Anruf aufs Handy (anruf.py): klingelt über ntfy, wenn ohne Julius nichts weitergeht
+  function renderAnruf(d) {
+    var A = d.anruf || {}, acts = $("anrufActs");
+    if (A.von == null) return;
+    $("anrufSub").textContent = !A.on ? "Ausgeschaltet. Es klingelt nicht."
+      : A.ruhe ? "Du hast abgelehnt. Es klingelt frühestens " + whenTxt(new Date(A.ruhe * 1000)) + " wieder."
+      : "Montag bis Freitag ab " + A.von + " Uhr, am Wochenende ab " + A.we + " Uhr, immer bis " + A.bis + " Uhr. Höchstens 4-mal am Tag.";
+    var key = [A.on, A.von, A.we, A.bis, A.bereit, A.klang, S.live, JSON.stringify([A.offen, A.letzte])].join("|");
+    if (acts.dataset.k === key) return;
+    acts.dataset.k = key;
+    var steps = clear($("anrufSteps"));
+    [A.bereit ? "Die App ntfy ist schon eingerichtet." : "Richte zuerst die Karte „Nachrichten aufs Handy“ darüber ein: App ntfy laden, QR-Code scannen.",
+      "Tippe auf „Probe-Anruf“. Auf dem Handy steht dann „Zentrale ruft an“ mit Annehmen und Ablehnen. Nimm an, und die Stimme spricht.",
+      "Suche dir einen sanften Klingelton aus. Ist dein Handy stumm, bleibt es still."].forEach(function (t) { steps.appendChild(h("li", { text: t })); });
+    clear(acts);
+    var pr = h("button", { cls: "btn primary", type: "button", text: "Probe-Anruf" });
+    pr.disabled = !S.live || !A.bereit;
+    pr.addEventListener("click", function () {
+      pr.disabled = true;
+      api("api/anruf/probe", {}).then(function () { toast("Dein Handy klingelt gleich."); pr.disabled = false; soon(); }, function (e) { toast(e.message); pr.disabled = false; });
+    });
+    acts.appendChild(pr);
+    if (A.klang) acts.appendChild(h("a", { cls: "btn", href: A.klang, target: "_blank", rel: "noopener", text: "Klingelton aussuchen" }));
+    var save = function (body) { api("api/anruf/settings", body).then(function () { toast("Gespeichert"); soon(); }, function (e) { toast(e.message); soon(); }); };
+    var sw = h("button", { cls: "btn sm", type: "button", text: A.on ? "Anrufe ausschalten" : "Anrufe einschalten" });
+    sw.addEventListener("click", function () { save({ on: !A.on }); });
+    var felder = [["Montag bis Freitag ab", "von", 6, 21], ["Am Wochenende ab", "we", 6, 21], ["Immer bis", "bis", 7, 22]].map(function (x) {
+      var o = [], i;
+      for (i = x[2]; i <= x[3]; i++) o.push(h("option", { value: i, text: i + " Uhr" }));
+      var e = h("select", { id: "anruf-" + x[1] }, o);
+      e.value = String(A[x[1]]);
+      e.disabled = !S.live;
+      e.addEventListener("change", function () { var b = {}; b[x[1]] = Number(e.value); save(b); });
+      return h("div", { cls: "field" }, [h("label", { "for": "anruf-" + x[1], text: x[0] }), e]);
+    });
+    sw.disabled = !S.live;
+    acts.appendChild(uiFold("anruf-set", "Einstellungen", [h("div", { cls: "anr-z" }, felder), h("div", { cls: "row" }, [sw]),
+      h("p", { cls: "hint", text: "Das ist kein Anruf mit Telefonnummer und kostet nichts. Kurz nach dem Klingeln steht in einer leisen Nachricht, worum es geht. Dort kannst du auch unterwegs antworten." })],
+      A.on ? "an · " + A.von + " bis " + A.bis + " Uhr" : "aus"));
+    var log = clear($("anrufLog")), art = { ja: "Ja", nein: "Nein", erledigt: "hat sich erledigt" };
+    var zeile = function (f, was) { return f.kurz + ": " + was + " · " + whenTxt(new Date(f.zeit * 1000)); };
+    (A.offen || []).forEach(function (f) { log.appendChild(h("div", { cls: "todo", text: zeile(f, f.status === "abgelehnt" ? "abgelehnt, Antwort fehlt noch" : "wartet auf deine Antwort") })); });
+    (A.letzte || []).forEach(function (f) { log.appendChild(h("div", { text: zeile(f, art[f.status] || f.status) })); });
   }
   function renderShareList(d, list) {
     var box = $("shList"), ae = document.activeElement;
@@ -7233,8 +7293,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     cqCheck();
     pill($("credStatus"), d.has_client ? "ok" : "warn", d.has_client ? "Gespeichert" : "Fehlt");
     pill($("pxStatus"), d.has_stock ? "ok" : "warn", d.has_stock ? "Aktiv" : "Aus");
-    var el = d.eleven || {}; var elOn = el.has_key && el.voice;
-    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : (el.has_key ? "Stimme fehlt" : "Aus"));
+    var el = d.eleven || {}; var elOn = el.has_key; // die Stimme je Kanal steht in stimmen.py, eine feste braucht es nicht
+    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : "Aus");
+    var gut = el.guthaben || {}; $("elGut").hidden = !gut.text; $("elGutTxt").textContent = gut.text || "";
+    $("elGutBar").parentNode.hidden = gut.prozent == null; $("elGutBar").style.width = Math.max(1.5, gut.prozent || 0) + "%";
     if (document.activeElement !== $("elVoice")) $("elVoice").value = el.voice || "";
     if (document.activeElement !== $("elWarm")) $("elWarm").value = el.voice_warm || "";
     var fi = d.fish || {}; var fishOn = fi.has_key && fi.voice;
@@ -8317,15 +8379,28 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         ]));
       });
       $("dbSub").textContent = wait.length ? stNum(wait.length, "Video wartet", "Videos warten") + " auf deine Freigabe" : "Nichts wartet auf dich";
+      // Die ersten 3 Sekunden (videocheck.anfang) und die Bilder-Übersicht (pc_status.bogen_von), 25.12.2026
+      var start = function (v) { return !v.start ? "" : v.start.stark ? "Starker Anfang" : "Schwacher Anfang: " + v.start.punkte.join(" "); };
+      var bilder = function (row, v) {
+        var b = h("button", { type: "button", cls: "btn ghost sm", text: "Alle Bilder", "aria-expanded": "false" });
+        b.addEventListener("click", function () {
+          var da = row.nextSibling && row.nextSibling.classList && row.nextSibling.classList.contains("db-bogen") ? row.nextSibling : null;
+          if (da) da.remove();
+          else { var url = "api/pc/bogen?name=" + encodeURIComponent(v.name);
+            row.after(h("div", { cls: "db-bogen" }, [h("a", { href: url, target: "_blank", rel: "noopener", title: "Groß ansehen" }, [h("img", { src: url, alt: "Bilder aus dem Video „" + v.titel + "“, mit der Sekunde an jedem Bild" })])])); }
+          b.textContent = da ? "Alle Bilder" : "Bilder zu"; b.setAttribute("aria-expanded", String(!da));
+        });
+        return b;
+      };
       wait.forEach(function (v) {
         var row = h("div", { cls: "row" });
-        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: (kn[v.kanal] || "") + (v.hinweis ? " · " + v.hinweis : "") })]));
+        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: [kn[v.kanal], v.hinweis, start(v)].filter(Boolean).join(" · ") })]));
         row.appendChild(h("video", { controls: "", preload: "metadata", src: "durchblick/video/" + encodeURIComponent(v.name) + ".mp4", style: "width:100%;max-width:240px" }));
         var ok = h("button", { type: "button", cls: "btn primary", text: "Freigeben" });
         ok.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
         var no = h("button", { type: "button", cls: "btn ghost", text: "Ablehnen" });
         no.addEventListener("click", function () { api("api/durchblick/ablehnen", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
-        row.appendChild(h("div", null, [ok, no]));
+        row.appendChild(h("div", null, [ok, no, bilder(row, v)]));
         box.appendChild(row);
       });
       (D.verlinken || []).forEach(function (v) {
@@ -8339,7 +8414,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-        box.appendChild(h("div", { cls: "row", text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
+        var row = h("div", { cls: "row" }, [h("span", { text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") + (v.start && !v.start.stark ? " · " + start(v) : "") })]);
+        if (v.da && v.status === "geplant") row.appendChild(bilder(row, v));
+        if (v.status === "abgelehnt") {
+          var doch = h("button", { type: "button", cls: "btn sm", text: "Doch freigeben" });
+          doch.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
+          row.appendChild(doch);
+        }
+        box.appendChild(row);
       });
       var k = clear($("dbKey"));
       if (D.key_da) k.appendChild(h("div", { text: "Schlüssel ist angelegt. Zum Anzeigen klicken." }));
@@ -8843,7 +8925,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
     zuschauer: { name: "Zuschauer", subs: [["best", "Was am besten funktioniert", ["@Lernmodus", "@Was am besten", "@Thumbnails"]], ["kompass", "Nischen-Kompass", ["#kompass"]], ["vorbilder", "Vorbilder", ["#vorbilder"]], ["hook", "Hook-Prüfung", ["@Hook-Prüfung"]], ["binge", "Mehr Videos am Stück", ["#bgCard", "#kmCard"]], ["abschalten", "Wo sie abschalten", ["#zSetup", "#zData"]]] },
-    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
+    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#anrufCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
   };
   var ALIAS = { plan: "hauptkanal/plan", videos: "hauptkanal/videos", gepostet: "hauptkanal/videos", bestenliste: "hauptkanal/videos", sendeplan: "hauptkanal/plan", einreichen: "kampagnen/einreichen", community: "hauptkanal/community", posts: "hauptkanal/community" };
   var GICON = {
@@ -9248,6 +9330,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
     { q: "#pushCard", what: "Schickt dir Tagesbericht und wichtige Meldungen kostenlos aufs Handy, über die App ntfy.",
       st: function (d) { var P = d.push || {}; return P.on && P.topic ? ["ok", "Läuft", "Bericht um " + P.hour + " Uhr", P.pending ? stNum(P.pending, "Meldung wartet", "Meldungen warten") : null] : ["off", "Aus", "nichts wird gesendet"]; } },
+    { q: "#anrufCard", what: "Dein Handy klingelt, wenn ohne dich nichts weitergeht: ein Video wartet auf Freigabe, eine Verbindung ist weg oder der PC war lange aus. Du nimmst an, und eine Stimme sagt dir, was los ist.",
+      st: function (d) { var A = d.anruf || {}, n = (A.offen || []).length; return !A.on ? ["off", "Aus", "es klingelt nicht"] : !A.bereit ? ["todo", "Einrichten", "erst die App ntfy"] : A.ruhe ? ["ok", "Pause", "du hast abgelehnt"] : [n ? "todo" : "ok", n ? "Wartet auf dich" : "Läuft", A.probe === "ja" ? "Probe hat geklappt" : "Probe-Anruf steht noch aus"]; } },
     { q: "#bkCard", what: "Jede Nacht eine Kopie von Einstellungen, Verlauf und Lernstand. Geht die Festplatte kaputt, ist nicht alles weg.",
       st: function (d) { var B = d.sicherung || {}; return B.ok ? [B.pc_ok ? "ok" : "warn", B.pc_ok ? "Läuft" : "Nur am Server", stNum(B.anzahl, "Kopie", "Kopien")] : ["warn", "Fehlt", "die erste kommt heute Nacht"]; } },
     { q: "#abCard", what: "Späte Sendeplätze, die auf dem Hauptkanal kaum Aufrufe bekommen, gehen an Clipi für Kampagnen-Clips, die Geld bringen.",
@@ -10283,6 +10367,10 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .push-qr img { display: block; width: 100%; height: 100%; }
 .push-steps { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
 .push-steps code { word-break: break-all; background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; }
+.anr-z { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.anr-l { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.anr-l:empty { display: none; }
+.anr-l .todo { color: var(--ink); }
 @media (max-width: 640px) { .push-b { grid-template-columns: 1fr; } .push-qr { margin: 0 auto; } }
 /* Kampagnen-Vorschläge */
 .vs-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); }
@@ -10689,7 +10777,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
 .db-k{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
     .db-k:last-child{border-bottom:0}.db-kt b{display:block}.db-kt small{opacity:.65}.db-ks{display:flex;gap:16px;flex-wrap:wrap}
-    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
+    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-bogen{margin:2px 0 14px}.db-bogen img{display:block;width:100%;max-width:1110px;border-radius:12px}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
     .db-sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
     .zb-add { display: flex; flex-direction: column; gap: 8px; }
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
