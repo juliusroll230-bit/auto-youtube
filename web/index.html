@@ -7293,8 +7293,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     cqCheck();
     pill($("credStatus"), d.has_client ? "ok" : "warn", d.has_client ? "Gespeichert" : "Fehlt");
     pill($("pxStatus"), d.has_stock ? "ok" : "warn", d.has_stock ? "Aktiv" : "Aus");
-    var el = d.eleven || {}; var elOn = el.has_key && el.voice;
-    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : (el.has_key ? "Stimme fehlt" : "Aus"));
+    var el = d.eleven || {}; var elOn = el.has_key; // die Stimme je Kanal steht in stimmen.py, eine feste braucht es nicht
+    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : "Aus");
     var gut = el.guthaben || {}; $("elGut").hidden = !gut.text; $("elGutTxt").textContent = gut.text || "";
     $("elGutBar").parentNode.hidden = gut.prozent == null; $("elGutBar").style.width = Math.max(1.5, gut.prozent || 0) + "%";
     if (document.activeElement !== $("elVoice")) $("elVoice").value = el.voice || "";

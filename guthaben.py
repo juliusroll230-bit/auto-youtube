@@ -81,14 +81,14 @@ def stand():
     erster, letzter = d["punkte"][0], d["punkte"][-1]
     aus["tage"] = round((letzter[0] - erster[0]) / 86400, 1)
     if aus["tage"] < 1:
-        return {**aus, "text": text + (wann + "." if wann else "") + " Nach einem Tag weiß die App, ob das reicht."}
+        return {**aus, "text": text + wann + " Nach einem Tag weiß die App, ob das reicht."}
     tempo = (letzter[1] - erster[1]) / aus["tage"]
     leer = d["zeit"] + rest / tempo * 86400 if tempo > 0 else None
     aus["je_tag"] = round(tempo)
     aus["reicht"] = not (leer and d["neu_am"] and leer < d["neu_am"] - PUFFER * 86400)
     if aus["reicht"]:
         return {**aus, "text": text + (wann + ", das reicht." if wann else "")}
-    return {**aus, "leer_am": int(leer), "text": f"{text} Bei {_zahl(aus['je_tag'])} am Tag ist es am {_tag(leer)} leer.{wann}."}
+    return {**aus, "leer_am": int(leer), "text": f"{text} Bei {_zahl(aus['je_tag'])} am Tag ist es am {_tag(leer)} leer.{wann}"}
 
 
 def knapp(s):
