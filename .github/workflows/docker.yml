@@ -130,6 +130,8 @@ jobs:
         run: docker exec app python tests/kunden_server_test.py
       - name: Bereich Kunden (Browser, PC und Handy)
         run: docker exec app python tests/kunden_ui_test.py
+      - name: Schutz der Zugänge und Sicherungskopie
+        run: docker exec app python tests/schutz_test.py
       - name: Log bei Fehler
         if: failure()
         run: docker logs app
