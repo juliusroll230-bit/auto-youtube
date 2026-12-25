@@ -633,6 +633,13 @@ def aufraeumen(jetzt=None):
             _clip_setzen(c["id"], **{f: "" for f in weg})
 
 
+def offen():
+    """Was Julius im Bereich Kunden noch tun muss, als Zahl für den Schalter in der Seitenleiste."""
+    d = laden()
+    zahl = lambda liste, s: sum(x["status"] == s for x in liste)  # noqa: E731
+    return {"pruefen": zahl(d["clips"], "pruefen"), "fehler": zahl(d["clips"], "fehler") + zahl(d["videos"], "fehler")}
+
+
 def uebersicht(jetzt=None, seite=""):
     """Alles für die Zentrale, ohne Zugänge. Nur der Upload-Link enthält den geheimen Teil, den braucht Julius zum Verschicken."""
     jetzt, d = jetzt or store.now(), laden()

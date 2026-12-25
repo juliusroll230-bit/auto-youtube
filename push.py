@@ -100,8 +100,8 @@ def _save(p):
         store.write("state.json", st)
 
 
-def alert(key, text, tag="warning"):
-    """Merkt eine Sofort-Meldung vor (jede Sache nur einmal, erkannt an key)."""
+def alert(key, text, tag="warning", ziel="#kampagnen"):
+    """Merkt eine Sofort-Meldung vor (jede Sache nur einmal, erkannt an key). ziel: Seite der Zentrale beim Antippen."""
     s = settings()
     if not s["topic"] or not s["on"]:
         return False
@@ -112,7 +112,7 @@ def alert(key, text, tag="warning"):
         if key in seen:
             return False
         p["seen"] = (seen + [key])[-400:]
-        p["pending"] = (p.get("pending") or []) + [{"text": text, "tag": tag}]
+        p["pending"] = (p.get("pending") or []) + [{"text": text, "tag": tag, "ziel": ziel}]
         st["push"] = p
         store.write("state.json", st)
     return True
@@ -131,7 +131,7 @@ def flush(now=None, cfg=None):
     s = settings(cfg)
     title = pend[0]["text"].split(":")[0] if len(pend) == 1 else f"{len(pend)} Dinge brauchen dich"
     msg = "\n".join("• " + x["text"] for x in pend[:8]) + (f"\n… und {len(pend) - 8} weitere" if len(pend) > 8 else "")
-    if send(title, msg, tags=[pend[0]["tag"]], click=link(s["base"], "#kampagnen"), priority=4, cfg=cfg):
+    if send(title, msg, tags=[pend[0]["tag"]], click=link(s["base"], pend[0].get("ziel") or "#kampagnen"), priority=4, cfg=cfg):
         p = _st()
         p["pending"] = (p.get("pending") or [])[len(pend):]
         p["last_instant"] = now.isoformat(timespec="seconds")

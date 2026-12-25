@@ -30,6 +30,7 @@ import secrets
 import threading
 import time
 import traceback
+import types
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -51,8 +52,10 @@ import sicherung
 import videocheck
 import vorschlaege
 import binge
+import briefkasten
 import clips
 import comments
+import kunden
 import learn
 import money
 import social
@@ -80,6 +83,7 @@ SCRIPTS_REPO = os.environ.get("SCRIPTS_REPO", "").strip()
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 OAUTH_PAGE = os.environ.get("OAUTH_PAGE", "").strip() or (
     "https://{}.github.io/{}/oauth.html".format(*SCRIPTS_REPO.split("/", 1)) if "/" in SCRIPTS_REPO else "")
+briefkasten.SEITE = OAUTH_PAGE.rsplit("/", 1)[0] + "/hochladen.html" if OAUTH_PAGE else ""   # Upload-Seite für Kunden, gleiche öffentliche Adresse
 VERSION = {"sha": os.environ.get("APP_VERSION", "dev")[:7], "built": os.environ.get("APP_BUILT", "")}
 
 work_lock = threading.Lock()   # es läuft immer nur ein Upload gleichzeitig
@@ -1803,6 +1807,80 @@ def durchblick_worker():
         time.sleep(60)
 
 
+# --- Kunden (25.12.2026): eigener Bereich, getrennt von Julius' Kanälen --------------------------------------
+
+_kunden_schnitt_neu, _kunden_neu = threading.Event(), threading.Event()
+
+
+def kunden_schnitt():
+    """Baut den nächsten geänderten Clip neu oder schneidet das nächste Kundenvideo. True, wenn es etwas zu tun gab."""
+    c = kunden.naechster_umbau()
+    if c:
+        try:
+            kunden.umbau_fertig(c["id"])
+        except Exception:  # noqa: BLE001  steht als Hinweis am Clip
+            traceback.print_exc()
+        return True
+    v = kunden.naechstes()
+    if not v:
+        return False
+    try:
+        fertig = kunden.schneiden(v["id"], lambda text: kunden.video_setzen(v["id"], schritt=text))
+        n = len(fertig)
+        push.alert(f"kunden:{fertig[0]['id']}", f"Kunden: {n} neue{'s Kurzvideo wartet' if n == 1 else ' Kurzvideos warten'} auf deine Freigabe", tag="scissors", ziel="#kunden")
+    except Exception:  # noqa: BLE001  steht am Video
+        traceback.print_exc()
+        push.alert(f"kunden:{v['id']}:{time.time():.0f}", "Kunden: Ein Video ließ sich nicht schneiden, der Schnitt hat nicht geklappt", ziel="#kunden")
+    finally:
+        try:
+            kunden.video_setzen(v["id"], schritt="")
+        except KeyError:
+            pass
+    return True
+
+
+def kunden_schnitt_worker():
+    while True:
+        try:
+            if kunden_schnitt():
+                continue
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        _kunden_schnitt_neu.wait(20)
+        _kunden_schnitt_neu.clear()
+
+
+def kunden_minute():
+    """Postet freigegebene Clips, deren Sendeplatz da ist. Nichts geht ohne Freigabe raus."""
+    for k, c in kunden.senden():
+        if c["status"] == "fehler":
+            push.alert(f"kunden:{c['id']}:{c.get('frei_at')}", "Kunden: Ein freigegebenes Video ließ sich nicht posten", ziel="#kunden")
+
+
+def kunden_worker():
+    """Jede Minute posten, alle 2 Minuten nach angekommenen Videos sehen, einmal am Tag aufräumen."""
+    geholt = geraeumt = 0.0
+    while True:
+        try:
+            kunden_minute()
+            if time.time() - geholt > 120:
+                geholt = time.time()
+                briefkasten.nachsehen()
+                _kunden_schnitt_neu.set()
+            if time.time() - geraeumt > 86400:
+                geraeumt = time.time()
+                kunden.aufraeumen()
+                if store.config().get("drive_token"):
+                    briefkasten.aufraeumen()
+        except briefkasten.Fehler as e:
+            if e.code == 401:
+                push.alert(f"kunden:drive:{store.now():%Y-%m-%d}", "Kunden: Google Drive ist nicht mehr verbunden, Kunden können gerade nichts hochladen", ziel="#kunden")
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        _kunden_neu.wait(60)
+        _kunden_neu.clear()
+
+
 def en_worker():
     last_stats = 0.0
     last_brand = 0.0
@@ -3124,7 +3202,19 @@ class Handler(BaseHTTPRequestHandler):
             LAST["ablauf"] = dash["ablauf"]  # für den Knopf „Beheben“ (17.12.2026)
             dash["laeuft"] = store._safe(lambda: laeuft.zeigen(dash["ablauf"].get("kanaele") or []), {})  # Seite „Was läuft“ (24.12.2026)
             dash["hilfe"] = (store.read("hilfe.json", []) or [])[-5:]
+            dash["kunden_offen"] = store._safe(kunden.offen, {})   # nur zwei Zahlen für den Schalter, alles andere bleibt in #kunden
             return self.send(200, dash)
+        if p == "/api/kunden":
+            return self.send(200, {**kunden.uebersicht(seite=briefkasten.SEITE), "drive": {**briefkasten.stand(), "anmeldung": bool(OAUTH_PAGE and store.config().get("analytics_client_id"))}})
+        m = re.fullmatch(r"/kunden/(clip|bild)/([a-z0-9-]+)\.(?:mp4|jpg)", p)
+        if m:
+            return self.kunden_datei(m.group(1), m.group(2))
+        if p == "/api/kunden/qr.svg":
+            try:
+                k = kunden.kunde(self.frage("id"))
+            except KeyError:
+                return self.send(404, {"error": "Diesen Kunden gibt es nicht."})
+            return self.send(200, push.qr_svg(f"{briefkasten.SEITE}#{k['code']}"), "image/svg+xml")
         if p == "/api/live":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             try:
@@ -3204,6 +3294,8 @@ class Handler(BaseHTTPRequestHandler):
         nonce = (q.get("state", [""])[0]).split(".")[0]
         ok = nonce and status["oauth_states"].pop(nonce, None)
         kanal = ok.get("kanal") if isinstance(ok, dict) else None
+        if isinstance(ok, dict) and ok.get("drive"):
+            return self.drive_callback(q)
         if kanal:
             return self.zahlen_callback(kanal, q)
         note = ""
@@ -3228,6 +3320,128 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(303)
         self.send_header("Location", f"/?analytics={note}#zuschauer")
         self.end_headers()
+
+    def drive_callback(self, q):
+        """Google Drive für Kundenvideos: eigener Zugang, die Zuschauer-Daten bleiben, wie sie sind."""
+        note = "abgebrochen"
+        if not q.get("error"):
+            try:
+                cfg = store.config()
+                note = "ok" if briefkasten.verbinden(*yt.analytics_exchange(cfg["analytics_client_id"], cfg["analytics_client_secret"], OAUTH_PAGE, q.get("code", [""])[0])) else "pruefen"
+            except ValueError:
+                note = "haken"
+            except Exception as e:  # noqa: BLE001
+                store.log("error", f"Google Drive: Verbindung fehlgeschlagen ({type(e).__name__})")
+                note = "fehler"
+        self.send_response(303)
+        self.send_header("Location", f"/?drive={note}#kunden")
+        self.end_headers()
+
+    def frage(self, feld):
+        return urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get(feld, [""])[0]
+
+    def kunden_datei(self, art, cid):
+        try:
+            c = kunden.clip(cid)
+        except KeyError:
+            return self.send(404, {"error": "Nicht gefunden"})
+        pfad = c.get("datei" if art == "clip" else "bild") and kunden.pfad(c, c["datei" if art == "clip" else "bild"])
+        if not pfad or not os.path.exists(pfad):
+            return self.send(404, {"error": "Nicht mehr gespeichert"})
+        if art == "bild":
+            return self.send(200, open(pfad, "rb").read(), "image/jpeg", cache="max-age=3600")
+        self.send_file(pfad, "video/mp4", download=c["titel"] if self.frage("download") else None)
+
+    def kunden_upload(self):
+        """Video, das Julius selbst für einen Kunden hochlädt (Datei als Body)."""
+        n = int(self.headers.get("Content-Length") or 0)
+        gelesen = [0]
+        strom = types.SimpleNamespace(read=lambda k: gelesen.append(len(s := self.rfile.read(k))) or s)
+        try:
+            v = kunden.annehmen(self.frage("kunde"), strom, n, self.frage("filename"), self.frage("notiz"))
+        except (KeyError, ValueError) as e:
+            self.wegwerfen(n - sum(gelesen))   # sonst sieht der Browser nur „Verbindung weg“ statt der Meldung
+            return self.send(404 if isinstance(e, KeyError) else 400, {"error": "Diesen Kunden gibt es nicht." if isinstance(e, KeyError) else str(e)})
+        _kunden_schnitt_neu.set()
+        self.send(200, {"ok": True, "id": v["id"]})
+
+    def kunden_post(self, was, d):
+        """Alle Knöpfe im Bereich Kunden. Unbekannte Kunden, Videos und Clips: 404, falsche Eingaben: 400 mit einem klaren Satz."""
+        id_ = str(d.get("id") or "")
+        try:
+            if was == "neu":
+                k = kunden.neu(d.get("name"), d.get("aufruf") or "", d.get("text") or "")
+                briefkasten.wecken()
+                return self.send(200, {"ok": True, "id": k["id"]})
+            if was == "aendern":
+                if not isinstance(d.get("felder"), dict):
+                    raise ValueError("Es gibt nichts zu ändern.")
+                kunden.aendern(id_, d["felder"])
+            elif was == "link":
+                kunden.neuer_code(id_)
+                briefkasten.wecken()
+            elif was == "loeschen":
+                k, hinweis = kunden.kunde(id_), ""
+                kunden.loeschen(id_)
+                briefkasten.wecken()
+                try:
+                    briefkasten.kunde_weg(k)
+                except briefkasten.Fehler:
+                    hinweis = "Der Ordner dieses Kunden liegt noch in deinem Google Drive unter „Kundenvideos“. Bitte dort von Hand löschen."
+                return self.send(200, {"ok": True, "hinweis": hinweis})
+            elif was == "buffer":
+                if d.get("key"):
+                    kunden.buffer_verbinden(id_, str(d["key"]).strip())
+                else:
+                    kunden.buffer_trennen(id_)
+            elif was == "video":
+                fn = {"nochmal": kunden.video_nochmal, "loeschen": kunden.video_loeschen}.get(d.get("was"))
+                if not fn:
+                    raise ValueError("Das geht hier nicht.")
+                fn(id_)
+                _kunden_schnitt_neu.set()
+            elif was == "clip":
+                self.kunden_clip(id_, d)
+            elif was == "drive":
+                return self.kunden_drive(d)
+            else:
+                return self.send(404, {"error": "Nicht gefunden"})
+        except KeyError:
+            return self.send(404, {"error": "Das gibt es nicht mehr. Bitte die Seite neu laden."})
+        except (ValueError, TypeError) as e:
+            return self.send(400, {"error": str(e) if isinstance(e, ValueError) else "Ungültige Angabe."})
+        self.send(200, {"ok": True})
+
+    def kunden_clip(self, cid, d):
+        was = d.get("was")
+        if was == "aendern":
+            kunden.clip_aendern(cid, {f: d[f] for f in ("titel", "text") if f in d})
+        elif was == "neubauen":
+            kunden.umbauen(cid, d.get("haken"), d.get("worte"))
+            _kunden_schnitt_neu.set()
+        elif was in ("freigeben", "jetzt"):
+            kunden.freigeben(cid, sofort=was == "jetzt")
+            _kunden_neu.set()
+        elif was in ("ablehnen", "zurueck"):
+            (kunden.ablehnen if was == "ablehnen" else kunden.zuruecknehmen)(cid)
+        else:
+            raise ValueError("Das geht hier nicht.")
+
+    def kunden_drive(self, d):
+        if d.get("was") == "trennen":
+            briefkasten.trennen()
+            return self.send(200, {"ok": True})
+        if d.get("was") == "test":
+            return self.send(200, {"ok": briefkasten.selbsttest()})
+        cfg, origin = store.config(), str(d.get("origin", ""))
+        if not (cfg["analytics_client_id"] and cfg["analytics_client_secret"] and OAUTH_PAGE):
+            raise ValueError("Zuerst die Google-Anmeldung unter Auswertung > Zuschauer einrichten.")
+        if d.get("was") != "start" or not re.fullmatch(r"https?://[\w.\-\[\]:]+", origin):
+            raise ValueError("Ungültige Adresse.")
+        nonce = secrets.token_urlsafe(16)
+        status["oauth_states"] = {**dict(list(status["oauth_states"].items())[-5:]), nonce: {"origin": origin, "drive": True}}
+        state = nonce + "." + base64.urlsafe_b64encode(origin.encode()).decode().rstrip("=")
+        self.send(200, {"url": yt.analytics_auth_url(cfg["analytics_client_id"], OAUTH_PAGE, state, briefkasten.SCOPE)})
 
     def zahlen_callback(self, kanal, q):
         """Zuschauer-Zahlen eines weiteren Kanals (dranbleiben.py): nur merken, wenn bei Google der richtige Kanal gewählt wurde."""
@@ -3506,9 +3720,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.campaign_upload()
         if path == "/api/musik/upload":
             return self.musik_upload()
+        if path == "/api/kunden/upload":
+            return self.kunden_upload()
         if path == "/api/whop/logo":
             return self.whop_logo()
         p, data = self.path, self.body()
+        if p.startswith("/api/kunden/"):
+            return self.kunden_post(p[len("/api/kunden/"):], data if isinstance(data, dict) else {})
         if p in ("/api/durchblick/key", "/api/durchblick/freigeben", "/api/durchblick/ablehnen", "/api/pc/kanal", "/api/pc/verlinkt"):
             import durchblick_inbox as di
             if p == "/api/pc/kanal":
@@ -4500,6 +4718,9 @@ def main():
     ki.PUSH_ALERT = push.alert
     store.LISTENERS.append(live_push)
     clips.stale_cleanup()
+    kunden.nach_neustart()
+    for faden in (briefkasten.hoeren, kunden_worker, kunden_schnitt_worker):
+        threading.Thread(target=faden, daemon=True).start()
     threading.Thread(target=scheduler, daemon=True).start()
     threading.Thread(target=clip_worker, daemon=True).start()
     threading.Thread(target=clipi_worker, daemon=True).start()
