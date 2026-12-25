@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Upload-Seite für Kunden. Gegenstück in der Zentrale: briefkasten.py (dort steht der ganze Weg). Der geheime Teil steht hinter dem # und verlässt das Gerät nie lesbar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; media-src blob:; connect-src https://ntfy.sh https://*.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="format-detection" content="telephone=no">
+<title>Videos hochladen</title>
+<meta property="og:title" content="Videos hochladen">
+<meta property="og:description" content="Videos auswählen, fertig. Ohne Anmeldung, ohne App.">
+<meta property="og:image" content="https://juliusroll230-bit.github.io/auto-youtube/assets/hochladen.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A84FF'/%3E%3Cpath d='M16 22V10m-5 5 5-5 5 5' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Inter Display"; src: url("film/assets/fonts/InterDisplay-SemiBold.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B0C; --ink: #F5F5F7; --ink-2: #B4B4BA; --ink-3: #8E8E94; --linie: rgba(255,255,255,.10); --glas: rgba(255,255,255,.045); --glas-2: rgba(255,255,255,.08);
+    --blau: #0A84FF; --gruen: #30D158; --rot: #FF7B72; --gelb: #FFD60A;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --gross: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Segoe UI", Roboto, sans-serif;
+    --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { margin: 0; min-height: 100dvh; color: var(--ink); font: 17px/1.5 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before, body::after { content: ""; position: fixed; z-index: -1; width: 90vmax; height: 90vmax; border-radius: 50%; pointer-events: none; }
+  body::before { left: -35vmax; top: -55vmax; background: radial-gradient(closest-side, rgba(10,132,255,.22), transparent); animation: treiben 24s ease-in-out infinite alternate; }
+  body::after { right: -45vmax; bottom: -60vmax; background: radial-gradient(closest-side, rgba(94,92,230,.17), transparent); animation: treiben 30s ease-in-out infinite alternate-reverse; }
+  @keyframes treiben { to { transform: translate3d(9vmax, 6vmax, 0) scale(1.12); } }
+  main { width: 100%; max-width: 600px; margin: 0 auto; padding: calc(44px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+  @media (min-width: 700px) { main { padding-top: 88px; } }
+
+  header { text-align: center; margin-bottom: 26px; }
+  h1 { margin: 0; font: 700 clamp(34px, 9.4vw, 50px)/1.06 var(--gross); letter-spacing: -.035em; overflow-wrap: anywhere; text-wrap: balance; }
+  header p { margin: 10px 0 0; color: var(--ink-2); font-size: 18px; text-wrap: balance; }
+
+  .karte { position: relative; border: 1px solid var(--linie); border-radius: 30px; background: var(--glas); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 70px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); padding: 12px; }
+  button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; }
+
+  .zone { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 40px 16px 34px; border: 0; border-radius: 20px; background: none; text-align: center; transition: background .3s, transform .3s var(--ease); }
+  .zone:active { transform: scale(.985); }
+  .kreis { display: grid; place-items: center; position: relative; width: 84px; height: 84px; margin-bottom: 14px; border-radius: 50%; background: linear-gradient(180deg, #3FA0FF, #0A73E0); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 14px 34px rgba(10,132,255,.38); }
+  .kreis svg { width: 36px; height: 36px; transition: transform .5s var(--ease); }
+  .kreis::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(10,132,255,.7); animation: ring 2.8s var(--ease) infinite; }
+  @keyframes ring { to { transform: scale(1.55); opacity: 0; } }
+  .zone b { font: 600 23px/1.25 var(--gross); letter-spacing: -.02em; }
+  .zone small { color: var(--ink-2); font-size: 15px; text-wrap: balance; }
+  @media (hover: hover) { .zone:hover { background: rgba(255,255,255,.03); } .zone:hover .kreis svg { transform: translateY(-4px); } }
+  .ziehen .karte { border-color: var(--blau); background: rgba(10,132,255,.12); }
+  .ziehen .kreis svg { transform: translateY(-6px); }
+
+  .warten { display: grid; justify-items: center; gap: 4px; padding: 46px 20px 42px; text-align: center; }
+  .warten i { width: 34px; height: 34px; margin-bottom: 14px; border-radius: 50%; border: 3px solid rgba(255,255,255,.14); border-top-color: var(--blau); animation: dreh .9s linear infinite; }
+  .warten.still i { border: 0; width: 12px; height: 12px; margin: 10px 0 20px; background: var(--gelb); animation: puls 1.8s ease-in-out infinite; }
+  @keyframes dreh { to { transform: rotate(1turn); } }
+  @keyframes puls { 50% { opacity: .35; transform: scale(.8); } }
+  .warten b, .fertig b { font: 600 22px/1.3 var(--gross); letter-spacing: -.02em; }
+  .warten span, .fertig span { color: var(--ink-2); max-width: 24em; text-wrap: balance; }
+
+  .lauf { padding: 14px 12px 16px; }
+  .lauf p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lauf p span { color: var(--ink-2); font-weight: 400; }
+  .bahn { height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .bahn i { display: block; height: 100%; border-radius: 6px; background: var(--blau); transform: translateX(-100%); transition: transform .5s linear; }
+
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 10px; border-radius: 20px; background: var(--glas); animation: rein .5s var(--ease) both; }
+  @keyframes rein { from { opacity: 0; transform: translateY(10px); } }
+  .bildchen { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 13px; background: var(--glas-2); color: var(--ink-3); overflow: hidden; }
+  .bildchen svg { width: 24px; height: 24px; }
+  .bildchen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+  .bildchen video.da { opacity: 1; }
+  .titel { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: block; color: var(--ink-3); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  li[data-s="fehler"] .meta { color: var(--rot); } li[data-s="da"] .meta { color: var(--gruen); }
+  .rund { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--ink-3); transition: background .2s, color .2s; }
+  .rund svg { width: 20px; height: 20px; }
+  @media (hover: hover) { .rund:hover { background: var(--glas-2); color: var(--ink); } }
+  .haken { width: 26px; height: 26px; margin: 0 9px; color: var(--gruen); }
+  li input { grid-column: 1 / -1; width: 100%; margin-top: 10px; padding: 12px 14px; border: 1px solid transparent; border-radius: 13px; background: rgba(0,0,0,.28); color: var(--ink); font: inherit; font-size: 16px; transition: border-color .2s; }
+  li input::placeholder { color: var(--ink-3); opacity: 1; }
+  li input:focus { border-color: var(--blau); outline: none; }
+
+  .unten { display: grid; gap: 10px; padding: 12px 0 0; }
+  .knopf { min-height: 54px; padding: 14px 22px; border: 0; border-radius: 18px; background: var(--blau); color: #fff; font-weight: 600; font-size: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.22); transition: transform .25s var(--ease), filter .2s; }
+  .knopf.zwei { background: var(--glas-2); color: var(--ink); font-size: 17px; }
+  .knopf:active { transform: scale(.975); }
+  @media (hover: hover) { .knopf:hover { filter: brightness(1.1); } }
+  .hinweis { margin: 2px 12px 8px; color: var(--ink-3); font-size: 14px; line-height: 1.45; text-align: center; text-wrap: balance; }
+
+  .fertig { display: grid; justify-items: center; gap: 4px; padding: 42px 20px 30px; text-align: center; }
+  .fertig svg { width: 88px; height: 88px; margin-bottom: 16px; fill: none; stroke: var(--gruen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .fertig circle { stroke-dasharray: 151; animation: strich .7s var(--ease) both; transform: rotate(-90deg); transform-origin: center; }
+  .fertig path { stroke-width: 3.6; stroke-dasharray: 34; animation: strich .45s .45s var(--ease) both; }
+  @keyframes strich { from { stroke-dashoffset: 151; } to { stroke-dashoffset: 0; } }
+
+  details { margin-top: 12px; border: 1px solid var(--linie); border-radius: 22px; background: rgba(255,255,255,.025); }
+  .karte + details { margin-top: 22px; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 20px; border-radius: 22px; font-weight: 600; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; width: 16px; height: 16px; color: var(--ink-3); transition: transform .35s var(--ease); }
+  details[open] summary svg { transform: rotate(180deg); }
+  details > div { padding: 0 20px 18px; color: var(--ink-2); font-size: 16px; }
+  details ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 14px; }
+  details ol li { all: unset; display: grid; grid-template-columns: 30px 1fr; counter-increment: n; }
+  details ol li::before { content: counter(n); color: var(--blau); font: 600 17px/1.5 var(--gross); }
+  details strong { display: block; color: var(--ink); font-weight: 600; }
+  details p { margin: 0 0 10px; } details p:last-child { margin: 0; }
+  footer { margin-top: 26px; text-align: center; font-size: 14px; }
+  footer a { color: var(--ink-3); }
+  .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .kreis::after { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="name">Videos hochladen</h1>
+    <p id="unter">Auswählen, fertig. Den Rest machen wir.</p>
+  </header>
+
+  <section class="karte" id="karte" aria-label="Videos hochladen">
+    <div class="warten" id="warten"><i></i><b id="warten-titel">Einen Moment</b><span id="warten-text">Gleich geht es los.</span></div>
+
+    <button class="zone" id="zone" type="button" hidden>
+      <span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span>
+      <b>Videos auswählen</b>
+      <small>Vom Handy oder Computer, bis 4 GB je Video</small>
+    </button>
+
+    <div class="lauf" id="lauf" hidden><p><b id="lauf-titel"></b><span id="lauf-rest"></span></p><div class="bahn" id="bahn" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+
+    <div class="fertig" id="fertig" hidden>
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15.5 26.8 7.2 7.2 14-15"/></svg>
+      <b>Alles angekommen</b><span id="fertig-text"></span>
+    </div>
+
+    <ul id="liste" hidden></ul>
+
+    <div class="unten" id="unten" hidden>
+      <button class="knopf" id="los" type="button"></button>
+      <button class="knopf zwei" id="mehr" type="button"></button>
+      <p class="hinweis" id="hinweis"></p>
+    </div>
+    <input id="datei" type="file" accept="video/*" multiple hidden>
+    <p class="nur-vorlesen" aria-live="polite" id="ansage"></p>
+  </section>
+
+  <details>
+    <summary>5 Tipps für starke Videos<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+    <div><ol>
+      <li><span><strong>Sofort mittendrin anfangen</strong>Keine Begrüßung, kein Intro. Der erste Satz macht neugierig: „Er bekam einen Gratis-Kaffee. Er kam nie wieder.“</span></li>
+      <li><span><strong>Die Antwort erst am Ende verraten</strong>Erst zeigen, was passiert ist, dann rätseln, zum Schluss auflösen: „Der Kaffee war kalt.“</span></li>
+      <li><span><strong>Hochkant filmen und nah rangehen</strong>Hände, Gesichter und Details wirken stärker als ein ganzer Raum.</span></li>
+      <li><span><strong>Licht von vorne, Ton aus der Nähe</strong>Am besten am Fenster stehen und das Handy höchstens einen Meter weit weg halten.</span></li>
+      <li><span><strong>Nichts selbst schneiden</strong>Lieber ein paar Minuten am Stück filmen. Die besten Stellen suchen wir heraus.</span></li>
+    </ol></div>
+  </details>
+  <details>
+    <summary>Was passiert mit den Videos?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+    <div>
+      <p>Sie gehen über eine verschlüsselte Verbindung in unseren geschützten Google-Speicher und von dort auf unseren eigenen Server. Öffentlich sind sie dort nicht.</p>
+      <p>Aus den Aufnahmen schneiden wir Kurzvideos. Veröffentlicht wird nur, was vorher von Hand geprüft und freigegeben wurde.</p>
+      <p>Die Kopie bei Google löschen wir 14 Tage nach dem Abholen. Auf Wunsch löschen wir alles sofort, eine kurze Nachricht reicht.</p>
+    </div>
+  </details>
+  <footer><a href="datenschutz.html#hochladen">Datenschutz</a></footer>
+  <noscript><p class="hinweis">Zum Hochladen muss JavaScript im Browser eingeschaltet sein.</p></noscript>
+</main>
+
+<template id="zeile">
+  <li>
+    <span class="bildchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 11 6-3.5v9L15 13"/></svg></span>
+    <span><span class="titel"></span><span class="meta"></span></span>
+    <button class="rund" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <svg class="haken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+    <input type="text" maxlength="300" enterkeyhint="done" placeholder="Worum geht es? (freiwillig)">
+  </li>
+</template>
+
+<script>
+"use strict";
+const NTFY = "https://ntfy.sh";
+const STUECK = 8 * 1024 * 1024;      // Google will Vielfache von 256 KB
+const TAKT = 1000;                   // eine Sekunde, im Test kürzer
+const code = location.hash.slice(1);
+const $ = id => document.getElementById(id);
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const bytes = text => new TextEncoder().encode(text);
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
+const sha = daten => crypto.subtle.digest("SHA-256", daten);
+class Absage extends Error {}        // ein klarer Grund für den Kunden, nochmal versuchen hilft nicht von selbst
+
+/* --- Nachrichten: verschlüsselt über ntfy, genauso wie packen/auspacken in briefkasten.py --- */
+let hin, her, schluessel, ohr;
+const offen = new Map();             // Frage -> wer auf die Antwort wartet
+
+async function packen(daten) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const geheim = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: bytes("an") }, schluessel, bytes(JSON.stringify(daten))));
+  return btoa(String.fromCharCode(...iv, ...geheim)).replace(/\+/g, "-").replace(/\//g, "_");
+}
+async function auspacken(text) {
+  const b = Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12), additionalData: bytes("ab") }, schluessel, b.slice(12))));
+}
+function horchen() {
+  if (ohr) ohr.close();
+  const meins = ohr = new EventSource(`${NTFY}/${her}/sse?since=10m`);
+  meins.onmessage = async e => {
+    try {
+      const a = await auspacken(JSON.parse(e.data).message);
+      if (offen.has(a.zu)) { offen.get(a.zu)(a); offen.delete(a.zu); }
+    } catch { /* nicht für uns */ }
+  };
+  meins.onerror = () => { if (meins.readyState === 2) setTimeout(() => { if (ohr === meins) horchen(); }, 5 * TAKT); };
+}
+async function frage(daten, versuche = 3) {
+  const id = hex(crypto.getRandomValues(new Uint8Array(9)));
+  const antwort = new Promise(r => offen.set(id, r));
+  for (let i = 1; i <= versuche; i++) {
+    try { await fetch(`${NTFY}/${hin}`, { method: "POST", body: await packen({ ...daten, id }) }); } catch { /* Funkloch, gleich nochmal */ }
+    const a = await Promise.race([antwort, warte((6 + 4 * i) * TAKT)]);
+    if (a) { if (a.fehler) throw new Absage(a.fehler); return a; }
+  }
+  offen.delete(id);
+  throw new Error("stumm");
+}
+
+/* --- Hochladen: direkt zu Google, in Stücken, übersteht Funklöcher und das Schließen der Seite --- */
+const merken = {                     // halbe Uploads überleben das Schließen der Seite (Google hält sie eine Woche)
+  lies: f => { try { const m = JSON.parse(localStorage.getItem("kv:" + f)); return m && Date.now() - m.zeit < 6 * 864e5 ? m : null; } catch { return null; } },
+  schreib: (f, m) => { try { localStorage.setItem("kv:" + f, JSON.stringify(m)); } catch { /* privater Modus */ } },
+  weg: f => { try { localStorage.removeItem("kv:" + f); } catch { /* egal */ } },
+};
+async function finger(d) {           // erkennt dieselbe Datei wieder
+  const k = 65536, teile = await Promise.all([d.slice(0, k), d.slice(-k)].map(async t => hex(await sha(await t.arrayBuffer()))));
+  return hex(await sha(bytes([d.name, d.size, ...teile].join("|"))));
+}
+function put(url, teil, bereich, fortschritt) {
+  return new Promise(fertig => {
+    const x = new XMLHttpRequest();
+    let uhr;
+    const wach = () => { clearTimeout(uhr); uhr = setTimeout(() => x.abort(), 60 * TAKT); };   // tote Leitung erkennen
+    x.open("PUT", url);
+    x.setRequestHeader("Content-Range", bereich);
+    x.upload.onprogress = e => { wach(); fortschritt?.(e.loaded); };
+    x.onloadend = () => { clearTimeout(uhr); fertig(x); };
+    wach();
+    x.send(teil);
+  });
+}
+const da = x => { const r = x.getAllResponseHeaders().match(/^range:\s*bytes=0-(\d+)/im); return r ? +r[1] + 1 : null; };
+
+async function pause(v, text, n) {
+  v.status = "pause"; v.text = text; zeichne();
+  await Promise.race([warte(Math.min(30, 2 ** n) * TAKT), new Promise(r => addEventListener("online", r, { once: true }))]);
+}
+async function hochladen(v) {
+  const f = await finger(v.datei), n = v.datei.size;
+  let m = merken.lies(f), pruefen = !!m, pech = 0, neu = 0;
+  while (true) {
+    if (!m) {
+      try {
+        const a = await frage({ art: "platz", name: v.datei.name, groesse: n, typ: v.datei.type, notiz: v.notiz });
+        m = { url: a.url, video: a.video, von: 0, zeit: Date.now() };
+        merken.schreib(f, m);
+      } catch (e) {
+        if (e instanceof Absage) throw e;
+        await pause(v, "Unser Empfang antwortet gerade nicht. Gleich geht es weiter.", pech++);
+        continue;
+      }
+    }
+    const bis = Math.min(n, m.von + STUECK);
+    const x = pruefen ? await put(m.url, null, `bytes */${n}`)
+      : await put(m.url, v.datei.slice(m.von, bis), `bytes ${m.von}-${bis - 1}/${n}`, l => { v.status = "laedt"; v.fertig = Math.min(n, m.von + l); zeichne(); });
+    if (x.status === 200 || x.status === 201) break;
+    if (x.status === 308) {
+      m.von = da(x) ?? (pruefen ? m.von : bis);
+      if (!pruefen) pech = 0;
+      pruefen = false;
+      v.status = "laedt"; v.fertig = m.von;
+      merken.schreib(f, m); zeichne();
+    } else if ((x.status === 404 || x.status === 410) && neu++ < 2) {      // Google kennt den Upload nicht mehr: von vorn
+      merken.weg(f); m = null; pruefen = false;
+    } else if (x.status === 0 || x.status === 408 || x.status === 429 || x.status >= 500) {
+      pruefen = true;
+      await pause(v, "Verbindung unterbrochen. Gleich geht es weiter.", pech++);
+    } else {
+      merken.weg(f);
+      throw new Absage("Der Upload wurde abgelehnt. Bitte nochmal versuchen.");
+    }
+  }
+  merken.weg(f);
+  frage({ art: "fertig", video: m.video }, 1).catch(() => {});             // nur damit es schneller geht, gefunden wird es auch so
+}
+
+/* --- Liste und Anzeige --- */
+let bereit = false, laeuft = false, wach = null, proben = [];
+const videos = [];
+const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+const mb = b => b >= 1e9 ? (b / 1e9).toFixed(1).replace(".", ",") + " GB" : Math.max(1, Math.round(b / 1e6)) + " MB";
+const sag = t => { if ($("ansage").textContent !== t) $("ansage").textContent = t; };
+
+function dazu(dateien) {
+  if (!bereit) return;
+  if (videos.length && videos.every(v => v.status === "da")) leeren();
+  for (const datei of dateien) {
+    const li = $("zeile").content.firstElementChild.cloneNode(true), v = { datei, li, notiz: "", status: "neu", fertig: 0, text: "", dauer: "" };
+    li.querySelector(".titel").textContent = datei.name;
+    const weg = li.querySelector(".rund");
+    weg.setAttribute("aria-label", `${datei.name} entfernen`);
+    weg.onclick = () => { videos.splice(videos.indexOf(v), 1); URL.revokeObjectURL(film.src); li.remove(); zeichne(); };
+    li.querySelector("input").oninput = e => { v.notiz = e.target.value; };
+    li.querySelector("input").setAttribute("aria-label", `Worum geht es in ${datei.name}?`);
+    const film = document.createElement("video");
+    Object.assign(film, { muted: true, playsInline: true, preload: "metadata", tabIndex: -1 });
+    film.onloadeddata = () => film.classList.add("da");
+    film.onloadedmetadata = () => { if (isFinite(film.duration)) { v.dauer = `${Math.floor(film.duration / 60)}:${String(Math.floor(film.duration % 60)).padStart(2, "0")}`; zeichne(); } };
+    film.src = URL.createObjectURL(datei) + "#t=0.5";
+    li.querySelector(".bildchen").append(film);
+    $("liste").append(li);
+    videos.push(v);
+  }
+  zeichne();
+}
+function leeren() { videos.length = 0; $("liste").replaceChildren(); }
+
+function rest() {                    // wie lange noch, aus dem Tempo der letzten 20 Sekunden
+  const jetzt = Date.now(), summe = videos.reduce((s, v) => s + v.fertig, 0);
+  if (!proben.length || jetzt - proben.at(-1)[0] > 500) proben.push([jetzt, summe]);
+  proben = proben.filter(p => jetzt - p[0] < 20000);
+  const [t, b] = proben[0], tempo = (summe - b) / (jetzt - t);
+  if (!(tempo > 0) || jetzt - t < 3000) return "";
+  const sek = videos.reduce((s, v) => s + (["laedt", "pause", "wartet"].includes(v.status) ? v.datei.size - v.fertig : 0), 0) / tempo / 1000;
+  return sek < 60 ? "unter 1 Minute" : sek < 5400 ? `noch ca. ${Math.round(sek / 60)} Min.` : `noch ca. ${Math.round(sek / 3600)} Std.`;
+}
+function zeichne() {
+  const mit = s => videos.filter(v => s.includes(v.status)), neu = mit(["neu"]).length, aktiv = mit(["laedt", "pause", "wartet"]).length, fertig = mit(["da"]).length;
+  const alles = videos.length > 0 && fertig === videos.length;
+  for (const v of videos) {
+    const groesse = [v.dauer, mb(v.datei.size)].filter(Boolean).join(" · ");
+    v.li.dataset.s = v.status;
+    v.li.querySelector(".meta").textContent = { neu: groesse, wartet: "Wartet", laedt: `${Math.floor(v.fertig / Math.max(1, v.datei.size) * 100)} % von ${mb(v.datei.size)}`, da: "Angekommen" }[v.status] ?? v.text;
+    v.li.querySelector("input").hidden = v.status !== "neu";
+    v.li.querySelector(".rund").hidden = !["neu", "wartet", "fehler"].includes(v.status);
+    v.li.querySelector(".haken").toggleAttribute("hidden", v.status !== "da");
+  }
+  $("warten").hidden = bereit;
+  $("zone").hidden = !bereit || videos.length > 0;
+  $("liste").hidden = !videos.length || alles;
+  $("fertig").hidden = !alles;
+  $("fertig-text").textContent = `${zahl(videos.length, "Video ist", "Videos sind")} da. Danke! Diese Seite kann jetzt zu.`;
+  $("unten").hidden = !videos.length;
+  $("los").hidden = !neu && !(mit(["fehler"]).length && !aktiv);
+  $("los").textContent = neu ? `${zahl(neu, "Video", "Videos")} hochladen` : "Nochmal versuchen";
+  $("mehr").textContent = alles ? "Weitere Videos hochladen" : "Noch mehr auswählen";
+  $("hinweis").textContent = aktiv ? "Bitte diese Seite offen lassen, bis alles angekommen ist." : neu ? "Bitte nur Aufnahmen, auf denen alle erkennbaren Personen einverstanden sind." : "";
+  $("hinweis").hidden = !$("hinweis").textContent;
+
+  const n = aktiv + fertig + mit(["fehler"]).length, b = videos.filter(v => v.status !== "neu");
+  const teil = b.reduce((s, v) => s + (v.status === "da" ? v.datei.size : v.fertig), 0) / Math.max(1, b.reduce((s, v) => s + v.datei.size, 0));
+  $("lauf").hidden = alles || !n;
+  $("lauf-titel").textContent = aktiv ? (n > 1 ? `Video ${Math.min(n, n - aktiv + 1)} von ${n}` : "Wird hochgeladen") : `${fertig} von ${n} angekommen`;
+  $("lauf-rest").textContent = aktiv ? [`${Math.floor(teil * 100)} %`, rest()].filter(Boolean).join(" · ") : "";
+  $("bahn").firstElementChild.style.transform = `translateX(${teil * 100 - 100}%)`;
+  $("bahn").setAttribute("aria-valuenow", Math.floor(teil * 100));
+  document.title = aktiv ? `${Math.floor(teil * 100)} % · Videos hochladen` : alles ? "Angekommen ✓" : "Videos hochladen";
+  if (alles) sag("Alles angekommen."); else if (aktiv) sag(`Upload läuft, ${Math.floor(teil * 4) * 25} Prozent.`);
+}
+async function wachbleiben() {       // das Handy soll mitten im Upload nicht ausgehen
+  try { if (laeuft && document.visibilityState === "visible") wach = await navigator.wakeLock?.request("screen"); } catch { /* nicht überall möglich */ }
+}
+async function los() {
+  for (const v of videos) if (v.status === "neu" || v.status === "fehler") Object.assign(v, { status: "wartet", fertig: 0 });
+  zeichne();
+  if (laeuft) return;
+  laeuft = true; proben = [];
+  wachbleiben();
+  let v;
+  while ((v = videos.find(x => x.status === "wartet"))) {
+    v.status = "laedt"; zeichne();
+    try { await hochladen(v); v.status = "da"; } catch (e) { v.status = "fehler"; v.text = e instanceof Absage ? e.message : "Diese Datei ließ sich nicht lesen. Bitte nochmal auswählen."; }
+    v.fertig = v.status === "da" ? v.datei.size : 0;
+    zeichne();
+  }
+  laeuft = false;
+  wach?.release().catch(() => {}); wach = null;
+}
+
+/* --- Bedienung --- */
+$("zone").onclick = () => $("datei").click();
+$("mehr").onclick = () => { if (videos.every(v => v.status === "da")) { leeren(); zeichne(); } $("datei").click(); };
+$("los").onclick = los;
+$("datei").onchange = e => { dazu(e.target.files); e.target.value = ""; };
+let tiefe = 0;
+addEventListener("dragenter", () => { if (bereit) document.body.classList.toggle("ziehen", ++tiefe > 0); });
+addEventListener("dragleave", () => document.body.classList.toggle("ziehen", (tiefe = Math.max(0, tiefe - 1)) > 0));
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); tiefe = 0; document.body.classList.remove("ziehen"); dazu(e.dataTransfer.files); });
+addEventListener("beforeunload", e => { if (laeuft) e.preventDefault(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { wachbleiben(); if (ohr?.readyState === 2) horchen(); } });
+addEventListener("hashchange", () => location.reload());
+
+/* --- Start --- */
+function melde(titel, text, still) {
+  $("warten-titel").textContent = titel; $("warten-text").textContent = text;
+  $("warten").classList.toggle("still", still);
+  sag(titel);
+}
+(async () => {
+  if (!/^[\w-]{20,80}$/.test(code)) return melde("Dieser Link ist unvollständig", "Bitte den ganzen Link aus der Nachricht antippen oder kopieren.", true);
+  if (!crypto.subtle || !window.EventSource) return melde("Dieser Browser ist zu alt", "Bitte den Link in Chrome, Safari, Edge oder Firefox öffnen.", true);
+  const [a, b, k] = await Promise.all(["an", "ab", "key"].map(z => sha(bytes(`${code}|${z}`))));
+  hin = "kv-" + hex(a).slice(0, 40); her = "kv-" + hex(b).slice(0, 40);
+  schluessel = await crypto.subtle.importKey("raw", k, "AES-GCM", false, ["encrypt", "decrypt"]);
+  horchen();
+  for (let n = 0; ; n++) {
+    try {
+      const a = await frage({ art: "hallo" }, 2);
+      $("name").textContent = a.name;
+      bereit = true;
+      return zeichne();
+    } catch (e) {
+      if (e instanceof Absage) melde("Gleich ist es so weit", e.message, true);
+      else melde("Unser Empfang antwortet gerade nicht", "Diese Seite versucht es von selbst weiter. Dauert es länger, gibt es vielleicht schon einen neueren Link.", true);
+      await warte(Math.min(300, 10 * 2 ** n) * TAKT);
+    }
+  }
+})();
+</script>
+</body>
+</html>

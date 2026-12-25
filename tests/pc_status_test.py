@@ -83,6 +83,17 @@ if shutil.which("ffmpeg"):
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=green:s=108x192:d=2", di.video_path("kugeln-0001")], check=True)
     p = ps.bild_von("kugeln-0001")
     assert p and p.endswith(".klein.jpg") and ps.bild_von("kugeln-0001") == p
+    # Bilder-Übersicht: hoch 12 Bilder in 2 Reihen, quer 20 in 4, einmal gebaut, beim Aufräumen mit weg
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=320x180:d=12:r=10", di.video_path("reich-0001-quer")], check=True)
+    b, q = ps.bogen_von("kugeln-0001"), ps.bogen_von("reich-0001-quer")
+    assert Image.open(b).size == (1122, 658) and Image.open(q).size == (1236, 570), (Image.open(b).size, Image.open(q).size)
+    px = Image.open(b).convert("RGB")
+    assert all(px.getpixel((6 + i * 186 + 90, 6 + j * 326 + 200))[1] > 90 for i in range(6) for j in range(2)), "alle zwölf Felder sind gefüllt"
+    vorher = os.path.getmtime(b)
+    assert ps.bogen_von("kugeln-0001") == b and os.path.getmtime(b) == vorher
+    assert ps.bogen_von("../../etc/passwd") is None and ps.bogen_von("gibts-nicht") is None
+    open(di.video_path("kaputt-0001-x"), "wb").write(b"kein Video")
+    assert ps.bogen_von("kaputt-0001-x") is None and not [n for n in os.listdir(di.inbox_dir()) if n.endswith(".teil")]
 
 # HTTP: Meldung nur mit Schlüssel, Bild nur für Angemeldete
 srv = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
@@ -106,6 +117,10 @@ assert call("/api/pc/bild")[0] == 401
 s, b = call("/api/pc/bild", Authorization=basic)
 assert s == 200 and b[:2] == b"\xff\xd8"
 assert call("/api/pc/bild?name=..%2f..%2fconfig", Authorization=basic)[0] == 404
+assert call("/api/pc/bogen?name=kugeln-0001")[0] == 401 and call("/api/pc/bogen?name=..%2f..%2fconfig", Authorization=basic)[0] == 404
+if shutil.which("ffmpeg"):
+    s, b = call("/api/pc/bogen?name=kugeln-0001", Authorization=basic)
+    assert s == 200 and b[:3] == b"\xff\xd8\xff"
 s, b = call("/api/pc/profil?id=technik", Authorization=basic)   # unser Profilbild, klein
 assert s == 200 and b[:4] == b"\x89PNG" and len(b) < 80_000, (s, len(b))
 assert call("/api/pc/profil?id=technik")[0] == 401

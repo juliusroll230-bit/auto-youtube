@@ -1,11 +1,12 @@
 # Videokanäle auf dem PC
 
-Hier entstehen Blender-Videos für vier Kanäle. Rendern und Abgeben macht `pc/bauen.py`, das Hochladen macht danach die Zentrale. Sprich mit Julius Deutsch, kurz und einfach.
+Hier entstehen Blender-Videos für fünf Kanäle. Rendern und Abgeben macht `pc/bauen.py`, das Hochladen macht danach die Zentrale. Sprich mit Julius Deutsch, kurz und einfach.
 
 ## Wer macht was
 - **stadt-autor** (Sonnet): schreibt Geschichten für „In this town“ (Englisch). Anleitung: `pc/agenten/stadt.md`
 - **nische-autor** (Sonnet): schreibt 3D-Vergleiche (Englisch). Anleitung: `pc/agenten/nische.md`
 - Machine Marrow (Maschinen von innen, Englisch, `technik-…`): die Skripte schreibt Claude im Repo. Anleitung: `pc/agenten/technik.md`
+- Durchblick (Wissen in 3D, Deutsch, `durchblick-…`): die Skripte schreibt Claude im Repo. Anleitung: `pc/agenten/durchblick.md`
 - **pruefer** (Opus): prüft die Arbeit der beiden und schreibt oder repariert Code. Schreibt selbst keine Skripte.
 - Kugel-Mühle: braucht keinen Agenten und keine Tokens, jede Nummer ist ein neues Video.
 

@@ -5,7 +5,10 @@ Jede Nacht ab 3 Uhr packt die App alle Einstellungen, den Verlauf und den Lernst
 eine zweite Fassung (`pc/sichern.py`). In der zweiten Fassung stehen KEINE Zugänge: keine Tokens, Schlüssel oder Passwörter.
 Nach einem Plattenschaden müssen darum nur die Kanäle neu verbunden werden, alles andere ist da.
 
-Zurückspielen: App anhalten, ZIP in den Datenordner entpacken, App starten.
+Zurückspielen: App anhalten, ZIP in den leeren Datenordner entpacken, App starten (tests/sicherung_zurueck_test.py macht genau das).
+Videos stehen nicht drin. Beim Start merkt die App das (durchblick_inbox.verlorene): Was noch nicht dran war, baut der Server neu oder der PC
+schickt es noch einmal, was schon dran war, geht nie doppelt raus. Bei der Fassung vom PC danach: Kanäle neu verbinden, Schlüssel neu eintragen.
+Videos, die in Clipi hochgeladen waren, muss Julius noch einmal hochladen.
 """
 import datetime as dt
 import io
@@ -14,6 +17,7 @@ import os
 import re
 import zipfile
 
+import kunden
 import store
 
 ORDNER = "sicherung"
@@ -32,9 +36,10 @@ def _name(tag):
 
 
 def dateien():
-    """Alle .json im Datenordner als (Pfad, Name im ZIP), ohne die Sicherungen selbst."""
+    """Alle .json im Datenordner als (Pfad, Name im ZIP), ohne die Sicherungen selbst und ohne den Ordner der Kundenvideos
+    (Mitschriften und Schnittpläne: die App löscht sie nach festen Fristen, eine Kopie würde das aushebeln)."""
     for wurzel, ordner, namen in os.walk(store.DATA):
-        ordner[:] = sorted(o for o in ordner if not (wurzel == store.DATA and o == ORDNER) and not o.startswith("."))
+        ordner[:] = sorted(o for o in ordner if not (wurzel == store.DATA and o in (ORDNER, kunden.ORDNER)) and not o.startswith("."))
         for n in sorted(namen):
             p = os.path.join(wurzel, n)
             if n.endswith(".json") and not os.path.islink(p) and os.path.getsize(p) <= MAX_DATEI:

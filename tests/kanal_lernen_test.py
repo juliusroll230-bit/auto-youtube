@@ -98,6 +98,19 @@ assert fs["gut"]["rel"] > 1.05 > 0.95 > fs["schwach"]["rel"], fs
 gleich = learn.feature_scores([P(None, i) for i in range(4)] + [P(50, 5)], jetzt)["hook"]
 assert abs(gleich["schwach"]["rel"] - 1) < 1e-6, "zu wenig Zahlen: niemand wird bestraft"
 assert learn.video_score(1000, 72) == 1000 and learn.video_score(1000, 72, None, 9) == 1400 and learn.video_score(1000, 72, None, 0.1) == 700
+# 10. Zwei Erzähler auf einem Kanal: Wie viel angesehen wird, zählt zur Hälfte mit. Ohne Test gibt es die Zeile nicht
+import stimmen
+S_ = lambda wer, gesehen, i, n=1000: {"titel": "Das Haus", "stimme": wer, "aufrufe": n, "gesehen": gesehen, "zeit": now - (4 + i / 10) * 86400}
+w = kl.auswerten({"schief": [S_("Finn", 90, i) for i in range(4)] + [S_("Julian", 70, i) for i in range(4)]}, now)
+assert w["stimme"]["Finn"]["rel"] > 1.05 > .95 > w["stimme"]["Julian"]["rel"] and [z["key"] for z in kl.tabelle(w)] == ["titel", "einstieg", "stimme"], w["stimme"]
+assert not kl.auswerten({"schief": [S_(None, 90, 1), S_(None, 80, 2)]}, now)["stimme"]
+stimmen.PC_TEST = {"schief": ["julian", "finn"], "reich": ["finn"]}
+assert kl.erzaehler("reich") is None and kl.erzaehler("schief") == "julian"
+for nm, kan, wer in (("schief-0901-a", "schief", "julian"), ("schief-0902-b", "schief", None), ("kindheit-0901-c", "kindheit", "finn")):
+    di.store_file(nm, "json", json.dumps({"datei": nm, "kanal": kan, "titel": nm, **({"erzaehler": wer} if wer else {})}).encode())
+open(os.path.join(di.inbox_dir(), "kaputt.json"), "w").write("{")
+assert kl.erzaehler("schief") == "finn", "Julian hat schon eins, das wartet noch; andere Kanäle und kaputte Dateien zählen nicht"
+os.remove(os.path.join(di.inbox_dir(), "kaputt.json"))
 # 9. Jedes fertige Skript hat einen zweiten Titel anderer Art, sonst lernt der Kanal nichts
 import glob
 for p in sum((glob.glob(os.path.join(ROOT, g, "*.json")) for g in ("pc/technik/skripte", "pc/stadt/skripte", "pc/vergleich/skripte", "ps1/skripte")), []):

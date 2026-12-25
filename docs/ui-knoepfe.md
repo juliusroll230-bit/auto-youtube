@@ -145,6 +145,10 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 |---|---|---|
 | Nachrichten aufs Handy: „Test senden“ | A | bleibt |
 | Nachrichten an/aus, Uhrzeit Tagesbericht, Neues Thema erzeugen | B | Bereich „Einstellungen“ der Karte |
+| Anruf aufs Handy: „Probe-Anruf“, „Klingelton aussuchen“ | A | bleiben |
+| Anrufe ein-/ausschalten, drei Uhrzeiten | B | Bereich „Einstellungen“ der Karte |
+| Anruf aufs Handy: „Probe-Anruf“ | A | bleibt |
+| Anrufe an/aus, Handy (Android/iPhone), Uhrzeiten | B | Bereich „Einstellungen“ der Karte |
 | Hauptkanal: „Jetzt verbinden“ | A | bleibt, solange nicht verbunden |
 | Hauptkanal: „Verbindung ansehen“ | B | ⋯ an der Karte |
 | Clip-Kanal und Quiet Corner: Trennen, Pausieren, „Jetzt bauen und hochladen“ | B | ⋯ an der Karte |
@@ -193,6 +197,7 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 ## Seit 22.12.2026: PC-Videos und TikTok-Konten
 
 - Kanäle > PC-Videos: je Kanal die Schalter „Hochladen“ und „Erst mich fragen“ (A), sonst nur „Freigeben“/„Ablehnen“, wenn etwas wartet.
+- Fertige Videos: je Video „Alle Bilder“ (A, klappt den Bogen auf, Antippen öffnet ihn groß).
   Seit 23.12.2026: bei Shorts aus langen Geschichten „Studio öffnen“ und „Erledigt“ (A), nur solange das Feld „Ähnliches Video“ noch fehlt.
 - Kanäle > Insta & TikTok, Karte „TikTok-Konten“: je Konto Quelle, Anzahl am Tag und „Posten“ (A), oben „Konten neu laden“ (nur mit Buffer).
 
@@ -201,3 +206,14 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 - Zentrale > Was läuft: kein Knopf außer „Kanäle freigeben“ (A), und der nur, solange ein Kanal seine Zuschauer-Zahlen noch nicht freigegeben hat.
   Er öffnet das Seitenfenster: je Kanal „Freigeben“ (führt zu Google, nur lesen). Danach steht dort „Freigegeben“, nach dem letzten Kanal verschwindet der Knopf auf der Seite.
 - Videos und Kurven auf der Seite sind Links zu YouTube, keine Knöpfe.
+
+## Seit 25.12.2026: Bereich Kunden
+
+Eigene Welt neben den eigenen Kanälen. Der Umschalter „Meine Kanäle / Kunden“ (A) steht am PC oben in der Seitenleiste, am Handy oben in der Leiste. In jeder Welt ist nur ihre eigene Navigation zu sehen, die Reiter der eigenen Kanäle haben keinen Knopf mehr als vorher (nur den Umschalter).
+
+- Überblick: „Kunde hinzufügen“ (A), je Kunde eine Karte zum Antippen, „Google Drive verbinden“ (A, nur solange nicht verbunden). „Nochmal prüfen“ und „Trennen“ im „⋯“ (B).
+- Kunde, Kopf: „Upload-Link kopieren“ (A, am Handy unter Videos), „⋯“ mit „Neuen Upload-Link erstellen“ und „Kunde löschen“ (B, mit Rückfrage).
+- Freigabe: je Kurzvideo „Freigeben“ und „Ablehnen“ (A). „Text im Video ändern“ ist aufklappbar (B), „Freigeben und sofort posten“ und Herunterladen im „⋯“ (B).
+- Videos: „Per WhatsApp schicken“ (A), „Nachricht kopieren“, „QR-Code zeigen“, Ablagefläche zum Selbst-Hochladen. Je Video höchstens ein Knopf, „Weitere Kurzvideos schneiden“ und „Video löschen“ im „⋯“ (B).
+- Geplant & online: „Zurücknehmen“ (A), „Jetzt gleich posten“ im „⋯“ (B).
+- Einstellungen: Konto verbinden (A, nur solange nicht verbunden) und die Regler für Länge, Anzahl, Sendezeiten, Tage, Sprache. Alles speichert sich selbst.

@@ -1,5 +1,39 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Kunden-Service: Videos für andere schneiden und posten (seit 25.12.2026, Julius' Wunsch)
+
+Julius 25.12.: Kunden laden Videos ganz einfach hoch, die App schneidet daraus Kurzvideos, er gibt frei, dann geht alles von selbst online. „Wirklich eine klare Unterteilung“, „das muss perfekt sein“, „die sollen keinen Zugriff auf die Zentrale haben“.
+
+- **Getrennt von allem anderen:** eigener Speicher (`kunden.json`, Ordner `kunden/`), eigene Welt in der Zentrale (Umschalter „Meine Kanäle / Kunden“, `#kunden/<id>/<reiter>`, alles mit `kw`/`KW` in `web/index.html`).
+  Kunden-Clips nie in `state.json`, `clips`, Lernmodus oder auf Julius' Kanäle. Im Dashboard steht nur die Zahl `kunden_offen`, in Push-Nachrichten nie ein Kundenname.
+- **Hochladen** (`docs/hochladen.html`, `briefkasten.py`): Der Kunde öffnet seinen Link auf GitHub Pages, die Datei geht direkt aus dem Browser in Julius' Google Drive (Zugriff nur auf selbst angelegte Dateien, `drive.file`).
+  Die Zentrale ist von außen nicht erreichbar, darum sprechen Seite und Zentrale verschlüsselt über ntfy.sh. Der geheime Teil steht im Link hinter `#`, nie in Logs oder ins Repo. Zweiter Weg: Julius lädt selbst unter „Videos“ hoch.
+- **Schnitt** (`kundenschnitt.py`): Begrüßung, Pausen und „ähm“ raus, offene Frage nach vorn, alle 2 bis 3 s neuer Ausschnitt, Gesicht bleibt im Bild, große Untertitel, Satz des Kunden am Ende. Nie zwei Themen in einem Video (`themen`).
+  Kein Wort wird dazuerfunden. Textkorrekturen bauen nur die Schrift neu (`neu_bauen`).
+- **Posten:** nur freigegebene Clips, nur zu den Sendezeiten des Kunden, nur über **sein eigenes** Buffer-Konto (Buffer erst ab 18). Kommt keine Antwort von Buffer, steht der Clip auf „Unklar“ und wird nie von selbst nochmal gepostet.
+- **Aufräumen:** Drive-Kopie 14 Tage nach dem Holen, Original 7 Tage nach der letzten Entscheidung, Clips 30 Tage. Ändert sich das, auch `docs/datenschutz.html` anpassen.
+  Der Ordner `kunden/` (Mitschriften, Schnittpläne) kommt in keine Sicherung (`sicherung.dateien`), sonst blieben dort Kopien liegen.
+- Noch nicht gebaut: Bilder statt Videos, Freigabe durch den Kunden, eigene Farben je Kunde, Musik unter der Sprache, KI-Auswahl der Stellen (die Texte gingen dann an einen fremden Dienst).
+- Tests: `tests/kunden_test.py`, `briefkasten_test.py`, `hochladen_test.py`, `kundenschnitt_test.py`, `kunden_server_test.py`, `kunden_ui_test.py` (Google, Buffer und ntfy.sh nachgebaut in `tests/kunden_ersatz.py`, nie echt senden).
+
+## Weihnachts-Paket: Anruf, Guthaben, Durchblick, Stimmen-Test, Prüfungen (seit 25.12.2026, Julius: „am besten jetzt alles bauen, was du kannst“)
+
+- **Anruf aufs Handy** (`anruf.py`, `docs/anruf.html`, `docs/klingelton.html`, Karte „Nachrichten aufs Handy“): Muss Julius etwas entscheiden, klingelt ntfy. Julius 24./25.12.: die Nachricht zeigt nur, **wer** anruft,
+  mit „Annehmen“ und „Ablehnen“, worum es geht sagt erst die Stimme danach, **stumm heißt still**, sanfter Klingelton statt Piepen. Darum Priorität 4 fürs Klingeln (nie 5, die übergeht „stumm“), 2 für stille Nachrichten.
+  Nach 25 s ohne Antwort wird daraus eine stille Nachricht mit Inhalt und Ja/Nein. **Knöpfe (25.12., Julius: „kann bei der Nachricht oder der Website kein Ja oder Nein sehen“):** Android klappt Knöpfe in der Leiste ein, darum öffnet ein Tipp auf das Klingeln den Anruf mit zwei großen Knöpfen und ein Tipp auf die stille Nachricht die ntfy-App (dort sind Ja und Nein immer zu sehen, also kein `click`). Ja und Nein stehen auf der Anruf-Seite immer, unten fest. ntfy.sh nimmt von fremden Webseiten nichts an, nicht noch einmal versuchen. Höchstens 4 Anrufe am Tag, 20 Minuten Abstand, Mo bis Fr ab 14, sonst ab 10, bis 20 Uhr. Neuer Anlass: nur in `anruf.py`, nie `push.send` mit hoher Priorität.
+- **Guthaben von ElevenLabs** (`guthaben.py`, Karte „Stimme von ElevenLabs“): Rest, Tempo am Tag, reicht es bis zum neuen Guthaben, Warnung über `push.alert`. Der Schlüssel braucht bei „User“ das Recht „Read“.
+- **Deutsche Zeit:** `store.py` stellt die ganze App auf `Europe/Berlin` (der Container läuft in UTC, die PC-Kanäle sendeten im Winter eine Stunde zu spät), `durchblick_inbox.uhr_richten()` rückt alte Pläne gerade.
+- **Durchblick rendert wie die anderen PC-Kanäle** (`pc/durchblick/`, Anleitung `pc/agenten/durchblick.md`): 2 am Tag, Stimme Kevin, live im Baukasten, jedes Video wartet auf Julius' Ja.
+  **Tägliche Aufgabe:** in `pc/durchblick/skripte/` unter 14 ungesendeten bis zu 3 neue am Tag (`titel_b`, `anfang_b`, jede Zahl mit zwei Quellen, `pc/pruefen.py`).
+- **Stimmen-Test auf einem PC- oder Server-Kanal** (`stimmen.PC_TEST`): Liste der Stimmen je Kanal, erst `JE_STIMME` (10) Videos je Stimme, dann die, bei der die Leute länger bleiben (`stimmen.erzaehler`, `kanal_lernen.erzaehler`).
+  Neue Stimme: Zeile in `VOICES`, Name in `PC_TEST`. Heute nur Schiefstadt (Julian), die neue Stimme wählt Julius.
+- **Prüfung der ersten 3 Sekunden** (`videocheck.anfang`): schwarzes oder stehendes Bild, Stille, zu später erster Satz. Ergebnis am Video in der Liste, hält nichts auf.
+- **Alle Bilder eines Videos** (`pc_status.bogen_von`, `GET /api/pc/bogen`, Knopf „Alle Bilder“): zum schnellen Freigeben ohne Abspielen.
+- **100 Uploads am Tag für alle Kanäle zusammen** (`kontingent.py`, neuer Tag um 9 Uhr deutscher Zeit): `yt.upload` zählt, Clipi lässt den anderen ihre Plätze (`store.clipi_room`), sagt YouTube „voll“, wartet das Video ohne Fehlversuch.
+- **Sicherung zurückspielen** (`durchblick_inbox.verlorene`, beim Start): geplante Videos ohne Datei. Lag der Platz noch vor uns, kommt es neu (`fehlt`, der PC schickt es mit `bauen.nochmal` noch einmal), lag er hinter uns, bleibt es weg (vielleicht schon online, nie doppelt).
+- Alter Pixel-Code wird erst geladen, wenn ein Pixel-Kanal ihn braucht (erste Seite nach dem Start: 2 statt 13 s).
+- Tests: `anruf_test`, `guthaben_test`, `uhrzeit_test`, `durchblick_pc_test`, `stimmen_test`, `videocheck_test`, `kontingent_test`, `sicherung_zurueck_test` (alle in `tests/`).
+
 ## Dein PC live im Baukasten (seit 24.12.2026, Julius' Wunsch)
 
 Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn es zwischen den Apps läuft, was das für ein Video ist.“
@@ -106,9 +140,12 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
 - **Zentrale:** `durchblick_inbox.KANAELE` nennt Kanäle, Sendezeiten und ob Julius freigibt (nur Durchblick). Annahme `POST /api/pc/inbox`, Vorrat `/api/pc/stand`, Gratis-Stimme `/api/pc/stimme` (`pc_stimme.py`, Piper),
   alle drei nur mit dem Schlüssel aus dem Reiter PC-Videos. Fehlt „In this town“ ein eigener Kanal, geht es auf Tiny Town Tales (`ersatz`). Ein Video, das die Prüfung nicht besteht, wartet auf Freigabe.
 - **Kugel-Kanal „Marble Mill“** (22.12. abends, Julius: „das Zahnrad soll sich an dem Rand entlangdrehen“, „auch welche, die sich kreuzen“, „nebeneinander vergleichen“, „5 Videos am Tag“, Takt bleibt):
-  fünf verschiedene am Tag, `simulation.PLAN` = Zahnkranz am Rand, kreuzende Klingen, Duell nebeneinander, zwei Zahnräder, Mahlwerk. Neue Mühle: Art in `simulation.py`, Bau in `rendern.Anlage`, Texte in `texte.SPRUECHE`, dann in `PLAN`.
+  fünf verschiedene am Tag, `simulation.PLAN` = Zahnkranz am Rand, kreuzende Klingen, Duell nebeneinander, Schnitt-Video, Mahlwerk. Neue Mühle: Art in `simulation.py`, Bau in `rendern.Anlage`, Texte in `texte.SPRUECHE`, dann in `PLAN`.
   Der Kanal ist der alte „How Is It Built?“: Feld `umbau` in `KANAELE`, `durchblick_inbox.umwandeln()` nimmt die Verbindung beim Start einmal mit. Feld `auftritt`: `server.pc_auftritt` setzt Banner, Kanaltext und Wasserzeichen
   aus `assets/pc-kanaele/<kanal>/` (Name und Profilbild macht Julius in YouTube Studio). Die Physik lässt sich ohne Blender testen: `tests/kugeln_test.py`.
+- **Schnitt-Video auf Marble Mill** (25.12.2026, Julius' Idee nach einem Video, das er gesehen hat): eins der fünf am Tag (`PLAN`, Art `schnitte`, Platz von `zwei`), `pc/kugeln/schnitte.py`. Dasselbe Ding bekommt 1, 10, 100 und 1.000 Schnitte
+  und zerfällt zu immer feineren Haufen. Nur die Idee übernommen, eigene Dinge (`DINGE`: bonbon, planet, melone, geode, wuerfel) und Sägeblätter. Neues Ding: eine Zeile in `DINGE`, Muster der Haut in `stoff`. Probe: `rendern.py --art schnitte --ding planet --bilder 1,60,200`.
+  Nach 10 Videos Aufrufe gegen die Mühlen vergleichen und Julius sagen. `zwei` läuft nur noch im Duell und als Gewinner.
 - **Namen und Auftritt der drei PC-Kanäle** (22.12. abends, Julius: „die brauchen alle noch ein Banner und Namen und Profil“): Kugeln = **Marble Mill**, In this town = **One Rule Town**, 3D-Vergleiche = **Size Ladder** (Feld `auftritt` in `KANAELE`).
   Bilder und Text je Kanal in `assets/pc-kanaele/<kanal>/`, gerendert mit den eigenen Figuren und Dingen aus `pc/`. One Rule Town gilt nur für einen eigenen Kanal, Tiny Town Tales behält seinen Auftritt.
 - **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt Hope, nische Marcus), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.

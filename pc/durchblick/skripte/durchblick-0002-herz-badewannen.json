@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0002-herz-badewannen",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dein Herz füllt jeden Tag 40 Badewannen",
+ "titel_b": "Wie viel Blut pumpt dein Herz an einem Tag?",
+ "beschreibung": "Dein Herz ist nur so groß wie eine Faust und schlägt rund 100.000 Mal am Tag. Dabei pumpt es gut 7.000 Liter Blut. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "körper", "gesundheit wissen", "biologie", "herz", "blut", "herzschlag"],
+ "frage": "Wie oft hat dein Herz geschlagen, während du dieses Video geschaut hast?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Wie viel Blut pumpst du an einem Tag?"},
+ "quellen": [
+  "https://ooeg.at/gesundheits-quiz/herz/herz-kompakt-info",
+  "https://www.bayer.com/de/news-stories/das-herz-der-am-haertesten-arbeitende-muskel",
+  "https://www.planet-wissen.de/natur/anatomie_des_menschen/herz/index.html"
+ ],
+ "schnitte": [
+  {"text": "Vierzig *Badewannen* voller Blut, jeden Tag!", "vorlage": "ueberschuettet", "ding": "tropfen", "farbe": "rot", "typ": "frau", "shirt": "gruen", "hintergrund": "orange"},
+  {"text": "Ein Muskel, so groß wie deine *Faust*.", "hintergrund": "blau", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "frau", "shirt": "gruen", "aktion": "zeigen"}, "dinge": [{"name": "herz", "ort": [0.26, 1.62], "groesse": 0.26, "effekt": "puls"}]},
+  {"text": "Dein Herz schlägt ohne *Pause*.", "vorlage": "reise", "organ": "herz", "typ": "frau", "hintergrund": "lila"},
+  {"text": "Siebzig Mal pro Minute,", "hintergrund": "tuerkis", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "herz", "ort": [-0.2, 0.95], "groesse": 0.6, "effekt": "puls"}, {"name": "uhr", "ort": [0.32, 1.25], "groesse": 0.35, "effekt": "drehen"}], "zahl": {"von": 0, "bis": 70, "einheit": " Mal"}},
+  {"text": "rund *hunderttausend* Mal am Tag!", "vorlage": "turm", "ding": "herz", "typ": "frau", "shirt": "gruen", "hintergrund": "gelb", "zahl": {"text": "100.000"}},
+  {"text": "Jeder Schlag drückt Blut durch dich.", "vorlage": "maschine", "ding": "blutzelle", "ding2": "herz", "hintergrund": "koerper"},
+  {"text": "Pro Minute etwa fünf *Liter*.", "hintergrund": "gruen", "kamera": {"blick": "objekt", "bewegung": "hoch"}, "dinge": [{"name": "eimer", "farbe": "rot", "ort": [0, 0.5], "groesse": 0.3, "anzahl": 5, "muster": "reihe", "effekt": "huepfen"}], "zahl": {"text": "5 Liter"}},
+  {"text": "Das reicht für den ganzen Körper.", "vorlage": "fuellen", "prozent": 85, "stoff": "blut", "typ": "frau", "hintergrund": "blau"},
+  {"text": "Sogar wenn du *schläfst*, pumpt es weiter.", "hintergrund": "dunkel", "kamera": {"blick": "oberkoerper", "bewegung": "weg"}, "figur": {"typ": "frau", "shirt": "gruen", "aktion": "schlafen"}, "dinge": [{"name": "herz", "ort": [0.3, 1.6], "groesse": 0.22, "effekt": "puls"}, {"name": "mond", "ort": [-0.3, 1.9], "groesse": 0.16, "effekt": "schweben"}]},
+  {"text": "Aber jetzt rechne mal einen Tag zusammen.", "hintergrund": "lila", "kamera": {"blick": "gesicht", "bewegung": "ran"}, "figur": {"typ": "frau", "shirt": "gruen", "aktion": "denken"}},
+  {"text": "Gut *siebentausend* Liter Blut!", "vorlage": "riese", "ding": "tropfen", "farbe": "rot", "typ": "frau", "shirt": "gruen", "hintergrund": "orange", "zahl": {"von": 0, "bis": 7000, "einheit": " Liter"}},
+  {"text": "Das sind vierzig volle Badewannen.", "hintergrund": "tuerkis", "kamera": {"blick": "objekt", "bewegung": "weg"}, "dinge": [{"name": "eigen", "ort": [0, 0.8], "groesse": 1.0, "effekt": "wachsen", "teile": [{"art": "kasten", "masse": [0.9, 0.42, 0.34], "ort": [0, 0, 0], "farbe": "weiss"}, {"art": "kasten", "masse": [0.8, 0.34, 0.06], "ort": [0, -0.01, 0.15], "farbe": "rot"}, {"art": "zylinder", "masse": [0.04, 0.16], "ort": [-0.36, 0.17, -0.25], "farbe": "silber"}, {"art": "zylinder", "masse": [0.04, 0.16], "ort": [0.36, 0.17, -0.25], "farbe": "silber"}]}, {"name": "tropfen", "farbe": "rot", "ort": [0, 1.2], "groesse": 0.1, "anzahl": 20, "muster": "regen"}]},
+  {"text": "Und genau das schafft dein Herz:", "vorlage": "tanz", "organ": "herz", "typ": "frau"}
+ ]
+}

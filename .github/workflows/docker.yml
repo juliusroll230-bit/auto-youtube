@@ -118,6 +118,20 @@ jobs:
         run: docker exec app python tests/vorbilder_test.py
       - name: Mehr Videos am Stück (Frage-Kommentar, Playlist, Gewinner)
         run: docker exec app python tests/binge_test.py
+      - name: Kunden (Speicher, Freigabe, Sendezeiten, Posten ohne Netz)
+        run: docker exec app python tests/kunden_test.py
+      - name: Kunden-Briefkasten (Google Drive und ntfy.sh nachgebaut)
+        run: docker exec app python tests/briefkasten_test.py
+      - name: Upload-Seite für Kunden (Browser)
+        run: docker exec app python tests/hochladen_test.py
+      - name: Schnitt für Kundenvideos (echtes ffmpeg)
+        run: docker exec app python tests/kundenschnitt_test.py
+      - name: Kunden in der Zentrale (Schnittstelle)
+        run: docker exec app python tests/kunden_server_test.py
+      - name: Bereich Kunden (Browser, PC und Handy)
+        run: docker exec app python tests/kunden_ui_test.py
+      - name: Schutz der Zugänge und Sicherungskopie
+        run: docker exec app python tests/schutz_test.py
       - name: Log bei Fehler
         if: failure()
         run: docker logs app

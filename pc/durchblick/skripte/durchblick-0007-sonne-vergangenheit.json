@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0007-sonne-vergangenheit",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Du siehst die Sonne immer 8 Minuten zu spät",
+ "titel_b": "Wie alt ist das Sonnenlicht auf deiner Nase?",
+ "beschreibung": "Die Sonne ist rund 150 Millionen Kilometer weit weg. Ihr Licht braucht etwa 8 Minuten und 20 Sekunden bis zu uns. Bitte nie direkt in die Sonne schauen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "weltraum", "astronomie", "sonnensystem", "sonne", "licht", "lichtgeschwindigkeit"],
+ "frage": "Was würdest du in den 8 Minuten machen, bevor es dunkel wird?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Wie alt ist eigentlich das Sonnenlicht?"},
+ "quellen": [
+  "https://phys.org/news/2013-04-sunlight-earth.pdf",
+  "https://www.dlr.de/de/next/raumfahrt/sonnensystem/interessantes-und-wissenswertes-uber-die-sonne",
+  "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth"
+ ],
+ "schnitte": [
+  {"text": "Du siehst die Sonne in der *Vergangenheit*!", "hintergrund": "orange", "kamera": {"blick": "ganz", "bewegung": "wackeln"}, "figur": {"typ": "mann", "shirt": "gelb", "aktion": "erschrecken", "x": -0.25}, "dinge": [{"name": "sonne", "ort": [0.35, 1.7], "groesse": 0.45, "effekt": "puls"}]},
+  {"text": "Ihr Licht ist schon *acht* *Minuten* alt.", "hintergrund": "blau", "kamera": {"blick": "objekt", "bewegung": "ran"}, "dinge": [{"name": "sonne", "ort": [-0.2, 1.1], "groesse": 0.6, "effekt": "drehen"}, {"name": "uhr", "ort": [0.3, 0.7], "groesse": 0.35, "effekt": "huepfen"}], "zahl": {"text": "8 Minuten"}},
+  {"text": "Denn die Sonne ist weit weg.", "vorlage": "winzig", "ding": "sonne", "typ": "mann", "shirt": "gelb", "hintergrund": "weltraum"},
+  {"text": "Rund hundertfünfzig *Millionen* Kilometer!", "vorlage": "vergleich", "ding": "erde", "ding2": "sonne", "hintergrund": "dunkel", "zahl": {"text": "150 Mio. km"}},
+  {"text": "Licht ist das *Schnellste*, was es gibt.", "vorlage": "verfolgung", "ding": "stern", "farbe": "gelb", "typ": "mann", "shirt": "gelb"},
+  {"text": "Aber selbst Licht braucht für diese Strecke", "vorlage": "maschine", "ding": "stern", "farbe": "gelb", "ding2": "sonne", "hintergrund": "lila"},
+  {"text": "acht Minuten und zwanzig Sekunden.", "hintergrund": "gelb", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "uhr", "ort": [0, 1.0], "groesse": 0.8, "effekt": "drehen"}], "zahl": {"text": "8:20"}},
+  {"text": "Jeder *Sonnenstrahl* auf deiner Nase", "hintergrund": "tuerkis", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "mann", "aktion": "staunen", "aussehen": "glas", "innen": ["gehirn"], "x": -0.2}, "dinge": [{"name": "sonne", "ort": [0.32, 1.85], "groesse": 0.22, "effekt": "puls"}]},
+  {"text": "hat diese Reise schon hinter sich.", "vorlage": "explosion", "ding": "stern", "farbe": "gelb", "hintergrund": "weltraum"},
+  {"text": "Würde die Sonne plötzlich *ausgehen*,", "hintergrund": "dunkel", "kamera": {"blick": "gesicht", "bewegung": "ran"}, "figur": {"typ": "mann", "shirt": "gelb", "aktion": "denken"}},
+  {"text": "du würdest es acht Minuten nicht merken.", "hintergrund": "orange", "kamera": {"blick": "ganz", "bewegung": "links"}, "figur": {"typ": "mann", "shirt": "gelb", "aktion": "tanzen", "x": -0.25}, "dinge": [{"name": "sonne", "ort": [0.35, 1.7], "groesse": 0.4, "effekt": "schrumpfen"}]},
+  {"text": "Keine Sorge, die Sonne bleibt noch lange.", "vorlage": "riese", "ding": "sonne", "typ": "mann", "shirt": "gelb", "hintergrund": "blau"},
+  {"text": "Darum merk dir für immer:", "vorlage": "tanz", "organ": "herz", "typ": "mann", "hintergrund": "rot"}
+ ]
+}

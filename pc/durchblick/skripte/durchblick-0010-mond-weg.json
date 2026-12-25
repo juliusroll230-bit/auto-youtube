@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0010-mond-weg",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Der Mond haut jedes Jahr ein Stück ab",
+ "titel_b": "Woher weiß man, dass sich der Mond entfernt?",
+ "beschreibung": "Der Mond entfernt sich jedes Jahr um etwa 3,8 Zentimeter von der Erde. Gemessen wird das mit Laserlicht und Spiegeln, die Astronauten auf den Mond gestellt haben. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "weltraum", "astronomie", "sonnensystem", "mond", "gezeiten", "laser"],
+ "frage": "Würdest du gern einmal auf den Mond fliegen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Wusstest du, dass der Mond flieht?"},
+ "quellen": [
+  "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/",
+  "https://www.spektrum.de/podcast/sternengeschichten-lunar-laser-ranging/2341022",
+  "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html"
+ ],
+ "schnitte": [
+  {"text": "Der *Mond* haut langsam ab!", "hintergrund": "dunkel", "kamera": {"blick": "ganz", "bewegung": "weg"}, "figur": {"typ": "mann", "shirt": "tuerkis", "aktion": "winken", "x": -0.25}, "dinge": [{"name": "mond", "ort": [0.2, 1.6], "nach": [0.45, 2.0], "groesse": 0.4, "effekt": "drehen"}]},
+  {"text": "Jedes Jahr fast *vier* Zentimeter.", "hintergrund": "weltraum", "kamera": {"blick": "objekt", "bewegung": "rechts"}, "dinge": [{"name": "erde", "ort": [-0.32, 0.9], "groesse": 0.4, "effekt": "drehen"}, {"name": "mond", "ort": [0.15, 1.05], "nach": [0.38, 1.05], "groesse": 0.18, "effekt": "drehen"}], "zahl": {"text": "3,8 cm"}},
+  {"text": "Das haben Forscher genau gemessen.", "hintergrund": "blau", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "mann", "shirt": "tuerkis", "aktion": "denken"}, "dinge": [{"name": "rakete", "ort": [0.26, 1.62], "groesse": 0.28, "effekt": "schweben"}]},
+  {"text": "Astronauten stellten *Spiegel* auf den Mond.", "vorlage": "winzig", "ding": "mond", "typ": "mann", "shirt": "tuerkis", "hintergrund": "weltraum"},
+  {"text": "Von der Erde schießen Forscher *Laser* hoch.", "vorlage": "maschine", "ding": "stern", "farbe": "rot", "ding2": "mond", "hintergrund": "dunkel"},
+  {"text": "Das Licht prallt zurück.", "vorlage": "explosion", "ding": "stern", "farbe": "rot", "hintergrund": "lila"},
+  {"text": "Aus der Zeit folgt die Entfernung.", "hintergrund": "gelb", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "uhr", "ort": [0, 1.0], "groesse": 0.75, "effekt": "drehen"}]},
+  {"text": "Aber warum entfernt sich der Mond?", "hintergrund": "orange", "kamera": {"blick": "gesicht", "bewegung": "ran"}, "figur": {"typ": "mann", "shirt": "tuerkis", "aktion": "fragen"}},
+  {"text": "Schuld sind *Ebbe* und *Flut*.", "vorlage": "ueberschuettet", "ding": "tropfen", "typ": "mann", "shirt": "tuerkis", "hintergrund": "tuerkis"},
+  {"text": "Sie bremsen die Erde ein bisschen.", "hintergrund": "blau", "kamera": {"blick": "ganz", "bewegung": "kreis"}, "figur": {"typ": "mann", "aktion": "schwanken", "aussehen": "glas", "innen": ["gehirn"], "x": -0.25}, "dinge": [{"name": "erde", "ort": [0.45, 0.55], "groesse": 0.3, "effekt": "drehen"}]},
+  {"text": "Dafür bekommt der Mond *Schwung*.", "vorlage": "umkreist", "ding": "mond", "typ": "mann", "shirt": "tuerkis"},
+  {"text": "Keine Panik: Er bleibt noch sehr lange da.", "vorlage": "riese", "ding": "mond", "typ": "mann", "shirt": "tuerkis", "hintergrund": "gruen"},
+  {"text": "Aber ab heute weißt du:", "vorlage": "tanz", "organ": "herz", "typ": "mann", "hintergrund": "rot"}
+ ]
+}

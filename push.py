@@ -17,6 +17,7 @@ import json
 import re
 import secrets
 import statistics
+import urllib.error
 import urllib.request
 
 import store
@@ -33,6 +34,7 @@ YPP = [("2027-02-01", {"subs": 1000, "hours": 4000, "shorts": 10_000_000}),
        ("9999-12-31", {"subs": 1000, "hours": 8000, "shorts": 20_000_000})]
 SENT = []                   # nur für Tests: was zuletzt gesendet wurde
 _send_impl = None           # Tests können das HTTP ersetzen
+_weg_impl = None
 
 
 TOPIC_RE = re.compile(r"^[A-Za-z0-9_-]{12,64}$")
@@ -69,8 +71,10 @@ def _http(payload):
         return r.status
 
 
-def send(title, message, tags=None, click="", priority=3, cfg=None, force=False, actions=None):
-    """Schickt eine Nachricht an das Thema. Ohne Thema oder ausgeschaltet: nichts (False)."""
+def send(title, message, tags=None, click="", priority=3, cfg=None, force=False, actions=None, seq=""):
+    """Schickt eine Nachricht an das Thema. Ohne Thema oder ausgeschaltet: nichts (False).
+    Stufe 4 gehört dem Anruf (anruf.py): Julius stellt dafür in der ntfy-App einen eigenen Klingelton ein. Alles andere höchstens Stufe 3.
+    Stufe 5 nie: Die klingelt auch auf einem stummen Handy. seq: Dieselbe Kennung noch einmal ersetzt die Nachricht auf dem Handy."""
     s = settings(cfg)
     if not s["topic"] or (not s["on"] and not force):
         return False
@@ -81,10 +85,28 @@ def send(title, message, tags=None, click="", priority=3, cfg=None, force=False,
         payload["click"] = click
     if actions:
         payload["actions"] = list(actions)[:3]   # ntfy erlaubt höchstens 3 Knöpfe
+    if seq:
+        payload["sequence_id"] = seq
     (_send_impl or _http)(payload)
     SENT.append(payload)
     del SENT[:-50]
     return True
+
+
+def _weg(topic, seq):
+    req = urllib.request.Request(f"{SERVER}/{topic}/{seq}", method="DELETE", headers={"User-Agent": "shorts-zentrale"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.status
+
+
+def loeschen(seq, cfg=None):
+    """Nimmt eine Nachricht mit Kennung wieder vom Handy (ntfy-App ab 1.22, ältere lassen sie stehen)."""
+    topic = settings(cfg)["topic"]
+    if topic and re.fullmatch(r"[A-Za-z0-9]{6,64}", str(seq or "")):
+        try:
+            (_weg_impl or _weg)(topic, seq)
+        except urllib.error.HTTPError as e:     # ntfy.sh hat geantwortet, nur nicht mit Ja: noch einmal fragen bringt nichts
+            print("Nachricht vom Handy nehmen:", e.code, flush=True)
 
 
 # --- Sofort-Meldungen: sammeln, höchstens eine pro Stunde senden ---------------------------------
@@ -100,8 +122,8 @@ def _save(p):
         store.write("state.json", st)
 
 
-def alert(key, text, tag="warning"):
-    """Merkt eine Sofort-Meldung vor (jede Sache nur einmal, erkannt an key)."""
+def alert(key, text, tag="warning", ziel="#kampagnen"):
+    """Merkt eine Sofort-Meldung vor (jede Sache nur einmal, erkannt an key). ziel: Seite der Zentrale beim Antippen."""
     s = settings()
     if not s["topic"] or not s["on"]:
         return False
@@ -112,7 +134,7 @@ def alert(key, text, tag="warning"):
         if key in seen:
             return False
         p["seen"] = (seen + [key])[-400:]
-        p["pending"] = (p.get("pending") or []) + [{"text": text, "tag": tag}]
+        p["pending"] = (p.get("pending") or []) + [{"text": text, "tag": tag, "ziel": ziel}]
         st["push"] = p
         store.write("state.json", st)
     return True
@@ -131,7 +153,7 @@ def flush(now=None, cfg=None):
     s = settings(cfg)
     title = pend[0]["text"].split(":")[0] if len(pend) == 1 else f"{len(pend)} Dinge brauchen dich"
     msg = "\n".join("• " + x["text"] for x in pend[:8]) + (f"\n… und {len(pend) - 8} weitere" if len(pend) > 8 else "")
-    if send(title, msg, tags=[pend[0]["tag"]], click=link(s["base"], "#kampagnen"), priority=4, cfg=cfg):
+    if send(title, msg, tags=[pend[0]["tag"]], click=link(s["base"], pend[0].get("ziel") or "#kampagnen"), cfg=cfg):
         p = _st()
         p["pending"] = (p.get("pending") or [])[len(pend):]
         p["last_instant"] = now.isoformat(timespec="seconds")

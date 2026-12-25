@@ -12,7 +12,7 @@ def saetze(sk):
     elif sk.get("saetze"):
         s = sk["saetze"]
     else:
-        s = [z.get("text") for z in sk.get("szenen") or [] if isinstance(z, dict)]
+        s = [z.get("text") for z in sk.get("szenen") or sk.get("schnitte") or [] if isinstance(z, dict)]
     return [str(x or "").replace("*", "").strip() for x in s]
 
 
@@ -28,8 +28,10 @@ def nehmen(sk, welcher):
         neu["haken_satz"] = b["satz"]
     elif sk.get("saetze"):
         neu["saetze"] = [b["satz"], *sk["saetze"][1:]]
-    elif sk.get("szenen"):
-        neu["szenen"] = [{**sk["szenen"][0], "text": b["satz"]}, *sk["szenen"][1:]]
+    else:
+        feld = "szenen" if sk.get("szenen") else "schnitte"               # „schnitte“: Durchblick
+        if sk.get(feld):
+            neu[feld] = [{**sk[feld][0], "text": b["satz"]}, *sk[feld][1:]]
     return neu
 
 

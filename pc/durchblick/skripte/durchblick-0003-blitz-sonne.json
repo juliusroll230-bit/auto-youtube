@@ -1,0 +1,32 @@
+{
+ "datei": "durchblick-0003-blitz-sonne",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Ein Blitz ist heißer als die Sonne",
+ "titel_b": "Wie heiß wird ein Blitz wirklich?",
+ "beschreibung": "Ein Blitzkanal wird für einen Augenblick rund 30.000 Grad heiß, etwa fünfmal so heiß wie die Oberfläche der Sonne. Daraus entsteht der Donner. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "wetter", "natur", "physik", "blitz", "gewitter", "donner"],
+ "frage": "Zählst du bei Gewitter auch die Sekunden zwischen Blitz und Donner?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Was ist heißer, Sonne oder Blitz?"},
+ "quellen": [
+  "https://www.wetteronline.de/wetterlexikon/blitze",
+  "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/6265/von-blitzen-und-megablitzen",
+  "https://www.news.at/a/blitze"
+ ],
+ "schnitte": [
+  {"text": "Heißer als die *Sonne*! Ein Blitz.", "hintergrund": "dunkel", "kamera": {"blick": "ganz", "bewegung": "wackeln"}, "figur": {"typ": "kind", "shirt": "orange", "aktion": "erschrecken", "x": -0.25}, "dinge": [{"name": "blitz", "ort": [0.35, 1.3], "groesse": 0.7, "effekt": "fallen"}]},
+  {"text": "Die Sonne ist außen etwa fünftausendfünfhundert Grad heiß.", "hintergrund": "weltraum", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "sonne", "ort": [0, 0.95], "groesse": 1.0, "effekt": "drehen"}], "zahl": {"von": 0, "bis": 5500, "einheit": " °C"}},
+  {"text": "Ein Blitz schafft rund *dreißigtausend* Grad!", "vorlage": "aufprall", "ding": "blitz", "farbe": "gelb", "typ": "kind", "shirt": "orange", "zahl": {"text": "30.000 °C"}},
+  {"text": "*Fünfmal* so heiß wie die Sonne.", "vorlage": "vergleich", "ding": "sonne", "ding2": "blitz", "farbe2": "gelb", "hintergrund": "lila"},
+  {"text": "Aber der Blitz ist ganz *dünn*.", "hintergrund": "blau", "kamera": {"blick": "nah", "bewegung": "ran"}, "dinge": [{"name": "blitz", "ort": [0, 0.95], "groesse": 0.8, "effekt": "schrumpfen"}]},
+  {"text": "Nur ein paar Zentimeter dick.", "hintergrund": "tuerkis", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "kind", "shirt": "orange", "aktion": "staunen"}, "dinge": [{"name": "blitz", "ort": [0.26, 1.18], "groesse": 0.26, "effekt": "zittern"}], "zahl": {"text": "wenige cm"}},
+  {"text": "In diesem Kanal wird die Luft glühend heiß.", "vorlage": "explosion", "ding": "flamme", "hintergrund": "rot"},
+  {"text": "Dann dehnt sie sich blitzschnell aus.", "vorlage": "riese", "ding": "kugel", "farbe": "orange", "typ": "kind", "shirt": "orange", "hintergrund": "gelb"},
+  {"text": "Rumms! Das hörst du als *Donner*.", "hintergrund": "lila", "kamera": {"blick": "ganz", "bewegung": "wackeln"}, "figur": {"typ": "kind", "aktion": "kopfhalten", "aussehen": "glas", "innen": ["gehirn"]}},
+  {"text": "Danach kühlt die Luft sofort ab.", "hintergrund": "blau", "kamera": {"blick": "objekt", "bewegung": "runter"}, "dinge": [{"name": "eiswuerfel", "ort": [0, 0.95], "groesse": 0.22, "anzahl": 12, "muster": "schwarm", "effekt": "schweben"}]},
+  {"text": "Darum gilt bei Gewitter: *drinnen* bleiben!", "vorlage": "verfolgung", "ding": "blitz", "farbe": "gelb", "typ": "kind", "shirt": "orange", "hintergrund": "gruen"},
+  {"text": "Denn für einen Augenblick ist er:", "vorlage": "tanz", "organ": "skelett", "typ": "kind", "hintergrund": "dunkel"}
+ ]
+}

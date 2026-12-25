@@ -16,14 +16,14 @@ os.environ["DURCHBLICK_SCHLUESSEL"] = di.ensure_key()
 import abgeben, bauen, einrichten, pruefen, stimme, untertitel
 
 # 1. Vorbild-Skripte sind sauber, kaputte werden erkannt
-SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json")), "technik": sorted(glob.glob(ROOT + "/pc/technik/skripte/*.json"))}
+SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json")), "technik": sorted(glob.glob(ROOT + "/pc/technik/skripte/*.json")), "durchblick": sorted(glob.glob(ROOT + "/pc/durchblick/skripte/*.json"))}
 lade = lambda p: json.load(open(p, encoding="utf-8"))
 for kanal, fn in pruefen.PRUEFER.items():
     assert SK[kanal], kanal
     for p in SK[kanal]:
         d = lade(p)
         assert d["datei"] == os.path.basename(p)[:-5], p
-        assert fn(d)[0] == [] and (kanal == "technik" or fn(d)[1] == []), (p, fn(d))
+        assert fn(d)[0] == [] and (kanal in ("technik", "durchblick") or fn(d)[1] == []), (p, fn(d))
 s, v, w = lade(SK["stadt"][0]), lade(SK["nische"][0]), lade(SK["technik"][0])
 
 
@@ -112,7 +112,7 @@ bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "st
 bauen.SICHERUNG = os.path.join(TMP, "sicherung")
 # je Kanal ein Skript in einem eigenen Ordner: der Test hängt nicht davon ab, wie viele echte Skripte gerade daliegen
 bauen.HIER = os.path.join(TMP, "pc")
-for k, ordner in (("stadt", "stadt"), ("nische", "vergleich"), ("technik", "technik")):
+for k, ordner in (("stadt", "stadt"), ("nische", "vergleich"), ("technik", "technik"), ("durchblick", "durchblick")):
     os.makedirs(os.path.join(bauen.HIER, ordner, "skripte"))
     shutil.copy(SK[k][0], os.path.join(bauen.HIER, ordner, "skripte"))
 laeufe = []
@@ -133,10 +133,10 @@ def rendern(kanal, *extra):
 bauen.rendern = rendern
 sys.argv = ["bauen.py", "--hoechstens", "30"]
 assert bauen.main() == 0
-n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische", "technik")}
+n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische", "technik", "durchblick")}
 stand = stimme.fragen("/api/pc/stand", b"{}")[1]["kanaele"]
 assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n["kugeln"] - 1, (n, stand["kugeln"])
-assert n["stadt"] == n["nische"] == n["technik"] == 1, n
+assert n["stadt"] == n["nische"] == n["technik"] == n["durchblick"] == 1, n
 assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
 assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
 # die Zentrale weiß, was der PC macht: das letzte Video bleibt stehen, der Lauf ist fertig
@@ -171,7 +171,7 @@ bauen.main()
 assert laeufe[vorher:] == ["stadt-0002-test"], laeufe[vorher:]
 # stand.json für die Agenten: Vorrat und Gewinner je Kanal, kein Schlüssel
 st = json.load(open(bauen.STAND, encoding="utf-8"))
-assert set(st) == {"kugeln", "stadt", "nische", "technik"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
+assert set(st) == {"kugeln", "stadt", "nische", "technik", "durchblick"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
 # Video liegt schon in der Zentrale (Abbruch nach dem Hochladen): gilt als abgegeben
 rendern("stadt", "--skript", "stadt-0002-test.json")
 assert abgeben.alle(bauen.AUSGABE) == 0

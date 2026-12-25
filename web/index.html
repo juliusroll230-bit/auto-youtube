@@ -1385,6 +1385,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
 <div class="app">
 <aside class="side">
   <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#1f2b23" stroke="rgba(154, 212, 166,.45)" stroke-width="2.5"/><path d="M16 3a13 13 0 1 1-12.4 9" fill="none" stroke="#e9b872" stroke-width="2.5" stroke-linecap="round"/><text x="16" y="20.2" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Inter, system-ui">60</text></svg><span>Shorts-Zentrale</span></div>
+  <nav class="welt" aria-label="Meine Kanäle oder Kunden">
+    <a href="#zentrale" data-welt="eigen" title="Meine Kanäle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10 9 5 3-5 3z"/></svg><span>Meine Kanäle</span></a>
+    <a href="#kunden" data-welt="kunden" title="Kunden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.6"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><path d="M15.6 5.3a3.4 3.4 0 0 1 0 6.4M17.6 14.4a6 6 0 0 1 3.6 5.1"/></svg><span>Kunden</span><span class="nb" data-badge="kunden" hidden></span></a>
+  </nav>
   <nav class="nav" aria-label="Bereiche">
     <div class="ng" data-g="start"><div class="ng-h">Start</div>
       <a href="#zentrale" data-tab="zentrale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 7 18a2.5 2.5 0 0 0 5 .5V5.6A2.5 2.5 0 0 0 9 4.5z"/><path d="M15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2A3 3 0 0 1 17 18a2.5 2.5 0 0 1-5 .5"/><path d="M12 9h2.5M12 13.5h3"/></svg><span>Zentrale</span></a>
@@ -1415,7 +1419,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <a href="#kanal" data-tab="kanal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></svg><span>Kanäle verbinden</span></a>
     </div>
   </nav>
+  <nav class="nav nav-k" aria-label="Kunden">
+    <div class="ng"><a href="#kunden" id="kwNavU"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg><span>Überblick</span></a></div>
+    <div class="ng"><div class="ng-h" id="kwNavH" hidden>Deine Kunden</div><div class="ng" id="kwNavK"></div><button type="button" class="kw-add" title="Kunde hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Kunde hinzufügen</span></button></div>
+  </nav>
   <div class="who">
+    <a class="kw-status" id="kwDrive" href="#kunden"></a>
     <div class="avatar js-avatar" aria-hidden="true"></div>
     <span class="nm js-whoName">Kein Kanal</span>
     <span class="dot warn js-whoDot" title="Status"></span>
@@ -1434,7 +1443,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
 <div class="content">
 <header class="topbar gutter">
   <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#1f2b23" stroke="rgba(154, 212, 166,.45)" stroke-width="2.5"/><path d="M16 3a13 13 0 1 1-12.4 9" fill="none" stroke="#e9b872" stroke-width="2.5" stroke-linecap="round"/><text x="16" y="20.2" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Inter, system-ui">60</text></svg><span>Shorts-Zentrale</span></div>
+  <nav class="welt" aria-label="Meine Kanäle oder Kunden">
+    <a href="#zentrale" data-welt="eigen" title="Meine Kanäle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10 9 5 3-5 3z"/></svg><span>Meine Kanäle</span></a>
+    <a href="#kunden" data-welt="kunden" title="Kunden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.6"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><path d="M15.6 5.3a3.4 3.4 0 0 1 0 6.4M17.6 14.4a6 6 0 0 1 3.6 5.1"/></svg><span>Kunden</span><span class="nb" data-badge="kunden" hidden></span></a>
+  </nav>
   <div class="who">
+    <button type="button" class="kw-status kw-add" aria-label="Kunde hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <div class="avatar js-avatar" aria-hidden="true"></div>
     <span class="dot warn js-whoDot" title="Status"></span>
   </div>
@@ -2477,6 +2491,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           </div>
         </div>
       </div>
+      <div class="card" id="anrufCard">
+        <div class="card-h"><div><h2>Anruf aufs Handy</h2><div class="sub" id="anrufSub"></div></div></div>
+        <div class="card-b">
+          <ol class="push-steps" id="anrufSteps"></ol>
+          <div class="row" id="anrufActs"></div>
+          <div class="anr-l" id="anrufLog"></div>
+        </div>
+      </div>
       <div class="card" id="bkCard">
         <div class="card-h"><div><h2>Sicherungskopie</h2><div class="sub"></div></div></div>
         <div class="card-b"><p class="muted" id="bkSub" style="margin:0"></p></div>
@@ -2603,9 +2625,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           <div class="card">
             <div class="card-h"><div><h2>Stimme von ElevenLabs</h2><div class="sub">Sehr echte Sprecher-Stimme, geht vor Fish Audio</div></div><span class="pill" id="elStatus"></span></div>
             <form class="card-b form" id="elForm">
+              <div id="elGut" hidden><div class="bar"><i id="elGutBar"></i></div><p class="label num" id="elGutTxt" style="margin-top:6px"></p></div>
               <p class="muted">Ist ein Schlüssel eingetragen, sprechen alle neuen Videos mit der ElevenLabs-Stimme. Klappt es mal nicht (zum Beispiel Guthaben leer), warten die neuen Kanäle, nur 60 Sekunden Wissen und Tiny Town Tales sprechen so lange mit der eingebauten Stimme.</p>
               <ol class="steps">
-                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen (Rechte: Text to Speech) und kopieren.</div></li>
+                <li><div>Auf <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io unter API Keys</a> einen Schlüssel erstellen und kopieren. Rechte: Text to Speech an, bei „User“ auf „Read“ (damit die App das Guthaben sieht).</div></li>
                 <li><div>In der <a href="https://elevenlabs.io/app/voice-library" target="_blank" rel="noopener">Voice Library</a> eine Stimme aussuchen, zu „My Voices“ hinzufügen und mit „Copy voice ID“ die ID kopieren.</div></li>
                 <li><div>Optional eine zweite, warme Stimme für Geschichten. Leer lassen, dann gilt die erste.</div></li>
               </ol>
@@ -2648,6 +2671,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       <div class="adv-box" id="advBox"></div>
     </section>
 
+    <!-- KUNDEN: eigene Welt, siehe KW im Skript -->
+    <section class="view" id="v-kunden" hidden>
+      <div class="head" id="kwHead"></div>
+      <div class="subnav" id="kwTabs" role="tablist" aria-label="Bereiche dieses Kunden" hidden></div>
+      <div id="kwBody"></div>
+    </section>
+
     <footer class="foot" style="margin-top:36px">
       <span id="stand"></span>
       <span id="host"></span>
@@ -2687,6 +2717,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   </div>
 </dialog>
 <script src="static/vendor/hyperframes-player-0.8.227.js" defer></script>
+<dialog class="kw-dlg" id="kwDlg" aria-labelledby="kwDlgT"></dialog>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drName" hidden>
   <div class="dr-h">
@@ -5017,6 +5048,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, zbPcAn(d), (d.pc_status || {}).live && d.pc_status.kanal, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.yt_alt, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
     var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
     $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
+    var up = d.uploads_tag || {};      // alle Kanäle teilen sich 100 Uploads am Tag (kontingent.py)
+    if (up.heute || up.voll) $("zbCardSub").textContent += up.voll ? " · YouTube nimmt heute nichts mehr an, weiter ab " + up.neu + " Uhr" : " · Heute " + up.heute + " von " + up.von + " Uploads";
+    $("zbCardSub").title = up.von ? "YouTube lässt alle Kanäle zusammen " + up.von + " Videos am Tag hochladen. Ab " + up.neu + " Uhr zählt es von vorn." : "";
     if (board.dataset.k === key) return;
     board.dataset.k = key;
     clear(board);
@@ -5357,6 +5391,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var E = lernen.find(function (r) { return r.key === "einstieg"; }), best = E && E.values.length > 1 && E.values[0].chance >= 70 ? E.values[0] : null;
     var zeilen = R.map(function (r) { return [r.text, "aus " + r.videos + " Videos"]; });
     if (best) zeilen.push(["Bester erster Satz bisher: „" + best.value + "“, " + best.rel.toFixed(1).replace(".", ",") + "-mal so gut wie der Schnitt.", best.chance + " % sicher"]);
+    var T = lernen.find(function (r) { return r.key === "stimme"; });      // zwei Erzähler auf einem Kanal (stimmen.PC_TEST)
+    if (T && T.values.length > 1) zeilen.push(["Stimmen-Test: " + T.values.map(function (v) { return v.value + " (" + v.videos + (v.videos === 1 ? " Video)" : " Videos)"); }).join(" gegen ") + ".",
+      T.values[0].chance >= 80 ? T.values[0].value + " liegt vorn, " + T.values[0].chance + " % sicher" : "noch offen"]);
     if (V.length || zeilen.length) box.appendChild(h("div", { cls: "lf-lern" }, [h("b", { text: "Daraus gelernt" })].concat(zeilen.length ? zeilen.map(function (z) { return h("p", null, [z[0] + " ", h("small", { text: z[1] })]); })
       .concat([h("small", { text: "Skripte, die dazu passen, baut die App jetzt zuerst." })]) : [h("p", { text: "Noch keine Regel. Dafür brauche ich mindestens " + (D.ab || 10) + " Videos mit Kurve, jetzt sind es " + (D.videos || 0) + "." })])));
     if (alle > frei) {
@@ -7148,6 +7185,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var P = d.push || {}, acts = $("pushActs");
     if (!acts) return;
     renderSicherung(d.sicherung || {});
+    renderAnruf(d);
     $("pushSub").textContent = P.on ? "Tagesbericht um " + P.hour + " Uhr, Wichtiges sofort (höchstens 1 pro Stunde), sonntags um 18 Uhr der Wochenbericht" : "Ausgeschaltet. Es wird nichts gesendet.";
     $("pushTopic").textContent = P.topic || "–";
     var qr = $("pushQr");
@@ -7180,6 +7218,51 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       h("div", { cls: "row", style: "margin-top:10px" }, [own, ownB]),
       h("p", { cls: "hint", text: "Mit einem eigenen Thema kommen die Meldungen der Zentrale und Nachrichten von Claude in derselben ntfy-App an." })],
       P.on ? "an · " + P.hour + " Uhr" : "aus"));
+  }
+  // Anruf aufs Handy (anruf.py): klingelt über ntfy, wenn ohne Julius nichts weitergeht
+  function renderAnruf(d) {
+    var A = d.anruf || {}, acts = $("anrufActs");
+    if (A.von == null) return;
+    $("anrufSub").textContent = !A.on ? "Ausgeschaltet. Es klingelt nicht."
+      : A.ruhe ? "Du hast abgelehnt. Es klingelt frühestens " + whenTxt(new Date(A.ruhe * 1000)) + " wieder."
+      : "Montag bis Freitag ab " + A.von + " Uhr, am Wochenende ab " + A.we + " Uhr, immer bis " + A.bis + " Uhr. Höchstens 4-mal am Tag.";
+    var key = [A.on, A.von, A.we, A.bis, A.bereit, A.klang, S.live, JSON.stringify([A.offen, A.letzte])].join("|");
+    if (acts.dataset.k === key) return;
+    acts.dataset.k = key;
+    var steps = clear($("anrufSteps"));
+    [A.bereit ? "Die App ntfy ist schon eingerichtet." : "Richte zuerst die Karte „Nachrichten aufs Handy“ darüber ein: App ntfy laden, QR-Code scannen.",
+      "Tippe auf „Probe-Anruf“. Auf dem Handy steht dann „Zentrale ruft an“. Tippe darauf und nimm an, dann spricht die Stimme.",
+      "Ja und Nein stehen direkt auf der Seite. Bist du unterwegs, tippe in der App ntfy auf Ja oder Nein.",
+      "Suche dir einen sanften Klingelton aus. Ist dein Handy stumm, bleibt es still."].forEach(function (t) { steps.appendChild(h("li", { text: t })); });
+    clear(acts);
+    var pr = h("button", { cls: "btn primary", type: "button", text: "Probe-Anruf" });
+    pr.disabled = !S.live || !A.bereit;
+    pr.addEventListener("click", function () {
+      pr.disabled = true;
+      api("api/anruf/probe", {}).then(function () { toast("Dein Handy klingelt gleich."); pr.disabled = false; soon(); }, function (e) { toast(e.message); pr.disabled = false; });
+    });
+    acts.appendChild(pr);
+    if (A.klang) acts.appendChild(h("a", { cls: "btn", href: A.klang, target: "_blank", rel: "noopener", text: "Klingelton aussuchen" }));
+    var save = function (body) { api("api/anruf/settings", body).then(function () { toast("Gespeichert"); soon(); }, function (e) { toast(e.message); soon(); }); };
+    var sw = h("button", { cls: "btn sm", type: "button", text: A.on ? "Anrufe ausschalten" : "Anrufe einschalten" });
+    sw.addEventListener("click", function () { save({ on: !A.on }); });
+    var felder = [["Montag bis Freitag ab", "von", 6, 21], ["Am Wochenende ab", "we", 6, 21], ["Immer bis", "bis", 7, 22]].map(function (x) {
+      var o = [], i;
+      for (i = x[2]; i <= x[3]; i++) o.push(h("option", { value: i, text: i + " Uhr" }));
+      var e = h("select", { id: "anruf-" + x[1] }, o);
+      e.value = String(A[x[1]]);
+      e.disabled = !S.live;
+      e.addEventListener("change", function () { var b = {}; b[x[1]] = Number(e.value); save(b); });
+      return h("div", { cls: "field" }, [h("label", { "for": "anruf-" + x[1], text: x[0] }), e]);
+    });
+    sw.disabled = !S.live;
+    acts.appendChild(uiFold("anruf-set", "Einstellungen", [h("div", { cls: "anr-z" }, felder), h("div", { cls: "row" }, [sw]),
+      h("p", { cls: "hint", text: "Das ist kein Anruf mit Telefonnummer und kostet nichts. Kurz nach dem Klingeln steht in einer leisen Nachricht, worum es geht. Dort kannst du auch unterwegs antworten." })],
+      A.on ? "an · " + A.von + " bis " + A.bis + " Uhr" : "aus"));
+    var log = clear($("anrufLog")), art = { ja: "Ja", nein: "Nein", erledigt: "hat sich erledigt" };
+    var zeile = function (f, was) { return f.kurz + ": " + was + " · " + whenTxt(new Date(f.zeit * 1000)); };
+    (A.offen || []).forEach(function (f) { log.appendChild(h("div", { cls: "todo", text: zeile(f, f.status === "abgelehnt" ? "abgelehnt, Antwort fehlt noch" : "wartet auf deine Antwort") })); });
+    (A.letzte || []).forEach(function (f) { log.appendChild(h("div", { text: zeile(f, art[f.status] || f.status) })); });
   }
   function renderShareList(d, list) {
     var box = $("shList"), ae = document.activeElement;
@@ -7233,8 +7316,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     cqCheck();
     pill($("credStatus"), d.has_client ? "ok" : "warn", d.has_client ? "Gespeichert" : "Fehlt");
     pill($("pxStatus"), d.has_stock ? "ok" : "warn", d.has_stock ? "Aktiv" : "Aus");
-    var el = d.eleven || {}; var elOn = el.has_key && el.voice;
-    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : (el.has_key ? "Stimme fehlt" : "Aus"));
+    var el = d.eleven || {}; var elOn = el.has_key; // die Stimme je Kanal steht in stimmen.py, eine feste braucht es nicht
+    pill($("elStatus"), elOn ? "ok" : "warn", elOn ? "Aktiv" : "Aus");
+    var gut = el.guthaben || {}; $("elGut").hidden = !gut.text; $("elGutTxt").textContent = gut.text || "";
+    $("elGutBar").parentNode.hidden = gut.prozent == null; $("elGutBar").style.width = Math.max(1.5, gut.prozent || 0) + "%";
     if (document.activeElement !== $("elVoice")) $("elVoice").value = el.voice || "";
     if (document.activeElement !== $("elWarm")) $("elWarm").value = el.voice_warm || "";
     var fi = d.fish || {}; var fishOn = fi.has_key && fi.voice;
@@ -8317,15 +8402,28 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         ]));
       });
       $("dbSub").textContent = wait.length ? stNum(wait.length, "Video wartet", "Videos warten") + " auf deine Freigabe" : "Nichts wartet auf dich";
+      // Die ersten 3 Sekunden (videocheck.anfang) und die Bilder-Übersicht (pc_status.bogen_von), 25.12.2026
+      var start = function (v) { return !v.start ? "" : v.start.stark ? "Starker Anfang" : "Schwacher Anfang: " + v.start.punkte.join(" "); };
+      var bilder = function (row, v) {
+        var b = h("button", { type: "button", cls: "btn ghost sm", text: "Alle Bilder", "aria-expanded": "false" });
+        b.addEventListener("click", function () {
+          var da = row.nextSibling && row.nextSibling.classList && row.nextSibling.classList.contains("db-bogen") ? row.nextSibling : null;
+          if (da) da.remove();
+          else { var url = "api/pc/bogen?name=" + encodeURIComponent(v.name);
+            row.after(h("div", { cls: "db-bogen" }, [h("a", { href: url, target: "_blank", rel: "noopener", title: "Groß ansehen" }, [h("img", { src: url, alt: "Bilder aus dem Video „" + v.titel + "“, mit der Sekunde an jedem Bild" })])])); }
+          b.textContent = da ? "Alle Bilder" : "Bilder zu"; b.setAttribute("aria-expanded", String(!da));
+        });
+        return b;
+      };
       wait.forEach(function (v) {
         var row = h("div", { cls: "row" });
-        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: (kn[v.kanal] || "") + (v.hinweis ? " · " + v.hinweis : "") })]));
+        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: [kn[v.kanal], v.hinweis, start(v)].filter(Boolean).join(" · ") })]));
         row.appendChild(h("video", { controls: "", preload: "metadata", src: "durchblick/video/" + encodeURIComponent(v.name) + ".mp4", style: "width:100%;max-width:240px" }));
         var ok = h("button", { type: "button", cls: "btn primary", text: "Freigeben" });
         ok.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
         var no = h("button", { type: "button", cls: "btn ghost", text: "Ablehnen" });
         no.addEventListener("click", function () { api("api/durchblick/ablehnen", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
-        row.appendChild(h("div", null, [ok, no]));
+        row.appendChild(h("div", null, [ok, no, bilder(row, v)]));
         box.appendChild(row);
       });
       (D.verlinken || []).forEach(function (v) {
@@ -8339,7 +8437,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-        box.appendChild(h("div", { cls: "row", text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") }));
+        var row = h("div", { cls: "row" }, [h("span", { text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") + (v.start && !v.start.stark ? " · " + start(v) : "") })]);
+        if (v.da && v.status === "geplant") row.appendChild(bilder(row, v));
+        if (v.status === "abgelehnt") {
+          var doch = h("button", { type: "button", cls: "btn sm", text: "Doch freigeben" });
+          doch.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
+          row.appendChild(doch);
+        }
+        box.appendChild(row);
       });
       var k = clear($("dbKey"));
       if (D.key_da) k.appendChild(h("div", { text: "Schlüssel ist angelegt. Zum Anzeigen klicken." }));
@@ -8828,7 +8933,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "kanaele", name: "Kanäle", pages: ["hauptkanal", "clipi", "ruhe", "en", "durchblick", "social", "mia"] },
     { id: "geld", name: "Geld", pages: ["kampagnen", "geld"] },
     { id: "auswertung", name: "Auswertung", pages: ["uebersicht", "zuschauer"] },
-    { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
+    { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] },
+    { id: "kunden", name: "Kunden", pages: ["kunden"] }      // eigene Welt, steht nicht in der unteren Leiste
   ];
   var PAGES = {
     zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["laeuft", "Was läuft", ["#lfHit", "#lfTop", "#lfKan", "#lfDran"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
@@ -8843,7 +8949,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
     zuschauer: { name: "Zuschauer", subs: [["best", "Was am besten funktioniert", ["@Lernmodus", "@Was am besten", "@Thumbnails"]], ["kompass", "Nischen-Kompass", ["#kompass"]], ["vorbilder", "Vorbilder", ["#vorbilder"]], ["hook", "Hook-Prüfung", ["@Hook-Prüfung"]], ["binge", "Mehr Videos am Stück", ["#bgCard", "#kmCard"]], ["abschalten", "Wo sie abschalten", ["#zSetup", "#zData"]]] },
-    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
+    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#anrufCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] },
+    kunden: { name: "Kunden" }
   };
   var ALIAS = { plan: "hauptkanal/plan", videos: "hauptkanal/videos", gepostet: "hauptkanal/videos", bestenliste: "hauptkanal/videos", sendeplan: "hauptkanal/plan", einreichen: "kampagnen/einreichen", community: "hauptkanal/community", posts: "hauptkanal/community" };
   var GICON = {
@@ -8907,6 +9014,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     // Handy: untere Leiste mit den 5 Gruppen
     var tb = $("tabbar");
     GROUPS.forEach(function (g) {
+      if (g.id === "kunden") return;
       var a = h("a", { href: "#" + g.pages[0], "data-g": g.id });
       a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + GICON[g.id] + "</svg>";
       a.appendChild(h("span", { text: g.name }));
@@ -8939,6 +9047,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var parts = t.split("/"), pg = parts[0], sub = parts[1] || "";
     if (ALIAS[pg] && !sub) { parts = ALIAS[pg].split("/"); pg = parts[0]; sub = parts[1]; }
     if (!PAGES[pg]) { pg = "zentrale"; sub = ""; }
+    if (pg === "kunden") return { page: pg, sub: sub, tab: KW_TABS.some(function (x) { return x[0] === parts[2]; }) ? parts[2] : "" };
     var subs = PAGES[pg].subs || [];
     if (subs.length) {
       if (!subs.some(function (x) { return x[0] === sub; })) sub = NAV.last[pg] || subs[0][0];
@@ -8948,11 +9057,19 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   function showTab() {
     buildNav();
     var want = parseHash(), pg = want.page, sub = want.sub, P = PAGES[pg];
-    var target = "#" + pg + (sub ? "/" + sub : "");
+    var target = "#" + pg + (sub ? "/" + sub : "") + (want.tab ? "/" + want.tab : "");
     if (location.hash !== target) history.replaceState(null, "", location.pathname + location.search + target);
-    var samePage = NAV.page === pg;
+    var kw = pg === "kunden", samePage = NAV.page === pg && (!kw || NAV.sub === sub);
+    if (kw) KW.tab = want.tab || null; else NAV.eigen = target;
+    if ($("kwDlg").open) $("kwDlg").close();
+    document.documentElement.classList.toggle("kw", kw);     // Schalter „Meine Kanäle | Kunden“: tauscht die ganze Navigation
+    document.querySelectorAll(".welt a").forEach(function (a) {
+      var hier = (a.dataset.welt === "kunden") === kw;
+      if (hier) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      if (a.dataset.welt === "eigen") a.href = NAV.eigen || "#zentrale";
+    });
     NAV.page = pg; NAV.sub = sub;
-    if (sub) NAV.last[pg] = sub;
+    if (sub && !kw) NAV.last[pg] = sub;
     var grp = pageGroup(pg);
     NAV.lastPage[grp.id] = pg;
     closeAgent();
@@ -8977,7 +9094,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       gb.appendChild(a);
     });
     // Segment-Schalter
-    view.querySelectorAll(":scope > .subnav").forEach(function (seg) {
+    if (!kw) view.querySelectorAll(":scope > .subnav").forEach(function (seg) {
       seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.sub === sub ? "true" : "false"); });
       requestAnimationFrame(function () {
         moveGlider(seg, samePage);
@@ -8995,6 +9112,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     }
     if (!samePage) window.scrollTo(0, 0);
     else { var sg = view.querySelector(":scope > .subnav"); if (sg && sg.getBoundingClientRect().top < 0) sg.scrollIntoView({ block: "start" }); }
+    if (kw) { renderKunden(); kwLoad(); }
     if (S.d) render();  // nur der sichtbare Reiter zeichnet seine Diagramme
   }
   function isPage(pg) { return NAV.page === pg; }
@@ -9071,6 +9189,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       b.classList.toggle("late", late > 0);
       b.title = n + (n === 1 ? " Clip wartet" : " Clips warten") + " aufs Einreichen";
     });
+    kwBadge();
   }
 
   // --- Einfach-Ebene (seit 26.11.2026 abends, Julius' Wunsch) -------------------------------------
@@ -9082,6 +9201,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // Liste aller Knöpfe: docs/ui-knoepfe.md. Regel für neue Funktionen: CLAUDE.md „Oberfläche: wenige Knöpfe …“.
   S.open = {};
   var INTRO = {
+    "kunden": "Hier siehst du deine Kunden und wo ihre Videos gerade sind. Mit deinen eigenen Kanälen hat das nichts zu tun.",
+    "kunden/freigabe": "Hier siehst du neue Kurzvideos. Erst wenn du sie freigibst, gehen sie online.",
+    "kunden/videos": "Hier siehst du, was dein Kunde geschickt hat und was daraus geworden ist.",
+    "kunden/online": "Hier siehst du, was als Nächstes online geht und was schon online ist.",
+    "kunden/einstellungen": "Hier siehst du, wohin die Videos dieses Kunden gehen und wie sie werden.",
     "zentrale/heute": "Hier siehst du alle Kanäle auf einen Blick: Zahlen, Stationen und wo es hakt.",
     "zentrale/laeuft": "Hier siehst du, welche Kanäle und Videos gut laufen und was du mit jedem Kanal tun solltest.",
     "zentrale/mehr": "Hier siehst du den Plan für heute, deine besten Shorts und was gerade passiert.",
@@ -9248,6 +9372,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
     { q: "#pushCard", what: "Schickt dir Tagesbericht und wichtige Meldungen kostenlos aufs Handy, über die App ntfy.",
       st: function (d) { var P = d.push || {}; return P.on && P.topic ? ["ok", "Läuft", "Bericht um " + P.hour + " Uhr", P.pending ? stNum(P.pending, "Meldung wartet", "Meldungen warten") : null] : ["off", "Aus", "nichts wird gesendet"]; } },
+    { q: "#anrufCard", what: "Dein Handy klingelt, wenn ohne dich nichts weitergeht: ein Video wartet auf Freigabe, eine Verbindung ist weg oder der PC war lange aus. Du nimmst an, und eine Stimme sagt dir, was los ist.",
+      st: function (d) { var A = d.anruf || {}, n = (A.offen || []).length; return !A.on ? ["off", "Aus", "es klingelt nicht"] : !A.bereit ? ["todo", "Einrichten", "erst die App ntfy"] : A.ruhe ? ["ok", "Pause", "du hast abgelehnt"] : [n ? "todo" : "ok", n ? "Wartet auf dich" : "Läuft", A.probe === "ja" ? "Probe hat geklappt" : "Probe-Anruf steht noch aus"]; } },
     { q: "#bkCard", what: "Jede Nacht eine Kopie von Einstellungen, Verlauf und Lernstand. Geht die Festplatte kaputt, ist nicht alles weg.",
       st: function (d) { var B = d.sicherung || {}; return B.ok ? [B.pc_ok ? "ok" : "warn", B.pc_ok ? "Läuft" : "Nur am Server", stNum(B.anzahl, "Kopie", "Kopien")] : ["warn", "Fehlt", "die erste kommt heute Nacht"]; } },
     { q: "#abCard", what: "Späte Sendeplätze, die auf dem Hauptkanal kaum Aufrufe bekommen, gehen an Clipi für Kampagnen-Clips, die Geld bringen.",
@@ -9520,10 +9646,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     el.append(h("span", { cls: "dot " + cls }), h("b", { text: r[1] || STW[r[0]] || "" }));
     [r[2], r[3]].forEach(function (k) { if (k) el.appendChild(h("span", { cls: "c-k", text: k })); });
   }
-  function uiRender(d) {
-    var view = document.querySelector("section.view:not([hidden])");
-    // Zeile „Hier siehst du …“
-    var key = NAV.page + (NAV.sub ? "/" + NAV.sub : ""), txt = INTRO[key] || INTRO[NAV.page];
+  function uiIntro() {                             // Zeile „Hier siehst du …“
+    var view = document.querySelector("section.view:not([hidden])"), sub = NAV.page === "kunden" ? NAV.sub && KW.tab : NAV.sub;
+    var key = NAV.page + (sub ? "/" + sub : ""), txt = INTRO[key] || INTRO[NAV.page];
     if (view) {
       var intro = view.querySelector(":scope > .intro");
       if (!intro) {
@@ -9534,6 +9659,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       intro.textContent = txt || "";
       intro.hidden = !txt;
     }
+    return view;
+  }
+  function uiRender(d) {
+    var view = uiIntro();
     UI_CARDS.forEach(function (c) {
       if (!c.info || !c.st || !view || !view.contains(c.el)) return;
       var box = c.info.querySelector(".c-st"), r = null;
@@ -9616,6 +9745,525 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         if (!node.nodeValue) break;
       }
     });
+  }
+
+  // --- Kunden (seit 25.12.2026, Julius: „Wirklich eine klare Unterteilung“) --------------------------
+  // Eigene Welt neben „Meine Kanäle“: Der Schalter oben tauscht die ganze Navigation (Klasse kw am html-Element).
+  // Adresse: #kunden (Überblick), #kunden/<id>/<Ansicht>. Alle Daten kommen aus /api/kunden, nichts davon steht im Dashboard der eigenen Kanäle.
+  var KW = { d: null, nr: 0, timer: null, tab: null, hoch: [], ziel: null };
+  var KW_TABS = [["freigabe", "Freigabe"], ["videos", "Videos"], ["online", "Geplant & online"], ["einstellungen", "Einstellungen"]];
+  var KW_PF = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
+  var KW_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  var KW_I = {
+    youtube: '<rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="m10.2 9 5 3-5 3z" fill="currentColor"/>',
+    tiktok: '<path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.3 2.9 2.2 4.8 5 5"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.8" cy="7.2" r=".9" fill="currentColor" stroke="none"/>',
+    film: '<rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="m10.3 9.2 4.7 2.8-4.7 2.8z"/>',
+    hoch: '<path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15.5v2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/>',
+    link: '<path d="M10 13.5a4 4 0 0 0 6 .4l2.6-2.6a4 4 0 0 0-5.7-5.7L11.6 7"/><path d="M14 10.5a4 4 0 0 0-6-.4l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.4"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    drive: '<path d="M8.6 3.8h6.8l6 10.4-3.4 6H6l-3.4-6z"/><path d="M8.6 3.8 15 14.2h6.4M15.4 3.8 6 20.2M2.6 14.2H15"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    menschen: '<circle cx="9" cy="8.5" r="3.6"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><path d="M15.6 5.3a3.4 3.4 0 0 1 0 6.4M17.6 14.4a6 6 0 0 1 3.6 5.1"/>'
+  };
+  function kwIcon(name, cls) {
+    var e = s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", "class": "kw-i" + (cls ? " " + cls : "") });
+    e.innerHTML = KW_I[name];
+    return e;
+  }
+  function kwBtn(text, tun, cls, extra) {
+    var b = h("button", Object.assign({ type: "button", cls: "btn" + (cls ? " " + cls : ""), text: text }, extra || {}));
+    b.addEventListener("click", function () { tun(b); });
+    return b;
+  }
+  function kwZahl(n, eins, viele) { return nf.format(n) + " " + (n === 1 ? eins : viele); }
+  function kwMono(k, gross) {      // Kürzel des Kunden, immer in derselben Farbe
+    var w = k.name.replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/), farbe = 0;
+    for (var i = 0; i < k.id.length; i++) farbe = (farbe * 31 + k.id.charCodeAt(i)) % 360;
+    return h("i", { cls: "kw-mono" + (gross ? " gross" : ""), "aria-hidden": "true", style: "--f:" + farbe, text: ((w[0] || "?").charAt(0) + (w[1] || "").charAt(0)).toUpperCase() });
+  }
+  function kwWann(iso) {
+    var d = new Date(iso), tag = berlin(d).day, um = fTime.format(d) + " Uhr";
+    if (tag === berlin(new Date()).day) return "heute, " + um;
+    if (tag === berlin(new Date(Date.now() + 864e5)).day) return "morgen, " + um;
+    if (tag === berlin(new Date(Date.now() - 864e5)).day) return "gestern, " + um;
+    return fDayS.format(d) + ", " + um;
+  }
+  function kwBild(c) {             // nach jedem Neubau eine neue Adresse, sonst zeigt der Browser das alte Bild
+    var t = c.haken + "|" + c.worte + "|" + (c.status === "umbau"), n = 0;
+    for (var i = 0; i < t.length; i++) n = (n * 31 + t.charCodeAt(i)) >>> 0;
+    return c.id + "?v=" + n.toString(36);
+  }
+  function kwPfad(art, c) { var x = kwBild(c).split("?"); return "kunden/" + art + "/" + x[0] + (art === "clip" ? ".mp4?" : ".jpg?") + x[1]; }
+  function kwMini(c) { return h("span", { cls: "kw-mini" }, [c.bild ? h("img", { src: kwPfad("bild", c), alt: "", loading: "lazy" }) : kwIcon("film")]); }
+
+  function kwToast(text, knopf, tun, schlecht) {
+    document.querySelectorAll(".kw-toast").forEach(function (t) { t.remove(); });
+    var t = h("div", { cls: "toast kw-toast" + (schlecht ? " schlecht" : ""), role: "status" }, [h("span", { text: text })]);
+    if (knopf) t.appendChild(kwBtn(knopf, function () { t.remove(); tun(); }, "sm"));
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, knopf || schlecht ? 9000 : 5000);
+  }
+  function kwPost(was, body) {     // fertig erst, wenn die neuen Daten da sind
+    return fetch("api/kunden/" + was, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Das hat nicht geklappt."); return j; }); },
+        function () { throw new Error("Die Zentrale ist gerade nicht erreichbar. Bitte gleich nochmal."); })
+      .then(function (j) { return kwLoad().then(function () { return j; }); });
+  }
+  function kwTun(b, tun) {         // Knopf sperren, bis die Antwort da ist, Fehler als klarer Satz
+    if (b.disabled) return Promise.resolve();
+    b.disabled = true;
+    b.classList.add("laeuft");
+    var frei = function () { b.disabled = false; b.classList.remove("laeuft"); };
+    return tun().then(function (r) { frei(); return r; }, function (e) { frei(); kwToast(e.message, null, null, true); });
+  }
+  function kwLoad() {
+    var nr = ++KW.nr;
+    return fetch("api/kunden", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (nr === KW.nr) { KW.d = d; KW.weg = false; } }, function () { if (nr === KW.nr) KW.weg = true; })
+      .then(function () {
+        if (nr !== KW.nr) return;
+        kwBadge();
+        if (isPage("kunden")) renderKunden();
+        clearTimeout(KW.timer);
+        if (!isPage("kunden")) return;
+        var arbeitet = KW.d && (KW.d.videos.some(function (v) { return ["laedt", "wartet", "schneidet"].indexOf(v.status) !== -1; }) || KW.d.clips.some(function (c) { return c.status === "umbau"; }));
+        KW.timer = setTimeout(kwLoad, document.hidden ? 60000 : arbeitet ? 3000 : 15000);
+      });
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && isPage("kunden")) kwLoad(); });
+
+  // Zeichnet nur neu, was sich geändert hat. Karten, in denen gerade getippt oder ein Video geschaut wird, bleiben stehen.
+  function kwBeschaeftigt(el) {
+    var a = document.activeElement;
+    return el._offen || (a && el.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName)) || el.querySelector("details.dots[open]")
+      || Array.prototype.some.call(el.querySelectorAll("video"), function (v) { return !v.paused; });
+  }
+  function kwListe(box, teile) {
+    teile = teile.filter(Boolean);
+    var alt = {}, soll = {};
+    teile.forEach(function (x) { soll[x.k] = 1; });
+    Array.prototype.slice.call(box.children).forEach(function (el) { if (soll[el.dataset.k]) alt[el.dataset.k] = el; else el.remove(); });
+    teile.forEach(function (x, i) {
+      var el = alt[x.k], sig = JSON.stringify(x.sig);
+      if (!el || (el._sig !== sig && !kwBeschaeftigt(el))) {
+        var neu = x.neu();
+        neu.dataset.k = x.k;
+        neu._sig = sig;
+        if (el) { neu.classList.add("ruhig"); el.replaceWith(neu); }
+        el = neu;
+      }
+      if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
+    });
+  }
+
+  function kwOffen(d) {            // Zahlen für den Schalter: hier genau, sonst aus dem Dashboard
+    if (d) return { pruefen: d.kunden.reduce(function (a, k) { return a + k.zahlen.pruefen; }, 0), fehler: d.kunden.reduce(function (a, k) { return a + k.zahlen.fehler + k.zahlen.videofehler; }, 0) };
+    return (S.d && S.d.kunden_offen) || {};
+  }
+  function kwBadge() {
+    var o = kwOffen(isPage("kunden") ? KW.d : null), n = o.pruefen || o.fehler || 0;
+    document.querySelectorAll('[data-badge="kunden"]').forEach(function (b) {
+      b.hidden = !n;
+      b.textContent = n > 99 ? "99+" : String(n);
+      b.classList.toggle("late", !o.pruefen && !!o.fehler);
+      b.title = o.pruefen ? kwZahl(o.pruefen, "Kurzvideo wartet", "Kurzvideos warten") + " auf deine Freigabe" : "Etwas hat nicht geklappt";
+    });
+  }
+  function kwClips(k, status) { return KW.d.clips.filter(function (c) { return c.kunde === k.id && status.indexOf(c.status) !== -1; }); }
+  function kwVideo(id) { return KW.d.videos.find(function (v) { return v.id === id; }) || { name: "Video" }; }
+  function kwHatKonto(k) { return Object.keys(KW_PF).some(function (p) { return k.konten[p]; }); }
+
+  // Navigation dieser Welt: links die Kunden, auf dem Handy als Leiste oben
+  function kwNav(d) {
+    var box = $("kwNavK"), gb = $("gbar"), liste = d ? d.kunden : [];
+    var zeile = function (k, cls) {
+      var a = h("a", { href: "#kunden/" + k.id, title: k.name }, cls ? [h("span", { text: k.name })] : [kwMono(k), h("span", { cls: "t", text: k.name })]);
+      if (k.zahlen.pruefen) a.appendChild(h("span", { cls: "nb", text: String(k.zahlen.pruefen) }));
+      else if (k.zahlen.fehler || k.zahlen.videofehler) a.appendChild(h("span", { cls: "dot err nd", title: "Etwas hat nicht geklappt" }));
+      if (NAV.sub === k.id) a.setAttribute("aria-current", "page");
+      return a;
+    };
+    $("kwNavH").hidden = !liste.length;
+    clear(box).append.apply(box, liste.map(function (k) { return zeile(k); }));
+    if (NAV.sub) $("kwNavU").removeAttribute("aria-current"); else $("kwNavU").setAttribute("aria-current", "page");
+    clear(gb).appendChild(h("a", Object.assign({ href: "#kunden", text: "Überblick" }, NAV.sub ? {} : { "aria-current": "page" })));
+    liste.forEach(function (k) { gb.appendChild(zeile(k, 1)); });
+    gb.hidden = !liste.length;
+    var an = gb.querySelector('[aria-current="page"]');
+    if (an && gb.scrollWidth > gb.clientWidth) gb.scrollLeft = an.offsetLeft - (gb.clientWidth - an.offsetWidth) / 2;
+    var D = (d || {}).drive || {}, w = $("kwDrive");
+    clear(w).append(h("span", { cls: "dot " + (!d ? "off" : D.fehler ? "err" : D.verbunden ? "live" : "warn") }), h("span", { cls: "nm", text: !d ? "Wird geladen" : D.fehler ? "Drive prüfen" : D.verbunden ? "Drive verbunden" : "Drive noch offen" }));
+  }
+
+  function renderKunden() {
+    var d = KW.d, box = $("kwBody"), kopf = $("kwHead"), reiter = $("kwTabs");
+    kwNav(d);
+    if (!d) {
+      reiter.hidden = true;
+      kwListe(kopf, [{ k: "titel", sig: 0, neu: function () { return h("div", null, [h("h1", { text: "Kunden" })]); } }]);
+      kwListe(box, [KW.weg ? { k: "weg", sig: 0, neu: function () { return h("div", { cls: "card kw-leer" }, [h("b", { text: "Die Kunden konnten nicht geladen werden." }), kwBtn("Nochmal versuchen", kwLoad)]); } }
+        : { k: "laedt", sig: 0, neu: function () { return h("div", { cls: "kw-gitter" }, [1, 2].map(function () { return h("div", { cls: "card kw-kunde" }, [h("i", { cls: "sk", style: "width:45%" }), h("i", { cls: "sk sk-b" }), h("i", { cls: "sk", style: "width:70%" })]); })); } }]);
+      return;
+    }
+    var k = NAV.sub && d.kunden.find(function (x) { return x.id === NAV.sub; });
+    if (NAV.sub && !k) { location.hash = "#kunden"; return; }      // gelöscht oder alter Link
+    if (k && !KW.tab) KW.tab = !k.zahlen.pruefen && !d.videos.some(function (v) { return v.kunde === k.id; }) ? "videos" : "freigabe";
+    reiter.hidden = !k;
+    if (k) { kwKopf(kopf, k); kwReiter(reiter, k); } else kwListe(kopf, [
+      { k: "titel", sig: 0, neu: function () { return h("div", null, [h("h1", { text: "Kunden" })]); } },
+      { k: "neu", sig: 0, neu: function () { var b = kwBtn("", kwNeu, "primary kw-neu"); b.append(kwIcon("plus"), h("span", { text: "Kunde hinzufügen" })); return b; } }]);
+    kwListe(box, k ? { freigabe: kwFreigabe, videos: kwVideos, online: kwOnline, einstellungen: kwEinstellungen }[KW.tab](k).map(function (x) { return x && { k: k.id + KW.tab + x.k, sig: x.sig, neu: x.neu }; }) : kwUeberblick(d));
+    if (k) box.querySelectorAll(".kw-wahl button").forEach(function (b) { b.setAttribute("aria-pressed", b._an(k) ? "true" : "false"); });
+    uiIntro();
+    if (KW.ziel) { var z = box.querySelector('[data-k$="' + KW.ziel + '"]'); KW.ziel = null; if (z) z.scrollIntoView({ block: "center", behavior: REDUCE ? "auto" : "smooth" }); }
+  }
+
+  // --- Überblick ---
+  function kwSpur(k, links) {      // der Weg eines Videos, wie auf einem Fahrplan
+    var z = k.zahlen, teile = [["Eingang", z.eingang, "", "videos"], ["Schnitt", z.schnitt, "arbeitet", "videos"], ["Freigabe", z.pruefen, "dran", "freigabe"], ["Geplant", z.frei, "", "online"], ["Online", z.online, "gut", "online"]];
+    return h("div", { cls: "kw-spur" }, teile.map(function (t) {
+      return h(links ? "a" : "div", { cls: "kw-st" + (t[1] ? " an " + t[2] : ""), href: links ? "#kunden/" + k.id + "/" + t[3] : null }, [h("b", { text: String(t[1]) }), h("span", { text: t[0] })]);
+    }));
+  }
+  function kwKonten(k) {
+    return h("span", { cls: "kw-pf" }, Object.keys(KW_PF).map(function (p) {
+      return h("span", { cls: k.konten[p] ? "an" : "", role: "img", "aria-label": KW_PF[p] + (k.konten[p] ? " verbunden" : " nicht verbunden"), title: KW_PF[p] + (k.konten[p] ? ": " + k.konten[p] : ": nicht verbunden") }, [kwIcon(p)]);
+    }));
+  }
+  function kwLage(k) {             // ein Satz: was ist bei diesem Kunden los?
+    var z = k.zahlen;
+    if (z.fehler || z.videofehler) return ["err", "Etwas hat nicht geklappt"];
+    if (z.pruefen) return ["todo", kwZahl(z.pruefen, "Kurzvideo wartet", "Kurzvideos warten") + " auf dich"];
+    if (z.frei && !kwHatKonto(k)) return ["warn", "Freigegeben, aber noch kein Konto verbunden"];
+    if (k.naechster) return ["ok", "Nächster Post " + kwWann(k.naechster)];
+    if (z.schnitt) return ["ok", "Wird gerade geschnitten"];
+    if (z.eingang) return ["ok", kwZahl(z.eingang, "Video wartet", "Videos warten") + " auf den Schnitt"];
+    return ["off", z.online ? "Gerade ist nichts geplant" : "Wartet auf das erste Video"];
+  }
+  function kwDriveStart(b) { return kwTun(b, function () { return kwPost("drive", { was: "start", origin: location.origin }).then(function (j) { location.href = j.url; }); }); }
+  function kwDriveTest(b) { return kwTun(b, function () { return kwPost("drive", { was: "test" }).then(function (j) { kwToast(j.ok ? "Alles gut, Kunden können hochladen." : "Google Drive macht noch nicht mit. Der Grund steht in der Karte.", null, null, !j.ok); }); }); }
+  function kwSchritt(nr, fertig, titel, text, knopf) {
+    return h("li", { cls: fertig ? "fertig" : "" }, [h("i", { cls: "nr", "aria-hidden": "true" }, [fertig ? kwIcon("check") : document.createTextNode(String(nr))]), h("div", null, [h("b", { text: titel }), h("p", { text: text })]), fertig ? null : knopf]);
+  }
+  function kwUeberblick(d) {
+    var D = d.drive, warten = d.clips.filter(function (c) { return c.status === "pruefen"; }), von = {};
+    d.kunden.forEach(function (k) { von[k.id] = k; });
+    var bereit = D.verbunden && d.kunden.length && d.videos.length;
+    return [
+      D.verbunden && D.fehler && { k: "drive-fehler", sig: D, neu: function () {
+        return h("div", { cls: "card kw-warnung", role: "alert" }, [h("div", null, [h("b", { text: "Kunden können gerade nichts hochladen" }), h("p", { text: D.fehler })]),
+          h("div", { cls: "row" }, [D.link ? h("a", { cls: "btn primary", href: D.link, target: "_blank", rel: "noopener", text: "Bei Google öffnen" }) : kwBtn("Neu verbinden", kwDriveStart, "primary"), kwBtn("Nochmal prüfen", kwDriveTest)])]);
+      } },
+      !bereit && { k: "start", sig: [D.verbunden, D.anmeldung, d.kunden.length], neu: function () {
+        return h("div", { cls: "card kw-start" }, [h("h2", { text: "In drei Schritten startklar" }), h("ol", null, [
+          kwSchritt(1, D.verbunden, "Google Drive verbinden", D.anmeldung ? "Hier landen die Videos deiner Kunden. Die Zentrale sieht nur Dateien, die sie selbst angelegt hat." : "Dafür brauchst du zuerst die Google-Anmeldung aus dem Bereich Zuschauer.",
+            D.anmeldung ? kwBtn("Google Drive verbinden", kwDriveStart, "primary") : h("a", { cls: "btn primary", href: "#zuschauer/abschalten", text: "Google-Anmeldung einrichten" })),
+          kwSchritt(2, !!d.kunden.length, "Ersten Kunden anlegen", "Ein Name reicht. Alles andere kannst du später ändern.", kwBtn("Kunde hinzufügen", kwNeu, D.verbunden ? "primary" : "")),
+          kwSchritt(3, !!d.videos.length, "Upload-Link verschicken", "Dein Kunde öffnet den Link und lädt hoch. Ohne App, ohne Konto und ohne Zugang zu dieser Seite.", d.kunden.length ? h("a", { cls: "btn", href: "#kunden/" + d.kunden[0].id + "/videos", text: "Zum Link" }) : null)])]);
+      } },
+      warten.length && { k: "warten", sig: warten.map(function (c) { return [kwBild(c), (von[c.kunde] || {}).name]; }), neu: function () {
+        return h("div", { cls: "kw-wartet" }, [h("h2", { text: "Wartet auf dich" }), h("div", { cls: "kw-reihe" }, warten.map(function (c) {
+          var a = h("a", { href: "#kunden/" + c.kunde + "/freigabe" }, [kwMini(c), h("b", { text: c.titel }), h("span", { text: (von[c.kunde] || {}).name })]);
+          a.addEventListener("click", function () { KW.ziel = c.id; });
+          return a;
+        }))]);
+      } },
+      d.kunden.length && { k: "kunden", sig: d.kunden, neu: function () {
+        return h("div", { cls: "kw-gitter" }, d.kunden.map(function (k) {
+          var l = kwLage(k);
+          return h("a", { cls: "card kw-kunde", href: "#kunden/" + k.id }, [h("div", { cls: "kw-kk" }, [kwMono(k, 1), h("div", null, [h("h2", { text: k.name }), h("p", { cls: "kw-lage " + l[0] }, [h("i"), h("span", { text: l[1] })])]), kwKonten(k)]), kwSpur(k)]);
+        }));
+      } },
+      D.verbunden && !D.fehler && { k: "drive", sig: D, neu: function () {
+        return h("div", { cls: "card kw-drive" }, [h("span", { cls: "kw-rund" }, [kwIcon("drive")]), h("div", null, [h("b", { text: "Uploads landen in deinem Google Drive" }),
+          h("p", { text: (D.konto ? D.konto + ". " : "") + (D.geprueft ? "Zuletzt geprüft " + kwWann(D.geprueft) + "." : "") + (D.hoert ? "" : " Verbindung zur Upload-Seite wird aufgebaut.") })]),
+          uiDots("kw-drive", [kwBtn("Nochmal prüfen", kwDriveTest), kwBtn("Trennen", function (b) { kwFrage("Google Drive trennen?", "Deine Kunden können dann nichts mehr hochladen, bis du wieder verbindest. Dateien bleiben erhalten.", "Trennen", function () { return kwPost("drive", { was: "trennen" }); }); }, "danger")], "Mehr zu Google Drive")]);
+      } }
+    ];
+  }
+
+  // --- Seite eines Kunden ---
+  function kwKopf(box, k) {
+    var l = kwLage(k);
+    kwListe(box, [{ k: "kopf" + k.id, sig: [k.name, l, k.konten], neu: function () {
+      return h("div", { cls: "kw-kopf" }, [kwMono(k, 1), h("div", null, [h("h1", { text: k.name }), h("p", { cls: "kw-lage " + l[0] }, [h("i"), h("span", { text: l[1] })])])]);
+    } }, { k: "mehr" + k.id, sig: [k.link, k.name], neu: function () {
+      var knopf = kwBtn("Upload-Link kopieren", function (b) { copyText(k.link, b); });
+      return h("div", { cls: "kw-kopf-r" }, [k.link ? knopf : null, uiDots("kw-mehr", [
+        kwBtn("Neuen Upload-Link erstellen", function () { kwFrage("Neuen Link erstellen?", "Der alte Link funktioniert dann nicht mehr. Schick deinem Kunden danach den neuen.", "Neuen Link erstellen", function () { return kwPost("link", { id: k.id }).then(function () { location.hash = "#kunden/" + k.id + "/videos"; kwToast("Der neue Link ist da."); }); }, 1); }),
+        kwBtn("Kunde löschen", function () { kwFrage("„" + k.name + "“ löschen?", "Alle Videos, Kurzvideos und der Upload-Link werden gelöscht. Was schon online ist, bleibt online.", "Endgültig löschen", function () {
+          return kwPost("loeschen", { id: k.id }).then(function (j) { location.hash = "#kunden"; kwToast(j.hinweis || "Der Kunde ist gelöscht."); });
+        }); }, "danger")], "Mehr zu diesem Kunden")]);
+    } }]);
+  }
+  function kwReiter(seg, k) {
+    if (seg.dataset.kunde !== k.id) {
+      seg.dataset.kunde = k.id;
+      clear(seg).appendChild(h("i", { cls: "glider", "aria-hidden": "true" }));
+      KW_TABS.forEach(function (t) {
+        var b = h("button", { type: "button", role: "tab", "data-t": t[0] }, [h("span", { text: t[1] }), h("span", { cls: "nb", hidden: "" })]);
+        b.addEventListener("click", function () { location.hash = "#kunden/" + k.id + "/" + t[0]; });
+        seg.appendChild(b);
+      });
+    }
+    var war = seg.querySelector('[aria-selected="true"]');
+    seg.querySelectorAll("button").forEach(function (b) {
+      var n = b.dataset.t === "freigabe" ? k.zahlen.pruefen : b.dataset.t === "videos" ? k.zahlen.videofehler : b.dataset.t === "online" ? k.zahlen.fehler : 0, nb = b.lastChild;
+      nb.hidden = !n;
+      nb.textContent = String(n);
+      nb.classList.toggle("late", b.dataset.t !== "freigabe");
+      b.setAttribute("aria-selected", b.dataset.t === KW.tab ? "true" : "false");
+    });
+    moveGlider(seg, !!war);
+    var an = seg.querySelector('[aria-selected="true"]');
+    if (an !== war && seg.scrollWidth > seg.clientWidth) seg.scrollLeft = an.offsetLeft - (seg.clientWidth - an.offsetWidth) / 2;
+  }
+  function kwLeer(icon, titel, text, knopf) {
+    return h("div", { cls: "card kw-leer" }, [h("span", { cls: "kw-rund" }, [kwIcon(icon)]), h("b", { text: titel }), h("p", { text: text }), knopf || null]);
+  }
+
+  // Freigabe: ansehen, Text anpassen, Ja oder Nein
+  function kwFreigabe(k) {
+    var clips = kwClips(k, ["pruefen", "umbau"]);
+    if (clips.length) return clips.map(function (c) { return { k: c.id, sig: [c, kwVideo(c.video).name], neu: function () { return kwClip(k, c); } }; });
+    var inArbeit = KW.d.videos.find(function (v) { return v.kunde === k.id && ["laedt", "wartet", "schneidet"].indexOf(v.status) !== -1; }), n = KW.d.videos.some(function (v) { return v.kunde === k.id; });
+    return [{ k: "leer", sig: [inArbeit && [inArbeit.name, inArbeit.status, inArbeit.schritt], n], neu: function () {
+      if (inArbeit) return kwLeer("film", "Gleich gibt es was zu sehen", "„" + inArbeit.name + "“: " + kwStand(inArbeit)[1] + ". Du bekommst eine Nachricht, sobald die Kurzvideos fertig sind.");
+      return n ? kwLeer("check", "Alles entschieden", "Sobald dein Kunde das nächste Video hochlädt, liegen hier neue Kurzvideos.", h("a", { cls: "btn", href: "#kunden/" + k.id + "/online", text: "Geplante Videos ansehen" }))
+        : kwLeer("link", "Noch kein Video da", "Schick deinem Kunden den Upload-Link oder lade selbst ein Video hoch.", h("a", { cls: "btn primary", href: "#kunden/" + k.id + "/videos", text: "Zum Upload-Link" }));
+    } }];
+  }
+  var kwId = 0;
+  function kwFeld(name, el, hinweis, mitZahl) {
+    var id = "kwf" + (++kwId), z = mitZahl ? h("span", { cls: "kw-z", "aria-hidden": "true" }) : null;
+    el.id = id;
+    var zaehle = function () { if (z) z.textContent = el.value.length + " / " + el.maxLength; };
+    el.addEventListener("input", zaehle);
+    zaehle();
+    return h("div", { cls: "field" }, [h("div", { cls: "kw-fl" }, [h("label", { "for": id, text: name }), z]), el, hinweis ? h("span", { cls: "hint", text: hinweis }) : null]);
+  }
+  function kwEingabe(wert, max, extra) { var e = h("input", Object.assign({ type: "text", maxlength: max }, extra || {})); e.value = wert || ""; return e; }
+  function kwText(wert, max, zeilen, extra) { var e = h("textarea", Object.assign({ maxlength: max, rows: zeilen }, extra || {})); e.value = wert || ""; return e; }
+
+  function kwClip(k, c) {
+    var umbau = c.status === "umbau", gut = c.check.filter(function (x) { return x.ok; }).length;
+    var titel = kwEingabe(c.titel, 95), text = kwText(c.text, 1500, 3, { placeholder: "Ein bis zwei Sätze, was der Kunde anbietet. Ohne Links." }), haken = kwEingabe(c.haken, 90), worte = kwText(c.worte, 4000, 5);
+    var karte = h("article", { cls: "card kw-clip", "aria-label": c.titel }), merk = h("span", { cls: "kw-merk", "aria-live": "polite" });
+    var ja = kwBtn("Freigeben", function (b) { entscheiden(b, "freigeben"); }, "primary kw-ja"), nein = kwBtn("Ablehnen", function (b) { entscheiden(b, "ablehnen"); });
+    var bauen = kwBtn("Neu bauen", function (b) {
+      kwTun(b, function () { return sichern().then(function () { karte._offen = false; b.focus(); return kwPost("clip", { id: c.id, was: "neubauen", haken: haken.value, worte: worte.value }); }); });
+    }, "", { disabled: "" });
+    var pruefe = function () {
+      var neu = haken.value.trim() !== c.haken || worte.value.trim() !== c.worte;
+      bauen.disabled = !neu || umbau;
+      ja.disabled = neu || umbau;
+      ja.title = neu ? "Erst neu bauen, damit dein neuer Text im Video steht" : "";
+      karte._offen = neu || titel.value !== c.titel || text.value !== c.text;
+      merk.textContent = neu && !umbau ? "Dein neuer Text ist noch nicht im Video. Tippe auf „Neu bauen“." : "";
+    };
+    function sichern() {           // Titel und Text speichern sich selbst
+      var f = {};
+      if (titel.value.trim() !== c.titel) f.titel = titel.value;
+      if (text.value.trim() !== c.text) f.text = text.value;
+      if (!Object.keys(f).length) return Promise.resolve();
+      return kwPost("clip", Object.assign({ id: c.id, was: "aendern" }, f)).then(function () { Object.assign(c, { titel: titel.value.trim(), text: text.value.trim() }); pruefe(); if (!merk.textContent) { merk.textContent = "Gespeichert"; setTimeout(function () { if (merk.textContent === "Gespeichert") merk.textContent = ""; }, 2500); } });
+    }
+    function entscheiden(b, was) {
+      kwTun(b, function () {
+        return (was === "ablehnen" ? Promise.resolve() : sichern()).then(function () { karte._offen = false; return kwPost("clip", { id: c.id, was: was }); }).then(function () {
+          var neu = KW.d.clips.find(function (x) { return x.id === c.id; }) || {};
+          kwToast(was === "ablehnen" ? "Abgelehnt." : !kwHatKonto(k) ? "Freigegeben. Es wartet, bis ein Konto verbunden ist." : was === "jetzt" ? "Freigegeben, geht in der nächsten Minute online." : "Freigegeben, geht " + kwWann(neu.geplant) + " online.",
+            was === "jetzt" ? null : "Rückgängig", function () { kwPost("clip", { id: c.id, was: "zurueck" }).catch(function (e) { kwToast(e.message, null, null, true); }); });
+        });
+      });
+    }
+    [titel, text].forEach(function (e) { e.addEventListener("input", pruefe); e.addEventListener("change", function () { sichern().catch(function (x) { kwToast(x.message, null, null, true); }); }); });
+    [haken, worte].forEach(function (e) { e.addEventListener("input", pruefe); });
+    if (umbau) [titel, text, haken, worte, nein].forEach(function (e) { e.disabled = true; });
+    var schlecht = c.check.filter(function (x) { return !x.ok; });
+    var im = uiFold("kw-text-" + c.id, "Text im Video ändern", [kwFeld("Text im Bild am Anfang", haken, "Der Satz, der die Leute festhält. Am besten eine offene Frage.", 1),
+      kwFeld("Untertitel", worte, "Falsch verstandene Wörter hier verbessern."), h("div", { cls: "row" }, [bauen, h("span", { cls: "label", text: "Dauert ein paar Minuten, danach entscheidest du neu." })])]);
+    karte.append(h("div", { cls: "kw-film" + (umbau ? " baut" : "") }, [c.film ? h("video", { controls: "", playsinline: "", preload: "none", poster: c.bild ? kwPfad("bild", c) : null, src: kwPfad("clip", c) }) : h("p", { text: "Der Film ist nicht mehr gespeichert." }),
+      umbau ? h("div", { cls: "kw-baut" }, [h("i", { cls: "kw-kreis" }), h("span", { text: "Wird neu gebaut" })]) : null]),
+      h("div", { cls: "kw-daten" }, [
+        h("div", { cls: "kw-meta" }, [h("span", { text: "Aus „" + kwVideo(c.video).name + "“" }), h("span", { text: Math.round(c.sekunden) + " Sekunden" })]),
+        c.hinweis ? h("p", { cls: "kw-hinweis", text: c.hinweis }) : null,
+        kwFeld("Titel", titel, "", 1), kwFeld("Text unter dem Video", text), im,
+        h("div", { cls: "kw-check" }, [h("div", { cls: "kw-fl" }, [h("b", { text: "Bleiben die Leute dran?" }), h("span", { cls: "kw-z", text: gut + " von " + c.check.length })]),
+          h("ul", null, c.check.map(function (x) { return h("li", { cls: x.ok ? "ok" : "", title: x.text }, [h("i", { "aria-hidden": "true" }, [x.ok ? kwIcon("check") : document.createTextNode("!")]), h("span", { text: x.name }), h("span", { cls: "sr-only", text: x.ok ? "erfüllt" : "nicht erfüllt" })]); })),
+          schlecht.length ? h("p", { text: schlecht.map(function (x) { return x.text; }).join(" ") }) : null]),
+        h("div", { cls: "kw-knoepfe" }, [ja, nein, umbau ? null : uiDots("kw-c-" + c.id, [kwBtn("Freigeben und sofort posten", function (b) { if (ja.disabled) return kwToast(ja.title, null, null, true); entscheiden(b, "jetzt"); }), h("a", { cls: "btn", href: "kunden/clip/" + c.id + ".mp4?download=1", text: "Herunterladen" })], "Mehr zu diesem Kurzvideo"), merk])]));
+    return karte;
+  }
+
+  // Videos: der Link für den Kunden, selbst hochladen, was gerade passiert
+  function kwStand(v) {
+    var n = KW.d.clips.filter(function (c) { return c.video === v.id; }).length;
+    return { laedt: ["ok", "Wird aus Google Drive geholt"], wartet: ["", "Wartet auf den Schnitt"], schneidet: ["ok", v.schritt || "Wird geschnitten"], fehler: ["err", v.fehler || "Hat nicht geklappt"],
+      fertig: ["gut", n ? kwZahl(n, "Kurzvideo", "Kurzvideos") + " daraus" : "Fertig"], archiv: ["gut", kwZahl(n, "Kurzvideo", "Kurzvideos") + " daraus"] }[v.status] || ["", v.status];
+  }
+  function kwNachricht(k) { return "Hallo! Über diesen Link kannst du mir deine Videos schicken:\n" + k.link + "\n\nEinfach öffnen, Videos auswählen, fertig. Du brauchst keine App und kein Konto. Am besten im WLAN."; }
+  function kwVideos(k) {
+    var videos = KW.d.videos.filter(function (v) { return v.kunde === k.id; }).slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    return [
+      { k: "spur", sig: k.zahlen, neu: function () { return h("div", { cls: "card kw-weg" }, [kwSpur(k, 1)]); } },
+      { k: "link", sig: [k.link, KW.d.drive.verbunden, KW.d.drive.fehler], neu: function () {
+        var bereit = KW.d.drive.verbunden && !KW.d.drive.fehler;
+        if (!k.link) return h("p", { cls: "kw-hinweis", text: "Der Upload-Link fehlt, weil auf dem Server SCRIPTS_REPO nicht eingestellt ist. Selbst hochladen geht trotzdem." });
+        return h("div", { cls: "card kw-link" }, [h("div", null, [h("h2", { text: "Upload-Link für deinen Kunden" }), h("p", { text: "Dein Kunde öffnet ihn, wählt Videos aus, fertig. Die Zentrale sieht er dabei nie." })]),
+          bereit ? null : h("p", { cls: "kw-hinweis" }, [document.createTextNode("Der Link nimmt noch nichts an: Google Drive ist nicht bereit. "), h("a", { href: "#kunden", text: "Zum Überblick" })]),
+          h("code", { text: k.link }), h("div", { cls: "row" }, [h("a", { cls: "btn primary", href: "https://wa.me/?text=" + encodeURIComponent(kwNachricht(k)), target: "_blank", rel: "noopener", text: "Per WhatsApp schicken" }),
+            kwBtn("Nachricht kopieren", function (b) { copyText(kwNachricht(k), b); }),
+            kwBtn("QR-Code zeigen", function () { kwDialog("Zum Scannen mit dem Handy", [h("img", { cls: "kw-qr", src: "api/kunden/qr.svg?id=" + k.id + "&t=" + Date.now(), alt: "QR-Code zur Upload-Seite" })], [kwBtn("Schließen", function () { $("kwDlg").close(); })]); })])]);
+      } },
+      { k: "hoch", sig: 0, neu: function () { return kwAblage(k); } }
+    ].concat(KW.hoch.filter(function (x) { return x.kunde === k.id; }).map(function (x) { return { k: "h" + x.id, sig: [x.fehler, x.start], neu: function () { return kwHochZeile(x); } }; }),
+      videos.map(function (v) { return { k: v.id, sig: [v, kwStand(v), (KW.d.clips.find(function (c) { return c.video === v.id && c.bild; }) || {}).id], neu: function () { return kwVideoZeile(k, v); } }; }));
+  }
+  function kwVideoZeile(k, v) {
+    var l = kwStand(v), c = KW.d.clips.find(function (x) { return x.video === v.id && x.bild; }), n = kwClips(k, ["pruefen"]).filter(function (x) { return x.video === v.id; }).length;
+    var laeuft = v.status === "schneidet" || v.status === "laedt";
+    return h("div", { cls: "card kw-zeile kw-video" }, [c ? kwMini(c) : h("span", { cls: "kw-mini" }, [kwIcon("film")]), h("div", { cls: "kw-zt" }, [h("b", { text: v.name }), v.notiz ? h("p", { cls: "kw-notiz", text: "„" + v.notiz + "“" }) : null,
+      h("p", { cls: "kw-lage " + l[0] }, [laeuft ? h("i", { cls: "kw-kreis" }) : h("i"), h("span", { text: l[1] })]), h("small", { text: (v.weg === "link" ? "Vom Kunden" : "Von dir") + ", " + kwWann(v.at) + (v.groesse ? ", " + nf.format(Math.max(1, Math.round(v.groesse / 1e6))) + " MB" : "") })]),
+      h("div", { cls: "kw-zr" }, [n ? h("a", { cls: "btn sm primary", href: "#kunden/" + k.id + "/freigabe", text: "Ansehen" }) : null,
+        v.status === "fehler" ? kwBtn("Nochmal versuchen", function (b) { kwTun(b, function () { return kwPost("video", { id: v.id, was: "nochmal" }); }); }, "sm") : null,
+        v.status === "schneidet" || v.status === "archiv" ? null : uiDots("kw-v-" + v.id, [v.status === "fertig" ? kwBtn("Weitere Kurzvideos schneiden", function (b) { kwTun(b, function () { return kwPost("video", { id: v.id, was: "nochmal" }).then(function () { kwToast("Es kommen neue Kurzvideos aus anderen Stellen."); }); }); }) : null,
+          kwBtn("Video löschen", function () { kwFrage("„" + v.name + "“ löschen?", "Auch alle Kurzvideos daraus, die noch nicht online sind, werden gelöscht.", "Endgültig löschen", function () { return kwPost("video", { id: v.id, was: "loeschen" }); }); }, "danger")], "Mehr zu diesem Video")])]);
+  }
+  function kwAblage(k) {
+    var ein = h("input", { type: "file", accept: "video/*,.mkv", multiple: "" }), z = h("label", { cls: "drop kw-drop" }, [kwIcon("hoch"), h("b", { text: "Selbst ein Video hochladen" }), h("span", { cls: "label", text: "Zum Beispiel eins, das du per WhatsApp bekommen hast. Hierher ziehen oder antippen." }), ein]);
+    ein.addEventListener("change", function () { kwHochladen(k, ein.files); ein.value = ""; });
+    ["dragenter", "dragover"].forEach(function (n) { z.addEventListener(n, function (e) { e.preventDefault(); z.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (n) { z.addEventListener(n, function (e) { e.preventDefault(); z.classList.remove("over"); }); });
+    z.addEventListener("drop", function (e) { kwHochladen(k, e.dataTransfer.files); });
+    return z;
+  }
+  function kwHochladen(k, dateien) {
+    Array.prototype.forEach.call(dateien, function (f) { KW.hoch.push({ id: "u" + (++kwId), kunde: k.id, datei: f, pct: 0, fehler: "" }); });
+    kwHochWeiter();
+    renderKunden();
+  }
+  function kwHochWeiter() {        // immer eins nach dem anderen
+    var x = KW.hoch.find(function (y) { return !y.fehler; });
+    if (!x || x.start) return;
+    x.start = 1;
+    var r = new XMLHttpRequest(), ende = function (fehler) {
+      if (fehler) x.fehler = fehler; else KW.hoch.splice(KW.hoch.indexOf(x), 1);
+      kwHochWeiter();
+      kwLoad();
+    };
+    r.open("POST", "api/kunden/upload?kunde=" + encodeURIComponent(x.kunde) + "&filename=" + encodeURIComponent(x.datei.name));
+    r.upload.onprogress = function (e) { if (!e.lengthComputable) return; x.pct = Math.round(e.loaded / e.total * 100); if (x.balken) { x.balken.style.transform = "scaleX(" + x.pct / 100 + ")"; x.zahl.textContent = x.pct < 100 ? x.pct + " %" : "Wird geprüft"; } };
+    r.onload = function () { var j = {}; try { j = JSON.parse(r.responseText); } catch (e) { /* kein JSON */ } ende(r.status === 200 ? "" : j.error || "Das hat nicht geklappt."); };
+    r.onerror = function () { ende("Die Verbindung ist abgebrochen. Bitte nochmal."); };
+    r.send(x.datei);
+  }
+  addEventListener("beforeunload", function (e) { if (KW.hoch.some(function (x) { return !x.fehler; })) e.preventDefault(); });
+  function kwHochZeile(x) {
+    x.zahl = h("span", { cls: "kw-z", text: x.start ? x.pct + " %" : "Kommt gleich dran" });
+    x.balken = h("i", { style: "transform:scaleX(" + x.pct / 100 + ")" });
+    return h("div", { cls: "card kw-zeile kw-hoch" }, [h("span", { cls: "kw-mini" }, [kwIcon("hoch")]), h("div", { cls: "kw-zt" }, [h("b", { text: x.datei.name }), x.fehler ? h("p", { cls: "kw-lage err" }, [h("i"), h("span", { text: x.fehler })]) : h("div", { cls: "kw-balken" }, [x.balken])]),
+      h("div", { cls: "kw-zr" }, [x.fehler ? kwBtn("Schließen", function () { KW.hoch.splice(KW.hoch.indexOf(x), 1); renderKunden(); }, "sm") : x.zahl])]);
+  }
+
+  // Geplant & online
+  function kwOnline(k) {
+    var geplant = kwClips(k, ["frei"]).sort(function (a, b) { return (a.geplant || "9") < (b.geplant || "9") ? -1 : 1; }), fehler = kwClips(k, ["fehler"]);
+    var online = kwClips(k, ["online"]).sort(function (a, b) { return a.online_at < b.online_at ? 1 : -1; }), weg = kwClips(k, ["abgelehnt"]);
+    if (!geplant.length && !fehler.length && !online.length && !weg.length) return [{ k: "leer", sig: 0, neu: function () { return kwLeer("film", "Noch nichts geplant", "Was du freigibst, geht hier zu den Sendezeiten dieses Kunden online."); } }];
+    var kopf = function (key, titel) { return { k: "t-" + key, sig: titel, neu: function () { return h("h2", { cls: "kw-ueber", text: titel }); } }; };
+    var zeile = function (c) { return { k: c.id, sig: [c, k.konten], neu: function () { return kwPostZeile(k, c); } }; };
+    return [
+      geplant.length && !kwHatKonto(k) && { k: "konto", sig: 0, neu: function () { return h("div", { cls: "card kw-warnung mild" }, [h("div", null, [h("b", { text: "Noch kein Konto verbunden" }), h("p", { text: "Freigegebene Videos warten hier, bis du das Konto deines Kunden verbunden hast." })]), h("a", { cls: "btn primary", href: "#kunden/" + k.id + "/einstellungen", text: "Konto verbinden" })]); } }
+    ].concat(fehler.length ? [kopf("fehler", "Nicht gepostet")].concat(fehler.map(zeile)) : [], geplant.length ? [kopf("geplant", "Geplant")].concat(geplant.map(zeile)) : [], online.length ? [kopf("online", "Online")].concat(online.map(zeile)) : [],
+      weg.length ? [{ k: "weg", sig: weg.map(function (c) { return c.id; }), neu: function () { return uiFold("kw-weg-" + k.id, "Abgelehnt", weg.map(function (c) { return kwPostZeile(k, c); }), kwZahl(weg.length, "Kurzvideo", "Kurzvideos")); } }] : []);
+  }
+  function kwPostZeile(k, c) {
+    var tun = function (was, text) { return function (b) { kwTun(b, function () { return kwPost("clip", { id: c.id, was: was }).then(function () { if (text) kwToast(text); }); }); }; };
+    var an = Object.keys(c.post || {}), f = Object.keys(c.fehler || {}), wann = c.status === "online" ? "Online seit " + kwWann(c.online_at) : c.status === "abgelehnt" ? "Geht nicht online" : c.status === "fehler" ? (an.length ? "Nicht überall gepostet" : "Wurde nicht gepostet") : an.length || f.length ? "Wird gerade gepostet" : !kwHatKonto(k) ? "Wartet auf ein Konto" : c.geplant ? "Geht " + kwWann(c.geplant) + " online" : "Geplant";
+    return h("div", { cls: "card kw-zeile" }, [kwMini(c), h("div", { cls: "kw-zt" }, [h("b", { text: c.titel }), h("p", { cls: "kw-lage " + { online: "gut", fehler: "err", frei: kwHatKonto(k) ? "ok" : "warn" }[c.status] }, [h("i"), h("span", { text: wann })]),
+      an.length ? h("span", { cls: "kw-pf" }, an.map(function (p) { return h("span", { cls: "an", role: "img", "aria-label": KW_PF[p], title: KW_PF[p] }, [kwIcon(p)]); })) : null].concat(f.map(function (p) {
+        return h("p", { cls: "kw-hinweis", text: KW_PF[p] + ": " + c.fehler[p].text + (c.fehler[p].unklar ? " Bitte erst beim Kunden nachsehen, ob es schon online ist." : "") });
+      }))),
+      h("div", { cls: "kw-zr" }, c.status === "abgelehnt" ? [kwBtn("Zurückholen", tun("zurueck", "Liegt wieder bei der Freigabe."), "sm")] : c.status === "fehler" ? [kwBtn("Nochmal versuchen", tun("jetzt"), "sm primary")] : c.status === "frei" && !an.length ?
+        [kwBtn("Zurücknehmen", tun("zurueck", "Liegt wieder bei der Freigabe."), "sm"), kwHatKonto(k) ? uiDots("kw-p-" + c.id, [kwBtn("Jetzt gleich posten", tun("jetzt", "Geht in der nächsten Minute online."))], "Mehr zu diesem Kurzvideo") : null] : [])]);
+  }
+
+  // Einstellungen: jede Änderung speichert sich selbst
+  function kwEinstellungen(k) {
+    return [{ k: "konten", sig: k.konten, neu: function () {
+      var key = kwEingabe("", 300, { type: "password", autocomplete: "off", spellcheck: "false" }), hat = kwHatKonto(k);
+      var form = h("form", { cls: "kw-key" }, [kwFeld("Buffer-Schlüssel", key), h("button", { cls: "btn primary", type: "submit", text: "Verbinden" })]);
+      form.addEventListener("submit", function (e) { e.preventDefault(); kwTun(form.lastChild, function () { form.lastChild.focus(); return kwPost("buffer", { id: k.id, key: key.value }).then(function () { kwToast("Verbunden. Ab jetzt gehen freigegebene Videos hier online."); }); }); });
+      return h("div", { cls: "card kw-konten" }, [h("div", { cls: "kw-kh" }, [h("div", null, [h("h2", { text: "Konten deines Kunden" }), h("p", { text: "Hierhin gehen freigegebene Videos. Deine eigenen Kanäle sind davon komplett getrennt." })]),
+        hat ? uiDots("kw-buffer", [kwBtn("Konto trennen", function () { kwFrage("Konto trennen?", "Freigegebene Videos warten dann, bis wieder ein Konto verbunden ist.", "Trennen", function () { return kwPost("buffer", { id: k.id, key: "" }); }); }, "danger")], "Mehr zu den Konten") : null]),
+        h("ul", { cls: "kw-pfl" }, Object.keys(KW_PF).map(function (p) { return h("li", { cls: k.konten[p] ? "an" : "" }, [kwIcon(p), h("b", { text: KW_PF[p] }), h("span", { text: k.konten[p] || "nicht verbunden" })]); })),
+        hat ? uiFold("kw-key-" + k.id, "Konten neu einlesen", [form], "Wenn dein Kunde etwas dazu verbunden hat") : h("div", { cls: "kw-anl" }, [h("ol", null, ["Dein Kunde legt bei buffer.com ein kostenloses Konto an (ab 18 Jahren) und verbindet dort YouTube, TikTok und Instagram.", "Er erstellt auf developers.buffer.com einen API-Schlüssel und schickt ihn dir.", "Du trägst den Schlüssel hier ein. Er bleibt auf deinem Server."].map(function (t) { return h("li", { text: t }); })), form])]);
+    } }, { k: "form", sig: [k.name, k.aufruf, k.text], neu: function () {
+      var jetzt = function () { return KW.d.kunden.find(function (x) { return x.id === k.id; }) || k; };
+      var ok = h("span", { cls: "kw-merk", "aria-live": "polite", text: KW.gespeichert > Date.now() ? "Gespeichert" : "" });
+      if (ok.textContent) setTimeout(function () { ok.textContent = ""; }, 2500);
+      var speichern = function (f) { KW.gespeichert = Date.now() + 3000; return kwPost("aendern", { id: k.id, felder: f }).then(function () { ok.textContent = "Gespeichert"; setTimeout(function () { ok.textContent = ""; }, 2500); }, function (e) { KW.gespeichert = 0; kwToast(e.message, null, null, true); }); };
+      var feld = function (el, f) { el.addEventListener("change", function () { var x = {}; x[f] = el.value; speichern(x); }); return el; };
+      var wahl = function (name, werte, an, tun, hinweis, cls) {
+        return h("div", { cls: "field", role: "group", "aria-label": name }, [h("div", { cls: "kw-fl" }, [h("b", { text: name })]), h("div", { cls: "kw-wahl " + (cls || "") }, werte.map(function (w) {
+          var b = kwBtn(w[1], function () { tun(w[0]); });
+          b.className = "";
+          b._an = function (kunde) { return an(kunde, w[0]); };
+          if (w[2]) b.setAttribute("aria-label", w[2]);
+          return b;
+        })), hinweis ? h("span", { cls: "hint", text: hinweis }) : null]);
+      };
+      var liste = function (f, max, leer, voll) { return function (w) {
+        var alt = jetzt()[f], neu = alt.indexOf(w) === -1 ? alt.concat(w) : alt.filter(function (x) { return x !== w; }), x = {};
+        if (!neu.length || neu.length > max) return kwToast(neu.length ? voll : leer, null, null, true);
+        x[f] = neu;
+        speichern(x);
+      }; };
+      var eins = function (f) { return function (w) { var x = {}; x[f] = w; if (jetzt()[f] !== w) speichern(x); }; }, ist = function (f) { return function (kunde, w) { return Array.isArray(kunde[f]) ? kunde[f].indexOf(w) !== -1 : kunde[f] === w; }; };
+      var stunden = [], laengen = [20, 30, 45, 60, 90];
+      for (var i = 0; i < 24; i++) stunden.push([i, String(i), i + " Uhr"]);
+      if (laengen.indexOf(k.laenge) === -1) laengen = laengen.concat(k.laenge).sort(function (a, b) { return a - b; });
+      return h("div", { cls: "card kw-form" }, [h("div", { cls: "kw-kh" }, [h("div", null, [h("h2", { text: "So werden die Kurzvideos" }), h("p", { text: "Jede Änderung speichert sich selbst und gilt für alles, was ab jetzt geschnitten wird." })]), ok]),
+        h("div", { cls: "kw-zwei" }, [kwFeld("Name", feld(kwEingabe(k.name, 50), "name")), kwFeld("Satz am Ende", feld(kwEingabe(k.aufruf, 40, { placeholder: "Jetzt Termin buchen" }), "aufruf"), "Steht am Schluss groß im Video.", 1)]),
+        kwFeld("Text unter jedem Video", feld(kwText(k.text, 1500, 3, { placeholder: "Was dein Kunde anbietet und wie man ihn erreicht. Ohne Links." }), "text"), "Links und E-Mail-Adressen nimmt die App beim Posten heraus."),
+        wahl("Sendezeiten", stunden, ist("zeiten"), liste("zeiten", 4, "Mindestens eine Uhrzeit muss bleiben.", "Höchstens vier Uhrzeiten am Tag."), "Uhrzeit antippen, bis zu vier am Tag. Je Uhrzeit geht ein Video online.", "std"),
+        wahl("Tage", KW_TAGE.map(function (t, i) { return [i, t]; }), ist("tage"), liste("tage", 7, "Mindestens ein Tag muss bleiben.", ""), "", "tage"),
+        h("div", { cls: "kw-zwei" }, [wahl("Länge", laengen.map(function (n) { return [n, n + " s"]; }), ist("laenge"), eins("laenge"), "So lang wird ein Kurzvideo ungefähr."), wahl("Kurzvideos je Video", [1, 2, 3, 4, 5, 6].map(function (n) { return [n, String(n), n + " Kurzvideos"]; }), ist("clips"), eins("clips"), "Höchstens so viele Vorschläge auf einmal.")]),
+        wahl("Sprache im Video", [["de", "Deutsch"], ["en", "Englisch"], ["auto", "Automatisch"]], ist("sprache"), eins("sprache"))]);
+    } }];
+  }
+
+  // Kleine Fenster: neuer Kunde, Rückfragen, QR-Code
+  function kwDialog(titel, inhalt, knoepfe) {
+    var g = $("kwDlg");
+    clear(g).appendChild(h("div", { cls: "kw-dlg-b" }, [h("h2", { id: "kwDlgT", text: titel })].concat(inhalt, [h("div", { cls: "kw-knoepfe" }, knoepfe)])));
+    if (!g.open) g.showModal();
+    return g;
+  }
+  function kwFrage(titel, text, knopf, tun, harmlos) {
+    var g = $("kwDlg");
+    kwDialog(titel, [h("p", { text: text })], [kwBtn("Abbrechen", function () { g.close(); }), kwBtn(knopf, function (b) { kwTun(b, function () { return tun().then(function () { g.close(); }); }); }, harmlos ? "primary" : "rot")]);
+  }
+  function kwNeu() {
+    var g = $("kwDlg"), name = kwEingabe("", 50, { required: "", autocomplete: "off", placeholder: "Bäckerei Sommer" }), satz = kwEingabe("", 40, { autocomplete: "off", placeholder: "Jetzt Termin buchen" });
+    var los = h("button", { type: "submit", cls: "btn primary", text: "Anlegen" }), form = h("form", { cls: "form" }, [kwFeld("Name", name), kwFeld("Satz am Ende", satz, "Steht am Schluss groß im Video. Kannst du auch später eintragen."), h("div", { cls: "kw-knoepfe" }, [kwBtn("Abbrechen", function () { g.close(); }), los])]);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      kwTun(los, function () { return kwPost("neu", { name: name.value, aufruf: satz.value }).then(function (j) { g.close(); location.hash = "#kunden/" + j.id + "/videos"; kwToast("Angelegt. Jetzt den Upload-Link schicken."); }); });
+    });
+    kwDialog("Neuer Kunde", [form], []);
+    name.focus();
+  }
+  $("kwDlg").addEventListener("click", function (e) { if (e.target === this) this.close(); });
+  document.querySelectorAll(".kw-add").forEach(function (b) { b.addEventListener("click", kwNeu); });
+
+  var kwZurueck = new URLSearchParams(location.search).get("drive");
+  if (kwZurueck) {
+    kwToast({ ok: "Google Drive ist verbunden. Deine Kunden können jetzt hochladen.", pruefen: "Verbunden, aber der Test hat nicht geklappt. Der Grund steht im Überblick.", haken: "Bei Google fehlte das Häkchen für Google Drive. Bitte nochmal verbinden und das Häkchen setzen.",
+      abgebrochen: "Anmeldung abgebrochen." }[kwZurueck] || "Verbinden hat nicht geklappt. Bitte nochmal versuchen.", null, null, kwZurueck !== "ok");
+    history.replaceState(null, "", location.pathname + location.hash);
   }
 
   window.addEventListener("hashchange", showTab);
@@ -10283,6 +10931,10 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .push-qr img { display: block; width: 100%; height: 100%; }
 .push-steps { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
 .push-steps code { word-break: break-all; background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; }
+.anr-z { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.anr-l { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.anr-l:empty { display: none; }
+.anr-l .todo { color: var(--ink); }
 @media (max-width: 640px) { .push-b { grid-template-columns: 1fr; } .push-qr { margin: 0 auto; } }
 /* Kampagnen-Vorschläge */
 .vs-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); }
@@ -10689,7 +11341,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
 .db-k{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
     .db-k:last-child{border-bottom:0}.db-kt b{display:block}.db-kt small{opacity:.65}.db-ks{display:flex;gap:16px;flex-wrap:wrap}
-    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
+    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-bogen{margin:2px 0 14px}.db-bogen img{display:block;width:100%;max-width:1110px;border-radius:12px}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
     .db-sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
     .zb-add { display: flex; flex-direction: column; gap: 8px; }
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
@@ -10845,5 +11497,290 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
   .zb-l.warn, .zb-g.warn, .sk { animation: none; }
   .zb-draw .zb-l, .zb-draw .zb-g { stroke-dasharray: none; stroke-dashoffset: 0; }
   .zb-slide, .zb-ov { transition: none; }
+}
+/* ===== Kunden (seit 25.12.2026) ================================================
+   Zweite Welt neben „Meine Kanäle“. Der Schalter .welt tauscht die ganze Navigation (html.kw), Bausteine und Farben bleiben gleich.
+   Bewegung nur mit transform/opacity, bei „weniger Bewegung“ aus. */
+.welt { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 13px; background: rgba(118, 118, 128, .18); border: 1px solid var(--line); flex: none; }
+.welt::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 10px; background: rgba(255, 255, 255, .15); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 4px 14px rgba(0, 0, 0, .35); transition: transform .45s var(--spring); }
+html.kw .welt::before { transform: translateX(100%); }
+.welt a { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 34px; padding: 0 6px; border-radius: 10px; color: rgba(235, 235, 245, .62); font-size: 13px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; transition: color .2s var(--ease); }
+.welt a:hover, .welt a[aria-current] { color: var(--ink); }
+.welt a[aria-current] { font-weight: 600; }
+.welt a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.welt svg { display: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.welt .nb { margin: 0; height: 18px; min-width: 18px; padding: 0 5px; font-size: 11px; }
+.nav-k, .kw-status { display: none; }
+html.kw .side .nav:not(.nav-k), html.kw .tabbar, html.kw .errbar, html.kw .js-avatar, html.kw .js-whoName, html.kw .js-whoDot { display: none; }
+html.kw .side .nav-k { display: flex; }
+html.kw .kw-status { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html.kw body::after { background: radial-gradient(1000px 640px at 12% -12%, rgba(100, 210, 255, .075), transparent 60%), radial-gradient(900px 600px at 105% 110%, rgba(10, 132, 255, .06), transparent 60%); }
+.nav-k .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.nav-k .nd { margin-left: auto; }
+.nav-k button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px 12px; border: 0; border-radius: 11px; background: none; color: var(--accent-2); font: 500 14px/1.5 var(--f-sans); cursor: pointer; transition: background-color .2s var(--ease), transform .18s var(--ease-out); }
+.nav-k button:hover { background: rgba(255, 255, 255, .05); }
+.nav-k button:active { transform: scale(.97); }
+.nav-k button svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.kw-mono { flex: none; width: 24px; height: 24px; margin-left: -3px; display: grid; place-items: center; border-radius: 8px; font: 700 10px/1 var(--f-display); font-style: normal; letter-spacing: .01em; color: hsl(var(--f) 70% 84%); background: hsl(var(--f) 38% 26%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.kw-mono.gross { width: 52px; height: 52px; margin: 0; border-radius: 16px; font-size: 19px; }
+.kw-i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+#v-kunden { gap: 20px; }
+#kwBody { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+#v-kunden .card, #kwBody > * { min-width: 0; }
+#v-kunden .card:has(details.dots[open]), #kwBody > :has(details.dots[open]), #v-kunden .head:has(details.dots[open]) { z-index: 6; position: relative; }
+#kwBody > * { animation: subIn .42s var(--ease-out) both; }
+#kwBody > .ruhig, .view.enter #kwBody > * { animation: none; }
+#v-kunden h2 { font: 600 18px/1.25 var(--f-display); letter-spacing: -.02em; }
+#v-kunden .card p, .kw-dlg p { color: rgba(235, 235, 245, .7); line-height: 1.45; }
+:where(#v-kunden) .btn { flex: none; }
+.btn.laeuft { opacity: .6; cursor: progress; }
+#v-kunden .btn:focus-visible, .kw-dlg .btn:focus-visible, .kw-toast .btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.kw-neu .kw-i { width: 16px; height: 16px; stroke-width: 2.2; margin-left: -4px; }
+.kw-kopf { display: flex; align-items: center; gap: 16px; min-width: 0; }
+#kwHead > .kw-kopf { flex: 1 1 320px; }
+.kw-kopf > div { min-width: 0; }
+.kw-kopf h1 { overflow-wrap: anywhere; }
+.kw-kopf-r { display: flex; align-items: center; gap: 10px; align-self: center; }
+
+/* Lage: Punkt und ein Satz */
+.kw-lage { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+#v-kunden .head .kw-lage { margin-top: 6px; font-size: 15px; color: rgba(235, 235, 245, .7); }
+.kw-lage > i { flex: none; width: 8px; height: 8px; margin-top: .4em; border-radius: 50%; background: rgba(235, 235, 245, .32); }
+.kw-lage.ok > i, .kw-lage.todo > i { background: var(--accent); }
+.kw-lage.gut > i { background: var(--ok); }
+.kw-lage.warn > i { background: var(--warn); }
+.kw-lage.err > i { background: var(--err); }
+#v-kunden .kw-lage.todo, #v-kunden .kw-lage.err { color: var(--ink); font-weight: 500; }
+.kw-lage > .kw-kreis, .kw-kreis { flex: none; width: 13px; height: 13px; margin-top: .2em; border-radius: 50%; background: none; border: 2px solid rgba(10, 132, 255, .3); border-top-color: var(--accent-2); animation: kwDreh .9s linear infinite; }
+@keyframes kwDreh { to { transform: rotate(1turn); } }
+
+/* Überblick */
+.kw-start { padding: 26px 28px 12px; }
+.kw-start ol { list-style: none; margin: 10px 0 0; padding: 0; }
+.kw-start li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.kw-start li:first-child { border-top: 0; }
+.kw-start b { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
+.kw-start p { margin: 3px 0 0; font-size: 14px; max-width: 58ch; }
+.kw-start .nr { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 15px/1 var(--f-display); font-style: normal; background: rgba(255, 255, 255, .08); }
+.kw-start .fertig .nr { background: rgba(48, 209, 88, .16); color: var(--ok); }
+.kw-start .fertig b { color: rgba(235, 235, 245, .6); }
+.kw-start .fertig p { display: none; }
+.kw-gitter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.kw-kunde { display: flex; flex-direction: column; gap: 22px; padding: 22px; transition: transform .3s var(--ease-out), border-color .2s var(--ease); }
+a.kw-kunde:hover { border-color: var(--line-2); transform: translateY(-2px); }
+a.kw-kunde:active { transform: scale(.99); }
+a.kw-kunde:focus-visible, .kw-reihe a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.kw-kk { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.kw-kk h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-pf { display: inline-flex; gap: 4px; }
+.kw-pf > span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: rgba(235, 235, 245, .26); }
+.kw-pf > .an { color: var(--ink); background: rgba(255, 255, 255, .08); }
+.kw-spur { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kw-st { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: 12.5px; }
+.kw-st + .kw-st::before { content: ""; position: absolute; top: 17px; right: calc(50% + 24px); width: calc(100% - 48px); height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .1); }
+.kw-st b { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; font: 600 14px/1 var(--f-display); font-variant-numeric: tabular-nums; color: rgba(235, 235, 245, .45); background: rgba(255, 255, 255, .05); }
+.kw-st.an { color: var(--ink); }
+.kw-st.an b { color: var(--ink); background: rgba(255, 255, 255, .15); }
+.kw-st.an.dran b { color: #fff; background: var(--accent); }
+.kw-st.an.gut b { color: #4be073; background: rgba(48, 209, 88, .16); }
+.kw-st.an.arbeitet b { box-shadow: 0 0 0 2px rgba(10, 132, 255, .55); }
+a.kw-st:hover b { background: rgba(255, 255, 255, .22); }
+a.kw-st.dran:hover b { background: var(--accent-2); }
+a.kw-st:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+.kw-weg { padding: 20px 14px 16px; }
+.kw-reihe { display: flex; gap: 14px; margin: 12px -4px 0; padding: 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.kw-reihe::-webkit-scrollbar { display: none; }
+.kw-reihe a { flex: 0 0 138px; min-width: 0; scroll-snap-align: start; border-radius: 18px; }
+.kw-reihe .kw-mini { width: 138px; border-radius: 18px; margin-bottom: 10px; }
+.kw-reihe img { transition: transform .5s var(--ease-out); }
+.kw-reihe a:hover img { transform: scale(1.04); }
+.kw-reihe b { font-weight: 600; font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kw-reihe a > span:last-child { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-mini { flex: none; width: 54px; aspect-ratio: 9 / 16; display: grid; place-items: center; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .06); color: rgba(235, 235, 245, .4); }
+.kw-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kw-rund { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .07); color: var(--ink-2); }
+.kw-rund .kw-i { width: 21px; height: 21px; }
+.kw-drive { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
+.kw-drive > div { flex: 1; min-width: 0; }
+.kw-drive p { margin: 2px 0 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.kw-drive b, .kw-warnung b { font-weight: 600; font-size: 15px; }
+.kw-warnung { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 22px; border-color: rgba(255, 69, 58, .45); background: rgba(255, 69, 58, .08); }
+.kw-warnung.mild { border-color: rgba(255, 214, 10, .35); background: rgba(255, 214, 10, .06); }
+.kw-warnung > div:first-child { flex: 1 1 300px; min-width: 0; }
+.kw-warnung p { margin: 3px 0 0; font-size: 14px; }
+.kw-leer { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 56px 24px; text-align: center; }
+.kw-leer .kw-rund { margin-bottom: 10px; width: 56px; height: 56px; }
+.kw-leer .kw-rund .kw-i { width: 26px; height: 26px; }
+.kw-leer b { font: 600 18px/1.3 var(--f-display); letter-spacing: -.02em; }
+.kw-leer p { margin: 0; max-width: 46ch; font-size: 14.5px; overflow-wrap: anywhere; }
+.kw-leer .btn { margin-top: 14px; }
+
+/* Freigabe */
+.kw-clip { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 28px; padding: 22px; align-items: start; }
+.kw-film { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #000; display: grid; place-items: center; box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9), 0 0 0 1px var(--line); }
+.kw-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kw-film.baut video { opacity: .28; }
+.kw-film > p { padding: 20px; text-align: center; font-size: 14px; }
+.kw-baut { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-weight: 600; pointer-events: none; }
+.kw-baut .kw-kreis { width: 30px; height: 30px; border-width: 3px; }
+.kw-daten { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.kw-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.kw-meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.kw-meta span:last-child, .kw-z { flex: none; font-variant-numeric: tabular-nums; }
+.kw-fl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.kw-fl b, #v-kunden .field label, .kw-dlg .field label { font-size: 13.5px; font-weight: 600; }
+.kw-z { font-size: 12.5px; color: var(--muted); }
+#v-kunden .field input, .kw-dlg .field input { height: 44px; font-size: 15px; }
+#v-kunden .field textarea { font-size: 15px; line-height: 1.45; min-height: 76px; field-sizing: content; max-height: 260px; }
+#v-kunden .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(10, 132, 255, .25); }
+#v-kunden .field :disabled { opacity: .55; }
+#v-kunden .field ::placeholder, .kw-dlg .field ::placeholder { color: rgba(235, 235, 245, .34); }
+.kw-daten details.c-set { margin-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.kw-hinweis { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(255, 214, 10, .08); font-size: 13.5px; line-height: 1.4; }
+#v-kunden p.kw-hinweis.kw-hinweis { color: #ffe58a; }
+.kw-hinweis a { text-decoration: underline; text-underline-offset: 2px; }
+.kw-check ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 13.5px; }
+.kw-check li { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.kw-check li i { flex: none; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; font: 700 12px/1 var(--f-display); font-style: normal; background: rgba(255, 214, 10, .18); color: #ffd60a; }
+.kw-check li.ok i { background: rgba(48, 209, 88, .16); color: var(--ok); }
+.kw-check li .kw-i { width: 12px; height: 12px; stroke-width: 2.8; }
+.kw-check p { margin: 10px 0 0; font-size: 13.5px; }
+.kw-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.kw-daten > .kw-knoepfe .btn { height: 42px; font-size: 15px; }
+.kw-knoepfe .kw-ja { min-width: 150px; }
+.kw-merk { font-size: 13px; color: var(--muted); }
+.kw-daten .kw-merk { flex: 1 1 100%; min-height: 1.4em; }
+
+/* Videos, Link, Posts */
+.kw-link { display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+.kw-link p { margin: 4px 0 0; font-size: 14px; }
+.kw-link code { display: block; padding: 13px 16px; border-radius: 14px; background: rgba(0, 0, 0, .32); border: 1px solid var(--line); font: 500 13px/1.5 ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.kw-link .row, .kw-warnung .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.kw-drop { padding: 24px 18px; border-width: 1.5px; }
+.kw-drop svg { width: 26px; height: 26px; stroke: var(--accent-2); }
+.kw-drop .label { max-width: 52ch; }
+.kw-zeile { display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; border-radius: 20px; }
+.kw-zt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.kw-zt > b { max-width: 100%; font-weight: 600; font-size: 15px; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kw-zt small { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.kw-zt .kw-pf { margin-top: 6px; }
+.kw-zt .kw-hinweis { margin-top: 8px; }
+.kw-zt .kw-lage { margin-top: 2px; overflow-wrap: anywhere; }
+.kw-notiz { margin: 2px 0; font-size: 14px; overflow-wrap: anywhere; }
+.kw-zr { flex: none; display: flex; align-items: center; gap: 8px; }
+.kw-balken { width: 100%; height: 6px; margin-top: 8px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, .1); }
+.kw-balken i { display: block; height: 100%; border-radius: 6px; background: var(--accent); transform-origin: 0 50%; transition: transform .3s linear; }
+#v-kunden .kw-ueber { margin: 12px 0 -4px; }
+#kwBody > .kw-ueber:first-child { margin-top: 0; }
+#kwBody > details.c-set { margin: 4px 2px 0; }
+#kwBody > details.c-set .card { background: rgba(255, 255, 255, .025); }
+
+/* Einstellungen */
+.kw-konten, .kw-form { padding: 24px; display: flex; flex-direction: column; gap: 22px; }
+.kw-kh { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.kw-kh p { margin: 4px 0 0; font-size: 14px; max-width: 62ch; }
+.kw-pfl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kw-pfl li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 1px 11px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); color: var(--muted); }
+.kw-pfl .kw-i { grid-row: 1 / 3; width: 22px; height: 22px; }
+.kw-pfl b { font-weight: 600; font-size: 14px; }
+.kw-pfl span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-pfl .an { color: var(--ink); border-color: rgba(48, 209, 88, .38); background: rgba(48, 209, 88, .06); }
+.kw-konten details.c-set { margin: 0; }
+.kw-anl { display: flex; flex-direction: column; gap: 18px; }
+.kw-anl ol { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 14px; line-height: 1.45; color: rgba(235, 235, 245, .78); }
+.kw-key { display: grid; grid-template-columns: minmax(0, 420px) auto; gap: 12px; align-items: end; justify-content: start; }
+.kw-key .btn { height: 44px; }
+.kw-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.kw-wahl { display: flex; flex-wrap: wrap; gap: 7px; }
+.kw-wahl button { height: 38px; min-width: 46px; padding: 0 14px; border: 1px solid transparent; border-radius: 11px; background: rgba(255, 255, 255, .07); color: rgba(235, 235, 245, .8); font: 500 14px/1 var(--f-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease), transform .18s var(--ease-out); }
+.kw-wahl button:hover { background: rgba(255, 255, 255, .13); color: var(--ink); }
+.kw-wahl button:active { transform: scale(.95); }
+.kw-wahl button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.kw-wahl button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.kw-wahl.std { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.kw-wahl.std button { min-width: 0; padding: 0; }
+
+/* Fenster und Meldung */
+.kw-dlg { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line-2); border-radius: 26px; background: rgba(30, 30, 33, .94); color: var(--ink); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .9); }
+.kw-dlg::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.kw-dlg[open] { animation: popIn .35s var(--ease-out) both; }
+.kw-dlg-b { display: flex; flex-direction: column; gap: 16px; padding: 26px; }
+.kw-dlg h2 { font: 600 21px/1.25 var(--f-display); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.kw-dlg p { margin: 0; font-size: 15px; }
+.kw-dlg .form { display: grid; gap: 18px; }
+.kw-dlg .kw-knoepfe { justify-content: flex-end; margin-top: 6px; }
+.kw-dlg .kw-knoepfe:empty { display: none; }
+.kw-dlg .kw-knoepfe .btn { height: 42px; }
+.btn.rot { background: #d92c21; color: #fff; }
+.btn.rot:hover { background: #ec3a2e; }
+.kw-qr { display: block; width: min(260px, 100%); margin: 4px auto; border-radius: 18px; background: #fff; padding: 12px; }
+.toast.kw-toast { display: flex; align-items: center; gap: 16px; width: max-content; max-width: min(560px, calc(100vw - 32px)); padding: 9px 9px 9px 20px; min-height: 48px; border-radius: 24px; line-height: 1.35; animation: kwAuf .4s var(--ease-out) both; }
+.toast.kw-toast > span:last-child { padding-right: 11px; }
+.toast.kw-toast .btn { flex: none; }
+.toast.schlecht { border-color: rgba(255, 69, 58, .5); }
+@keyframes kwAuf { from { opacity: 0; transform: translate(-50%, 14px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (min-width: 861px) {
+  html.rail .welt { grid-template-columns: 1fr; }
+  html.rail .welt::before { width: auto; right: 3px; bottom: auto; height: calc(50% - 3px); }
+  html.rail.kw .welt::before { transform: translateY(100%); }
+  html.rail .welt svg { display: block; }
+  html.rail .welt a > span:not(.nb), html.rail .nav-k button > span, html.rail .kw-status .nm { display: none; }
+  html.rail .welt .nb { position: absolute; top: 0; right: 2px; height: 16px; min-width: 16px; font-size: 10px; }
+  html.rail .nav-k button { justify-content: center; padding: 9px 0; }
+  html.rail .kw-mono { margin: 0; }
+  html.rail.kw .kw-status { display: none; }
+}
+@media (max-width: 860px) {
+  .topbar .mark span { display: none; }
+  .topbar .welt { flex: 0 1 270px; }
+  .topbar .who { min-width: 44px; justify-content: flex-end; }
+  .topbar .kw-status { width: 44px; height: 44px; display: none; place-items: center; border: 0; padding: 0; background: none; color: var(--accent-2); cursor: pointer; }
+  html.kw .topbar .kw-status { display: grid; }
+  .topbar .kw-status svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  html.kw .gbar a { max-width: 210px; gap: 8px; }
+  html.kw .gbar a > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gbar .nb { height: 18px; min-width: 18px; padding: 0 5px; font-size: 11px; margin: 0 -5px 0 0; }
+  html.kw .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .kw-clip { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 20px; }
+  .kw-start { padding: 22px 20px 8px; }
+}
+@media (max-width: 640px) {
+  .kw-kopf { gap: 13px; }
+  .kw-kopf h1 { font-size: 25px; }
+  #v-kunden .head { flex-wrap: nowrap; align-items: center; }
+  #kwHead > .kw-kopf { flex-basis: 0; }
+  .kw-kopf-r > .btn { display: none; }                  /* der Link steht am Handy unter „Videos“ */
+  #kwHead .kw-neu { display: none; }
+  .kw-start li { grid-template-columns: 34px minmax(0, 1fr); }
+  .kw-start li > .btn { grid-column: 2; justify-self: start; }
+  .kw-kunde { padding: 18px; }
+  .kw-kk { grid-template-columns: 52px minmax(0, 1fr); }
+  .kw-kk .kw-pf { grid-column: 2; margin-left: -6px; }
+  .kw-st { font-size: 11.5px; }
+  .kw-clip { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .kw-film { width: min(100%, 290px); margin: 0 auto; }
+  .kw-daten > .kw-knoepfe .btn { height: 48px; flex: 1; }
+  .kw-daten > .kw-knoepfe .dots-pop .btn { height: 42px; flex: none; }
+  .kw-link .row .btn { flex: 1 1 100%; height: 44px; }
+  .kw-zeile { flex-wrap: wrap; padding: 12px 14px 12px 12px; gap: 12px 14px; }
+  .kw-zt { flex: 1 1 calc(100% - 74px); }
+  .kw-zr { margin-left: auto; }
+  .kw-zr:empty { display: none; }
+  .kw-pfl, .kw-zwei, .kw-key { grid-template-columns: minmax(0, 1fr); }
+  .kw-konten, .kw-form { padding: 18px; }
+  .kw-wahl.std { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kw-wahl button { height: 44px; }
+  .kw-wahl.tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .kw-wahl.tage button { min-width: 0; padding: 0; }
+  .kw-dlg .kw-knoepfe .btn { flex: 1; height: 46px; }
+  .kw-warnung .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welt::before, .kw-kunde, .kw-reihe img, .kw-balken i { transition: none; }
+  #kwBody > *, .kw-dlg[open], .toast.kw-toast { animation: none; }
+  a.kw-kunde:hover, .kw-reihe a:hover img { transform: none; }
+  .kw-kreis { animation-duration: 3s; }
 }
 </style>

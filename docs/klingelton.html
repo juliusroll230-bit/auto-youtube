@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Klingelton aussuchen</title>
+<link rel="icon" href="anruf/zeichen-192.png">
+<style>
+  :root { color-scheme: dark; --leise: rgba(255, 255, 255, .66); --glas: rgba(255, 255, 255, .1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0d1a radial-gradient(120% 620px at 50% 0, #31408f 0%, #161b3d 46%, #0b0d1a 100%) no-repeat; color: #fff; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  main { max-width: 520px; margin: 0 auto; padding: calc(44px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom)); }
+  h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { margin: 38px 0 10px; font-size: 21px; line-height: 1.25; }
+  p { margin: 0 0 12px; text-wrap: pretty; } .leise { color: var(--leise); }
+  .ton { display: flex; align-items: center; gap: 14px; padding: 12px; margin-top: 10px; border-radius: 20px; background: var(--glas); }
+  .ton button { flex: none; width: 56px; height: 56px; border: 0; border-radius: 50%; background: linear-gradient(160deg, #6f86ff, #4b3bd8); color: #fff; cursor: pointer; display: grid; place-items: center; transition: transform .12s; }
+  .ton button:active, .ton a:active { transform: scale(.96); }
+  .ton svg { width: 24px; height: 24px; } .ton .halt, .an .los { display: none; } .an .halt { display: block; }
+  .ton div { flex: 1; min-width: 0; } .ton b { display: block; font-size: 18px; } .ton span { color: var(--leise); font-size: 15px; }
+  .ton a { flex: none; min-height: 44px; display: grid; place-items: center; padding: 0 16px; border-radius: 14px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .12s; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  ol li { position: relative; padding: 0 0 14px 46px; counter-increment: n; text-wrap: pretty; }
+  ol li::before { content: counter(n); position: absolute; left: 0; top: -1px; width: 30px; height: 30px; border-radius: 50%; background: var(--glas); display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  .gut { margin-top: 26px; padding: 14px 18px; border-radius: 18px; background: rgba(48, 209, 88, .16); } .gut p:last-child { margin: 0; }
+  :focus-visible { outline: 3px solid #9fb0ff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Klingelton aussuchen</h1>
+  <p class="leise">So klingt es, wenn deine Zentrale dich anruft. Hör dir die drei Töne an und lade deinen Liebling.</p>
+  <div id="liste"></div>
+
+  <h2>So stellst du ihn am Android-Handy ein</h2>
+  <ol>
+    <li>Tippe oben auf <b>Laden</b>. Der Ton liegt dann bei deinen Downloads.</li>
+    <li>Drücke in der Zentrale auf <b>Probe-Anruf</b>. Auf dem Handy erscheint „Zentrale ruft an“.</li>
+    <li>Halte diese Nachricht <b>lange gedrückt</b> und tippe auf das Zahnrad oder auf „Einstellungen“.</li>
+    <li>Tippe auf <b>Ton</b> und wähle deinen neuen Ton. Er steht unter „Eigene Töne“, oder du fügst ihn mit dem Plus hinzu.</li>
+    <li>Drücke noch einmal auf <b>Probe-Anruf</b>. Jetzt klingelt es mit deinem Ton.</li>
+  </ol>
+  <p class="leise">Nachricht schon weg? Dann öffne am Handy Einstellungen, Apps, ntfy, Benachrichtigungen und dort den Eintrag mit hoher Priorität. Je nach Handy heißen die Knöpfe etwas anders.</p>
+  <div class="gut">
+    <p><b>Ist dein Handy stumm, bleibt es still.</b></p>
+    <p>Der Klingelton kommt nur bei Anrufen. Alle anderen Nachrichten klingen wie bisher. Du kannst auch jeden Ton nehmen, der schon auf deinem Handy ist.</p>
+  </div>
+
+  <h2>Die Stimme spricht erst nach einem zweiten Tippen?</h2>
+  <p>Das macht der Browser, damit Seiten nicht einfach losreden. Meist hilft das:</p>
+  <ol>
+    <li>Öffne die <a href="anruf.html" style="color:#aebcff">Anruf-Seite</a> in Chrome.</li>
+    <li>Tippe oben rechts auf die drei Punkte und dann auf <b>Zum Startbildschirm hinzufügen</b>.</li>
+    <li>Tippe auf <b>Installieren</b>.</li>
+  </ol>
+</main>
+<audio id="ton" preload="none"></audio>
+<script>
+(() => {
+  "use strict";
+  const TOENE = [["sanft", "Sanft", "ruhig und warm"], ["glocken", "Glocken", "hell und klar"], ["gitarre", "Gitarre", "gezupft und fröhlich"]];
+  const ton = document.getElementById("ton"), liste = document.getElementById("liste");
+  let an = null;
+  const aus = () => { if (an) { an.classList.remove("an"); an.querySelector("button").setAttribute("aria-label", an.dataset.name + " anhören"); } an = null; };
+  for (const [datei, name, wie] of TOENE) {
+    const z = document.createElement("div"), pfad = "anruf/klingelton-" + datei + ".mp3";
+    z.className = "ton"; z.dataset.name = name;
+    z.innerHTML = '<button type="button" aria-label="' + name + ' anhören"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path class="los" d="M8 5.2v13.6L19 12z"/><path class="halt" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>'
+      + "<div><b>" + name + "</b><span>" + wie + '</span></div><a href="' + pfad + '" download="Zentrale ' + name + '.mp3" aria-label="' + name + ' laden">Laden</a>';
+    z.querySelector("button").addEventListener("click", () => {
+      const war = an === z;
+      ton.pause(); aus();
+      if (war) return;
+      ton.src = pfad; an = z; z.classList.add("an"); z.querySelector("button").setAttribute("aria-label", name + " anhalten");
+      ton.play().catch(() => { if (an === z) aus(); });
+    });
+    liste.append(z);
+  }
+  ton.onended = aus;
+})();
+</script>
+</body>
+</html>

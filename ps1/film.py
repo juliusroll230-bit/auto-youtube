@@ -192,7 +192,7 @@ def zeichne(film, bilder, ordner, seite="index.html", seiten=None, groesse=None,
     asyncio.run(_zeichne(film, bilder, ordner, seite, seiten, groesse, stueck))
 
 
-def sprecher(tts=None, cfg=None, kanal="schief", sprache="de"):
+def sprecher(tts=None, cfg=None, kanal="schief", sprache="de", erzaehler=None):
     """Wer spricht: in der App immer ElevenLabs (Julius 23.12.2026: nie die Ersatz-Stimme). Geht das gerade nicht, kommt elevenlabs.Wartet und
     das Video wird später gebaut. Piper spricht nur ohne cfg (Probe von Hand) oder wenn Julius den grünen Stecker gezogen hat."""
     from ps1 import stimme
@@ -201,7 +201,7 @@ def sprecher(tts=None, cfg=None, kanal="schief", sprache="de"):
     if cfg is not None and stimmen.nur_eleven(cfg, kanal):
         if not cfg.get("eleven_key"):
             raise elevenlabs.Wartet("Kein ElevenLabs-Schlüssel eingetragen")
-        return stimme.eleven(cfg["eleven_key"], kanal, sprache)
+        return stimme.eleven(cfg["eleven_key"], kanal, sprache, erzaehler)
     if tts is None:
         import make_short
         tts = make_short.load_tts()
@@ -212,7 +212,7 @@ def _sprich(d, tts, cfg):
     from ps1 import stimme
     import stimmen
     kanal = d["datei"].split("-")[0]
-    return stimme.sprich(d, sprecher(tts, cfg, kanal if kanal in stimmen.PC else "schief", d.get("sprache", "de")))
+    return stimme.sprich(d, sprecher(tts, cfg, kanal if kanal in stimmen.PC else "schief", d.get("sprache", "de"), d.get("erzaehler")))
 
 
 def _wav(pfad, x, sr=44100):

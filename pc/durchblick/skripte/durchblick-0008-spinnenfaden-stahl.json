@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0008-spinnenfaden-stahl",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Ein Spinnenfaden ist so stark wie Stahl",
+ "titel_b": "Warum reißt ein Spinnennetz so selten?",
+ "beschreibung": "Spinnenseide ist hauchdünn, aber bei gleicher Dicke so reißfest wie Stahl und dabei viel leichter und dehnbar. Forscher wollen daraus Seile und Stoffe machen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "natur", "tiere", "biologie", "spinne", "spinnennetz", "stahl"],
+ "frage": "Magst du Spinnen, oder läufst du lieber weg?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Was ist stärker, Stahl oder Spinnenfaden?"},
+ "quellen": [
+  "https://www.spektrum.de/news/am-seidenen-faden/992648",
+  "https://www.sn.at/panorama/kinder/woraus-besteht-ein-spinnennetz-art-121267",
+  "https://cordis.europa.eu/article/id/30722-scientists-spin-stronger-and-stretchier-spider-silk/de"
+ ],
+ "schnitte": [
+  {"text": "So stark wie *Stahl*: ein Spinnenfaden!", "hintergrund": "gruen", "kamera": {"blick": "ganz", "bewegung": "wackeln"}, "figur": {"typ": "frau", "shirt": "orange", "aktion": "erschrecken", "x": -0.25}, "dinge": [{"name": "spinne", "ort": [0.35, 1.5], "groesse": 0.35, "effekt": "fallen"}]},
+  {"text": "Er kommt aus einer kleinen *Spinne*.", "hintergrund": "blau", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "spinne", "ort": [0, 0.95], "groesse": 0.7, "effekt": "huepfen"}]},
+  {"text": "Spinnenseide ist hauchdünn,", "vorlage": "winzig", "ding": "spinne", "typ": "frau", "shirt": "orange", "hintergrund": "lila"},
+  {"text": "aber richtig *zäh*.", "hintergrund": "dunkel", "kamera": {"blick": "nah", "bewegung": "ran"}, "dinge": [{"name": "spinne", "ort": [-0.15, 1.1], "groesse": 0.4, "effekt": "schweben"}, {"name": "haken", "ort": [0.22, 0.75], "groesse": 0.22, "effekt": "puls"}]},
+  {"text": "Gleich dick wie Stahl hält sie etwa genauso viel.", "vorlage": "vergleich", "ding": "spinne", "ding2": "gewicht", "farbe2": "grau", "hintergrund": "orange"},
+  {"text": "Dabei ist sie viel *leichter*.", "hintergrund": "tuerkis", "kamera": {"blick": "ganz", "bewegung": "hoch"}, "figur": {"typ": "frau", "aktion": "huepfen", "aussehen": "glas", "innen": ["herz"], "x": -0.25}, "dinge": [{"name": "spinne", "ort": [0.38, 1.4], "groesse": 0.28, "effekt": "schweben"}]},
+  {"text": "Und sie lässt sich weit *dehnen*.", "hintergrund": "gelb", "kamera": {"blick": "objekt", "bewegung": "rechts"}, "dinge": [{"name": "pfeil", "ort": [0.3, 0.95], "groesse": 0.28, "effekt": "huepfen"}, {"name": "pfeil", "dreh": 180, "ort": [-0.3, 0.95], "groesse": 0.28, "effekt": "huepfen"}, {"name": "spinne", "ort": [0, 0.95], "groesse": 0.3, "effekt": "wachsen"}]},
+  {"text": "Fliegt etwas rein, *federt* das Netz zurück.", "vorlage": "aufprall", "ding": "kugel", "farbe": "rot", "typ": "frau", "shirt": "orange", "hintergrund": "blau"},
+  {"text": "Darum reißt es nicht so leicht.", "hintergrund": "gruen", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "frau", "shirt": "orange", "aktion": "jubeln"}, "dinge": [{"name": "haken", "ort": [0.26, 1.62], "groesse": 0.24, "effekt": "puls"}]},
+  {"text": "Forscher wollen daraus Seile und Stoffe machen.", "vorlage": "maschine", "ding": "spinne", "ding2": "wuerfel", "farbe2": "silber", "hintergrund": "lila"},
+  {"text": "Die kleine Spinne schafft das einfach so.", "vorlage": "verfolgung", "ding": "spinne", "typ": "frau", "shirt": "orange"},
+  {"text": "Ohne *Fabrik*, ganz aus ihrem Körper.", "hintergrund": "koerper", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "spinne", "ort": [0, 0.95], "groesse": 0.75, "effekt": "drehen"}, {"name": "stern", "farbe": "gelb", "ort": [0, 1.0], "groesse": 0.08, "anzahl": 10, "muster": "schwarm"}]},
+  {"text": "Und deshalb ist ein Spinnenfaden:", "vorlage": "tanz", "organ": "herz", "typ": "frau", "hintergrund": "rot"}
+ ]
+}
