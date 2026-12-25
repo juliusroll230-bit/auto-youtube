@@ -62,6 +62,21 @@ def gebaut(name):
     return any(os.path.exists(os.path.join(AUSGABE, o, name + e)) for o in ("", "abgegeben") for e in (".json",))
 
 
+def nochmal(stand):
+    """Videos, die der Zentrale nach dem Zurückspielen einer Sicherung fehlen: aus „abgegeben“ zurücklegen, damit sie noch einmal rausgehen.
+    Ist die Videodatei dort schon aufgeräumt, wird nur der Merker gelöscht, dann baut der PC das Video neu."""
+    n = 0
+    for name in [x for s in stand.values() for x in s.get("fehlt") or [] if re.fullmatch(r"[a-z]+-\d+[a-z0-9-]*", x)]:
+        alt = os.path.join(AUSGABE, "abgegeben", name)
+        if os.path.exists(alt + ".mp4") and os.path.exists(alt + ".json"):
+            for e in (".mp4", ".json"):
+                os.replace(alt + e, os.path.join(AUSGABE, name + e))
+            n += 1
+        elif os.path.exists(alt + ".json"):
+            os.remove(alt + ".json")
+    return n
+
+
 def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=(), schon=()):
     """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert.
     „gewinner“: Familien mit einem Video über 10.000 Aufrufen (gewinner.py), davon werden Varianten gebaut, bei Skripten zuerst.
@@ -147,6 +162,10 @@ def main():
     if a.stand:
         return 0
     sichern.holen(SICHERUNG)
+    if nochmal(stand):
+        print("Die Zentrale vermisst Videos, ich schicke sie noch einmal.", flush=True)
+        abgeben.alle(AUSGABE)
+        stand = stimme.fragen("/api/pc/stand", b"{}")[1].get("kanaele") or stand
     while fertig < a.hoechstens:
         # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
         offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)

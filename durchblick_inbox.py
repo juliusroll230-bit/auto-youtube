@@ -28,6 +28,7 @@ NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 SLOTS_KEY = "durchblick_slots"          # Sendezeiten von Durchblick, Standard 10 und 16 Uhr
 DEFAULT_SLOTS = (10, 16)
 STATE_FILE = "durchblick_freigaben.json"
+FEHLT_FILE = "fehlt.json"            # {Video: Kanal}: der PC soll es noch einmal schicken (verlorene)
 VERSUCHE = 3                            # so oft wird ein Upload probiert, danach „fehler“
 ZU_SPAET = 3 * 3600                     # Platz länger verpasst (Server aus): neuer Platz statt alles auf einmal
 AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange behalten (TikTok nimmt sie von hier)
@@ -340,6 +341,32 @@ def uhr_richten():
     return n
 
 
+def verlorene(now=None):
+    """Einmal beim Start: Videos, die noch raus sollten, deren Datei aber weg ist (nach dem Zurückspielen einer Sicherung, Videos stehen da nicht drin).
+    Lag ihre Sendezeit noch vor uns, vergisst die App sie: Der Server baut sie neu, der PC schickt sie noch einmal (stand, „fehlt“).
+    War die Zeit schon vorbei, sind sie sehr wahrscheinlich online: Die kommen nie ein zweites Mal. Gibt (neu, wohl_online)."""
+    now, neu, online = now or time.time(), {}, []
+    with store.LOCK:
+        data = store.read(STATE_FILE, {}) or {}
+        for n in [n for n, v in data.items() if v.get("status") == "geplant" and valid_name(n) and not os.path.exists(video_path(n))]:
+            if (data[n].get("zeit") or 0) > now:
+                neu[n] = data.pop(n).get("kanal", "durchblick")
+            else:
+                data[n].update(status="abgelehnt", fehler="Die Datei fehlt nach dem Zurückspielen der Sicherung. Das Video ist wahrscheinlich schon online.")
+                online.append(n)
+        for n in [f[:-5] for f in os.listdir(inbox_dir()) if f.endswith(".json")]:      # wartete noch auf deine Freigabe
+            if valid_name(n) and n not in data and n not in neu and not os.path.exists(video_path(n)):
+                neu[n] = kanal_von(store._safe(lambda n=n: meta_of(n), {}))
+        if neu or online:
+            store.write(STATE_FILE, data)
+            store.write(FEHLT_FILE, {**(store.read(FEHLT_FILE, {}) or {}), **{n: k for n, k in neu.items() if not KANAELE.get(k, {}).get("server")}})
+            for n in neu:
+                for e in (".json", ".jpg"):
+                    if os.path.exists(os.path.join(inbox_dir(), n + e)):
+                        os.remove(os.path.join(inbox_dir(), n + e))
+    return sorted(neu), sorted(online)
+
+
 def next_slot(now, slots, tage=(), jede=None):
     """Nächste Sendezeit nach now. tage = erlaubte Wochentage (0 = Montag), leer = jeder Tag. jede = 0 oder 1: nur jede zweite Woche."""
     lt = time.localtime(now)
@@ -487,13 +514,13 @@ def stand():
     und die Gewinner (gewinner.py: davon macht der PC Varianten). Kanäle, die der Server baut, gehen den PC nichts an."""
     o = overview()
     alle = [fn[:-5] for fn in os.listdir(inbox_dir()) if fn.endswith(".json")] + list(store.read(STATE_FILE, {}) or {})
-    out = {}
+    out, fehlt = {}, store.read(FEHLT_FILE, {}) or {}
     for k in o["kanaele"]:
         if k["server"]:
             continue
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
         reihe = kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else []
-        out[k["id"]] = {"name": k["name"], "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
+        out[k["id"]] = {"name": k["name"], "fehlt": sorted(n for n, kanal in fehlt.items() if kanal == k["id"] and n not in alle), "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
                         "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": reihe, "anfang_b": kanal_lernen.zweite_anfaenge(k["id"], reihe) if reihe else [],
                         "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
     return out

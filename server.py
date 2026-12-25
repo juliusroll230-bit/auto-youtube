@@ -4557,6 +4557,9 @@ def main():
     store.init()
     import durchblick_inbox
     store._safe(durchblick_inbox.uhr_richten, 0)
+    neu, online = store._safe(durchblick_inbox.verlorene, ([], []))
+    if neu or online:
+        store.log("warn", f"Sicherung zurückgespielt: {len(neu)} geplante Videos fehlen, Server und PC liefern sie neu. {len(online)} sind wahrscheinlich schon online und kommen nicht noch einmal.")
     elevenlabs.MERKEN = store.path("stimmen")
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     ki.EXECUTOR = safe_run

@@ -1144,11 +1144,13 @@ def relax_overview(cfg, st):
         nxt = wissen.pending(sent)[:8]
         plan = [{"title": x["title"], "scene": "wissen", "scene_name": "Langes Video" if x.get("laenge") == "lang" else "Short", "art": wissen.art(x),
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
+    umgebaut = cfg.get("relax_umgebaut") or ""      # neuer Name des alten Pixelkörper-Kanals (durchblick_inbox.umwandeln)
     if mode == "pixel":   # seit 14.12.2026: Pixelkörper, die nächsten ungesendeten Pixel-Videos (je Deutsch + Englisch)
         import pixelkoerper
         sent = {u.get("pixel") for u in ups if u.get("pixel")}
         hrs = entspannung.slots(cfg)
-        offen = pixelkoerper.pending(sent)
+        # Sind beide Pixel-Kanäle umgebaut, wird nichts mehr geladen: das erste Mal kostete sonst über 10 Sekunden und die Zentrale blieb so lange leer
+        offen = [] if umgebaut and cfg.get("pxen_umgebaut") else pixelkoerper.pending(sent)
         nxt = offen[:9]
         plan = [{"title": x["titel"]["de"], "scene": "pixel", "scene_name": "Pixel-Short", "art": x["intro"],
                  "minutes": 0, "day": (today + _dt_days(k // len(hrs))).isoformat(), "hour": hrs[k % len(hrs)]} for k, x in enumerate(nxt)]
@@ -1160,7 +1162,6 @@ def relax_overview(cfg, st):
         extra = {"gewinner": wissen.gewinner(ups, today), "name": cfg.get("relax_name") or wissen.NAME, "names": wissen.NAMES,
                  "arten": wissen.ARTEN, "open_by_art": {a: sum(1 for x in wissen.pending(sent) if wissen.art(x) == a and x.get("laenge") != "lang")
                                                        for a in wissen.ARTEN}}
-    umgebaut = cfg.get("relax_umgebaut") or ""      # neuer Name des alten Pixelkörper-Kanals (durchblick_inbox.umwandeln)
     if mode == "pixel":
         import pixelkoerper
         learnt = {**learnt, **pixelkoerper.learn_rows(ups, today)}

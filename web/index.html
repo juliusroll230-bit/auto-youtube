@@ -8386,7 +8386,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         b.addEventListener("click", function () {
           var da = row.nextSibling && row.nextSibling.classList && row.nextSibling.classList.contains("db-bogen") ? row.nextSibling : null;
           if (da) da.remove();
-          else row.after(h("div", { cls: "db-bogen" }, [h("img", { src: "api/pc/bogen?name=" + encodeURIComponent(v.name), alt: "Bilder aus dem Video „" + v.titel + "“, mit der Sekunde an jedem Bild" })]));
+          else { var url = "api/pc/bogen?name=" + encodeURIComponent(v.name);
+            row.after(h("div", { cls: "db-bogen" }, [h("a", { href: url, target: "_blank", rel: "noopener", title: "Groß ansehen" }, [h("img", { src: url, alt: "Bilder aus dem Video „" + v.titel + "“, mit der Sekunde an jedem Bild" })])])); }
           b.textContent = da ? "Alle Bilder" : "Bilder zu"; b.setAttribute("aria-expanded", String(!da));
         });
         return b;
