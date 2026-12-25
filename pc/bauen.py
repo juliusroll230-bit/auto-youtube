@@ -29,7 +29,7 @@ SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
 BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik", "durchblick": "durchblick"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
-MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")      # wie kugeln/simulation.PLAN (dort braucht es numpy)
+MUEHLEN = ("kranz", "sicheln", "duell", "schnitte", "mahlwerk")  # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
 
 def blender():
@@ -87,7 +87,7 @@ def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=(), scho
         n = nummer + 1
         while gebaut(f"kugeln-{n:04d}") or f"kugeln-{n:04d}" in kaputt:
             n += 1
-        arten = [g for g in gewinner if g in MUEHLEN]
+        arten = [g for g in gewinner if g in (*MUEHLEN, "zwei")]          # „zwei“ läuft nur noch im Duell und als Gewinner
         return f"kugeln-{n:04d}", ["--seed", str(n), *(["--art", arten[n % len(arten)]] if arten else [])]
     alle = skripte(kanal)
     platz = {n: i for i, n in enumerate(reihe)}

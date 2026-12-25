@@ -1,4 +1,5 @@
 """Texte zur Kugel-Mühle: Haken im Bild, Titel, Beschreibung, Tags. Keine Links, keine @-Namen, kein Gedankenstrich."""
+from schnitte import DINGE
 
 STUECK = {"bergkoenig": {"en": "In the Hall of the Mountain King", "de": "die Halle des Bergkönigs"},
           "elise": {"en": "Für Elise", "de": "Für Elise"},
@@ -87,7 +88,49 @@ TAGS = {
 EXTRA = {"sicheln": {"en": "blades", "de": "klingen"}, "duell": {"en": "versus", "de": "duell"}}
 
 
+# Schnitt-Video: die ersten fünf wechseln jeden Tag, alle dreizehn, wenn nur noch diese Art läuft. {Ding} am Satzanfang groß
+SCHNITTE = {
+    "en": [("What is inside?", "1 cut vs 1,000 cuts: {ding} 🔪"), ("Wait for 1,000", "What happens to a {ding} after 1,000 cuts? 😮"), ("How small can it get?", "Cutting a {ding} 1,000 times ✨"),
+           ("1, 10, 100, 1,000", "1, 10, 100, 1,000 cuts: {ding} 😮"), ("Guess the color of the pile", "Guess the color: {ding} after 1,000 cuts 🎨"),
+           ("Which pile is best?", "Which {ding} pile looks best? 👀"), ("From one piece to dust", "From {ding} to dust in 20 seconds 💨"), ("Every cut plays a note", "This {ding} plays {stueck} 🎵"),
+           ("Do not blink", "10 cuts are easy, 1,000 are not: {ding} 😮"), ("Look at the last pile", "The last {ding} pile is so satisfying ✨"), ("100 or 1,000 cuts?", "{Ding}: 100 or 1,000 cuts? 🤔"),
+           ("Can you count them?", "Can you count the pieces of this {ding}? 🔢"), ("One saw after another", "{Ding} vs 1,000 saw blades ⚙️")],
+    "de": [("Was ist da drin?", "1 Schnitt gegen 1.000 Schnitte: {ding} 🔪"), ("Warte auf die 1.000", "{ding} nach 1.000 Schnitten 😮"), ("Wie klein geht es?", "Wie klein geht es? {ding}, 1.000 Schnitte ✨"),
+           ("1, 10, 100, 1.000", "1, 10, 100, 1.000 Schnitte: {ding} 😮"), ("Rate die Farbe vom Haufen", "Welche Farbe hat der Haufen? {ding} 🎨"),
+           ("Welcher Haufen ist am besten?", "Welcher Haufen gefällt dir? {ding} 👀"), ("Von einem Stück zu Staub", "{ding}: in 20 Sekunden zu Staub 💨"), ("Jeder Schnitt spielt einen Ton", "Diese Schnitte spielen {stueck} 🎵"),
+           ("Nicht blinzeln", "10 Schnitte sind leicht, 1.000 nicht: {ding} 😮"), ("Achte auf den letzten Haufen", "Der letzte Haufen ist der beste: {ding} ✨"), ("100 oder 1.000?", "{ding}: 100 oder 1.000 Schnitte? 🤔"),
+           ("Kannst du sie zählen?", "Kannst du die Stücke zählen? {ding} 🔢"), ("Ein Sägeblatt nach dem anderen", "{ding} gegen 1.000 Sägeblätter ⚙️")],
+}
+STUFEN = {"en": ["1 CUT", "10 CUTS", "100 CUTS", "1,000 CUTS"], "de": ["1 SCHNITT", "10 SCHNITTE", "100 SCHNITTE", "1.000 SCHNITTE"]}
+TEXT_SCHNITTE = {
+    "en": ("The same {ding} gets 1, 10, 100 and 1,000 cuts, and every pile is finer than the last one. Which pile do you like best?\n\n"
+           "Animation and sound made by us. The pieces after 1,000 cuts are shown bigger than they would be. The tune is {stueck} and it is in the public domain."),
+    "de": ("Das gleiche Ding ({ding}) bekommt 1, 10, 100 und 1.000 Schnitte, und jeder Haufen wird feiner. Welcher Haufen gefällt dir am besten?\n\n"
+           "Animation und Ton selbst gemacht. Die Stücke nach 1.000 Schnitten sind größer gezeigt, als sie wären. Die Melodie ({stueck}) ist gemeinfrei."),
+}
+TAGS_SCHNITTE = {"en": ["satisfying", "cutting", "1000 cuts", "what is inside", "oddly satisfying", "asmr", "3d animation", "blender", "simulation", "shorts"],
+                 "de": ["befriedigend", "schneiden", "1000 schnitte", "was ist drin", "satisfying", "asmr", "3d animation", "blender", "simulation", "shorts"]}
+
+
+def ding(seed, nur_diese=False):
+    """Welches Ding dran ist. Nach fünf Videos rückt es eins weiter, damit Ding und Titel nicht immer dieselben Paare bilden."""
+    runde = seed - 1 if nur_diese else (seed - 1) // 5
+    return list(DINGE)[(runde + runde // 5) % len(DINGE)]
+
+
+def _schnitte(seed, sprache, melodie, was, nur_diese):
+    runde = seed - 1 if nur_diese else (seed - 1) // 5
+    name = DINGE[was][2 if sprache == "en" else 3]
+    worte = dict(ding=name, Ding=name[0].upper() + name[1:], stueck=STUECK[melodie][sprache])
+    alle = SCHNITTE[sprache] if nur_diese else SCHNITTE[sprache][:5]
+    haken, titel = (x.format(**worte) for x in alle[runde % len(alle)])
+    return {"haken": haken, "titel": titel, "beschreibung": TEXT_SCHNITTE[sprache].format(**worte), "tags": [*TAGS_SCHNITTE[sprache][:-1], name.lower(), "shorts"],
+            "anzahl": 1000, "stufen": STUFEN[sprache], "tausend": "," if sprache == "en" else "."}
+
+
 def bauen(seed, sprache, anzahl, melodie, art="kranz", duell=None, nur_diese=False):
+    if art == "schnitte":                                          # duell nennt hier das Ding
+        return _schnitte(seed, sprache, melodie, duell or ding(seed, nur_diese), nur_diese)
     st = STUECK[melodie][sprache]
     runde = seed - 1 if nur_diese else (seed - 1) // 5         # jeden Tag ein anderer Spruch je Art, bei nur einer Art jedes Video
     tags = TAGS[sprache][:-1] + ([EXTRA[art][sprache]] if art in EXTRA else []) + ["shorts"]
