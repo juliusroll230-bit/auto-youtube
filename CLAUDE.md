@@ -15,6 +15,24 @@ Julius 25.12.: Kunden laden Videos ganz einfach hoch, die App schneidet daraus K
 - Noch nicht gebaut: Bilder statt Videos, Freigabe durch den Kunden, eigene Farben je Kunde, Musik unter der Sprache, KI-Auswahl der Stellen (die Texte gingen dann an einen fremden Dienst).
 - Tests: `tests/kunden_test.py`, `briefkasten_test.py`, `hochladen_test.py`, `kundenschnitt_test.py`, `kunden_server_test.py`, `kunden_ui_test.py` (Google, Buffer und ntfy.sh nachgebaut in `tests/kunden_ersatz.py`, nie echt senden).
 
+## Weihnachts-Paket: Anruf, Guthaben, Durchblick, Stimmen-Test, Prüfungen (seit 25.12.2026, Julius: „am besten jetzt alles bauen, was du kannst“)
+
+- **Anruf aufs Handy** (`anruf.py`, `docs/anruf.html`, `docs/klingelton.html`, Karte „Nachrichten aufs Handy“): Muss Julius etwas entscheiden, klingelt ntfy. Julius 24./25.12.: die Nachricht zeigt nur, **wer** anruft,
+  mit „Annehmen“ und „Ablehnen“, worum es geht sagt erst die Stimme danach, **stumm heißt still**, sanfter Klingelton statt Piepen. Darum Priorität 4 fürs Klingeln (nie 5, die übergeht „stumm“), 2 für stille Nachrichten.
+  Nach 25 s ohne Antwort wird daraus eine stille Nachricht mit Inhalt und Ja/Nein. Höchstens 4 Anrufe am Tag, 20 Minuten Abstand, Mo bis Fr ab 14, sonst ab 10, bis 20 Uhr. Neuer Anlass: nur in `anruf.py`, nie `push.send` mit hoher Priorität.
+- **Guthaben von ElevenLabs** (`guthaben.py`, Karte „Stimme von ElevenLabs“): Rest, Tempo am Tag, reicht es bis zum neuen Guthaben, Warnung über `push.alert`. Der Schlüssel braucht bei „User“ das Recht „Read“.
+- **Deutsche Zeit:** `store.py` stellt die ganze App auf `Europe/Berlin` (der Container läuft in UTC, die PC-Kanäle sendeten im Winter eine Stunde zu spät), `durchblick_inbox.uhr_richten()` rückt alte Pläne gerade.
+- **Durchblick rendert wie die anderen PC-Kanäle** (`pc/durchblick/`, Anleitung `pc/agenten/durchblick.md`): 2 am Tag, Stimme Kevin, live im Baukasten, jedes Video wartet auf Julius' Ja.
+  **Tägliche Aufgabe:** in `pc/durchblick/skripte/` unter 14 ungesendeten bis zu 3 neue am Tag (`titel_b`, `anfang_b`, jede Zahl mit zwei Quellen, `pc/pruefen.py`).
+- **Stimmen-Test auf einem PC- oder Server-Kanal** (`stimmen.PC_TEST`): Liste der Stimmen je Kanal, erst `JE_STIMME` (10) Videos je Stimme, dann die, bei der die Leute länger bleiben (`stimmen.erzaehler`, `kanal_lernen.erzaehler`).
+  Neue Stimme: Zeile in `VOICES`, Name in `PC_TEST`. Heute nur Schiefstadt (Julian), die neue Stimme wählt Julius.
+- **Prüfung der ersten 3 Sekunden** (`videocheck.anfang`): schwarzes oder stehendes Bild, Stille, zu später erster Satz. Ergebnis am Video in der Liste, hält nichts auf.
+- **Alle Bilder eines Videos** (`pc_status.bogen_von`, `GET /api/pc/bogen`, Knopf „Alle Bilder“): zum schnellen Freigeben ohne Abspielen.
+- **100 Uploads am Tag für alle Kanäle zusammen** (`kontingent.py`, neuer Tag um 9 Uhr deutscher Zeit): `yt.upload` zählt, Clipi lässt den anderen ihre Plätze (`store.clipi_room`), sagt YouTube „voll“, wartet das Video ohne Fehlversuch.
+- **Sicherung zurückspielen** (`durchblick_inbox.verlorene`, beim Start): geplante Videos ohne Datei. Lag der Platz noch vor uns, kommt es neu (`fehlt`, der PC schickt es mit `bauen.nochmal` noch einmal), lag er hinter uns, bleibt es weg (vielleicht schon online, nie doppelt).
+- Alter Pixel-Code wird erst geladen, wenn ein Pixel-Kanal ihn braucht (erste Seite nach dem Start: 2 statt 13 s).
+- Tests: `anruf_test`, `guthaben_test`, `uhrzeit_test`, `durchblick_pc_test`, `stimmen_test`, `videocheck_test`, `kontingent_test`, `sicherung_zurueck_test` (alle in `tests/`).
+
 ## Dein PC live im Baukasten (seit 24.12.2026, Julius' Wunsch)
 
 Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn es zwischen den Apps läuft, was das für ein Video ist.“

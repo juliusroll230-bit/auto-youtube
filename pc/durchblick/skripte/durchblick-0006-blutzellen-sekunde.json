@@ -1,0 +1,33 @@
+{
+ "datei": "durchblick-0006-blutzellen-sekunde",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Du baust jede Sekunde 2 Millionen neue Zellen",
+ "titel_b": "Wie lange lebt eine rote Blutzelle?",
+ "beschreibung": "Dein Knochenmark baut jede Sekunde rund zwei Millionen rote Blutkörperchen. Jedes lebt etwa 120 Tage, dann kommt Nachschub. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": ["wissen", "3d animation", "wusstest du", "erklärvideo", "körper", "gesundheit wissen", "biologie", "blut", "blutkörperchen", "knochenmark"],
+ "frage": "Was glaubst du, wie viele Zellen hast du insgesamt?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {"satz": "Wie viele Zellen baust du pro Sekunde?"},
+ "quellen": [
+  "https://wissenschaft.de/artikel/winzlinge-mit-hochleistung",
+  "https://www.msdmanuals.com/de/profi/hämatologie/untersuchung-des-anämischen-patienten/bildung-der-roten-blutkörperchen",
+  "https://www.gesundheit.gv.at/labor/laborwerte/blutbild/erythrozyten"
+ ],
+ "schnitte": [
+  {"text": "Zwei *Millionen* neue Zellen! Jede *Sekunde*.", "vorlage": "ueberschuettet", "ding": "blutzelle", "typ": "kind", "shirt": "blau", "zahl": {"text": "2 Millionen"}},
+  {"text": "Gerade eben. Und jetzt schon wieder.", "vorlage": "explosion", "ding": "blutzelle", "hintergrund": "lila"},
+  {"text": "Es sind rote *Blutkörperchen*.", "hintergrund": "koerper", "kamera": {"blick": "objekt", "bewegung": "kreis"}, "dinge": [{"name": "blutzelle", "ort": [0, 0.95], "groesse": 0.8, "effekt": "drehen"}]},
+  {"text": "Sie entstehen tief in deinen *Knochen*,", "vorlage": "verwandlung", "organ": "skelett", "typ": "kind", "hintergrund": "blau"},
+  {"text": "im weichen Knochenmark.", "hintergrund": "gelb", "kamera": {"blick": "nah", "bewegung": "ran"}, "dinge": [{"name": "knochen", "ort": [0, 0.95], "groesse": 0.75, "effekt": "schweben"}, {"name": "blutzelle", "ort": [0, 0.95], "groesse": 0.1, "anzahl": 14, "muster": "schwarm", "effekt": "kreisen"}]},
+  {"text": "Dann rasen sie durch deinen Körper", "vorlage": "reise", "organ": "herz", "typ": "kind", "hintergrund": "rot"},
+  {"text": "und bringen überall *Sauerstoff* hin.", "vorlage": "maschine", "ding": "blutzelle", "ding2": "lunge", "hintergrund": "tuerkis"},
+  {"text": "Aber sie halten nicht ewig.", "hintergrund": "dunkel", "kamera": {"blick": "oberkoerper", "bewegung": "weg"}, "figur": {"typ": "kind", "shirt": "blau", "aktion": "traurig"}, "dinge": [{"name": "blutzelle", "ort": [0.26, 1.15], "groesse": 0.22, "effekt": "schrumpfen"}]},
+  {"text": "Nach etwa *hundertzwanzig* Tagen sind sie verbraucht.", "hintergrund": "orange", "kamera": {"blick": "objekt", "bewegung": "ran"}, "dinge": [{"name": "uhr", "ort": [0, 1.0], "groesse": 0.7, "effekt": "drehen"}], "zahl": {"text": "120 Tage"}},
+  {"text": "Fresszellen bauen sie ab.", "vorlage": "kampf", "ding": "zelle", "farbe": "gruen", "ding2": "blutzelle"},
+  {"text": "Deshalb muss ständig *Nachschub* her.", "vorlage": "turm", "ding": "blutzelle", "typ": "kind", "shirt": "blau"},
+  {"text": "Ganz ohne dass du es merkst.", "hintergrund": "dunkel", "kamera": {"blick": "ganz", "bewegung": "kreis"}, "figur": {"typ": "kind", "aktion": "schlafen", "aussehen": "glas", "innen": ["herz"]}},
+  {"text": "Und deshalb baust du jede Sekunde:", "vorlage": "tanz", "organ": "skelett", "typ": "kind", "hintergrund": "rot"}
+ ]
+}

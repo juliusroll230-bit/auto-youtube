@@ -180,6 +180,14 @@ assert sb.naechstes()[1]["datei"] == sk["datei"] and stimmen.ausgefallen() == ""
 stimmen.time.time = echt_zeit
 film.baue = attrappe
 assert sb.baue(kanal, sk, None, {"eleven_key": "k"})["ok"] and stimmen.ausgefallen(86400) == ""
+stimmen.PC_TEST, bau = {"schief": ["julian", "finn"]}, film.baue
+film.baue, wer = (lambda sk, *a, **k: wer.append(sk.get("erzaehler")) or bau(sk, *a, **k)), []
+for n in (801, 802, 803):
+    skript(n)
+for sk in [s for s in sb.offen("schief") if s["datei"][7:10] == "080"][:3]:
+    assert sb.baue("schief", sk, None, {"eleven_key": "k"})["ok"] and di.meta_of(sk["datei"])["erzaehler"] == wer[-1]
+assert wer == ["julian", "finn", "julian"], wer      # zwei Stimmen im Wechsel, die App merkt sich je Video, wer erzählt hat
+stimmen.PC_TEST, film.baue = {}, bau
 sb.TAGE = tage
 print("warten auf die stimme ok")
 

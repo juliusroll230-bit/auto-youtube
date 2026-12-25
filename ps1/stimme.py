@@ -63,12 +63,14 @@ def piper(tts, sprache="de"):
     return sag
 
 
-def eleven(key, kanal="schief", sprache="de"):
+def eleven(key, kanal="schief", sprache="de", erzaehler=None):
+    """erzaehler: Kürzel aus stimmen.VOICES, wenn der Kanal gerade zwei Stimmen testet, sonst die feste Stimme des Kanals."""
     import elevenlabs
     import make_short
     import stimmen
     eins, zwei, w = ("finn", "basti", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
-    haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], w, zwei if stimmen.PC[kanal] == eins else eins))
+    wer_ = erzaehler or stimmen.PC[kanal]
+    haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (wer_, w, zwei if wer_ == eins else eins))
 
     def sag(text, wer, aussehen):
         haupt_ = wer in ("ich", "erzaehler")

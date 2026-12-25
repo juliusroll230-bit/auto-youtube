@@ -102,6 +102,15 @@ a = sende("kugeln-stumm", "kugeln")[1]
 assert a["status"] == "wartet auf Freigabe" and next(p for p in di.pending() if p["name"] == "kugeln-stumm")["hinweis"] == "Kein Ton im Video."
 di.pruefen = lambda path: ""
 assert sende("kugeln-kind", "kugeln", fuer_kinder=True)[1]["status"] == "wartet auf Freigabe"
+# Die ersten 3 Sekunden stehen beim Video, halten es aber nie auf (auch nicht, wenn die Messung scheitert)
+import videocheck
+echt_anfang, videocheck.anfang = videocheck.anfang, lambda path, saetze=None: {"stark": False, "punkte": ["Am Anfang bewegt sich kaum etwas."], "worte": len(saetze)}
+assert sende("stadt-0901-a", "stadt", saetze=[[0, "A"], [2, "B"]])[1]["status"] == "geplant" and di.meta_of("stadt-0901-a")["start"]["worte"] == 2
+z = next(v for v in di.overview()["verlauf"] if v["name"] == "stadt-0901-a")
+assert not z["start"]["stark"] and z["da"] and z["titel"], z
+videocheck.anfang = lambda *a: 1 / 0
+assert sende("stadt-0902-b", "stadt")[1]["status"] == "geplant" and "start" not in di.meta_of("stadt-0902-b")
+videocheck.anfang = echt_anfang
 print("kanaele ok")
 
 # Ein Video je Kanal und Durchgang, Pause und fehlende Verbindung lassen es geplant, verpasste Plätze rücken nach

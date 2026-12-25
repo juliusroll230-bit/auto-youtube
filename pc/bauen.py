@@ -5,7 +5,7 @@
     python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
     python bauen.py --stand               nur nachsehen und stand.json schreiben (Gewinner und Vorrat für die Agenten, ohne Schlüssel)
 Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
-Kugeln brauchen kein Skript. „stadt“, „nische“ und „technik“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
+Kugeln brauchen kein Skript. „stadt“, „nische“, „technik“ und „durchblick“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
 """
 import argparse
 import glob
@@ -27,7 +27,7 @@ AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", 
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
 SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
-BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik"}
+BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik", "durchblick": "durchblick"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
 MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")      # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
@@ -62,11 +62,27 @@ def gebaut(name):
     return any(os.path.exists(os.path.join(AUSGABE, o, name + e)) for o in ("", "abgegeben") for e in (".json",))
 
 
-def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=()):
+def nochmal(stand):
+    """Videos, die der Zentrale nach dem Zurückspielen einer Sicherung fehlen: aus „abgegeben“ zurücklegen, damit sie noch einmal rausgehen.
+    Ist die Videodatei dort schon aufgeräumt, wird nur der Merker gelöscht, dann baut der PC das Video neu."""
+    n = 0
+    for name in [x for s in stand.values() for x in s.get("fehlt") or [] if re.fullmatch(r"[a-z]+-\d+[a-z0-9-]*", x)]:
+        alt = os.path.join(AUSGABE, "abgegeben", name)
+        if os.path.exists(alt + ".mp4") and os.path.exists(alt + ".json"):
+            for e in (".mp4", ".json"):
+                os.replace(alt + e, os.path.join(AUSGABE, name + e))
+            n += 1
+        elif os.path.exists(alt + ".json"):
+            os.remove(alt + ".json")
+    return n
+
+
+def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=(), schon=()):
     """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert.
     „gewinner“: Familien mit einem Video über 10.000 Aufrufen (gewinner.py), davon werden Varianten gebaut, bei Skripten zuerst.
     „reihe“: Skriptnamen in der Reihenfolge der Zentrale (kanal_lernen.py: was gut läuft, zuerst). Unbekannte kommen danach.
-    „anfang_b“: Skripte, die mit ihrem zweiten Anfang gebaut werden sollen (kanal_lernen.anfang)."""
+    „anfang_b“: Skripte, die mit ihrem zweiten Anfang gebaut werden sollen (kanal_lernen.anfang).
+    „schon“: die letzten Titel in der Zentrale. Steht einer davon im Skript, gibt es das Video schon (z. B. mit einem anderen Dateinamen abgegeben)."""
     if kanal == "kugeln":
         n = nummer + 1
         while gebaut(f"kugeln-{n:04d}") or f"kugeln-{n:04d}" in kaputt:
@@ -80,7 +96,11 @@ def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=()):
         if gebaut(name) or name in kaputt:
             continue
         with open(p, encoding="utf-8") as f:
-            fehler, _ = pruefen.PRUEFER[kanal](json.load(f))
+            d = json.load(f)
+        fehler, _ = pruefen.PRUEFER[kanal](d)
+        if not fehler and {d.get("titel"), d.get("titel_b")} & set(schon):
+            print(f"{name} übersprungen: das Video gibt es in der Zentrale schon.", flush=True)
+            continue
         if fehler:
             print(f"{os.path.basename(p)} übersprungen: {fehler[0]}", flush=True)
             continue
@@ -113,7 +133,7 @@ def probe(pfad):
     print("\n".join(["Fehler: " + x for x in fehler] + ["· " + x for x in hinweise]) or "Skript ok")
     if fehler:
         return 1
-    n = len(d.get("szenen") or d.get("dinge"))
+    n = len(d.get("szenen") or d.get("dinge") or d.get("schnitte"))
     je = 100 if kanal == "technik" else 60                                 # Bilder je Szene, damit die Probe bis zum Schluss reicht
     bilder = ",".join(str(int(10 + je * k * n / 8)) for k in range(8))
     ok = rendern(kanal, "--skript", os.path.abspath(pfad), "--breite", "360", "--proben", "8", "--bilder", bilder)
@@ -124,7 +144,7 @@ def probe(pfad):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--nur", choices=list(BAUEN))
-    p.add_argument("--hoechstens", type=int, default=14, help="so viele Videos in einem Lauf (gebraucht werden 9 am Tag)")
+    p.add_argument("--hoechstens", type=int, default=14, help="so viele Videos in einem Lauf (gebraucht werden ca. 11 am Tag)")
     p.add_argument("--probe")
     p.add_argument("--stand", action="store_true")
     a = p.parse_args()
@@ -142,6 +162,10 @@ def main():
     if a.stand:
         return 0
     sichern.holen(SICHERUNG)
+    if nochmal(stand):
+        print("Die Zentrale vermisst Videos, ich schicke sie noch einmal.", flush=True)
+        abgeben.alle(AUSGABE)
+        stand = stimme.fragen("/api/pc/stand", b"{}")[1].get("kanaele") or stand
     while fertig < a.hoechstens:
         # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
         offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)
@@ -150,7 +174,7 @@ def main():
             break
         kanal = min(offen)[1]
         was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []], stand[kanal].get("reihe") or [],
-                        stand[kanal].get("anfang_b") or [])
+                        stand[kanal].get("anfang_b") or [], stand[kanal].get("titel") or [])
         if not was:
             print(f"{stand[kanal]['name']}: kein neues Skript da.", flush=True)
             aus.add(kanal)

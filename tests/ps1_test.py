@@ -96,6 +96,9 @@ for kanal, sprache in (("reich", "de"), ("rich", "en"), ("schief", "de")):
         sag("Hallo.", wer, aussehen)
     von = {v["voice_id"]: v for v in stimmen.VOICES} if isinstance(stimmen.VOICES[0], dict) else {stimmen.by_id(v[0])["voice_id"]: stimmen.by_id(v[0]) for v in stimmen.VOICES}
     assert len({v for v, _ in gesagt}) == 3 and all(l == sprache and von[v]["lang"] == sprache for v, l in gesagt), (kanal, gesagt)
+gesagt, sag = [], stimme.eleven("test", "schief", "de", "finn")       # Stimmen-Test: der andere Erzähler spricht, und auch er ist nie eine Nebenrolle
+sag("Hallo.", "ich", {}), sag("Hallo.", "a", {}), sag("Hallo.", "b", {"rock": True})
+assert gesagt[0][0] == stimmen.by_id("finn")["voice_id"] and len({v for v, _ in gesagt}) == 3, gesagt
 elevenlabs.speak = echt
 
 # Kapitel-Banner und Schild auf der Karte liegen nie übereinander: mit Banner rutscht das Schild darunter

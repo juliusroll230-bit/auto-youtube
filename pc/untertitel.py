@@ -23,11 +23,11 @@ def worte(saetze, zeiten):
 
 
 def bloecke(w):
-    """Wörter zu Untertiteln: höchstens 3 Wörter oder 16 Zeichen, nie über einen Satz hinweg."""
+    """Wörter zu Untertiteln: höchstens 3 Wörter oder 15 große Zeichen, nie über einen Satz und möglichst nicht über ein Komma hinweg."""
     aus, block = [], []
     for x in w:
-        lang = sum(len(y[0]) + 1 for y in block) + len(x[0])
-        if block and (x[4] != block[0][4] or len(block) >= 3 or lang > 16 or block[-1][0][-1] in ".!?:"):
+        lang = sum(len(y[0].upper()) + 1 for y in block) + len(x[0].upper())
+        if block and (x[4] != block[0][4] or len(block) >= 3 or lang > 15 or block[-1][0][-1] in ".!?:" or (len(block) > 1 and block[-1][0][-1] == ",")):
             aus.append(block)
             block = []
         block.append(x)
