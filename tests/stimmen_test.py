@@ -22,4 +22,17 @@ assert stimmen.choose("en", {"niche": "Erzählung"}, {}, 0)["name"] in ("Hope", 
 # fröhliche Stimmen überall (Julius 24.12.2026): die ruhigen von früher erzählen nirgends mehr, sie sprechen nur noch Figuren
 ruhig = {"marius", "leo", "alma", "alan", "george", "liam", "alice"}
 assert not ruhig & (set(stimmen.PC.values()) | {i for lst in stimmen.TEST.values() for i in lst})
+# Stimmen-Test auf einem neuen Kanal: ohne zweite Stimme keiner, sonst abwechselnd, nach je JE_STIMME Videos meist die bessere
+assert all(len(v) < 2 or len({stimmen.by_id(i)["lang"] for i in v}) == 1 for v in stimmen.PC_TEST.values()) and all(v[0] == stimmen.PC[k] for k, v in stimmen.PC_TEST.items())
+fest, stimmen.PC_TEST = stimmen.PC_TEST, {"schief": ["julian"]}
+assert stimmen.erzaehler("schief", ["julian"] * 3) is None and stimmen.erzaehler("reich") is None
+stimmen.PC_TEST, bisher = {"schief": ["julian", "finn"]}, []
+for _ in range(2 * stimmen.JE_STIMME):
+    bisher.append(stimmen.erzaehler("schief", bisher, {"Finn": {"videos": 9, "mu": 5.0, "sd": .01}}))
+assert bisher == ["julian", "finn"] * stimmen.JE_STIMME, bisher
+w = {"Finn": {"videos": 9, "mu": 1.0, "sd": .05, "score": 1}, "Julian": {"videos": 9, "mu": -1.0, "sd": .05, "score": 1}}
+assert {stimmen.erzaehler("schief", bisher, w, n) for n in range(20)} == {"finn"}
+stimmen.PC_TEST = {"schief": ["julian", "gibt-es-nicht"]}
+assert stimmen.erzaehler("schief") is None, "unbekannte Stimme: kein Test, kein Fehler"
+stimmen.PC_TEST = fest
 print("ok")

@@ -144,10 +144,12 @@ def baue(kanal, sk, tts, cfg):
     ordner = store.path("serverbau")
     shutil.rmtree(ordner, ignore_errors=True)
     sk = anfang.nehmen(sk, kanal_lernen.anfang(sk))
+    wer = kanal_lernen.erzaehler(kanal) if stimmen.nur_eleven(cfg, kanal) else None      # testet der Kanal gerade zwei Stimmen?
+    sk = {**sk, "erzaehler": wer} if wer else sk
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
         stimmen.ausfall("")
-        meta = {k: sk[k] for k in ("datei", "titel", "titel_b", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt", "anfang") if sk.get(k)}
+        meta = {k: sk[k] for k in ("datei", "titel", "titel_b", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt", "anfang", "erzaehler") if sk.get(k)}
         meta.update(_zeiten(mp4))
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)

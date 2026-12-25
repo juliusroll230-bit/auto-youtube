@@ -40,6 +40,11 @@ TEST = {
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
 PC = {"durchblick": "kevin", "stadt": "hope", "nische": "marcus", "technik": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
 PC.update({k + "kurz": PC[k] for k in ("reich", "rich", "kindheit")})      # die Shorts aus den langen Geschichten: dieselbe Stimme
+# Stimmen-Test auf den neuen Kanälen (25.12.2026, Julius brachte drei neue deutsche Erzähler mit): Zwei Stimmen wechseln sich auf einem Kanal ab, jede
+# JE_STIMME Videos. Danach spricht meistens die, bei der die Leute länger bleiben (kanal_lernen, Merkmal „stimme“). Nur Kanäle, die der Server baut.
+# Neue Stimme: Zeile in VOICES, dann hier dahinter. Mit nur einer Stimme gibt es keinen Test, es gilt PC.
+PC_TEST = {"schief": ["julian"]}
+JE_STIMME = 10
 LANG = {"haupt": "de", "en": "en"}
 
 
@@ -94,6 +99,18 @@ def ausgefallen(sekunden=NEU_VERSUCHEN):
     """Grund des letzten Ausfalls, wenn er höchstens so lange her ist, sonst ""."""
     a = store.read(AUSFALL, None) or {}
     return a.get("grund", "") if time.time() - a.get("zeit", 0) < sekunden else ""
+
+
+def erzaehler(kanal, bisher=(), werte=None, n=0):
+    """Wer das nächste Video dieses Kanals erzählt (Kürzel) oder None ohne Test. bisher: die Erzähler der Test-Videos, die es schon gibt."""
+    wahl = [i for i in PC_TEST.get(kanal, ()) if by_id(i)]
+    if len(wahl) < 2:
+        return None
+    zahl = {i: list(bisher).count(i) for i in wahl}
+    if min(zahl.values()) < JE_STIMME:
+        return min(wahl, key=lambda i: (zahl[i], wahl.index(i)))
+    import learn
+    return next(i for i in wahl if by_id(i)["name"] == learn.choose([by_id(x)["name"] for x in wahl], werte or {}, n))
 
 
 def candidates(chan, spec):

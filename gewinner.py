@@ -52,7 +52,7 @@ def videos(kanal, states=None):
         except (OSError, ValueError):
             meta = {}
         out.append({"name": name, "titel": meta.get("titel", name), "familie": familie(name, meta), "id": v["video_id"],
-                    "zeit": v.get("hochgeladen") or v.get("zeit") or 0, "aufrufe": int(v.get("aufrufe") or 0), "reif": v.get("reif"), "anfang": meta.get("anfang")})
+                    "zeit": v.get("hochgeladen") or v.get("zeit") or 0, "aufrufe": int(v.get("aufrufe") or 0), "reif": v.get("reif"), "anfang": meta.get("anfang"), "erzaehler": meta.get("erzaehler")})
     return sorted(out, key=lambda x: x["zeit"])
 
 
