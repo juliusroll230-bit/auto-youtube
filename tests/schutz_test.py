@@ -74,6 +74,16 @@ with zipfile.ZipFile(io.BytesIO(sicherung.fuer_pc())) as z:
     assert json.loads(z.read("ki.json"))["vorschlaege"][0]["titel"] == "Bleibt da"
 assert "geheim-" not in alles and "einmal-code" not in alles
 
+# 3b. Was aus Kundenvideos stammt (Mitschrift, Schnittplan) kommt in keine Sicherung: sonst blieben Kopien liegen, nachdem die App gelöscht hat
+os.makedirs(store.path("kunden", "k-test"), exist_ok=True)
+with open(store.path("kunden", "k-test", "v-1.worte.json"), "w") as f:
+    f.write('[{"w": "vertraulich", "s": 0, "e": 1}]')
+store.write("kunden.json", {"kunden": []})
+with zipfile.ZipFile(sicherung.bauen(tag(20))) as z:
+    assert "kunden.json" in z.namelist() and not any(n.startswith("kunden/") for n in z.namelist()), z.namelist()
+with zipfile.ZipFile(io.BytesIO(sicherung.fuer_pc())) as z:
+    assert not any(n.startswith("kunden") for n in z.namelist()), z.namelist()
+
 # 4. Fehler beim Sichern: Meldung, dann Pause statt jede Minute
 rufe = []
 echt = sicherung.tick

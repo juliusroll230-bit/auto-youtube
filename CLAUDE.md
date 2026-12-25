@@ -12,6 +12,7 @@ Julius 25.12.: Kunden laden Videos ganz einfach hoch, die App schneidet daraus K
   Kein Wort wird dazuerfunden. Textkorrekturen bauen nur die Schrift neu (`neu_bauen`).
 - **Posten:** nur freigegebene Clips, nur zu den Sendezeiten des Kunden, nur über **sein eigenes** Buffer-Konto (Buffer erst ab 18). Kommt keine Antwort von Buffer, steht der Clip auf „Unklar“ und wird nie von selbst nochmal gepostet.
 - **Aufräumen:** Drive-Kopie 14 Tage nach dem Holen, Original 7 Tage nach der letzten Entscheidung, Clips 30 Tage. Ändert sich das, auch `docs/datenschutz.html` anpassen.
+  Der Ordner `kunden/` (Mitschriften, Schnittpläne) kommt in keine Sicherung (`sicherung.dateien`), sonst blieben dort Kopien liegen.
 - Noch nicht gebaut: Bilder statt Videos, Freigabe durch den Kunden, eigene Farben je Kunde, Musik unter der Sprache, KI-Auswahl der Stellen (die Texte gingen dann an einen fremden Dienst).
 - Tests: `tests/kunden_test.py`, `briefkasten_test.py`, `hochladen_test.py`, `kundenschnitt_test.py`, `kunden_server_test.py`, `kunden_ui_test.py` (Google, Buffer und ntfy.sh nachgebaut in `tests/kunden_ersatz.py`, nie echt senden).
 

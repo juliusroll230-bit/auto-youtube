@@ -17,6 +17,7 @@ import os
 import re
 import zipfile
 
+import kunden
 import store
 
 ORDNER = "sicherung"
@@ -35,9 +36,10 @@ def _name(tag):
 
 
 def dateien():
-    """Alle .json im Datenordner als (Pfad, Name im ZIP), ohne die Sicherungen selbst."""
+    """Alle .json im Datenordner als (Pfad, Name im ZIP), ohne die Sicherungen selbst und ohne den Ordner der Kundenvideos
+    (Mitschriften und Schnittpläne: die App löscht sie nach festen Fristen, eine Kopie würde das aushebeln)."""
     for wurzel, ordner, namen in os.walk(store.DATA):
-        ordner[:] = sorted(o for o in ordner if not (wurzel == store.DATA and o == ORDNER) and not o.startswith("."))
+        ordner[:] = sorted(o for o in ordner if not (wurzel == store.DATA and o in (ORDNER, kunden.ORDNER)) and not o.startswith("."))
         for n in sorted(namen):
             p = os.path.join(wurzel, n)
             if n.endswith(".json") and not os.path.islink(p) and os.path.getsize(p) <= MAX_DATEI:
