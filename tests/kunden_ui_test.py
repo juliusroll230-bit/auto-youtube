@@ -235,6 +235,13 @@ with sync_playwright() as p:
         assert s.evaluate("document.documentElement.scrollWidth <= innerWidth"), a
     print("andere Reiter ok")
 
+    # 9b. Kennt der Server die Adresse der Upload-Seite nicht, gibt es einen klaren Hinweis statt eines leeren Links
+    echt, briefkasten.SEITE = briefkasten.SEITE, ""
+    s.goto(BASIS + f"?b=1#kunden/{kid}/videos")
+    expect(s.locator("#v-kunden")).to_contain_text("Der Upload-Link fehlt")
+    expect(s.get_by_text("Per WhatsApp schicken")).to_have_count(0)
+    briefkasten.SEITE = echt
+
     # 10. Löschen nur mit Rückfrage
     s.goto(BASIS + f"?c=1#kunden/{kid}")
     s.locator("#kwHead .dots summary").click()

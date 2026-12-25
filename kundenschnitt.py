@@ -44,6 +44,8 @@ WECHSEL = re.compile(r"^(?:(?:so|okay|ok|gut|ja|also|und|jetzt|nun|dann|aber|kom
                      r"(?:(?:et)?was\s+(?:ganz\s+)?(?:anderes|neues)|(?:nächste|zweite|dritte|vierte|andere)[nmrs]?\s+(?:thema|frage|punkt|tipp|sache|geschichte)|"
                      r"something\s+else|(?:next|other|another)\s+(?:topic|question|tip|story))\b.{0,30}$", re.I)
 
+OFFEN = re.compile(r"\b(?:plötzlich|nicht\s+mehr|kein\w*\s+mehr|verschw(?:and|unden|inde\w*)|keiner|trotzdem|rätsel\w*|seltsam\w*|falsch\w*|suddenly|disappeared|wrong)\b", re.I)
+
 
 # --- Sätze --------------------------------------------------------------------------------------
 
@@ -200,7 +202,7 @@ def pruefung(haken, takte, saetze):
     ende = saetze[-1]["text"] if saetze else ""
     return [
         {"name": "Startet sofort", "ok": sofort, "text": "Kein Hallo, kein Intro." if sofort else "Am Anfang ist noch Leerlauf oder eine Begrüßung."},
-        {"name": "Offene Frage", "ok": "?" in vorn or any(clips._plain(w) in clips.HOOK_WORDS for w in vorn.split()),
+        {"name": "Offene Frage", "ok": "?" in vorn or bool(OFFEN.search(vorn)) or any(clips._plain(w) in clips.HOOK_WORDS for w in vorn.split()),
          "text": "Der Text im Bild oder die ersten Sätze sollen neugierig machen, ohne die Antwort zu verraten."},
         {"name": "Alle 2 bis 3 s neues Bild", "ok": 0 < laengster <= TAKT + 0.05, "text": f"Längstes Bild: {laengster:.1f} Sekunden.".replace(".", ",", 1)},
         {"name": "Sauberes Ende", "ok": bool(re.search(r"[.!…]$", ende)),

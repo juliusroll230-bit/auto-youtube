@@ -116,6 +116,7 @@ assert ks.worte_neu(alt, "  ") == []
 # 7. Spannungs-Check: ehrlich, nur was sich messen lässt
 c = ks.pruefung("Warum kam er nie wieder?", ks.ablauf(schwach), schwach)
 assert [x["ok"] for x in c] == [True, True, True, True] and len({x["name"] for x in c}) == 4, c
+assert ks.pruefung("Vor drei Jahren kam ein Stammkunde plötzlich nicht mehr zu uns", [], [])[1]["ok"], "auch ohne Fragezeichen will man wissen, warum"
 c = ks.pruefung("Unser Laden", [{"s": 0, "e": 9, "worte": []}], [])
 assert c[1]["ok"] is False and c[2]["ok"] is False, c
 

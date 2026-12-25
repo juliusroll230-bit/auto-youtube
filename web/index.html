@@ -10025,6 +10025,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       { k: "spur", sig: k.zahlen, neu: function () { return h("div", { cls: "card kw-weg" }, [kwSpur(k, 1)]); } },
       { k: "link", sig: [k.link, KW.d.drive.verbunden, KW.d.drive.fehler], neu: function () {
         var bereit = KW.d.drive.verbunden && !KW.d.drive.fehler;
+        if (!k.link) return h("p", { cls: "kw-hinweis", text: "Der Upload-Link fehlt, weil auf dem Server SCRIPTS_REPO nicht eingestellt ist. Selbst hochladen geht trotzdem." });
         return h("div", { cls: "card kw-link" }, [h("div", null, [h("h2", { text: "Upload-Link für deinen Kunden" }), h("p", { text: "Dein Kunde öffnet ihn, wählt Videos aus, fertig. Die Zentrale sieht er dabei nie." })]),
           bereit ? null : h("p", { cls: "kw-hinweis" }, [document.createTextNode("Der Link nimmt noch nichts an: Google Drive ist nicht bereit. "), h("a", { href: "#kunden", text: "Zum Überblick" })]),
           h("code", { text: k.link }), h("div", { cls: "row" }, [h("a", { cls: "btn primary", href: "https://wa.me/?text=" + encodeURIComponent(kwNachricht(k)), target: "_blank", rel: "noopener", text: "Per WhatsApp schicken" }),
@@ -11548,7 +11549,7 @@ a.kw-st:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; b
 #v-kunden .field ::placeholder, .kw-dlg .field ::placeholder { color: rgba(235, 235, 245, .34); }
 .kw-daten details.c-set { margin-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .kw-hinweis { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(255, 214, 10, .08); font-size: 13.5px; line-height: 1.4; }
-#v-kunden .kw-hinweis { color: #ffe58a; }
+#v-kunden p.kw-hinweis.kw-hinweis { color: #ffe58a; }
 .kw-hinweis a { text-decoration: underline; text-underline-offset: 2px; }
 .kw-check ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 13.5px; }
 .kw-check li { display: flex; align-items: center; gap: 9px; color: var(--ink); }
