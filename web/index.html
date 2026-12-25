@@ -7231,7 +7231,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     acts.dataset.k = key;
     var steps = clear($("anrufSteps"));
     [A.bereit ? "Die App ntfy ist schon eingerichtet." : "Richte zuerst die Karte „Nachrichten aufs Handy“ darüber ein: App ntfy laden, QR-Code scannen.",
-      "Tippe auf „Probe-Anruf“. Auf dem Handy steht dann „Zentrale ruft an“ mit Annehmen und Ablehnen. Nimm an, und die Stimme spricht.",
+      "Tippe auf „Probe-Anruf“. Auf dem Handy steht dann „Zentrale ruft an“. Tippe darauf und nimm an, dann spricht die Stimme.",
+      "Ja und Nein stehen direkt auf der Seite. Bist du unterwegs, tippe in der App ntfy auf Ja oder Nein.",
       "Suche dir einen sanften Klingelton aus. Ist dein Handy stumm, bleibt es still."].forEach(function (t) { steps.appendChild(h("li", { text: t })); });
     clear(acts);
     var pr = h("button", { cls: "btn primary", type: "button", text: "Probe-Anruf" });

@@ -144,5 +144,5 @@ assert any("szenen: 8 bis 22" in x for x in pruefen.pruefe(q)[0])
 wer = []
 kurz = film.kurz(d)[0]
 stimme.sprich(kurz, lambda text, w, aus: (wer.append(w), (np.ones(2400, np.float32) * .3, 24000))[1])
-assert set(wer) == {"erzaehler"}, set(wer)
+assert set(wer) == {"erzaehler"} | {s["sagt"] for s in kurz["szenen"] if s.get("sagt")}, set(wer)
 print("ps1_test ok")
