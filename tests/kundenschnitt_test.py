@@ -45,6 +45,8 @@ assert [x["text"] for x in s] == ["Warum Haare im Winter brechen.", "Es liegt ni
 assert s[0]["s"] == 7.2, s[0]
 s = ks.ohne_anlauf(clips.sentences(sprich((0, "Hallo zusammen, mein Name ist Tom und in diesem Video erkläre ich dir, wie der Lack glänzt."))))
 assert s[0]["text"] == "Wie der Lack glänzt.", s[0]["text"]
+s = ks.ohne_anlauf(clips.sentences(sprich((0, "Hallo zusammen, ich bin der Max und heute erzähle ich euch mal was aus der Backstube. Vor drei Jahren kam ein Kunde nicht mehr."))))
+assert s[0]["text"] == "Vor drei Jahren kam ein Kunde nicht mehr.", "ein Rest ohne Inhalt fällt mit weg: " + s[0]["text"]
 s = ks.ohne_anlauf(clips.sentences(sprich((0, "Er bekam einen Gratis-Kaffee. Er kam nie wieder."))))
 assert len(s) == 2, "guter Anfang bleibt ganz"
 s = ks.ohne_anlauf(clips.sentences(sprich((0, "Hallo Leute."))))
@@ -65,6 +67,24 @@ assert all(1.0 <= t["e"] - t["s"] <= 3.0 for t in ab), [(t["s"], t["e"]) for t i
 assert all(a["zoom"] != b["zoom"] for a, b in zip(ab, ab[1:])), [t["zoom"] for t in ab]
 assert max(ab, key=lambda t: t["zoom"]) is ab[-1]
 assert text(x for t in ab for x in t["worte"]) == text(lang)
+
+# 3b. Zwei Themen in einer Aufnahme: nie zusammen in ein Kurzvideo, und die Überleitung fliegt raus
+zwei = clips.sentences(sprich(
+    (0, "Vor drei Jahren kam ein Kunde plötzlich nicht mehr."), (4, "Es lag nicht am Preis."), (7, "Wir haben ihn auf dem Markt gefragt."),
+    (11, "Der Teig hatte zu wenig Zeit."), (14, "So, und jetzt noch was anderes."), (17, "Warum hat gutes Brot so große Löcher?"),
+    (21, "Viele glauben, das ist Luft."), (24, "Das stimmt aber nicht."), (27, "Es ist Gas von der Hefe.")))
+wahl = [[x["text"] for x in g] for g in ks.stellen(zwei, 45, 3)]
+assert len(wahl) == 2, wahl
+assert sorted(g[0] for g in wahl) == ["Vor drei Jahren kam ein Kunde plötzlich nicht mehr.", "Warum hat gutes Brot so große Löcher?"], wahl
+assert not any("was anderes" in s for g in wahl for s in g), wahl
+assert len(ks.stellen(zwei, 45, 1)) == 1, "nie mehr Kurzvideos als eingestellt"
+kurz = clips.sentences(sprich((0, "Vor drei Jahren kam ein Kunde plötzlich nicht mehr."), (4, "Es lag nicht am Preis."), (7, "So, und jetzt noch was anderes."), (10, "Kommt vorbei.")))
+assert len(ks.stellen(kurz, 45, 3)) == 1, "ein Rest von einer Sekunde ist kein eigenes Kurzvideo"
+
+# 3c. Der Text im Bild bricht nicht mitten in der Aussage ab
+assert ks.haken_text("Vor drei Jahren kam ein Stammkunde plötzlich nicht mehr zu uns.") == "Vor drei Jahren kam ein Stammkunde plötzlich nicht mehr zu uns"
+assert ks.haken_text("Warum kam er nie wieder?") == "Warum kam er nie wieder?"
+assert ks.haken_text("Und dann haben wir den ganzen Laden an einem einzigen Wochenende komplett umgebaut und neu gestrichen.").endswith(" …")
 
 # 4. Schwacher Anfang: der stärkste Satz rückt nach vorn (ohne doppelt vorzukommen), aber nie die Auflösung
 schwach = clips.sentences(sprich((0, "Also wir standen da so im Laden und haben geredet."), (4, "Warum kam er nie wieder?"),

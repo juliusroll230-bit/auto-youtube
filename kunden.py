@@ -25,7 +25,7 @@ PLATTFORMEN = ("youtube", "tiktok", "instagram")
 ENDUNGEN = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".3gp")
 MAX_DATEI = 4 * 1024 ** 3
 PLATZ_RESERVE = 2 * 1024 ** 3        # so viel bleibt auf dem Server immer frei
-MAX_AUFRUF, MAX_TEXT, MAX_TITEL, MAX_HAKEN, MAX_NOTIZ = 40, 1500, 95, 70, 300
+MAX_AUFRUF, MAX_TEXT, MAX_TITEL, MAX_HAKEN, MAX_NOTIZ = 40, 1500, 95, 90, 300
 FENSTER = dt.timedelta(hours=3)      # so lange nach dem Sendeplatz wird noch gepostet (Server war kurz aus)
 PAUSE = dt.timedelta(minutes=45)     # Mindestabstand zwischen zwei Posts desselben Kunden
 NOCHMAL = dt.timedelta(hours=1)

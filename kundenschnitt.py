@@ -38,6 +38,12 @@ NAME = re.compile(r"^(?:und\s+)?(?:[Ii]ch\s+bin|[Mm]ein\s+Name\s+ist|[Ii]ch\s+he
                   r"(?:,?\s+(?:von|vom|aus|bei|der|die|Inhaber\w*|Chef\w*)\b.{0,60})?[.!]$")
 ANSAGE = re.compile(r"^(?:.{0,80}?\b)?(?:heute|jetzt|in\s+diesem\s+video|in\s+dem\s+video)\s+(?:zeig|erklär|verrat|erzähl)\w*\s+(?:ich|wir)\s+(?:(?:euch|dir|ihnen|mal|kurz)\s*)*,?\s*", re.I)
 
+INHALTSLOS = re.compile(r"^(?:et)?was\s+(?:aus|über|von|zu|zum|zur|neues|anderes|ganz)\b", re.I)       # „heute erzähle ich euch was aus der Backstube“
+WECHSEL = re.compile(r"^(?:(?:so|okay|ok|gut|ja|also|und|jetzt|nun|dann|aber|kommen\s+wir|weiter|now|next|moving\s+on)\b[\s,.!]*)+"
+                     r"(?:(?:noch|mal|geht\s+es|geht's|mit|kurz|ganz|zu|zum|zur|to|an|der|die|das|dem|einem|einer|eine|ein)\s+)*"
+                     r"(?:(?:et)?was\s+(?:ganz\s+)?(?:anderes|neues)|(?:nächste|zweite|dritte|vierte|andere)[nmrs]?\s+(?:thema|frage|punkt|tipp|sache|geschichte)|"
+                     r"something\s+else|(?:next|other|another)\s+(?:topic|question|tip|story))\b.{0,30}$", re.I)
+
 
 # --- Sätze --------------------------------------------------------------------------------------
 
@@ -54,7 +60,7 @@ def ohne_anlauf(saetze):
         if not ende and not NAME.match(text):
             break
         woerter = rest[0]["words"][len(text[:ende].split()):] if ende else []
-        if not woerter:
+        if not woerter or INHALTSLOS.match(" ".join(w["w"] for w in woerter)):
             rest = rest[1:]
             continue
         erstes = {**woerter[0], "w": woerter[0]["w"][:1].upper() + woerter[0]["w"][1:]}
@@ -111,6 +117,11 @@ def staerkster(saetze):
     ende = saetze[0]["s"] + (saetze[-1]["e"] - saetze[0]["s"]) * 0.67
     vorn = [s for s in saetze[:-1] if s["s"] < ende] or saetze[:1]
     return max(vorn, key=clips.hook_points)
+
+
+def haken_text(satz):
+    """Text oben im Bild: bis zu zwölf Wörter ganz, erst längere Sätze enden mit „…“."""
+    return linkfrei.clean(re.sub(r"(?<!\.)\.$", "", clips.hook_text(satz, 12))) if satz else ""
 
 
 def ablauf(saetze):
@@ -203,22 +214,42 @@ def _frei(a, b, genutzt):
     return all(b <= x or a >= y for x, y in genutzt)
 
 
-def stellen(saetze, laenge, anzahl, genutzt=()):
-    """Die besten Stellen als Listen von Sätzen. Gerechnet wird ohne Pausen, also mit der echten Länge im fertigen Video."""
-    dicht, t = [], 0.0
+def themen(saetze):
+    """Teilt bei „So, und jetzt noch was anderes“. Die Überleitung selbst fliegt raus."""
+    out = [[]]
     for s in saetze:
-        d = sum(x["e"] - x["s"] for x in stuecke(s["words"]))
-        dicht.append({**s, "s": t, "e": t + d})
-        t += d
+        if WECHSEL.match(s["text"]):
+            out.append([])
+        else:
+            out[-1].append(s)
+    return [t for t in out if t] or [saetze]
+
+
+def stellen(saetze, laenge, anzahl, genutzt=()):
+    """Die besten Stellen als Listen von Sätzen, nie über einen Themenwechsel hinweg.
+    Gerechnet wird ohne Pausen, also mit der echten Länge im fertigen Video."""
     kurz, lang = max(6, laenge * 0.6), laenge * 1.15
-    if t <= lang and not genutzt:
-        return [saetze]
-    kandidaten = [c for c in clips.candidates(dicht, [], "", min(kurz, t), lang) if _frei(saetze[c["i"]]["s"], saetze[c["j"]]["e"], genutzt)]
+    alle, kandidaten, uhr = [], [], 0.0
+    for thema in themen(saetze):
+        dicht, t = [], uhr
+        for s in thema:
+            d = sum(x["e"] - x["s"] for x in stuecke(s["words"]))
+            dicht.append({**s, "s": t, "e": t + d})
+            t += d
+        alle.append((t - uhr, thema, dicht))
+        uhr = t
+    lange = [x for x in alle if x[0] >= 6] or [max(alle, key=lambda x: x[0])]      # ein Rest von zwei Sekunden ist kein eigenes Video
+    for dauer, thema, dicht in lange:
+        mindestens = dauer - 0.01 if dauer <= lang and not genutzt else min(kurz, dauer)
+        for c in clips.candidates(dicht, [], "", mindestens, lang):
+            if _frei(thema[c["i"]]["s"], thema[c["j"]]["e"], genutzt):
+                kandidaten.append({**c, "saetze": thema[c["i"]:c["j"] + 1]})
     if not kandidaten and not genutzt:   # lauter Riesensätze: ab dem stärksten so viele, wie hineinpassen
-        i = saetze.index(staerkster(saetze))
-        j = next((j for j in range(len(saetze) - 1, i, -1) if dicht[j]["e"] - dicht[i]["s"] <= lang), i)
-        return [saetze[i:j + 1]]
-    return [saetze[c["i"]:c["j"] + 1] for c in clips.pick(kandidaten, anzahl, gap=0)]
+        _, thema, dicht = max(lange, key=lambda x: x[0])
+        i = thema.index(staerkster(thema))
+        j = next((j for j in range(len(thema) - 1, i, -1) if dicht[j]["e"] - dicht[i]["s"] <= lang), i)
+        return [thema[i:j + 1]]
+    return [c["saetze"] for c in clips.pick(kandidaten, anzahl, gap=0)]
 
 
 def fenster(quelle, info, laenge, anzahl, genutzt=()):
@@ -487,8 +518,7 @@ def schneiden(quelle, ordner, kunde, video, melde):
         kopf = staerkster(saetze) if saetze else None
         if kopf and clips.hook_points(kopf) < 2 and notiz:
             kopf = None         # nichts Spannendes gesagt: dann lieber die Notiz des Kunden
-        haken = clips.hook_text(kopf["text"] if kopf else notiz) if kopf or notiz else ""
-        haken = linkfrei.clean(re.sub(r"(?<!\.)\.$", "", haken))
+        haken = haken_text(kopf["text"] if kopf else notiz)
         titel = linkfrei.clean(clips.title_text(kopf["text"] if kopf else notiz or kunde["name"]))
         name = f"{video['id']}-{secrets.token_hex(3)}"
         with _Arbeit(ordner) as arbeit:
