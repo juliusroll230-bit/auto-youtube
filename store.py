@@ -123,7 +123,7 @@ def read(name, default):
 
 
 # Dateien mit Zugängen: nur die App darf sie lesen, auch nach jedem Speichern (vorher galt das nur bis zum ersten Speichern nach dem Start).
-GEHEIM = frozenset({"config.json", "social.json", "buffer.json"})
+GEHEIM = frozenset({"config.json", "social.json", "buffer.json", "kunden.json"})
 
 
 def write(name, data):
