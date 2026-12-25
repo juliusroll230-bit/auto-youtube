@@ -6,6 +6,15 @@
  },
  "videos": [
   {
+   "id": "5kIok5sMZ6c",
+   "title": "Welcher Tag ist auf Samoa nie passiert? 📅",
+   "text": "Blockwelt-Fakten: Auf Samoa fiel ein ganzer Tag aus, einfach so. Vereinfacht dargestellt.",
+   "niche": "Wissen",
+   "views": 32,
+   "published": "2026-12-25T13:35:48+00:00",
+   "thumb": "thumbs/5kIok5sMZ6c.jpg"
+  },
+  {
    "id": "MQFgixKGv-8",
    "title": "Warum schraubte er den Griff von der Pumpe? 🚰",
    "text": "Wahre Geschichte in der Blockwelt: London 1854, ein Arzt lässt den Griff einer Wasserpumpe entfernen. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
@@ -28,7 +37,7 @@
    "title": "Warum verliert Frau Brandt jeden Tag einen Stift? ✏️",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Unsere Lehrerin verliert jeden Tag einen Stift, immer an derselben Stelle.",
    "niche": "Geschichte",
-   "views": 939,
+   "views": 961,
    "published": "2026-12-24T15:36:07+00:00",
    "thumb": "thumbs/NC3657Ayxio.jpg"
   },
@@ -37,7 +46,7 @@
    "title": "Warum hupt der Busfahrer an der leeren Haltestelle? 🚌",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Jeden Morgen hupt unser Busfahrer zweimal, obwohl niemand wartet.",
    "niche": "Geschichte",
-   "views": 793,
+   "views": 796,
    "published": "2026-12-24T14:37:45+00:00",
    "thumb": "thumbs/MvhIho8iIBc.jpg"
   },
@@ -46,7 +55,7 @@
    "title": "Was war zuerst da: Hai oder Baum? 🦈",
    "text": "Blockwelt-Fakten: Die ersten Spuren von Haien sind älter als die ersten Bäume. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 858,
+   "views": 861,
    "published": "2026-12-24T13:36:05+00:00",
    "thumb": "thumbs/mnRgFRjKEm0.jpg"
   },
@@ -64,7 +73,7 @@
    "title": "In dieser Stadt wird jede Sandburg echt 🏖️",
    "text": "In dieser Stadt wird jede Sandburg über Nacht ein echtes Haus. Und was baue ich für Oma auf der Insel? Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 542,
+   "views": 547,
    "published": "2026-12-23T16:36:25+00:00",
    "thumb": "thumbs/VPFPJMM3RTU.jpg"
   },
@@ -91,7 +100,7 @@
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
    "text": "Was passiert in der Blockwelt, wenn dich eiskaltes Wasser trifft? Warum du plötzlich nach Luft schnappst. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 1085,
+   "views": 1086,
    "published": "2026-12-23T13:36:01+00:00",
    "thumb": "thumbs/w3vG7XfGh04.jpg"
   },
@@ -130,15 +139,6 @@
    "views": 973,
    "published": "2026-12-22T14:35:51+00:00",
    "thumb": "thumbs/xmL6OZ65Zbg.jpg"
-  },
-  {
-   "id": "3_aPWn51KAY",
-   "title": "Warum hängt ein Lied in deinem Kopf fest? 🎵",
-   "text": "Erklärt in der Blockwelt: Was ein Ohrwurm ist, wie viele Menschen ihn kennen und was in einer Studie dagegen half.",
-   "niche": "Wissen",
-   "views": 999,
-   "published": "2026-12-22T13:36:14+00:00",
-   "thumb": "thumbs/3_aPWn51KAY.jpg"
   }
  ]
 }

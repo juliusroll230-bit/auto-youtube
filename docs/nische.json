@@ -1,5 +1,5 @@
 {
- "videos": 174,
+ "videos": 176,
  "median": 839,
  "titel_muster": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "value": "Warum …?",
-   "videos": 67,
-   "median": 879,
+   "videos": 68,
+   "median": 882,
    "faktor": 1.05
   },
   {
@@ -34,9 +34,9 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 50,
-   "median": 562,
-   "faktor": 0.67
+   "videos": 51,
+   "median": 552,
+   "faktor": 0.66
   },
   {
    "value": "Das X, das niemand …",
@@ -47,16 +47,16 @@
  ],
  "themenfeld": [
   {
+   "value": "Alltagsgeschichte (ausgedacht)",
+   "videos": 20,
+   "median": 961,
+   "faktor": 1.15
+  },
+  {
    "value": "Körper & Sinne",
    "videos": 63,
    "median": 890,
    "faktor": 1.06
-  },
-  {
-   "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 19,
-   "median": 862,
-   "faktor": 1.03
   },
   {
    "value": "Tiere",
@@ -78,7 +78,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 41,
+   "videos": 42,
    "median": 721,
    "faktor": 0.86
   },
@@ -104,7 +104,7 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 98,
+   "videos": 100,
    "median": 866,
    "faktor": 1.03
   },
@@ -118,15 +118,15 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 84,
+   "videos": 85,
    "median": 890,
    "faktor": 1.06
   },
   {
    "value": "Zahl/Rekord",
    "videos": 14,
-   "median": 858,
-   "faktor": 1.02
+   "median": 861,
+   "faktor": 1.03
   },
   {
    "value": "Ich-Moment",
@@ -143,12 +143,12 @@
   {
    "value": "Neugier-Lücke",
    "videos": 4,
-   "median": 795,
+   "median": 796,
    "faktor": 0.95
   },
   {
    "value": "Regel/Countdown",
-   "videos": 39,
+   "videos": 40,
    "median": 700,
    "faktor": 0.83
   },
@@ -162,7 +162,7 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 146,
+   "videos": 148,
    "median": 866,
    "faktor": 1.03
   },
@@ -211,7 +211,7 @@
   },
   {
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1085,
+   "views": 1086,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0490-erklaert-block-kalte-dusche.json",
    "welt": "Blockwelt"
@@ -247,18 +247,18 @@
    "skript": "seed/0426-natur-block-oktopus-drei-herzen.json"
   },
   {
+   "slug": "erklaert-block-kalte-dusche",
+   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+   "views": 1086,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0490-erklaert-block-kalte-dusche.json"
+  },
+  {
    "slug": "technik-block-flugzeugfenster-rund",
    "title": "Warum sind Flugzeugfenster rund? ✈️",
    "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json"
-  },
-  {
-   "slug": "erklaert-block-kalte-dusche",
-   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1085,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0490-erklaert-block-kalte-dusche.json"
   },
   {
    "slug": "erklaert-block-nie-wieder-duschen",
@@ -303,6 +303,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-25T11:17:56+00:00",
+ "updated_at": "2026-12-25T13:46:26+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
