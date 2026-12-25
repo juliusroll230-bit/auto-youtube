@@ -205,8 +205,8 @@ assert f["haken"] == "Aus alt mach neu: der Eichentisch" and f["worte"] == "", f
 
 # iPhones filmen in HDR: das muss zu normalen Farben werden, sonst sieht es überall grau aus
 hdr = os.path.join(tmp, "hdr.mp4")
-clips._ffmpeg(["-f", "lavfi", "-i", "testsrc2=s=720x1280:r=30:d=8", "-f", "lavfi", "-i", "sine=300:d=8", "-pix_fmt", "yuv420p10le", "-c:v", "libx264", "-preset", "ultrafast",
-               "-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc", "-c:a", "aac", hdr])
+clips._ffmpeg(["-f", "lavfi", "-i", "testsrc2=s=720x1280:r=30:d=8", "-f", "lavfi", "-i", "sine=300:d=8", "-vf", "format=yuv420p10le,setparams=color_primaries=bt2020:color_trc=arib-std-b67:colorspace=bt2020nc",
+               "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", hdr])
 assert ks.ist_hdr(hdr) and not ks.ist_hdr(stumm)
 clips.TRANSCRIBE = lambda *a: {"language": "de", "words": []}
 f = ks.schneiden(hdr, ordner, k, {"id": "v4", "notiz": ""}, gemeldet.append)[0]
