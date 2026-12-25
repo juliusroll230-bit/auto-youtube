@@ -1,5 +1,5 @@
 {
- "videos": 173,
+ "videos": 174,
  "median": 839,
  "titel_muster": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "value": "Warum …?",
-   "videos": 66,
-   "median": 882,
+   "videos": 67,
+   "median": 879,
    "faktor": 1.05
   },
   {
@@ -47,16 +47,16 @@
  ],
  "themenfeld": [
   {
-   "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 18,
-   "median": 973,
-   "faktor": 1.16
-  },
-  {
    "value": "Körper & Sinne",
    "videos": 63,
    "median": 890,
    "faktor": 1.06
+  },
+  {
+   "value": "Alltagsgeschichte (ausgedacht)",
+   "videos": 19,
+   "median": 862,
+   "faktor": 1.03
   },
   {
    "value": "Tiere",
@@ -104,7 +104,7 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 97,
+   "videos": 98,
    "median": 866,
    "faktor": 1.03
   },
@@ -141,6 +141,12 @@
    "faktor": 1.0
   },
   {
+   "value": "Neugier-Lücke",
+   "videos": 4,
+   "median": 795,
+   "faktor": 0.95
+  },
+  {
    "value": "Regel/Countdown",
    "videos": 39,
    "median": 700,
@@ -151,18 +157,12 @@
    "videos": 7,
    "median": 491,
    "faktor": 0.59
-  },
-  {
-   "value": "Neugier-Lücke",
-   "videos": 3,
-   "median": 434,
-   "faktor": 0.52
   }
  ],
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 145,
+   "videos": 146,
    "median": 866,
    "faktor": 1.03
   },
@@ -303,6 +303,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-25T10:04:03+00:00",
+ "updated_at": "2026-12-25T10:41:39+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
