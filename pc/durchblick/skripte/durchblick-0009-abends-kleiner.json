@@ -17,7 +17,7 @@
  ],
  "schnitte": [
   {"text": "Abends bist du *kleiner* als morgens!", "hintergrund": "orange", "kamera": {"blick": "ganz", "bewegung": "wackeln"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "erschrecken", "x": -0.25}, "dinge": [{"name": "pfeil", "dreh": 90, "ort": [0.38, 1.3], "groesse": 0.35, "effekt": "huepfen"}]},
-  {"text": "Wirklich. Um ein bis zwei *Zentimeter*.", "hintergrund": "blau", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "zeigen"}, "dinge": [{"name": "text", "text": "2 cm", "ort": [0.18, 1.18], "groesse": 0.2, "effekt": "puls"}], "zahl": {"text": "1 bis 2 cm"}},
+  {"text": "Wirklich. Um ein bis zwei *Zentimeter*.", "hintergrund": "blau", "kamera": {"blick": "oberkoerper", "bewegung": "ran"}, "figur": {"typ": "kind", "shirt": "rot", "aktion": "zeigen"}, "zahl": {"text": "1 bis 2 cm"}},
   {"text": "Schuld sind deine *Bandscheiben*.", "vorlage": "verwandlung", "organ": "skelett", "typ": "kind", "hintergrund": "lila"},
   {"text": "Sie liegen zwischen deinen Wirbeln", "vorlage": "reise", "organ": "skelett", "typ": "kind", "hintergrund": "rot"},
   {"text": "wie kleine *Kissen*.", "vorlage": "maschine", "ding": "kugel", "farbe": "weiss", "ding2": "knochen", "hintergrund": "tuerkis"},

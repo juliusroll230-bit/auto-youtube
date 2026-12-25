@@ -271,6 +271,10 @@ def scene(s, n, dur):
     return st, up
 
 
+# Flache Dinge: ganz herumgedreht wären sie von der Seite nur ein Strich, darum pendeln sie.
+FLACH = ("text", "fragezeichen", "ausrufezeichen", "pfeil", "haken", "kreuz", "handy", "uhr", "muenze", "stern", "blitz")
+
+
 def ding_up(o, d, p, size, t0, dur, ph, rx, rz, mus, floor):
     eff = d.get("effekt", "still")
     ziel = Vector((d["nach"][0], p.y, d["nach"][1])) if d.get("nach") else None
@@ -290,7 +294,10 @@ def ding_up(o, d, p, size, t0, dur, ph, rx, rz, mus, floor):
         elif ziel is not None:
             q = p.lerp(ziel, smooth(u, t0 + 0.15, max(t0 + 0.4, dur * 0.85)))
         if eff == "drehen":
-            r[2] = 0.6 * sin(w * 4) if d["name"] in ("text", "fragezeichen", "ausrufezeichen", "pfeil", "haken", "kreuz", "handy", "uhr", "muenze") else w * 2.6
+            if d["name"] == "sonne":  # die Strahlen liegen flach: wie ein Rad drehen, von der Seite sieht man sie nicht
+                r[1] += w * 0.8
+            else:
+                r[2] = 0.6 * sin(w * 4) if d["name"] in FLACH else w * 2.6
         elif eff == "huepfen":
             q.z += 0.16 * abs(sin(w * 6.5))
             sq = 0.16 * (1 - abs(sin(w * 6.5))) ** 3 - 0.05

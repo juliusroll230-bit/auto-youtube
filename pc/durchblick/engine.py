@@ -550,6 +550,22 @@ class Human:
         self.clothes.append(o)
         return o
 
+    def _haut_unterm_shirt(self):
+        """Die Haut unter dem Shirt ist etwas schmaler, sonst blitzt sie an der Achsel durch, sobald der Arm hochgeht."""
+        me = self.body.data
+        co, no = (np.empty(len(me.vertices) * 3, np.float32) for _ in range(2))
+        me.vertices.foreach_get("co", co)
+        me.vertices.foreach_get("normal", no)
+        co, no = co.reshape(-1, 3), no.reshape(-1, 3)
+        weg = np.clip((co[:, 2] - 0.92) / 0.05, 0, 1) * np.clip((1.27 - co[:, 2]) / 0.05, 0, 1) * (np.abs(co[:, 0]) < 0.20)
+        for n in "LR":
+            a, b = np.array(self.j["sho" + n]), np.array(self.j["elb" + n])
+            t = (co - a) @ (b - a) / ((b - a) @ (b - a))
+            nah = np.linalg.norm(co - (a + np.clip(t, 0, 1)[:, None] * (b - a)), axis=1) < 0.09
+            weg = np.maximum(weg, nah * np.clip((0.45 - t) / 0.15, 0, 1))
+        me.vertices.foreach_set("co", (co - no * (weg * 0.018)[:, None]).ravel())
+        me.update()
+
     def _dress(self, shirt, skin):
         p, baby = self.p, self.p is BABY
         sk = solid("Haut", skin, 0.55, sss=0.12)
@@ -561,6 +577,7 @@ class Human:
                         [(self.j["hip" + n], 0.083, self.j["hip" + n].lerp(self.j["knee" + n], 0.3), 0.082) for n in "LR"],
                         solid("Windel", (0.92, 0.95, 0.98), 0.8))
         else:
+            self._haut_unterm_shirt()
             self._cloth("Shirt", body_parts(p, 0.016, ("torso", "sleeves")), solid("Shirt", shirt, 0.75))
             self._cloth("Hose", body_parts(p, 0.020, ("pants",)) + [((-0.055, 0, 0.885), 0.128, (0.055, 0, 0.885), 0.128)],
                         solid("Hose", (0.05, 0.09, 0.25), 0.8))
