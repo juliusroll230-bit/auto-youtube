@@ -6,6 +6,15 @@
  },
  "videos": [
   {
+   "id": "MQFgixKGv-8",
+   "title": "Warum schraubte er den Griff von der Pumpe? 🚰",
+   "text": "Wahre Geschichte in der Blockwelt: London 1854, ein Arzt lässt den Griff einer Wasserpumpe entfernen. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
+   "niche": "Geschichte",
+   "views": 0,
+   "published": "2026-12-25T10:36:19+00:00",
+   "thumb": "thumbs/MQFgixKGv-8.jpg"
+  },
+  {
    "id": "FvCPR1UWG2k",
    "title": "In dieser Stadt laufen verlorene Socken nach Hause 🧦",
    "text": "In dieser Stadt laufen verlorene Socken allein nach Hause. Nur meine grüne kommt nicht. Eine ausgedachte Geschichte aus der Blockwelt.",
@@ -46,7 +55,7 @@
    "title": "Warum sind Kanaldeckel rund? 🕳️",
    "text": "Technik in der Blockwelt erklärt: Warum ein runder Deckel nie durch sein eigenes Loch fällt. Szene nachgespielt, die Fakten sind echt.",
    "niche": "Wissen",
-   "views": 762,
+   "views": 763,
    "published": "2026-12-24T10:35:58+00:00",
    "thumb": "thumbs/S6Ql0JTCVO0.jpg"
   },
@@ -130,15 +139,6 @@
    "views": 999,
    "published": "2026-12-22T13:36:14+00:00",
    "thumb": "thumbs/3_aPWn51KAY.jpg"
-  },
-  {
-   "id": "yVM2NOjZJVE",
-   "title": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel 🚲",
-   "text": "In dieser Stadt bedankt sich jeder mit der Fahrradklingel. Und was, wenn ausgerechnet Klaras Klingel kaputtgeht? Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 658,
-   "published": "2026-12-22T10:36:16+00:00",
-   "thumb": "thumbs/yVM2NOjZJVE.jpg"
   }
  ]
 }

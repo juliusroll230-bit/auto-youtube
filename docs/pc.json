@@ -13,13 +13,13 @@
     },
     {
      "value": "Aussage",
-     "rel": 1.04,
+     "rel": 1.03,
      "videos": 3,
      "chance": null
     },
     {
      "value": "Wie …",
-     "rel": 0.87,
+     "rel": 0.89,
      "videos": 1,
      "chance": null
     }
@@ -50,7 +50,7 @@
      "familie": "schief-0001-alles-faellt-nach-oben",
      "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1227,
+     "aufrufe": 1230,
      "reif": null
     },
     "6i_xtc1QrMg": {
@@ -59,7 +59,7 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1201,
+     "aufrufe": 1224,
      "reif": null
     },
     "zqfYrkrNsqY": {
@@ -114,7 +114,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 4136,
+     "aufrufe": 4261,
      "reif": null
     },
     "FBqKxLLDRQg": {
@@ -123,7 +123,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 5493,
+     "aufrufe": 5446,
      "reif": null
     }
    }
