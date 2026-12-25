@@ -1,0 +1,41 @@
+{
+ "datei": "stadt-0006-one-sentence-a-day",
+ "titel": "In this town, you get one sentence a day 🤐",
+ "titel_b": "What if you only had one sentence a day? 🤐",
+ "anfang_b": {"satz": "You get one sentence today. *One*."},
+ "beschreibung": "A tiny story about a friend, a suitcase and no words left. Who would get your sentence?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": ["in this town", "animation", "3d animation", "funny story", "short story", "blender", "storytime", "shorts", "friendship", "goodbye", "bedtime"],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {"jacke": "blau", "haare": "kurz", "haarfarbe": "braun", "hose": "grau"},
+  "mia": {"jacke": "rot", "haare": "zopf", "haarfarbe": "#a8562a", "hose": "blau", "groesse": "klein", "stimme": 1.18},
+  "koch": {"jacke": "weiss", "hut": "koch", "bart": true, "haarfarbe": "braun", "hose": "grau", "stimme": 0.9},
+  "lehrer": {"jacke": "gruen", "haare": "dutt", "haarfarbe": "schwarz", "haut": "#a9714b", "hose": "braun", "brille": true, "stimme": 1.05},
+  "oma": {"jacke": "rosa", "haare": "dutt", "haarfarbe": "hellgrau", "brille": true, "hose": "lila", "groesse": "klein", "stimme": 1.22},
+  "poli": {"jacke": "#2f4f8f", "hut": "polizei", "haarfarbe": "schwarz", "bart": true, "hose": "schwarz", "stimme": 0.88}
+ },
+ "szenen": [
+  {"text": "In this town, everyone gets *one* sentence a day.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "poli", "wo": [-0.6, 0], "tut": "psst", "gefuehl": "schlau", "blick": "rechts"}, {"wer": "oma", "wo": [0.65, 0], "tut": "erschrickt", "gefuehl": "schock", "blick": "links"}]},
+  {"text": "The baker shouts his at *six* in the morning.", "ort": "strasse", "kamera": "weit", "figuren": [{"wer": "koch", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "uhr", "wo": [0.95, 0.2, 0], "mass": 1.7}, {"was": "huhn", "wo": [-1.0, -0.1, 0], "mass": 1.3}]},
+  {"text": "Fresh bread!", "ort": "laden", "kamera": "nah", "figuren": [{"wer": "koch", "wo": "mitte", "tut": "ruft", "gefuehl": "froh"}], "sagt": "koch"},
+  {"text": "After that, he just points.", "ort": "laden", "kamera": "ganz", "figuren": [{"wer": "koch", "wo": "links", "tut": "zeigt", "gefuehl": "neutral", "blick": "rechts"}, {"wer": "mia", "wo": "rechts", "tut": "schuettelt", "gefuehl": "schock", "blick": "links"}], "dinge": [{"was": "kuchen", "wo": [0.1, 0.5, 0.78], "mass": 1.0}, {"was": "tisch", "wo": [0.1, 0.5, 0]}]},
+  {"text": "The teacher saves hers for the last class.", "ort": "schule", "kamera": "halb", "figuren": [{"wer": "lehrer", "wo": "mitte", "tut": "psst", "gefuehl": "schlau"}], "dinge": [{"was": "buch", "wo": [0.8, 0.1, 0], "mass": 2.0}]},
+  {"text": "Me? I used mine in *bed*.", "ort": "zimmer", "kamera": "oben", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "sitzt", "gefuehl": "schock"}], "dinge": [{"was": "uhr", "wo": [0.9, 0.4, 0], "mass": 1.5}]},
+  {"text": "Where is my other *sock*?", "ort": "zimmer", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "ruft", "gefuehl": "wuetend"}], "sagt": "ich"},
+  {"text": "Until Mia stood at my door with a *suitcase*.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "mia", "wo": "links", "tut": "traurig", "gefuehl": "traurig", "blick": "rechts"}, {"wer": "ich", "wo": "rechts", "tut": "erschrickt", "gefuehl": "schock", "blick": "links"}], "dinge": [{"was": "koffer", "wo": [-1.15, -0.1, 0], "mass": 1.5}]},
+  {"text": "I am moving away today.", "ort": "strasse", "kamera": "nah", "figuren": [{"wer": "mia", "wo": "mitte", "tut": "traurig", "gefuehl": "traurig"}], "sagt": "mia"},
+  {"text": "That was her sentence. And I had none *left*.", "ort": "strasse", "kamera": "halb", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "schuettelt", "gefuehl": "traurig"}], "licht": "abend"},
+  {"text": "I waved. I jumped. I even danced.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "tanzt", "gefuehl": "schock"}], "dinge": [{"was": "koffer", "wo": [1.0, 0.3, 0], "mass": 1.4}], "licht": "abend"},
+  {"text": "Mia did not get a word. There were no words.", "ort": "platz", "kamera": "halb", "figuren": [{"wer": "mia", "wo": "mitte", "tut": "denkt", "gefuehl": "traurig"}], "dinge": [{"was": "koffer", "wo": [0.85, 0.1, 0], "mass": 1.4}], "licht": "abend"},
+  {"text": "Three minutes left. Two. One.", "ort": "platz", "kamera": "weit", "figuren": [{"wer": "ich", "wo": [-0.9, 0], "tut": "rennt", "gefuehl": "schock", "blick": "rechts"}], "dinge": [{"was": "uhr", "wo": [0.3, 0.4, 0], "mass": 2.6}, {"was": "koffer", "wo": [1.5, 0, 0], "mass": 1.4}], "licht": "abend"},
+  {"text": "That's when I realized: the others still had *theirs*!", "ort": "platz", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "erschrickt", "gefuehl": "froh"}], "wendung": true, "licht": "abend"},
+  {"text": "So I drew one big sign.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "links", "tut": "zeigt", "gefuehl": "froh", "blick": "rechts"}], "dinge": [{"was": "schild", "wo": [0.7, 0.1, 0], "mass": 1.6, "text": "STAY"}], "licht": "abend"},
+  {"text": "He wants you to stay!", "ort": "platz", "kamera": "nah", "figuren": [{"wer": "lehrer", "wo": "mitte", "tut": "ruft", "gefuehl": "froh"}], "sagt": "lehrer", "licht": "abend"},
+  {"text": "He is even wearing both socks!", "ort": "platz", "kamera": "halb", "figuren": [{"wer": "oma", "wo": "mitte", "tut": "ruft", "gefuehl": "froh"}], "sagt": "oma", "licht": "abend"},
+  {"text": "Then the whole street *shouted* it.", "ort": "strasse", "kamera": "weit", "figuren": [{"wer": "poli", "wo": [-1.4, 0.2], "tut": "ruft", "gefuehl": "froh"}, {"wer": "koch", "wo": [-0.5, 0], "tut": "jubelt", "gefuehl": "froh"}, {"wer": "lehrer", "wo": [0.5, 0.1], "tut": "jubelt", "gefuehl": "froh"}, {"wer": "oma", "wo": [1.35, 0], "tut": "klatscht", "gefuehl": "froh"}], "licht": "abend"},
+  {"text": "Now, people here lend each other their words.", "ort": "park", "kamera": "ganz", "figuren": [{"wer": "mia", "wo": "links", "tut": "winkt", "gefuehl": "froh"}, {"wer": "ich", "wo": "rechts", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "bank", "wo": [0, 0.8, 0], "mass": 1.0}]},
+  {"text": "Because in this town, everyone gets one sentence a day, but never just for *themselves*", "ort": "platz", "kamera": "oben", "figuren": [{"wer": "oma", "wo": [-0.6, 0], "tut": "winkt", "gefuehl": "froh"}, {"wer": "poli", "wo": [0.6, 0], "tut": "winkt", "gefuehl": "froh"}, {"wer": "koch", "wo": [0, 0.8], "tut": "winkt", "gefuehl": "froh"}]}
+ ]
+}
