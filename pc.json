@@ -6,20 +6,26 @@
    "label": "Titel",
    "values": [
     {
-     "value": "Was passiert, wenn …",
-     "rel": 1.07,
+     "value": "Wie …",
+     "rel": 1.27,
      "videos": 1,
      "chance": null
     },
     {
-     "value": "Wie …",
-     "rel": 0.98,
+     "value": "Was passiert, wenn …",
+     "rel": 1.11,
+     "videos": 1,
+     "chance": null
+    },
+    {
+     "value": "In dieser Stadt …",
+     "rel": 1.0,
      "videos": 1,
      "chance": null
     },
     {
      "value": "Aussage",
-     "rel": 0.97,
+     "rel": 0.83,
      "videos": 3,
      "chance": null
     }
@@ -59,7 +65,7 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1241,
+     "aufrufe": 1293,
      "reif": null
     },
     "zqfYrkrNsqY": {
@@ -68,7 +74,16 @@
      "familie": "schief-0003-haeuser-tauschen-plaetze",
      "einstieg": null,
      "zeit": 1798142457.0,
-     "aufrufe": 1108,
+     "aufrufe": 1092,
+     "reif": null
+    },
+    "Hr-KmA1tbtc": {
+     "name": "schief-0004-sorge-wiegt-ein-kilo",
+     "titel": "Was wäre, wenn jede Sorge ein Kilo wiegt? 🎒",
+     "familie": "schief-0004-sorge-wiegt-ein-kilo",
+     "einstieg": null,
+     "zeit": 1798207280.0,
+     "aufrufe": 496,
      "reif": null
     }
    }
@@ -93,6 +108,15 @@
      "zeit": 1798135287.0,
      "aufrufe": 0,
      "reif": null
+    },
+    "koeAvXgkjh0": {
+     "name": "stadt-0002-one-hug",
+     "titel": "In this town, everything costs one hug 🤗",
+     "familie": "stadt-0002-one-hug",
+     "einstieg": null,
+     "zeit": 1798218062.0,
+     "aufrufe": 153,
+     "reif": null
     }
    }
   },
@@ -114,7 +138,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 5726,
+     "aufrufe": 8769,
      "reif": null
     },
     "FBqKxLLDRQg": {
@@ -123,7 +147,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6008,
+     "aufrufe": 6512,
      "reif": null
     },
     "Z_zxtw8uuuc": {
@@ -132,7 +156,16 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 553,
+     "aufrufe": 2924,
+     "reif": null
+    },
+    "WvHv3AusZyM": {
+     "name": "nische-0004-black-holes",
+     "titel": "What if Earth became a black hole? 🕳️",
+     "familie": "nische-0004-black-holes",
+     "einstieg": null,
+     "zeit": 1798221679.0,
+     "aufrufe": 428,
      "reif": null
     }
    }

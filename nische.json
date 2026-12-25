@@ -11,7 +11,7 @@
   {
    "value": "Warum …?",
    "videos": 68,
-   "median": 882,
+   "median": 885,
    "faktor": 1.05
   },
   {
@@ -49,8 +49,8 @@
   {
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 20,
-   "median": 961,
-   "faktor": 1.15
+   "median": 973,
+   "faktor": 1.16
   },
   {
    "value": "Körper & Sinne",
@@ -105,7 +105,7 @@
   {
    "value": "mit",
    "videos": 100,
-   "median": 866,
+   "median": 868,
    "faktor": 1.03
   },
   {
@@ -163,7 +163,7 @@
   {
    "value": "stark (ab 8)",
    "videos": 148,
-   "median": 866,
+   "median": 867,
    "faktor": 1.03
   },
   {
@@ -211,7 +211,7 @@
   },
   {
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1086,
+   "views": 1087,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0490-erklaert-block-kalte-dusche.json",
    "welt": "Blockwelt"
@@ -249,7 +249,7 @@
   {
    "slug": "erklaert-block-kalte-dusche",
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1086,
+   "views": 1087,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0490-erklaert-block-kalte-dusche.json"
   },
@@ -303,6 +303,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-25T13:46:26+00:00",
+ "updated_at": "2026-12-25T18:45:35+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
