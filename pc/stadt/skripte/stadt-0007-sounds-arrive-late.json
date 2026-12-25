@@ -1,0 +1,38 @@
+{
+ "datei": "stadt-0007-sounds-arrive-late",
+ "titel": "In this town, every sound arrives an hour late 🔔",
+ "titel_b": "What if people only heard you in an hour? 🔔",
+ "anfang_b": {"satz": "You yell something today. They hear it in an *hour*."},
+ "beschreibung": "A tiny story about two brothers, one mean word and sixty minutes to fix it. Which sentence would you take back?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": ["in this town", "animation", "3d animation", "funny story", "short story", "blender", "storytime", "shorts", "brothers", "saying sorry", "kindness", "sounds"],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {"jacke": "blau", "haare": "kurz", "haarfarbe": "braun", "hose": "grau"},
+  "poli": {"jacke": "#2f4f8f", "hut": "polizei", "haarfarbe": "schwarz", "bart": true, "hose": "schwarz", "stimme": 0.88},
+  "oma": {"jacke": "rosa", "haare": "dutt", "haarfarbe": "hellgrau", "brille": true, "hose": "lila", "groesse": "klein", "stimme": 1.22},
+  "ben": {"jacke": "gruen", "haare": "locken", "haarfarbe": "braun", "hose": "braun", "groesse": "klein", "stimme": 1.16}
+ },
+ "szenen": [
+  {"text": "In this town, every sound arrives one *hour* late.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "poli", "wo": "links", "tut": "ruft", "gefuehl": "wuetend", "blick": "rechts"}, {"wer": "oma", "wo": "rechts", "tut": "schuettelt", "gefuehl": "schock"}], "dinge": [{"was": "megafon", "wo": [-0.05, -0.2, 1.2], "mass": 1.2}]},
+  {"text": "At eight, the dog *barks*.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "oma", "wo": [-0.8, 0.3], "tut": "geht", "gefuehl": "froh", "blick": "rechts"}], "dinge": [{"was": "hund", "wo": [0.6, 0, 0], "mass": 1.7, "bewegt": "huepft"}]},
+  {"text": "At nine, the cat *jumps*.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "poli", "wo": [-0.8, 0.3], "tut": "erschrickt", "gefuehl": "schock", "blick": "rechts"}], "dinge": [{"was": "katze", "wo": [0.6, 0, 0], "mass": 1.9, "bewegt": "huepft"}]},
+  {"text": "And if you *fart* on the bus, you are long gone.", "ort": "strasse", "kamera": "weit", "figuren": [{"wer": "poli", "wo": [0.3, -0.2], "tut": "schleicht", "gefuehl": "schlau", "blick": "rechts"}], "dinge": [{"was": "auto", "wo": [-1.2, 0.9, 0], "mass": 1.7}]},
+  {"text": "Me? I sing in the shower. *Loud*.", "ort": "zimmer", "kamera": "halb", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "ente", "wo": [0.8, 0.1, 0], "mass": 1.6}]},
+  {"text": "By the time you hear it, I am at school.", "ort": "schule", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "sitzt", "gefuehl": "schlau"}], "dinge": [{"was": "buch", "wo": [0.9, 0, 0], "mass": 1.8}]},
+  {"text": "Until I had a fight with my *brother*.", "ort": "zimmer", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "links", "tut": "zeigt", "gefuehl": "wuetend", "blick": "rechts"}, {"wer": "ben", "wo": "rechts", "tut": "schuettelt", "gefuehl": "wuetend", "blick": "links"}]},
+  {"text": "At three o'clock, I yelled something *mean*.", "ort": "zimmer", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "ruft", "gefuehl": "wuetend"}]},
+  {"text": "He heard nothing. He even *waved*.", "ort": "strasse", "kamera": "halb", "figuren": [{"wer": "ben", "wo": "mitte", "tut": "winkt", "gefuehl": "froh"}]},
+  {"text": "At four, he would hear *it*.", "ort": "zimmer", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "links", "tut": "erschrickt", "gefuehl": "schock", "blick": "rechts"}], "dinge": [{"was": "uhr", "wo": [0.75, 0.1, 0.5], "mass": 2.0, "bewegt": "wackelt"}]},
+  {"text": "I ran. Ten minutes left. Five. *One*.", "ort": "strasse", "kamera": "weit", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "rennt", "gefuehl": "schock", "blick": "rechts"}], "dinge": [{"was": "laterne", "wo": [1.4, 0.6, 0], "mass": 1.3}], "licht": "abend"},
+  {"text": "That's when I realized: you can't take words back. But you can *be* there.", "ort": "park", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "erschrickt", "gefuehl": "froh"}], "wendung": true, "licht": "abend"},
+  {"text": "At four, I covered his *ears*.", "ort": "park", "kamera": "halb", "figuren": [{"wer": "ben", "wo": [0, -0.25], "tut": "steht", "gefuehl": "schock"}, {"wer": "ich", "wo": [0, 0.28], "tut": "schiebt", "gefuehl": "froh"}], "licht": "abend"},
+  {"text": "What are you doing?", "ort": "park", "kamera": "nah", "figuren": [{"wer": "ben", "wo": "mitte", "tut": "schaut", "gefuehl": "schock"}], "sagt": "ben", "licht": "abend"},
+  {"text": "I am looking after you.", "ort": "park", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "winkt", "gefuehl": "froh"}], "sagt": "ich", "licht": "abend"},
+  {"text": "Then I said two more words. Very *quietly*.", "ort": "park", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "links", "tut": "verbeugt", "gefuehl": "traurig", "blick": "rechts"}, {"wer": "ben", "wo": "rechts", "tut": "denkt", "gefuehl": "neutral", "blick": "links"}], "licht": "abend"},
+  {"text": "He heard them at five. And he *smiled*.", "ort": "park", "kamera": "ganz", "figuren": [{"wer": "ben", "wo": "links", "tut": "jubelt", "gefuehl": "froh"}, {"wer": "ich", "wo": "rechts", "tut": "klatscht", "gefuehl": "froh"}], "dinge": [{"was": "uhr", "wo": [0, 0.9, 0], "mass": 2.2}], "licht": "abend"},
+  {"text": "Now everyone here covers each other's ears.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "oma", "wo": [-0.95, -0.1], "tut": "schiebt", "gefuehl": "froh", "blick": "rechts"}, {"wer": "poli", "wo": [-0.1, 0], "tut": "schiebt", "gefuehl": "schlau", "blick": "rechts"}, {"wer": "ben", "wo": [0.8, 0], "tut": "klatscht", "gefuehl": "froh"}]},
+  {"text": "Because in this town, every sound arrives one hour late, but *we* are always on time", "ort": "platz", "kamera": "oben", "figuren": [{"wer": "ich", "wo": [-0.55, 0], "tut": "jubelt", "gefuehl": "froh"}, {"wer": "ben", "wo": [0.55, 0], "tut": "winkt", "gefuehl": "froh"}], "dinge": [{"was": "uhr", "wo": [0, 1.0, 0], "mass": 2.0}]}
+ ]
+}

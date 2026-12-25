@@ -1,0 +1,39 @@
+{
+ "datei": "schief-0016-geraeusche-zu-spaet",
+ "titel": "In dieser Stadt kommt jedes Geräusch zu spät 🔔",
+ "titel_b": "Was, wenn man dich erst in einer Stunde hört? 🔔",
+ "anfang_b": {"satz": "Stell dir vor, man hört dich erst in einer *Stunde*."},
+ "beschreibung": "Welchen Satz würdest du gern zurückholen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": ["in dieser stadt", "kurzgeschichte", "animation", "ps1 grafik", "retro 3d", "lustige geschichte", "schiefstadt", "shorts deutsch", "geschwister", "streit", "entschuldigung", "geräusche"],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "sand",
+ "frage": "Welchen Satz würdest du gern zurückholen?",
+ "figuren": {
+  "ich": {"jacke": "gelb", "hose": "#2c6e7f", "haut": "#e7a878", "haarfarbe": "#5a2f22", "haare": "kurz", "hut": "muetze"},
+  "poli": {"jacke": "#2f4f8f", "hose": "#22304f", "hut": "polizei", "haarfarbe": "schwarz", "bart": true, "stimme": 0.9},
+  "oma": {"jacke": "#c86a9a", "hose": "#8a4a7a", "haarfarbe": "#d9d4da", "haare": "dutt", "brille": true, "groesse": "klein", "stimme": 1.24},
+  "ben": {"jacke": "#4f9a63", "hose": "#54412f", "haut": "#e7a878", "haarfarbe": "#5a2f22", "haare": "locken", "groesse": "klein", "stimme": 1.18}
+ },
+ "szenen": [
+  {"text": "In dieser Stadt kommt jedes Geräusch eine *Stunde* zu spät.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "poli", "wo": [-0.55, 0], "tut": "ruft", "gefuehl": "wuetend", "blick": "rechts"}, {"wer": "oma", "wo": [0.65, 0.1], "tut": "schuettelt", "gefuehl": "schock"}], "dinge": [{"was": "megafon", "wo": [-0.1, -0.15, 1.05], "mass": 1.0}], "leute": 2, "kamera2": "nah"},
+  {"text": "Um acht *bellt* der Hund.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "oma", "wo": [-0.65, 0.3], "tut": "geht", "gefuehl": "froh"}], "dinge": [{"was": "hund", "wo": [0.3, 0.1], "mass": 1.4, "bewegt": "huepft"}], "licht": "morgen", "leute": 0, "eine_kamera": true},
+  {"text": "Um neun *erschrickt* die Katze.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "poli", "wo": [-0.6, 0.4], "tut": "staunt", "gefuehl": "schock"}], "dinge": [{"was": "katze", "wo": [0.35, -0.1], "mass": 1.9, "bewegt": "huepft"}], "leute": 0, "klang": "bellen"},
+  {"text": "Und wer im Bus pupst, ist längst *ausgestiegen*.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "poli", "wo": [-0.1, -0.2], "tut": "schleicht", "gefuehl": "schlau", "blick": "rechts"}], "dinge": [{"was": "wagen", "wo": [-0.2, 1.5], "mass": 0.9}], "leute": 0, "klang": "blop"},
+  {"text": "Ich? Ich singe beim Duschen, so laut ich *will*.", "ort": "zimmer", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "jubelt", "gefuehl": "froh"}], "dinge": [{"was": "waschzuber", "wo": [0, -0.35], "mass": 1.2}, {"was": "blase", "wo": [0.6, 0, 1.4], "mass": 0.5, "bewegt": "steigt"}], "licht": "morgen", "leute": 0},
+  {"text": "Wenn man es hört, bin ich schon in der *Schule*.", "ort": "schule", "kamera": "halb", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "sitzt", "gefuehl": "schlau"}], "leute": 2},
+  {"text": "Bis ich mit meinem Bruder *stritt*.", "ort": "wohnzimmer", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": [-0.5, 0], "tut": "zeigt", "gefuehl": "wuetend", "blick": "rechts"}, {"wer": "ben", "wo": [0.55, 0], "tut": "schuettelt", "gefuehl": "wuetend", "blick": "links"}], "leute": 0, "klang": "dumpf"},
+  {"text": "Ich schrie etwas *Gemeines*. Um Punkt drei.", "ort": "wohnzimmer", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "ruft", "gefuehl": "wuetend"}], "leute": 0},
+  {"text": "Er hörte nichts. Er *winkte* sogar.", "ort": "strasse", "kamera": "halb", "figuren": [{"wer": "ben", "wo": "mitte", "tut": "winkt", "gefuehl": "froh"}], "leute": 0},
+  {"text": "Um vier würde er es *hören*.", "ort": "wohnzimmer", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": [-0.45, 0], "tut": "erschrickt", "gefuehl": "schock", "blick": "rechts"}], "dinge": [{"was": "uhr", "wo": [0.5, 0.1, 0.75], "mass": 1.7, "bewegt": "wackelt"}], "leute": 0, "klang": "glocke"},
+  {"text": "Ich rannte los. Noch zehn Minuten. Fünf. *Eine*.", "ort": "strasse", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": [0, -0.1], "tut": "rennt", "gefuehl": "schock", "blick": "rechts"}], "leute": 2, "licht": "abend", "eine_kamera": true},
+  {"text": "Da wurde mir klar: Worte holt man nicht zurück. Aber man kann *da* sein.", "ort": "park", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "staunt", "gefuehl": "schock"}], "wendung": true, "licht": "abend", "leute": 0},
+  {"text": "Um vier hielt ich ihm die Ohren *zu*.", "ort": "park", "kamera": "halb", "figuren": [{"wer": "ben", "wo": [0, -0.12], "tut": "steht", "gefuehl": "schock"}, {"wer": "ich", "wo": [0, 0.22], "tut": "haelt", "gefuehl": "froh"}], "licht": "abend", "leute": 0, "klang": "glocke", "eine_kamera": true},
+  {"text": "Was machst du da?", "ort": "park", "kamera": "nah", "figuren": [{"wer": "ben", "wo": "mitte", "tut": "redet", "gefuehl": "schock"}], "sagt": "ben", "licht": "abend", "leute": 0},
+  {"text": "Ich passe auf dich auf.", "ort": "park", "kamera": "nah", "figuren": [{"wer": "ich", "wo": "mitte", "tut": "nickt", "gefuehl": "froh"}], "sagt": "ich", "licht": "abend", "leute": 0},
+  {"text": "Und dann sagte ich noch zwei Worte. Leise.", "ort": "park", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": [-0.42, 0], "tut": "verbeugt", "gefuehl": "traurig", "blick": "rechts"}, {"wer": "ben", "wo": [0.45, 0], "tut": "denkt", "gefuehl": "neutral", "blick": "links"}], "licht": "abend", "leute": 0},
+  {"text": "Die hörte er um fünf. Da musste er *grinsen*.", "ort": "park", "kamera": "ganz", "figuren": [{"wer": "ben", "wo": [-0.4, 0], "tut": "jubelt", "gefuehl": "froh"}, {"wer": "ich", "wo": [0.45, 0], "tut": "klatscht", "gefuehl": "froh"}], "dinge": [{"was": "uhr", "wo": [0, 0.7, 1.5], "mass": 1.5}], "licht": "abend", "leute": 0, "klang": "glocke"},
+  {"text": "Heute halten sich hier alle gegenseitig die Ohren zu.", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "oma", "wo": [-0.55, -0.1], "tut": "haelt", "gefuehl": "froh", "blick": "rechts"}, {"wer": "poli", "wo": [0.0, 0.1], "tut": "haelt", "gefuehl": "schlau", "blick": "rechts"}, {"wer": "ben", "wo": [0.55, 0], "tut": "zappelt", "gefuehl": "froh"}], "leute": 3},
+  {"text": "Denn in dieser Stadt kommt jedes Geräusch eine Stunde zu spät, nur wir kommen *pünktlich*", "ort": "platz", "kamera": "ganz", "figuren": [{"wer": "ich", "wo": [-0.45, 0], "tut": "jubelt", "gefuehl": "froh"}, {"wer": "ben", "wo": [0.45, 0.1], "tut": "winkt", "gefuehl": "froh"}], "dinge": [{"was": "uhr", "wo": [0, 0.7, 1.5], "mass": 1.5}], "leute": 3, "eine_kamera": true}
+ ]
+}
