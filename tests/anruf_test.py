@@ -164,7 +164,7 @@ assert tick(MO) == ["Durchblick ruft an"] and leiste() == ein_ring and 1 <= tick
 ring, = HANDY.values()
 f, = offen()
 code, thema = f["code"], store.config()["anruf_topic"]
-assert ring["priority"] == 4 and ring["message"] == "Annehmen oder ablehnen?" and "Herz" not in ring["title"] + ring["message"] + json.dumps(ring["actions"]), ring
+assert ring["priority"] == 4 and ring["message"] == "Hier tippen und rangehen" and "Herz" not in ring["title"] + ring["message"] + json.dumps(ring["actions"]), ring
 assert thema != store.config()["ntfy_topic"] and push.valid_topic(thema) and code not in ring["title"] + ring["message"]
 klingelt, an = ring["click"], ring["actions"][0]["url"]
 assert klingelt.startswith("https://wer.github.io/was/anruf.html#") and thema not in klingelt + base64.b64encode(json.dumps(inhalt(an)).encode()).decode()
@@ -176,6 +176,7 @@ assert len(q["z"]) == 1 and q["z"][0].startswith("Dein Herz füllt 70 Badewannen
 assert not tick(MO + dt.timedelta(seconds=anruf.NACHREICHEN - 1)) and leiste() == ein_ring
 assert not tick(MO + dt.timedelta(seconds=anruf.NACHREICHEN)) and leiste() == [("Ein neues Video ist fertig", ["Anhören", "Nein", "Ja, hochladen"])]
 leise, = HANDY.values()
+assert "click" not in leise, "ein Tipp öffnet die ntfy-App, dort sind Ja und Nein immer zu sehen"
 assert leise["priority"] == 2 and leise["sequence_id"] == ring["sequence_id"] and "Dein Herz" in leise["message"] and leise["message"].endswith("Soll ich es hochladen?") and tick.naechster == 60
 assert not tick(MO + 30 * MINUTE) and len(ALLES) == 2, "einmal nachreichen genügt"
 
@@ -318,8 +319,8 @@ assert not tick(DI2 + STUNDE) and not offen() and not HANDY
 UHR[0] = DI2.replace(hour=23)
 assert anruf.probe() and leiste() == [("Zentrale ruft an", ["Annehmen", "Ablehnen"])]
 erste, = offen()
-assert not tick(UHR[0] + MINUTE) and leiste()[0][0] == "Zentrale ruft an", "bei der Probe bleibt Zeit, um den Klingelton einzustellen"
-assert not tick(UHR[0] + 2 * MINUTE) and leiste() == [("Probe-Anruf", ["Anhören", "Nein", "Ja"])]
+assert not tick(UHR[0] + MINUTE / 2) and leiste()[0][0] == "Zentrale ruft an", "bei der Probe bleibt Zeit, um den Klingelton einzustellen"
+assert not tick(UHR[0] + MINUTE) and leiste() == [("Probe-Anruf", ["Anhören", "Nein", "Ja"])]
 assert anruf.probe() and len(offen()) == 1 and offen()[0]["code"] != erste["code"], "nur die neueste Probe klingelt"
 tippe("Ablehnen")
 bis(lambda: anruf.overview(store.config())["probe"] == "abgelehnt", "Ablehnen bei der Probe")

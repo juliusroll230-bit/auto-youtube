@@ -1,7 +1,7 @@
 """Anruf aufs Handy (seit 24.12.2026, Julius: „wie beim Anrufen, dass du annehmen kannst und dann halt gespielt wird, also nicht gesagt wird, was los ist“).
 
 Kein Anruf mit Telefonnummer (der bräuchte ein Konto der Eltern und kostet pro Anruf), sondern dasselbe Gefühl über ntfy, gratis:
-1. Das Handy klingelt. In der Nachricht steht nur, wer anruft, dazu „Annehmen“ und „Ablehnen“.
+1. Das Handy klingelt. In der Nachricht steht nur, wer anruft, ein Tipp darauf öffnet den Anruf mit „Annehmen“ und „Ablehnen“ (dieselben Knöpfe hat auch die Nachricht, wenn Android sie zeigt).
 2. „Annehmen“ öffnet die Anruf-Seite (docs/anruf.html). Dort spricht eine echte Stimme (docs/anruf/*.mp3) und die Titel stehen auf dem Bildschirm.
 3. NACHREICHEN Sekunden nach dem Klingeln wird aus der Nachricht eine leise: worum es geht, mit Ja und Nein. Diese Knöpfe drückt die ntfy-App, darum gehen sie auch unterwegs.
 
@@ -36,7 +36,7 @@ TAG_HOECHSTENS = 4                                  # so oft klingelt es höchst
 ABSTAND = 20 * 60                                   # zwischen zwei Anrufen
 RUHE = 4 * 3600                                     # „Ablehnen“ gedrückt: so lange klingelt gar nichts
 NACHREICHEN = 25                                    # Sekunden nach dem Klingeln, dann steht in der Nachricht, worum es geht
-PROBE_NACHREICHEN = 120                             # beim Probe-Anruf später: solange kann Julius die Nachricht gedrückt halten und den Klingelton einstellen
+PROBE_NACHREICHEN = 45                              # beim Probe-Anruf etwas später: solange kann Julius die Nachricht gedrückt halten und den Klingelton einstellen
 NOCHMAL = 24 * 3600                                 # „Mach ich“ gesagt, aber nach einem Tag immer noch kaputt: wieder fragen
 PC_VERREIST = 4 * 24 * 3600                         # PC noch länger aus: dann ist das Absicht (Urlaub), kein Anruf mehr
 STILLE = 75                                         # ntfy.sh meldet sich alle 45 Sekunden; kommt so lange nichts, ist die Leitung tot
@@ -193,15 +193,17 @@ def _knopf(text, wort):
 
 
 def _klingeln(f, cfg):
-    """Nur wer anruft, sonst nichts. Die eigene Kennung (seq) je Klingeln braucht es, damit daraus später die leise Nachricht werden kann."""
+    """Nur wer anruft, sonst nichts. Android klappt die Knöpfe oft ein (Julius 25.12.: „Ich sehe die Knöpfe nicht“), darum reicht ein Tipp auf die Nachricht:
+    Dann öffnet sich der Anruf mit „Annehmen“ und „Ablehnen“ in groß, und nach „Annehmen“ spricht die Stimme sofort. Die eigene Kennung (seq) je Klingeln braucht es, damit daraus später die leise Nachricht werden kann."""
     if not link(f, cfg):                            # ohne Adresse gibt es nichts anzunehmen: dann gleich sagen, worum es geht
         return _nachricht(f, cfg, 4)
-    return push.send(f"{f['wer']} ruft an", "Annehmen oder ablehnen?", tags=["telephone_receiver"], priority=4, cfg=cfg, force=f["art"] == "probe", seq=f["seq"], click=link(f, cfg),
+    return push.send(f"{f['wer']} ruft an", "Hier tippen und rangehen", tags=["telephone_receiver"], priority=4, cfg=cfg, force=f["art"] == "probe", seq=f["seq"], click=link(f, cfg),
                      actions=[{"action": "view", "label": "Annehmen", "url": link(f, cfg, True), "clear": True}, _knopf("Ablehnen", f"ablehnen {f['code']} {len(f['klingelt'])}")])
 
 
 def _nachricht(f, cfg, stufe=2):
     """Worum es geht, ohne Ton, mit Ja und Nein. Ersetzt das Klingeln (gleiche Kennung).
+    Ein Tipp auf die Nachricht öffnet die ntfy-App (kein click): Dort sind die Knöpfe immer zu sehen, in der Leiste klappt Android sie oft ein.
     „Anhören“ steht vorn, wo eben noch „Annehmen“ war: Wer genau beim Wechsel tippt, lädt so nichts aus Versehen hoch."""
     ziel, base = link(f, cfg, True), push.settings(cfg)["base"]
     knoepfe = [{"action": "view", "label": "Anhören", "url": ziel}] if ziel else []
@@ -210,7 +212,7 @@ def _nachricht(f, cfg, stufe=2):
     elif f["art"] == "verbindung" and base:
         knoepfe.append({"action": "view", "label": "Zentrale öffnen", "url": push.link(base, WEITER["verbindung"][1][1:])})
     knoepfe.append(_knopf(f["ja"], "ja " + f["code"]))
-    return push.send(f["kurz"], f["text"], tags=["speech_balloon"], priority=stufe, cfg=cfg, force=f["art"] == "probe", seq=f["seq"], click=ziel, actions=knoepfe)
+    return push.send(f["kurz"], f["text"], tags=["speech_balloon"], priority=stufe, cfg=cfg, force=f["art"] == "probe", seq=f["seq"], actions=knoepfe)
 
 
 def _anrufen(waehlen, cfg, now):
@@ -462,7 +464,7 @@ def frage(code):
 def antwort_seite(code, wort):
     """Was die Anruf-Seite nach einem Druck zeigt, oder None."""
     if wort == "ablehnen":
-        return {"ok": True, "text": ""} if ablehnen(code) else None
+        return {"ok": True, "text": "", "ruhe": _lesen()["ruhe"] > store.now().timestamp()} if ablehnen(code) else None
     a = beantworten(code, wort)
     if not a:
         return None
