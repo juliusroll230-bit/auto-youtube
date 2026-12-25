@@ -1,5 +1,5 @@
 {
- "videos": 172,
+ "videos": 173,
  "median": 839,
  "titel_muster": [
   {
@@ -27,16 +27,16 @@
    "faktor": 0.93
   },
   {
+   "value": "Frage",
+   "videos": 20,
+   "median": 628,
+   "faktor": 0.75
+  },
+  {
    "value": "Aussage/Fakt",
    "videos": 50,
    "median": 562,
    "faktor": 0.67
-  },
-  {
-   "value": "Frage",
-   "videos": 19,
-   "median": 496,
-   "faktor": 0.59
   },
   {
    "value": "Das X, das niemand …",
@@ -57,6 +57,12 @@
    "videos": 63,
    "median": 890,
    "faktor": 1.06
+  },
+  {
+   "value": "Tiere",
+   "videos": 3,
+   "median": 839,
+   "faktor": 1.0
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -98,8 +104,8 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 96,
-   "median": 868,
+   "videos": 97,
+   "median": 866,
    "faktor": 1.03
   },
   {
@@ -117,6 +123,12 @@
    "faktor": 1.06
   },
   {
+   "value": "Zahl/Rekord",
+   "videos": 14,
+   "median": 858,
+   "faktor": 1.02
+  },
+  {
    "value": "Ich-Moment",
    "videos": 5,
    "median": 854,
@@ -126,12 +138,6 @@
    "value": "Mitten in der Handlung",
    "videos": 9,
    "median": 840,
-   "faktor": 1.0
-  },
-  {
-   "value": "Zahl/Rekord",
-   "videos": 13,
-   "median": 836,
    "faktor": 1.0
   },
   {
@@ -156,8 +162,8 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 144,
-   "median": 867,
+   "videos": 145,
+   "median": 866,
    "faktor": 1.03
   },
   {
@@ -297,6 +303,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-25T08:59:24+00:00",
+ "updated_at": "2026-12-25T10:04:03+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

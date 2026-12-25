@@ -6,20 +6,20 @@
    "label": "Titel",
    "values": [
     {
-     "value": "Aussage",
-     "rel": 1.05,
-     "videos": 3,
-     "chance": null
-    },
-    {
      "value": "Was passiert, wenn …",
      "rel": 1.05,
      "videos": 1,
      "chance": null
     },
     {
+     "value": "Aussage",
+     "rel": 1.04,
+     "videos": 3,
+     "chance": null
+    },
+    {
      "value": "Wie …",
-     "rel": 0.84,
+     "rel": 0.87,
      "videos": 1,
      "chance": null
     }
@@ -50,7 +50,7 @@
      "familie": "schief-0001-alles-faellt-nach-oben",
      "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1190,
+     "aufrufe": 1227,
      "reif": null
     },
     "6i_xtc1QrMg": {
@@ -59,7 +59,7 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1203,
+     "aufrufe": 1201,
      "reif": null
     },
     "zqfYrkrNsqY": {
@@ -114,7 +114,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 3877,
+     "aufrufe": 4136,
      "reif": null
     },
     "FBqKxLLDRQg": {
@@ -123,7 +123,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 5450,
+     "aufrufe": 5493,
      "reif": null
     }
    }
@@ -157,7 +157,7 @@
   "reich": {
    "name": "Klotz und Kohle",
    "channel_id": null,
-   "gesucht": 1798120463.2307098,
+   "gesucht": 1798193043.8962135,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -170,7 +170,7 @@
   "rich": {
    "name": "Blocky Billions",
    "channel_id": null,
-   "gesucht": 1798120463.2307098,
+   "gesucht": 1798193043.8962135,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
