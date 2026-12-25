@@ -1,0 +1,914 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "fakten-block-einhorn-schottland",
+ "niche": "Fakten",
+ "accent": "#ffe14d",
+ "title": "Welches Land hat ein Einhorn als Nationaltier? 🦄",
+ "description": "Blockwelt-Fakten: Ein Land hat sich ein Tier ausgesucht, das es gar nicht gibt. Und es trägt eine Kette.\n\n#fakten #einhorn #tiere #wissen #shorts",
+ "tags": [
+  "fakten",
+  "einhorn",
+  "tiere",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Welches Fabeltier würdest du für dein Land nehmen?",
+ "thumb_text": [
+  "Einhorn | kein Witz",
+  "Warum die Kette?"
+ ],
+ "ende": "loop",
+ "quellen": [
+  "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal",
+  "https://www.historyhit.com/the-unicorn-scotlands-unusual-national-animal/",
+  "https://www.visitscotland.com/inspiration/culture/national-animal-unicorn"
+ ],
+ "segments": [
+  {
+   "text": "Rate mal: Welches Land hat ein *Einhorn* als Nationaltier?",
+   "szene": {
+    "typ": "modell",
+    "ort": "burg",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.1,
+        0
+       ],
+       "groesse": [
+        4.6,
+        2.5,
+        2.1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.4,
+        3.2,
+        0
+       ],
+       "groesse": [
+        2.4,
+        2.5,
+        2.1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        1.1,
+        -0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        1.1,
+        0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        1.1,
+        -0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        1.1,
+        0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        0.2,
+        -0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        0.2,
+        0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        0.2,
+        -0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        0.2,
+        0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2,
+        4.4,
+        0
+       ],
+       "groesse": [
+        1.5,
+        3,
+        1.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.9,
+        5.7,
+        0
+       ],
+       "groesse": [
+        2.3,
+        1.4,
+        1.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3.8,
+        5.45,
+        0
+       ],
+       "groesse": [
+        1,
+        0.9,
+        1
+       ],
+       "farbe": "#ffd9e0"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.75,
+        7.2,
+        0
+       ],
+       "groesse": [
+        0.6,
+        2.1,
+        0.6
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.1,
+        6.5,
+        0.4
+       ],
+       "groesse": [
+        0.4,
+        0.7,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.1,
+        6.5,
+        -0.4
+       ],
+       "groesse": [
+        0.4,
+        0.7,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3.05,
+        5.95,
+        0.6
+       ],
+       "groesse": [
+        0.32,
+        0.42,
+        0.2
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.55,
+        6.1,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.4300000000000002,
+        5.35,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "#ff8fc7"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.31,
+        4.6,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.19,
+        3.8499999999999996,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        3.4,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1,
+        0.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.05,
+        2.7,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1,
+        0.8
+       ],
+       "farbe": "#ff8fc7"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.3,
+        2.0,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1,
+        0.8
+       ],
+       "farbe": "blau"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Adler kann ja jeder.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "burg",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "beruf": "koenig",
+     "bart": "vollbart",
+     "haarfarbe": "rot"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Kein Witz. Es steht sogar auf dem alten Wappen der *Könige*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "burg",
+    "objekt": "🛡️",
+    "text": "Ganz offiziell"
+   }
+  },
+  {
+   "text": "Und dort trägt es eine schwere *Kette*. Wovor hatten die Angst?",
+   "szene": {
+    "typ": "modell",
+    "ort": "burg",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.1,
+        0
+       ],
+       "groesse": [
+        4.6,
+        2.5,
+        2.1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.4,
+        3.2,
+        0
+       ],
+       "groesse": [
+        2.4,
+        2.5,
+        2.1
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        1.1,
+        -0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        1.1,
+        0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        1.1,
+        -0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        1.1,
+        0.6
+       ],
+       "groesse": [
+        0.62,
+        2.4,
+        0.62
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        0.2,
+        -0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -1.5,
+        0.2,
+        0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        0.2,
+        -0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.5,
+        0.2,
+        0.6
+       ],
+       "groesse": [
+        0.72,
+        0.4,
+        0.72
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2,
+        4.4,
+        0
+       ],
+       "groesse": [
+        1.5,
+        3,
+        1.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.9,
+        5.7,
+        0
+       ],
+       "groesse": [
+        2.3,
+        1.4,
+        1.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3.8,
+        5.45,
+        0
+       ],
+       "groesse": [
+        1,
+        0.9,
+        1
+       ],
+       "farbe": "#ffd9e0"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.75,
+        7.2,
+        0
+       ],
+       "groesse": [
+        0.6,
+        2.1,
+        0.6
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.1,
+        6.5,
+        0.4
+       ],
+       "groesse": [
+        0.4,
+        0.7,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.1,
+        6.5,
+        -0.4
+       ],
+       "groesse": [
+        0.4,
+        0.7,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3.05,
+        5.95,
+        0.6
+       ],
+       "groesse": [
+        0.32,
+        0.42,
+        0.2
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.55,
+        6.1,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.4300000000000002,
+        5.35,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "#ff8fc7"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.31,
+        4.6,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.19,
+        3.8499999999999996,
+        0
+       ],
+       "groesse": [
+        1,
+        1,
+        0.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.8,
+        3.4,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1,
+        0.8
+       ],
+       "farbe": "lila"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.05,
+        2.7,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1,
+        0.8
+       ],
+       "farbe": "#ff8fc7"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.3,
+        2.0,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1,
+        0.8
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        2,
+        3.9,
+        0
+       ],
+       "groesse": [
+        1.75,
+        0.4,
+        1.6
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        2.6,
+        3.3,
+        0.7
+       ],
+       "groesse": [
+        0.42,
+        0.42,
+        0.42
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3.1,
+        2.75,
+        0.7799999999999999
+       ],
+       "groesse": [
+        0.42,
+        0.42,
+        0.42
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3.6,
+        2.1999999999999997,
+        0.86
+       ],
+       "groesse": [
+        0.42,
+        0.42,
+        0.42
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.1,
+        1.6499999999999997,
+        0.94
+       ],
+       "groesse": [
+        0.42,
+        0.42,
+        0.42
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.6,
+        1.0999999999999996,
+        1.02
+       ],
+       "groesse": [
+        0.42,
+        0.42,
+        0.42
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.1,
+        0.5499999999999998,
+        1.1
+       ],
+       "groesse": [
+        0.42,
+        0.42,
+        0.42
+       ],
+       "farbe": "silber"
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Aber dann wird es schlau: Früher glaubten viele an Einhörner.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "staunen",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Wild, stark, von niemandem zu fangen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🦄"
+   }
+  },
+  {
+   "text": "Die Kette sagt wohl: Nur *unser* König zähmt so ein Tier.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "burg",
+    "gefuehl": "staunen",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "beruf": "koenig",
+     "bart": "vollbart",
+     "haarfarbe": "rot"
+    }
+   }
+  },
+  {
+   "text": "Es ist Schottland! Und der Erzfeind vom Einhorn? Der Löwe von England.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "burg",
+    "objekt": "🦁",
+    "text": "Ausgerechnet!"
+   }
+  },
+  {
+   "text": "Frag das heute mal deine Freunde:",
+   "szene": {
+    "typ": "figur",
+    "ort": "burg",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🦄"
+   }
+  }
+ ]
+}

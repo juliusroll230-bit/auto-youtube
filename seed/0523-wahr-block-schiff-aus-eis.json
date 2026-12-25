@@ -1,0 +1,676 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "wahr-block-schiff-aus-eis",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum wollte er ein Schiff aus Eis bauen? 🧊",
+ "description": "Wahre Geschichte in der Blockwelt: Mitten im Zweiten Weltkrieg plant ein Erfinder ein riesiges Schiff aus Eis. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #erfindung #eis #schiff #shorts",
+ "tags": [
+  "geschichte",
+  "erfindung",
+  "eis",
+  "schiff",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau",
+  "beruf": "erfinder",
+  "bart": "schnurrbart",
+  "brille": true,
+  "kopf": "rund"
+ },
+ "stimmung": "neugierig",
+ "frage": "Wärst du auf das Eisschiff gestiegen?",
+ "thumb_text": [
+  "Schiff aus Eis | und es schwimmt",
+  "Drei Sommer lang"
+ ],
+ "format": "wahr",
+ "dauer": 30,
+ "colors": [
+  "#1b2a49",
+  "#7fc8f8"
+ ],
+ "figur_text": "Erfinder: großer weißer runder Kopf, Schnurrbart, Brille, blaue Jacke, dicke schwarze Kontur",
+ "wahr": {
+  "fakten": [
+   "Geoffrey Pyke schlug im Zweiten Weltkrieg ein riesiges Schiff aus Eis vor, auf dem Flugzeuge landen sollten (Wikipedia, 99% Invisible).",
+   "Der Stoff aus Eis und Holzbrei ist stärker als reines Eis, der Brei bildet beim Tauen eine isolierende Schicht (Wikipedia; Isolierung auch UCL).",
+   "Das Probeschiff auf dem Patricia Lake in Kanada: 1.000 Tonnen, gekühlt von einem Motor mit einer Pferdestärke, brauchte drei heiße Sommer zum Schmelzen (Wikipedia, 99% Invisible).",
+   "Das große Schiff wurde wegen Kosten und Stahlbedarf nie gebaut (Wikipedia, 99% Invisible).",
+   "Die Quellen sind uneins, ob das Probeschiff 1943 oder 1944 gebaut wurde und ob es aus reinem Eis bestand, darum steht im Text beides nicht."
+  ],
+  "erfunden": [
+   "Der Kapitän und sein Satz sind ausgedacht.",
+   "Aussehen von Schiff und Erfinder vereinfacht dargestellt."
+  ]
+ },
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Project_Habakkuk",
+  "https://99percentinvisible.org/article/project-habbakuk-britains-secret-ice-bergship-aircraft-carrier-project/",
+  "https://www.chem.ucl.ac.uk/resources/history/people/goodeve_cf/pykrete.html"
+ ],
+ "segments": [
+  {
+   "text": "Vor über 80 Jahren will er ein Riesenschiff aus *Eis* bauen.",
+   "szene": {
+    "typ": "modell",
+    "ort": "meer",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "groesse": [
+        11.5,
+        3.2,
+        4.6
+       ],
+       "farbe": "#bfe6f5"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        6.6,
+        1.5,
+        0
+       ],
+       "groesse": [
+        2.4,
+        3,
+        3.4
+       ],
+       "farbe": "#bfe6f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.25,
+        0
+       ],
+       "groesse": [
+        12.4,
+        0.4,
+        5.2
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.4,
+        4.7,
+        -1.8
+       ],
+       "groesse": [
+        1.7,
+        2.6,
+        1.2
+       ],
+       "farbe": "#bfe6f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.4,
+        6.2,
+        -1.8
+       ],
+       "groesse": [
+        1.1,
+        0.5,
+        0.9
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        3.48,
+        0.4
+       ],
+       "groesse": [
+        8.5,
+        0.06,
+        0.2
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        0.9,
+        2.35
+       ],
+       "groesse": [
+        1.5,
+        1,
+        0.2
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.5,
+        1.9,
+        2.35
+       ],
+       "groesse": [
+        1.8,
+        0.9,
+        0.2
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -4.4,
+        0.8,
+        2.35
+       ],
+       "groesse": [
+        1.2,
+        1.1,
+        0.2
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.4,
+        3.75,
+        1
+       ],
+       "groesse": [
+        1.7,
+        0.35,
+        0.4
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.55,
+        3.85,
+        1
+       ],
+       "groesse": [
+        0.5,
+        0.12,
+        2
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.7,
+        4.05,
+        1
+       ],
+       "groesse": [
+        0.3,
+        0.5,
+        0.15
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.3,
+        3.75,
+        1
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.6,
+        3.75,
+        1.2
+       ],
+       "groesse": [
+        1.7,
+        0.35,
+        0.4
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.44999999999999996,
+        3.85,
+        1.2
+       ],
+       "groesse": [
+        0.5,
+        0.12,
+        2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.2999999999999998,
+        4.05,
+        1.2
+       ],
+       "groesse": [
+        0.3,
+        0.5,
+        0.15
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.30000000000000004,
+        3.75,
+        1.2
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "farbe": "schwarz"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Es ist Krieg, Stahl ist knapp. Flugzeuge sollen darauf landen. Kann das gut gehen?",
+   "szene": {
+    "typ": "modell",
+    "ort": "meer",
+    "modell": "doppeldecker",
+    "bewegung": "hebt_ab",
+    "blick": "seite",
+    "sitzt": true
+   }
+  },
+  {
+   "text": "Aus Eis? Das schmilzt doch beim ersten Sonnenstrahl!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strand",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "navy",
+     "gefuehl": "wut",
+     "aktion": "haende",
+     "beruf": "kapitaen",
+     "bart": "vollbart",
+     "haarfarbe": "weiss"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Er bleibt stur, rührt Holzbrei ins Wasser und friert alles ein.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "freude",
+    "aktion": "schlaegt",
+    "objekt": "🪵"
+   }
+  },
+  {
+   "text": "Aber dann schwimmt auf einem See in Kanada wirklich ein *Probeschiff*. 1.000 Tonnen schwer.",
+   "szene": {
+    "typ": "modell",
+    "ort": "natur",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.1,
+        0
+       ],
+       "groesse": [
+        7,
+        2.2,
+        3.6
+       ],
+       "farbe": "#bfe6f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.5,
+        0
+       ],
+       "groesse": [
+        7.4,
+        0.7,
+        4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.6,
+        1.6,
+        2.6
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        5.1,
+        0
+       ],
+       "groesse": [
+        5.4,
+        1.6,
+        3.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        3.5,
+        1.35
+       ],
+       "groesse": [
+        0.8,
+        1.2,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.1,
+        3.7,
+        1.35
+       ],
+       "groesse": [
+        0.9,
+        0.7,
+        0.1
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        3,
+        3.4,
+        1
+       ],
+       "groesse": [
+        0.8,
+        1.1,
+        0.8
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        3,
+        4.3,
+        1
+       ],
+       "groesse": [
+        0.3,
+        0.9,
+        0.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.2,
+        0.35,
+        2
+       ],
+       "groesse": [
+        1.6,
+        0.8,
+        1.3
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -5,
+        0.3,
+        2.4
+       ],
+       "groesse": [
+        1.3,
+        0.7,
+        1.1
+       ],
+       "farbe": "#e6f7ff"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Siehst du, der Holzbrei macht das Eis zäh. Und beim Tauen wird er zur nassen *Decke*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "objekt": "🧊",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Kalt hielt das Probeschiff ein Motor mit nur einer einzigen *Pferdestärke*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⚙️",
+    "text": "1 PS",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Das große Schiff wurde zu teuer. Das kleine brauchte drei heiße Sommer, bis es weg war.",
+   "szene": {
+    "typ": "modell",
+    "ort": "natur",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.1,
+        0
+       ],
+       "groesse": [
+        7,
+        2.2,
+        3.6
+       ],
+       "farbe": "#bfe6f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.5,
+        0
+       ],
+       "groesse": [
+        7.4,
+        0.7,
+        4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.6,
+        1.6,
+        2.6
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        5.1,
+        0
+       ],
+       "groesse": [
+        5.4,
+        1.6,
+        3.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        3.5,
+        1.35
+       ],
+       "groesse": [
+        0.8,
+        1.2,
+        0.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.1,
+        3.7,
+        1.35
+       ],
+       "groesse": [
+        0.9,
+        0.7,
+        0.1
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        3,
+        3.4,
+        1
+       ],
+       "groesse": [
+        0.8,
+        1.1,
+        0.8
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        3,
+        4.3,
+        1
+       ],
+       "groesse": [
+        0.3,
+        0.9,
+        0.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.2,
+        0.35,
+        2
+       ],
+       "groesse": [
+        1.6,
+        0.8,
+        1.3
+       ],
+       "farbe": "#e6f7ff"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -5,
+        0.3,
+        2.4
+       ],
+       "groesse": [
+        1.3,
+        0.7,
+        1.1
+       ],
+       "farbe": "#e6f7ff"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "seite",
+    "licht": "nacht"
+   }
+  }
+ ]
+}

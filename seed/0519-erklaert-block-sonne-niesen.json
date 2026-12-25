@@ -1,0 +1,140 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaert-block-sonne-niesen",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was passiert, wenn du aus dem Kino in die Sonne gehst? 🤧",
+ "description": "Blockwelt-Erklärvideo: Kein Schnupfen, kein Staub, und trotzdem musst du niesen. Vereinfacht dargestellt, die genaue Ursache ist noch nicht bewiesen.\n\n#wissen #körper #niesen #sonne #shorts",
+ "tags": [
+  "wissen",
+  "körper",
+  "niesen",
+  "sonne",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Niest du auch, wenn die Sonne dich blendet?",
+ "thumb_text": [
+  "Hatschi | nur vom Licht",
+  "Und Papa auch"
+ ],
+ "ende": "loop",
+ "trend": "Was passiert, wenn …?",
+ "nachbau": "erklaert-block-fingerknacken",
+ "quellen": [
+  "https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze",
+  "https://www.scientificamerican.com/article/looking-at-the-sun-can-trigger-a-sneeze/",
+  "https://www.healthline.com/health/photic-sneeze-reflex"
+ ],
+ "segments": [
+  {
+   "text": "Hatschi! Warum musst du niesen, sobald die *Sonne* scheint?",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "☀️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Hä? Ich bin doch gar nicht krank!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Du kommst nur aus dem dunklen Kino ins *Licht*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🤧",
+    "text": "Kein Schnupfen"
+   }
+  },
+  {
+   "text": "Aber dann merkst du: Papa niest auch!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "bart": "vollbart",
+     "statur": "gross"
+    }
+   }
+  },
+  {
+   "text": "Darüber hat schon Aristoteles im alten Griechenland gegrübelt.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "burg",
+    "objekt": "🏛️",
+    "text": "Licht macht Hatschi?"
+   }
+  },
+  {
+   "text": "Forscher vermuten: Zwei *Nerven* im Kopf liegen dicht zusammen.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🧠",
+    "text": "Auge neben Nase"
+   }
+  },
+  {
+   "text": "Das Auge ruft: Hell! Und die Nase versteht: Es kitzelt!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "staunen",
+     "aktion": "schockiert",
+     "beruf": "arzt",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Bis zu jeder Dritte hat das, oft von den Eltern *geerbt*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Beim nächsten Kino also Taschentuch bereithalten:",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "☀️"
+   }
+  }
+ ]
+}

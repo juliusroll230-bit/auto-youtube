@@ -1,0 +1,269 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "witz-block-stadt-aufzug",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In dieser Stadt stellt dir der Aufzug eine Frage 🛗",
+ "description": "In dieser Stadt fährt der Aufzug nur hoch, wenn du die Wahrheit sagst. Und Oma wohnt im zwanzigsten Stock. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #indieserstadt #geschichte #aufzug #shorts",
+ "tags": [
+  "husshusshuss",
+  "in dieser stadt",
+  "geschichte",
+  "aufzug",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Welche Frage dürfte der Aufzug dir nie stellen?",
+ "thumb_text": [
+  "Lügst du? | Ab in den Keller",
+  "Er weiß es"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "segments": [
+  {
+   "text": "In dieser Stadt stellt dir der *Aufzug* eine Frage.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🛗",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Sagst du die Wahrheit, geht es hoch. Schwindelst du, geht es in den Keller.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🛗",
+    "text": "Geschwindelt!"
+   }
+  },
+  {
+   "text": "Zähne geputzt? Wer hat den Kuchen gegessen?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "buero",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "schockiert"
+    }
+   }
+  },
+  {
+   "text": "Unser Zahnarzt nimmt seit Wochen die Treppe.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🦷",
+    "text": "Er putzt nie"
+   }
+  },
+  {
+   "text": "Ich? Ich bringe Oma jeden Sonntag Suppe in den zwanzigsten Stock.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Meine Frage ist immer leicht: Was ist das für eine Suppe?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🍲",
+    "text": "Welche Suppe?"
+   }
+  },
+  {
+   "text": "Nudelsuppe. Huss. Huss. Huss. Schon bin ich oben.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Bis eines Tages die Tür zugeht, und es bleibt still.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🛗",
+    "text": "Oh oh!"
+   }
+  },
+  {
+   "text": "Dann fragt er: Warum kommst du so *selten*?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🛗"
+   }
+  },
+  {
+   "text": "Ich sage: Schule. Bing. Keller.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🛗",
+    "text": "Keller"
+   }
+  },
+  {
+   "text": "Ich sage: Hausaufgaben. Bing. Wieder Keller.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "wut",
+    "aktion": "haende",
+    "objekt": "🛗"
+   }
+  },
+  {
+   "text": "Eins. Zwei. Drei Versuche. Die Suppe wird kalt.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "🍲",
+    "text": "Nur noch lauwarm"
+   }
+  },
+  {
+   "text": "Nimm halt die Treppe!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "keller",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Zwanzig Stockwerke. Keiner würde es je erfahren.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Nur mein Bauch weiß Bescheid. Und der *drückt*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "keller",
+    "objekt": "❤️",
+    "text": "Hier drückt es"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Er ist nicht gemein. Er will nur die *Wahrheit*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Oma vergisst meinen Namen. Das macht mir Angst.",
+   "szene": {
+    "typ": "figur",
+    "ort": "keller",
+    "gefuehl": "traurig",
+    "aktion": "haende"
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Lange passiert nichts. Dann wird das Licht grün.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🟢",
+    "text": "Es geht hoch"
+   }
+  },
+  {
+   "text": "Oben macht Oma auf und schaut mich lange an.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "staunen",
+     "aktion": "denkt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Ach, die Suppe! Mein Liebling ist da!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Heute komme ich jeden Tag und sage ihr jedes Mal meinen Namen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "Denn in dieser Stadt bringt dich jede ehrliche Antwort nach oben",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🛗",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-notbremse-tunnel",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was passiert, wenn du im Tunnel die Notbremse ziehst? 🚄",
+ "description": "Blockwelt-Technik: Du ziehst, und der Zug rollt trotzdem weiter. Szene nachgespielt, die Fakten sind echt. Die Notbremse ist nur für echte Notfälle da.\n\n#technik #zug #notbremse #wissen #shorts",
+ "tags": [
+  "technik",
+  "zug",
+  "notbremse",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Hast du schon mal erlebt, dass jemand die Notbremse zieht?",
+ "thumb_text": [
+  "Gezogen | Zug fährt weiter",
+  "Der Trick im Tunnel"
+ ],
+ "ende": "loop",
+ "format": "technik",
+ "trend": "Was passiert, wenn …?",
+ "quellen": [
+  "https://www.bav.admin.ch/dam/de/sd-web/6WcufxwIi-c5/faktenblatt-tunnelsicherheit.pdf",
+  "https://www.wandernundmehr.at/faq/was-passiert-wenn-man-die-notbremse-im-zug-zieht",
+  "https://www.leinetal24.de/leben/reise/wann-darf-eigentlich-notbremse-ziehen-zr-10109938.html"
+ ],
+ "segments": [
+  {
+   "text": "Du ziehst die *Notbremse*, und niemand hält an!",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.6,
+        -0.4
+       ],
+       "groesse": [
+        6.6,
+        7.2,
+        0.3
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.7,
+        -0.1
+       ],
+       "groesse": [
+        4.6,
+        5.6,
+        0.3
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        5.7,
+        0.3
+       ],
+       "groesse": [
+        2.6,
+        1,
+        0.7
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.95,
+        4,
+        0.4
+       ],
+       "groesse": [
+        0.35,
+        2.8,
+        0.35
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.95,
+        4,
+        0.4
+       ],
+       "groesse": [
+        0.35,
+        2.8,
+        0.35
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.5,
+        0.5
+       ],
+       "groesse": [
+        3,
+        0.8,
+        0.7
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.35,
+        -0.1
+       ],
+       "groesse": [
+        6.6,
+        0.7,
+        0.5
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "vorne"
+   }
+  },
+  {
+   "text": "Hilfe! Ich habe doch gezogen!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "keller",
+    "gefuehl": "wut",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "navy",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "hut": "kapitaen"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Hab ich gemerkt. Hier halten wir nicht.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "keller",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "navy",
+     "gefuehl": "cool",
+     "aktion": "zeigt",
+     "hut": "kapitaen"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Klingt verrückt, ist aber eine *Regel*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "📋"
+   }
+  },
+  {
+   "text": "Wer nur aus Spaß zieht, zahlt bei der Bahn *200 Euro*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "💶",
+    "text": "Teurer Spaß"
+   }
+  },
+  {
+   "text": "Aber dann stell dir vor, im Wagen brennt es.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "keller",
+    "objekt": "🔥",
+    "text": "Hier aussteigen?"
+   }
+  },
+  {
+   "text": "Draußen ist es dunkel, und der Rauch bleibt drin. Angst!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "anzahl": 3,
+    "gefuehl": "angst",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Darum darf der Lokführer deine Bremse *überstimmen*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "🚄",
+    "figur": {
+     "hut": "kapitaen",
+     "farbe": "navy"
+    }
+   }
+  },
+  {
+   "text": "Er rollt weiter, bis alle sicher rauskommen.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -5.2,
+        1.2,
+        0
+       ],
+       "groesse": [
+        8,
+        13,
+        13
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        2.6,
+        -2.7
+       ],
+       "groesse": [
+        1.6,
+        5.2,
+        1.3
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        2.6,
+        2.7
+       ],
+       "groesse": [
+        1.6,
+        5.2,
+        1.3
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.6,
+        5.8,
+        0
+       ],
+       "groesse": [
+        1.8,
+        1.4,
+        6.9
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.9,
+        2.6,
+        0
+       ],
+       "groesse": [
+        1,
+        5.2,
+        4.4
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        2.3,
+        0
+       ],
+       "groesse": [
+        5.6,
+        2.9,
+        2.9
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4,
+        2.05,
+        0
+       ],
+       "groesse": [
+        3,
+        2.4,
+        2.9
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        4.2,
+        2.9,
+        0
+       ],
+       "groesse": [
+        1.9,
+        1.1,
+        2.1
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        1.7,
+        0
+       ],
+       "groesse": [
+        5.65,
+        0.35,
+        2.98
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.1,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4.6,
+        0.8,
+        2.96
+       ],
+       "farbe": "navy"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.6,
+        0.5,
+        0
+       ],
+       "groesse": [
+        6,
+        0.8,
+        2.3
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.3,
+        1.7,
+        0.8
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        5.3,
+        1.7,
+        -0.8
+       ],
+       "groesse": [
+        0.4,
+        0.4,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        0.1,
+        1
+       ],
+       "groesse": [
+        13,
+        0.16,
+        0.25
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        0.1,
+        -1
+       ],
+       "groesse": [
+        13,
+        0.16,
+        0.25
+       ],
+       "farbe": "silber"
+      }
+     ]
+    },
+    "bewegung": "faehrt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Im Notfall zieh trotzdem. Und wundere dich nicht:",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🚨"
+   }
+  }
+ ]
+}

@@ -1,0 +1,458 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "geschichte-block-sechster-teller",
+ "niche": "Erzählung",
+ "accent": "#ffe14d",
+ "title": "Warum deckt Oma immer einen Teller zu viel? 🍽️",
+ "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Wir sind fünf, aber auf Omas Tisch stehen sechs Teller.\n\n#geschichte #erzählung #oma #freundlichkeit #shorts",
+ "tags": [
+  "geschichte",
+  "erzählung",
+  "oma",
+  "freundlichkeit",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "warm",
+ "frage": "Für wen würdest du einen Teller mehr hinstellen?",
+ "thumb_text": [
+  "Sechs Teller | nur fünf Gäste",
+  "Für wen ist der?"
+ ],
+ "ende": "loop",
+ "nachbau": "geschichte-zwei-brote",
+ "segments": [
+  {
+   "text": "Warum deckt Oma jeden Sonntag einen *Teller* zu viel?",
+   "szene": {
+    "typ": "modell",
+    "ort": "haus",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2.1,
+        0
+       ],
+       "groesse": [
+        8.4,
+        0.35,
+        3.6
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.7,
+        1,
+        -1.3
+       ],
+       "groesse": [
+        0.4,
+        2,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3.7,
+        1,
+        1.3
+       ],
+       "groesse": [
+        0.4,
+        2,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.7,
+        1,
+        -1.3
+       ],
+       "groesse": [
+        0.4,
+        2,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.7,
+        1,
+        1.3
+       ],
+       "groesse": [
+        0.4,
+        2,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -2.7,
+        2.37,
+        0.85
+       ],
+       "groesse": [
+        1.5,
+        0.12,
+        1.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -2.7,
+        2.47,
+        0.85
+       ],
+       "groesse": [
+        0.9,
+        0.1,
+        0.9
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.37,
+        0.85
+       ],
+       "groesse": [
+        1.5,
+        0.12,
+        1.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.47,
+        0.85
+       ],
+       "groesse": [
+        0.9,
+        0.1,
+        0.9
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        2.7,
+        2.37,
+        0.85
+       ],
+       "groesse": [
+        1.5,
+        0.12,
+        1.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        2.7,
+        2.47,
+        0.85
+       ],
+       "groesse": [
+        0.9,
+        0.1,
+        0.9
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -2.7,
+        2.37,
+        -0.85
+       ],
+       "groesse": [
+        1.5,
+        0.12,
+        1.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        -2.7,
+        2.47,
+        -0.85
+       ],
+       "groesse": [
+        0.9,
+        0.1,
+        0.9
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.37,
+        -0.85
+       ],
+       "groesse": [
+        1.5,
+        0.12,
+        1.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.47,
+        -0.85
+       ],
+       "groesse": [
+        0.9,
+        0.1,
+        0.9
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        2.7,
+        2.37,
+        -0.85
+       ],
+       "groesse": [
+        1.5,
+        0.12,
+        1.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        2.7,
+        2.47,
+        -0.85
+       ],
+       "groesse": [
+        0.9,
+        0.1,
+        0.9
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.35,
+        2.75,
+        0
+       ],
+       "groesse": [
+        1,
+        0.9,
+        1
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.35,
+        3.25,
+        0
+       ],
+       "groesse": [
+        1.05,
+        0.12,
+        1.05
+       ],
+       "farbe": "orange"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Wir sind fünf. Auf dem Tisch stehen sechs.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Kommt noch jemand?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Man weiß ja nie.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Keiner kommt. Oma lächelt trotzdem.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🍽️",
+    "text": "Immer noch sauber"
+   }
+  },
+  {
+   "text": "Aber dann klingelt es mitten beim *Essen*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "Ein Junge im Regen. Bei ihm macht keiner auf.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "traurig",
+     "aktion": "zittert",
+     "statur": "kind",
+     "haare": "kurz",
+     "haarfarbe": "rot"
+    },
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Oma fragt nichts. Sie zeigt nur auf den sechsten Teller.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Da fällt es mir ein: Vor Jahren stand *ich* da draußen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "objekt": "🌧️",
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Sie ist gar nicht meine richtige Oma. Ich war ihr erster *Gast*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Und der Junge neben mir flüstert:",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "statur": "kind",
+     "haare": "kurz",
+     "haarfarbe": "rot"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-flugzeug-klo",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was passiert, wenn du im Flugzeug spülst? 🚽",
+ "description": "Blockwelt-Erklärvideo: Warum das Klo im Flugzeug so laut ist und wohin alles verschwindet. Vereinfacht dargestellt.\n\n#wissen #flugzeug #technik #klo #shorts",
+ "tags": [
+  "wissen",
+  "flugzeug",
+  "technik",
+  "klo",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Hast du dich da auch schon mal erschreckt?",
+ "thumb_text": [
+  "Wusch! | und weg",
+  "Fällt da was raus?"
+ ],
+ "ende": "loop",
+ "trend": "Was passiert, wenn …?",
+ "quellen": [
+  "https://www.popsci.com/science/how-do-airplane-toilets-work/",
+  "https://www.flightradar24.com/blog/aviation-explainer-series/airplane-toilets/",
+  "https://time.com/4726754/how-airplane-toilets-work",
+  "https://gizmodo.com/5953877/what-happens-when-you-flush-a-toilet-on-an-airplane"
+ ],
+ "segments": [
+  {
+   "text": "Achtung: Dieses Klo *brüllt* dich gleich an!",
+   "szene": {
+    "typ": "modell",
+    "ort": "haus",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        4.2,
+        -1.7
+       ],
+       "groesse": [
+        7,
+        8.4,
+        0.3
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.2,
+        5.9,
+        -1.5
+       ],
+       "groesse": [
+        1.3,
+        1.7,
+        0.3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.1,
+        0
+       ],
+       "groesse": [
+        3,
+        0.3,
+        2.9
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.4,
+        0
+       ],
+       "groesse": [
+        2.6,
+        1.3,
+        2.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        3.3,
+        0
+       ],
+       "groesse": [
+        1.9,
+        0.12,
+        1.9
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        4.7,
+        -1.2
+       ],
+       "groesse": [
+        2.7,
+        2.8,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        1.3,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1.1,
+        0.9
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        0.35,
+        0.2
+       ],
+       "groesse": [
+        1.6,
+        0.9,
+        1.6
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.5,
+        5.2,
+        -1.4
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Oh nein! Ist da ein Loch im Flugzeug?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "navy",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "beruf": "pilot"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Fast. Und es ist Absicht.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "navy",
+     "gefuehl": "cool",
+     "aktion": "zeigt",
+     "beruf": "pilot"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Zu Hause schiebt *Wasser* alles weg. Hier gibt es nur einen Schluck.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "💧",
+    "text": "Nur ein Schluck"
+   }
+  },
+  {
+   "text": "Was zieht dann so stark?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "labor",
+    "objekt": "🌪️",
+    "text": "Wer zieht da?"
+   }
+  },
+  {
+   "text": "Aber dann schau mal raus: Hier oben ist die *Luft* dünn.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": "flugzeug",
+    "bewegung": "schwebt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Drinnen drückt viel Luft, draußen viel weniger.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "feld",
+    "objekt": "💨",
+    "text": "Drinnen drückt es"
+   }
+  },
+  {
+   "text": "Klappe auf, und wusch, reißt sie alles in einen *Tank*.",
+   "szene": {
+    "typ": "modell",
+    "ort": "haus",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        4.2,
+        -1.7
+       ],
+       "groesse": [
+        7,
+        8.4,
+        0.3
+       ],
+       "farbe": "#dfe5ea"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -2.2,
+        5.9,
+        -1.5
+       ],
+       "groesse": [
+        1.3,
+        1.7,
+        0.3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.1,
+        0
+       ],
+       "groesse": [
+        3,
+        0.3,
+        2.9
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.4,
+        0
+       ],
+       "groesse": [
+        2.6,
+        1.3,
+        2.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        3.3,
+        0
+       ],
+       "groesse": [
+        1.9,
+        0.12,
+        1.9
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        4.7,
+        -1.2
+       ],
+       "groesse": [
+        2.7,
+        2.8,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        1.3,
+        0
+       ],
+       "groesse": [
+        0.9,
+        1.1,
+        0.9
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        0.35,
+        0.2
+       ],
+       "groesse": [
+        1.6,
+        0.9,
+        1.6
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        2.5,
+        5.2,
+        -1.4
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.1,
+        1.2,
+        0.6
+       ],
+       "groesse": [
+        2.8,
+        2.3,
+        2.4
+       ],
+       "farbe": "gruen"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.4,
+        0.5,
+        0.6
+       ],
+       "groesse": [
+        1.6,
+        0.6,
+        0.6
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3.1,
+        2.45,
+        0.6
+       ],
+       "groesse": [
+        3,
+        0.25,
+        2.6
+       ],
+       "farbe": "schwarz"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Und nein, es fällt nichts raus. Den Tank leert ein Lastwagen.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Beim nächsten Flug halt dir die Ohren zu:",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "✈️"
+   }
+  }
+ ]
+}
