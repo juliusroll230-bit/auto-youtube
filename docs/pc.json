@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-25",
  "lernen": [
   {
    "key": "titel",
@@ -8,7 +8,7 @@
     {
      "value": "Aussage",
      "rel": 1.0,
-     "videos": 1,
+     "videos": 2,
      "chance": null
     }
    ]
@@ -16,7 +16,14 @@
   {
    "key": "einstieg",
    "label": "Erster Satz",
-   "values": []
+   "values": [
+    {
+     "value": "Regel der Stadt",
+     "rel": 1.11,
+     "videos": 1,
+     "chance": null
+    }
+   ]
   }
  ],
  "kanaele": {
@@ -38,7 +45,7 @@
      "familie": "schief-0001-alles-faellt-nach-oben",
      "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1188,
+     "aufrufe": 1190,
      "reif": null
     },
     "6i_xtc1QrMg": {
@@ -47,7 +54,16 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": "Regel der Stadt",
      "zeit": 1798124501.0,
-     "aufrufe": 783,
+     "aufrufe": 1189,
+     "reif": null
+    },
+    "zqfYrkrNsqY": {
+     "name": "schief-0003-haeuser-tauschen-plaetze",
+     "titel": "Was wäre, wenn Häuser nachts umziehen? 🏠",
+     "familie": "schief-0003-haeuser-tauschen-plaetze",
+     "einstieg": null,
+     "zeit": 1798142457.0,
+     "aufrufe": 1088,
      "reif": null
     }
    }
