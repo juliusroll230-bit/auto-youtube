@@ -1,6 +1,6 @@
 {
- "videos": 171,
- "median": 837,
+ "videos": 172,
+ "median": 839,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
@@ -10,7 +10,7 @@
   },
   {
    "value": "Warum …?",
-   "videos": 65,
+   "videos": 66,
    "median": 882,
    "faktor": 1.05
   },
@@ -72,7 +72,7 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 40,
+   "videos": 41,
    "median": 721,
    "faktor": 0.86
   },
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 95,
+   "videos": 96,
    "median": 868,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "ohne",
@@ -112,7 +112,7 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 83,
+   "videos": 84,
    "median": 890,
    "faktor": 1.06
   },
@@ -138,7 +138,7 @@
    "value": "Regel/Countdown",
    "videos": 39,
    "median": 700,
-   "faktor": 0.84
+   "faktor": 0.83
   },
   {
    "value": "Aussage",
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 143,
+   "videos": 144,
    "median": 867,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -204,17 +204,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+   "views": 1085,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0490-erklaert-block-kalte-dusche.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Warum sind Flugzeugfenster rund? ✈️",
    "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1084,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0490-erklaert-block-kalte-dusche.json",
    "welt": "Blockwelt"
   },
   {
@@ -250,7 +250,7 @@
   {
    "slug": "erklaert-block-kalte-dusche",
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1084,
+   "views": 1085,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0490-erklaert-block-kalte-dusche.json"
   },
@@ -297,6 +297,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-25T01:23:56+00:00",
+ "updated_at": "2026-12-25T08:59:24+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

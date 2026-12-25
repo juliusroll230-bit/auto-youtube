@@ -145,6 +145,10 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 |---|---|---|
 | Nachrichten aufs Handy: „Test senden“ | A | bleibt |
 | Nachrichten an/aus, Uhrzeit Tagesbericht, Neues Thema erzeugen | B | Bereich „Einstellungen“ der Karte |
+| Anruf aufs Handy: „Probe-Anruf“, „Klingelton aussuchen“ | A | bleiben |
+| Anrufe ein-/ausschalten, drei Uhrzeiten | B | Bereich „Einstellungen“ der Karte |
+| Anruf aufs Handy: „Probe-Anruf“ | A | bleibt |
+| Anrufe an/aus, Handy (Android/iPhone), Uhrzeiten | B | Bereich „Einstellungen“ der Karte |
 | Hauptkanal: „Jetzt verbinden“ | A | bleibt, solange nicht verbunden |
 | Hauptkanal: „Verbindung ansehen“ | B | ⋯ an der Karte |
 | Clip-Kanal und Quiet Corner: Trennen, Pausieren, „Jetzt bauen und hochladen“ | B | ⋯ an der Karte |
@@ -193,6 +197,7 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 ## Seit 22.12.2026: PC-Videos und TikTok-Konten
 
 - Kanäle > PC-Videos: je Kanal die Schalter „Hochladen“ und „Erst mich fragen“ (A), sonst nur „Freigeben“/„Ablehnen“, wenn etwas wartet.
+- Fertige Videos: je Video „Alle Bilder“ (A, klappt den Bogen auf, Antippen öffnet ihn groß).
   Seit 23.12.2026: bei Shorts aus langen Geschichten „Studio öffnen“ und „Erledigt“ (A), nur solange das Feld „Ähnliches Video“ noch fehlt.
 - Kanäle > Insta & TikTok, Karte „TikTok-Konten“: je Konto Quelle, Anzahl am Tag und „Posten“ (A), oben „Konten neu laden“ (nur mit Buffer).
 

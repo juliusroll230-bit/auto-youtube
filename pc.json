@@ -7,8 +7,20 @@
    "values": [
     {
      "value": "Aussage",
-     "rel": 1.0,
-     "videos": 2,
+     "rel": 1.05,
+     "videos": 3,
+     "chance": null
+    },
+    {
+     "value": "Was passiert, wenn …",
+     "rel": 1.05,
+     "videos": 1,
+     "chance": null
+    },
+    {
+     "value": "Wie …",
+     "rel": 0.84,
+     "videos": 1,
      "chance": null
     }
    ]
@@ -16,14 +28,7 @@
   {
    "key": "einstieg",
    "label": "Erster Satz",
-   "values": [
-    {
-     "value": "Regel der Stadt",
-     "rel": 1.11,
-     "videos": 1,
-     "chance": null
-    }
-   ]
+   "values": []
   }
  ],
  "kanaele": {
@@ -52,9 +57,9 @@
      "name": "schief-0002-haus-auf-dem-ruecken",
      "titel": "Hier trägt jeder sein Haus auf dem Rücken 🏠",
      "familie": "schief-0002-haus-auf-dem-ruecken",
-     "einstieg": "Regel der Stadt",
+     "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1189,
+     "aufrufe": 1203,
      "reif": null
     },
     "zqfYrkrNsqY": {
@@ -63,15 +68,15 @@
      "familie": "schief-0003-haeuser-tauschen-plaetze",
      "einstieg": null,
      "zeit": 1798142457.0,
-     "aufrufe": 1088,
+     "aufrufe": 1093,
      "reif": null
     }
    }
   },
   "stadt": {
    "name": "In this town",
-   "channel_id": null,
-   "gesucht": 1798111427.7472372,
+   "channel_id": "UCQsex2XX-gGY3wbvGXVNRrg",
+   "gesucht": 1798189165.7136579,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -79,12 +84,22 @@
     "bis": 20,
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
-   "liste": {}
+   "liste": {
+    "UN9WGBYWUAA": {
+     "name": "stadt-0001-duck-police",
+     "titel": "In this town, the ducks are the police 🦆",
+     "familie": "stadt-0001-duck-police",
+     "einstieg": null,
+     "zeit": 1798135287.0,
+     "aufrufe": 0,
+     "reif": null
+    }
+   }
   },
   "nische": {
    "name": "3D-Vergleiche",
-   "channel_id": null,
-   "gesucht": 1798111427.7472372,
+   "channel_id": "UC8m6bGh88i6bNdKTj5xjaLg",
+   "gesucht": 1798189165.7136579,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -92,12 +107,44 @@
     "bis": 20,
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
-   "liste": {}
+   "liste": {
+    "W_8GoVZZ1Ds": {
+     "name": "nische-0002-space-rocks",
+     "titel": "How big was the rock that ended the dinosaurs? ☄️",
+     "familie": "nische-0002-space-rocks",
+     "einstieg": null,
+     "zeit": 1798138841.0,
+     "aufrufe": 3877,
+     "reif": null
+    },
+    "FBqKxLLDRQg": {
+     "name": "nische-0001-tallest-things",
+     "titel": "From a golf ball to the tallest volcano 🌋",
+     "familie": "nische-0001-tallest-things",
+     "einstieg": null,
+     "zeit": 1798120844.0,
+     "aufrufe": 5450,
+     "reif": null
+    }
+   }
   },
   "technik": {
    "name": "Maschinen von innen",
    "channel_id": null,
-   "gesucht": 1798111427.7472372,
+   "gesucht": 1798189165.7136579,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  },
+  "durchblick": {
+   "name": "Durchblick",
+   "channel_id": null,
+   "gesucht": 1798189165.7136579,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
