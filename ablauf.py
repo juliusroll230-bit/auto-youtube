@@ -403,7 +403,7 @@ def videos(d, now):
 # Kanäle, deren Videos auf Julius' PC in Blender entstehen (22.12.2026): (id, Unterzeile, Agent, was er tut, Stimme)
 PC_BAHNEN = {
     "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Claude", "Schreibt neue Videos und prüft jede Zahl mit zwei Quellen.", "Kevin"),
-    "kugeln": ("Kugel-Mühle", "Fünf verschiedene Mühlen am Tag, jede Kugel wird zu zwei", None, "", None),
+    "kugeln": ("Kugel-Mühle", "Vier Kugel-Mühlen und ein Schnitt-Video am Tag", None, "", None),
     "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Hope"),
     "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Claude", "Sucht jeden Morgen echte Zahlen mit Quellen und schreibt daraus Vergleiche.", "Marcus"),
     "technik": ("Maschinen von innen", "Was in Waschmaschine, Motor und Co. passiert", "Claude", "Baut Maschinen aus Einzelteilen und prüft jede Zahl mit zwei Quellen.", "Marcus"),

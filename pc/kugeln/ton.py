@@ -122,3 +122,50 @@ def mischen(ereignisse, seed=1, melodie=None):
     st = np.stack([spur + breit, spur - breit], 1)
     return lautheit.angleichen(np.tanh(1.35 * st), SR), name   # weich begrenzen, dann genau -14 LUFS wie alle Shorts
 
+
+def _ausklang(spur, breit):
+    aus = int(0.25 * SR)
+    spur[-aus:] *= np.linspace(1, 0, aus)
+    breit[-aus:] *= np.linspace(1, 0, aus)
+    return lautheit.angleichen(np.tanh(1.35 * np.stack([spur + breit, spur - breit], 1)), SR)
+
+
+def schneiden(e, seed=1, melodie=None):
+    """Tonspur zum Schnitt-Video: jeder Schnitt zischt und spielt den nächsten Ton, danach prasselt der Haufen (je feiner, desto weicher)."""
+    rng = np.random.default_rng(seed + 5000)
+    name = melodie or list(MELODIEN)[int(rng.integers(len(MELODIEN)))]
+    noten = MELODIEN[name]
+    n = int((e["ende"] + 0.05) * SR)
+    spur, breit = np.zeros(n), np.zeros(n)
+    k = np.arange(int(SR * 0.16)) / SR
+    schritt, letzter, zisch_zuletzt = 0, -9.0, -9.0
+    for zeit, stufe in e["schnitte"]:
+        if zeit - zisch_zuletzt >= 0.045:
+            zisch = np.diff(rng.normal(0, 1, len(k) + 1)) * np.exp(-((k - 0.05) / 0.028) ** 2)
+            laut = (0.20, 0.13, 0.08, 0.06)[stufe]
+            _dazu(spur, zeit - 0.05, laut * zisch + 0.5 * laut * np.sin(2 * math.pi * rng.uniform(2700, 3500) * k) * np.exp(-30 * k) * (k > 0.05))
+            zisch_zuletzt = zeit
+        if zeit - letzter >= 0.11:
+            klang = _ton(hz(noten[schritt % len(noten)]), 0.36)
+            _dazu(spur, zeit, klang)
+            _dazu(breit, zeit, klang * 0.4 * float(rng.uniform(-1, 1)))
+            schritt, letzter = schritt + 1, zeit
+    for i, p in enumerate(e["stufen"]):
+        if i:                                                      # das neue Ding ploppt ins Bild
+            _dazu(spur, p["an"], _plopp(rng, 0.5))
+        teile, tief = (2, 50, 420, 900)[i], (120, 210, 900, 1800)[i]
+        auf = p["fall"] + (0.44, 0.40, 0.46, 0.46)[i]
+        for _ in range(teile):                                     # einzelne Aufschläge
+            zeit = auf + (abs(float(rng.normal(0, 0.02 if i == 0 else 0.20))) if i < 2 else float(rng.uniform(-0.12, 0.62)))
+            q = np.arange(int(SR * (0.16 if i < 2 else 0.03))) / SR
+            f = tief * float(rng.uniform(0.7, 1.6))
+            g = (0.55, 0.13, 0.045, 0.025)[i] * np.sin(2 * math.pi * f * q) * np.exp(-(26, 45, 190, 260)[i] * q)
+            _dazu(spur, zeit, g)
+            _dazu(breit, zeit, g * float(rng.uniform(-0.7, 0.7)))
+        if i >= 2:                                                 # Rieseln
+            m = np.arange(int(SR * 1.3)) / SR
+            riesel = _rauschen(rng, len(m), 5 if i == 2 else 3) * np.minimum(m / 0.12, 1) * np.exp(-3.6 * m)
+            _dazu(spur, auf - 0.15, 0.16 * riesel)
+        schlag = np.arange(int(SR * 0.5)) / SR                     # dumpfer Schlag darunter
+        _dazu(spur, auf, (0.5, 0.45, 0.4, 0.4)[i] * np.sin(2 * math.pi * np.cumsum(45 + 70 * np.exp(-14 * schlag)) / SR) * np.exp(-9 * schlag))
+    return _ausklang(spur, breit), name

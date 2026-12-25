@@ -20,6 +20,7 @@ import numpy as np  # noqa: E402
 
 import basis  # noqa: E402
 import simulation  # noqa: E402
+import schnitte  # noqa: E402
 import texte  # noqa: E402
 import ton  # noqa: E402
 from basis import kugel_netz as _kugel_netz, leuchten as _leuchten, material as _material, objekt as _objekt, text as _text  # noqa: E402
@@ -46,8 +47,8 @@ PLAETZE = {
 
 def argumente():
     return basis.argumente(seed=dict(type=int, default=1), sprache=dict(choices=["en", "de"], default="en"), farben=dict(choices=list(FARBEN)),
-                           melodie=dict(choices=list(ton.MELODIEN)), art=dict(choices=list(simulation.PLAN)),
-                           duell=dict(choices=[d[0] for d in simulation.DUELLE]), anordnung=dict(choices=list(PLAETZE)))
+                           melodie=dict(choices=list(ton.MELODIEN)), art=dict(choices=[*simulation.PLAN, "zwei"]),
+                           ding=dict(choices=list(schnitte.DINGE)), duell=dict(choices=[d[0] for d in simulation.DUELLE]), anordnung=dict(choices=list(PLAETZE)))
 
 
 # --- Material ---------------------------------------------------------------------------------------------
@@ -448,11 +449,33 @@ def gemeinsam(laeufe, sieger):
     return e
 
 
+def schnitt_video(a, farben):
+    """Dasselbe Ding mit 1, 10, 100 und 1.000 Schnitten (schnitte.py)."""
+    ding = a.ding or texte.ding(a.seed, bool(a.art))
+    e = schnitte.ereignisse(schnitte.zeitplan())
+    bilder = int(e["ende"] * a.fps)
+    st, melodie = ton.schneiden(e, a.seed, a.melodie)
+    text = texte.bauen(a.seed, a.sprache, 1000, melodie, "schnitte", ding, bool(a.art))
+    name = f"kugeln-{a.seed:04d}"
+    aus = os.path.abspath(a.aus)
+    ordner = basis.bildordner(a, aus, name)
+    print(f"{name}: schnitte {ding}, {bilder} Bilder, {e['ende']:.1f} s, Farben {farben}, Melodie {melodie}", flush=True)
+    sz = schnitte.Szene(a, ding, farben, text)
+    basis.einstellen(sz.s, a, bilder)
+    basis.bilder(sz.s, a, ordner, bilder, sz.bild, text["titel"])
+    if a.bilder:
+        return
+    text = {k: v for k, v in text.items() if k not in ("stufen", "tausend")}
+    basis.fertig(a, {**text, "art": "schnitte", "datei": name, "sprache": a.sprache}, ordner, st, bilder, aus, e["ende"], "kugeln")
+
+
 def main():
     a = argumente()
     rng = np.random.default_rng(a.seed + 31)
     farben = a.farben or list(FARBEN)[(a.seed - 1 + (a.seed - 1) // len(simulation.PLAN)) % len(FARBEN)]
     t0 = time.time()
+    if (a.art or simulation.PLAN[(a.seed - 1) % len(simulation.PLAN)]) == "schnitte":
+        return schnitt_video(a, farben)
     art, laeufe, duell, sieger = simulation.video(a.seed, a.fps, a.art, a.duell)
     e = gemeinsam(laeufe, sieger)
     bilder = len(laeufe[sieger or 0][1])

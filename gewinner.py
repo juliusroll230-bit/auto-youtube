@@ -21,7 +21,7 @@ MUEDE = 500               # laufen sie (Mitte) nicht besser als das und nicht be
 HOECHSTENS = 3
 AB_VIDEOS, BIS_VIDEOS = 20, 30          # Urteil: erste Antwort, letzte Antwort
 LANG_AB, LANG_BIS = 8, 12               # lange Videos kommen nur einmal pro Woche, sonst gäbe es erst nach 5 Monaten eine Antwort
-MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")     # wie pc/kugeln/simulation.PLAN
+MUEHLEN = ("kranz", "sicheln", "duell", "schnitte", "mahlwerk") # wie pc/kugeln/simulation.PLAN
 GEMELDET = "gewinner_gemeldet.json"
 JE_KANAL = 100            # so viele neueste Videos werden gemessen
 

@@ -379,7 +379,7 @@ def lauf(seed=1, fps=30, **kw):
 
 
 # --- Welches Video kommt zu welcher Nummer ----------------------------------------------------------------
-PLAN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")            # jeden Tag fünf verschiedene
+PLAN = ("kranz", "sicheln", "duell", "schnitte", "mahlwerk")        # jeden Tag fünf verschiedene („schnitte“ baut schnitte.py, „zwei“ läuft weiter im Duell)
 DUELL_BIS = 130            # beide laufen, bis eine große Kugel mit so vielen kleinen voll ist
 # (Name in texte.DUELL, links, rechts)
 DUELLE = (("zahl", dict(art="kranz", paar=(26, 9)), dict(art="zwei", paar=(26, 9))),
