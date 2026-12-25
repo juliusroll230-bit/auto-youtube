@@ -5026,6 +5026,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, zbPcAn(d), (d.pc_status || {}).live && d.pc_status.kanal, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.yt_alt, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
     var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
     $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
+    var up = d.uploads_tag || {};      // alle Kanäle teilen sich 100 Uploads am Tag (kontingent.py)
+    if (up.heute || up.voll) $("zbCardSub").textContent += up.voll ? " · YouTube nimmt heute nichts mehr an, weiter ab " + up.neu + " Uhr" : " · Heute " + up.heute + " von " + up.von + " Uploads";
+    $("zbCardSub").title = up.von ? "YouTube lässt alle Kanäle zusammen " + up.von + " Videos am Tag hochladen. Ab " + up.neu + " Uhr zählt es von vorn." : "";
     if (board.dataset.k === key) return;
     board.dataset.k = key;
     clear(board);
@@ -8376,15 +8379,27 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         ]));
       });
       $("dbSub").textContent = wait.length ? stNum(wait.length, "Video wartet", "Videos warten") + " auf deine Freigabe" : "Nichts wartet auf dich";
+      // Die ersten 3 Sekunden (videocheck.anfang) und die Bilder-Übersicht (pc_status.bogen_von), 25.12.2026
+      var start = function (v) { return !v.start ? "" : v.start.stark ? "Starker Anfang" : "Schwacher Anfang: " + v.start.punkte.join(" "); };
+      var bilder = function (row, v) {
+        var b = h("button", { type: "button", cls: "btn ghost sm", text: "Alle Bilder", "aria-expanded": "false" });
+        b.addEventListener("click", function () {
+          var da = row.nextSibling && row.nextSibling.classList && row.nextSibling.classList.contains("db-bogen") ? row.nextSibling : null;
+          if (da) da.remove();
+          else row.after(h("div", { cls: "db-bogen" }, [h("img", { src: "api/pc/bogen?name=" + encodeURIComponent(v.name), alt: "Bilder aus dem Video „" + v.titel + "“, mit der Sekunde an jedem Bild" })]));
+          b.textContent = da ? "Alle Bilder" : "Bilder zu"; b.setAttribute("aria-expanded", String(!da));
+        });
+        return b;
+      };
       wait.forEach(function (v) {
         var row = h("div", { cls: "row" });
-        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: (kn[v.kanal] || "") + (v.hinweis ? " · " + v.hinweis : "") })]));
+        row.appendChild(h("div", null, [h("b", { text: v.titel }), h("small", { cls: "muted", style: "display:block", text: [kn[v.kanal], v.hinweis, start(v)].filter(Boolean).join(" · ") })]));
         row.appendChild(h("video", { controls: "", preload: "metadata", src: "durchblick/video/" + encodeURIComponent(v.name) + ".mp4", style: "width:100%;max-width:240px" }));
         var ok = h("button", { type: "button", cls: "btn primary", text: "Freigeben" });
         ok.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
         var no = h("button", { type: "button", cls: "btn ghost", text: "Ablehnen" });
         no.addEventListener("click", function () { api("api/durchblick/ablehnen", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
-        row.appendChild(h("div", null, [ok, no]));
+        row.appendChild(h("div", null, [ok, no, bilder(row, v)]));
         box.appendChild(row);
       });
       (D.verlinken || []).forEach(function (v) {
@@ -8398,7 +8413,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var label = { geplant: "Geplant", hochgeladen: "Hochgeladen", abgelehnt: "Abgelehnt", fehler: "Fehler" };
       hist.forEach(function (v) {
         var when = v.zeit ? " · " + new Date(v.zeit * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-        var row = h("div", { cls: "row" }, [h("span", { text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") })]);
+        var row = h("div", { cls: "row" }, [h("span", { text: (kn[v.kanal] ? kn[v.kanal] + " · " : "") + (label[v.status] || v.status) + ": " + v.titel + (v.status === "geplant" ? when : "") + (v.status === "hochgeladen" && v.aufrufe != null ? " · " + v.aufrufe.toLocaleString("de-DE") + " Aufrufe" : "") + (v.fehler ? " (" + v.fehler + ")" : "") + (v.start && !v.start.stark ? " · " + start(v) : "") })]);
+        if (v.da && v.status === "geplant") row.appendChild(bilder(row, v));
         if (v.status === "abgelehnt") {
           var doch = h("button", { type: "button", cls: "btn sm", text: "Doch freigeben" });
           doch.addEventListener("click", function () { api("api/durchblick/freigeben", { name: v.name }).then(renderDurchblick, function (e) { toast(e.message); }); });
@@ -10760,7 +10776,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-prompt pre { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font: 12.5px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
 .db-k{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
     .db-k:last-child{border-bottom:0}.db-kt b{display:block}.db-kt small{opacity:.65}.db-ks{display:flex;gap:16px;flex-wrap:wrap}
-    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
+    .db-ks select{min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;max-width:100%}.db-ks select option{background:#1c1c1e}.db-bogen{margin:2px 0 14px}.db-bogen img{display:block;width:100%;max-width:1110px;border-radius:12px}.db-kt small{display:block}.db-kt .db-win{color:#30d158;opacity:1}.db-kt .db-u.laeuft{color:#30d158;opacity:1}.db-kt .db-u.laeuft_nicht{color:#ff9f0a;opacity:1}.db-kt .tk-err{display:block;color:#ff6961;opacity:1}
     .db-sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
     .zb-add { display: flex; flex-direction: column; gap: 8px; }
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }

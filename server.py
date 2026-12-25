@@ -3130,6 +3130,10 @@ class Handler(BaseHTTPRequestHandler):
             if not bild:
                 return self.send(404, {"error": "Nicht gefunden"})
             return self.send(200, open(bild, "rb").read(), "image/jpeg", cache="max-age=86400")
+        if p == "/api/pc/bogen":           # Bilder-Übersicht: ein ganzes Video auf einen Blick
+            import pc_status
+            bogen = pc_status.bogen_von(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("name", [""])[0])
+            return self.send(200, open(bogen, "rb").read(), "image/jpeg", cache="max-age=86400") if bogen else self.send(404, {"error": "Nicht gefunden"})
         if p == "/api/pc/profil":          # neues Profilbild eines Kanals (assets/pc-kanaele), klein für die Zentrale
             bild = profil_klein(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("id", [""])[0])
             return self.send(200, bild, "image/png", cache="max-age=3600") if bild else self.send(404, {"error": "Nicht gefunden"})

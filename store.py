@@ -573,13 +573,14 @@ def next_clipi(per_day, at=None):
     return tomorrow.replace(hour=m // 60, minute=m % 60).isoformat(timespec="minutes")
 
 
-PROJECT_DAILY = 100   # YouTube-Upload-Topf pro Google-Projekt und Tag, Hauptkanal und Clipi teilen ihn
+PROJECT_DAILY = 100   # YouTube-Upload-Topf pro Google-Projekt und Tag, alle Kanäle teilen ihn (kontingent.py zählt mit)
 
 
 def clipi_room(cfg, st, at=None):
-    """Wie viele Clipi-Uploads heute noch Platz haben, ohne dem Hauptkanal den Tagestopf wegzunehmen.
+    """Wie viele Clipi-Uploads heute noch Platz haben, ohne den anderen Kanälen den Tagestopf wegzunehmen.
 
-    Der Hauptkanal (KI-Shorts, langes Video, Firmen-Folge) behält seine Plätze für heute reserviert."""
+    Der Hauptkanal (KI-Shorts, langes Video, Firmen-Folge) und alle geplanten Videos der neuen Kanäle behalten ihre Plätze."""
+    import kontingent
     at = at or now()
     today = at.date().isoformat()
     ups = [u for u in st.get("uploads", []) if (u.get("posted_at") or "")[:10] == today]
@@ -587,7 +588,8 @@ def clipi_room(cfg, st, at=None):
     main_done = len(ups) - clip_done
     main_total = len(hours_for(cfg, at) or []) + 1 + (firma_hour(cfg) is not None)  # + langes Video (+ Firmen-Folge)
     main_left = max(0, main_total - main_done)
-    return max(0, PROJECT_DAILY - main_done - main_left - clip_done)
+    weg = max(main_done + clip_done, kontingent.heute(at.timestamp()))
+    return 0 if kontingent.stand(at.timestamp())["voll"] else max(0, PROJECT_DAILY - weg - main_left - kontingent.reserviert(cfg, at.timestamp()))
 
 
 def clipi_overview(cfg, st):
@@ -608,7 +610,7 @@ def clipi_overview(cfg, st):
         why = "YouTube nimmt auf dem Clip-Kanal heute nichts mehr an (Tageslimit). Weiter am %s um %s Uhr." % (
             pause[8:10] + "." + pause[5:7] + ".", pause[11:16])
     elif clipi_room(cfg, st) <= 0:
-        why = "Heute ist der YouTube-Tagestopf fast voll (100 Uploads für beide Kanäle). Der Rest ist für den Hauptkanal reserviert. Morgen geht es weiter."
+        why = "Heute ist der YouTube-Tagestopf fast voll (100 Uploads für alle Kanäle zusammen). Der Rest ist für die anderen Kanäle reserviert. Morgen früh geht es weiter."
     elif done >= per:
         why = "Heute sind schon %d von %d Clips online. Morgen ab 7 Uhr geht es weiter." % (done, per)
     return {**info, "per_day": per, "why": why, "times": ["%02d:%02d" % (m // 60, m % 60) for m in clipi_times(per)],
@@ -1322,6 +1324,7 @@ def dashboard(extra=None, working=None, repo=True):
         "eleven": {"has_key": bool(cfg.get("eleven_key")), "voice": cfg.get("eleven_voice", ""),
                    "voice_warm": cfg.get("eleven_voice_warm", ""), "fehler": stimmen.ausgefallen(86400),
                    "guthaben": guthaben.stand() if cfg.get("eleven_key") else {}},
+        "uploads_tag": _safe(lambda: __import__("kontingent").stand(), {}),
         "connected": bool(cfg["refresh_token"]),
         "expired": bool(cfg["expired"]) and not cfg["refresh_token"],
         "channel": read("channel.json", None),

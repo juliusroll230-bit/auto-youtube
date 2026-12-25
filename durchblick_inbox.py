@@ -19,7 +19,9 @@ import shutil
 import time
 
 import kanal_lernen
+import kontingent
 import store
+import yt
 
 MAX_BYTES = 100 * 1024 * 1024
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
@@ -226,6 +228,9 @@ def _einordnen(name, meta):
     """Neues Video: wartet auf Julius (Kanal mit Freigabe, Prüfung nicht bestanden, für Kinder) oder bekommt den nächsten freien Sendeplatz."""
     kanal = meta["kanal"]
     meta["status"] = "wartet auf Freigabe"
+    start = store._safe(lambda: _start(name, meta), None)      # die ersten 3 Sekunden: nur ein Hinweis, hält nie ein Video auf
+    if start:
+        meta["start"] = start
     if einstellungen(kanal)["freigabe"]:
         store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
         return {"ok": True, "datei": name, "status": "wartet auf Freigabe"}
@@ -237,6 +242,11 @@ def _einordnen(name, meta):
     meta["status"] = "geplant"
     store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
     return {"ok": True, "datei": name, "status": "geplant", "zeit": approve(name)["zeit"]}
+
+
+def _start(name, meta):
+    import videocheck
+    return videocheck.anfang(video_path(name), meta.get("saetze"))
 
 
 def valid_name(name):
@@ -270,7 +280,7 @@ def pending():
                 with open(os.path.join(inbox_dir(), fn), encoding="utf-8") as f:
                     meta = json.load(f)
                 out.append({"name": name, "titel": meta.get("titel", name), "beschreibung": meta.get("beschreibung", ""),
-                            "kanal": kanal_von(meta), **({"hinweis": meta["hinweis"]} if meta.get("hinweis") else {})})
+                            "kanal": kanal_von(meta), **{k: meta[k] for k in ("hinweis", "start") if meta.get(k)}})
     return out
 
 
@@ -416,6 +426,10 @@ def upload_due(upload_fn, now=None, zugang_da=None):
             mark(name, "hochgeladen", video_id=video_id, hochgeladen=now, fehler=None)
             done.append(name)
         except Exception as e:  # noqa: BLE001  ein Fehler stoppt nicht die anderen Videos
+            if yt.is_limit(e):      # für heute ist Schluss, das Video kann nichts dafür: morgen, ohne einen Versuch zu verbrauchen
+                mark(name, "geplant", fehler="YouTube nimmt heute nichts mehr an",
+                     zeit=freier_platz(kanal, kontingent.neu_um(now), store.read(STATE_FILE, {}) or {}, ohne=name))
+                continue
             n = int(v.get("versuche") or 0) + 1
             if n >= VERSUCHE:
                 mark(name, "fehler", fehler=str(e)[:200], versuche=n)
@@ -446,7 +460,7 @@ def aufraeumen(now=None):
         if os.path.exists(p) and now - os.path.getmtime(p) > AUFHEBEN:
             os.remove(p)
             weg += 1
-            for bild in (thumb_path(name), thumb_path(name + ".klein")):
+            for bild in (thumb_path(name), thumb_path(name + ".klein"), thumb_path(name + ".bogen")):
                 if os.path.exists(bild):
                     os.remove(bild)
     return weg
@@ -518,10 +532,10 @@ def overview():
     rest = []
     for name, v in sorted(states.items(), key=lambda kv: -(kv[1].get("zeit") or 0)):
         try:
-            title = meta_of(name).get("titel", name)
+            meta = meta_of(name)
         except (OSError, ValueError):
-            title = name
-        rest.append({"name": name, "titel": title, **v, "kanal": v.get("kanal", "durchblick")})
+            meta = {}
+        rest.append({"name": name, "titel": meta.get("titel", name), "start": meta.get("start"), "da": os.path.exists(video_path(name)), **v, "kanal": v.get("kanal", "durchblick")})
     kanaele, namen = [], {w["name"] for w in waiting} | set(states)
     for k in KANAELE:
         mine = [v for v in rest if v["kanal"] == k]

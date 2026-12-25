@@ -125,6 +125,41 @@ def bild_von(name=""):
     return ziel if r.returncode == 0 and _klein(r.stdout, ziel) else None
 
 
+def bogen_von(name):
+    """Pfad zur Bilder-Übersicht: ein ganzes Video auf einen Blick, mit der Sekunde an jedem Bild. Die ersten drei liegen in den ersten 3 Sekunden."""
+    if not di.valid_name(name):
+        return None
+    ziel, mp4 = os.path.join(di.inbox_dir(), name + ".bogen.jpg"), di.video_path(name)
+    if os.path.exists(ziel) or not os.path.exists(mp4):
+        return ziel if os.path.exists(ziel) else None
+    from PIL import Image, ImageDraw, ImageFont
+    import videocheck
+    schrift = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cartoon", "web", "fonts", "Poppins-Bold.ttf"), 14)
+    try:
+        info = videocheck._probe(mp4)
+        dauer, bild = float(info["format"]["duration"]), next(s for s in info["streams"] if s.get("codec_type") == "video")
+        quer = bild["width"] > bild["height"]
+        n, je, breite = (20, 5, 240) if quer else (12, 6, 180)
+        zeiten = [0.1, 1.5, 3.0] + [3 + (dauer - 3.4) * i / (n - 3) for i in range(1, n - 2)] if dauer > 8 else [dauer * i / n for i in range(n)]
+        hoehe = round(breite * bild["height"] / bild["width"])
+        bogen = Image.new("RGB", (je * (breite + 6) + 6, n // je * (hoehe + 6) + 6), "#111")
+        for i, t in enumerate(zeiten):
+            r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1", "-vf", f"scale={breite}:{hoehe}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "3", "-"],
+                               capture_output=True, timeout=30)
+            if r.returncode or not r.stdout:
+                continue
+            kachel = Image.open(io.BytesIO(r.stdout)).convert("RGB")
+            d, text = ImageDraw.Draw(kachel), f"{int(t) // 60}:{int(t) % 60:02d}"
+            d.rectangle((0, 0, 9 * len(text) + 6, 21), fill="#111")
+            d.text((5, 0), text, fill="white", font=schrift)
+            bogen.paste(kachel, (6 + i % je * (breite + 6), 6 + i // je * (hoehe + 6)))
+        bogen.save(ziel + ".teil", "JPEG", quality=80)
+    except (OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError):
+        return None
+    os.replace(ziel + ".teil", ziel)
+    return ziel
+
+
 def video_je_kanal(kanaele, pc=None, baut=None, now=None):
     """{Kanal: {titel, station, text, bild, prozent}}: welches Video in dieser Bahn gerade wo ist.
     Reihenfolge: wird gerade gebaut (PC oder Server) > wartet auf Julius > nächstes geplantes > heute hochgeladen."""
