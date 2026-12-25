@@ -1,5 +1,20 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Kunden-Service: Videos für andere schneiden und posten (seit 25.12.2026, Julius' Wunsch)
+
+Julius 25.12.: Kunden laden Videos ganz einfach hoch, die App schneidet daraus Kurzvideos, er gibt frei, dann geht alles von selbst online. „Wirklich eine klare Unterteilung“, „das muss perfekt sein“, „die sollen keinen Zugriff auf die Zentrale haben“.
+
+- **Getrennt von allem anderen:** eigener Speicher (`kunden.json`, Ordner `kunden/`), eigene Welt in der Zentrale (Umschalter „Meine Kanäle / Kunden“, `#kunden/<id>/<reiter>`, alles mit `kw`/`KW` in `web/index.html`).
+  Kunden-Clips nie in `state.json`, `clips`, Lernmodus oder auf Julius' Kanäle. Im Dashboard steht nur die Zahl `kunden_offen`, in Push-Nachrichten nie ein Kundenname.
+- **Hochladen** (`docs/hochladen.html`, `briefkasten.py`): Der Kunde öffnet seinen Link auf GitHub Pages, die Datei geht direkt aus dem Browser in Julius' Google Drive (Zugriff nur auf selbst angelegte Dateien, `drive.file`).
+  Die Zentrale ist von außen nicht erreichbar, darum sprechen Seite und Zentrale verschlüsselt über ntfy.sh. Der geheime Teil steht im Link hinter `#`, nie in Logs oder ins Repo. Zweiter Weg: Julius lädt selbst unter „Videos“ hoch.
+- **Schnitt** (`kundenschnitt.py`): Begrüßung, Pausen und „ähm“ raus, offene Frage nach vorn, alle 2 bis 3 s neuer Ausschnitt, Gesicht bleibt im Bild, große Untertitel, Satz des Kunden am Ende. Nie zwei Themen in einem Video (`themen`).
+  Kein Wort wird dazuerfunden. Textkorrekturen bauen nur die Schrift neu (`neu_bauen`).
+- **Posten:** nur freigegebene Clips, nur zu den Sendezeiten des Kunden, nur über **sein eigenes** Buffer-Konto (Buffer erst ab 18). Kommt keine Antwort von Buffer, steht der Clip auf „Unklar“ und wird nie von selbst nochmal gepostet.
+- **Aufräumen:** Drive-Kopie 14 Tage nach dem Holen, Original 7 Tage nach der letzten Entscheidung, Clips 30 Tage. Ändert sich das, auch `docs/datenschutz.html` anpassen.
+- Noch nicht gebaut: Bilder statt Videos, Freigabe durch den Kunden, eigene Farben je Kunde, Musik unter der Sprache, KI-Auswahl der Stellen (die Texte gingen dann an einen fremden Dienst).
+- Tests: `tests/kunden_test.py`, `briefkasten_test.py`, `hochladen_test.py`, `kundenschnitt_test.py`, `kunden_server_test.py`, `kunden_ui_test.py` (Google, Buffer und ntfy.sh nachgebaut in `tests/kunden_ersatz.py`, nie echt senden).
+
 ## Weihnachts-Paket: Anruf, Guthaben, Durchblick, Stimmen-Test, Prüfungen (seit 25.12.2026, Julius: „am besten jetzt alles bauen, was du kannst“)
 
 - **Anruf aufs Handy** (`anruf.py`, `docs/anruf.html`, `docs/klingelton.html`, Karte „Nachrichten aufs Handy“): Muss Julius etwas entscheiden, klingelt ntfy. Julius 24./25.12.: die Nachricht zeigt nur, **wer** anruft,

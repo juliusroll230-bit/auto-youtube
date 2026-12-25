@@ -405,12 +405,14 @@ def host_video(video):
     return url
 
 
-def buffer_post(platform, video, caption, b=None, host=host_video, ai=True):
-    """Über Buffer sofort posten (Instagram als Reel, TikTok als echter Post). Gibt die Buffer-Post-ID zurück.
+def buffer_post(platform, video, caption, b=None, host=host_video, ai=True, titel=""):
+    """Über Buffer sofort posten (Instagram als Reel, TikTok als echter Post, YouTube als Short mit Titel, nur für Kunden). Gibt die Buffer-Post-ID zurück.
     ai: Kennzeichnung „mit KI erstellt“ bei TikTok (Shorts ja, Clips aus echten Videos nein)."""
     b = b or buffer_load()
     url = host(video)
-    meta = {"instagram": {"type": "reel", "shouldShareToFeed": True}} if platform == "instagram" else {"tiktok": {"isAiGenerated": bool(ai)}}
+    meta = {"instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True}},
+            "youtube": {"youtube": {"title": titel[:100], "categoryId": "22", "type": "short", "privacy": "public", "madeForKids": False}},
+            }.get(platform) or {"tiktok": {"isAiGenerated": bool(ai)}}
     inp = {"text": caption[:2200], "channelId": b["channels"][platform], "schedulingType": "automatic", "mode": "shareNow",
            "needsApproval": False, "assets": [{"video": {"url": url}}], "metadata": meta}
     r = _gql(b["key"], "mutation($i: CreatePostInput!) { createPost(input: $i) { "

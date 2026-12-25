@@ -128,7 +128,7 @@ def read(name, default):
 
 
 # Dateien mit Zugängen: nur die App darf sie lesen, auch nach jedem Speichern (vorher galt das nur bis zum ersten Speichern nach dem Start).
-GEHEIM = frozenset({"config.json", "social.json", "buffer.json", "anruf.json"})     # anruf.json: Einmal-Codes für Ja und Nein vom Handy
+GEHEIM = frozenset({"config.json", "social.json", "buffer.json", "anruf.json", "kunden.json"})     # anruf.json: Einmal-Codes für Ja und Nein vom Handy
 
 
 def write(name, data):
