@@ -13,7 +13,9 @@ import re
 
 import store
 
-ORDNER = ("seed-en", "pixelkoerper", "ps1/skripte", "ps1/lang")
+HIER = os.path.dirname(os.path.abspath(__file__))
+PC = ("pc/stadt/skripte", "pc/vergleich/skripte", "pc/technik/skripte")   # baut der PC, der Server zählt sie nur (durchblick_inbox.skripte_offen)
+ORDNER = ("seed-en", "pixelkoerper", "ps1/skripte", "ps1/lang", *PC)
 ZWEIG = "claude/skripte"  # hier legt die tägliche Aufgabe neue Skripte ab (23.12.2026), die App nimmt sie ohne Merge. main gewinnt.
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,90}\.json$")   # nur einfache Dateinamen, nie ein Pfad
 MAX_JE_LAUF = 25          # GitHub erlaubt ohne Schlüssel nur 60 Abfragen pro Stunde, der Rest kommt beim nächsten Lauf
@@ -54,7 +56,7 @@ def sync(get, repo, image_dirs):
     for ordner in ORDNER:
         try:
             liste = listen(get, repo, ordner)
-            da = {os.path.basename(p) for p in dateien(ordner, image_dirs[ordner])}
+            da = {os.path.basename(p) for p in dateien(ordner, image_dirs.get(ordner) or os.path.join(HIER, *ordner.split("/")))}
             fehlt = [i for i in liste if NAME.match(i.get("name", "")) and i["name"] not in da and i.get("size", 0) <= MAX_BYTES]
             for item in fehlt[:MAX_JE_LAUF]:
                 text = base64.b64decode(get(item["url"])["content"]).decode("utf-8")

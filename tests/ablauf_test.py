@@ -56,7 +56,7 @@ assert a["total"] == sum(len(l["nodes"]) for l in a["lanes"]) - len(ablauf.ALTE_
 
 # 4. Eine kaputte Bahn macht die Übersicht nicht leer
 bad = ablauf.build({"clipi": "kaputt"}, now)
-assert len(bad["lanes"]) == 15 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
+assert len(bad["lanes"]) == 17 and bad["lanes"][1]["nodes"][0]["status"] == "warn", bad["lanes"]
 
 # 5. Echtes store.dashboard mit leerem Datenordner
 store.init()
@@ -77,7 +77,7 @@ assert ch6["haupt"]["views"] == 5000 and ch6["haupt"]["subs"] == 250 and ch6["ha
 assert ch6["clipi"]["views"] == 1200 and ch6["wissen"]["name"] == "Pixelkörper", ch6
 assert ch6["pxen"]["status"] == "err" and ch6["pxen"]["expired"] and ch6["pxen"]["info"], ch6["pxen"]
 assert ch6["mia"]["youtube"] is False and ch6["mia"]["subs"] == 12, ch6["mia"]
-assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["haupt", "clipi", "wissen", "pxen", "durchblick", "kugeln", "stadt", "nische", "schief", "reich", "rich", "kindheit", "mia", "ki", "stimmen"], k6["kanaele"]
+assert [c["id"] for c in k6["kanaele"] if not c.get("geplant")] == ["rechner", "haupt", "clipi", "wissen", "pxen", "durchblick", "kugeln", "stadt", "nische", "technik", "schief", "reich", "rich", "kindheit", "mia", "ki", "stimmen"], k6["kanaele"]
 # 22.12.2026: Nature- und Bau-Kanäle sind raus, keine leere Bahn „Neue Kanäle“ mehr
 assert not [c for c in k6["kanaele"] if c.get("geplant")] and not any(l["id"] == "plan" for l in k6["lanes"]), k6["kanaele"]
 assert not {"natur", "nature", "gebaut", "built"} & ({c["id"] for c in k6["kanaele"]} | {p[0] for p in ablauf.PLAN_CHANNELS} | set(__import__("ki").PLUGGABLE))
@@ -89,6 +89,21 @@ assert altl["status"] == "off" and k6["total"] == sum(len(l["nodes"]) for l in k
 assert not set(alt) & set(__import__("durchblick_inbox").KANAELE)
 ka = ablauf.build(dict(d6, xk={"natur": {"connected": True, "expired": True, "channel": {"title": "Natur", "subscribers": "2", "views": "31", "videos": "4"}}}), now)
 assert ka["alte"][0]["subs"] == 2 and ka["alte"][0]["views"] == 31 and [h for h in ka["haken"]] == [h for h in k6["haken"]], ka["alte"][0]
+# 24.12.2026: Mia ausgeblendet (config mia_on aus): keine Bahn, kein Kanal, auch kein Fehler
+ohne = ablauf.build(dict(d6, mia={"aus": True}), now)
+assert not [l for l in ohne["lanes"] if l["id"] == "mia"] and not [c for c in ohne["kanaele"] if c["id"] == "mia"], ohne["kanaele"]
+assert store.DEFAULT_CONFIG["mia_on"] is False and dash["mia_on"] is False
+# Neue Kanäle zeigen unser Profilbild statt des alten von YouTube, fremde Namen führen nie zu einer Datei
+neu = {c["id"]: c for c in ablauf.build(dict(d6, xk={"reich": {"connected": True, "channel": {"title": "Alt", "thumbnail": "alt.jpg"}}}), now)["kanaele"]}
+assert all(neu[i]["avatar"] == f"api/pc/profil?id={i}" for i in ("durchblick", "kugeln", "stadt", "nische", "technik", "schief", "reich", "rich", "kindheit")), neu["reich"]
+assert neu["reich"]["yt_alt"] == "Alt" and not neu["rich"]["yt_alt"] and not neu["haupt"]["yt_alt"], neu["reich"]   # Hinweis, bis der Name auf YouTube stimmt
+assert neu["haupt"]["avatar"] == "x.jpg" and ablauf.profil_pfad("../../ki") is None and ablauf.profil_pfad("haupt") is None
+# KI-Team ausgeschaltet: grau statt des Fehlers vom letzten Lauf
+kid = {"keys": [{"id": "k"}], "active": 1, "settings": {"on": False}, "team": [{"id": "analyst", "name": "A"}, {"id": "chef", "name": "Chef"}],
+       "last": {"at": "2026-12-12T07:00:00", "results": [{"agent": "analyst", "ok": False, "text": "Leere Antwort."}]}}
+kil = next(l for l in ablauf.build(dict(d6, ki=kid), now)["lanes"] if l["id"] == "ki")
+assert kil["status"] == "off" and all(n["status"] == "off" and "ausgeschaltet" in n["info"] for n in kil["nodes"]), kil
+assert next(l for l in ablauf.build(dict(d6, ki=dict(kid, settings={"on": True})), now)["lanes"] if l["id"] == "ki")["status"] == "warn"
 # Ein verbundener PC-Kanal zeigt Name und Zahlen
 k7 = ablauf.build(dict(d6, xk={"kugeln": {"connected": True, "expired": False, "channel": {"title": "Kugel-Mühle", "subscribers": "5", "views": "40"}}},
                        pc=[{"id": "kugeln", "geplant": 2, "slots": [12, 17]}]), now)
@@ -99,6 +114,23 @@ sl = {l["id"]: {n["id"]: n for n in l["nodes"]} for l in ablauf.build(dict(d6, e
       pc=[{"id": "stadt", "ersatz": True, "geplant": 1, "slots": [18]}, {"id": "nische", "pause": True, "hochgeladen": 1}, {"id": "kugeln", "fehler": 1}]), now)["lanes"]}
 assert sl["stadt"]["kanal"]["status"] == "ok" and "Tiny Town Tales" in sl["stadt"]["kanal"]["info"], sl["stadt"]
 assert sl["nische"]["upload"]["status"] == "off" and sl["kugeln"]["upload"]["status"] == "err", sl
+assert sl["stadt"]["kanal"]["value"] == "Ersatz-Kanal", "kein „nicht verbunden“, solange Tiny Town Tales einspringt"
+# 24.12.2026 (Julius: „warum ist das grau“): Skripte liegen bereit, der PC baut gerade etwas anderes -> kein Grau, sondern „wartet auf den PC“
+def pcbahn(live, **k):
+    d7 = dict(d6, en={"connected": True, "channel": {"title": "Tiny Town Tales"}}, xk={"nische": {"connected": True, "channel": {"title": "Size Ladder"}}}, pc=[dict({"id": "nische", "slots": [14, 19]}, **k), {"id": "stadt", "ersatz": True, "skripte": 5}],
+              pc_status={"da": live, "live": live, "kanal": "kugeln", "titel": "How many balls?", "kanalname": "Marble Mill"} if live else {})
+    e = ablauf.build(d7, now)
+    return {n["id"]: n for n in next(l for l in e["lanes"] if l["id"] == "nische")["nodes"]}, e
+b, e = pcbahn(True, skripte=5)
+assert b["agent"]["value"] == "5 Skripte bereit" and b["agent"]["status"] == "ok" and b["blender"]["value"] == "wartet auf den PC" and b["blender"]["status"] == "ok" and b["upload"]["value"] == "wartet auf Videos", b
+assert "Marble Mill" in b["blender"]["info"], b["blender"]
+assert next(c for c in e["kanaele"] if c["id"] == "stadt")["ueber"] == "Tiny Town Tales" and not next(c for c in e["kanaele"] if c["id"] == "nische")["ueber"]
+b, e = pcbahn(True, skripte=1, geplant=2)
+assert b["agent"]["value"] == "1 Skript bereit" and b["blender"]["value"] == "dein PC" and b["upload"]["value"] == "2 geplant", b
+b, e = pcbahn(True, skripte=0)
+assert b["agent"]["status"] == "warn" and b["agent"]["value"] == "keine Skripte" and b["blender"]["value"] == "dein PC", b
+b, e = pcbahn(False, skripte=5)
+assert b["agent"]["status"] == "ok" and b["blender"]["status"] == "off" and b["upload"]["status"] == "off", b
 # 23.12.2026: Schiefstadt baut der Server, ohne PC und ohne Freigabe; Gewinner und Urteil stehen in der Station „Lernen“
 gw = {"familie": "schief-0002-x", "titel": "Haus auf dem Rücken", "aufrufe": 12000, "varianten": 0}
 bahn = lambda **k: {n["id"]: n for n in next(l for l in ablauf.build(dict(d6, xk={"schief": {"connected": True, "channel": {"title": "Schiefstadt"}}},
@@ -112,8 +144,13 @@ um = ablauf.build(dict(d6, relax_channel=dict(d6["relax_channel"], umgebaut="Kin
                        eleven={"has_key": True}, pc=[{"id": "kindheit", "server": "ps1", "lang": True, "woche": 1, "tage": [6], "slots": [17], "geplant": 1}]), now)
 ids = [c["id"] for c in um["kanaele"]]
 assert "wissen" not in ids and {"pxen", "kindheit"} <= set(ids) and um["alte"][-1]["name"] == "Pixelkörper" and "wissen" not in [l["id"] for l in um["lanes"]], ids
+# 24.12.2026: auch Pixel Body ist umgebaut (Size Ladder): keine eigene Bahn mehr, steht bei den alten Kanälen
+r6 = d6["relax_channel"]
+ub = ablauf.build(dict(d6, relax_channel=dict(r6, umgebaut="Kindheit ungekürzt", pxen=dict(r6["pxen"], umgebaut="3D-Vergleiche"))), now)
+assert "pxen" not in [c["id"] for c in ub["kanaele"]] + [l["id"] for l in ub["lanes"]] and [a["name"] for a in ub["alte"][-2:]] == ["Pixelkörper", "Pixel Body"], ub["alte"]
+assert "Pixel Body" in {n["id"]: n for n in next(l for l in ub["lanes"] if l["id"] == "nische")["nodes"]}["kanal"]["info"]
 kn = {n["id"]: n for n in next(l for l in um["lanes"] if l["id"] == "kindheit")["nodes"]}
-assert list(kn) == ["agent", "bauen", "stimme", "upload", "kanal"] and kn["stimme"]["name"] == "Stimme Alma" and kn["agent"]["value"] == "alle zwei Wochen", kn
+assert list(kn) == ["agent", "bauen", "stimme", "upload", "kanal"] and kn["stimme"]["name"] == "Enniah" and kn["agent"]["value"] == "alle 2 Wo.", kn
 assert "jeder zweite Sonntag, 17 Uhr" in kn["upload"]["info"], kn["upload"]
 
 # 7. Verlauf merkt sich alle Kanäle (Summe auf der Startseite)

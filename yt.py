@@ -99,10 +99,14 @@ ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 REPLY_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 
 
-def analytics_auth_url(client_id, redirect_uri, state):
+# Freigabe der Zahlen eines weiteren Kanals (dranbleiben.py, 24.12.2026): nur lesen, dazu der Name des Kanals, damit der richtige gewählt wurde.
+ZAHLEN_SCOPE = ANALYTICS_SCOPE + " https://www.googleapis.com/auth/youtube.readonly"
+
+
+def analytics_auth_url(client_id, redirect_uri, state, scope=None):
     return "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": client_id, "redirect_uri": redirect_uri, "response_type": "code",
-        "scope": ANALYTICS_SCOPE + " " + REPLY_SCOPE, "access_type": "offline", "prompt": "consent", "state": state,
+        "scope": scope or ANALYTICS_SCOPE + " " + REPLY_SCOPE, "access_type": "offline", "prompt": "consent select_account" if scope else "consent", "state": state,
     })
 
 
@@ -126,13 +130,25 @@ def _analytics(cfg):
 
 
 def analytics_summary(cfg, start, end):
-    """Je Video: Aufrufe, Ø Wiedergabedauer (s), Ø angesehener Anteil (%) und neue Abos durch das Video."""
-    rows = _analytics(cfg).query(
-        ids="channel==MINE", startDate=start, endDate=end, dimensions="video",
-        metrics="views,averageViewDuration,averageViewPercentage,subscribersGained", sort="-views", maxResults=200,
-    ).execute().get("rows", [])
+    """Je Video: Aufrufe, Ø Wiedergabedauer (s), Ø angesehener Anteil (%), neue Abos durch das Video und wie viele weitergeschaut haben (%).
+
+    „weiter_pct“ (24.12.2026, Idee aus der zweiten Meinung) = engagedViews / views. YouTube zählt bei Shorts jeden Start als Aufruf,
+    engagedViews nur, wenn jemand dranbleibt. Das ist nicht genau „Angesehen oder weggewischt“ aus YouTube Studio (gibt es nicht per
+    Schnittstelle), zeigt aber dasselbe: wie gut der Anfang hält."""
+    grund = "views,averageViewDuration,averageViewPercentage,subscribersGained"
+
+    def frage(metriken):
+        return _analytics(cfg).query(ids="channel==MINE", startDate=start, endDate=end, dimensions="video", metrics=metriken,
+                                     sort="-views", maxResults=200).execute().get("rows", [])
+    try:
+        rows = frage(grund + ",engagedViews")
+    except Exception as e:  # noqa: BLE001
+        if getattr(getattr(e, "resp", None), "status", 0) != 400:
+            raise
+        rows = frage(grund)      # YouTube kennt die Zahl gerade nicht: lieber der Rest als gar nichts
     return {r[0]: {"a_views": int(r[1]), "avg_dur": round(float(r[2]), 1), "avg_pct": round(float(r[3]), 1),
-                   "subs_gained": int(r[4]) if len(r) > 4 else None}
+                   "subs_gained": int(r[4]) if len(r) > 4 else None,
+                   "weiter_pct": round(min(100.0, 100 * float(r[5]) / float(r[1])), 1) if len(r) > 5 and float(r[1]) > 0 else None}
             for r in rows}
 
 

@@ -1,6 +1,8 @@
 {
  "datei": "nische-0001-tallest-things",
  "titel": "From a golf ball to the tallest volcano 🌋",
+ "titel_b": "How small are you next to a volcano? 🌋",
+ "anfang_b": {"satz": "You are about to feel very *small*.", "haken": "You are really tiny."},
  "haken": "How small are you, really?",
  "haken_satz": "How *small* are you, really?",
  "beschreibung": "True heights side by side: golf ball, human, giraffe, Statue of Liberty, Eiffel Tower, Burj Khalifa, Mount Everest and Olympus Mons on Mars. Every step keeps the real proportions.\n\nWhich one surprised you most?\n\nMountains are shown from sea level (Everest) and from the surrounding plains (Olympus Mons). Shapes simplified. Animated by us in Blender, voice is synthetic. Sources: National Park Service, Eiffel Tower official site, The Skyscraper Museum, Britannica, NASA.",

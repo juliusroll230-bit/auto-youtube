@@ -9,6 +9,7 @@ import time
 import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import melden  # noqa: E402
 import stimme  # noqa: E402
 
 BEHALTEN = 14 * 86400
@@ -27,6 +28,7 @@ def schicken(ordner, name):
         daten = json.load(f)
     with open(os.path.join(ordner, name + ".mp4"), "rb") as f:
         koerper, typ = paket(daten, f.read())
+    melden.sage("schickt", daten.get("kanal") or "durchblick", name, daten.get("titel") or "")
     code, antwort = stimme.fragen("/api/pc/inbox", koerper, typ, 900)
     print(f"{name}: " + {201: "angekommen", 409: "war schon da"}.get(code, f"Fehler {code}, {antwort.get('fehler', '')}"), flush=True)
     return code in (201, 409)

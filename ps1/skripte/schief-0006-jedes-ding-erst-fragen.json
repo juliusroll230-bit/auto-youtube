@@ -1,6 +1,8 @@
 {
  "datei": "schief-0006-jedes-ding-erst-fragen",
  "titel": "Hier musst du jedes Ding erst fragen 🚲",
+ "titel_b": "Was wäre, wenn du dein Fahrrad erst fragen musst? 🚲",
+ "anfang_b": {"satz": "Frag hier jedes Ding, *bevor* du es anfasst."},
  "beschreibung": "Welches Ding bei dir wäre sauer auf dich? Schreib es in die Kommentare.\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
  "tags": [
   "in dieser stadt",

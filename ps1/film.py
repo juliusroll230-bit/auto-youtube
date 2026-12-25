@@ -276,11 +276,12 @@ def baue(d, ordner, tts=None, cfg=None, seiten=None):
             _wav(wav, ton.mische_lang(x, dauer, film["szenen"], d.get("musik", "warm"), nummer(d)) if quer else ton.mische(x, dauer, film["szenen"], d.get("musik", "light"), nummer(d)))
         zeichne(film, range(round(dauer * FPS)), tmp, seite, seiten, **({"groesse": QUER, "stueck": FPS * 20} if quer else {}))
         _packen(tmp, wav, ziel, quer)
-    if quer:
-        with open(ziel[:-4] + ".json", "w", encoding="utf-8") as f:
-            json.dump({"kapitel": kapitel(film["szenen"], d.get("sprache")), "dauer": dauer}, f, ensure_ascii=False)
-        if d.get("thumb"):
-            thumb(d, ziel[:-4] + ".jpg")
+    texte = (f if d.get("fest") else d)["szenen"]            # wann welcher Satz kommt: für „Hier schalten die Leute ab“ (dranbleiben.py)
+    with open(ziel[:-4] + ".json", "w", encoding="utf-8") as aus:
+        json.dump({**({"kapitel": kapitel(film["szenen"], d.get("sprache"))} if quer else {}), "dauer": dauer,
+                   "saetze": [[round(z["a"], 2), s["text"].replace("*", "")] for z, s in zip(film["zeilen"] if d.get("fest") else zeilen, texte)]}, aus, ensure_ascii=False)
+    if quer and d.get("thumb"):
+        thumb(d, ziel[:-4] + ".jpg")
     return ziel
 
 

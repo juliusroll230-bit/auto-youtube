@@ -1,5 +1,5 @@
 """Blender-Kanäle auf dem PC: Skript-Prüfung, täglicher Lauf gegen einen echten Server, Auffrischen aus dem Repo (ohne Blender, ohne Netz)."""
-import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile
+import copy, glob, io, json, os, re, sys, tempfile, threading, zipfile, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TMP = tempfile.mkdtemp()
 os.environ.update(DATA_DIR=os.path.join(TMP, "data"), AUSGABE=os.path.join(TMP, "videos"))
@@ -16,15 +16,15 @@ os.environ["DURCHBLICK_SCHLUESSEL"] = di.ensure_key()
 import abgeben, bauen, einrichten, pruefen, stimme, untertitel
 
 # 1. Vorbild-Skripte sind sauber, kaputte werden erkannt
-SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json"))}
+SK = {"stadt": sorted(glob.glob(ROOT + "/pc/stadt/skripte/*.json")), "nische": sorted(glob.glob(ROOT + "/pc/vergleich/skripte/*.json")), "technik": sorted(glob.glob(ROOT + "/pc/technik/skripte/*.json"))}
 lade = lambda p: json.load(open(p, encoding="utf-8"))
-for kanal, fn in (("stadt", pruefen.stadt), ("nische", pruefen.vergleich)):
+for kanal, fn in pruefen.PRUEFER.items():
     assert SK[kanal], kanal
     for p in SK[kanal]:
         d = lade(p)
         assert d["datei"] == os.path.basename(p)[:-5], p
-        assert fn(d) == ([], []), (p, fn(d))
-s, v = lade(SK["stadt"][0]), lade(SK["nische"][0])
+        assert fn(d)[0] == [] and (kanal == "technik" or fn(d)[1] == []), (p, fn(d))
+s, v, w = lade(SK["stadt"][0]), lade(SK["nische"][0]), lade(SK["technik"][0])
 
 
 def kaputt(d, fn, aendern):
@@ -40,6 +40,26 @@ assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0]["figuren"][0].update(tu
 assert kaputt(s, pruefen.stadt, lambda d: d["szenen"][0]["figuren"][0].update(wer="niemand"))
 assert kaputt(v, pruefen.vergleich, lambda d: d["dinge"].reverse())
 assert kaputt(v, pruefen.vergleich, lambda d: d.update(quellen=[]))
+# Machine Marrow (24.12.2026): das Modell kommt ganz aus dem Skript, darum prüft pruefen.technik jedes Teil und jede Bewegung
+beispiel = lambda art: next(t for z in w["szenen"] for t in z.get("tut") or [] if t["art"] == art)
+for name, aendern in {
+    "unbekannte Form": lambda d: d["teile"][0].update(form="toaster"),
+    "Maß fehlt": lambda d: d["teile"].append({"id": "x1", "form": "rolle", "r": 1}),
+    "Teil doppelt": lambda d: d["teile"].append(dict(d["teile"][0])),
+    "hängt an einem Teil, das es nicht gibt": lambda d: d["teile"][0].update(an="geist"),
+    "unbekannte Bewegung": lambda d: d["szenen"][1].setdefault("tut", []).append({"teil": d["teile"][0]["id"], "art": "explodiert"}),
+    "bewegt ein Teil, das es nicht gibt": lambda d: d["szenen"][1].setdefault("tut", []).append({"teil": "geist", "art": "dreht", "tempo": 1}),
+    "unbekannter Strom": lambda d: d["szenen"][1].setdefault("stroeme", []).append({"was": "lava", "weg": [[0, 0, 0], [1, 0, 0]]}),
+    "Schild zu lang": lambda d: d["szenen"][1].update(schilder=[{"text": "viel zu langer Text für ein Schild", "teil": d["teile"][0]["id"]}]),
+    "Kamera auf nichts": lambda d: d["szenen"][1].update(kamera={"auf": "geist", "weit": 5}),
+    "eine Quelle": lambda d: d.update(quellen=d["quellen"][:1]),
+    "Link im Text": lambda d: d.update(beschreibung="Mehr auf www.beispiel.de"),
+    "kein Dateiname von hier": lambda d: d.update(datei="stadt-0001-x"),
+    "zu wenig Text": lambda d: d.update(szenen=d["szenen"][:2]),
+    "am Anfang bewegt sich nichts": lambda d: [x.update(ab=0.5) for x in d["szenen"][0]["tut"]],
+}.items():
+    assert kaputt(w, pruefen.technik, aendern), name
+assert any("Wendung" in x or "wendung" in x for x in pruefen.technik({**w, "szenen": [{k: v2 for k, v2 in z.items() if k != "wendung"} for z in w["szenen"]]})[1])
 print("prüfung ok")
 
 # 2. Stimme und Vorrat: nur mit Schlüssel, leere und falsche Anfragen sauber abgewiesen
@@ -68,7 +88,7 @@ pc_stimme._piper = lambda a, tts: piper.append(1) or {"piper": True}
 frage = {"stimme": "english", "tempo": 0.84, "kanal": "stadt", "saetze": [{"text": "Hello."}, {"text": "Quack!", "hoehe": 1.25}]}
 d = pc_stimme.sprechen(frage, None, {"eleven_key": "k"})
 assert d["rate"] == 24000 and len(d["zeiten"]) == 2 and abs(d["zeiten"][1][1] - d["zeiten"][1][0] - 0.8) < 0.01 and not piper, d["zeiten"]
-assert rufe == [("JBFqnCBsd6RMkjVDRZzb", 1.12, "en"), ("JBFqnCBsd6RMkjVDRZzb", 0.9, "en")], rufe
+assert rufe == [("cVd39cx0VtXNC13y5Y7z", 1.12, "en"), ("cVd39cx0VtXNC13y5Y7z", 0.9, "en")], rufe
 for f, c in ((dict(frage, kanal=""), {"eleven_key": "k"}), (dict(frage, kanal=["x"]), {"eleven_key": "k"}), (frage, {"eleven_key": "k", "stimmen_ziele": ["haupt"], "stimmen_bekannt": ["haupt", "stadt"]})):
     assert pc_stimme.sprechen(f, None, c) == {"piper": True}
 def wartet(c):
@@ -89,6 +109,12 @@ print("stimme und stand ok")
 
 # 3. Täglicher Lauf: rendert bis der Vorrat reicht, gibt ab, macht nichts doppelt, überspringt Kaputtes
 bauen.SKRIPTE, bauen.STAND = os.path.join(TMP, "skripte"), os.path.join(TMP, "stand.json")
+bauen.SICHERUNG = os.path.join(TMP, "sicherung")
+# je Kanal ein Skript in einem eigenen Ordner: der Test hängt nicht davon ab, wie viele echte Skripte gerade daliegen
+bauen.HIER = os.path.join(TMP, "pc")
+for k, ordner in (("stadt", "stadt"), ("nische", "vergleich"), ("technik", "technik")):
+    os.makedirs(os.path.join(bauen.HIER, ordner, "skripte"))
+    shutil.copy(SK[k][0], os.path.join(bauen.HIER, ordner, "skripte"))
 laeufe = []
 
 
@@ -107,12 +133,33 @@ def rendern(kanal, *extra):
 bauen.rendern = rendern
 sys.argv = ["bauen.py", "--hoechstens", "30"]
 assert bauen.main() == 0
-n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische")}
+n = {k: sum(x.startswith(k) for x in laeufe) for k in ("kugeln", "stadt", "nische", "technik")}
 stand = stimme.fragen("/api/pc/stand", b"{}")[1]["kanaele"]
 assert stand["kugeln"]["vorrat"] == bauen.TAGE * stand["kugeln"]["pro_tag"] == n["kugeln"] - 1, (n, stand["kugeln"])
-assert n["stadt"] == len(SK["stadt"]) and n["nische"] == len(SK["nische"])
+assert n["stadt"] == n["nische"] == n["technik"] == 1, n
 assert len(laeufe) == len(set(laeufe)), "nichts doppelt"
 assert not glob.glob(bauen.AUSGABE + "/*.mp4") and len(glob.glob(bauen.AUSGABE + "/abgegeben/*.mp4")) == len(laeufe) - 1
+# die Zentrale weiß, was der PC macht: das letzte Video bleibt stehen, der Lauf ist fertig
+import base64, melden, pc_status
+from PIL import Image
+jetzt = pc_status.zeigen()
+assert jetzt["zustand"] == "fertig" and not jetzt["live"] and jetzt["titel"].startswith("Test ") and jetzt["datei"] in laeufe, jetzt
+bilder = os.path.join(TMP, "probe-bilder")
+assert melden.lage(bilder) == (0, 0, "", None), "Ordner fehlt noch"
+os.makedirs(bilder)
+json.dump({"von": 4, "titel": "Kugeln, live"}, open(os.path.join(bilder, melden.LIVE), "w", encoding="utf-8"))
+for i in (1, 2):
+    Image.new("RGB", (540, 960), "red").save(os.path.join(bilder, f"{i:04d}.jpg"))
+with melden.Melder("kugeln", "kugeln-0099", bilder) as m:
+    for _ in range(100):
+        if m.zuletzt:
+            break
+        threading.Event().wait(0.05)
+jetzt = pc_status.zeigen()
+assert jetzt["live"] and jetzt["prozent"] == 50 and jetzt["titel"] == "Kugeln, live" and jetzt["vorschau"] and jetzt["kanal"] == "kugeln", jetzt
+alt, stimme.ZENTRALE = stimme.ZENTRALE, "http://127.0.0.1:9"
+assert melden.sage("rendert", "kugeln", "kugeln-0099") is False, "Zentrale aus: kein Fehler, nur keine Anzeige"
+stimme.ZENTRALE = alt
 vorher = len(laeufe)
 assert bauen.main() == 0 and len(laeufe) == vorher, "zweiter Lauf baut nichts, solange der Vorrat reicht"
 assert stand["kugeln"]["nummer"] == max(int(x[-4:]) for x in laeufe if x.startswith("kugeln"))
@@ -124,7 +171,7 @@ bauen.main()
 assert laeufe[vorher:] == ["stadt-0002-test"], laeufe[vorher:]
 # stand.json für die Agenten: Vorrat und Gewinner je Kanal, kein Schlüssel
 st = json.load(open(bauen.STAND, encoding="utf-8"))
-assert set(st) == {"kugeln", "stadt", "nische"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
+assert set(st) == {"kugeln", "stadt", "nische", "technik"} and set(st["stadt"]) == {"name", "vorrat", "pro_tag", "gewinner", "titel"} and os.environ["DURCHBLICK_SCHLUESSEL"] not in open(bauen.STAND, encoding="utf-8").read()
 # Video liegt schon in der Zentrale (Abbruch nach dem Hochladen): gilt als abgegeben
 rendern("stadt", "--skript", "stadt-0002-test.json")
 assert abgeben.alle(bauen.AUSGABE) == 0
@@ -223,4 +270,22 @@ assert np.isfinite(lautheit.angleichen(np.zeros((sr, 2)), sr)).all(), "Stille bl
 import klang
 y = klang.mischen(np.sin(2 * np.pi * 220 * t[:3 * sr]) * 0.3, sr, 4.0, [0, 2.0], 7, "tension", [1.0], 3.0)
 assert abs(lautheit.lufs(y, sr) + 14) < 0.3, lautheit.lufs(y, sr)
+
+# Geräusche zum Bild (24.12.2026): kommen aus den Bewegungen im Skript, nie eine Szene lang mehrfach dasselbe
+import technik.geraeusche as ger
+sz = [{"tut": [{"teil": "a", "art": "faehrt", "nach": [1, 0, 0], "ab": 0.1, "dauer": 0.8}, {"teil": "b", "art": "faehrt", "nach": [1, 0, 0], "ab": 0.15, "dauer": 0.8}]},
+      {"tut": [{"teil": "c", "art": "dreht", "tempo": 2.0}, {"teil": "d", "art": "dreht", "tempo": 1.0}], "stroeme": [{"was": "wasser"}, {"was": "wasser"}, {"was": "strom"}]},
+      {"tut": [{"teil": f"t{i}", "art": "da", "ab": i * 0.05} for i in range(40)]}, {}]
+e = ger.ereignisse(sz, [0.0, 2.0, 4.0, 6.5], [2.0, 4.0, 6.5, 7.0])
+arten = [x[0] for x in e]
+assert (arten.count("wusch"), arten.count("klack"), arten.count("brummen"), arten.count("wasser")) == (1, 1, 1, 1) and 3 <= arten.count("tick") <= ger.MAX_TICKS, e
+assert next(x for x in e if x[0] == "brummen")[1:] == (2.0, 4.0, 2.0) and next(x for x in e if x[0] == "klack")[1] == 0.9, e
+g = ger.spur(sz, [0.0, 2.0, 4.0, 6.5], [2.0, 4.0, 6.5, 7.0], 7 * sr, sr, 5)
+assert len(g) == 7 * sr and 0.05 < np.abs(g).max() < 0.4 and np.abs(g[int(1.4 * sr):int(1.9 * sr)]).max() == 0 and np.abs(g[int(6.6 * sr):]).max() == 0, "Geräusche nur, wo etwas passiert"
+for p in SK["technik"][:3]:
+    d = lade(p)
+    k = len(d["szenen"])
+    assert ger.ereignisse(d["szenen"], [3.0 * i for i in range(k)], [3.0 * i + 3 for i in range(k)]), p
+y = klang.mischen(np.sin(2 * np.pi * 220 * t[:3 * sr]) * 0.3, sr, 4.0, [0, 2.0], 7, "tension", [1.0], 3.0, g[:4 * sr])
+assert abs(lautheit.lufs(y, sr) + 14) < 0.3 and np.isfinite(y).all(), lautheit.lufs(y, sr)
 print("pc ok")

@@ -341,13 +341,13 @@ def digest(store, items=None, vorbilder=None, trends=None):
         if age > 21 or it.get("kind") == "clip":
             continue
         f = it.get("features") or {}
-        rows.append((age, it.get("title", "")[:70], it.get("views"), it.get("avg_pct"), f.get("uhrzeit", ""), f.get("video_typ") or it.get("niche", ""),
+        rows.append((age, it.get("title", "")[:70], it.get("views"), it.get("avg_pct"), None if it.get("lang") else it.get("weiter_pct"), f.get("uhrzeit", ""), f.get("video_typ") or it.get("niche", ""),
                      "lang" if it.get("lang") else "Short"))
     rows.sort(key=lambda r: r[0])
     lines = [f"Videos der letzten 21 Tage (neueste zuerst): {len(rows)}"]
-    for age, title, views, avg, hour, typ, kind in rows[:45]:
+    for age, title, views, avg, weiter, hour, typ, kind in rows[:45]:
         lines.append(f"- vor {age:.1f} T | {kind} | {typ} | {hour} | Aufrufe {views if views is not None else '?'} | Ø angesehen "
-                     f"{avg if avg is not None else '?'} % | {title}")
+                     f"{avg if avg is not None else '?'} %{f' | schauen weiter {weiter} %' if weiter is not None else ''} | {title}")
     seen = {(r[0] // 1) for r in rows}
     gaps = sum(1 for d in range(0, 7) if d not in seen)
     lines.append(f"Tage in den letzten 7 ohne Upload: {gaps}")
@@ -376,7 +376,7 @@ def _small(d, keys):
 # ---- Team laufen lassen ------------------------------------------------------------------------------------------
 
 CHANNELS_SOURCE = lambda: []   # vom Server gesetzt: Liste der Kanäle aus der Ablauf-Übersicht (ablauf.kanaele)
-PLUGGABLE = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick", "kugeln", "stadt", "nische", "schief", "reich", "rich", "kindheit")
+PLUGGABLE = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick", "kugeln", "stadt", "nische", "technik", "schief", "reich", "rich", "kindheit")
 
 
 def settings(cfg):

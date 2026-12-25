@@ -4,8 +4,11 @@ Julius trägt in der Zentrale (Kanal > „Stimme von ElevenLabs“) den API-Schl
 (aus der Voice Library, „Copy voice ID“, oder dem Link elevenlabs.io/app/voice-lab/…/<ID>). Optional eine
 zweite Stimme für Geschichten. Klappt etwas nicht (Schlüssel falsch, Guthaben leer, kein Netz), spricht auf dem Hauptkanal und
 auf Tiny Town Tales wieder Piper. Die neuen Kanäle (stimmen.PC) warten stattdessen: Julius 23.12.2026, nie die Ersatz-Stimme.
-Seit 24.12.2026 spricht Flash v2.5: halber Preis, damit das Monats-Guthaben für alle Kanäle reicht. Jeder Satz wird 10 Tage gemerkt,
+Seit 24.12.2026 spricht Flash v2.5: halber Preis, damit das Monats-Guthaben für alle Kanäle reicht. Jeder Satz wird MERKEN_TAGE gemerkt,
 ein abgebrochenes Video kostet beim nächsten Versuch also nichts doppelt.
+Alle Stimmen klingen fröhlich und lebhaft (Julius 24.12.2026: „die Zuschauer müssen merken, dass die glücklich sind“): LEBHAFT, dazu die Auswahl
+in stimmen.py. Gemessen an einem Testsatz: die Tonhöhe bewegt sich 1,5 bis fast 2 Mal so stark wie vorher, so viel wie bei v4 mit [excited], das doppelt
+kostet. Über einen ganzen Short sind es etwa 30 % mehr und deutlich weniger Pausen.
 Der Schlüssel steht nur in der Config auf dem Server, nie im Repo.
 ElevenLabs geht vor Fish Audio, wenn beide eingerichtet sind.
 """
@@ -26,6 +29,8 @@ URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_{ra
 MODEL = "eleven_flash_v2_5"        # 0,5 Credits je Zeichen (Multilingual v2 kostet 1)
 MIT_SPRACHE = ("eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3")   # nur diese nehmen language_code an, andere melden damit einen Fehler
 MERKEN, MERKEN_TAGE = None, 21     # Ordner für schon gesprochene Sätze (setzt der Server); die Shorts aus langen Geschichten sprechen sie noch einmal
+LEBHAFT = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True}      # bis 23.12.2026: stability 0.45, style 0.15 (ruhig)
+TEMPO = {"WHaUUVTDq47Yqc9aDbkH": 1.12}      # Enniah spricht von sich aus langsam
 SRC_RATE = 24000                   # pcm_24000 gibt es in allen Tarifen
 SPEED_RANGE = (0.7, 1.2)           # mehr erlaubt die API nicht
 PAUSE = 3                          # Sekunden bis zum zweiten Versuch
@@ -47,8 +52,7 @@ def voice_id(text):
 def body(text, speed=1.0, language="de"):
     lo, hi = SPEED_RANGE
     return {"text": zahlen.ausgeschrieben(text, language), "model_id": MODEL, **({"language_code": language} if MODEL in MIT_SPRACHE else {}),
-            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15,
-                               "use_speaker_boost": True, "speed": round(min(hi, max(lo, speed)), 2)}}
+            "voice_settings": {**LEBHAFT, "speed": round(min(hi, max(lo, speed)), 2)}}
 
 
 def decode(data, rate):
@@ -93,7 +97,7 @@ def _holen(b, key, voice, timeout):
 
 def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
     """Spricht einen Satz und gibt float32-Samples mit der Abtastrate rate zurück."""
-    b = body(text, speed, language)
+    b = body(text, speed * TEMPO.get(voice, 1), language)
     datei = MERKEN and os.path.join(MERKEN, hashlib.sha1(json.dumps([voice, b], sort_keys=True).encode()).hexdigest() + ".pcm")
     if datei and os.path.exists(datei):
         with open(datei, "rb") as f:
@@ -101,12 +105,27 @@ def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
     data = _holen(b, key, voice, timeout)
     if len(data) < 200:
         raise Wartet("ElevenLabs: kein Ton bekommen")
+    if stockt(data, b["text"]):        # einmal neu und etwas ruhiger, das klingt dann sauber
+        try:
+            neu = _holen({**b, "voice_settings": {**b["voice_settings"], "stability": 0.5}}, key, voice, timeout)
+            data = neu if len(neu) >= 200 and not stockt(neu, b["text"]) else data
+        except RuntimeError:
+            pass
     if datei:
         os.makedirs(MERKEN, exist_ok=True)
         with open(datei + ".neu", "wb") as f:
             f.write(data)
         os.replace(datei + ".neu", datei)
     return decode(data, rate)
+
+
+def stockt(data, text):
+    """Lebhafte Stimmen hängen selten mitten im Satz fest („Sie hängen ihn … ihn an“). Ohne Satzzeichen dazwischen ist über eine halbe Sekunde Stille so ein Hänger."""
+    if re.search(r"[.!?,;:–…-]\s", text.strip()):
+        return False
+    x = np.abs(np.frombuffer(data[:len(data) // 2 * 2], dtype="<i2").astype(np.float32) / 32768)
+    laut = np.flatnonzero(x > 0.02)
+    return len(laut) > 1 and float(np.diff(laut).max()) > 0.5 * SRC_RATE
 
 
 def aufraeumen(jetzt=None):

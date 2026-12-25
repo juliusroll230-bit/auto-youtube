@@ -1,16 +1,16 @@
 {
- "videos": 166,
- "median": 839,
+ "videos": 171,
+ "median": 837,
  "titel_muster": [
   {
    "value": "Was passiert, wenn …?",
-   "videos": 20,
+   "videos": 21,
    "median": 899,
    "faktor": 1.07
   },
   {
    "value": "Warum …?",
-   "videos": 62,
+   "videos": 65,
    "median": 882,
    "faktor": 1.05
   },
@@ -28,7 +28,7 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 49,
+   "videos": 50,
    "median": 562,
    "faktor": 0.67
   },
@@ -47,22 +47,16 @@
  ],
  "themenfeld": [
   {
+   "value": "Alltagsgeschichte (ausgedacht)",
+   "videos": 18,
+   "median": 973,
+   "faktor": 1.16
+  },
+  {
    "value": "Körper & Sinne",
    "videos": 63,
    "median": 890,
    "faktor": 1.06
-  },
-  {
-   "value": "Alltagsgeschichte (ausgedacht)",
-   "videos": 17,
-   "median": 862,
-   "faktor": 1.03
-  },
-  {
-   "value": "Natur & Erde",
-   "videos": 10,
-   "median": 758,
-   "faktor": 0.9
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -71,10 +65,16 @@
    "faktor": 0.86
   },
   {
+   "value": "Natur & Erde",
+   "videos": 11,
+   "median": 722,
+   "faktor": 0.86
+  },
+  {
    "value": "Sonstiges",
-   "videos": 37,
-   "median": 681,
-   "faktor": 0.81
+   "videos": 40,
+   "median": 721,
+   "faktor": 0.86
   },
   {
    "value": "Technik & Alltag",
@@ -98,9 +98,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 90,
+   "videos": 95,
    "median": 868,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "ohne",
@@ -111,16 +111,10 @@
  ],
  "hook_art": [
   {
-   "value": "Zahl/Rekord",
-   "videos": 12,
-   "median": 877,
-   "faktor": 1.05
-  },
-  {
    "value": "Frage an dich",
-   "videos": 80,
-   "median": 882,
-   "faktor": 1.05
+   "videos": 83,
+   "median": 890,
+   "faktor": 1.06
   },
   {
    "value": "Ich-Moment",
@@ -135,10 +129,16 @@
    "faktor": 1.0
   },
   {
+   "value": "Zahl/Rekord",
+   "videos": 13,
+   "median": 836,
+   "faktor": 1.0
+  },
+  {
    "value": "Regel/Countdown",
-   "videos": 38,
-   "median": 718,
-   "faktor": 0.86
+   "videos": 39,
+   "median": 700,
+   "faktor": 0.84
   },
   {
    "value": "Aussage",
@@ -156,9 +156,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 138,
+   "videos": 143,
    "median": 867,
-   "faktor": 1.03
+   "faktor": 1.04
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -183,17 +183,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
+   "views": 1108,
+   "typ": "Erzählte Geschichte",
+   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Schule: 60 Sekunden bis zur Glocke 🔔",
    "views": 1103,
    "typ": "Horror",
    "skript": "seed/0305-horror-block-schule-sechzig-sekunden.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum nimmt Papa jeden Morgen den langen Weg? 🚶",
-   "views": 1099,
-   "typ": "Erzählte Geschichte",
-   "skript": "seed/0485-geschichte-block-papa-langer-weg.json",
    "welt": "Blockwelt"
   },
   {
@@ -211,17 +211,17 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+   "views": 1084,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0490-erklaert-block-kalte-dusche.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Was passiert, wenn du nie wieder duschst? 🚿",
    "views": 1071,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "In dieser Stadt gibt jeder jedem Baum die Hand 🌳",
-   "views": 1064,
-   "typ": "Trend-Witz",
-   "skript": "seed/0481-witz-block-stadt-baeume-haende.json",
    "welt": "Blockwelt"
   }
  ],
@@ -246,6 +246,13 @@
    "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json"
+  },
+  {
+   "slug": "erklaert-block-kalte-dusche",
+   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
+   "views": 1084,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0490-erklaert-block-kalte-dusche.json"
   },
   {
    "slug": "erklaert-block-nie-wieder-duschen",
@@ -288,15 +295,8 @@
    "views": 1023,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
-  },
-  {
-   "slug": "witz-block-stadt-zehntausend-schritte",
-   "title": "In dieser Stadt zählt jeder 10.000 Schritte 👟",
-   "views": 1014,
-   "typ": "Trend-Witz",
-   "skript": "seed/0445-witz-block-stadt-zehntausend-schritte.json"
   }
  ],
- "updated_at": "2026-12-24T01:30:37+00:00",
+ "updated_at": "2026-12-25T01:23:56+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

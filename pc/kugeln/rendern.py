@@ -464,7 +464,7 @@ def main():
     print(f"{name}: {art} {duell or ''}, {bilder} Bilder, {e['ende']:.1f} s, {e['n']} Kugeln, Farben {farben}, Melodie {melodie}, Rechnen {time.time() - t0:.0f} s", flush=True)
     sz = Szene(a, laeufe, farben, text, sieger)
     basis.einstellen(sz.s, a, bilder)
-    basis.bilder(sz.s, a, ordner, bilder, sz.bild)
+    basis.bilder(sz.s, a, ordner, bilder, sz.bild, text["titel"])
     if a.bilder:
         return
     text = {k: v for k, v in text.items() if k not in ("namen", "sieg")}

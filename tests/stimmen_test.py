@@ -14,9 +14,12 @@ assert not stimmen.plugged({"stimmen_ziele": ["en"]}, "haupt")
 # erst jede Stimme einmal, dann nach Aufrufen
 spec = {"niche": "Fakten"}
 seen = {stimmen.choose("haupt", spec, {}, n)["name"] for n in range(2)}
-assert seen == {"Marius", "Leo"} or len(seen) >= 1
-sc = {"stimme_el": {"Marius": {"videos": 9, "mu": 2.0, "sd": 0.05, "score": 2.0},
-                    "Leo": {"videos": 9, "mu": -1.0, "sd": 0.05, "score": 0.3}}}
-assert all(stimmen.choose("haupt", spec, sc, n)["name"] == "Marius" for n in range(20))
-assert stimmen.choose("en", {"niche": "Erzählung"}, {}, 0)["name"] in ("George", "Alan", "Liam")
+assert seen <= {"Basti Boom", "Finn"}, seen
+sc = {"stimme_el": {"Basti Boom": {"videos": 9, "mu": 2.0, "sd": 0.05, "score": 2.0},
+                    "Finn": {"videos": 9, "mu": -1.0, "sd": 0.05, "score": 0.3}}}
+assert all(stimmen.choose("haupt", spec, sc, n)["name"] == "Basti Boom" for n in range(20))
+assert stimmen.choose("en", {"niche": "Erzählung"}, {}, 0)["name"] in ("Hope", "Marcus")
+# fröhliche Stimmen überall (Julius 24.12.2026): die ruhigen von früher erzählen nirgends mehr, sie sprechen nur noch Figuren
+ruhig = {"marius", "leo", "alma", "alan", "george", "liam", "alice"}
+assert not ruhig & (set(stimmen.PC.values()) | {i for lst in stimmen.TEST.values() for i in lst})
 print("ok")

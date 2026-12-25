@@ -18,11 +18,13 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gewinner  # noqa: E402
+import kanal_lernen  # noqa: E402
 
 DATEI = os.path.join(ROOT, "docs", "pc.json")
 API = "https://www.googleapis.com/youtube/v3/"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id="
 KANAELE = {"schief": ("Schiefstadt", "ps1/skripte"), "stadt": ("In this town", "pc/stadt/skripte"), "nische": ("3D-Vergleiche", "pc/vergleich/skripte"),
+           "technik": ("Maschinen von innen", "pc/technik/skripte"),
            "reich": ("Klotz und Kohle", "ps1/lang"), "rich": ("Blocky Billions", "ps1/lang")}
 SUCHE_PAUSE, STILL = 20 * 3600, 5 * 86400      # Suche höchstens einmal am Tag, neu suchen nach 5 Tagen ohne neues Video (Kanal gewechselt)
 
@@ -39,7 +41,9 @@ def skripte(ordner):
         try:
             with open(p, encoding="utf-8") as f:
                 d = json.load(f)
-            out[norm(d["titel"])] = {"name": os.path.basename(p)[:-5], "titel": d["titel"], "familie": d.get("variante_von") or os.path.basename(p)[:-5]}
+            a, b = kanal_lernen.einstieg_art(d), kanal_lernen.einstieg_art(kanal_lernen.zwei.nehmen(d, "b"))      # welcher Anfang gebaut wurde, weiß nur die Zentrale
+            for t in filter(None, (d.get("titel_b"), d["titel"])):      # hochgeladen wird einer der beiden (kanal_lernen.titel)
+                out[norm(t)] = {"name": os.path.basename(p)[:-5], "titel": t, "familie": d.get("variante_von") or os.path.basename(p)[:-5], "einstieg": a if a == b else None}
         except (OSError, ValueError, KeyError):
             continue
     return out
@@ -113,7 +117,8 @@ def main():
             out[k] = alt.get(k) or {"name": name, "gewinner": [], "urteil": gewinner.urteil([]), "liste": {}}
         print(name, len(out[k]["liste"]), "Videos,", len(out[k]["gewinner"]), "Gewinner,", out[k]["urteil"]["text"])
     with open(DATEI, "w", encoding="utf-8") as f:
-        json.dump({"stand": dt.date.today().isoformat(), "kanaele": out}, f, ensure_ascii=False, indent=1)
+        lernen = kanal_lernen.tabelle(kanal_lernen.auswerten({k: list(v["liste"].values()) for k, v in out.items() if k not in ("reich", "rich")}, now))
+        json.dump({"stand": dt.date.today().isoformat(), "lernen": lernen, "kanaele": out}, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

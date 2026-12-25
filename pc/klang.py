@@ -29,8 +29,9 @@ def lautstaerke(stimme, rate, bilder, fps):
     return np.clip(h[np.minimum((np.arange(bilder) * SR / fps).astype(int), len(h) - 1)], 0, 1)
 
 
-def mischen(stimme, rate, dauer, schnitte, seed, musik="light", worte=(), schlag=None):
-    """schnitte: Zeiten der Szenenwechsel, worte: Zeiten der Schlüsselwörter, schlag: Zeit der Wendung. Gibt Stereo (-1 bis 1)."""
+def mischen(stimme, rate, dauer, schnitte, seed, musik="light", worte=(), schlag=None, geraeusche=None):
+    """schnitte: Zeiten der Szenenwechsel, worte: Zeiten der Schlüsselwörter, schlag: Zeit der Wendung,
+    geraeusche: fertige Spur mit Geräuschen zum Bild (technik/geraeusche.py), unter der Stimme leiser. Gibt Stereo (-1 bis 1)."""
     n = int(dauer * SR) + 1
     v = np.zeros(n)
     s = _hoch(stimme, rate)
@@ -55,6 +56,8 @@ def mischen(stimme, rate, dauer, schnitte, seed, musik="light", worte=(), schlag
     if schlag:
         dazu(schlag - 0.9, audio.riser(SR, seed), 0.16)
         dazu(schlag, audio.hit(SR), 0.40)
+    if geraeusche is not None:
+        g += np.resize(geraeusche, n) * (1.0 - 0.45 * leise)
     x = 0.95 * v + m + g
     x = np.tanh(1.25 * x)
     return lautheit.angleichen(np.stack([x, x], 1), SR)

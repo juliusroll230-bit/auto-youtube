@@ -1,10 +1,36 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-25",
+ "lernen": [
+  {
+   "key": "titel",
+   "label": "Titel",
+   "values": [
+    {
+     "value": "Aussage",
+     "rel": 1.0,
+     "videos": 2,
+     "chance": null
+    }
+   ]
+  },
+  {
+   "key": "einstieg",
+   "label": "Erster Satz",
+   "values": [
+    {
+     "value": "Regel der Stadt",
+     "rel": 1.11,
+     "videos": 1,
+     "chance": null
+    }
+   ]
+  }
+ ],
  "kanaele": {
   "schief": {
    "name": "Schiefstadt",
-   "channel_id": null,
-   "gesucht": 1798039202.5545304,
+   "channel_id": "UCngaYy83SyQrYhnNss2eWkg",
+   "gesucht": 1798111427.7472372,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -12,12 +38,40 @@
     "bis": 20,
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
-   "liste": {}
+   "liste": {
+    "rQBl-i_xUM8": {
+     "name": "schief-0001-alles-faellt-nach-oben",
+     "titel": "Um sechs fällt hier alles nach oben 🙃",
+     "familie": "schief-0001-alles-faellt-nach-oben",
+     "einstieg": null,
+     "zeit": 1798056098.0,
+     "aufrufe": 1190,
+     "reif": null
+    },
+    "6i_xtc1QrMg": {
+     "name": "schief-0002-haus-auf-dem-ruecken",
+     "titel": "Hier trägt jeder sein Haus auf dem Rücken 🏠",
+     "familie": "schief-0002-haus-auf-dem-ruecken",
+     "einstieg": "Regel der Stadt",
+     "zeit": 1798124501.0,
+     "aufrufe": 1189,
+     "reif": null
+    },
+    "zqfYrkrNsqY": {
+     "name": "schief-0003-haeuser-tauschen-plaetze",
+     "titel": "Was wäre, wenn Häuser nachts umziehen? 🏠",
+     "familie": "schief-0003-haeuser-tauschen-plaetze",
+     "einstieg": null,
+     "zeit": 1798142457.0,
+     "aufrufe": 1088,
+     "reif": null
+    }
+   }
   },
   "stadt": {
    "name": "In this town",
    "channel_id": null,
-   "gesucht": 1798039202.5545304,
+   "gesucht": 1798111427.7472372,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -30,7 +84,20 @@
   "nische": {
    "name": "3D-Vergleiche",
    "channel_id": null,
-   "gesucht": 1798039202.5545304,
+   "gesucht": 1798111427.7472372,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
+  },
+  "technik": {
+   "name": "Maschinen von innen",
+   "channel_id": null,
+   "gesucht": 1798111427.7472372,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -43,7 +110,7 @@
   "reich": {
    "name": "Klotz und Kohle",
    "channel_id": null,
-   "gesucht": 1798043993.993964,
+   "gesucht": 1798120463.2307098,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -56,7 +123,7 @@
   "rich": {
    "name": "Blocky Billions",
    "channel_id": null,
-   "gesucht": 1798043993.993964,
+   "gesucht": 1798120463.2307098,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",

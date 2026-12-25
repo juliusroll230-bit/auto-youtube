@@ -15,7 +15,7 @@ Datei `ps1/skripte/schief-NNNN-kurzer-name.json` (nächste freie Nummer, vorher 
 Nicht: Horror, Tod, Waffen, echte Personen, Marken, fremde Figuren, Spielnamen („Roblox“, „Minecraft“, „PlayStation“). Keine Regel, die es im Ordner oder in `seed/` schon gibt.
 Wörter mit mehr als 12 Buchstaben meiden (der Untertitel wird sonst winzig). Kein Gedankenstrich.
 
-**Felder:** `datei` (wie die Datei), `titel` (höchstens 60 Zeichen, 1 Emoji am Ende), `beschreibung` (eine Frage an die Zuschauer, dann „Eine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.“), `tags` (8 bis 12), `sprache` „de“,
+**Felder:** `datei` (wie die Datei), `titel` (höchstens 60 Zeichen, 1 Emoji am Ende), `titel_b` (Pflicht: zweiter Titel zum selben Inhalt, aber anders gebaut, z. B. einmal „Hier …“, einmal „Was wäre, wenn …?“; die Zentrale nimmt den, der gerade besser läuft; beide müssen halten, was das Video zeigt), `anfang_b` (Pflicht: zweiter Anfang für dasselbe Video, `{"satz": "…"}`; `satz` ersetzt nur den Text der ersten Szene, höchstens 14 Wörter, **andere Art** als der erste: einmal „In dieser Stadt …“, einmal eine Frage oder ein Satz an dich (du); die Bilder und der zweite Satz bleiben, beide Anfänge müssen dazu passen; die Zentrale baut den, bei dem die Leute länger dranbleiben), `beschreibung` (eine Frage an die Zuschauer, dann „Eine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.“), `tags` (8 bis 12), `sprache` „de“,
 `frage` (eine Zeile, höchstens 80 Zeichen, wird der erste Kommentar), `musik` (light, warm, tension), `farben` (warm, mint, beere, sand, himmel), `figuren`, `szenen`, dazu bei Varianten `variante_von`.
 `leute` {tut, traegt, gefuehl, bewegt}: was die Passanten im Hintergrund im ganzen Video tun (z. B. alle tragen etwas).
 

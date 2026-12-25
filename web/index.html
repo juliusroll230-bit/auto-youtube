@@ -1484,6 +1484,20 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div class="card-b alt-l" id="altBox"></div>
       </div>
 
+      <div class="card" id="lfHit"><div class="card-b" id="lfHitBox"></div></div>
+      <div class="card" id="lfTop">
+        <div class="card-h"><div><h2>Die 5 besten Videos</h2><div class="sub">Alle Kanäle zusammen, letzte 14 Tage.</div></div></div>
+        <div class="card-b" id="lfTopBox"></div>
+      </div>
+      <div class="card" id="lfKan">
+        <div class="card-h"><div><h2>Kanäle im Vergleich</h2><div class="sub">Was gut läuft, steht oben.</div></div></div>
+        <div class="card-b" id="lfKanBox"></div>
+      </div>
+      <div class="card" id="lfDran">
+        <div class="card-h"><div><h2>Hier schalten die Leute ab</h2><div class="sub">Die neuesten Shorts. Rot ist die schwächste Stelle.</div></div></div>
+        <div class="card-b" id="lfDranBox"></div>
+      </div>
+
       <div class="hello">
         <div>
           <div class="eyebrow" id="hiDate">60 Sekunden Wissen</div>
@@ -2279,6 +2293,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         <div class="card-h"><div><h2>Kanäle, die von selbst laufen</h2><div class="sub">PC und Server bauen, die Zentrale lädt hoch</div></div></div>
         <div class="card-b" id="dbKan"></div>
       </div>
+      <div class="card" id="dbLernCard">
+        <div class="card-h"><div><h2>Was auf den neuen Kanälen zieht</h2><div class="sub" id="dbLernSub">Verglichen mit den anderen Videos desselben Kanals</div></div></div>
+        <div class="card-b"><div class="looks" id="dbLern"></div></div>
+      </div>
       <div class="card" id="dbCard">
         <div class="card-h"><div><h2>Fertige Videos</h2><div class="sub" id="dbSub">Neue Videos warten hier auf deine Freigabe</div></div></div>
         <div class="card-b" id="dbList"></div>
@@ -2459,6 +2477,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           </div>
         </div>
       </div>
+      <div class="card" id="bkCard">
+        <div class="card-h"><div><h2>Sicherungskopie</h2><div class="sub"></div></div></div>
+        <div class="card-b"><p class="muted" id="bkSub" style="margin:0"></p></div>
+      </div>
       <div class="card shc">
         <div class="card-h"><div><h2>Für TikTok und Instagram</h2><div class="sub" id="shcSub">Clip herunterladen, Text kopieren, in der App posten und hier abhaken.</div></div>
           <div class="seg" role="group" aria-label="Clips filtern"><button type="button" aria-pressed="true" data-shf="offen">Offen</button><button type="button" aria-pressed="false" data-shf="alle">Alle</button></div></div>
@@ -2529,6 +2551,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
                 <select id="firmaOn">
                   <option value="0">Pausiert</option>
                   <option value="1">An</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="miaOn">Mia auf Twitch (seit 24.12. ausgeblendet, nichts ist gelöscht)</label>
+                <select id="miaOn">
+                  <option value="0">Ausgeblendet</option>
+                  <option value="1">Zeigen</option>
                 </select>
               </div>
               <div class="field">
@@ -3095,7 +3124,17 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var views = withStats.reduce(function (a, v) { return a + (v.views || 0); }, 0);
     var pcts = d.posted.filter(function (v) { return v.avg_pct != null; });
     var durs = d.posted.filter(function (v) { return v.avg_dur != null; });
+    function weiter(von, bis) {   // Anteil, der bei Shorts dranbleibt, nach Aufrufen gewichtet, Upload vor „von“ bis „bis“ Tagen
+      var a = 0, b = 0;
+      d.posted.forEach(function (v) {
+        var t = v.posted_at ? (Date.now() - new Date(v.posted_at)) / 864e5 : -1;
+        if (v.lang || v.weiter_pct == null || !v.a_views || t < von || t >= bis) return;
+        a += v.a_views * v.weiter_pct; b += v.a_views;
+      });
+      return b ? a / b : null;
+    }
     return {
+      weiter: weiter(0, 14), weiterVor: weiter(14, 28),
       has: withStats.length > 0, views: views,
       avgPct: pcts.length ? pcts.reduce(function (a, v) { return a + v.avg_pct; }, 0) / pcts.length : null,
       avgDur: durs.length ? durs.reduce(function (a, v) { return a + v.avg_dur; }, 0) / durs.length : null
@@ -3455,7 +3494,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       picker.appendChild(b);
     });
     var one = sorted.find(function (v) { return v.video_id === S.one; });
-    $("oneSub").textContent = one.title + " · " + nf.format(one.views || 0) + " Aufrufe · " + pct(one.avg_pct) + " angesehen";
+    $("oneSub").textContent = one.title + " · " + nf.format(one.views || 0) + " Aufrufe · " + pct(one.avg_pct) + " angesehen" + (one.weiter_pct != null && !one.lang ? " · " + Math.round(one.weiter_pct) + " % schauen weiter" : "");
     $("oneLink").hidden = !ytUrl(one); if (ytUrl(one)) $("oneLink").href = ytUrl(one);
     var pts = one.curve.map(function (p) { return { x: p[0], y: p[1] * 100 }; });
     var sl = sentenceLoss(one), dur = one.duration || (one.seconds || 30);
@@ -3536,7 +3575,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       g.values.forEach(function (x) {
         col.appendChild(h("div", { cls: "lr" + (x.value === best ? " best" : "") }, [
           h("b", { text: nice(x.value) + (x.value === best ? " ★" : "") }),
-          h("span", { cls: "meta", text: (x.rel != null && g.key !== "abo" && g.key !== "abo_text" ? String(x.rel).replace(".", ",") + "× Schnitt · " : nf.format(x.score) + " · ") + x.videos + " Vid." + (x.avg_pct != null ? " · " + Math.round(x.avg_pct) + " %" : "") + (x.chance != null && g.key !== "abo" && g.key !== "abo_text" ? " · " + x.chance + " % sicher" : "") + (x.abo_1k != null && (g.key === "abo" || g.key === "abo_text") ? " · " + String(x.abo_1k).replace(".", ",") + " Abos/1.000" : "") }),
+          h("span", { cls: "meta", text: (x.rel != null && g.key !== "abo" && g.key !== "abo_text" ? String(x.rel).replace(".", ",") + "× Schnitt · " : nf.format(x.score) + " · ") + x.videos + " Vid." + (x.avg_pct != null ? " · " + Math.round(x.avg_pct) + " %" : "") + (x.weiter != null ? " · " + Math.round(x.weiter) + " % schauen weiter" : "") + (x.chance != null && g.key !== "abo" && g.key !== "abo_text" ? " · " + x.chance + " % sicher" : "") + (x.abo_1k != null && (g.key === "abo" || g.key === "abo_text") ? " · " + String(x.abo_1k).replace(".", ",") + " Abos/1.000" : "") }),
           h("div", { cls: "bar" }, [h("i", { style: "width:" + Math.max(2, Math.round(100 * val(x) / max)) + "%" })])
         ]));
       });
@@ -3544,24 +3583,26 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
   }
 
+  // Eine Spalte „was läuft besser“: Art, Faktor zum Schnitt, wie viele Videos, wie sicher
+  function lernSpalte(r) {
+    var max = r.values.reduce(function (a, x) { return Math.max(a, x.rel); }, 0) || 1;
+    var col = h("div", null, [h("h3", { text: r.label })]);
+    r.values.forEach(function (x, i) {
+      col.appendChild(h("div", { cls: "lr" + (i === 0 ? " best" : "") }, [
+        h("b", { text: x.value + (i === 0 ? " ★" : "") }),
+        h("span", { cls: "meta", text: String(x.rel).replace(".", ",") + "×" + " · " + x.videos + " Vid." + (x.chance != null ? " · " + x.chance + " % sicher" : "") }),
+        h("div", { cls: "bar" }, [h("i", { style: "width:" + Math.max(2, Math.round(100 * x.rel / max)) + "%" })])
+      ]));
+    });
+    return col;
+  }
+
   function renderKompass(d) {
     var K = d.kompass || {}, rows = K.rows || [], adv = clear($("kpAdvice")), box = clear($("kpRows"));
-    var fx = function (x) { return String(x.rel).replace(".", ",") + "×"; };
     pill($("kpStatus"), rows.length ? "live" : "warn", rows.length ? "Aktiv" : "Sammelt noch");
     (K.advice || []).forEach(function (t) { adv.appendChild(h("li", { text: t })); });
     if (!(K.advice || []).length) adv.appendChild(h("li", { cls: "meta", text: rows.length ? "Noch kein klarer Gewinner. Die App testet weiter." : "Sobald je Gruppe mindestens 4 bewertete Shorts da sind, steht hier, was am besten läuft." }));
-    rows.forEach(function (r) {
-      var max = r.values.reduce(function (a, x) { return Math.max(a, x.rel); }, 0) || 1;
-      var col = h("div", null, [h("h3", { text: r.label })]);
-      r.values.forEach(function (x, i) {
-        col.appendChild(h("div", { cls: "lr" + (i === 0 ? " best" : "") }, [
-          h("b", { text: x.value + (i === 0 ? " ★" : "") }),
-          h("span", { cls: "meta", text: fx(x) + " · " + x.videos + " Vid." + (x.chance != null ? " · " + x.chance + " % sicher" : "") }),
-          h("div", { cls: "bar" }, [h("i", { style: "width:" + Math.max(2, Math.round(100 * x.rel / max)) + "%" })])
-        ]));
-      });
-      box.appendChild(col);
-    });
+    rows.forEach(function (r) { box.appendChild(lernSpalte(r)); });
   }
 
   function renderThumbs(d) {
@@ -4825,6 +4866,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   try { ZB.range = localStorage.getItem("zbRange") || "7"; } catch (e) { /* kein Speicher */ }
   var ZB_AMP = { ok: "ok", work: "ok", warn: "warn", err: "err", off: "" };
   var ZB_WORD = { ok: "Läuft", work: "Arbeitet", warn: "Prüfen", err: "Hakt", off: "Aus" };
+  // Ohne eigenen Kanal (und ohne Ersatz) läuft noch nichts, auch wenn Skripte und PC bereit sind
+  function zbNeu(c) { return c.youtube && !c.connected && !c.ueber && (c.status === "ok" || c.status === "work"); }
+  function zbWort(c) { return zbNeu(c) ? "Verbinden" : ZB_WORD[c.status]; }
   var ZB_HUB = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#1f2b23" stroke="rgba(154, 212, 166,.45)" stroke-width="2.5"/><path d="M16 3a13 13 0 1 1-12.4 9" fill="none" stroke="#e9b872" stroke-width="2.5" stroke-linecap="round"/><text x="16" y="20.2" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Inter, system-ui">60</text></svg>';
   function zbChans(d) { return ((d && d.ablauf) || {}).kanaele || []; }
   function zbLane(d, id) {
@@ -4936,11 +4980,11 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var w2 = clear(st.querySelector(".zb-spw"));
     w2.className = "zb-spw zb-st";
     chans.forEach(function (c) {
-      var chip = h("span", { title: c.name + ": " + ZB_WORD[c.status] }, [zbDot(c.status), c.short || c.name]);
+      var chip = h("span", { title: c.name + ": " + zbWort(c) }, [zbDot(c.status), c.short || c.name]);
       chip.addEventListener("click", function () { zbOpen({ c: c }); });
       w2.appendChild(chip);
     });
-    $("zbSub").textContent = chans.length ? (chans.filter(function (c) { return !c.geplant; }).length) + " Kanäle" + (chans.some(function (c) { return c.geplant; }) ? " + " + chans.filter(function (c) { return c.geplant; }).length + " geplant" : "") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
+    $("zbSub").textContent = chans.length ? (chans.filter(function (c) { return !c.geplant && c.youtube; }).length) + " Kanäle" + (chans.some(function (c) { return c.geplant; }) ? " + " + chans.filter(function (c) { return c.geplant; }).length + " geplant" : "") + " · Stand " + fTime.format(new Date(d.updated_at || Date.now())) + " Uhr" : "Noch kein Kanal verbunden";
   }
   function zbFilterUi(d) {
     var sel = $("zbCh"), chans = zbChans(d), key = chans.map(function (c) { return c.id + c.short; }).join(",");
@@ -4961,16 +5005,22 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     return el;
   }
+  var ZB_ICO = function (x) { return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x + "</svg>"; };
+  var ZB_SOCK = {   // Bahn -> [Spalte, Bild]: wer an die Kanäle angesteckt wird
+    ki: ["zb-plug-k", ZB_ICO('<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>')],
+    stimmen: ["zb-plug-v", ZB_ICO('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')],
+    rechner: ["zb-plug-p", ZB_ICO('<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16v4"/>')]
+  };
   function zbBoard(d) {
     var board = $("zbBoard"), chans = zbChans(d);
     var shown = chans.filter(function (c) { return (!ZB.ch || c.id === ZB.ch) && (!ZB.err || c.status === "err" || c.status === "warn"); });
-    var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
+    var kiS = d.ki || {}, key = JSON.stringify([ZB.ch, ZB.err, kiS.targets, d.stimmen_ziele, zbPcAn(d), (d.pc_status || {}).live && d.pc_status.kanal, (kiS.running || {}).on, (kiS.running || {}).step, shown.map(function (c) { var l = zbLane(d, c.id) || {}; return [c.id, c.status, c.name, c.yt_alt, c.views, c.subs, c.avatar, (l.nodes || []).map(function (n) { return [n.id, n.status, n.value, n.info]; })]; })]);
     var bad = chans.filter(function (c) { return c.status === "err"; }).length, warn = chans.filter(function (c) { return c.status === "warn"; }).length;
     $("zbCardSub").textContent = bad ? (bad === 1 ? "1 Kanal hakt" : bad + " Kanäle haken") : warn ? (warn === 1 ? "1 Kanal: bitte prüfen" : warn + " Kanäle: bitte prüfen") : chans.length ? "Alles grün" : "";
     if (board.dataset.k === key) return;
     board.dataset.k = key;
     clear(board);
-    ZB.links = []; ZB.plugs = []; ZB.vplugs = [];
+    ZB.links = []; ZB.plugs = { ki: [], stimmen: [], rechner: [] }; ZB.sock = {};
     var svg = s("svg", { "aria-hidden": "true" });
     svg.setAttribute("class", "zb-svg");
     board.appendChild(svg);
@@ -4990,34 +5040,57 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     shown.forEach(function (c) {
       var lane = zbLane(d, c.id) || { nodes: [] };
       var row = h("div", { cls: "zb-lane", "data-st": c.status, "data-id": c.id });
-      var nums = c.id === "ki" ? ((kiS.active || 0) + " Schlüssel ok") : c.id === "stimmen" ? c.sub : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : "nicht verbunden")
+      var nums = c.id === "ki" ? ((kiS.settings || {}).on === false ? "ausgeschaltet" : (kiS.active || 0) + " Schlüssel ok") : c.id === "stimmen" || c.id === "rechner" ? c.sub : c.youtube ? (c.connected ? (c.subs != null ? nf.format(c.subs) + " Abos" : "") + (c.views != null ? " · " + nf.format(c.views) + " Aufrufe" : "") : c.expired ? "getrennt" : c.ueber ? "läuft auf " + c.ueber : "nicht verbunden")
         : (c.subs != null ? nf.format(c.subs) + " Follower" : c.connected ? "Twitch" : "nicht eingerichtet");
       var chKids = [h("div", { cls: "zb-ch-r" }, [zbAvatar(c), h("span", { style: "min-width:0;flex:1" }, [h("b", { text: c.short || c.name }), h("small", { text: nums || "Noch keine Zahlen" })]), zbDot(c.status)])];
       if (c.info && (c.status === "err" || c.status === "warn")) chKids.push(h("div", { cls: "zb-hint", text: c.info }));
+      else if (c.yt_alt) chKids.push(h("div", { cls: "zb-hint", style: "color:var(--muted)", text: "Heißt auf YouTube noch „" + c.yt_alt + "“" }));
       var chEl = zbNodeEl("ch", c.status, chKids, function () { zbOpen({ c: c }); }, idx++);
-      chEl.setAttribute("aria-label", (c.short || c.name) + ", " + ZB_WORD[c.status]);
+      chEl.setAttribute("aria-label", (c.short || c.name) + ", " + zbWort(c));
       row.appendChild(chEl);
       ZB.links.push([hub, chEl, c.status, c.id]);
       var prev = chEl;
-      lane.nodes.filter(function (n) { return n.id !== "kanal"; }).forEach(function (n) {
+      if (c.id === "rechner") {   // Dein PC: statt kleiner Stationen ein Bildschirm mit dem Video, das gerade rendert (24.12.2026)
+        var stage = zbNodeEl("zb-stage", "", [], function () { zbOpen({ c: c }); }, idx++);
+        row.appendChild(stage);
+        ZB.links.push([prev, stage, c.status, c.id]);
+        prev = stage;
+      } else if (c.id === "stimmen") {   // jede Stimme ein Schildchen mit Kanal
+        var vb = zbNodeEl("zb-stage zb-voices", "", lane.nodes.slice(1).map(function (n) { return h("span", { cls: "zb-voice", title: n.info || "" }, [h("b", { text: n.name }), h("small", { text: n.value || "" })]); }), function () { zbOpen({ c: c }); }, idx++);
+        vb.setAttribute("aria-label", "Stimmen je Kanal");
+        row.appendChild(vb);
+        ZB.links.push([prev, vb, c.status, c.id]);
+        prev = vb;
+      } else lane.nodes.filter(function (n) { return n.id !== "kanal"; }).forEach(function (n) {
         var el = zbNodeEl(n.status, n.status, [h("div", { cls: "t" }, [zbDot(n.status), h("span", { text: n.name })]), h("div", { cls: "m", text: n.value || ZB_WORD[n.status] })],
           function () { zbOpen({ c: c, n: n }); }, idx++);
         el.title = n.info || "";
+        el.dataset.node = n.id;
         el.setAttribute("aria-label", n.name + ", " + ZB_WORD[n.status] + (n.value ? ", " + n.value : ""));
         row.appendChild(el);
         ZB.links.push([prev, el, n.status, c.id]);
         prev = el;
       });
       var kn = lane.nodes.find(function (n) { return n.id === "kanal"; });
-      var out = zbNodeEl("out", c.status, [h("div", { cls: "t" }, [zbDot(c.status), h("span", { text: ZB_WORD[c.status] })]), h("div", { cls: "m", text: kn ? kn.value : c.youtube ? "Ausgabe" : "Show" })],
+      var out = zbNodeEl("out", zbNeu(c) ? "off" : c.status, [h("div", { cls: "t" }, [zbDot(zbNeu(c) ? "off" : c.status), h("span", { text: zbWort(c) })]), h("div", { cls: "m", text: kn ? kn.value : c.youtube ? "Ausgabe" : c.id === "mia" ? "Show" : "Ausgang" })],
         function () { zbOpen({ c: c }); }, idx++);
-      out.setAttribute("aria-label", "Ergebnis " + (c.short || c.name) + ": " + ZB_WORD[c.status]);
+      out.setAttribute("aria-label", "Ergebnis " + (c.short || c.name) + ": " + zbWort(c));
       row.appendChild(out);
       ZB.links.push([prev, out, c.status, c.id]);
+      // Drei Spalten rechts, in jeder Reihe an derselben Stelle: KI, Stimmen, PC. Darin läuft je eine Leitung senkrecht durch alle Stecker.
+      var plugs = h("div", { cls: "zb-plugs" });
+      row.appendChild(plugs);
+      if (ZB_SOCK[c.id]) {
+        var so = h("span", { cls: "zb-plug " + ZB_SOCK[c.id][0] + (c.status === "off" ? "" : " on"), "aria-hidden": "true" });
+        so.innerHTML = ZB_SOCK[c.id][1];
+        plugs.appendChild(so);
+        ZB.sock[c.id] = so;
+        ZB.links.push([out, so, c.status === "off" ? "off" : "ok", c.id]);
+      }
       if (c.youtube) {   // KI-Stecker: das KI-Team an diesen Kanal anstecken (seit 17.12.2026)
         var on = (kiS.targets || []).indexOf(c.id) !== -1;
-        var plug = h("button", { type: "button", cls: "zb-plug" + (on ? " on" : ""), "aria-pressed": String(on), title: on ? "KI ist angesteckt. Antippen zum Abstecken." : "KI anstecken", "aria-label": "KI an " + (c.short || c.name) + (on ? " abstecken" : " anstecken") });
-        plug.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg>';
+        var plug = h("button", { type: "button", cls: "zb-plug zb-plug-k" + (on ? " on" : ""), "aria-pressed": String(on), title: on ? "KI ist angesteckt. Antippen zum Abstecken." : "KI anstecken", "aria-label": "KI an " + (c.short || c.name) + (on ? " abstecken" : " anstecken") });
+        plug.innerHTML = ZB_SOCK.ki[1];
         plug.addEventListener("click", function (e) {
           e.stopPropagation();
           var t = (kiS.targets || []).slice(), i = t.indexOf(c.id);
@@ -5026,12 +5099,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           plug.classList.toggle("on", i === -1); plug.setAttribute("aria-pressed", String(i === -1));
           kiPost("settings", { targets: t }).then(function () { toast(i === -1 ? "KI ist an " + (c.short || c.name) + " angesteckt." : "KI ist abgesteckt."); }, function (er) { toast(er.message); });
         });
-        row.appendChild(plug);
-        ZB.plugs.push([c.id, plug]);
+        plugs.appendChild(plug);
+        ZB.plugs.ki.push([c.id, plug, on]);
         // Stimmen-Stecker: die Stimmen-Reihe an diesen Kanal anstecken (seit 19.12.2026, nur Anzeige)
         var von = (d.stimmen_ziele || []).indexOf(c.id) !== -1;
         var vp = h("button", { type: "button", cls: "zb-plug zb-plug-v" + (von ? " on" : ""), "aria-pressed": String(von), title: von ? "Stimmen sind angesteckt. Antippen zum Abstecken." : "Stimmen anstecken", "aria-label": "Stimmen an " + (c.short || c.name) + (von ? " abstecken" : " anstecken") });
-        vp.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+        vp.innerHTML = ZB_SOCK.stimmen[1];
         vp.addEventListener("click", function (e) {
           e.stopPropagation();
           var t = (d.stimmen_ziele || []).slice(), i = t.indexOf(c.id);
@@ -5040,8 +5113,22 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           vp.classList.toggle("on", i === -1); vp.setAttribute("aria-pressed", String(i === -1));
           api("api/stimmen/settings", { targets: t }).then(function () { load(); toast(i === -1 ? "Stimmen sind an " + (c.short || c.name) + " angesteckt." : "Stimmen sind abgesteckt."); }, function (er) { toast(er.message); });
         });
-        row.appendChild(vp);
-        ZB.vplugs.push([c.id, vp]);
+        plugs.appendChild(vp);
+        ZB.plugs.stimmen.push([c.id, vp, von]);
+        var pcK = (d.pc || []).find(function (k) { return k.id === c.id && !k.server; });
+        if (pcK) {   // PC-Stecker: abstecken = Kanal anhalten (der PC baut nichts mehr dafür, die App lädt nichts hoch)
+          var pp = h("button", { type: "button", cls: "zb-plug zb-plug-p" + (pcK.pause ? "" : " on"), "aria-pressed": String(!pcK.pause), title: pcK.pause ? "Dein PC ist abgesteckt, der Kanal hat Pause. Antippen zum Anstecken." : "Dein PC baut die Videos. Abstecken hält den Kanal an.", "aria-label": "Dein PC an " + (c.short || c.name) + (pcK.pause ? " anstecken" : " abstecken") });
+          pp.innerHTML = ZB_SOCK.rechner[1];
+          pp.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var an = !!pcK.pause;
+            boardSound(an ? "in" : "out");
+            pp.classList.toggle("on", an); pp.setAttribute("aria-pressed", String(an));
+            api("api/pc/kanal", { kanal: c.id, pause: !an }).then(function () { load(); toast(an ? "Dein PC baut wieder Videos für " + (c.short || c.name) + "." : (c.short || c.name) + " hat Pause: keine neuen Videos, keine Uploads."); }, function (er) { load(); toast(er.message); });
+          });
+          plugs.appendChild(pp);
+          ZB.plugs.rechner.push([c.id, pp, !pcK.pause]);
+        }
       }
       row.appendChild(zbPop(c, lane, shown.length > 2 && idxLane >= shown.length - 2));
       row.addEventListener("mouseenter", function () { zbHot(c.id); zbPopOpen(row, true); });
@@ -5051,10 +5138,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       lanesBox.appendChild(row);
       idxLane++;
     });
-    var kiOut = lanesBox.querySelector('.zb-lane[data-id="ki"] .zb-n.out');
-    if (kiOut) ZB.plugs.forEach(function (P) { if ((kiS.targets || []).indexOf(P[0]) !== -1) ZB.links.push([kiOut, P[1], (kiS.running || {}).on ? "work" : "ok", "ki", "ki"]); });
-    var stOut = lanesBox.querySelector('.zb-lane[data-id="stimmen"] .zb-n.out');
-    if (stOut) ZB.vplugs.forEach(function (P) { if ((d.stimmen_ziele || []).indexOf(P[0]) !== -1) ZB.links.push([stOut, P[1], "ok", "stimmen", "stimmen"]); });
+    // Wer gerade wirklich arbeitet, dessen Leitung bekommt einen hellen Punkt bis zum Kanal
+    ZB.busy = { ki: (kiS.running || {}).on ? "*" : "", rechner: (d.pc_status || {}).live ? d.pc_status.kanal : "" };
     var animate = ZB.anim && !REDUCE;
     if (animate) { board.classList.add("zb-anim"); setTimeout(function () { board.classList.remove("zb-anim"); }, 900); }
     requestAnimationFrame(function () { zbDraw(animate); ZB.anim = false; });
@@ -5073,6 +5158,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var board = $("zbBoard"), svg = board.querySelector(".zb-svg");
     if (!svg || !board.offsetWidth) return;
     clear(svg);
+    zbRails();
     if (matchMedia("(max-width: 960px)").matches) return;  // Handy: gestapelt, ohne Kabel
     var br = board.getBoundingClientRect(), W = board.clientWidth, H = board.clientHeight;
     svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -5082,11 +5168,6 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       if (!a.width || !b.width) return;
       var x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top, x2 = b.left - br.left, y2 = b.top + b.height / 2 - br.top;
       var dx = Math.max(14, (x2 - x1) * .5), dd = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + (x1 + dx).toFixed(1) + " " + y1.toFixed(1) + " " + (x2 - dx).toFixed(1) + " " + y2.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
-      if (L[4] === "ki" || L[4] === "stimmen") {   // KI-Kabel läuft im Rand rechts neben den Reihen zum Stecker
-        x1 = a.right - br.left; x2 = b.right - br.left; y2 = b.top + b.height / 2 - br.top;
-        var gx = Math.max(x1, x2) + 20 + (i % 5) * 4 + (L[4] === "stimmen" ? 22 : 0);
-        dd = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + gx.toFixed(1) + " " + y1.toFixed(1) + " " + gx.toFixed(1) + " " + y2.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
-      }
       var st = L[2] || "off";
       var g = s("path", { d: dd, pathLength: "1", "data-lane": L[3] }), p = s("path", { d: dd, pathLength: "1", "data-lane": L[3], id: "zbp" + i });
       g.setAttribute("class", "zb-g " + st); p.setAttribute("class", "zb-l " + st);
@@ -5099,7 +5180,97 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         m.appendChild(mp); c.appendChild(m); svg.appendChild(c);
       }
     });
+    Object.keys(ZB.sock || {}).forEach(function (id) {   // eine Leitung je Spalte, vom Anschluss nach oben und unten bis zum letzten Stecker
+      var q = ZB.sock[id].getBoundingClientRect(), x = q.left + q.width / 2 - br.left, y0 = q.top + q.height / 2 - br.top;
+      var an = ZB.plugs[id].filter(function (P) { return P[2]; }).map(function (P) { var e = P[1].getBoundingClientRect(); return [P[0], e.top + e.height / 2 - br.top]; });
+      if (!an.length) return;
+      var ys = an.map(function (a) { return a[1]; }), off = !ZB.sock[id].classList.contains("on"), n = 0;
+      var zieh = function (y, dot) {
+        var dd = "M" + x.toFixed(1) + " " + y0.toFixed(1) + " L" + x.toFixed(1) + " " + y.toFixed(1), pid = "zbb" + id + n++;
+        [["zb-g", 0], ["zb-l", 1]].forEach(function (k) {
+          if (dot === "work" && !k[1]) return;
+          var e = s("path", { d: dd, pathLength: "1", "data-lane": id });
+          e.setAttribute("class", k[0] + (off ? " off" : " ok"));
+          if (k[1]) e.id = pid;
+          svg.appendChild(e);
+        });
+        if (off || REDUCE) return;
+        var ruhig = dot !== "work", c = s("circle", { r: ruhig ? "1.8" : "3.2", "data-lane": id }), m = s("animateMotion", { dur: ruhig ? "7s" : "2.4s", repeatCount: "indefinite" }), mp = s("mpath");
+        c.setAttribute("class", "zb-dot" + (ruhig ? " calm" : ""));
+        mp.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + pid); mp.setAttribute("href", "#" + pid);
+        m.appendChild(mp); c.appendChild(m); svg.appendChild(c);
+      };
+      var hoch = Math.min.apply(null, ys), tief = Math.max.apply(null, ys);
+      if (hoch < y0) zieh(hoch);
+      if (tief > y0) zieh(tief);
+      var b = (ZB.busy || {})[id];
+      an.forEach(function (a) { if (b && (b === "*" || b === a[0])) zieh(a[1], "work"); });
+    });
     if (animate) requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add("zb-in"); setTimeout(function () { svg.classList.remove("zb-draw", "zb-in"); }, 1100); }); });
+  }
+  // Dein PC und die Videos in den Leitungen (24.12.2026, Julius: „man soll wirklich sehen, was das für ein Video ist“).
+  // Läuft bei jedem Laden, ohne das Board neu aufzubauen: der Bildschirm zeigt den Stand vom PC, unter jeder Bahn fährt das Video mit.
+  function zbPcAn(d) { return (d.pc || []).map(function (k) { return [k.id, !k.server && !k.pause]; }); }
+  function zbRest(s) { var m = Math.round(s / 60); return m < 1 ? "gleich fertig" : m < 60 ? "noch " + m + " Min" : "noch " + Math.floor(m / 60) + " Std " + (m % 60 ? m % 60 + " Min" : ""); }
+  function zbPic(src, cls) {
+    var p = h("span", { cls: "zb-pic " + (cls || "") });
+    if (src) { var im = h("img", { src: src, alt: "" }); im.addEventListener("error", function () { im.remove(); }); p.appendChild(im); }
+    return p;
+  }
+  function zbStage(d) {
+    var P = d.pc_status || {}, el = h("div", { cls: "zb-st" + (P.live ? " live" : "") }), t = h("div", { cls: "zb-st-t" });
+    el.append(zbPic(P.vorschau, "gross"), t);
+    if (!P.da) t.append(h("small", { text: "Noch nicht verbunden" }), h("b", { text: "Hier siehst du live, was dein PC rendert" }), h("p", { text: "Es geht los, sobald auf dem PC der Schlüssel eingetragen ist." }));
+    else if (!P.live) t.append(h("small", { text: "Pause" }), h("b", { text: P.titel ? "Zuletzt: " + P.titel : "Gerade rendert nichts" }), h("p", { text: P.zustand === "rendert" && P.von ? "Bei " + P.prozent + " % unterbrochen. Beim nächsten Start geht es dort weiter." : "Der PC fängt von selbst wieder an, wenn Videos fehlen." }));
+    else {
+      var bar = h("div", { cls: "zb-bar", role: "progressbar", "aria-label": "Fortschritt", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(P.prozent) }, [h("i")]);
+      bar.firstChild.style.transform = "scaleX(" + (P.zustand === "rendert" ? P.prozent / 100 : 1) + ")";
+      t.append(h("small", { text: (P.kanalname ? P.kanalname + " · " : "") + ({ schneidet: "wird geschnitten", schickt: "kommt in die Zentrale" }[P.zustand] || "rendert gerade") }), h("b", { text: P.titel || "Neues Video" }), bar,
+        h("p", { text: P.zustand !== "rendert" ? "Fast fertig" : P.von ? P.prozent + " % · Bild " + nf.format(P.bild) + " von " + nf.format(P.von) + (P.rest ? " · " + zbRest(P.rest) : "") : "Stimme und Szene werden vorbereitet" }));
+    }
+    return el;
+  }
+  function zbVideos(d) {
+    var V = (d.ablauf || {}).videos || {}, pcRow = $("zbBoard").querySelector('.zb-lane[data-id="rechner"]');
+    if (pcRow) {
+      var st = pcRow.querySelector(".zb-stage"), k = JSON.stringify(d.pc_status || {});
+      if (st.dataset.k !== k) {
+        var neu = zbStage(d), alt = st.querySelector(".zb-bar i"), bar = neu.querySelector(".zb-bar i");
+        st.dataset.k = k; st.setAttribute("aria-label", "Was dein PC gerade macht");
+        if (alt && bar && !REDUCE) { var ziel = bar.style.transform; bar.style.transform = alt.style.transform; requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.transform = ziel; }); }); }
+        clear(st).appendChild(neu);
+      }
+      var c = zbChans(d).find(function (x) { return x.id === "rechner"; });
+      if (c) pcRow.querySelector(".zb-ch-r small").textContent = c.sub;
+    }
+    $("zbBoard").querySelectorAll(".zb-lane").forEach(function (row) {
+      var v = V[row.dataset.id], rail = row.querySelector(".zb-rail"), key = v ? JSON.stringify(v) : "";
+      row.classList.toggle("has-v", !!v);
+      if (!v) { if (rail) rail.remove(); return; }
+      if (!rail) { rail = h("div", { cls: "zb-rail" }, [h("i", { cls: "gl" }), h("i", { cls: "gl an" }), h("div", { cls: "zb-v" })]); row.insertBefore(rail, row.querySelector(".zb-pop")); }
+      if (rail.dataset.k === key) return;
+      rail.dataset.k = key; rail.dataset.st = v.station;
+      var chip = clear(rail.querySelector(".zb-v"));
+      chip.classList.toggle("live", !!v.live);
+      chip.title = v.titel + " · " + v.text;
+      chip.append(zbPic(v.bild), h("b", { text: v.titel }), h("small", { text: v.text }));
+    });
+    zbRails();
+  }
+  // Das Video steht unter seiner Station. Hat es seit dem letzten Mal die Station gewechselt, fährt es dorthin.
+  function zbRails() {
+    ZB.vpos = ZB.vpos || {};
+    $("zbBoard").querySelectorAll(".zb-lane.has-v").forEach(function (row) {
+      var rail = row.querySelector(".zb-rail"), chip = rail && rail.querySelector(".zb-v"), W = rail ? rail.clientWidth : 0;
+      if (!W) return;
+      var el = row.querySelector('.zb-n[data-node="' + rail.dataset.st + '"]') || row.querySelector(".zb-n.out");
+      var mid = el.offsetLeft + el.offsetWidth / 2 - rail.offsetLeft, x = Math.max(0, Math.min(W - chip.offsetWidth, mid - chip.offsetWidth / 2)), was = ZB.vpos[row.dataset.id];
+      var set = function (x, mid) { chip.style.transform = "translateX(" + x.toFixed(1) + "px)"; rail.querySelector(".an").style.transform = "scaleX(" + Math.max(0, Math.min(1, mid / W)).toFixed(4) + ")"; };
+      if (was && was.st !== rail.dataset.st && !REDUCE) { rail.classList.remove("go"); set(was.x, was.mid); void rail.offsetWidth; }
+      rail.classList.toggle("go", !REDUCE);
+      set(x, mid);
+      ZB.vpos[row.dataset.id] = { st: rail.dataset.st, x: x, mid: mid };
+    });
   }
   // Beendete Kanäle zum Nachsehen (23.12.2026), ohne Knöpfe und ohne Ampel: hier läuft nichts mehr
   function renderAlt(d) {
@@ -5115,6 +5286,122 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         h("small", { text: c.sub + (z ? " · Zuletzt " + z : "") }), h("p", { text: c.grund }), h("p", { text: c.bleibt })])]));
     });
   }
+  // „Was läuft“ (24.12.2026, laeuft.py): Treffer, die besten Videos, je Kanal ein Rat
+  var LF_RAT = { weiter: ["ok", "Weitermachen"], offen: ["", "Noch offen"], aendern: ["warn", "Ändern"], sammelt: ["", "Sammelt noch"], stopp: ["err", "Stoppen"] };
+  function lfWann(z) { var t = Math.floor((new Date().setHours(24, 0, 0, 0) / 1000 - z) / 86400); return t <= 0 ? "heute" : t === 1 ? "gestern" : "vor " + t + " Tagen"; }
+  function renderLaeuft(d) {
+    var L = d.laeuft || {}, K = {}, key;
+    zbChans(d).forEach(function (c) { K[c.id] = c; });
+    key = JSON.stringify([L, Object.keys(K).map(function (k) { return [K[k].name, K[k].avatar]; })]);
+    if ($("lfKan").dataset.k === key) return;
+    $("lfKan").dataset.k = key;
+    var chan = function (id) { return K[id] || { name: id }; };
+    var yt = function (v, kids, cls) { return h("a", { cls: cls, href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener" }, kids); };
+    var img = function (v) { return h("img", { src: "https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg", alt: "", loading: "lazy" }); };
+
+    var T = L.treffer || [], N = L.naechstes, box = clear($("lfHitBox"));
+    $("lfHit").classList.toggle("lf-hit", !!T.length);
+    if (T.length) T.forEach(function (v) {
+      box.appendChild(yt(v, [img(v), h("div", null, [h("span", { cls: "lf-k", text: "Treffer bei " + chan(v.kanal).name }), h("b", { cls: "lf-n", text: nf.format(v.aufrufe) + " Aufrufe" }),
+        h("span", { cls: "lf-t", text: v.titel }), h("small", { text: "Zeit für TikTok: Claude macht daraus eine Fassung über 1 Minute." })])], "lf-big"));
+    });
+    else box.appendChild(h("div", { cls: "lf-no" }, [
+      h("b", { text: "Noch kein Treffer" }), h("p", { text: "Ein Video ab " + nf.format(L.ziel || 20000) + " Aufrufen steht hier ganz groß." }),
+      N ? h("div", { cls: "lf-bar", role: "img", "aria-label": nf.format(N.aufrufe) + " von " + nf.format(L.ziel) }, [h("i", { style: "width:" + Math.max(1.5, Math.min(100, 100 * N.aufrufe / L.ziel)) + "%" })]) : null,
+      N ? h("small", { text: "Am nächsten dran: „" + N.titel + "“ (" + chan(N.kanal).name + ") mit " + nf.format(N.aufrufe) + " Aufrufen." }) : null]));
+
+    box = clear($("lfTopBox"));
+    var top = L.top || [];
+    if (!top.length) box.appendChild(h("p", { cls: "label", text: "Noch keine Aufrufe in den letzten 14 Tagen." }));
+    top.forEach(function (v, i) {
+      box.appendChild(yt(v, [h("span", { cls: "lf-p", text: String(i + 1) }), img(v), h("span", { cls: "lf-tt" }, [h("b", { text: v.titel }), h("small", { text: chan(v.kanal).name + " · " + lfWann(v.zeit) })]),
+        h("span", { cls: "lf-v" }, [h("b", { text: nf.format(v.aufrufe) }), h("small", { text: "Aufrufe" })])], "lf-row"));
+    });
+
+    box = clear($("lfKanBox"));
+    var kan = L.kanaele || [];
+    if (!kan.length) box.appendChild(h("p", { cls: "label", text: "Noch kein Kanal verbunden." }));
+    var zahl = function (wert, name, cls) { return h("span", { cls: "lf-z" + (wert == null ? " leer" : "") }, [h("b", { cls: cls, text: wert == null ? "–" : wert }), h("small", { text: name })]); };
+    kan.forEach(function (k) {
+      var c = chan(k.id), r = LF_RAT[k.rat] || LF_RAT.sammelt, t = k.trend;
+      box.appendChild(h("div", { cls: "lf-kan" }, [zbAvatar(c), h("div", { cls: "lf-kt" }, [h("b", { text: c.name }), h("small", { text: k.text })]), h("div", { cls: "lf-zs" }, [
+        zahl(k.mitte == null ? null : nf.format(k.mitte), "typisches Video"), zahl(k.best ? nf.format(k.best.aufrufe) : null, "bestes Video"),
+        zahl(t == null ? null : t >= 1.15 ? "steigt" : t <= 0.85 ? "fällt" : "gleich", "Trend"), zahl(k.weiter == null ? null : k.weiter + " %", "schauen weiter")]),
+        h("span", { cls: "lf-rat " + r[0] }, [h("i", { cls: "dot " + r[0], "aria-hidden": "true" }), r[1]])]));
+    });
+    var D = L.dran || {}, zu = (D.zugang || []).filter(function (z) { return !z.da; });
+    if (kan.length && zu.length) box.appendChild(h("p", { cls: "label lf-fuss", text: "„Schauen weiter“ fehlt bei Kanälen, die du noch nicht freigegeben hast (siehe unten)." }));
+    lfDran(clear($("lfDranBox")), D, L.lernen || [], chan, img);
+    if (LF_NACH) { var N0 = LF_NACH; LF_NACH = null; lfNach(N0, chan(N0.kanal).name); }
+    lfFreiListe();
+  }
+
+  // „Hier schalten die Leute ab“ (dranbleiben.py): Kurve je Video mit der schwächsten Stelle, darunter was die App daraus gelernt hat
+  var LF_NACH = null, LF_FEHLER = { abgelaufen: "Die Freigabe ist abgelaufen.", "API aus": "Bei Google ist die „YouTube Analytics API“ noch ausgeschaltet.", Fehler: "Beim letzten Mal kam ein Fehler. In 3 Stunden versuche ich es wieder." };
+  function lfKurve(v) {
+    var n = v.kurve.length, W = 240, H = 52, X = function (r) { return (Math.max(0, Math.min(1, r)) * W).toFixed(1); }, e = document.createElementNS(SVGNS, "svg");
+    var l = v.kurve.map(function (p, i) { return X(i / (n - 1)) + " " + (3 + (100 - p) / 100 * (H - 6)).toFixed(1); }).join(" L");
+    e.setAttribute("viewBox", "0 0 " + W + " " + H); e.setAttribute("preserveAspectRatio", "none"); e.setAttribute("aria-hidden", "true");
+    e.innerHTML = '<path class="f" d="M0 ' + H + " L" + l + " L" + W + " " + H + ' Z"/>' + (v.sek == null ? "" : '<rect class="s" x="' + X(v.sek / v.dauer) + '" y="0" width="' + X(Math.max(0.03, (v.bis - v.sek) / v.dauer)) + '" height="' + H + '"/>') + '<path class="l" d="M' + l + '"/>';
+    return h("span", { cls: "lf-kurve" }, [e, h("small", null, [h("i", { text: "Start" }), h("i", { text: v.dauer + " s" })])]);
+  }
+  function lfDran(box, D, lernen, chan, img) {
+    var frei = (D.zugang || []).filter(function (z) { return z.da; }).length, alle = (D.zugang || []).length, V = D.stellen || [], R = D.regeln || [];
+    if (!V.length) box.appendChild(h("p", { cls: "label", text: frei ? "Die ersten Kurven kommen, sobald ein Video einen Tag online ist." : "YouTube weiß, bei welcher Sekunde die Leute gehen. Dafür gibst du jeden Kanal einmal frei." }));
+    V.forEach(function (v) {
+      var st = v.sek == null ? h("span", { text: "Keine schwache Stelle, die Leute gehen gleichmäßig." }) :
+        h("span", null, [h("b", { text: "Sekunde " + v.sek + " bis " + v.bis + ": " + v.verlust + " % gehen" }), v.satz ? " bei „" + v.satz + "“" : ""]);
+      box.appendChild(h("a", { cls: "lf-dr", href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener" }, [img(v), h("span", { cls: "lf-tt" }, [h("b", { text: v.titel }), h("small", { text: chan(v.kanal).name + " · " + lfWann(v.zeit) })]),
+        h("span", { cls: "lf-st" }, [st]), lfKurve(v), h("span", { cls: "lf-v" }, [h("b", { text: v.anfang + " %" }), h("small", { text: "nach 3 s noch da" })])]));
+    });
+    var E = lernen.find(function (r) { return r.key === "einstieg"; }), best = E && E.values.length > 1 && E.values[0].chance >= 70 ? E.values[0] : null;
+    var zeilen = R.map(function (r) { return [r.text, "aus " + r.videos + " Videos"]; });
+    if (best) zeilen.push(["Bester erster Satz bisher: „" + best.value + "“, " + best.rel.toFixed(1).replace(".", ",") + "-mal so gut wie der Schnitt.", best.chance + " % sicher"]);
+    if (V.length || zeilen.length) box.appendChild(h("div", { cls: "lf-lern" }, [h("b", { text: "Daraus gelernt" })].concat(zeilen.length ? zeilen.map(function (z) { return h("p", null, [z[0] + " ", h("small", { text: z[1] })]); })
+      .concat([h("small", { text: "Skripte, die dazu passen, baut die App jetzt zuerst." })]) : [h("p", { text: "Noch keine Regel. Dafür brauche ich mindestens " + (D.ab || 10) + " Videos mit Kurve, jetzt sind es " + (D.videos || 0) + "." })])));
+    if (alle > frei) {
+      var b = h("button", { type: "button", cls: "btn sm" + (frei > 1 ? "" : " primary"), text: "Kanäle freigeben" });
+      b.addEventListener("click", function () { lfFrei(); });
+      box.appendChild(h("div", { cls: "lf-frei" }, [h("span", { text: "Bei " + frei + " von " + alle + " Kanälen darf ich die Kurven lesen." }), b]));
+    }
+  }
+  // Seitenfenster: je Kanal einmal bei Google zulassen (nur lesen)
+  function lfFrei(fokus) {
+    var body = zbSheet("Kanäle freigeben", "Einmal je Kanal, etwa eine halbe Minute", "ok");
+    ZB.sheet = "frei"; ZB.addFocus = fokus || "";
+    body.appendChild(h("p", { cls: "zb-msg", text: "Du landest bei Google. Wähle dort genau diesen Kanal und tippe auf „Zulassen“. Ich kann damit nur lesen, nichts ändern." }));
+    body.appendChild(h("div", { id: "lfFreiL", cls: "zb-add" }));
+    body.appendChild(h("small", { cls: "label", text: "Sagt Google „App nicht überprüft“: auf „Erweitert“ tippen und weitergehen. Die App ist deine eigene." }));
+    lfFreiListe();
+    zbShow();
+  }
+  function lfFreiListe() {
+    var box = $("lfFreiL");
+    if (!box || ZB.sheet !== "frei" || !S.d) return;
+    var D = ((S.d.laeuft || {}).dran || {}), K = {};
+    zbChans(S.d).forEach(function (c) { K[c.id] = c; });
+    clear(box);
+    (D.zugang || []).forEach(function (z) {
+      var c = K[z.id] || { name: z.id }, rechts;
+      if (z.da) rechts = h("span", { cls: "zb-ok" }, [zbDot("ok"), "Freigegeben"]);
+      else {
+        rechts = h("button", { type: "button", cls: "btn sm primary", text: z.fehler === "abgelaufen" ? "Nochmal freigeben" : "Freigeben" });
+        rechts.disabled = !S.live;
+        rechts.addEventListener("click", function () {
+          rechts.disabled = true; rechts.textContent = "Öffnet Google …";
+          startAnalytics(z.id === "haupt" ? "" : z.id, function (err) { rechts.disabled = false; rechts.textContent = "Freigeben"; toast(err.message); });
+        });
+      }
+      box.appendChild(h("div", { cls: "zb-add-r" + (ZB.addFocus === z.id ? " focus" : "") }, [zbAvatar(c), h("span", { cls: "zb-add-t" }, [h("b", { text: c.name || c.short })]), rechts,
+        LF_FEHLER[z.fehler] ? h("p", { cls: "zb-add-e", text: LF_FEHLER[z.fehler] }) : z.id === "haupt" && !z.da ? h("p", { cls: "zb-add-e hin", text: "Hier darf ich danach auch auf Kommentare antworten." }) : null]));
+    });
+  }
+  // Zurück von Google: sagen, ob es geklappt hat, und gleich den nächsten Kanal anbieten
+  function lfNach(n, name) {
+    toast(n.zahlen === "ok" ? name + " ist freigegeben. Die ersten Kurven kommen gleich." : n.zahlen === "falsch" ? "Bei Google war „" + n.war + "“ ausgewählt. Bitte nochmal und dort „" + name + "“ nehmen." :
+      n.zahlen === "abgebrochen" ? "Freigabe abgebrochen." : "Das hat nicht geklappt. Bitte nochmal versuchen.");
+    if (n.zahlen !== "ok" || (((S.d.laeuft || {}).dran || {}).zugang || []).some(function (z) { return !z.da; })) lfFrei(n.zahlen === "ok" ? "" : n.kanal);
+  }
   $("navAlt").addEventListener("click", function () {
     setTimeout(function () { $("altCard").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 120);
   });
@@ -5123,6 +5410,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     zbFilterUi(d);
     zbKpis(d);
     zbBoard(d);
+    zbVideos(d);
     if (ZB.pending) { var id = ZB.pending; ZB.pending = null; var c = zbChans(d).find(function (x) { return x.id === id; }); if (c) zbOpen({ c: c }); }
   }
   // Details von rechts: Kanal oder Station, Kerninfo sofort, Technik erst nach „Details anzeigen“
@@ -5134,6 +5422,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     $("zbSlT").textContent = n ? n.name : (c.short || c.name);
     $("zbSlK").textContent = (n ? (c.short || c.name) + " · " : (c.sub ? c.sub + " · " : "")) + ZB_WORD[st];
     var msg = n ? n.info : c.info || (c.status === "off" ? (c.youtube ? "Dieser Kanal ist noch nicht verbunden oder ausgeschaltet." : "Noch nicht eingerichtet.") : "Alle Stationen laufen.");
+    if (!n && c.id === "rechner") { body.appendChild(zbStage(S.d)); if (st === "ok" || st === "work") msg = ""; }
     if (msg) body.appendChild(h("p", { cls: "zb-msg " + st, text: msg }));
     if (!n && c.youtube) {
       body.appendChild(h("div", { cls: "zb-nums" }, [
@@ -5148,7 +5437,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       cb.addEventListener("click", function () { zbAdd(c.id); });
       acts.appendChild(cb);
     } else {
-      var a = h("a", { cls: "btn" + (st === "err" || st === "warn" ? "" : " primary"), href: "#" + go, text: n ? "Öffnen" : "Zum Kanal" });
+      var a = h("a", { cls: "btn" + (st === "err" || st === "warn" ? "" : " primary"), href: "#" + go, text: n ? "Öffnen" : c.id === "rechner" ? "Zu den PC-Videos" : "Zum Kanal" });
       a.addEventListener("click", function () { zbClose(true); });
       acts.appendChild(a);
     }
@@ -5181,14 +5470,14 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   // Großes Board (17.12.2026, Julius: „über ein Abteil hovern, dann klappt es aus und ich sehe genau, was es macht“)
   function zbPop(c, lane, up) {
     var pop = h("div", { cls: "zb-pop" + (up ? " up" : ""), role: "group", "aria-label": "Details " + (c.short || c.name) });
-    var head = h("div", { cls: "zb-pop-h" }, [zbDot(c.status), h("b", { text: (c.short || c.name) }), h("span", { text: ZB_WORD[c.status] + (c.sub ? " · " + c.sub : "") })]);
+    var head = h("div", { cls: "zb-pop-h" }, [zbDot(c.status), h("b", { text: (c.short || c.name) }), h("span", { text: zbWort(c) + (c.sub ? " · " + c.sub : "") })]);
     var acts = h("div", { cls: "zb-pop-a" });
     if (c.status === "err" || c.status === "warn") acts.appendChild(zbFixBtn(c, null));
     if (c.youtube && !c.connected) {
       var cb = h("button", { type: "button", cls: "btn sm", text: "Verbinden" });
       cb.addEventListener("click", function () { zbAdd(c.id); });
       acts.appendChild(cb);
-    } else acts.appendChild(h("a", { cls: "btn sm ghost", href: "#" + c.tab, text: "Zum Kanal" }));
+    } else acts.appendChild(h("a", { cls: "btn sm ghost", href: "#" + c.tab, text: c.id === "rechner" ? "Zu den PC-Videos" : "Zum Kanal" }));
     head.appendChild(acts);
     var grid = h("div", { cls: "zb-pop-g" });
     lane.nodes.forEach(function (n) {
@@ -5237,7 +5526,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     pxen: ["api/pxen/connect", "connect_pxen"], en: ["api/en/connect", "connect_en"],
     durchblick: ["api/xk/connect", "connect_xk", "durchblick"], kugeln: ["api/xk/connect", "connect_xk", "kugeln"],
     stadt: ["api/xk/connect", "connect_xk", "stadt"], nische: ["api/xk/connect", "connect_xk", "nische"], schief: ["api/xk/connect", "connect_xk", "schief"],
-    reich: ["api/xk/connect", "connect_xk", "reich"], rich: ["api/xk/connect", "connect_xk", "rich"] };
+    reich: ["api/xk/connect", "connect_xk", "reich"], rich: ["api/xk/connect", "connect_xk", "rich"],
+    kindheit: ["api/xk/connect", "connect_xk", "kindheit"], technik: ["api/xk/connect", "connect_xk", "technik"] };
   function zbAdd(focus) {
     var body = zbSheet("Kanal hinzufügen", "Plätze verbinden oder neuen Kanal wünschen", "ok");
     ZB.sheet = "add"; ZB.addFocus = focus || "";
@@ -5304,8 +5594,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       if (S.d) { zbFilterUi(S.d); zbKpis(S.d); }
     });
   });
-  $("zbCh").addEventListener("change", function () { ZB.ch = $("zbCh").value; ZB.anim = true; if (S.d) zbBoard(S.d); });
-  $("zbErr").addEventListener("click", function () { ZB.err = !ZB.err; ZB.anim = true; if (S.d) { zbFilterUi(S.d); zbBoard(S.d); } });
+  $("zbCh").addEventListener("change", function () { ZB.ch = $("zbCh").value; ZB.anim = true; if (S.d) { zbBoard(S.d); zbVideos(S.d); } });
+  $("zbErr").addEventListener("click", function () { ZB.err = !ZB.err; ZB.anim = true; if (S.d) { zbFilterUi(S.d); zbBoard(S.d); zbVideos(S.d); } });
   // Fehlerleiste oben: nur bei Rot, auf jeder Seite
   function renderErrBar(d) {
     var bad = zbChans(d).filter(function (c) { return c.status === "err"; }), bar = $("errBar");
@@ -5329,6 +5619,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   function renderSideChannels(d) {
     var grp = $("ngCh"), add = $("navAlt");   // neue Kanäle stehen vor „Alte Kanäle“ und „Kanal hinzufügen“
+    var RC = d.relax_channel || {}, aus = { wissen: RC.umgebaut, pxen: (RC.pxen || {}).umgebaut };   // umgebaute Kanäle stehen nur noch bei den alten
+    Object.keys(aus).forEach(function (id) { var a = grp.querySelector('a[data-ch="' + id + '"]'); if (a) a.style.display = aus[id] ? "none" : ""; });
     zbChans(d).forEach(function (c) {
       var a = grp.querySelector('a[data-ch="' + c.id + '"]');
       if (!a) {
@@ -5344,7 +5636,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var dot = a.querySelector(".nd");
       if (!dot) { dot = h("span", { cls: "nd dot" }); a.appendChild(dot); }
       dot.className = "nd dot " + (ZB_AMP[c.status] || "");
-      a.title = (c.short || c.name) + ": " + ZB_WORD[c.status];
+      a.title = (c.short || c.name) + ": " + zbWort(c);
     });
   }
   (function () {
@@ -6391,7 +6683,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
           v.avg_pct != null ? h("span", { cls: "badge r", text: Math.round(v.avg_pct) + " %" }) : null
         ]),
         h("div", { cls: "t", text: v.title || v.slug }),
-        h("div", { cls: "m" }, [chip(v.niche), v.posted_at ? fDayS.format(new Date(v.posted_at)) : "", v.likes != null ? "· ♥ " + nf.format(v.likes) : ""]),
+        h("div", { cls: "m" }, [chip(v.niche), v.posted_at ? fDayS.format(new Date(v.posted_at)) : "", v.likes != null ? "· ♥ " + nf.format(v.likes) : "", v.weiter_pct != null && !v.lang ? "· " + Math.round(v.weiter_pct) + " % schauen weiter" : ""]),
         v.avg_pct != null ? h("div", { cls: "keep", title: "Ø angesehen" }, [h("i", { style: "width:" + Math.min(100, v.avg_pct) + "%" })]) : null
       ]);
       if (!ytUrl(v)) card.removeAttribute("href");
@@ -6653,7 +6945,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     } else {
       relaxConnectUI(d, r);
     }
-    g.appendChild(r);
+    if (!pixelAus(d)) g.appendChild(r);
     // TikTok und Instagram
     [["tiktok", "tt", "TikTok", "https://www.tiktok.com/@"], ["instagram", "ig", "Instagram", "https://www.instagram.com/"]].forEach(function (P) {
       var name = so[P[0]] || "", done = list.filter(function (x) { return (x[1].shared || {})[P[0]]; }).length;
@@ -6846,10 +7138,16 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (!(q.items || []).length) box.appendChild(h("p", { cls: "shempty", text: "Noch nichts in der Warteschlange." }));
     cqCheck();
   }
+  function renderSicherung(B) {
+    var tag = function (s) { return fDayS.format(new Date(s.length > 10 ? s : s + "T12:00")); };
+    $("bkSub").textContent = (B.tag ? "Am Server: zuletzt " + tag(B.tag) + " (die letzten 7 Tage bleiben)." : "Am Server: noch keine, die erste kommt heute Nacht um 3 Uhr.")
+      + (B.pc ? " Auf dem PC: zuletzt " + tag(B.pc) + "." : " Auf dem PC: noch keine. Sie kommt von selbst, sobald dein PC Videos baut.") + " In der Kopie auf dem PC stehen keine Zugänge.";
+  }
   // Push-Nachrichten über ntfy.sh (push.py): QR-Code, 3 Schritte, Test, Einstellungen
   function renderPush(d) {
     var P = d.push || {}, acts = $("pushActs");
     if (!acts) return;
+    renderSicherung(d.sicherung || {});
     $("pushSub").textContent = P.on ? "Tagesbericht um " + P.hour + " Uhr, Wichtiges sofort (höchstens 1 pro Stunde), sonntags um 18 Uhr der Wochenbericht" : "Ausgeschaltet. Es wird nichts gesendet.";
     $("pushTopic").textContent = P.topic || "–";
     var qr = $("pushQr");
@@ -7014,6 +7312,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     });
     $("privacy").value = d.privacy || "public";
     if ($("firmaOn")) $("firmaOn").value = d.firma_on ? "1" : "0";
+    $("miaOn").value = d.mia_on ? "1" : "0";
+    document.documentElement.classList.toggle("mia-an", !!d.mia_on);
     if ($("horrorOn")) $("horrorOn").value = d.horror_on ? "1" : "0";
     if ($("rundkopfAlle")) $("rundkopfAlle").value = d.rundkopf_alle === false ? "0" : "1";
     if ($("langOn")) $("langOn").value = d.lang_on ? "1" : "0";
@@ -7031,7 +7331,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     qcBrandName(d);
     // Nur der sichtbare Reiter zeichnet (Diagramme, Agenten-Dorf, Galerie); beim Reiterwechsel kommt render() erneut
     var pg = NAV.page;
-    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); renderCenter(d, sch); renderFlow(d); renderKi(d); }
+    if (pg === "zentrale") { if (NAV.sub === "heute") renderZb(d); if (NAV.sub === "laeuft") renderLaeuft(d); renderCenter(d, sch); renderFlow(d); renderKi(d); }
     renderMoney(d);
     renderCommunity(d);
     renderClipiMoney(d);
@@ -7995,7 +8295,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     if (!$("dbList")) return;
     fetch("api/durchblick/liste", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
       var box = clear($("dbList")), wait = D.wartet || [], hist = D.verlauf || [];
-      var kn = {}, kb = clear($("dbKan"));
+      var kn = {}, kb = clear($("dbKan")), lb = clear($("dbLern")), lern = (D.lernen || []).filter(function (r) { return r.values.length; });
+      lern.forEach(function (r) { lb.appendChild(lernSpalte(r)); });
+      if (!lern.length) lb.appendChild(h("p", { cls: "meta", text: "Sammelt noch. Sobald auf einem Kanal zwei Videos älter als ein paar Stunden sind, steht hier, welche Titel und welche ersten Sätze mehr Aufrufe bringen." }));
       (D.kanaele || []).forEach(function (k) {
         kn[k.id] = k.name;
         var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.tage || []).map(function (t) { return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][t] + ", "; }).join("") + (k.slots || []).join(", ") + " Uhr";
@@ -8153,8 +8455,13 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
 
   // ---------- Quiet Corner (Entspannungskanal) ----------
   // Verbinden des Entspannungskanals (Kanäle-Karte und Reiter Quiet Corner): immer sichtbare Rückmeldung
+  function pixelAus(d) { var Q = d.relax_channel || {}; return !!(Q.umgebaut && (Q.pxen || {}).umgebaut); }   // beide Pixel-Kanäle sind umgebaut (24.12.2026)
   function relaxConnectUI(d, into) {
     var rl = d.connect_relax || { status: "idle" }, RC = d.relax_channel || {}, preview = !S.live;
+    if (pixelAus(d)) {
+      into.appendChild(h("div", { cls: "acts" }, [h("a", { cls: "btn sm", href: "#durchblick", text: "Zu den neuen Kanälen" })]));
+      return;
+    }
     if (rl.status === "code") {
       into.appendChild(h("p", { text: "Schritt 1: Google-Seite öffnen und anmelden. Schritt 2: Diesen Code eingeben und bei Google deinen dritten Kanal (" + qcName(d) + ", früher Quiet Corner) wählen:" }));
       into.appendChild(h("div", { cls: "code", text: rl.user_code }));
@@ -8181,7 +8488,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     var st = clear($("qcState"));
     if (!Q.connected) {
       st.appendChild(h("span", { cls: "dot", style: "background:var(--err)" }));
-      st.appendChild(h("p", { cls: "msg", text: Q.expired ? "Die Verbindung zum Kanal ist abgelaufen. Einmal neu verbinden, dann läuft alles weiter." : "Noch nicht verbunden. Unten auf „Dritten Kanal verbinden“ klicken und bei Google den Kanal " + qcName(d) + " (früher Quiet Corner) wählen." }));
+      st.appendChild(h("p", { cls: "msg", text: pixelAus(d) ? "Hier wird nichts mehr gepostet. Pixelkörper ist jetzt " + Q.umgebaut + ", Pixel Body ist jetzt Size Ladder (3D-Vergleiche)." : Q.expired ? "Die Verbindung zum Kanal ist abgelaufen. Einmal neu verbinden, dann läuft alles weiter." : "Noch nicht verbunden. Unten auf „Dritten Kanal verbinden“ klicken und bei Google den Kanal " + qcName(d) + " (früher Quiet Corner) wählen." }));
       var cw = h("div", { cls: "qc-connect" }); st.appendChild(cw); relaxConnectUI(d, cw);
     } else {
       st.appendChild(h("span", { cls: "dot", style: "background:" + (Q.error_text ? "var(--warn, #e7c98f)" : "var(--ok)") }));
@@ -8431,10 +8738,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   }
   function flash(id, cls, text) { var m = $(id); m.className = "msg " + cls; m.textContent = text; setTimeout(function () { m.textContent = ""; }, 5000); }
   function toast(text) { var t = h("div", { cls: "toast", text: text }); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
-  function startAnalytics() {
-    fetch("api/analytics/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origin: location.origin }) })
+  function startAnalytics(kanal, beiFehler) {
+    fetch("api/analytics/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origin: location.origin, kanal: typeof kanal === "string" ? kanal : "" }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Fehler"); return j; }); })
-      .then(function (j) { location.href = j.url; }, function (err) { flash("aConMsg", "err", err.message); });
+      .then(function (j) { location.href = j.url; }, beiFehler || function (err) { flash("aConMsg", "err", err.message); });
   }
 
   $("credForm").addEventListener("submit", function (e) {
@@ -8501,7 +8808,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   });
   $("planForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", horror_on: $("horrorOn").value === "1", rundkopf_alle: $("rundkopfAlle").value === "1", lang_on: $("langOn").value === "1" })
+    api("api/settings", { post_hours: S.hours, post_hours_weekend: S.hoursWe, privacy: $("privacy").value, firma_on: $("firmaOn").value === "1", mia_on: $("miaOn").value === "1", horror_on: $("horrorOn").value === "1", rundkopf_alle: $("rundkopfAlle").value === "1", lang_on: $("langOn").value === "1" })
       .then(function () { S.hours = null; S.hoursWe = null; flash("planMsg", "ok", "Gespeichert"); }, function (err) { flash("planMsg", "err", err.message); });
   });
   $("postNow").addEventListener("click", function () {
@@ -8524,7 +8831,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { id: "einstellungen", name: "Einstellungen", pages: ["kanal"] }
   ];
   var PAGES = {
-    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
+    zentrale: { name: "Zentrale", subs: [["heute", "Heute", ["#zbHead", "#zbKpis", "#kiAskCard", "#zbCard", "#altCard"]], ["laeuft", "Was läuft", ["#lfHit", "#lfTop", "#lfKan", "#lfDran"]], ["ablauf", "Ablauf", ["#flowCard", "#flowTrackCard"]], ["ki", "KI-Team", ["#kiCard", "#kiTeamCard"]], ["agenten", "Agenten", ["#room", "@Freigabe-Station"]], ["geld", "Geld & Clips", ["#crCard", "#cmCard2"]], ["mehr", "Mehr", [".hello", "#pulse", "#goCard", ".hm", ".hm-tick", "#tick"]]] },
     hauptkanal: { name: "Hauptkanal", views: { plan: "plan", videos: "videos", community: "community" }, subs: [["plan", "Sendeplan"], ["videos", "Videos"], ["community", "Community-Posts"]] },
     clipi: { name: "Clipi" },
     en: { name: "Englisch (EN)" },
@@ -8536,7 +8843,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     geld: { name: "Geld" },
     uebersicht: { name: "Übersicht", subs: [["wachstum", "Wachstum", ["@Wachstum", "@Aufrufe je Video"]], ["ziel", "Ziel & Plan", ["@Ziel: Geld", "@Als Nächstes", "#ovShare"]]] },
     zuschauer: { name: "Zuschauer", subs: [["best", "Was am besten funktioniert", ["@Lernmodus", "@Was am besten", "@Thumbnails"]], ["kompass", "Nischen-Kompass", ["#kompass"]], ["vorbilder", "Vorbilder", ["#vorbilder"]], ["hook", "Hook-Prüfung", ["@Hook-Prüfung"]], ["binge", "Mehr Videos am Stück", ["#bgCard", "#kmCard"]], ["abschalten", "Wo sie abschalten", ["#zSetup", "#zData"]]] },
-    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
+    kanal: { name: "Kanäle verbinden", subs: [["kanaele", "Deine Kanäle", ["@Deine Kanäle", ".sec-sub", "#chGrid", "#pushCard", "#bkCard"]], ["social", "Insta & TikTok", ["#soCard", ".shc"]], ["verbindung", "Verbindung", ["@Verbindung", "#previewNote", "@YouTube-Verbindung"]], ["erweitert", "Erweitert", ["#advBox"]]] }
   };
   var ALIAS = { plan: "hauptkanal/plan", videos: "hauptkanal/videos", gepostet: "hauptkanal/videos", bestenliste: "hauptkanal/videos", sendeplan: "hauptkanal/plan", einreichen: "kampagnen/einreichen", community: "hauptkanal/community", posts: "hauptkanal/community" };
   var GICON = {
@@ -8622,6 +8929,10 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     g.style.transform = "translateX(" + nb.x + "px)";
     g._box = nb;
   }
+  // Schrift geladen oder Fenster geändert: Knöpfe sind dann anders breit, die Markierung muss mit
+  function gliderNach() { document.querySelectorAll(".glider").forEach(function (g) { moveGlider(g.parentNode, false); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gliderNach);
+  addEventListener("resize", gliderNach);
   function parseHash() {
     var t = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
     if (ALIAS[t]) t = ALIAS[t];
@@ -8730,8 +9041,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       var hooks = d.posted.filter(function (v) { return v.hook_check && v.hook_check.max; });
       var hk = hooks.length ? hooks.reduce(function (a, v) { return a + v.hook_check.score / v.hook_check.max; }, 0) / hooks.length * 8 : null;
       return [kpTile("Ø angesehen", T.avgPct != null ? Math.round(T.avgPct) + " %" : null, T.avgPct != null ? "der Videolänge" : "Zuschauer-Daten fehlen"),
-        kpTile("Liebling", L.off ? "aus" : L.favorite || null, "bestes Thema laut Lernmodus"),
-        kpTile("Bewertete Videos", nf.format(rated), "fließen ins Lernen ein"),
+        kpTile("Schauen weiter", T.weiter != null ? Math.round(T.weiter) + " %" : null, T.weiter != null ? "der Shorts-Starts, 14 Tage" + (T.weiterVor != null ? ", davor " + Math.round(T.weiterVor) + " %" : "") : d.analytics && d.analytics.connected ? "kommt mit den nächsten Zahlen" : "Zuschauer-Daten fehlen"),
+        kpTile("Liebling", L.off ? "aus" : L.favorite || null, "bestes Thema aus " + nf.format(rated) + " Videos"),
         kpTile("Hook-Note", hk != null ? nf1.format(hk) + " / 8" : null, "Ø der ersten 3 Sekunden")];
     }
     if (pg === "kanal") {
@@ -8772,8 +9083,9 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   S.open = {};
   var INTRO = {
     "zentrale/heute": "Hier siehst du alle Kanäle auf einen Blick: Zahlen, Stationen und wo es hakt.",
+    "zentrale/laeuft": "Hier siehst du, welche Kanäle und Videos gut laufen und was du mit jedem Kanal tun solltest.",
     "zentrale/mehr": "Hier siehst du den Plan für heute, deine besten Shorts und was gerade passiert.",
-    "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle und Mia. Rot oder Orange heißt: da hakt es.",
+    "zentrale/ablauf": "Hier siehst du wie bei n8n, wie jedes Video von Station zu Station läuft, für alle Kanäle. Rot oder Orange heißt: da hakt es.",
     "zentrale/ki": "Hier trägst du Schlüssel von KI-Anbietern ein. Ein Team aus KI-Agenten wertet damit jeden Tag die Videos aus und schreibt dir Vorschläge.",
     "zentrale/agenten": "Hier siehst du deine Agenten. Jeder erledigt eine Aufgabe der App von selbst. Tipp einen an, dann siehst du, was er gerade macht.",
     "zentrale/geld": "Hier siehst du, was deine Kampagnen-Clips ungefähr verdient haben und wie weit Clipi vom Werbegeld weg ist.",
@@ -8903,6 +9215,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     { q: "#kiTeamCard", what: "Ein Team aus KI-Agenten liest täglich die Zahlen und schreibt Vorschläge zu Titeln, Themen und Problemen. Es ändert nichts von selbst." },
     // Durchblick (seit 21.12.2026)
     { q: "#dbKanCard", what: "Dein PC baut die Videos, bei Schiefstadt, Klotz und Kohle und Blocky Billions der Server. „Hochladen“ aus hält den Kanal an, „Erst mich fragen“ an heißt: Nichts geht ohne deine Freigabe online." },
+    { q: "#dbLernCard", what: "Jedes Skript hat zwei Titel. Die App nimmt beim Hochladen den, der gerade besser läuft, und baut Skripte dieser Art zuerst." },
     { q: "#dbCard", what: "Videos, die auf dich warten, und was zuletzt passiert ist. Alles andere lädt die App von selbst zu den Sendezeiten hoch." },
     { q: "#dbKeyCard", what: "Der Schlüssel, mit dem dein PC Videos an die Zentrale schicken darf. Nur du siehst ihn hier." },
     // Mia (Twitch)
@@ -8914,12 +9227,19 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var A = (d.mia || {}).affiliate || []; var ok = A.filter(function (a) { return a.ok; }).length; return [ok === 4 ? "done" : "todo", ok === 4 ? "Geschafft" : "Unterwegs", ok + " von 4 erfüllt"]; } },
     { q: "#miaSetup", what: "Hier trägst du einmal die Adresse vom Mia-PC und deinen Twitch-Namen ein." },
     // Zentrale > Ablauf (seit 12.12.2026)
-    { q: "#flowCard", what: "Zeigt alle Stationen von Skript bis Kanal für Hauptkanal, Clipi, Wissen, Englisch und Mia. Grün läuft, Blau arbeitet gerade, Orange wartet, Rot hakt.",
+    { q: "#flowCard", what: "Zeigt alle Stationen von Skript bis Kanal für alle Kanäle. Grün läuft, Blau arbeitet gerade, Orange wartet, Rot hakt.",
       st: function (d) { var A = d.ablauf || {}, H = A.haken || [], e = H.filter(function (x) { return x.status === "err"; }).length;
         return [e ? "err" : H.length ? "warn" : "ok", e ? "Hakt" : H.length ? "Prüfen" : "Läuft", (A.ok || 0) + " von " + (A.total || 0) + " Stationen ok"]; } },
     { q: "#zbCard", what: "Jeder Kanal ist eine Reihe von Modulen. Grün läuft, Gelb prüfen, Rot hakt. Antippen zeigt Details.",
       st: function (d) { var K = (d.ablauf || {}).kanaele || [], e = K.filter(function (c) { return c.status === "err"; }).length, w = K.filter(function (c) { return c.status === "warn"; }).length;
-        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant; }).length + " Kanäle"]; } },
+        return [e ? "err" : w ? "warn" : "ok", e ? "Hakt" : w ? "Prüfen" : "Läuft", K.filter(function (c) { return !c.geplant && c.youtube; }).length + " Kanäle"]; } },
+    { q: "#lfTop", what: "Die meistgesehenen Videos aller Kanäle. Antippen öffnet das Video auf YouTube." },
+    { q: "#lfKan", what: "Nach 20 Videos gibt es einen klaren Rat, bei langen Videos nach 8. Gezählt werden nur Videos, die mindestens 2 Tage online sind.",
+      st: function (d) { var K = (d.laeuft || {}).kanaele || [], n = function (r) { return K.filter(function (k) { return k.rat === r; }).length; };
+        return [n("stopp") ? "err" : n("aendern") ? "warn" : "ok", K.length + (K.length === 1 ? " Kanal" : " Kanäle"), n("weiter") + " laufen gut", n("sammelt") + " sammeln noch"]; } },
+    { q: "#lfDran", what: "YouTube verrät, wie viele Leute in jeder Sekunde noch zuschauen. Die App sucht den Satz, bei dem die meisten gehen, und lernt aus allen Videos zusammen.",
+      st: function (d) { var D = (d.laeuft || {}).dran || {}, z = D.zugang || [], f = z.filter(function (x) { return x.da; }).length;
+        return [f ? "ok" : "todo", f ? "Lernt mit" : "Freigeben", (D.videos || 0) + " Videos mit Kurve", f + " von " + z.length + " Kanälen frei"]; } },
     { q: "#altCard", what: "Hier wird nichts mehr gepostet. Du siehst, warum es nicht funktioniert hat und was davon geblieben ist.",
       st: function (d) { return ["off", "Beendet", (((d.ablauf || {}).alte || []).length) + " Kanäle"]; } },
     { q: "#flowTrackCard", what: "Jede Zeile ist ein Video: Skript, Rendern, Prüfung, Upload. Ausgefüllt heißt erledigt." },
@@ -8928,6 +9248,8 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
       st: function (d) { var V = d.vorschlaege || {}; return V.error ? ["warn", "Wartet", "Übersicht gerade nicht lesbar"] : [(V.items || []).length ? "todo" : "ok", (V.items || []).length ? "Zu tun" : "Läuft", stNum((V.items || []).length, "Vorschlag", "Vorschläge")]; } },
     { q: "#pushCard", what: "Schickt dir Tagesbericht und wichtige Meldungen kostenlos aufs Handy, über die App ntfy.",
       st: function (d) { var P = d.push || {}; return P.on && P.topic ? ["ok", "Läuft", "Bericht um " + P.hour + " Uhr", P.pending ? stNum(P.pending, "Meldung wartet", "Meldungen warten") : null] : ["off", "Aus", "nichts wird gesendet"]; } },
+    { q: "#bkCard", what: "Jede Nacht eine Kopie von Einstellungen, Verlauf und Lernstand. Geht die Festplatte kaputt, ist nicht alles weg.",
+      st: function (d) { var B = d.sicherung || {}; return B.ok ? [B.pc_ok ? "ok" : "warn", B.pc_ok ? "Läuft" : "Nur am Server", stNum(B.anzahl, "Kopie", "Kopien")] : ["warn", "Fehlt", "die erste kommt heute Nacht"]; } },
     { q: "#abCard", what: "Späte Sendeplätze, die auf dem Hauptkanal kaum Aufrufe bekommen, gehen an Clipi für Kampagnen-Clips, die Geld bringen.",
       st: function (d) { var A = d.abgabe || {}; if (!A.on) return ["off", "Aus", "Einstellung im Publisher"]; if (!A.connected) return ["warn", "Wartet", "Clip-Kanal fehlt"];
         return [A.ready ? "ok" : "warn", A.ready ? "Läuft" : "Wartet", stNum(A.ready, "Clip bereit", "Clips bereit"), A.slots && A.slots.length ? "ab " + A.slots[0] + " Uhr" : null]; } },
@@ -9306,6 +9628,12 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
     history.replaceState(null, "", location.pathname + location.hash);
   }
 
+  var qz = new URLSearchParams(location.search);
+  if (qz.get("zahlen")) {      // zurück von der Freigabe eines Kanals (lfNach zeigt es, sobald die Daten da sind)
+    LF_NACH = { zahlen: qz.get("zahlen"), kanal: qz.get("kanal") || "", war: qz.get("war") || "" };
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+
   function load() {
     return fetch("api/dashboard", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -9635,6 +9963,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
   .tl li::before { left: 56px; }
   .tl a b, .best a b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
+html:not(.mia-an) a[href="#mia"] { display: none; }
 .mia-hero { display: flex; align-items: center; gap: 18px; padding: 22px 24px; margin-bottom: 18px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); }
 .mia-hero .big { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--muted); box-shadow: 0 0 0 6px rgba(255, 255, 255, .05); }
 .mia-hero.ok .big { background: #30d158; box-shadow: 0 0 0 6px rgba(48, 209, 88, .18), 0 0 24px rgba(48, 209, 88, .6); animation: miaPulse 2.4s ease-in-out infinite; }
@@ -10226,7 +10555,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-l { fill: none; stroke-width: 1.6; stroke: rgba(255, 255, 255, .16); transition: opacity .25s var(--ease); }
 .zb-g { fill: none; stroke-width: 7; stroke-linecap: round; opacity: .16; transition: opacity .25s var(--ease); }
 .zb-l.ok, .zb-l.work { stroke: rgba(48, 209, 88, .6); }
-..zb-g.ok, .zb-g.work { stroke: #30d158; }
+.zb-g.ok, .zb-g.work { stroke: #30d158; }
 .zb-l[data-lane="ki"] { stroke: #0a84ff; }
 .zb-g[data-lane="ki"] { stroke: #0a84ff; }
 .zb-l.warn { stroke: #ffd60a; animation: zbPulse 2.4s ease-in-out infinite; }
@@ -10237,12 +10566,51 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-g.off { display: none; }
 .zb-dot { fill: #30d158; }
 .zb-dot.calm { opacity: .5; }
-.zb-lanes { padding-right: 34px; }
 .zb-plug { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #161618; border: 1px solid var(--line); color: var(--muted); cursor: pointer; transition: transform .2s var(--ease-out), color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease); }
 .zb-plug:hover { transform: translateY(-1px); border-color: var(--line-2); }
 .zb-plug:active { transform: scale(.92); }
-.zb-plug-v.on { color: #30d158; border-color: rgba(48, 209, 88, .6); background: rgba(48, 209, 88, .14); }
-.zb-plug.on { color: #0a84ff; border-color: rgba(10, 132, 255, .6); background: rgba(10, 132, 255, .14); }
+.zb-plugs { flex: none; display: grid; grid-template-columns: repeat(3, 32px); gap: 0 10px; margin-left: auto; position: relative; z-index: 1; }
+.zb-plug-k { grid-column: 1; } .zb-plug-v { grid-column: 2; } .zb-plug-p { grid-column: 3; }
+.zb-plugs span.zb-plug { cursor: default; }
+.zb-plug-k.on { color: #409cff; border-color: rgba(10, 132, 255, .7); background: #10243a; }
+.zb-plug-v.on { color: #30d158; border-color: rgba(48, 209, 88, .65); background: #12291a; }
+.zb-plug-p.on { color: #da8fff; border-color: rgba(191, 90, 242, .7); background: #2a1836; }
+.zb-l[data-lane="rechner"], .zb-g[data-lane="rechner"] { stroke: #bf5af2; }
+.zb-l[data-lane="rechner"].off, .zb-l[data-lane="ki"].off { stroke: rgba(255, 255, 255, .16); }
+.zb-dot[data-lane="rechner"] { fill: #da8fff; }
+.zb-dot[data-lane="ki"] { fill: #409cff; }
+.zb-voices { display: flex; flex-wrap: wrap; gap: 6px; }
+.zb-n.zb-stage.zb-voices { background: #161618; padding: 9px 11px; }
+.zb-voice { padding: 4px 9px; border-radius: 9px; background: rgba(48, 209, 88, .09); font-size: 12px; white-space: nowrap; }
+.zb-voice b { font-weight: 600; }
+.zb-voice small { margin-left: 6px; font-size: 11.5px; color: var(--muted); }
+/* Dein PC (24.12.2026): ein kleiner Bildschirm mit dem Video, das gerade rendert */
+.zb-lane[data-id="rechner"] { border-color: rgba(191, 90, 242, .32); }
+.zb-n.zb-stage { flex: 1 1 0; max-width: none; padding: 10px 14px; background: linear-gradient(100deg, rgba(191, 90, 242, .1), rgba(191, 90, 242, .02) 60%), #161618; }
+.zb-st { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.zb-pic { flex: none; width: 24px; height: 30px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+.zb-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zb-pic.gross { width: 54px; height: 96px; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2); }
+.zb-st:not(.live) .zb-pic.gross { opacity: .55; }
+.zb-st.live .zb-pic.gross { box-shadow: 0 0 0 1px rgba(191, 90, 242, .7), 0 6px 22px rgba(191, 90, 242, .28); }
+.zb-st-t { flex: 1; min-width: 0; }
+.zb-st-t small { display: block; font-size: 12px; color: var(--muted); }
+.zb-st.live .zb-st-t small { color: #da8fff; }
+.zb-st-t b { display: block; margin-top: 2px; font-size: 15px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.zb-st-t p { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.zb-bar { height: 6px; margin-top: 9px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.zb-bar i { display: block; height: 100%; border-radius: 3px; background: #bf5af2; transform-origin: 0 50%; transition: transform .9s var(--ease-out); }
+/* Schiene unter jeder Bahn: das Video fährt von Station zu Station mit */
+.zb-lane.has-v { padding-bottom: 54px; }
+.zb-rail { position: absolute; left: 12px; right: 146px; bottom: 9px; height: 36px; z-index: 1; }
+.zb-rail .gl { position: absolute; left: 0; right: 0; top: 17px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .08); transform-origin: 0 50%; }
+.zb-rail .gl.an { background: linear-gradient(90deg, rgba(48, 209, 88, 0), rgba(48, 209, 88, .75)); }
+.zb-v { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; max-width: min(330px, 100%); height: 36px; padding: 0 12px 0 3px; border-radius: 9px; background: #1f1f22; border: 1px solid var(--line-2); font-size: 12px; white-space: nowrap; }
+.zb-v b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.zb-v small { flex: none; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.zb-v.live { border-color: rgba(48, 209, 88, .55); box-shadow: 0 0 0 3px rgba(48, 209, 88, .1); }
+.zb-v.live small { color: #30d158; }
+.zb-rail.go .zb-v, .zb-rail.go .gl.an { transition: transform .9s var(--ease-out); }
 .zb-lane[data-id="ki"] { border-color: rgba(10, 132, 255, .35); }
 .zb-draw .zb-l:not(.off), .zb-draw .zb-g { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .zb-draw.zb-in .zb-l:not(.off), .zb-draw.zb-in .zb-g { stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease-out); }
@@ -10291,13 +10659,14 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 #zbCard { overflow: visible; }
 .zb-board { gap: 0 28px; padding: 14px 20px 26px; }
 .zb-lanes { gap: 16px; }
-.zb-lane { padding: 10px 12px; border-radius: 18px; background: rgba(255, 255, 255, .022); border: 1px solid var(--line); gap: 16px; }
+.zb-lane { padding: 10px 12px; border-radius: 18px; background: rgba(255, 255, 255, .022); border: 1px solid var(--line); gap: 13px; }
 .zb-lane[data-st="err"] { border-color: rgba(255, 69, 58, .35); }
 .zb-lane[data-st="warn"] { border-color: rgba(255, 214, 10, .22); }
 .zb-lane.open { z-index: 6; border-color: var(--line-2); }
-.zb-n { padding: 11px 12px; max-width: 200px; }
-.zb-n.ch { flex-basis: 196px; max-width: 196px; }
-.zb-n.out { flex-basis: 112px; max-width: 112px; }
+.zb-n { padding: 11px 10px; max-width: 200px; }
+.zb-n.ch { flex-basis: 182px; max-width: 182px; }
+.zb-n.out { flex-basis: 104px; max-width: 104px; }
+.zb-n .t { gap: 6px; font-size: 12.2px; }
 .zb-pop { color: var(--ink); text-align: left; position: absolute; left: -1px; right: -1px; top: calc(100% + 8px); z-index: 7; padding: 14px 16px 16px; border-radius: 18px; background: rgba(28, 28, 30, .97); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line-2); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.985); transform-origin: 50% 0; transition: opacity .22s var(--ease), transform .26s var(--ease-out), visibility 0s linear .26s; pointer-events: none; }
 .zb-pop.up { top: auto; bottom: calc(100% + 8px); transform-origin: 50% 100%; transform: translateY(6px) scale(.985); }
 .zb-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
@@ -10326,6 +10695,62 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-add-r { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
 .zb-add-r.focus { border-color: rgba(10, 132, 255, .6); box-shadow: 0 0 0 3px rgba(10, 132, 255, .14); }
 .zb-add-t { flex: 1; min-width: 0; }
+.lf-big { display: flex; align-items: center; gap: 20px; color: inherit; text-decoration: none; }
+.lf-big + .lf-big { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.lf-big img { width: 220px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: var(--surface-2); flex: none; }
+.lf-big > div { min-width: 0; }
+.lf-big .lf-k { display: block; font-size: 13px; font-weight: 600; color: var(--ok); }
+.lf-big .lf-n { display: block; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.lf-big .lf-t { display: block; margin: 4px 0; font-size: 15px; color: var(--ink-2); }
+.lf-big small, .lf-no small { font-size: 13px; color: var(--muted); }
+#lfHit.lf-hit { border-color: rgba(48, 209, 88, .4); background: linear-gradient(120deg, rgba(48, 209, 88, .12), rgba(48, 209, 88, 0) 60%), var(--surface); }
+.lf-no b { font-size: 20px; color: var(--ink); }
+.lf-no p { margin: 4px 0 12px; font-size: 14px; color: var(--ink-2); }
+.lf-bar { height: 8px; margin-bottom: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.lf-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.lf-row, .lf-kan { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lf-row:last-child { border-bottom: 0; }
+.lf-row img { width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; background: var(--surface-2); flex: none; }
+.lf-p { width: 18px; flex: none; text-align: center; font-size: 15px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lf-tt, .lf-kt { flex: 1; min-width: 0; }
+.lf-tt b, .lf-kt b { display: block; font-size: 14.5px; line-height: 1.3; color: var(--ink); }
+.lf-row small, .lf-kan small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.lf-v, .lf-z { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.lf-zs { display: flex; gap: 14px; }
+.lf-z { width: 94px; }
+.lf-v b, .lf-z b { font-size: 15px; color: var(--ink); }
+.lf-z.leer b { color: var(--muted); font-weight: 500; }
+.lf-rat { display: inline-flex; align-items: center; gap: 8px; width: 138px; flex: none; justify-content: center; min-height: 30px; border-radius: 99px; background: rgba(255, 255, 255, .06); font-size: 13px; font-weight: 600; color: var(--ink); }
+.lf-rat.ok { background: rgba(48, 209, 88, .16); } .lf-rat.warn { background: rgba(255, 159, 10, .18); } .lf-rat.err { background: rgba(255, 69, 58, .2); }
+.lf-fuss { margin: 12px 0 0; }
+.lf-dr { display: grid; grid-template-columns: 84px minmax(0, 1fr) 240px 110px; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lf-dr img { grid-row: 1 / 3; width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; background: var(--surface-2); }
+.lf-dr small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.lf-dr .lf-st { grid-column: 2; grid-row: 2; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); } .lf-dr .lf-st b { color: var(--ink); }
+.lf-dr .lf-kurve { grid-column: 3; grid-row: 1 / 3; } .lf-dr .lf-v { grid-column: 4; grid-row: 1 / 3; } .lf-dr .lf-v b { font-size: 20px; }
+.lf-kurve svg { display: block; width: 100%; height: 52px; } .lf-kurve small { display: flex; justify-content: space-between; font-size: 11px; } .lf-kurve i { font-style: normal; }
+.lf-kurve .f { fill: rgba(10, 132, 255, .16); } .lf-kurve .l { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .lf-kurve .s { fill: rgba(255, 69, 58, .42); }
+.lf-lern { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .04); } .lf-lern b { font-size: 14.5px; color: var(--ink); }
+.lf-lern p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); } .lf-lern small { font-size: 12px; color: var(--muted); } .lf-lern > small { display: block; margin-top: 8px; }
+.lf-frei { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 900px) {
+  .lf-kan { display: grid; grid-template-columns: 30px 1fr auto; gap: 4px 12px; }
+  .lf-kt { display: contents; }
+  .lf-kan .lf-rat { grid-row: 1; grid-column: 3; width: auto; padding: 0 12px; }
+  .lf-kt b { align-self: center; }
+  .lf-kt small { grid-row: 2; grid-column: 2 / -1; margin: 0; }
+  .lf-zs { grid-row: 3; grid-column: 2 / -1; flex-wrap: wrap; gap: 6px 20px; }
+  .lf-zs:has(.lf-z:not(.leer)) { margin-top: 6px; }
+  .lf-z { width: auto; text-align: left; }
+  .lf-z.leer { display: none; }
+}
+@media (max-width: 620px) {
+  .lf-big { flex-direction: column; align-items: stretch; gap: 12px; }
+  .lf-big img { width: 100%; }
+  .lf-row { gap: 10px; } .lf-row img { width: 64px; }
+  .lf-dr { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 12px; } .lf-dr img { grid-row: 1; width: 64px; }
+  .lf-dr .lf-tt { grid-column: 2; grid-row: 1; } .lf-dr .lf-v { grid-column: 3; grid-row: 1; max-width: 74px; } .lf-dr .lf-kurve { grid-column: 1 / -1; grid-row: 2; } .lf-dr .lf-st { grid-column: 1 / -1; grid-row: 3; }
+}
 .alt-l { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 10px; }
 .alt-r { display: flex; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line); }
 .alt-r .zb-av { filter: grayscale(1); opacity: .7; }
@@ -10341,6 +10766,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
 .zb-code small { color: var(--muted); font-size: 12.5px; }
 .zb-code b { font: 700 20px/1 var(--f-display); letter-spacing: .08em; }
 .zb-add-e { flex-basis: 100%; margin: 0; font-size: 12.5px; color: #ff6961; }
+.zb-add-e.hin { color: var(--muted, #98989d); }
 .zb-new { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .zb-new b { font-size: 15px; }
 .zb-new small { color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }
@@ -10378,7 +10804,7 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
   html.rail .rail-t svg { transform: scaleX(-1); }
   html.rail .side .mark { justify-content: center; padding: 2px 0; }
 }
-@media (max-width: 1100px) { .zb-n.ch { flex-basis: 176px; max-width: 176px; } .zb-n.out { flex-basis: 108px; } .zb-lane { gap: 16px; } }
+@media (max-width: 1100px) { .zb-n.ch { flex-basis: 176px; max-width: 176px; } .zb-n.out { flex-basis: 104px; } .zb-lane { gap: 12px; } }
 @media (max-width: 960px) {
   .zb-board { grid-template-columns: minmax(0, 1fr); padding: 6px 16px 18px; }
   .zb-hub, .zb-svg { display: none; }
@@ -10392,6 +10818,16 @@ abbr.term:hover::after, abbr.term:focus::after { content: attr(data-tip); positi
   .zb-n:not(.ch) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 11px; }
   .zb-n:not(.ch) .m { margin: 0; }
   .zb-n:not(.ch) .zb-hint { display: none; }
+  .zb-n.zb-stage { display: block; padding: 11px; }
+  .zb-n.zb-stage.zb-voices { display: flex; justify-content: flex-start; }
+  .zb-lane.has-v { padding-bottom: 10px; }
+  .zb-rail { position: static; height: auto; order: 1; }
+  .zb-lane .zb-n:not(.ch), .zb-plugs { order: 2; }
+  .zb-plugs { display: flex; margin-left: 0; }
+  .zb-plugs:empty, .zb-plugs span.zb-plug { display: none; }
+  .zb-rail .gl { display: none; }
+  .zb-v { position: static; max-width: none; transform: none !important; }
+  .zb-v b { flex: 1; }
   .zb-skel { flex-direction: column; gap: 6px; }
   .zb-skel .sk:first-child { flex-basis: auto; }
 }

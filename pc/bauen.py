@@ -5,7 +5,7 @@
     python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
     python bauen.py --stand               nur nachsehen und stand.json schreiben (Gewinner und Vorrat für die Agenten, ohne Schlüssel)
 Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
-Kugeln brauchen kein Skript. „stadt“ und „nische“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
+Kugeln brauchen kein Skript. „stadt“, „nische“ und „technik“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
 """
 import argparse
 import glob
@@ -18,13 +18,16 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import abgeben  # noqa: E402
+import melden  # noqa: E402
 import pruefen  # noqa: E402
+import sichern  # noqa: E402
 import stimme  # noqa: E402
 
 AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", "videos"))
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
+SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
-BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich"}
+BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik"}
 TAGE = 2        # so viele Tage Vorrat je Kanal
 MUEHLEN = ("kranz", "sicheln", "duell", "zwei", "mahlwerk")      # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
@@ -48,10 +51,9 @@ def rendern(kanal, *extra):
 
 def skripte(kanal):
     """Alle Skripte eines Kanals, Nummer aufsteigend, eigene vor denen aus dem Repo."""
-    vorn = {"stadt": "stadt-", "nische": "nische-"}[kanal]
     out = {}
     for ordner in (os.path.join(HIER, BAUEN[kanal], "skripte"), SKRIPTE):
-        for p in glob.glob(os.path.join(ordner, vorn + "*.json")):
+        for p in glob.glob(os.path.join(ordner, kanal + "-*.json")):
             out[os.path.basename(p)[:-5]] = p
     return [out[n] for n in sorted(out)]
 
@@ -60,9 +62,11 @@ def gebaut(name):
     return any(os.path.exists(os.path.join(AUSGABE, o, name + e)) for o in ("", "abgegeben") for e in (".json",))
 
 
-def naechstes(kanal, nummer, kaputt=(), gewinner=()):
+def naechstes(kanal, nummer, kaputt=(), gewinner=(), reihe=(), anfang_b=()):
     """(Name, Argumente) für das nächste Video oder None (kein Skript mehr da). „kaputt“: in diesem Lauf schon gescheitert.
-    „gewinner“: Familien mit einem Video über 10.000 Aufrufen (gewinner.py), davon werden Varianten gebaut, bei Skripten zuerst."""
+    „gewinner“: Familien mit einem Video über 10.000 Aufrufen (gewinner.py), davon werden Varianten gebaut, bei Skripten zuerst.
+    „reihe“: Skriptnamen in der Reihenfolge der Zentrale (kanal_lernen.py: was gut läuft, zuerst). Unbekannte kommen danach.
+    „anfang_b“: Skripte, die mit ihrem zweiten Anfang gebaut werden sollen (kanal_lernen.anfang)."""
     if kanal == "kugeln":
         n = nummer + 1
         while gebaut(f"kugeln-{n:04d}") or f"kugeln-{n:04d}" in kaputt:
@@ -70,16 +74,17 @@ def naechstes(kanal, nummer, kaputt=(), gewinner=()):
         arten = [g for g in gewinner if g in MUEHLEN]
         return f"kugeln-{n:04d}", ["--seed", str(n), *(["--art", arten[n % len(arten)]] if arten else [])]
     alle = skripte(kanal)
-    for p in sorted(alle, key=lambda p: variante_von(p) not in gewinner) if gewinner else alle:
+    platz = {n: i for i, n in enumerate(reihe)}
+    for p in sorted(alle, key=lambda p: (bool(gewinner) and variante_von(p) not in gewinner, platz.get(os.path.basename(p)[:-5], len(platz)))):
         name = os.path.basename(p)[:-5]
         if gebaut(name) or name in kaputt:
             continue
         with open(p, encoding="utf-8") as f:
-            fehler, _ = (pruefen.stadt if kanal == "stadt" else pruefen.vergleich)(json.load(f))
+            fehler, _ = pruefen.PRUEFER[kanal](json.load(f))
         if fehler:
             print(f"{os.path.basename(p)} übersprungen: {fehler[0]}", flush=True)
             continue
-        return name, ["--skript", p]
+        return name, ["--skript", p, *(["--anfang", "b"] if name in anfang_b else [])]
     return None
 
 
@@ -100,15 +105,17 @@ def stand_schreiben(stand):
 
 
 def probe(pfad):
-    kanal = "nische" if os.path.basename(pfad).startswith("nische") else "stadt"
+    kanal = os.path.basename(pfad).split("-")[0]
+    kanal = kanal if kanal in pruefen.PRUEFER else "stadt"
     with open(pfad, encoding="utf-8") as f:
         d = json.load(f)
-    fehler, hinweise = (pruefen.stadt if kanal == "stadt" else pruefen.vergleich)(d)
+    fehler, hinweise = pruefen.PRUEFER[kanal](d)
     print("\n".join(["Fehler: " + x for x in fehler] + ["· " + x for x in hinweise]) or "Skript ok")
     if fehler:
         return 1
     n = len(d.get("szenen") or d.get("dinge"))
-    bilder = ",".join(str(int(10 + 60 * k * n / 8)) for k in range(8))
+    je = 100 if kanal == "technik" else 60                                 # Bilder je Szene, damit die Probe bis zum Schluss reicht
+    bilder = ",".join(str(int(10 + je * k * n / 8)) for k in range(8))
     ok = rendern(kanal, "--skript", os.path.abspath(pfad), "--breite", "360", "--proben", "8", "--bilder", bilder)
     print("Probebilder: " + os.path.join(AUSGABE, d["datei"] + "-probe"))
     return 0 if ok else 1
@@ -134,6 +141,7 @@ def main():
     stand_schreiben(stand)
     if a.stand:
         return 0
+    sichern.holen(SICHERUNG)
     while fertig < a.hoechstens:
         # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
         offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)
@@ -141,12 +149,15 @@ def main():
         if not offen:
             break
         kanal = min(offen)[1]
-        was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []])
+        was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []], stand[kanal].get("reihe") or [],
+                        stand[kanal].get("anfang_b") or [])
         if not was:
             print(f"{stand[kanal]['name']}: kein neues Skript da.", flush=True)
             aus.add(kanal)
             continue
-        if not rendern(kanal, *was[1]):
+        with melden.Melder(kanal, was[0], os.path.join(AUSGABE, was[0] + "-bilder")):
+            ok = rendern(kanal, *was[1])
+        if not ok:
             print(f"{stand[kanal]['name']}: {was[0]} abgebrochen, das nächste kommt dran.", flush=True)
             kaputt.append(was[0])
             if len(kaputt) >= 3:            # dann liegt es nicht am Skript (Zentrale aus, Platte voll …)
@@ -156,6 +167,7 @@ def main():
         abgeben.alle(AUSGABE)
         stand[kanal]["vorrat"] += 1
         fertig += 1
+    melden.sage("fertig")
     print("Stand: " + ", ".join(f"{s['name']} {s['vorrat']} auf Vorrat" for k, s in stand.items() if k in BAUEN) + f". Neu gebaut: {fertig}.", flush=True)
     return 0
 

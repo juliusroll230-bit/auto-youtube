@@ -74,15 +74,20 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "relax_length": "auto", "relax_shorts": True, "relax_banner": "A", "relax_name": "Pixelkörper", "relax_per_day": 2,
                   "relax_mode": "pixel", "relax_doku_hour": 18, "relax_wissen_hours": [13, 19],
                   # 14.12.: Pixelkörper (pixelkoerper.py), 3 Pixel-Videos am Tag, englische Fassung auf „Pixel Body“ (eigener Token)
-                  "relax_pixel_hours": [12, 16, 19], "pxen_token": "", "pxen_expired": False, "pxen_name": "Pixel Body",
+                  "relax_pixel_hours": [12, 16, 19], "pxen_token": "", "pxen_expired": False, "pxen_umgebaut": "", "pxen_name": "Pixel Body",
                   # 19.12.2026: vier weitere Pixel-Kanäle (Natur und Technik, DE und EN), je id {token, expired}, siehe ablauf.PLAN_CHANNELS
                   "xk": {},
+                  # 24.12.2026: Zuschauer-Zahlen je Kanal {Kanal: {token, id}}, nur lesen (dranbleiben.py)
+                  "zahlen": {},
                   # Profile auf TikTok und Instagram (nur zum Verlinken, dort wird von Hand gepostet)
                   "socials": {"tiktok": "", "instagram": ""},
                   # Firmen-Spiel (firma.py): eine Folge pro Tag zusätzlich (vier Firmen reihum), ab dieser Uhrzeit, None = aus
                   "firma_hour": 20,
                   # 29.11.: Firmen-Spiel pausiert (Julius: Folgen bekamen 0 bis 8 Aufrufe). Schalter in Kanäle > Erweitert.
                   "firma_on": False,
+                  # 24.12.: Mia (Twitch) vorerst aus der Zentrale raus (Julius: „das verschieben wir auf ein anderes Mal“). Nichts gelöscht,
+                  # Schalter in Kanäle > Erweitert.
+                  "mia_on": False,
                   # 03.12.: Horror pausiert (Julius: „bringt nichts, lieber Erklärvideos oder Fakten“). Skripte mit
                   # "niche": "Horror" bleiben in der Warteschlange liegen, auch schon gerenderte im Vorrat. Schalter in Kanäle > Erweitert.
                   "horror_on": False,
@@ -117,9 +122,15 @@ def read(name, default):
         return default
 
 
+# Dateien mit Zugängen: nur die App darf sie lesen, auch nach jedem Speichern (vorher galt das nur bis zum ersten Speichern nach dem Start).
+GEHEIM = frozenset({"config.json", "social.json", "buffer.json"})
+
+
 def write(name, data):
     tmp = path(name + ".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
+    if name in GEHEIM and os.path.exists(tmp):   # Rest von einem Absturz hätte noch die alten Rechte
+        os.remove(tmp)
+    with open(tmp, "w", encoding="utf-8", opener=lambda p, art: os.open(p, art, 0o600 if name in GEHEIM else 0o666)) as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path(name))
 
@@ -1145,7 +1156,7 @@ def relax_overview(cfg, st):
         extra = {"name": (cfg.get("pxen_name") or "Pixel Body") if umgebaut else cfg.get("relax_name") or "Pixelkörper", "names": ["Pixelkörper"],
                  "pxen": {"connected": bool(cfg.get("pxen_token")), "expired": bool(cfg.get("pxen_expired")) and not cfg.get("pxen_token"),
                           "name": cfg.get("pxen_name") or "Pixel Body", "channel": read("pxenchannel.json", None) if cfg.get("pxen_token") else None,
-                          "uploads": sum(1 for u in ups if u.get("en_video_id"))}}
+                          "umgebaut": cfg.get("pxen_umgebaut") or "", "uploads": sum(1 for u in ups if u.get("en_video_id"))}}
     return {**extra, "mode": mode, "mode_name": entspannung.MODES.get(mode, mode), "brand_prefix": prefix,
             "doku_open": len(offen) if mode == "pixel" else len(plan) if mode in ("doku", "wissen") else None, "umgebaut": umgebaut,
             "connected": bool(cfg.get("pxen_token") if umgebaut else cfg["relax_token"]), "expired": bool(cfg["relax_expired"]) and not cfg["relax_token"] and not umgebaut,
@@ -1288,6 +1299,7 @@ def dashboard(extra=None, working=None, repo=True):
         "slots_weekday": cfg["post_hours"], "slots_weekend": cfg.get("post_hours_weekend") or cfg["post_hours"],
         "privacy": cfg["privacy"],
         "firma_on": bool(cfg.get("firma_on")),
+        "mia_on": bool(cfg.get("mia_on")),
         "horror_on": bool(cfg.get("horror_on")),
         "rundkopf_alle": rundkopf_on(cfg),
         "lang_on": bool(cfg.get("lang_on")),
@@ -1317,6 +1329,7 @@ def dashboard(extra=None, working=None, repo=True):
         "campaigns": camp["campaigns"],
         "clipi": _safe(lambda: clipi_overview(cfg, st), {}),
         "abgabe": _safe(lambda: __import__("abgabe").overview(cfg, st), {}),
+        "sicherung": _safe(lambda: __import__("sicherung").stand(), {}),
         "push": _safe(lambda: __import__("push").overview(cfg), {}),
         "wochenschnitt": _safe(lambda: __import__("zusammenschnitt").overview(posted), {}),
         "ganze": _safe(lambda: __import__("ganze").overview(posted), {}),

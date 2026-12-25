@@ -1,5 +1,58 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Dein PC live im Baukasten (seit 24.12.2026, Julius' Wunsch)
+
+Julius 23.12.: „Mit meinem PC, wenn es rendert, will ich wirklich sehen, wenn es zwischen den Apps läuft, was das für ein Video ist.“
+
+- **PC meldet sich** (`pc/melden.py`): `Melder` läuft in `bauen.rendern` nebenher und schickt alle 15 s Kanal, Titel, Bild n von m und das letzte fertige Bild an `POST /api/pc/status`
+  (gleicher Schlüssel wie die Videos). `basis.bilder` legt dafür `live.json` in den Bilder-Ordner. Jeder Fehler wird geschluckt, das Rendern darf nie daran hängen. Eigene Bau-Wege: `melden.sage(...)`.
+- **Zentrale** (`pc_status.py`): merkt nur den letzten Stand (`pc-status.json`) und ein kleines, neu gespeichertes Bild. Nach 3 Minuten ohne Meldung gilt er nicht mehr als „jetzt“, nach 26 Stunden als aus.
+  `video_je_kanal` sagt je Bahn, welches Video wo ist: wird gebaut > wartet auf dein Ja > nächstes geplantes > heute online. `GET /api/pc/bild` (nur angemeldet) liefert die kleinen Bilder.
+- **Baukasten:** Bahn „Dein PC“ ganz oben mit Bild, Titel und Fortschritt (`rechner_lane`), unter jeder Bahn mit Video eine Schiene mit Schildchen, das zur nächsten Station gleitet (`zbRails`, Daten `ablauf.videos`).
+  Stecker rechts in drei festen Spalten (blau KI, grün Stimmen, violett PC), je Spalte eine senkrechte Leitung. Violett ausstecken = Kanal pausiert auf dem PC (`/api/pc/kanal`, wie der Schalter bei den PC-Videos).
+- Neuer Anschluss: Eintrag in `ZB_SOCK` (web/index.html). Tests: `tests/pc_status_test.py`, `tests/pc_test.py`, `tests/ablauf_test.py`.
+
+## Bilder, alte Namen, Mia und KI-Team in der Zentrale (seit 24.12.2026, Julius' Wunsch)
+
+- **Profilbilder:** Kanäle mit `assets/pc-kanaele/<id>/profil.png` zeigen in Baukasten und Seitenleiste dieses Bild (`ablauf.profil_pfad`, `GET /api/pc/profil?id=…`, 160 px),
+  nicht das alte von YouTube. Weicht der YouTube-Name noch von `auftritt` ab, steht im Baukasten „Heißt auf YouTube noch …“ (`yt_alt`), bis Julius ihn ändert.
+- **Mia ist ausgeblendet** (Julius: „verschieben wir auf ein anderes Mal“): Config `mia_on` (Standard aus), Schalter Kanäle > Erweitert. Aus heißt: keine Bahn, kein Menüpunkt, keine Abfrage, kein Push. Nichts gelöscht.
+- **KI-Team aus** (`ki_on` false seit 18.12.): der Baukasten zeigt es grau als „ausgeschaltet“, nicht den Fehler vom letzten Lauf. Tests: `tests/ablauf_test.py`, `tests/pc_status_test.py`.
+
+## Der Selbst-Verbesserer: Wo schalten die Leute ab? (seit 24.12.2026, Julius: „welches große Projekt können wir jetzt angreifen“)
+
+- **`dranbleiben.py`** holt alle 3 Stunden je freigegebenem Kanal die Abschalt-Kurven der Kurzvideos, nennt je Video die schwache Stelle mit dem Satz dazu (Zentrale > Was läuft, Karte `#lfDran`)
+  und lernt über alle Kanäle, welche Art Satz Zuschauer kostet (lang, Zahl, Frage, Wendung). Eine Regel gibt es erst ab 10 Videos und nur, wenn der Unterschied mindestens 3-mal so groß ist wie die Streuung
+  (Probe mit Zufallsdaten: ca. 4 von 100 falsch). Regeln ändern nur, welches Skript zuerst gebaut wird (`kanal_lernen.reihe`), nie Uploads oder Einstellungen.
+- **Freigabe:** einmal je Kanal über „Kanäle freigeben“ (Google-Anmeldung, nur lesen, `yt.ZAHLEN_SCOPE`). Der Zugang steht in der Config unter `zahlen` und gilt nur für genau diesen YouTube-Kanal.
+  Nie ins Dashboard, in die Sicherungskopie, in Logs oder ins Repo. Trennt man den Kanal, wird er gelöscht (`tests/zahlen_zugang_test.py`).
+- **Zwei Anfänge (`pc/anfang.py`):** Jedes neue Skript für Schiefstadt, In this town, Size Ladder und Machine Marrow braucht neben `titel_b` auch `anfang_b` {"satz": …}: höchstens 14 Wörter, **andere Art** als der erste Satz
+  (Regel der Stadt, Frage, Zahl, spricht dich an, Aussage), bei `pc/vergleich` und `pc/technik` dazu "haken" (2 Wörter bis 34 Zeichen). Bilder und zweiter Satz bleiben gleich, beide Anfänge müssen ehrlich dazu passen.
+  **Nie dasselbe Video zweimal hochladen:** gebaut wird nur einer, die Zentrale wählt (`kanal_lernen.anfang`, auf dem PC `--anfang b`). Bewertet wird halb nach Aufrufen, halb danach, wie viele nach 3 Sekunden noch da sind.
+- Skripte, die schon in main liegen, holen App und PC nicht noch einmal vom Zweig `claude/skripte`. `anfang_b` darum gleich beim Schreiben mitgeben.
+- `docs/pc.json` kennt nur öffentliche Zahlen und nicht den gebauten Anfang, es schweigt über den ersten Satz, wenn beide Arten verschieden sind.
+- Noch nicht gebaut: zwei Anfänge für den Hauptkanal, Abschalten je Kapitel bei langen Videos. Ca. 15.1. ansehen, ob es schon Regeln gibt, und Julius sagen. Tests: `tests/dranbleiben_test.py`, `tests/anfang_test.py`.
+
+## Neue Kanäle lernen Titel und erste Sätze (seit 24.12.2026, Julius: „haben wir diese Ideen schon alle eingebaut, mit einem richtigen Lernsystem“)
+
+- **`kanal_lernen.py`** vergleicht alle 3 Stunden (nach `gewinner.messen`) jedes Video mit den anderen Videos **desselben Kanals** aus denselben Tagen und sammelt über alle Kurzvideo-Kanäle aus `KANAELE`:
+  Art des Titels (`TITEL`: Was passiert wenn, Warum, Wie, In dieser Stadt, Wahl, Frage, Zahl, Aussage) und Art des ersten Satzes (`EINSTIEG`). Deutsch und Englisch zählen zusammen. Karte „Was auf den neuen Kanälen zieht“ (Reiter PC-Videos).
+- **Jedes neue Kurzvideo-Skript braucht `titel_b`** (und `anfang_b`, siehe „Der Selbst-Verbesserer“) (`ps1/skripte/schief-…`, `pc/stadt`, `pc/vergleich`, `pc/technik`): gleicher Inhalt, **andere Art** als `titel`, beide ehrlich. Beim Hochladen wählt die App (erst jede Art, dann meist die bessere),
+  der gewählte Titel steht danach überall als `titel`. Lange Videos und Kugeln haben keinen zweiten Titel.
+- **Reihenfolge:** Skripte mit einer Art, die ab 4 Videos besser läuft, werden zuerst gebaut (Server `serverbau.reihe`, PC über `reihe` in `/api/pc/stand`), Gewinner-Varianten bleiben davor, jedes vierte Mal kommt das älteste dran.
+- **Tägliche Aufgabe:** vor dem Schreiben `docs/pc.json` → `lernen` lesen und bei den freien Themen die Art bevorzugen, die mit mindestens 5 Videos vorn liegt (`rel` ab 1,3).
+- **„Weitergeschaut“** (`weiter_pct`) zählt beim Hauptkanal jetzt im Lernwert mit (`learn.video_score`, geteilt durch die Mitte des Kanals, höchstens 0,7 bis 1,4). Für die neuen Kanäle gibt es nur Aufrufe, diese Zahl liefert YouTube dort nicht. Test: `tests/kanal_lernen_test.py`.
+
+## Fröhliche Stimmen auf allen Kanälen (seit 24.12.2026, Julius' Wunsch, gilt vor allen älteren Sätzen zu Stimmen)
+
+Julius 24.12.: „Die Stimmen müssen viel glücklicher sein, man muss merken, dass die glücklich sind.“
+- **Erzähler** (`stimmen.VOICES`, `TEST`, `PC`): Basti Boom gegen Finn (60 Sekunden Wissen), Enniah (Geschichten, Kindheit ungekürzt), Julian (Schiefstadt), Finn (Klotz und Kohle),
+  Marcus und Hope (Tiny Town Tales), Marcus (Blocky Billions, 3D-Vergleiche), Hope (In this town). Marius, Leo, Alma, Alan, George, Liam und Alice sprechen nur noch Figuren.
+- **Einstellungen** in `elevenlabs.LEBHAFT`, Modell Flash v2.5. v4 mit `[excited]` klingt gleich lebhaft, kostet aber doppelt und passt nicht in 131.000 Credits im Monat.
+- **Hänger:** `elevenlabs.stockt` erkennt über eine halbe Sekunde Stille mitten im Satz und holt den Satz einmal neu.
+- **Skripte dürfen helfen:** kurze Ausrufe, Staunen, Vorfreude, Fragen. Ernste Stellen (Tod, Unglück) nur kurz und ohne Jubel im Text.
+- Hörproben vorher und nachher hat Julius am 24.12. bekommen. Ist es ihm zu viel, zuerst `style` senken (0,5 auf 0,3).
+
 ## Ein Stil je Kanal, Katze, Stimme (seit 23.12.2026, Julius: „du managst das alles“, gilt vor den Abschnitten zu Pixelkörper und Tiny Town Tales)
 
 - **Pixelkörper heißt jetzt „Kindheit ungekürzt“** (id `kindheit`: das echte Buch hinter der Kinderserie, lang, quer, jeden zweiten Sonntag 17 Uhr, Wechsel mit Blocky Billions). Keine neuen Skripte in `pixelkoerper/` schreiben.
@@ -31,6 +84,15 @@ Julius 23.12.: „In dieser Stadt“ auf Deutsch in einem Look, den sonst keiner
   Urteil über die Nische hier schon nach 8 bis 12 Videos (`gewinner.LANG_AB`). **Tägliche Aufgabe:** höchstens ein neues langes Thema pro Woche (beide Sprachen), nur wenn je Kanal weniger als 4 ungesendete da sind, jede Tatsache mit zwei gelesenen Quellen.
 - Tests: `tests/gewinner_test.py`, `tests/serverbau_test.py`, `tests/ps1_test.py`, dazu die Tests unten bei „Videos vom PC“.
 
+## Pixel Body ist jetzt Size Ladder, TikTok ab 20.000 Aufrufen (seit 24.12.2026, Julius' Entscheidung, gilt vor allen Pixelkörper-Abschnitten)
+
+- **Pixel Body** (Julius: „Ja, jetzt umbauen“): `KANAELE["nische"]["umbau"] = "pxen"`. Beim Start zieht die Verbindung einmal um (`umwandeln`, `EIGENER_PLATZ`), die Kanal-ID wird gemerkt (`xk.nische.alt_privat`)
+  und die alten Pixel-Videos gehen auf privat (30 am Tag, nichts wird gelöscht). Pixelkörper und Pixel Body posten damit nichts mehr.
+  **Tägliche Aufgabe: keine Skripte mehr nach `pixelkoerper/`**, dafür den Vorrat in `pc/vergleich/skripte/` halten (Size Ladder, 2 am Tag, eine Woche).
+- **TikTok:** Hat ein Video 20.000 Aufrufe (`gewinner.TIKTOK_AB`, alle Kanäle aus `KANAELE` und der Hauptkanal), kommt einmal ein Push. Claude schreibt dann vom selben Thema eine Fassung mit 65 bis 80 Sekunden
+  und weitere in der gleichen Art, für ein TikTok-Konto nur für diese Nische. TikTok bezahlt nur eigene Videos über 1 Minute auf persönlichen Konten (Inhaber ab 18, 10.000 Follower, 100.000 Aufrufe in 30 Tagen, keine Werbung).
+  Vorher keine 1-Minuten-Fassungen auf Verdacht und nicht mehr als ein TikTok-Konto. Tests: `tests/gewinner_test.py`, `tests/serverbau_test.py`, `tests/durchblick_server_test.py`.
+
 ## Videos vom PC: Kugel-Mühle, In this town, 3D-Vergleiche, dazu mehrere TikTok-Konten (seit 22.12.2026, Julius' Wunsch, gilt vor allen Abschnitten zu Natur-Pixel, Nature Pixel, „Wie wird das gebaut?“ und „How Is It Built?“)
 
 Julius 22.12.: Natur- und Bau-Kanäle nicht mehr posten, dafür ein Kugel-Kanal (Zahnrad in der Glaskugel, jedes Quetschen verdoppelt), ein Kanal „In this town“ mit Sonnet-Agent
@@ -49,8 +111,14 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   aus `assets/pc-kanaele/<kanal>/` (Name und Profilbild macht Julius in YouTube Studio). Die Physik lässt sich ohne Blender testen: `tests/kugeln_test.py`.
 - **Namen und Auftritt der drei PC-Kanäle** (22.12. abends, Julius: „die brauchen alle noch ein Banner und Namen und Profil“): Kugeln = **Marble Mill**, In this town = **One Rule Town**, 3D-Vergleiche = **Size Ladder** (Feld `auftritt` in `KANAELE`).
   Bilder und Text je Kanal in `assets/pc-kanaele/<kanal>/`, gerendert mit den eigenen Figuren und Dingen aus `pc/`. One Rule Town gilt nur für einen eigenen Kanal, Tiny Town Tales behält seinen Auftritt.
-- **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt George, nische Alan), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.
+- **Stimme der PC-Videos (22.12. abends, Julius: „mit meinem ElevenLabs-Abo“):** `stimmen.PC` nennt die Stimme je Kanal (stadt Hope, nische Marcus), `pc_stimme.py` spricht damit, sobald `eleven_key` gesetzt ist und der grüne Stecker steckt. Bei Fehlern oder leerem Guthaben spricht Piper das ganze Video. Kugeln haben keine Stimme.
 - **Lautstärke aller PC-Videos:** `pc/lautheit.py` misst wie YouTube und bringt jeden Ton auf -14 LUFS, Spitzen höchstens -2 dB (nur numpy, auf dem PC gibt es kein ffmpeg). `ton.py` und `klang.py` rufen es am Ende auf.
+- **Machine Marrow** (`technik`, seit 24.12.2026, Julius: „ja ich mag die Videos, soll ich dafür einen neuen Kanal machen“): Maschinen von innen, Englisch, 21 Uhr an Mo, Mi, Fr, So, nach 20 Videos entscheiden.
+  Das Modell kommt ganz aus dem Skript (`pc/technik/baukasten.py`: Teile, Bewegungen, Ströme, Schilder), neue Maschine = nur eine Datei in `pc/technik/skripte/`, Anleitung mit allen Feldern: `pc/agenten/technik.md`.
+  Prüfen `python3 pc/pruefen.py skript.json`, dann `bauen.py --probe` und die Bilder ansehen. Große Maschinen, die jeder kennt, Titel „What happens …“; Schlösser und Toiletten laufen bei anderen schwach. Tägliche Aufgabe: unter 4 ungebauten 1 neues am Tag.
+- **PC-Kanäle zeigen ihre Skripte** (24.12., Julius: „wieso ist das grau“): `durchblick_inbox.skripte_offen` zählt Skripte ohne Video, die Bahn sagt „5 Skripte bereit“, „wartet auf den PC“, „wartet auf Videos“.
+  Grau heißt nur noch: PC hat sich nie gemeldet oder der Kanal ist aus. Die drei Skript-Ordner in `pc/` stehen in `nachschub.PC`, der Server holt sie wie der PC auch vom Zweig `claude/skripte`.
+- **PC-Lauf ohne Fenster** (24.12.): Das schwarze Fenster der Windows-Aufgabe „Videokanaele“ wurde zugemacht und der Lauf brach ab. Die Aufgabe startet `start.bat` jetzt über `conhost.exe --headless`. Beim Neuanlegen wieder so eintragen.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
   Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.
@@ -58,6 +126,13 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   Karte „Alte Kanäle“ (`#altCard`, Zentrale > Heute), Link in der Seitenleiste, graue Bahn im Ablauf. Nur Anzeige: nicht in `CHANNELS`/`PLAN_CHANNELS`/`KANAELE`, also kein Verbinden, kein Upload, keine Fehler, zählt nicht mit.
   Wird ein Kanal beendet: aus den aktiven Listen nehmen und dort mit ehrlichem Grund eintragen, nie einfach löschen.
 - Tests: `tests/pc_test.py`, `tests/kugeln_test.py`, `tests/durchblick_inbox_test.py`, `tests/nachschub_test.py`, `tests/tiktok_konten_test.py`.
+
+## Seite „Was läuft“ und Machine Marrow mit Geräuschen (seit 24.12.2026, Julius' Wunsch)
+
+- **Zentrale > Was läuft** (`laeuft.py`, Karten `#lfHit`, `#lfTop`, `#lfKan`): Treffer ab 20.000 Aufrufen groß oben, die 5 besten Videos aller Kanäle (14 Tage), je Kanal ein Rat
+  (Weitermachen, Noch offen, Ändern, Stoppen, Sammelt noch) aus `gewinner.urteil`. Rechnet nur mit vorhandenen Zahlen und schaltet nichts ab. Hauptkanal, Clipi und Englisch: nur die letzten 30 Tage.
+  Lange Kanäle werden nach den langen Videos beurteilt, ihre Shorts laufen in derselben Zeile mit. „Schauen weiter“ gibt es nur, wo die Zuschauer-Daten verbunden sind (bisher Hauptkanal). Test: `tests/laeuft_test.py`.
+- **Machine Marrow:** Geräusche kommen von selbst aus `tut` und `stroeme` (`pc/technik/geraeusche.py`: Wasser, Zischen, Brummen, Rumpeln, Klacken). In Szene 1 muss sich nach höchstens 0,2 s etwas bewegen (`pruefen.SOFORT`), sonst fällt das Skript durch.
 
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 
@@ -1453,3 +1528,14 @@ Julius 21.12.: Fertige Blender-Videos kommen vom PC in die Zentrale, er gibt sie
 - Schlüssel `durchblick_key` nur in der Konfiguration (`ensure_key`), sichtbar nur für angemeldete Zentrale-Nutzer (Reiter Durchblick, Karte „Schlüssel für den PC“). Nie ins Repo, in Logs oder in den Chat schreiben.
 - Reiter Kanäle > Durchblick (`#durchblick`): Vorschau, Freigeben, Ablehnen, Verlauf (`/api/durchblick/liste`, `/durchblick/video/<name>.mp4`). `server.durchblick_worker` lädt jede Minute fällige Videos über die YouTube-Verbindung `xk.durchblick` hoch (`yt.upload`, kein Abspann, Link-Filter wie überall). Videos „für Kinder“ lädt die App nie selbst hoch.
 - Tests: `tests/durchblick_inbox_test.py`, `tests/durchblick_server_test.py`.
+
+## Schutz, Sicherungskopie und „schauen weiter“ (seit 24.12.2026, Julius fand die Ideen aus der zweiten Meinung gut)
+
+- **Zugänge:** `store.GEHEIM` (config.json, social.json, buffer.json) schreibt `store.write` immer nur für die App lesbar. Neue Datei mit Zugängen dort eintragen.
+- **Adresse:** Ohne PASSWORD nimmt die Zentrale nur Anfragen an ihre eigene Adresse an (`Handler.adresse_ok`: IP, Namen aus dem Heimnetz, die gemerkte `base_url`, `ERLAUBTE_HOSTS`). Schützt vor fremden Webseiten, die ihren Namen ins Heimnetz umbiegen.
+- **Sicherung** (`sicherung.py`): jede Nacht ab 3 Uhr `<DATA>/sicherung/sicherung-JJJJ-MM-TT.zip` (alle .json, 7 Tage). `pc/sichern.py` holt einmal am Tag eine Fassung **ohne Zugänge** auf den PC (`/api/pc/sicherung`, 14 Tage).
+  Neue Config-Felder mit Zugängen brauchen token, key, secret, topic oder passw im Namen, sonst kämen sie in die PC-Fassung. Karte „Sicherungskopie“ unter Kanäle.
+- **„Schauen weiter“** (`weiter_pct` = engagedViews / views, `yt.analytics_summary`): nur Shorts, im Reiter Zuschauer, an jedem Video und je Gruppe unter „Was am besten funktioniert“. Es ist nicht genau „Angesehen oder weggewischt“ aus YouTube Studio.
+  Bei neuen Skripten zuerst auf diese Zahl schauen (sie misst den Anfang), dann auf die Aufrufe. Das Lernsystem rechnet weiter mit Aufrufen und Ø angesehen.
+- **Neue Nischen** (Julius 24.12.): Läuft eine Nische bei anderen richtig gut, Julius Bescheid sagen oder Testvideos bauen. Jede neue Nische bekommt einen eigenen Kanal, höchstens eine neue gleichzeitig, Entscheidung nach 20 bis 30 Videos.
+- Test: `tests/schutz_test.py`.

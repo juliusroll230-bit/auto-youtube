@@ -77,7 +77,7 @@ assert store.config()["xk"]["kugeln"]["auftritt"] == "Marble Mill"
 gesetzt.clear(); store.save_config(en_token={"t": 2})
 server.pc_auftritt()
 assert gesetzt == [], "ohne eigenen Kanal bleibt Tiny Town Tales, wie es ist"
-for kanal, name in (("stadt", "One Rule Town"), ("nische", "Size Ladder")):
+for kanal, name in (("stadt", "One Rule Town"), ("nische", "Size Ladder"), ("technik", "Machine Marrow")):
     gesetzt.clear(); store.xk_set(kanal, token={"t": 1})
     server.pc_auftritt()
     assert len(gesetzt) == 2 and store.config()["xk"][kanal]["auftritt"] == name, (kanal, gesetzt)
@@ -213,6 +213,18 @@ for _ in range(4):
     stand.append(privat())
     store.xk_set("kindheit", privat_versuch=0)
 assert stand == [30, 60, 70, 70] and store.config()["xk"]["kindheit"]["privat_fertig"], stand
+# Pixel Body wird Size Ladder: die Kanal-ID kommt vom Umbau, nicht aus KANAELE; ohne gemerkte ID bleibt alles öffentlich
+fake.v = {i: {**v, "privacyStatus": "public"} for i, v in fake.v.items()}
+server.yt.channel = lambda cfg: {"id": "UCbody"}
+store.save_config(xk={"nische": {"token": {"t": 1}}})
+server.alte_videos_privat()
+assert privat() == 0
+store.save_config(xk={"nische": {"token": {"t": 1}, "alt_privat": "UCanders"}})
+server.alte_videos_privat()
+assert privat() == 0 and store.config()["xk"]["nische"]["privat_fertig"]
+store.save_config(xk={"nische": {"token": {"t": 1}, "alt_privat": "UCbody"}})
+server.alte_videos_privat()
+assert privat() == 30 and not store.config()["xk"]["nische"].get("privat_fertig")
 print("alte videos privat ok")
 
 # Tiny Town Tales 1 am Tag: kommt heute schon ein Video vom PC dorthin, lässt der Kanal sein eigenes aus

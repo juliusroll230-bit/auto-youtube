@@ -1,0 +1,24 @@
+{
+ "datei": "technik-0004-lock",
+ "thema": "schloss",
+ "titel": "What Really Happens Inside a Lock? 🔑",
+ "titel_b": "How does a lock know your key? 🔑",
+ "anfang_b": {"satz": "How does a lock know your *key*?", "haken": "How does it know?"},
+ "haken": "What really opens your door?",
+ "saetze": [
+  "Your key never even *touches* the bolt.",
+  "Inside sit five pairs of *pins*, pushed down by tiny springs.",
+  "Each pair is split in two, but every split sits at a *different* height.",
+  "So some pins always block the cylinder. Nothing turns.",
+  "Slide in the wrong key, and one split is still a hair too *high*.",
+  "But the right key lifts them all to exactly the *same* line.",
+  "Now nothing is in the way, and the cylinder spins.",
+  "A little arm at the back pulls the *bolt*. Click!",
+  "The craziest part? Egyptians used this trick about *four thousand years* ago, carved from wood.",
+  "So next time you unlock your door, remember:"
+ ],
+ "beschreibung": "How a pin tumbler lock works, shown as a cutaway model. Simplified, not to scale.",
+ "frage": "How many keys are on your keychain right now?",
+ "tags": ["how it works", "lock", "key", "pin tumbler", "3d animation", "engineering"],
+ "quellen": ["https://en.wikipedia.org/wiki/Pin_tumbler_lock", "https://perthirtysix.com/how-the-heck-do-locks-work"]
+}

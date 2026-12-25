@@ -33,6 +33,7 @@ INHALT = {
                 "9002-kaputt.json": None, sorted(os.listdir(en.DIR))[0]: {"slug": "alt"}},
     "pixelkoerper": {"9001-neu.json": {**pix, "id": "9001-neu"}},
     "ps1/skripte": {},
+    "pc/stadt/skripte": {}, "pc/vergleich/skripte": {}, "pc/technik/skripte": {"technik-9001-neu.json": {"datei": "technik-9001-neu", "titel": "Neu"}},
     "ps1/lang": {"reich-9001-neu.json": {**serverbau.skripte("reich")[0], "datei": "reich-9001-neu"}},
 }
 ZWEIG = {}      # Ordner -> Dateien, die nur im Zweig claude/skripte liegen
@@ -56,7 +57,11 @@ def get(url):
 
 vorher_en, vorher_px = len(en.scripts()), len(pixelkoerper.scripts())
 neu = nachschub.sync(get, "x/y", DIRS)
-check("neue Datei je Ordner geholt, kaputte Datei hält den anderen Ordner nicht auf", neu == {"seed-en": 1, "pixelkoerper": 1, "ps1/lang": 1})
+check("neue Datei je Ordner geholt, kaputte Datei hält den anderen Ordner nicht auf", neu == {"seed-en": 1, "pixelkoerper": 1, "ps1/lang": 1, "pc/technik/skripte": 1})
+import durchblick_inbox  # noqa: E402
+check("Skripte für den PC zählen mit, auch nachgeholte, ohne die schon gebauten",
+      durchblick_inbox.skripte_offen("technik", {"technik-9001-neu"}) + 1 == durchblick_inbox.skripte_offen("technik", set()) == 1 + len([f for f in os.listdir(os.path.join(nachschub.HIER, "pc", "technik", "skripte")) if f.endswith(".json")]))
+check("Kugeln brauchen keine Skripte", durchblick_inbox.skripte_offen("kugeln", set()) is None)
 check("neues langes Skript ist da", any(s["datei"] == "reich-9001-neu" for s in serverbau.offen("reich")))
 check("kein Pfad aus einem Dateinamen", not any("boese" in f for _, _, fs in os.walk(store.DATA) for f in fs))
 check("Datei, die schon im Image liegt, wird nicht geholt", not any(sorted(os.listdir(en.DIR))[0] in a for a in anfragen))
@@ -108,7 +113,7 @@ gemeldet, geholt = [], []
 server.push.alert = lambda key, text, **k: gemeldet.append((key, text))
 server.background = lambda f, *a: geholt.append(f)
 stand = server.skript_stand()
-check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 7 and all(len(v) == 3 and v[2] > 0 for v in stand.values()))
+check("Stand nennt je Kanal an, Anzahl und Videos am Tag", len(stand) == 10 and all(len(v) == 3 and v[2] > 0 for v in stand.values()))
 check("Schiefstadt zählt mit, sendet aber erst nach dem Verbinden", stand["Schiefstadt"][0] is False and stand["Schiefstadt"][1] >= 10)
 server.skript_stand = lambda: {"Tiny Town Tales": (True, 0, 2), "den Hauptkanal": (True, 20, 5)}
 server._guard["t"] = 0.0

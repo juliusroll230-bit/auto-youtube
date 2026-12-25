@@ -36,15 +36,18 @@ EXPLORE_EVERY = 4   # jedes 4. Video testet ein anderes Thema
 RETENTION_REF = 80.0   # Ø angesehen in %, ab dem ein Video mehr zählt
 
 
-def video_score(views, age_h, avg_pct=None):
+WEITER_MIN = 5         # so viele Shorts mit „weitergeschaut“ braucht es, damit die Mitte des Kanals etwas aussagt
+
+
+def video_score(views, age_h, avg_pct=None, weiter=1.0):
     """Aufrufe, hochgerechnet auf 3 Tage, gewichtet mit der Zuschauerbindung (falls bekannt).
 
-    Unter einem Tag wird nicht weiter hochgerechnet.
+    Unter einem Tag wird nicht weiter hochgerechnet. weiter: wie viele nach dem Anfang dranbleiben, geteilt durch die Mitte des Kanals.
     """
     score = views * FULL_AGE_H / min(max(age_h, 24), FULL_AGE_H)
     if avg_pct:
         score *= min(1.5, max(0.5, avg_pct / RETENTION_REF))
-    return score
+    return score * min(1.4, max(0.7, weiter))
 
 
 # --- Fairer Vergleich und Sicherheit (seit 25.11.2026) ------------------------
@@ -57,8 +60,11 @@ DRAWS = 400          # Zufallsziehungen für „x % sicher“
 
 
 def _rated(posted, now):
-    """Alle bewertbaren Videos: (video, wert, alter in tagen, zeitpunkt). Zu junge Videos fehlen."""
-    out = []
+    """Alle bewertbaren Videos: (video, wert, alter in tagen, zeitpunkt). Zu junge Videos fehlen.
+    „weitergeschaut“ (weiter_pct, 24.12.2026) zählt mit: Aufrufe hängen stark am Zufall der ersten Testgruppe, der Anfang nicht.
+    Verglichen wird mit der Mitte des eigenen Kanals, Videos ohne die Zahl bleiben neutral."""
+    out, zahlen = [], [v["weiter_pct"] for v in posted if v.get("weiter_pct") and not v.get("lang")]
+    mitte = _median(zahlen) if len(zahlen) >= WEITER_MIN else None
     for v in posted:
         if v.get("views") is None or not v.get("posted_at"):
             continue
@@ -66,7 +72,7 @@ def _rated(posted, now):
         age_h = (now - at).total_seconds() / 3600
         if age_h < MIN_AGE_H:
             continue
-        out.append((v, video_score(v["views"], age_h, v.get("avg_pct")), age_h / 24, at))
+        out.append((v, video_score(v["views"], age_h, v.get("avg_pct"), v["weiter_pct"] / mitte if mitte and v.get("weiter_pct") and not v.get("lang") else 1.0), age_h / 24, at))
     return out
 
 
@@ -108,7 +114,7 @@ def _belief(w, s, q):
 
 
 def _acc():
-    return {"total": 0.0, "videos": 0, "pct": 0.0, "pn": 0, "subs": 0, "sviews": 0, "sn": 0, "w": 0.0, "s": 0.0, "q": 0.0}
+    return {"total": 0.0, "videos": 0, "pct": 0.0, "pn": 0, "subs": 0, "sviews": 0, "sn": 0, "w": 0.0, "s": 0.0, "q": 0.0, "wp": 0.0, "wn": 0}
 
 
 def _add_video(e, v, score, lr, w):
@@ -120,6 +126,9 @@ def _add_video(e, v, score, lr, w):
     if v.get("avg_pct"):
         e["pct"] += v["avg_pct"]
         e["pn"] += 1
+    if v.get("weiter_pct") is not None and not v.get("lang"):   # wie viele nach dem Anfang dranbleiben (nur Shorts)
+        e["wp"] += v["weiter_pct"]
+        e["wn"] += 1
     if v.get("subs_gained") is not None and v.get("a_views"):   # neue Abos durch dieses Video (YouTube Analytics)
         e["subs"] += v["subs_gained"]
         e["sviews"] += v["a_views"]
@@ -130,6 +139,7 @@ def _finish(e):
     mu, sd = _belief(e["w"], e["s"], e["q"])
     return {"score": e["total"] / e["videos"], "videos": e["videos"],
             "avg_pct": e["pct"] / e["pn"] if e["pn"] else None,
+            "weiter": e["wp"] / e["wn"] if e["wn"] else None,
             "abo_1k": 1000 * e["subs"] / e["sviews"] if e["sviews"] else None, "sn": e["sn"],
             "mu": mu, "sd": sd, "rel": math.exp(mu)}
 
@@ -730,6 +740,7 @@ def feature_summary(fscores):
         rows.append({"key": name, "label": label,
                      "values": [{"value": v, "score": round(s["score"]), "videos": s["videos"],
                                  "avg_pct": round(s["avg_pct"], 1) if s["avg_pct"] else None,
+                                 "weiter": round(s["weiter"], 1) if s.get("weiter") is not None else None,
                                  "abo_1k": round(s["abo_1k"], 2) if s.get("abo_1k") is not None else None,
                                  "rel": round(s["rel"], 2) if s.get("rel") else None,
                                  "chance": round(100 * ch[v]) if v in ch and len(ch) > 1 else None}

@@ -9,9 +9,9 @@ import numpy as np
 
 SR = 44100
 PAUSE, SATZPAUSE = 0.10, 0.09
-LANG_PAUSE, LANG_SATZ, KAPITELPAUSE = 0.24, 0.20, 1.0   # lange Videos: ruhiger, vor jedem Kapitel Luft holen
+LANG_PAUSE, LANG_SATZ, KAPITELPAUSE = 0.18, 0.15, 0.8   # lange Videos: etwas mehr Luft, vor jedem Kapitel eine Pause
 HOCH, LANG = 1.10, 0.80            # Piper: etwas höher und zügig (Julius' Testvideo vom 23.12.)
-EL_TEMPO = 1.0
+EL_TEMPO = 1.05                     # etwas flotter klingt fröhlicher (Julius 24.12.)
 WEIBLICH = ("lang", "zopf", "dutt")
 
 
@@ -67,14 +67,14 @@ def eleven(key, kanal="schief", sprache="de"):
     import elevenlabs
     import make_short
     import stimmen
-    eins, zwei, w = ("marius", "julian", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
+    eins, zwei, w = ("finn", "basti", "alma") if sprache == "de" else ("alan", "liam", "alice")      # Nebenrollen in der Sprache des Videos
     haupt, frau, mann = (stimmen.by_id(i)["voice_id"] for i in (stimmen.PC[kanal], w, zwei if stimmen.PC[kanal] == eins else eins))
 
     def sag(text, wer, aussehen):
         haupt_ = wer in ("ich", "erzaehler")
         h = 1.0 if haupt_ else float(aussehen.get("stimme", 1))
         x = elevenlabs.speak(text, key, haupt if haupt_ else frau if weiblich(aussehen) else mann, 24000,
-                             speed=min(1.2, max(.7, (1.0 if wer == "erzaehler" else EL_TEMPO) / h)), language=sprache)
+                             speed=min(1.2, max(.7, EL_TEMPO / h)), language=sprache)
         return make_short._repitch(_rand(np.asarray(x, np.float32), 24000), h), 24000
     return sag
 

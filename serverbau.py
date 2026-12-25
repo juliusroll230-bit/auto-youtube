@@ -12,10 +12,12 @@ import time
 import durchblick_inbox as di
 import elevenlabs
 import gewinner
+import kanal_lernen
 import linkfrei
 import nachschub
 import stimmen
 import store
+from pc import anfang
 
 ORDNER, LANG = "ps1/skripte", "ps1/lang"
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ps1", "skripte")
@@ -68,9 +70,9 @@ def offen(kanal):
 
 
 def reihe(kanal):
-    """offen(), Varianten der Gewinner zuerst (bester Gewinner vorn)."""
+    """offen(), Varianten der Gewinner zuerst (bester Gewinner vorn), dann nach dem, was bei Titel und Einstieg gut läuft (kanal_lernen.py)."""
     fam = [g["familie"] for g in gewinner.aktiv(gewinner.videos(kanal))]
-    return sorted(offen(kanal), key=lambda s: fam.index(s["variante_von"]) if s.get("variante_von") in fam else len(fam))
+    return sorted(kanal_lernen.sortieren(kanal, offen(kanal)), key=lambda s: fam.index(s["variante_von"]) if s.get("variante_von") in fam else len(fam))
 
 
 def vorrat(kanal):
@@ -110,6 +112,16 @@ def katzenfrage(sk):
     return "Did you spot the cat with the blue bucket?" if sk.get("sprache") == "en" else "Hast du die Katze mit dem blauen Eimer gefunden?"
 
 
+def _zeiten(mp4):
+    """{dauer, saetze} aus der Datei neben dem Video (ps1/film.py), leer, wenn sie fehlt."""
+    try:
+        with open(mp4[:-4] + ".json", encoding="utf-8") as f:
+            d = json.load(f)
+        return {k: d[k] for k in ("dauer", "saetze") if d.get(k)}
+    except (OSError, ValueError):
+        return {}
+
+
 def beschreibung(sk, mp4):
     """Beschreibung eines langen Videos: Text, Kapitel (YouTube macht daraus Sprungmarken) und die Namen der Quellen, nie eine Adresse."""
     en = sk.get("sprache") == "en"
@@ -131,10 +143,12 @@ def baue(kanal, sk, tts, cfg):
     from ps1 import film
     ordner = store.path("serverbau")
     shutil.rmtree(ordner, ignore_errors=True)
+    sk = anfang.nehmen(sk, kanal_lernen.anfang(sk))
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
         stimmen.ausfall("")
-        meta = {k: sk[k] for k in ("datei", "titel", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt") if sk.get(k)}
+        meta = {k: sk[k] for k in ("datei", "titel", "titel_b", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt", "anfang") if sk.get(k)}
+        meta.update(_zeiten(mp4))
         if sk.get("laenge") == "lang":
             meta["beschreibung"] = beschreibung(sk, mp4)
         else:
