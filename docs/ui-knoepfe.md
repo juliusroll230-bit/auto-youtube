@@ -145,6 +145,8 @@ Reiter mit 0 Knöpfen (Quiet Corner > Hochgeladen und Lernen, Übersicht > Ziel,
 |---|---|---|
 | Nachrichten aufs Handy: „Test senden“ | A | bleibt |
 | Nachrichten an/aus, Uhrzeit Tagesbericht, Neues Thema erzeugen | B | Bereich „Einstellungen“ der Karte |
+| Anruf aufs Handy: „Probe-Anruf“, „Klingelton aussuchen“ | A | bleiben |
+| Anrufe ein-/ausschalten, drei Uhrzeiten | B | Bereich „Einstellungen“ der Karte |
 | Anruf aufs Handy: „Probe-Anruf“ | A | bleibt |
 | Anrufe an/aus, Handy (Android/iPhone), Uhrzeiten | B | Bereich „Einstellungen“ der Karte |
 | Hauptkanal: „Jetzt verbinden“ | A | bleibt, solange nicht verbunden |

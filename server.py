@@ -905,14 +905,15 @@ def push_worker():
 
 
 def anruf_worker():
-    """Eigener Faden: ruft auf dem Handy an, wenn ohne Julius nichts weitergeht, und liest die Antworten (anruf.py)."""
+    """Eigener Faden: ruft auf dem Handy an, wenn ohne Julius nichts weitergeht (anruf.py). Ein zweiter hört zu, was er antwortet."""
+    threading.Thread(target=anruf.zuhoeren, daemon=True).start()
     while True:
-        warten = 60
+        pause = 60
         try:
-            warten = anruf.tick()
+            pause = anruf.tick()
         except Exception:  # noqa: BLE001
             traceback.print_exc()
-        time.sleep(warten)
+        anruf.warten(pause)
 
 
 def ki_worker():
@@ -3083,11 +3084,15 @@ class Handler(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         if p == "/anruf":            # Anruf-Seite: ohne Passwort, sie zeigt nur etwas, wenn der Einmal-Code aus der Nachricht stimmt
             return self.send(200, open(os.path.join(HERE, "docs", "anruf.html"), "rb").read(), "text/html; charset=utf-8")
-        if p == "/anruf/video":
+        if p == "/anruf/film":       # Vorschau des Videos, nach dem gefragt wird, auch nur mit dem Code
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             nr = q.get("n", ["0"])[0]
             datei = anruf.video(q.get("c", [""])[0], int(nr)) if re.fullmatch(r"\d", nr) else None
             return self.send_file(datei, "video/mp4") if datei else self.send(404, {"error": "Nicht gefunden"})
+        if re.fullmatch(r"/anruf/[a-z0-9-]{2,30}\.(mp3|jpg|png|webmanifest)", p):       # Stimme und Bilder der Anruf-Seite, dieselben Dateien liegen auf der Homepage
+            datei = os.path.join(HERE, "docs", *p.split("/"))
+            art = {"mp3": "audio/mpeg", "jpg": "image/jpeg", "png": "image/png"}.get(p.rsplit(".", 1)[1], "application/manifest+json")
+            return self.send_file(datei, art) if os.path.exists(datei) else self.send(404, {"error": "Nicht gefunden"})
         if not self.authorized():
             return
         if p in ("/", "/index.html"):
@@ -3532,11 +3537,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("kein Objekt")
             except ValueError:
                 return self.send(400, {"error": "Kaputte Anfrage."})
-            if path == "/anruf/frage":
-                antwort = anruf.frage(data.get("c"))
-            else:
-                text = anruf.beantworten(data.get("c"), data.get("a"))
-                antwort = {"ok": True, "text": text} if text else None
+            antwort = anruf.frage(data.get("c")) if path == "/anruf/frage" else anruf.antwort_seite(data.get("c"), data.get("a"))
             return self.send(200, antwort) if antwort else self.send(404, {"error": "Diese Frage ist schon beantwortet oder abgelaufen."})
         if not self.authorized():
             return
@@ -4172,8 +4173,6 @@ class Handler(BaseHTTPRequestHandler):
             changes = {}
             if "on" in data:
                 changes["anruf_on"] = bool(data["on"])
-            if data.get("handy") in ("android", "iphone"):
-                changes["anruf_handy"] = data["handy"]
             try:
                 z = {**anruf.zeiten(store.config()), **{k: int(data[k]) for k in ("von", "we", "bis") if k in data}}
             except (TypeError, ValueError):
@@ -4507,7 +4506,7 @@ def ki_ask(v, cfg):
                    {"action": "view", "label": "Ansehen", "url": push.link(base, "#zentrale/heute")}]
     else:
         text += "\nAntworten bitte in der Zentrale unter Heute (die Adresse der Zentrale kennt die App noch nicht)."
-    return push.send("Die KI fragt: Darf ich?", text, tags=["robot"], click=push.link(base, "#zentrale/heute"), priority=4, actions=actions)
+    return push.send("Die KI fragt: Darf ich?", text, tags=["robot"], click=push.link(base, "#zentrale/heute"), actions=actions)
 
 
 def beheben(lane_id, node_id):
@@ -4525,7 +4524,7 @@ def beheben(lane_id, node_id):
     sent = False
     try:
         sent = push.send(f"Beheben: {lane.get('name')}", hilfe.message(lane, node, did, errors), tags=["wrench"],
-                         click=push.link((cfg.get("base_url") or "").rstrip("/"), "#zentrale/heute"), priority=4, force=True)
+                         click=push.link((cfg.get("base_url") or "").rstrip("/"), "#zentrale/heute"), force=True)
     except Exception as e:  # ntfy nicht erreichbar: dann eben nur der Prompt
         store.log("warn", f"Beheben-Nachricht ging nicht raus: {e}")
     hilfe.record(store, {"at": store.now().isoformat(timespec="seconds"), "lane": lane["id"], "node": node.get("id"),

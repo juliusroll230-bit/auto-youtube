@@ -104,7 +104,7 @@ DEFAULT_CONFIG = {"client_id": "", "client_secret": "", "refresh_token": "",
                   "lang_on": False,
                   # Push-Nachrichten über ntfy.sh (push.py): Thema entsteht beim ersten Start, Tagesbericht ab dieser Uhrzeit
                   "ntfy_topic": "", "ntfy_on": True, "ntfy_hour": 19,
-                  "anruf_on": True, "anruf_topic": "", "anruf_von": 14, "anruf_we": 10, "anruf_bis": 20, "anruf_handy": "",   # Anruf aufs Handy (anruf.py)
+                  "anruf_on": True, "anruf_topic": "", "anruf_von": 14, "anruf_we": 10, "anruf_bis": 20,   # Anruf aufs Handy (anruf.py)
                   # Englischer Kanal „EN“ (en.py): eigener Token, an/aus, Sendezeiten (Berlin) für US/UK-Abende
                   "en_token": "", "en_expired": False, "en_name": "Tiny Town Tales", "en_on": True, "en_hours": [21],
                   # Adresse der Zentrale für Links in Nachrichten (merkt sich der Server beim Öffnen der Website)
