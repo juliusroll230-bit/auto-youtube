@@ -115,8 +115,73 @@ assert kunden.naechstes()["id"] == v2["id"]
 kunden.video_setzen(v2["id"], status="schneidet")
 kunden.nach_neustart()
 assert kunden.video(v2["id"])["status"] == "wartet"
+# Während des Schnitts lässt sich nichts wegziehen
+kunden.video_setzen(v2["id"], status="schneidet")
+fehler(lambda: kunden.video_loeschen(v2["id"]), "gerade geschnitten")
+fehler(lambda: kunden.loeschen(k["id"]), "gerade geschnitten")
+kunden.video_setzen(v2["id"], status="wartet")
+
+# „Weitere Kurzvideos“: die alten Vorschläge bleiben, der Schnitt weiß, welche Stellen schon benutzt sind
+gesehen, ordner = [], store.path("kunden", k["id"])
+
+
+def stellen(quelle, ziel, kd, video, melde):
+    gesehen.append(video.get("genutzt"))
+    n = len(gesehen)
+    if n == 3:
+        raise ValueError("In diesem Video ist keine weitere gute Stelle mehr frei.")
+    namen = {f: f"{video['id']}-{n}.{f}" for f in ("datei", "bild", "plan", "roh")}
+    for datei in namen.values():
+        open(os.path.join(ziel, datei), "w").write("x")
+    open(os.path.join(ziel, video["id"] + ".worte.json"), "w").write("[]")
+    return [{**namen, "titel": "T", "haken": "Warum?", "sekunden": 20, "worte": "Der Kaffe war kalt.", "check": [], "von": n * 10, "bis": n * 10 + 8}]
+
+
+a = kunden.schneiden(v2["id"], schnitt=stellen)[0]
+kunden.video_nochmal(v2["id"])
+b = kunden.schneiden(v2["id"], schnitt=stellen)[0]
+assert gesehen == [[], [(10, 18)]] and kunden.clip(a["id"])["status"] == "pruefen" and b["n"] == 2, (gesehen, b)
+kunden.video_nochmal(v2["id"])
+fehler(lambda: kunden.schneiden(v2["id"], schnitt=stellen), "keine weitere")
+assert kunden.video(v2["id"])["status"] == "fertig" and "keine weitere" in kunden.video(v2["id"])["fehler"], "Die Vorschläge von vorher bleiben stehen"
+
+# Text im Bild oder Untertitel korrigiert: neu bauen, alte Dateien weg, danach wartet es wieder auf Julius
+kunden.freigeben(a["id"])
+kunden.umbauen(a["id"], haken="Warum kalt?", worte="Der Kaffee war kalt.")
+assert kunden.naechster_umbau()["id"] == a["id"]
+fehler(lambda: kunden.freigeben(a["id"]), "nicht freigeben")
+
+
+def bauen(ziel, clip, kd):
+    assert clip["haken"] == "Warum kalt?" and clip["worte"] == "Der Kaffee war kalt." and kd["id"] == k["id"] and ziel == ordner
+    for f in ("neu.mp4", "neu.jpg", "neu.json"):
+        open(os.path.join(ziel, f), "w").write("neu")
+    return {"datei": "neu.mp4", "bild": "neu.jpg", "plan": "neu.json", "haken": clip["haken"], "worte": clip["worte"], "sekunden": 20}
+
+
+c = kunden.umbau_fertig(a["id"], bauen)
+assert c["status"] == "pruefen" and c["datei"] == "neu.mp4" and c["roh"] == a["roh"] and kunden.naechster_umbau() is None, c
+assert not any(os.path.exists(os.path.join(ordner, a[f])) for f in ("datei", "bild", "plan")) and os.path.exists(os.path.join(ordner, a["roh"]))
+kunden.umbauen(a["id"], haken="Klappt nicht")
+fehler(lambda: kunden.umbau_fertig(a["id"], lambda *x: (_ for _ in ()).throw(ValueError("Platte voll"))), "Platte voll")
+c = kunden.clip(a["id"])
+assert c["status"] == "pruefen" and "Platte voll" in c["hinweis"] and c["datei"] == "neu.mp4", c
+kunden.umbauen(a["id"], haken="Eins")
+
+
+def dazwischen(ziel, clip, kd):       # Julius ändert den Text noch einmal, während gebaut wird
+    kunden.umbauen(a["id"], haken="Zwei")
+    open(os.path.join(ziel, "eins.mp4"), "w").write("eins")
+    return {"datei": "eins.mp4", "haken": clip["haken"]}
+
+
+kunden.umbau_fertig(a["id"], dazwischen)
+c = kunden.clip(a["id"])
+assert c["status"] == "umbau" and c["haken"] == "Zwei" and c["datei"] == "eins.mp4" and "hinweis" not in c, c
+kunden.umbau_fertig(a["id"], lambda ziel, clip, kd: kunden.ablehnen(a["id"]) and {"haken": clip["haken"]})
+assert kunden.clip(a["id"])["status"] == "abgelehnt", "Abgelehnt bleibt abgelehnt"
 kunden.video_loeschen(v2["id"])
-assert kunden.naechstes() is None
+assert kunden.naechstes() is None and not [f for f in os.listdir(ordner) if f.startswith(v2["id"]) or f.startswith(("neu", "eins"))], os.listdir(ordner)
 
 # --- 5. Ohne Freigabe geht nichts online -----------------------------------------------------------
 TZ = store.TZ
@@ -286,6 +351,10 @@ c = kunden._clip_setzen(c5["id"], titel="Warum hält ein Schnitt nur 2 Wochen?",
 kd = kunden.kunde(k["id"])
 assert kunden.buffer_post(kd, c, "youtube") == "p1" and kunden.buffer_post(kd, c, "instagram") == "p2"
 assert abgelegt == [kunden.pfad(c)], abgelegt
+open(kunden.pfad(c, "korrigiert.mp4"), "w").write("neu")
+kunden.buffer_post(kd, {**c, "datei": "korrigiert.mp4"}, "youtube")
+assert abgelegt[1:] == [kunden.pfad(c, "korrigiert.mp4")], "Nach einer Korrektur geht nie die alte Fassung raus"
+gepostet.pop()
 (sk, yt), (_, ig) = gepostet
 assert sk == "schluessel-des-kunden-1234" and yt["channelId"] == "yt1" and yt["assets"] == [{"video": {"url": "https://ablage/x.mp4"}}]
 assert yt["metadata"]["youtube"] == {"title": "Warum hält ein Schnitt nur 2 Wochen?", "categoryId": "22", "type": "short", "privacy": "public",
@@ -315,6 +384,12 @@ for fn, art in ((abgerissen, kunden.Unklar), (kaputte_antwort, kunden.Unklar), (
         raise AssertionError("Fehler muss durchkommen")
     except art as e:
         assert isinstance(e, kunden.Unklar) == (art is kunden.Unklar), e
+social.host_video = lambda datei: (_ for _ in ()).throw(social.ApiError("Video konnte nicht kurz abgelegt werden (x). Nächster Versuch in 3 Stunden."))
+try:
+    kunden.buffer_post(kd, {**c, "datei": "andere.mp4"}, "youtube")
+    raise AssertionError("Fehler muss durchkommen")
+except social.ApiError as e:
+    assert "3 Stunden" not in str(e) and not isinstance(e, kunden.Unklar), e
 kunden.buffer_trennen(k["id"])
 assert kunden.kunde(k["id"])["buffer"] == {} and kunden.uebersicht(s)["kunden"][0]["konten"]["youtube"] == ""
 kunden.loeschen(k2["id"])

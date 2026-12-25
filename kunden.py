@@ -30,6 +30,7 @@ FENSTER = dt.timedelta(hours=3)      # so lange nach dem Sendeplatz wird noch ge
 PAUSE = dt.timedelta(minutes=45)     # Mindestabstand zwischen zwei Posts desselben Kunden
 NOCHMAL = dt.timedelta(hours=1)
 VERSUCHE = 3
+CLIP_DATEIEN = ("datei", "bild", "plan", "roh")
 ORIGINAL_TAGE, CLIP_TAGE = 7, 30     # so lange bleiben Dateien, nachdem alles entschieden ist
 VORGABE = {"aufruf": "", "text": "", "zeiten": [17], "tage": [0, 1, 2, 3, 4, 5, 6], "laenge": 45, "clips": 3, "sprache": "de"}
 
@@ -171,6 +172,7 @@ def neuer_code(kid):
 def loeschen(kid):
     def fn(d):
         kunde(kid, d)
+        _nicht_im_schnitt([v for v in d["videos"] if v["kunde"] == kid])
         d["kunden"] = [k for k in d["kunden"] if k["id"] != kid]
         d["videos"] = [v for v in d["videos"] if v["kunde"] != kid]
         d["clips"] = [c for c in d["clips"] if c["kunde"] != kid]
@@ -264,7 +266,13 @@ def annehmen(kid, rfile, laenge, name, notiz=""):
         raise
 
 
+def _nicht_im_schnitt(videos):
+    if any(v["status"] == "schneidet" for v in videos):
+        raise ValueError("Hier wird gerade geschnitten. Bitte kurz warten.")
+
+
 def video_nochmal(vid):
+    """Nach einem Fehler nochmal, sonst weitere Kurzvideos aus anderen Stellen. Die Vorschläge von vorher bleiben."""
     if not os.path.exists(pfad(video(vid))):
         raise ValueError("Das Original ist nicht mehr da. Bitte neu hochladen.")
 
@@ -272,7 +280,6 @@ def video_nochmal(vid):
         v = video(vid, d)
         if v["status"] in ("laedt", "schneidet"):
             raise ValueError("Das Video ist gerade in Arbeit.")
-        d["clips"] = [c for c in d["clips"] if c["video"] != vid or c["status"] != "pruefen"]   # alte Vorschläge ersetzen
         v.update(status="wartet", fehler="")
     aendere(fn)
 
@@ -281,6 +288,7 @@ def video_loeschen(vid):
     """Löscht ein Video mit allen Kurzvideos, die noch nicht online sind."""
     def fn(d):
         v = video(vid, d)
+        _nicht_im_schnitt([v])
         weg = [c for c in d["clips"] if c["video"] == vid and c["status"] != "online"]
         d["clips"] = [c for c in d["clips"] if c not in weg]
         if any(c["video"] == vid for c in d["clips"]):
@@ -289,7 +297,7 @@ def video_loeschen(vid):
             d["videos"].remove(v)
         return v, weg
     v, weg = aendere(fn)
-    for eintrag, datei in [(v, v["datei"])] + [(c, c[f]) for c in weg for f in ("datei", "bild", "plan") if c.get(f)]:
+    for eintrag, datei in [(v, v["datei"]), (v, v["id"] + ".worte.json")] + [(c, c[f]) for c in weg for f in CLIP_DATEIEN if c.get(f)]:
         _weg(pfad(eintrag, datei))
 
 
@@ -327,10 +335,12 @@ def schneiden(vid, melde=None, schnitt=None):
         from kundenschnitt import schneiden as schnitt
     v = video_setzen(vid, status="schneidet", fehler="")
     k = kunde(v["kunde"])
+    bisher = [c for c in laden()["clips"] if c["video"] == vid]
     try:
-        fertig = schnitt(pfad(v), store.path(ORDNER, k["id"]), k, v, melde or (lambda text: None))
+        fertig = schnitt(pfad(v), store.path(ORDNER, k["id"]), k, {**v, "genutzt": [(c["von"], c["bis"]) for c in bisher if "von" in c]},
+                         melde or (lambda text: None))
     except Exception as e:
-        video_setzen(vid, status="fehler", fehler=str(e)[:200])
+        video_setzen(vid, status="fertig" if bisher else "fehler", fehler=str(e)[:200])
         raise
 
     def fn(d):
@@ -355,7 +365,41 @@ def umbauen(cid, haken=None, worte=None):
         if worte is not None:
             c["worte"] = _absatz(worte, 4000)
         return c
+    if not clip(cid).get("roh"):
+        raise ValueError("Bei diesem Video lässt sich der Text nicht mehr ändern.")
     return aendere(fn)
+
+
+def umbau_fertig(cid, bauen=None):
+    """Baut einen geänderten Clip neu. Danach wartet er wieder auf Julius, auch wenn es nicht geklappt hat."""
+    if bauen is None:
+        from kundenschnitt import neu_bauen as bauen
+    c = clip(cid)
+    try:
+        neu_ = bauen(store.path(ORDNER, c["kunde"]), c, kunde(c["kunde"]))
+    except Exception as e:
+        _clip_setzen(cid, status="pruefen", hinweis=f"Der neue Text ist noch nicht im Video: {str(e)[:150]}")
+        raise
+
+    def fn(d):
+        jetzt = clip(cid, d)
+        if jetzt["status"] != "umbau" or (jetzt["haken"], jetzt["worte"]) != (c["haken"], c["worte"]):    # inzwischen abgelehnt oder nochmal geändert
+            jetzt.update({f: neu_[f] for f in ("datei", "bild", "plan") if f in neu_})
+        else:
+            jetzt.update(status="pruefen", **neu_)
+        jetzt.pop("hinweis", None)
+        return jetzt
+    try:
+        fertig = aendere(fn)
+    except KeyError:        # inzwischen gelöscht
+        for f in ("datei", "bild", "plan"):
+            if neu_.get(f):
+                _weg(pfad(c, neu_[f]))
+        raise
+    for f in ("datei", "bild", "plan"):
+        if c.get(f) and c[f] != fertig.get(f):
+            _weg(pfad(c, c[f]))
+    return fertig
 
 
 # --- Freigabe -----------------------------------------------------------------------------------
@@ -537,14 +581,17 @@ def buffer_trennen(kid):
     aendere(lambda d: kunde(kid, d).__setitem__("buffer", {}))
 
 
-_abgelegt = {}      # Clip-ID -> (Adresse, wann): Buffer holt sich das Video dort ab, für alle drei Plattformen reicht einmal
+_abgelegt = {}      # Dateiname (nach jeder Korrektur ein neuer) -> (Adresse, wann): Buffer holt sich das Video dort ab, für alle drei Plattformen reicht einmal
 
 
 def _ablage(c):
     import social
-    alt = _abgelegt.get(c["id"])
+    alt = _abgelegt.get(c["datei"])
     if not alt or time.time() - alt[1] > 12 * 3600:
-        alt = _abgelegt[c["id"]] = (social.host_video(pfad(c)), time.time())
+        try:
+            alt = _abgelegt[c["datei"]] = (social.host_video(pfad(c)), time.time())
+        except social.ApiError as e:
+            raise social.ApiError(str(e).replace(" Nächster Versuch in 3 Stunden.", "")) from None
     return alt[0]
 
 
@@ -575,12 +622,15 @@ def aufraeumen(jetzt=None):
         if v["status"] == "fertig" and clips and all(c.get("entschieden_at") and c["status"] in ("online", "abgelehnt") for c in clips) \
                 and jetzt - max(_zeit(c["entschieden_at"]) for c in clips) > dt.timedelta(days=ORIGINAL_TAGE):
             _weg(pfad(v))
+            _weg(pfad(v, v["id"] + ".worte.json"))
             video_setzen(v["id"], status="archiv")
     for c in d["clips"]:
-        if c["status"] in ("online", "abgelehnt") and c.get("datei") and c.get("entschieden_at") \
-                and jetzt - _zeit(c["entschieden_at"]) > dt.timedelta(days=CLIP_TAGE):
-            _weg(pfad(c))
-            _clip_setzen(c["id"], datei="")
+        alt = c["status"] in ("online", "abgelehnt") and c.get("entschieden_at") and jetzt - _zeit(c["entschieden_at"]) > dt.timedelta(days=CLIP_TAGE)
+        weg = [f for f in ("datei", "roh", "plan") if c.get(f) and (alt or (c["status"] == "online" and f != "datei"))]   # was online ist, wird nicht mehr geändert
+        for f in weg:
+            _weg(pfad(c, c[f]))
+        if weg:
+            _clip_setzen(c["id"], **{f: "" for f in weg})
 
 
 def uebersicht(jetzt=None, seite=""):
@@ -600,5 +650,5 @@ def uebersicht(jetzt=None, seite=""):
                               + sum(c["status"] == "umbau" for c in clips), "videofehler": sum(v["status"] == "fehler" for v in videos),
                               **{s: sum(c["status"] == s for c in clips) for s in ("pruefen", "frei", "online", "fehler", "abgelehnt")}}})
     return {"kunden": kd, "videos": [{f: v.get(f) for f in ("id", "kunde", "name", "groesse", "weg", "notiz", "at", "status", "fehler", "schritt")} for v in d["videos"]],
-            "clips": [{**{f: c.get(f) for f in ("id", "kunde", "video", "n", "titel", "haken", "text", "worte", "sekunden", "check", "status", "at", "online_at", "post", "fehler")},
+            "clips": [{**{f: c.get(f) for f in ("id", "kunde", "video", "n", "titel", "haken", "text", "worte", "sekunden", "check", "status", "at", "online_at", "post", "fehler", "hinweis")},
                        "film": bool(c.get("datei")), "bild": bool(c.get("bild")), "geplant": geplant.get(c["id"])} for c in d["clips"]]}
