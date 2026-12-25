@@ -453,7 +453,8 @@ def _beschriften(ordner, arbeit, roh, name, plan, aufruf):
         hoch = f"{KARTE_Y - 40}+36*pow(max(0\\,1-(t-{von:.3f})/0.3)\\,3)" if von else str(KARTE_Y - 40)
         graph += f";[{n}:v]format=rgba,{blende}[k{n}];[{letzte}][k{n}]overlay=(W-w)/2:'{hoch}':eof_action=pass[v{n}]"
         letzte = f"v{n}"
-    clips._ffmpeg(args + ["-filter_complex", graph + f";[{letzte}]format=yuv420p[aus]", "-map", "[aus]", "-map", "0:a", "-c:a", "copy", "-c:v", "libx264", "-preset", "fast",
+    # Ab ffmpeg 7 gilt das Farb-Etikett am Bild, nicht mehr -color_primaries und -color_trc
+    clips._ffmpeg(args + ["-filter_complex", graph + f";[{letzte}]format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709[aus]", "-map", "[aus]", "-map", "0:a", "-c:a", "copy", "-c:v", "libx264", "-preset", "fast",
                           "-crf", "20", "-profile:v", "high", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                           "-map_metadata", "-1", "-movflags", "+faststart", "fertig.mp4"], cwd=arbeit)
     clips._ffmpeg(["-ss", "0.5", "-i", "fertig.mp4", "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "3", "fertig.jpg"], cwd=arbeit, timeout=120)
