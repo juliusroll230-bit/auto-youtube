@@ -211,7 +211,7 @@
   },
   {
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1087,
+   "views": 1088,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0490-erklaert-block-kalte-dusche.json",
    "welt": "Blockwelt"
@@ -249,7 +249,7 @@
   {
    "slug": "erklaert-block-kalte-dusche",
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1087,
+   "views": 1088,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0490-erklaert-block-kalte-dusche.json"
   },
@@ -303,6 +303,6 @@
    "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-25T18:45:35+00:00",
+ "updated_at": "2026-12-26T01:15:01+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
