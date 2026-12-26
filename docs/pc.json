@@ -7,33 +7,33 @@
    "values": [
     {
      "value": "Wie …",
-     "rel": 1.39,
+     "rel": 1.18,
+     "videos": 2,
+     "chance": 22
+    },
+    {
+     "value": "Zahl",
+     "rel": 1.11,
      "videos": 1,
      "chance": null
+    },
+    {
+     "value": "Aussage",
+     "rel": 1.11,
+     "videos": 4,
+     "chance": 20
     },
     {
      "value": "In dieser Stadt …",
      "rel": 1.08,
      "videos": 2,
-     "chance": 50
-    },
-    {
-     "value": "Aussage",
-     "rel": 1.04,
-     "videos": 4,
-     "chance": 32
-    },
-    {
-     "value": "Zahl",
-     "rel": 1.0,
-     "videos": 1,
-     "chance": null
+     "chance": 47
     },
     {
      "value": "Was passiert, wenn …",
-     "rel": 0.9,
+     "rel": 0.95,
      "videos": 4,
-     "chance": 18
+     "chance": 11
     }
    ]
   },
@@ -51,9 +51,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 1,
+    "n": 2,
     "bis": 20,
-    "text": "1 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "2 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "rQBl-i_xUM8": {
@@ -71,8 +71,8 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1350,
-     "reif": null
+     "aufrufe": 1375,
+     "reif": 1375
     },
     "zqfYrkrNsqY": {
      "name": "schief-0003-haeuser-tauschen-plaetze",
@@ -80,7 +80,7 @@
      "familie": "schief-0003-haeuser-tauschen-plaetze",
      "einstieg": null,
      "zeit": 1798142457.0,
-     "aufrufe": 1188,
+     "aufrufe": 1189,
      "reif": null
     },
     "Hr-KmA1tbtc": {
@@ -89,7 +89,7 @@
      "familie": "schief-0004-sorge-wiegt-ein-kilo",
      "einstieg": null,
      "zeit": 1798207280.0,
-     "aufrufe": 550,
+     "aufrufe": 588,
      "reif": null
     },
     "UMnBx5xPnwc": {
@@ -98,7 +98,16 @@
      "familie": "schief-0005-niesen-tauscht-koerper",
      "einstieg": null,
      "zeit": 1798225301.0,
-     "aufrufe": 1058,
+     "aufrufe": 1087,
+     "reif": null
+    },
+    "MHedpoC96Jk": {
+     "name": "schief-0006-jedes-ding-erst-fragen",
+     "titel": "Hier musst du jedes Ding erst fragen 🚲",
+     "familie": "schief-0006-jedes-ding-erst-fragen",
+     "einstieg": null,
+     "zeit": 1798293647.0,
+     "aufrufe": 810,
      "reif": null
     }
    }
@@ -130,7 +139,16 @@
      "familie": "stadt-0002-one-hug",
      "einstieg": null,
      "zeit": 1798218062.0,
-     "aufrufe": 1023,
+     "aufrufe": 1027,
+     "reif": null
+    },
+    "BVT2fYOe9WI": {
+     "name": "stadt-0003-sorry-cakes",
+     "titel": "What if sorry always came with a cake? 🎂",
+     "familie": "stadt-0003-sorry-cakes",
+     "einstieg": null,
+     "zeit": 1798304498.0,
+     "aufrufe": 0,
      "reif": null
     }
    }
@@ -141,25 +159,25 @@
    "gesucht": 1798189165.7136579,
    "gewinner": [
     {
-     "familie": "nische-0002-space-rocks",
-     "name": "nische-0002-space-rocks",
-     "titel": "How big was the rock that ended the dinosaurs? ☄️",
-     "aufrufe": 11609,
-     "varianten": 0
-    },
-    {
      "familie": "nische-0003-to-a-virus",
      "name": "nische-0003-to-a-virus",
      "titel": "This is you, seen by a virus 🦠",
-     "aufrufe": 11097,
+     "aufrufe": 18449,
+     "varianten": 0
+    },
+    {
+     "familie": "nische-0002-space-rocks",
+     "name": "nische-0002-space-rocks",
+     "titel": "How big was the rock that ended the dinosaurs? ☄️",
+     "aufrufe": 13536,
      "varianten": 0
     }
    ],
    "urteil": {
     "stand": "laeuft",
-    "n": 0,
+    "n": 1,
     "bis": 20,
-    "text": "Läuft: bestes Video 11.609 Aufrufe, die Mitte liegt bei 0."
+    "text": "Läuft: bestes Video 18.449 Aufrufe, die Mitte liegt bei 6.672."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -168,7 +186,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 11609,
+     "aufrufe": 13536,
      "reif": null
     },
     "FBqKxLLDRQg": {
@@ -177,8 +195,8 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6671,
-     "reif": null
+     "aufrufe": 6672,
+     "reif": 6672
     },
     "Z_zxtw8uuuc": {
      "name": "nische-0003-to-a-virus",
@@ -186,7 +204,7 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 11097,
+     "aufrufe": 18449,
      "reif": null
     },
     "WvHv3AusZyM": {
@@ -195,7 +213,16 @@
      "familie": "nische-0004-black-holes",
      "einstieg": null,
      "zeit": 1798221679.0,
-     "aufrufe": 3114,
+     "aufrufe": 3315,
+     "reif": null
+    },
+    "o4qXFJbOFgI": {
+     "name": "nische-0005-tiny-tree-giant-tree",
+     "titel": "How big can a tree really get? 🌱",
+     "familie": "nische-0005-tiny-tree-giant-tree",
+     "einstieg": null,
+     "zeit": 1798290035.0,
+     "aufrufe": 831,
      "reif": null
     }
    }
@@ -231,7 +258,7 @@
      "familie": "durchblick-0003-blitz-sonne",
      "einstieg": null,
      "zeit": 1798275688.0,
-     "aufrufe": 208,
+     "aufrufe": 892,
      "reif": null
     },
     "nGT4UtloeGY": {
@@ -240,7 +267,16 @@
      "familie": "durchblick-0002-herz-badewannen",
      "einstieg": null,
      "zeit": 1798210842.0,
-     "aufrufe": 1166,
+     "aufrufe": 1233,
+     "reif": null
+    },
+    "cXTW_euuXQE": {
+     "name": "durchblick-0004-wolke-tonnen",
+     "titel": "Warum fällt eine schwere Wolke nicht runter?",
+     "familie": "durchblick-0004-wolke-tonnen",
+     "einstieg": null,
+     "zeit": 1798297262.0,
+     "aufrufe": 667,
      "reif": null
     }
    }
