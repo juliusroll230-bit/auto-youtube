@@ -1,27 +1,33 @@
 {
- "stand": "2026-12-25",
+ "stand": "2026-12-26",
  "lernen": [
   {
    "key": "titel",
    "label": "Titel",
    "values": [
     {
-     "value": "Was passiert, wenn …",
-     "rel": 1.07,
-     "videos": 1,
-     "chance": null
-    },
-    {
      "value": "Wie …",
-     "rel": 0.98,
+     "rel": 1.32,
      "videos": 1,
      "chance": null
     },
     {
      "value": "Aussage",
-     "rel": 0.97,
-     "videos": 3,
-     "chance": null
+     "rel": 0.96,
+     "videos": 4,
+     "chance": 68
+    },
+    {
+     "value": "Was passiert, wenn …",
+     "rel": 0.78,
+     "videos": 4,
+     "chance": 28
+    },
+    {
+     "value": "In dieser Stadt …",
+     "rel": 0.08,
+     "videos": 2,
+     "chance": 4
     }
    ]
   },
@@ -39,9 +45,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 0,
+    "n": 1,
     "bis": 20,
-    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "1 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "rQBl-i_xUM8": {
@@ -50,8 +56,8 @@
      "familie": "schief-0001-alles-faellt-nach-oben",
      "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1230,
-     "reif": null
+     "aufrufe": 1231,
+     "reif": 1231
     },
     "6i_xtc1QrMg": {
      "name": "schief-0002-haus-auf-dem-ruecken",
@@ -59,7 +65,7 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1241,
+     "aufrufe": 1344,
      "reif": null
     },
     "zqfYrkrNsqY": {
@@ -68,7 +74,25 @@
      "familie": "schief-0003-haeuser-tauschen-plaetze",
      "einstieg": null,
      "zeit": 1798142457.0,
-     "aufrufe": 1108,
+     "aufrufe": 1092,
+     "reif": null
+    },
+    "Hr-KmA1tbtc": {
+     "name": "schief-0004-sorge-wiegt-ein-kilo",
+     "titel": "Was wäre, wenn jede Sorge ein Kilo wiegt? 🎒",
+     "familie": "schief-0004-sorge-wiegt-ein-kilo",
+     "einstieg": null,
+     "zeit": 1798207280.0,
+     "aufrufe": 541,
+     "reif": null
+    },
+    "UMnBx5xPnwc": {
+     "name": "schief-0005-niesen-tauscht-koerper",
+     "titel": "Was wäre, wenn Niesen deinen Körper tauscht? 🤧",
+     "familie": "schief-0005-niesen-tauscht-koerper",
+     "einstieg": null,
+     "zeit": 1798225301.0,
+     "aufrufe": 1054,
      "reif": null
     }
    }
@@ -93,6 +117,15 @@
      "zeit": 1798135287.0,
      "aufrufe": 0,
      "reif": null
+    },
+    "koeAvXgkjh0": {
+     "name": "stadt-0002-one-hug",
+     "titel": "In this town, everything costs one hug 🤗",
+     "familie": "stadt-0002-one-hug",
+     "einstieg": null,
+     "zeit": 1798218062.0,
+     "aufrufe": 773,
+     "reif": null
     }
    }
   },
@@ -100,12 +133,20 @@
    "name": "3D-Vergleiche",
    "channel_id": "UC8m6bGh88i6bNdKTj5xjaLg",
    "gesucht": 1798189165.7136579,
-   "gewinner": [],
+   "gewinner": [
+    {
+     "familie": "nische-0002-space-rocks",
+     "name": "nische-0002-space-rocks",
+     "titel": "How big was the rock that ended the dinosaurs? ☄️",
+     "aufrufe": 10090,
+     "varianten": 0
+    }
+   ],
    "urteil": {
-    "stand": "sammelt",
+    "stand": "laeuft",
     "n": 0,
     "bis": 20,
-    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "Läuft: bestes Video 10.090 Aufrufe, die Mitte liegt bei 0."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -114,7 +155,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 5726,
+     "aufrufe": 10090,
      "reif": null
     },
     "FBqKxLLDRQg": {
@@ -123,7 +164,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6008,
+     "aufrufe": 6660,
      "reif": null
     },
     "Z_zxtw8uuuc": {
@@ -132,7 +173,16 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 553,
+     "aufrufe": 6100,
+     "reif": null
+    },
+    "WvHv3AusZyM": {
+     "name": "nische-0004-black-holes",
+     "titel": "What if Earth became a black hole? 🕳️",
+     "familie": "nische-0004-black-holes",
+     "einstieg": null,
+     "zeit": 1798221679.0,
+     "aufrufe": 1758,
      "reif": null
     }
    }
