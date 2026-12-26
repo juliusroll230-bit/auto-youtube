@@ -6,11 +6,20 @@
  },
  "videos": [
   {
+   "id": "x8LJjLx2kT4",
+   "title": "Warum kribbelt es in der Achterbahn? 🎢",
+   "text": "Blockwelt erklärt: Warum dein Magen beim Sturz nach unten zu fliegen scheint. Vereinfacht dargestellt.",
+   "niche": "Wissen",
+   "views": 216,
+   "published": "2026-12-26T09:36:08+00:00",
+   "thumb": "thumbs/x8LJjLx2kT4.jpg"
+  },
+  {
    "id": "55p6496sg0w",
    "title": "In dieser Stadt wird jede Zeichnung echt 🖍️",
    "text": "In dieser Stadt wird jede Zeichnung nach einer Stunde echt. Und mein kleiner Bruder malt nur Krikelkrakel. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 960,
+   "views": 964,
    "published": "2026-12-25T16:36:37+00:00",
    "thumb": "thumbs/55p6496sg0w.jpg"
   },
@@ -19,7 +28,7 @@
    "title": "In dieser Stadt wechselt jede Stunde die Jahreszeit 🌻",
    "text": "In dieser Stadt wechselt jede Stunde die Jahreszeit. Und dann bleibt die Uhr im Winter stehen. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 930,
+   "views": 948,
    "published": "2026-12-25T15:36:44+00:00",
    "thumb": "thumbs/LIig5luAds8.jpg"
   },
@@ -28,7 +37,7 @@
    "title": "Warum schreibt sich Herr Klein jeden Tag selbst? 📮",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Herr Klein schickt sich jeden Tag eine Postkarte.",
    "niche": "Geschichte",
-   "views": 806,
+   "views": 858,
    "published": "2026-12-25T14:36:09+00:00",
    "thumb": "thumbs/guFqUrwr0OQ.jpg"
   },
@@ -37,7 +46,7 @@
    "title": "Welcher Tag ist auf Samoa nie passiert? 📅",
    "text": "Blockwelt-Fakten: Auf Samoa fiel ein ganzer Tag aus, einfach so. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 1018,
+   "views": 1020,
    "published": "2026-12-25T13:35:48+00:00",
    "thumb": "thumbs/5kIok5sMZ6c.jpg"
   },
@@ -46,7 +55,7 @@
    "title": "Warum schraubte er den Griff von der Pumpe? 🚰",
    "text": "Wahre Geschichte in der Blockwelt: London 1854, ein Arzt lässt den Griff einer Wasserpumpe entfernen. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.",
    "niche": "Geschichte",
-   "views": 61,
+   "views": 96,
    "published": "2026-12-25T10:36:19+00:00",
    "thumb": "thumbs/MQFgixKGv-8.jpg"
   },
@@ -55,7 +64,7 @@
    "title": "In dieser Stadt laufen verlorene Socken nach Hause 🧦",
    "text": "In dieser Stadt laufen verlorene Socken allein nach Hause. Nur meine grüne kommt nicht. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 456,
+   "views": 533,
    "published": "2026-12-24T16:36:39+00:00",
    "thumb": "thumbs/FvCPR1UWG2k.jpg"
   },
@@ -64,7 +73,7 @@
    "title": "Warum verliert Frau Brandt jeden Tag einen Stift? ✏️",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Unsere Lehrerin verliert jeden Tag einen Stift, immer an derselben Stelle.",
    "niche": "Geschichte",
-   "views": 1001,
+   "views": 1015,
    "published": "2026-12-24T15:36:07+00:00",
    "thumb": "thumbs/NC3657Ayxio.jpg"
   },
@@ -82,7 +91,7 @@
    "title": "Was war zuerst da: Hai oder Baum? 🦈",
    "text": "Blockwelt-Fakten: Die ersten Spuren von Haien sind älter als die ersten Bäume. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 861,
+   "views": 933,
    "published": "2026-12-24T13:36:05+00:00",
    "thumb": "thumbs/mnRgFRjKEm0.jpg"
   },
@@ -127,18 +136,9 @@
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
    "text": "Was passiert in der Blockwelt, wenn dich eiskaltes Wasser trifft? Warum du plötzlich nach Luft schnappst. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 1088,
+   "views": 1089,
    "published": "2026-12-23T13:36:01+00:00",
    "thumb": "thumbs/w3vG7XfGh04.jpg"
-  },
-  {
-   "id": "KO3-17TdTHc",
-   "title": "Warum sind Autoreifen schwarz? 🛞",
-   "text": "Technik in der Blockwelt erklärt: Warum Reifen schwarz sind und was Ruß im Gummi macht. Szene nachgespielt, die Fakten sind echt.",
-   "niche": "Wissen",
-   "views": 989,
-   "published": "2026-12-23T10:36:35+00:00",
-   "thumb": "thumbs/KO3-17TdTHc.jpg"
   }
  ]
 }

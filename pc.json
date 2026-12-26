@@ -7,27 +7,33 @@
    "values": [
     {
      "value": "Wie …",
-     "rel": 1.32,
+     "rel": 1.39,
      "videos": 1,
      "chance": null
     },
     {
+     "value": "In dieser Stadt …",
+     "rel": 1.08,
+     "videos": 2,
+     "chance": 50
+    },
+    {
      "value": "Aussage",
-     "rel": 0.96,
+     "rel": 1.04,
      "videos": 4,
-     "chance": 68
+     "chance": 32
+    },
+    {
+     "value": "Zahl",
+     "rel": 1.0,
+     "videos": 1,
+     "chance": null
     },
     {
      "value": "Was passiert, wenn …",
-     "rel": 0.78,
+     "rel": 0.9,
      "videos": 4,
-     "chance": 28
-    },
-    {
-     "value": "In dieser Stadt …",
-     "rel": 0.08,
-     "videos": 2,
-     "chance": 4
+     "chance": 18
     }
    ]
   },
@@ -56,7 +62,7 @@
      "familie": "schief-0001-alles-faellt-nach-oben",
      "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1231,
+     "aufrufe": 1232,
      "reif": 1231
     },
     "6i_xtc1QrMg": {
@@ -65,7 +71,7 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1344,
+     "aufrufe": 1350,
      "reif": null
     },
     "zqfYrkrNsqY": {
@@ -74,7 +80,7 @@
      "familie": "schief-0003-haeuser-tauschen-plaetze",
      "einstieg": null,
      "zeit": 1798142457.0,
-     "aufrufe": 1092,
+     "aufrufe": 1188,
      "reif": null
     },
     "Hr-KmA1tbtc": {
@@ -83,7 +89,7 @@
      "familie": "schief-0004-sorge-wiegt-ein-kilo",
      "einstieg": null,
      "zeit": 1798207280.0,
-     "aufrufe": 541,
+     "aufrufe": 550,
      "reif": null
     },
     "UMnBx5xPnwc": {
@@ -92,7 +98,7 @@
      "familie": "schief-0005-niesen-tauscht-koerper",
      "einstieg": null,
      "zeit": 1798225301.0,
-     "aufrufe": 1054,
+     "aufrufe": 1058,
      "reif": null
     }
    }
@@ -115,7 +121,7 @@
      "familie": "stadt-0001-duck-police",
      "einstieg": null,
      "zeit": 1798135287.0,
-     "aufrufe": 0,
+     "aufrufe": 1,
      "reif": null
     },
     "koeAvXgkjh0": {
@@ -124,7 +130,7 @@
      "familie": "stadt-0002-one-hug",
      "einstieg": null,
      "zeit": 1798218062.0,
-     "aufrufe": 773,
+     "aufrufe": 1023,
      "reif": null
     }
    }
@@ -138,7 +144,14 @@
      "familie": "nische-0002-space-rocks",
      "name": "nische-0002-space-rocks",
      "titel": "How big was the rock that ended the dinosaurs? ☄️",
-     "aufrufe": 10090,
+     "aufrufe": 11609,
+     "varianten": 0
+    },
+    {
+     "familie": "nische-0003-to-a-virus",
+     "name": "nische-0003-to-a-virus",
+     "titel": "This is you, seen by a virus 🦠",
+     "aufrufe": 11097,
      "varianten": 0
     }
    ],
@@ -146,7 +159,7 @@
     "stand": "laeuft",
     "n": 0,
     "bis": 20,
-    "text": "Läuft: bestes Video 10.090 Aufrufe, die Mitte liegt bei 0."
+    "text": "Läuft: bestes Video 11.609 Aufrufe, die Mitte liegt bei 0."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -155,7 +168,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 10090,
+     "aufrufe": 11609,
      "reif": null
     },
     "FBqKxLLDRQg": {
@@ -164,7 +177,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6660,
+     "aufrufe": 6671,
      "reif": null
     },
     "Z_zxtw8uuuc": {
@@ -173,7 +186,7 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 6100,
+     "aufrufe": 11097,
      "reif": null
     },
     "WvHv3AusZyM": {
@@ -182,7 +195,7 @@
      "familie": "nische-0004-black-holes",
      "einstieg": null,
      "zeit": 1798221679.0,
-     "aufrufe": 1758,
+     "aufrufe": 3114,
      "reif": null
     }
    }
@@ -190,7 +203,7 @@
   "technik": {
    "name": "Maschinen von innen",
    "channel_id": null,
-   "gesucht": 1798189165.7136579,
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -202,8 +215,8 @@
   },
   "durchblick": {
    "name": "Durchblick",
-   "channel_id": null,
-   "gesucht": 1798189165.7136579,
+   "channel_id": "UCOuwmH8upOMfAdeFLivSfyg",
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -211,12 +224,31 @@
     "bis": 20,
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
-   "liste": {}
+   "liste": {
+    "ucaHp7HuCSM": {
+     "name": "durchblick-0003-blitz-sonne",
+     "titel": "Wie heiß wird ein Blitz wirklich?",
+     "familie": "durchblick-0003-blitz-sonne",
+     "einstieg": null,
+     "zeit": 1798275688.0,
+     "aufrufe": 208,
+     "reif": null
+    },
+    "nGT4UtloeGY": {
+     "name": "durchblick-0002-herz-badewannen",
+     "titel": "Dein Herz füllt jeden Tag 40 Badewannen",
+     "familie": "durchblick-0002-herz-badewannen",
+     "einstieg": null,
+     "zeit": 1798210842.0,
+     "aufrufe": 1166,
+     "reif": null
+    }
+   }
   },
   "reich": {
    "name": "Klotz und Kohle",
    "channel_id": null,
-   "gesucht": 1798193043.8962135,
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -229,7 +261,7 @@
   "rich": {
    "name": "Blocky Billions",
    "channel_id": null,
-   "gesucht": 1798193043.8962135,
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
