@@ -1,0 +1,217 @@
+{
+ "datei": "durchblick-0011-venus-tag",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Auf diesem Planeten ist ein Tag länger als ein Jahr",
+ "titel_b": "Was ist auf der Venus länger: Tag oder Jahr?",
+ "beschreibung": "Die Venus dreht sich so langsam, dass eine Drehung länger dauert als ein Umlauf um die Sonne. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "weltraum",
+  "astronomie",
+  "venus",
+  "planeten",
+  "sonnensystem",
+  "zeit"
+ ],
+ "frage": "Was würdest du an einem so langen Tag machen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Auf der Venus dauert alles ewig."
+ },
+ "quellen": [
+  "https://spaceplace.nasa.gov/all-about-venus/",
+  "https://www.rmg.co.uk/stories/topics/interesting-facts-about-venus"
+ ],
+ "schnitte": [
+  {
+   "text": "Hier dauert ein Tag länger als ein *Jahr*!",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "mann",
+    "shirt": "orange",
+    "aktion": "erschrecken",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.45,
+     "farbe": "orange",
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Auf der *Venus*.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.85,
+     "farbe": "orange",
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Sie dreht sich unglaublich *langsam*.",
+   "vorlage": "winzig",
+   "ding": "kugel",
+   "farbe": "orange",
+   "typ": "mann",
+   "shirt": "orange",
+   "hintergrund": "weltraum"
+  },
+  {
+   "text": "Eine Drehung dauert zweihundertdreiundvierzig Tage.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "uhr",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.8,
+     "effekt": "drehen"
+    }
+   ],
+   "zahl": {
+    "von": 0,
+    "bis": 243,
+    "einheit": " Tage"
+   }
+  },
+  {
+   "text": "Ein Jahr dort hat nur zweihundertfünfundzwanzig.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "sonne",
+     "ort": [
+      -0.25,
+      1.0
+     ],
+     "groesse": 0.5,
+     "effekt": "drehen"
+    },
+    {
+     "name": "kugel",
+     "ort": [
+      0.35,
+      0.8
+     ],
+     "groesse": 0.2,
+     "farbe": "orange",
+     "effekt": "kreisen"
+    }
+   ],
+   "zahl": {
+    "von": 0,
+    "bis": 225,
+    "einheit": " Tage"
+   }
+  },
+  {
+   "text": "Aber wie kann das gehen?",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "gesicht",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "shirt": "orange",
+    "aktion": "fragen"
+   }
+  },
+  {
+   "text": "Ein Jahr ist eine Runde um die *Sonne*.",
+   "vorlage": "umkreist",
+   "ding": "sonne",
+   "typ": "mann",
+   "shirt": "orange",
+   "hintergrund": "dunkel"
+  },
+  {
+   "text": "Ein Tag ist hier eine Drehung um sich selbst.",
+   "vorlage": "winzig",
+   "ding": "uhr",
+   "typ": "mann",
+   "shirt": "orange",
+   "hintergrund": "tuerkis"
+  },
+  {
+   "text": "Die Runde ist schneller fertig als die *Drehung*.",
+   "vorlage": "vergleich",
+   "ding": "uhr",
+   "ding2": "sonne",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Und sie dreht sich auch noch *rückwärts*.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.8,
+     "farbe": "orange",
+     "effekt": "drehen"
+    },
+    {
+     "name": "pfeil",
+     "ort": [
+      0,
+      1.65
+     ],
+     "groesse": 0.35,
+     "dreh": 180
+    }
+   ]
+  },
+  {
+   "text": "Und deshalb gilt:",
+   "vorlage": "tanz",
+   "organ": "gehirn",
+   "typ": "mann",
+   "hintergrund": "lila"
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+ "datei": "stadt-0012-pet-clouds",
+ "titel": "In this town, clouds are pets ☁️",
+ "titel_b": "Would you take a cloud for a walk? 🌧️",
+ "anfang_b": {
+  "satz": "Would you keep a *cloud* as a pet?"
+ },
+ "beschreibung": "Everyone walks a cloud on a string here. What would you name yours?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "cloud",
+  "pet",
+  "rain",
+  "garden"
+ ],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "nach": {
+   "jacke": "gruen",
+   "haare": "locken",
+   "haarfarbe": "rot",
+   "hose": "braun"
+  },
+  "gaert": {
+   "jacke": "orange",
+   "haarfarbe": "grau",
+   "hut": "stroh",
+   "hose": "blau",
+   "stimme": 0.9
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, clouds are *pets*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0,
+      1.7
+     ],
+     "mass": 1.1,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "People walk them on a *string*.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "nach",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.1,
+      0,
+      1.8
+     ],
+     "mass": 1.0,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "wolke",
+     "wo": [
+      1.2,
+      0.3,
+      1.5
+     ],
+     "mass": 0.7,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Big ones live in the *garden*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "gaert",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0.2,
+      1.2
+     ],
+     "mass": 1.8,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "blume",
+     "wo": [
+      0.6,
+      0,
+      0
+     ],
+     "mass": 1.4
+    }
+   ]
+  },
+  {
+   "text": "Me? My cloud is tiny. I call her *Puff*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0,
+      1.3
+     ],
+     "mass": 0.7,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "She only rains when she is *happy*.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.7,
+      0,
+      1.9
+     ],
+     "mass": 0.6,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Until one day, the whole town got *dry*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "gaert",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.5,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "blume",
+     "wo": [
+      0.6,
+      0,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "pflanze",
+     "wo": [
+      -1.3,
+      0,
+      0
+     ],
+     "mass": 0.8
+    }
+   ]
+  },
+  {
+   "text": "No rain for one week. *Two*. Three.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "gaert",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.4,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "giesskanne",
+     "wo": [
+      0.6,
+      0,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      0.9,
+      0.6,
+      0.9
+     ],
+     "mass": 1.6,
+     "bewegt": "dreht"
+    }
+   ]
+  },
+  {
+   "text": "The big clouds were too *proud* to rain.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "nach",
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0.2,
+      1.7
+     ],
+     "mass": 1.8,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Your cloud is too small for that!",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "nach",
+     "tut": "schuettelt",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ],
+   "sagt": "nach"
+  },
+  {
+   "text": "Puff turned *grey* and hid under my bed.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0,
+      0.3
+     ],
+     "mass": 0.6,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "That's when I realized: she does not need to be big. She needs a good *joke*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.4,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.65,
+      0,
+      1.2
+     ],
+     "mass": 0.6,
+     "bewegt": "huepft"
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "So I did my funniest *dance*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.75,
+      0,
+      1.5
+     ],
+     "mass": 0.7,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Puff giggled. One drop. Ten. A *flood*!",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.5,
+      0,
+      2.0
+     ],
+     "mass": 1.1,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "The big clouds laughed too.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "nach",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.8,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.4,
+      0.1,
+      1.8
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "wolke",
+     "wo": [
+      1.4,
+      0.3,
+      1.4
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "All the flowers stood up *again*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "gaert",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "blume",
+     "wo": [
+      0.5,
+      0,
+      0
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "blume",
+     "wo": [
+      1.0,
+      0.2,
+      0
+     ],
+     "mass": 1.3,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "Now every Sunday, I dance for the *garden*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.2,
+      0
+     ]
+    },
+    {
+     "wer": "gaert",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      0.9,
+      0.1
+     ],
+     "blick": "links"
+    }
+   ]
+  },
+  {
+   "text": "And Puff is *still* tiny.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0,
+      1.4
+     ],
+     "mass": 0.55,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, clouds are pets, and the smallest one has the biggest *giggle*",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.9,
+      0
+     ]
+    },
+    {
+     "wer": "gaert",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0.1
+     ]
+    },
+    {
+     "wer": "nach",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.9,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0,
+      0.2,
+      2.0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft"
+    }
+   ]
+  }
+ ]
+}

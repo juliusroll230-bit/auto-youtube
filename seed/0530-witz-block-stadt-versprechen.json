@@ -1,0 +1,293 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "witz-block-stadt-versprechen",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In dieser Stadt klebt jedes Versprechen am Schuh 👟",
+ "description": "In dieser Stadt bleibt jedes gebrochene Versprechen als Kaugummi am Schuh kleben. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #indieserstadt #geschichte #versprechen #shorts",
+ "tags": [
+  "husshusshuss",
+  "indieserstadt",
+  "geschichte",
+  "versprechen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Welches Versprechen klebt gerade an deinem Schuh?",
+ "thumb_text": [
+  "Kleb! | Versprochen ist versprochen",
+  "Ab jetzt klebt es"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "segments": [
+  {
+   "text": "In dieser Stadt klebt jedes *Versprechen* am Schuh.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "👟",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Brichst du eins, wirst du *langsam*. Kleb!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "👟",
+    "text": "Kleb!"
+   }
+  },
+  {
+   "text": "Hilfe! Seit *Ostern* klebe ich fest!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "wut",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "schlurft",
+     "beruf": "koch"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Die Lehrerin klebt seit *9* Tagen im Flur, ganz plötzlich.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "schule",
+    "objekt": "🚪",
+    "text": "9 Tage!"
+   }
+  },
+  {
+   "text": "Ich? Ich verspreche meinem Hund jeden Tag *5* Kilometer.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "tiere": [
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Und ich halte es. *Huss*. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "tiere": [
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Heute Rekord: *100* Meter in 12 Sekunden.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "rennt",
+    "objekt": "👟"
+   }
+  },
+  {
+   "text": "Bis Oma eines Tages fragt:",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Kommst du Sonntag zum Kuchen?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Klar, versprochen!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Aber dann läuft Sonntag mein *Spiel*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "⚽"
+   }
+  },
+  {
+   "text": "Der erste Schuh klebt.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "👟",
+    "text": "Kleb!"
+   }
+  },
+  {
+   "text": "Eins. Zwei. Drei Schritte. Dann geht nichts mehr.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "👟"
+   }
+  },
+  {
+   "text": "Mein Hund schaut mich an und zieht.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "tiere": [
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Zieh die Schuhe doch aus!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "schockiert"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Jetzt klebt plötzlich die *Socke*!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🧦",
+    "text": "Auch hier"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: *Null* Versprechen lassen sich abstreifen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Also rufe ich an und bringe Oma den Kuchen selbst vorbei.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🍰",
+    "tiere": [
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Plötzlich: *Plopp*! Oma lacht.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Heute verspreche ich weniger und komme öfter.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "tiere": [
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Denn in dieser Stadt klebt jedes halbe *Versprechen*",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "👟",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

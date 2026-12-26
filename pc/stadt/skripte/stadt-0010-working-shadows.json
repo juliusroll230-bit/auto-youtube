@@ -1,0 +1,582 @@
+{
+ "datei": "stadt-0010-working-shadows",
+ "titel": "In this town, your shadow has a job 👤",
+ "titel_b": "What if your shadow went to work? 💼",
+ "anfang_b": {
+  "satz": "Would you let your shadow go to *work*?"
+ },
+ "beschreibung": "Every shadow has a job here. Which job would yours do?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "shadow",
+  "work",
+  "friends",
+  "wholesome"
+ ],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "chef": {
+   "jacke": "rot",
+   "haarfarbe": "schwarz",
+   "brille": true,
+   "hut": "zylinder",
+   "hose": "schwarz",
+   "stimme": 0.85
+  },
+  "oma": {
+   "jacke": "lila",
+   "haare": "dutt",
+   "haarfarbe": "grau",
+   "hose": "braun",
+   "stimme": 1.15
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, your *shadow* has a job.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "koffer",
+     "wo": [
+      0.7,
+      0,
+      0
+     ],
+     "mass": 1.4,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Mine delivers *letters*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brief",
+     "wo": [
+      0.6,
+      0,
+      1.1
+     ],
+     "mass": 1.3,
+     "bewegt": "faehrt"
+    }
+   ]
+  },
+  {
+   "text": "Grandma's shadow is a *baker*.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0.1
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.7,
+      0,
+      0.8
+     ],
+     "mass": 1.5
+    }
+   ]
+  },
+  {
+   "text": "The mayor's shadow just sleeps all day.",
+   "ort": "amt",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "schlaeft",
+     "gefuehl": "neutral",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Me? I love my shadow. It *waves* back.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ],
+   "licht": "tag"
+  },
+  {
+   "text": "Every evening it comes home at *six*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.7,
+      0.6,
+      0.9
+     ],
+     "mass": 1.8
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Until one evening, it did not come *back*.",
+   "ort": "zimmer",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.4,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.8,
+      0.7,
+      0.9
+     ],
+     "mass": 1.8,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Seven. Eight. *Nine*. No shadow.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "I searched the park and the *bakery*.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.2,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      -1.1,
+      0.3,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Then I found it at the mayor's *office*.",
+   "ort": "amt",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "chef",
+     "tut": "schiebt",
+     "gefuehl": "wuetend",
+     "wo": [
+      0.6,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "It works for me now!",
+   "ort": "amt",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "ruft",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ],
+   "sagt": "chef",
+   "licht": "nacht"
+  },
+  {
+   "text": "My shadow looked so *tired*.",
+   "ort": "amt",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "buch",
+     "wo": [
+      0.8,
+      0,
+      0.4
+     ],
+     "mass": 1.4
+    },
+    {
+     "was": "buch",
+     "wo": [
+      -0.9,
+      0,
+      0.2
+     ],
+     "mass": 1.3
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "That's when I realized: a shadow only goes where the *light* goes.",
+   "ort": "amt",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.8,
+      0,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "wendung": true,
+   "licht": "nacht"
+  },
+  {
+   "text": "So I picked up the *lamp*.",
+   "ort": "amt",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.55,
+      -0.1,
+      0.6
+     ],
+     "mass": 0.9,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "And I walked all the way *home*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.1,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.6,
+      0,
+      0.7
+     ],
+     "mass": 0.9
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "My shadow followed me, step by *step*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      0.3,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      -0.6,
+      0,
+      0.7
+     ],
+     "mass": 0.9,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Now it works only until *five*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.8,
+      0.6,
+      0.9
+     ],
+     "mass": 1.8,
+     "bewegt": "dreht"
+    }
+   ],
+   "licht": "tag"
+  },
+  {
+   "text": "And after five, we play *ball*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      0.6,
+      -0.1,
+      1.2
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "The mayor had to do his own *work*.",
+   "ort": "amt",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "buch",
+     "wo": [
+      0.8,
+      0,
+      0.5
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "buch",
+     "wo": [
+      -0.8,
+      0,
+      0.3
+     ],
+     "mass": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, every shadow has a job: being your *friend*",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.7,
+      0
+     ]
+    },
+    {
+     "wer": "oma",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "wer": "chef",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      1.3,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

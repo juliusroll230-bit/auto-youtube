@@ -1,0 +1,386 @@
+{
+ "datei": "nische-0010-biggest-hailstone",
+ "variante_von": "nische-0002-space-rocks",
+ "titel": "How big was the biggest hailstone ever? 🧊",
+ "titel_b": "Ice this big fell from the sky 🧊",
+ "anfang_b": {
+  "haken": "Ice fell from the sky!",
+  "satz": "A block of *ice* once fell this big."
+ },
+ "haken": "How big can hail get?",
+ "haken_satz": "How *big* can one hailstone get?",
+ "beschreibung": "From a grain of sand to the biggest hailstone ever measured in the United States, found in Vivian, South Dakota, in 2010. Every step keeps the real proportions.\n\nWhat is the biggest hail you have ever seen?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: National Weather Service, NPR.",
+ "tags": [
+  "size comparison",
+  "3d comparison",
+  "hail",
+  "biggest hailstone",
+  "storm",
+  "weather",
+  "ice",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "wiese",
+ "musik": "tension",
+ "tempo": 0.88,
+ "quellen": [
+  "https://www.weather.gov/abr/vivianhailstone",
+  "https://www.npr.org/sections/thetwo-way/2010/07/30/128877267/sd-hailstone-hailed-as-largest-ever-in-u-s"
+ ],
+ "dinge": [
+  {
+   "name": "Grain of sand",
+   "meter": 0.001,
+   "groesse_text": "1 mm",
+   "satz": "This is a grain of *sand*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "#c9a86a"
+    }
+   ]
+  },
+  {
+   "name": "Pea",
+   "meter": 0.008,
+   "groesse_text": "8 mm",
+   "satz": "Small hail is as big as a *pea*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "#6cab3f"
+    }
+   ]
+  },
+  {
+   "name": "Marble",
+   "meter": 0.016,
+   "groesse_text": "16 mm",
+   "satz": "Then it grows to a *marble*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "#3f7fd1"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.04,
+      1.04,
+      0.3
+     ],
+     "farbe": "#e8f1ff",
+     "dreh": [
+      35,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Golf ball",
+   "meter": 0.043,
+   "groesse_text": "4.3 cm",
+   "satz": "A golf ball of *ice* can dent a car.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "#f4f4f0"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.2,
+      -0.46,
+      0.6
+     ],
+     "groesse": 0.09,
+     "farbe": "#c9ccd1"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.05,
+      -0.46,
+      0.72
+     ],
+     "groesse": 0.09,
+     "farbe": "#c9ccd1"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2,
+      -0.46,
+      0.5
+     ],
+     "groesse": 0.09,
+     "farbe": "#c9ccd1"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.05,
+      -0.46,
+      0.4
+     ],
+     "groesse": 0.09,
+     "farbe": "#c9ccd1"
+    }
+   ]
+  },
+  {
+   "name": "Tennis ball",
+   "meter": 0.067,
+   "groesse_text": "6.7 cm",
+   "satz": "Tennis ball size *breaks* windows.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "#c8e04a"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.02,
+      1.02,
+      0.35
+     ],
+     "farbe": "#ffffff",
+     "dreh": [
+      60,
+      20,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Softball",
+   "meter": 0.097,
+   "groesse_text": "9.7 cm",
+   "satz": "Softball size can punch through a *roof*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "#f2e27a"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.03,
+      1.03,
+      0.25
+     ],
+     "farbe": "#d0342c",
+     "dreh": [
+      75,
+      0,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The record hailstone",
+   "meter": 0.203,
+   "groesse_text": "20 cm",
+   "satz": "The record: a hailstone wider than your *hand*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 0.82,
+     "farbe": "#dcecf7"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.36,
+      0,
+      0.62
+     ],
+     "groesse": 0.34,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.37,
+      -0.05,
+      0.55
+     ],
+     "groesse": 0.32,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.86
+     ],
+     "groesse": 0.3,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.22,
+      -0.2,
+      0.24
+     ],
+     "groesse": 0.36,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.26,
+      0.1,
+      0.22
+     ],
+     "groesse": 0.34,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.24,
+      -0.24,
+      0.76
+     ],
+     "groesse": 0.26,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.1,
+      0.82
+     ],
+     "groesse": 0.22,
+     "farbe": "#cfe4f5"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.55,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.28
+     ],
+     "farbe": "#e8f4fc",
+     "dreh": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.55,
+      0,
+      0.62
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.28
+     ],
+     "farbe": "#e8f4fc",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      0,
+      1.05
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.28
+     ],
+     "farbe": "#e8f4fc",
+     "dreh": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

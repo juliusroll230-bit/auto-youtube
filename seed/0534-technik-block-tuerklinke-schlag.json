@@ -1,0 +1,232 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-tuerklinke-schlag",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum gibt dir die Türklinke einen Schlag? ⚡",
+ "description": "Blockwelt-Erklärvideo: Beim Gehen lädst du dich auf, und an der Klinke entlädt sich alles auf einmal. Vereinfacht dargestellt.\n\n#wissen #physik #alltag #strom #shorts",
+ "tags": [
+  "wissen",
+  "physik",
+  "alltag",
+  "strom",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Wer oder was hat dir zuletzt eine gewischt?",
+ "thumb_text": [
+  "Zack! | an der Klinke",
+  "Du bist geladen"
+ ],
+ "ende": "loop",
+ "quellen": [
+  "https://kidshealth.org/CHOC/en/kids/electric-shock.html",
+  "https://www.mentalfloss.com/science/why-static-worse-cold"
+ ],
+ "segments": [
+  {
+   "text": "Zack! Plötzlich *beißt* dich die Türklinke.",
+   "szene": {
+    "typ": "modell",
+    "ort": "haus",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.5,
+        -0.4
+       ],
+       "groesse": [
+        4,
+        7,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        3.6,
+        0
+       ],
+       "groesse": [
+        0.6,
+        0.5,
+        0.6
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.7,
+        3.6,
+        0.35
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.35
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.6,
+        0.6
+       ],
+       "groesse": 0.35,
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Au! Ist die Tür kaputt?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🚪"
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Nein, du bist geladen. Beim Gehen reiben deine Schuhe über den Teppich.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "schlurft",
+    "objekt": "👟"
+   }
+  },
+  {
+   "text": "Aber was wandert da? *Elektronen*, von Stoff zu Stoff.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "⚛️",
+    "text": "Elektronen"
+   }
+  },
+  {
+   "text": "Du sammelst Ladung und merkst nichts davon.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "steht",
+    "objekt": "🔋"
+   }
+  },
+  {
+   "text": "Aber dann kommt dein Finger dem Metall ganz nah.",
+   "szene": {
+    "typ": "modell",
+    "ort": "haus",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3.5,
+        -0.4
+       ],
+       "groesse": [
+        4,
+        7,
+        0.4
+       ],
+       "farbe": "holz"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.2,
+        3.6,
+        0
+       ],
+       "groesse": [
+        0.6,
+        0.5,
+        0.6
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.7,
+        3.6,
+        0.35
+       ],
+       "groesse": [
+        1.5,
+        0.35,
+        0.35
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.6,
+        0.6
+       ],
+       "groesse": 0.35,
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Die Ladung springt auf einen Schlag hinüber. Ein winziger *Blitz*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "⚡",
+    "text": "Zack!"
+   }
+  },
+  {
+   "text": "Im Winter ist die Luft oft trocken. Dann bleibt die Ladung besser an dir.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "❄️",
+    "text": "Trockene Luft"
+   }
+  },
+  {
+   "text": "Trick: Fass Metall zuerst mit einem Schlüssel an, denn sonst passiert wieder:",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🔑"
+   }
+  }
+ ]
+}

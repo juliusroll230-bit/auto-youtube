@@ -1,0 +1,230 @@
+{
+ "datei": "durchblick-0012-haie-baeume",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Haie sind älter als alle Bäume",
+ "titel_b": "Was war zuerst da: Hai oder Baum?",
+ "beschreibung": "Die Vorfahren der Haie schwammen schon vor über vierhundert Millionen Jahren im Meer, die ersten Bäume kamen erst später. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "tiere",
+  "haie",
+  "natur",
+  "urzeit",
+  "bäume",
+  "meer"
+ ],
+ "frage": "Was hättest du gern einmal in der Urzeit gesehen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Was war zuerst da, der Hai oder der Baum?"
+ },
+ "quellen": [
+  "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+  "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2016/07/29/diving-with-sharks-through-deep-time/",
+  "https://australian.museum/publications/sharks/ancient-ones/"
+ ],
+ "schnitte": [
+  {
+   "text": "Haie sind älter als *Bäume*!",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "fisch",
+     "ort": [
+      -0.15,
+      1.1
+     ],
+     "nach": [
+      0.15,
+      1.1
+     ],
+     "groesse": 0.7,
+     "farbe": "grau",
+     "effekt": "schweben"
+    },
+    {
+     "name": "baum",
+     "ort": [
+      0.35,
+      0.4
+     ],
+     "groesse": 0.35,
+     "effekt": "wachsen"
+    }
+   ]
+  },
+  {
+   "text": "Kein Witz, das stimmt wirklich.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "gesicht",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "shirt": "blau",
+    "aktion": "staunen"
+   }
+  },
+  {
+   "text": "Stell dir die Erde ganz ohne *Wälder* vor.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "kind",
+    "shirt": "blau",
+    "aktion": "gehen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "berg",
+     "ort": [
+      0.4,
+      0.45
+     ],
+     "groesse": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Kein Baum, nirgendwo.",
+   "vorlage": "explosion",
+   "ding": "baum",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Aber im Meer schwimmen schon *Haie*.",
+   "vorlage": "verfolgung",
+   "ding": "fisch",
+   "farbe": "grau",
+   "typ": "kind",
+   "shirt": "blau",
+   "hintergrund": "blau"
+  },
+  {
+   "text": "Seit über vierhundert *Millionen* Jahren.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "uhr",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.8,
+     "effekt": "drehen"
+    }
+   ],
+   "zahl": {
+    "von": 0,
+    "bis": 400,
+    "einheit": " Mio."
+   }
+  },
+  {
+   "text": "Bäume kamen erst danach.",
+   "vorlage": "turm",
+   "ding": "baum",
+   "typ": "kind",
+   "shirt": "blau",
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Damals sahen Haie noch anders aus.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "fisch",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.8,
+     "farbe": "lila",
+     "effekt": "zittern"
+    },
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0,
+      1.6
+     ],
+     "groesse": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Sie haben danach viel *überlebt*.",
+   "vorlage": "aufprall",
+   "ding": "erde",
+   "typ": "kind",
+   "shirt": "blau",
+   "hintergrund": "dunkel"
+  },
+  {
+   "text": "Sogar das Ende der Dinosaurier.",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "vulkan",
+     "ort": [
+      -0.2,
+      0.6
+     ],
+     "groesse": 0.55
+    },
+    {
+     "name": "flamme",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "nach": [
+      0.0,
+      0.9
+     ],
+     "groesse": 0.35
+    }
+   ]
+  },
+  {
+   "text": "Und sie schwimmen immer noch *hier*.",
+   "vorlage": "vergleich",
+   "ding": "fisch",
+   "ding2": "baum",
+   "hintergrund": "tuerkis"
+  },
+  {
+   "text": "Also merk dir für immer:",
+   "vorlage": "tanz",
+   "organ": "skelett",
+   "typ": "mann",
+   "hintergrund": "blau"
+  }
+ ]
+}

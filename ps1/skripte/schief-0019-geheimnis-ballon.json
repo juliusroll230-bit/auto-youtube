@@ -1,0 +1,645 @@
+{
+ "datei": "schief-0019-geheimnis-ballon",
+ "titel": "Hier wird jedes Geheimnis ein Ballon 🎈",
+ "titel_b": "Was, wenn jeder dein Geheimnis sehen kann? 🎈",
+ "anfang_b": {
+  "satz": "Hättest du hier auch einen *Ballon* über dem Kopf?"
+ },
+ "beschreibung": "Welches Geheimnis würde über dir schweben?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "ballon",
+  "geheimnis",
+  "freundschaft",
+  "rührend"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "beere",
+ "frage": "Welches Geheimnis würde über dir schweben?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze",
+   "muster": "#f0e2c0"
+  },
+  "opa": {
+   "jacke": "#4a5a7a",
+   "hose": "#2c3040",
+   "haare": "keine",
+   "haarfarbe": "#cfcfcf",
+   "bart": true,
+   "brille": true,
+   "stimme": 0.85
+  },
+  "chef": {
+   "jacke": "#c8553d",
+   "hose": "#3a3f55",
+   "haarfarbe": "#2a2020",
+   "hut": "zylinder",
+   "dick": true,
+   "stimme": 0.9
+  },
+  "mia": {
+   "jacke": "#3f8f5a",
+   "hose": "#5a4030",
+   "haare": "zopf",
+   "haarfarbe": "#a4481f",
+   "stimme": 1.2,
+   "groesse": "klein"
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt wird jedes Geheimnis ein *Ballon*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.45,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.55,
+      0,
+      1.3
+     ],
+     "mass": 1.0,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Je größer das Geheimnis, desto größer der Ballon.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.8,
+      0
+     ]
+    },
+    {
+     "wer": "mia",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.8,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      -0.8,
+      0.1,
+      2.1
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "ballon",
+     "wo": [
+      0.8,
+      0.1,
+      2.0
+     ],
+     "mass": 1.6,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Unser Chef kommt kaum durch die *Tür*.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "schiebt",
+     "gefuehl": "wuetend",
+     "wo": [
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.6,
+      0.1,
+      1.3
+     ],
+     "mass": 2.0,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Ich? Ich hatte bisher nur ganz *kleine*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.5,
+      0,
+      1.4
+     ],
+     "mass": 0.4,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Zum Beispiel, wer den letzten Keks nahm.",
+   "ort": "kueche",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.55,
+      0,
+      1.9
+     ],
+     "mass": 0.35,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Bis mir Opas Uhr herunterfiel.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.5,
+      0,
+      0.3
+     ],
+     "mass": 1.2,
+     "bewegt": "faellt"
+    }
+   ],
+   "klang": "dumpf"
+  },
+  {
+   "text": "Ich sagte *nichts*. Der Ballon wuchs.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.4,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.5,
+      0,
+      1.5
+     ],
+     "mass": 1.0,
+     "bewegt": "waechst"
+    }
+   ],
+   "klang": "puff"
+  },
+  {
+   "text": "In der Schule hob er mich fast hoch.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.45,
+      0,
+      1.9
+     ],
+     "mass": 1.8,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Du hast ja was zu verbergen!",
+   "ort": "schule",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "mia",
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ],
+   "sagt": "mia"
+  },
+  {
+   "text": "Am Abend passte er nicht mehr ins *Haus*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zieht",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.9,
+      0.2,
+      1.9
+     ],
+     "mass": 2.4,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "haus",
+     "wo": [
+      1.6,
+      1.4,
+      0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Opa saß auf der Bank und sah *traurig* aus.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Meine Uhr ist weg. Die war von Oma.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "redet",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ],
+   "sagt": "opa",
+   "licht": "abend"
+  },
+  {
+   "text": "Da wurde mir klar: Er platzt nur, wenn ich es *sage*.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.6,
+      0,
+      1.6
+     ],
+     "mass": 1.5,
+     "bewegt": "wackelt"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "Opa, das war *ich*.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "redet",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "opa",
+     "tut": "schaut",
+     "gefuehl": "neutral",
+     "wo": [
+      0.6,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Peng!",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.5,
+      0
+     ]
+    },
+    {
+     "wer": "opa",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      0.6,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0,
+      0,
+      1.9
+     ],
+     "mass": 1.4,
+     "bewegt": "platzt"
+    }
+   ],
+   "effekt": "konfetti",
+   "klang": "puff",
+   "licht": "abend"
+  },
+  {
+   "text": "Opa lachte und nahm mich in den *Arm*.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      0.25,
+      0
+     ],
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.25,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Heute reparieren wir die Uhr zusammen.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "haelt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 0.9
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      0,
+      0,
+      0.85
+     ],
+     "mass": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Und der Chef? Sein Ballon wächst *weiter*.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "schiebt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.4,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      0.5,
+      0.2,
+      1.4
+     ],
+     "mass": 2.3,
+     "bewegt": "waechst"
+    }
+   ]
+  },
+  {
+   "text": "In dieser Stadt wird jedes Geheimnis ein Ballon, außer du erzählst es",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "opa",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": [
+      0.3,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ballon",
+     "wo": [
+      1.3,
+      0.4,
+      2.0
+     ],
+     "mass": 1.0,
+     "bewegt": "schwebt"
+    }
+   ]
+  }
+ ]
+}

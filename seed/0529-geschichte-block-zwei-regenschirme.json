@@ -1,0 +1,168 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "geschichte-block-zwei-regenschirme",
+ "niche": "Erzählung",
+ "accent": "#ffe14d",
+ "title": "Warum Papa immer zwei Schirme mitnimmt ☂️",
+ "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Die Sonne scheint, und Papa nimmt trotzdem zwei Regenschirme mit.\n\n#geschichte #erzählung #papa #freundlichkeit #shorts",
+ "tags": [
+  "geschichte",
+  "erzählung",
+  "papa",
+  "freundlichkeit",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "warm",
+ "frage": "Für wen würdest du einen zweiten Schirm einpacken?",
+ "thumb_text": [
+  "Zwei Schirme | bei Sonne",
+  "Für wen ist der?"
+ ],
+ "ende": "loop",
+ "nachbau": "geschichte-zwei-brote",
+ "segments": [
+  {
+   "text": "Warum nimmt Papa bei Sonne zwei *Schirme* mit?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "☂️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Jeden Morgen. Auch mitten im Sommer.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haare": "kurz",
+     "bart": "vollbart",
+     "statur": "gross"
+    }
+   }
+  },
+  {
+   "text": "Wird es heute nass?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "haare": "kurz",
+     "bart": "vollbart",
+     "statur": "gross"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Man weiß ja nie.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haare": "kurz",
+     "bart": "vollbart",
+     "statur": "gross"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Abends hat er nur noch einen.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "☂️",
+    "text": "Nur noch einer"
+   }
+  },
+  {
+   "text": "Aber dann folge ich ihm bis zur *Haltestelle*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "denken",
+    "aktion": "rennt",
+    "objekt": "🚏"
+   }
+  },
+  {
+   "text": "Dort wartet eine alte Frau. Ihr Dach fehlt seit dem Sturm.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "traurig",
+     "aktion": "zittert",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true
+    },
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Papa hält ihr wortlos den zweiten Schirm hin.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true
+    },
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Er flüstert: Sie hat früher auf *mich* gewartet, wenn niemand kam.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "wetter": "regen"
+   }
+  },
+  {
+   "text": "Seitdem packe ich morgens selbst",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "☂️"
+   }
+  }
+ ]
+}

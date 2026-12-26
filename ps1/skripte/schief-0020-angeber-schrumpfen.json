@@ -1,0 +1,489 @@
+{
+ "datei": "schief-0020-angeber-schrumpfen",
+ "titel": "Hier schrumpft jeder, der angibt 🐭",
+ "titel_b": "Was, wenn Angeben dich kleiner macht? 🐭",
+ "anfang_b": {
+  "satz": "Was passiert dir, wenn du hier *angibst*?"
+ },
+ "beschreibung": "Womit hast du zuletzt ein bisschen angegeben?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "angeben",
+  "schrumpfen",
+  "schule",
+  "freunde"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "mint",
+ "frage": "Womit hast du zuletzt ein bisschen angegeben?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze",
+   "muster": "#f0e2c0"
+  },
+  "ben": {
+   "jacke": "#c8553d",
+   "hose": "#2a3a6a",
+   "haare": "locken",
+   "haarfarbe": "#1f1a18",
+   "haut": "#a9714b",
+   "stimme": 1.05
+  },
+  "ben_klein": {
+   "jacke": "#c8553d",
+   "hose": "#2a3a6a",
+   "haare": "locken",
+   "haarfarbe": "#1f1a18",
+   "haut": "#a9714b",
+   "groesse": "kind",
+   "stimme": 1.35
+  },
+  "ich_klein": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze",
+   "muster": "#f0e2c0",
+   "groesse": "kind"
+  },
+  "lehr": {
+   "jacke": "#6a4a8a",
+   "hose": "#333340",
+   "haare": "dutt",
+   "haarfarbe": "#8a8a8a",
+   "brille": true,
+   "stimme": 1.1
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt *schrumpft*, wer angibt.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ben",
+     "tut": "jubelt",
+     "gefuehl": "schlau",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "pokal",
+     "wo": [
+      0.75,
+      0,
+      0
+     ],
+     "mass": 1.2
+    }
+   ],
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Ein bisschen angeben kostet einen *Finger* breit.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ben",
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fahrrad",
+     "wo": [
+      0.7,
+      0.1,
+      0
+     ],
+     "mass": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Darum flüstern hier alle ihre Erfolge.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "lehr",
+     "tut": "psst",
+     "gefuehl": "neutral",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Manche Angeber wohnen jetzt in *Schuhkartons*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ben_klein",
+     "tut": "winkt",
+     "gefuehl": "neutral",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      0,
+      0.3,
+      0
+     ],
+     "mass": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Ich? Ich kann nur *eine* Sache richtig gut.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich kann mit den Ohren wackeln.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Bis Ben sagte, er kann alles *besser*.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ben",
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "neutral",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ]
+  },
+  {
+   "text": "Ich wackle schneller als jeder auf der Welt!",
+   "ort": "schule",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "wo": "mitte"
+    }
+   ],
+   "sagt": "ich"
+  },
+  {
+   "text": "Und schon reichte ich nur noch bis zum *Tisch*.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich_klein",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.55,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.4,
+      0,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Ben lachte und gab noch mehr an.",
+   "ort": "schule",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ben",
+     "tut": "jubelt",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Schon war er so klein wie eine *Maus*.",
+   "ort": "schule",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ben_klein",
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      0.7,
+      0,
+      0
+     ],
+     "mass": 1.6
+    }
+   ],
+   "klang": "pfiff_runter"
+  },
+  {
+   "text": "Hilfe, die Treppe ist jetzt ein Berg!",
+   "ort": "strasse",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ben_klein",
+     "tut": "ruft",
+     "gefuehl": "schock",
+     "wo": "mitte"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      0.9,
+      0.2,
+      0
+     ],
+     "mass": 1.6
+    }
+   ],
+   "sagt": "ben_klein"
+  },
+  {
+   "text": "Da wurde mir klar: Ein *Lob* zählt nicht als Angeben.",
+   "ort": "schule",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich_klein",
+     "tut": "denkt",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "Ben, du rennst schneller als alle.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich_klein",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "ben_klein",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Und du wackelst wirklich *super* mit den Ohren!",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ben",
+     "tut": "nickt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Jetzt waren wir beide wieder *groß*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ]
+    },
+    {
+     "wer": "ben",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heute lobt hier jeder den anderen zuerst.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "lehr",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      -0.9,
+      0
+     ]
+    },
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "ben",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.9,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In dieser Stadt schrumpft, wer angibt, und wächst, wer *lobt*",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.4,
+      0
+     ]
+    },
+    {
+     "wer": "ben",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

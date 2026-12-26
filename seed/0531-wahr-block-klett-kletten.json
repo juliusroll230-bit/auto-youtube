@@ -1,0 +1,141 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "wahr-block-klett-kletten",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum untersuchte er Kletten unter der Lupe? 🔍",
+ "description": "Wahre Geschichte in der Blockwelt: 1941 ärgern einen Schweizer die Kletten im Hundefell, und dann schaut er genau hin. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #erfindung #klettverschluss #wissen #shorts",
+ "tags": [
+  "geschichte",
+  "erfindung",
+  "klettverschluss",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "beruf": "forscher",
+  "bart": "schnurrbart",
+  "brille": true,
+  "farbe": "gruen",
+  "kopf": "rund"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was an deinem Körper hat gerade einen Klettverschluss?",
+ "thumb_text": [
+  "Nervige Kletten | Geniale Idee",
+  "Er schaute genau hin"
+ ],
+ "format": "wahr",
+ "dauer": 30,
+ "figur_text": "Erfinder: großer weißer runder Kopf, Brille, Schnurrbart, grüne Jacke, dicke schwarze Kontur",
+ "wahr": {
+  "fakten": [
+   "George de Mestral, Schweiz, bemerkte 1941 nach einem Ausflug Kletten an Kleidung und Hundefell.",
+   "Unter der Vergrößerung sah er Haken, die in Schlaufen greifen.",
+   "1955 bekam er das Patent.",
+   "Klettverschluss wurde in der Raumfahrt genutzt."
+  ],
+  "erfunden": [
+   "Gespräche, Spott der Leute und Gesten"
+  ]
+ },
+ "quellen": [
+  "https://lemelson.mit.edu/resources/george-de-mestral",
+  "https://www.history.com/articles/velcro-invention",
+  "https://en.wikipedia.org/wiki/Velcro"
+ ],
+ "segments": [
+  {
+   "text": "1941 legt ein Mann plötzlich *Unkraut* unter die Lupe und grinst.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🌿",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "In der Schweiz hängt sein Hund nach dem Spaziergang voller Kletten. Er zupft sie Stück für Stück ab.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "denken",
+    "aktion": "haende",
+    "tiere": [
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Wirf das Zeug doch einfach weg!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "wut",
+     "aktion": "haende",
+     "haare": "lang",
+     "kleid": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Warum hält das so fest? Unter der Lupe sieht er winzige *Haken*, die in Schlaufen greifen.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🪝",
+    "text": "Winzige Haken"
+   }
+  },
+  {
+   "text": "Ein Verschluss aus Unkraut? Die anderen lachen. Aber dann beginnt die Arbeit.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "buero",
+    "anzahl": 3,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Doch jahrelang wollen seine künstlichen Haken einfach nicht richtig halten.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "objekt": "🧵"
+   }
+  },
+  {
+   "text": "Siehst du, Dranbleiben lohnt sich: 1955 bekommt er sein *Patent*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "📜",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Später fliegt sein Verschluss sogar ins Weltall. Alles nur wegen eines Hundes.",
+   "szene": {
+    "typ": "modell",
+    "ort": "feld",
+    "modell": "rakete",
+    "bewegung": "hebt_ab",
+    "blick": "schraeg",
+    "licht": "nacht"
+   }
+  }
+ ]
+}

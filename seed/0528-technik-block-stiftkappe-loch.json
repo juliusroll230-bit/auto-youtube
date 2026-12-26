@@ -1,0 +1,252 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-stiftkappe-loch",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum hat die Stiftkappe ein Loch? 🖊️",
+ "description": "Blockwelt-Erklärvideo: Das kleine Loch oben in der Kappe hat eine ernste Aufgabe. Szene nachgespielt, die Fakten sind echt.\n\n#wissen #technik #alltag #sicherheit #shorts",
+ "tags": [
+  "wissen",
+  "technik",
+  "alltag",
+  "sicherheit",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Hast du auch auf Stiftkappen gekaut?",
+ "thumb_text": [
+  "Ein Loch | mit Absicht",
+  "Kein Fehler!"
+ ],
+ "ende": "loop",
+ "format": "technik",
+ "quellen": [
+  "https://www.mentalfloss.com/science/health/surprising-reason-why-pen-caps-have-tiny-holes-top",
+  "https://www.gearpatrol.com/home/hole-pen-cap-explained/",
+  "https://maketecheasier.com/bic-cristal-cap-hole-iso-11540/"
+ ],
+ "segments": [
+  {
+   "text": "Warum kann dieses *Loch* dein Leben retten?",
+   "szene": {
+    "typ": "modell",
+    "ort": "schule",
+    "modell": {
+     "teile": [
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.6,
+        0
+       ],
+       "groesse": [
+        2.2,
+        5,
+        2.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        5.3,
+        0
+       ],
+       "groesse": [
+        1.6,
+        0.5,
+        1.6
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        5.62,
+        0
+       ],
+       "groesse": [
+        0.8,
+        0.2,
+        0.8
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.25,
+        3,
+        0
+       ],
+       "groesse": [
+        0.3,
+        3.6,
+        0.7
+       ],
+       "farbe": "blau"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Damit der Stift nicht austrocknet, oder?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "schule",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "beruf": "lehrer"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Falsch. Es ist für deinen *Hals* da.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "schule",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "beruf": "lehrer"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Aber dann: Sehr viele Leute kauen darauf.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "denken",
+    "aktion": "haende",
+    "objekt": "🖊️"
+   }
+  },
+  {
+   "text": "Und manchmal rutscht so eine Kappe in den Hals.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "😮"
+   }
+  },
+  {
+   "text": "Ohne Loch säße sie wie ein *Korken*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🍾",
+    "text": "Zu!"
+   }
+  },
+  {
+   "text": "Durch das Loch passt noch etwas *Luft*.",
+   "szene": {
+    "typ": "modell",
+    "ort": "labor",
+    "modell": {
+     "teile": [
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        2.6,
+        0
+       ],
+       "groesse": [
+        2.2,
+        5,
+        2.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        5.3,
+        0
+       ],
+       "groesse": [
+        1.6,
+        0.5,
+        1.6
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        0,
+        5.62,
+        0
+       ],
+       "groesse": [
+        0.8,
+        0.2,
+        0.8
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.25,
+        3,
+        0
+       ],
+       "groesse": [
+        0.3,
+        3.6,
+        0.7
+       ],
+       "farbe": "blau"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Das schafft Zeit, bis Hilfe da ist. Dafür gibt es sogar eine Norm.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🚑",
+    "text": "Zeit gewonnen"
+   }
+  },
+  {
+   "text": "Also schau beim nächsten Stift genau auf",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "🖊️"
+   }
+  }
+ ]
+}

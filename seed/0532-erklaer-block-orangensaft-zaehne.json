@@ -1,0 +1,131 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-orangensaft-zaehne",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum schmeckt Saft nach dem Zähneputzen eklig? 🍊",
+ "description": "Blockwelt-Erklärvideo: Ein Schaummittel in der Zahnpasta stellt deinen Geschmack um. Vereinfacht dargestellt.\n\n#wissen #körper #geschmack #erklärt #shorts",
+ "tags": [
+  "wissen",
+  "körper",
+  "geschmack",
+  "erklärt",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was schmeckt dir nach dem Putzen am schlimmsten?",
+ "thumb_text": [
+  "Saft | plötzlich bitter",
+  "Schuld ist der Schaum"
+ ],
+ "ende": "loop",
+ "quellen": [
+  "https://www.scientificamerican.com/article/why-does-orange-juice-taste-bad-after-you-brush-your-teeth/",
+  "https://livescience.com/63601-why-oj-tastes-bad-after-toothpaste.html"
+ ],
+ "segments": [
+  {
+   "text": "Dein *Orangensaft* schmeckt plötzlich wie Medizin.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🍊",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Iii! Ist der Saft schlecht?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "wut",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "weiss",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "beruf": "arzt"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Nein. Deine Zunge ist gerade verstellt.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "weiss",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "beruf": "arzt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "In vielen Zahnpasten steckt ein Stoff, der Schaum macht.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🫧",
+    "text": "Schaum"
+   }
+  },
+  {
+   "text": "Er bremst kurz deinen Sinn für *süß*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🍬",
+    "text": "Süß ist leiser"
+   }
+  },
+  {
+   "text": "Aber dann kommt Teil zwei: Er räumt auch Bitter-Bremsen weg.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "labor",
+    "objekt": "👅",
+    "text": "Bremse weg?"
+   }
+  },
+  {
+   "text": "Plötzlich schmeckst du weniger Süße und viel mehr Bitteres.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "wut",
+    "aktion": "haende",
+    "objekt": "🍋"
+   }
+  },
+  {
+   "text": "Nach ein paar Minuten ist alles wieder normal.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "⏱️",
+    "text": "Kurz warten"
+   }
+  },
+  {
+   "text": "Also trink den Saft lieber vorher, sonst heißt es wieder:",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🍊"
+   }
+  }
+ ]
+}

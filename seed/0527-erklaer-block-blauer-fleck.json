@@ -1,0 +1,144 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-blauer-fleck",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum wird ein blauer Fleck gelb? 🟡",
+ "description": "Blockwelt-Erklärvideo: Was unter der Haut passiert, wenn du dich stößt. Vereinfacht dargestellt.\n\n#wissen #körper #haut #erklärt #shorts",
+ "tags": [
+  "wissen",
+  "körper",
+  "haut",
+  "erklärt",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Wo hattest du zuletzt einen blauen Fleck?",
+ "thumb_text": [
+  "Lila, grün, gelb | Warum?",
+  "Dein Körper räumt auf"
+ ],
+ "ende": "loop",
+ "nachbau": "erklaert-nicht-schlafen",
+ "trend": "Was passiert, wenn …?",
+ "quellen": [
+  "https://www.thebloodproject.com/curiosity-card-6/",
+  "https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383",
+  "https://www.medicalnewstoday.com/articles/322742.php"
+ ],
+ "segments": [
+  {
+   "text": "Was passiert, wenn du dir das *Knie* stößt?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🦵",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Aua! Winzige Adern platzen, Blut landet unter der Haut.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🩸",
+    "text": "Unter der Haut"
+   }
+  },
+  {
+   "text": "Erst sieht es rot aus, dann lila und blau.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🟣",
+    "text": "Lila?"
+   }
+  },
+  {
+   "text": "Ist das jetzt für immer so?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "weiss",
+     "gefuehl": "cool",
+     "aktion": "steht",
+     "beruf": "arzt"
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Nein. Gleich kommt die *Müllabfuhr*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "weiss",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "beruf": "arzt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Aber dann wird der Fleck auf einmal grün.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🟢"
+   }
+  },
+  {
+   "text": "*Fresszellen* zerlegen das Rot zu etwas Grünem.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🧫",
+    "text": "Fresszellen"
+   }
+  },
+  {
+   "text": "Nach ein paar Tagen wird es gelb: *Bilirubin*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🟡",
+    "text": "Bilirubin"
+   }
+  },
+  {
+   "text": "Staunst du? Du siehst live beim Aufräumen zu.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🧹"
+   }
+  },
+  {
+   "text": "Und deshalb fragst du dich beim nächsten Stoß wieder:",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "zeigt",
+    "objekt": "🦵"
+   }
+  }
+ ]
+}
