@@ -6,22 +6,10 @@
    "label": "Titel",
    "values": [
     {
-     "value": "Wie …",
-     "rel": 1.18,
-     "videos": 2,
-     "chance": 22
-    },
-    {
-     "value": "Zahl",
-     "rel": 1.11,
-     "videos": 1,
-     "chance": null
-    },
-    {
      "value": "Aussage",
-     "rel": 1.11,
-     "videos": 4,
-     "chance": 20
+     "rel": 1.31,
+     "videos": 5,
+     "chance": 37
     },
     {
      "value": "In dieser Stadt …",
@@ -30,10 +18,28 @@
      "chance": 47
     },
     {
+     "value": "Zahl",
+     "rel": 1.01,
+     "videos": 1,
+     "chance": null
+    },
+    {
+     "value": "Warum …",
+     "rel": 1.01,
+     "videos": 1,
+     "chance": null
+    },
+    {
      "value": "Was passiert, wenn …",
-     "rel": 0.95,
+     "rel": 0.94,
      "videos": 4,
-     "chance": 11
+     "chance": 8
+    },
+    {
+     "value": "Wie …",
+     "rel": 0.85,
+     "videos": 3,
+     "chance": 7
     }
    ]
   },
@@ -51,9 +57,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 2,
+    "n": 3,
     "bis": 20,
-    "text": "2 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "3 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "rQBl-i_xUM8": {
@@ -71,7 +77,7 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1375,
+     "aufrufe": 1387,
      "reif": 1375
     },
     "zqfYrkrNsqY": {
@@ -81,7 +87,7 @@
      "einstieg": null,
      "zeit": 1798142457.0,
      "aufrufe": 1189,
-     "reif": null
+     "reif": 1189
     },
     "Hr-KmA1tbtc": {
      "name": "schief-0004-sorge-wiegt-ein-kilo",
@@ -89,7 +95,7 @@
      "familie": "schief-0004-sorge-wiegt-ein-kilo",
      "einstieg": null,
      "zeit": 1798207280.0,
-     "aufrufe": 588,
+     "aufrufe": 598,
      "reif": null
     },
     "UMnBx5xPnwc": {
@@ -98,7 +104,7 @@
      "familie": "schief-0005-niesen-tauscht-koerper",
      "einstieg": null,
      "zeit": 1798225301.0,
-     "aufrufe": 1087,
+     "aufrufe": 1083,
      "reif": null
     },
     "MHedpoC96Jk": {
@@ -107,7 +113,16 @@
      "familie": "schief-0006-jedes-ding-erst-fragen",
      "einstieg": null,
      "zeit": 1798293647.0,
-     "aufrufe": 810,
+     "aufrufe": 1161,
+     "reif": null
+    },
+    "k68C3cN2CNk": {
+     "name": "schief-0007-traeume-vor-der-haustuer",
+     "titel": "Hier stehen Träume morgens vor der Tür 🌟",
+     "familie": "schief-0007-traeume-vor-der-haustuer",
+     "einstieg": null,
+     "zeit": 1798311668.0,
+     "aufrufe": 693,
      "reif": null
     }
    }
@@ -119,9 +134,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 0,
+    "n": 1,
     "bis": 20,
-    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "1 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "UN9WGBYWUAA": {
@@ -131,7 +146,7 @@
      "einstieg": null,
      "zeit": 1798135287.0,
      "aufrufe": 1,
-     "reif": null
+     "reif": 1
     },
     "koeAvXgkjh0": {
      "name": "stadt-0002-one-hug",
@@ -139,7 +154,7 @@
      "familie": "stadt-0002-one-hug",
      "einstieg": null,
      "zeit": 1798218062.0,
-     "aufrufe": 1027,
+     "aufrufe": 1023,
      "reif": null
     },
     "BVT2fYOe9WI": {
@@ -162,22 +177,22 @@
      "familie": "nische-0003-to-a-virus",
      "name": "nische-0003-to-a-virus",
      "titel": "This is you, seen by a virus 🦠",
-     "aufrufe": 18449,
+     "aufrufe": 21696,
      "varianten": 0
     },
     {
      "familie": "nische-0002-space-rocks",
      "name": "nische-0002-space-rocks",
      "titel": "How big was the rock that ended the dinosaurs? ☄️",
-     "aufrufe": 13536,
+     "aufrufe": 13872,
      "varianten": 0
     }
    ],
    "urteil": {
     "stand": "laeuft",
-    "n": 1,
+    "n": 2,
     "bis": 20,
-    "text": "Läuft: bestes Video 18.449 Aufrufe, die Mitte liegt bei 6.672."
+    "text": "Läuft: bestes Video 21.696 Aufrufe, die Mitte liegt bei 10.272."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -186,8 +201,8 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 13536,
-     "reif": null
+     "aufrufe": 13872,
+     "reif": 13872
     },
     "FBqKxLLDRQg": {
      "name": "nische-0001-tallest-things",
@@ -195,7 +210,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6672,
+     "aufrufe": 6796,
      "reif": 6672
     },
     "Z_zxtw8uuuc": {
@@ -204,7 +219,7 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 18449,
+     "aufrufe": 21696,
      "reif": null
     },
     "WvHv3AusZyM": {
@@ -213,7 +228,7 @@
      "familie": "nische-0004-black-holes",
      "einstieg": null,
      "zeit": 1798221679.0,
-     "aufrufe": 3315,
+     "aufrufe": 3400,
      "reif": null
     },
     "o4qXFJbOFgI": {
@@ -222,7 +237,16 @@
      "familie": "nische-0005-tiny-tree-giant-tree",
      "einstieg": null,
      "zeit": 1798290035.0,
-     "aufrufe": 831,
+     "aufrufe": 1242,
+     "reif": null
+    },
+    "dMjxPzYMO3A": {
+     "name": "nische-0006-billion-dollars",
+     "titel": "A billion dollars reaches space 💵",
+     "familie": "nische-0006-billion-dollars",
+     "einstieg": null,
+     "zeit": 1798308037.0,
+     "aufrufe": 887,
      "reif": null
     }
    }
@@ -258,7 +282,7 @@
      "familie": "durchblick-0003-blitz-sonne",
      "einstieg": null,
      "zeit": 1798275688.0,
-     "aufrufe": 892,
+     "aufrufe": 947,
      "reif": null
     },
     "nGT4UtloeGY": {
@@ -267,7 +291,7 @@
      "familie": "durchblick-0002-herz-badewannen",
      "einstieg": null,
      "zeit": 1798210842.0,
-     "aufrufe": 1233,
+     "aufrufe": 1273,
      "reif": null
     },
     "cXTW_euuXQE": {
@@ -276,10 +300,23 @@
      "familie": "durchblick-0004-wolke-tonnen",
      "einstieg": null,
      "zeit": 1798297262.0,
-     "aufrufe": 667,
+     "aufrufe": 999,
      "reif": null
     }
    }
+  },
+  "hauptkanal": {
+   "name": "60 Sekunden Wissen in 3D",
+   "channel_id": null,
+   "gesucht": 1798320732.0294917,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
   },
   "reich": {
    "name": "Klotz und Kohle",
