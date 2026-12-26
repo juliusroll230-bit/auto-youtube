@@ -105,7 +105,7 @@ def main():
         ton, rate, zeiten = None, 0, takt.geschaetzt(texte)
     else:
         ton, rate, zeiten = stimme.holen([{"text": s.replace("*", ""), "hoehe": 1.0} for s in takt.saetze(texte)[0]], "klar", round(0.94 / sk.get("tempo", 1.15), 3),
-                                         os.path.join(aus, "stimmen"), "durchblick")
+                                         os.path.join(aus, "stimmen"), basis.kanal(sk, "durchblick"))
     plan = takt.planen(texte, zeiten, a.fps)
     ab, bilder = [k / a.fps for k in plan["ab"]], plan["ab"][-1]
     print(f"{name}: {bilder} Bilder, {plan['dauer']:.1f} s, Einstellungen ab {[round(x, 1) for x in ab[:-1]]}", flush=True)
@@ -114,7 +114,7 @@ def main():
     if a.bilder or a.stumm:
         return
     st = klang.mischen(ton, rate, plan["dauer"], ab[1:-1], sum(map(ord, name)), sk.get("musik", "light"), geraeusche=toene.spur(schnitte, ab))
-    basis.fertig(a, sk, ordner, st, bilder, aus, plan["dauer"], "durchblick", ab[:-1], schrift(plan, schnitte, a))
+    basis.fertig(a, sk, ordner, st, bilder, aus, plan["dauer"], basis.kanal(sk, "durchblick"), ab[:-1], schrift(plan, schnitte, a))
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ VOICES = [
     ("kevin", "Kevin", "de", "Durchblick", "Erklärung", "smjqSjPUAZGM7nWgNEHZ", False),
     ("marcus", "Marcus", "en", "Tiny Town Tales", "Erklärung", "y0s2ExEMuum3muUnA6Zd", False),
     ("hope", "Hope", "en", "Tiny Town Tales", "Geschichten", "cVd39cx0VtXNC13y5Y7z", False),
+    ("froh", "In This Town Froh", "en", "In this town", "Geschichten", "ftUW8TK9rpI1Npm4pJ3O", False),      # selbst entworfen, Julius hat sie am 26.12.2026 ausgesucht
     ("marius", "Marius", "de", "Nebenfiguren", "Männer in Szenen", "JDXBO1etYlVlJZRMoYzH", False),
     ("leo", "Leo", "de", "Nebenfiguren", "Männer in Szenen", "SFblooY4a0urfzDHoVuI", False),
     ("alma", "Alma Geschichten", "de", "Nebenfiguren", "Frauen in Szenen", "GU26r8Sjd5zvVOVOEBLm", False),
@@ -38,7 +39,7 @@ TEST = {
     ("en", "geschichten"): ["hope", "marcus"],
 }
 # Videos vom PC (seit 22.12.2026, Julius: „die sollen auch mit meinem ElevenLabs-Abo vertont werden“): eine feste Stimme je Kanal, pc_stimme.py
-PC = {"durchblick": "kevin", "stadt": "hope", "nische": "marcus", "technik": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
+PC = {"durchblick": "kevin", "hauptkanal": "kevin", "stadt": "froh", "nische": "marcus", "technik": "marcus", "schief": "julian", "reich": "finn", "rich": "marcus", "kindheit": "enniah"}
 PC.update({k + "kurz": PC[k] for k in ("reich", "rich", "kindheit")})      # die Shorts aus den langen Geschichten: dieselbe Stimme
 # Stimmen-Test auf den neuen Kanälen (25.12.2026, Julius brachte drei neue deutsche Erzähler mit): Zwei Stimmen wechseln sich auf einem Kanal ab, jede
 # JE_STIMME Videos. Danach spricht meistens die, bei der die Leute länger bleiben (kanal_lernen, Merkmal „stimme“). Nur Kanäle, die der Server baut.
@@ -75,7 +76,7 @@ ALTE_STECKER = ("haupt", "clipi", "wissen", "pxen", "en", "durchblick")
 def plugged(cfg, chan):
     """Ist die Stimmen-Reihe an diesen Kanal angesteckt? Standard: ja. Ein Kanal, den es beim letzten Stecken noch nicht gab, gilt als angesteckt
     (sonst spräche dort heimlich die Ersatz-Stimme)."""
-    chan, t = chan.removesuffix("kurz"), (cfg or {}).get("stimmen_ziele")      # die Shorts hängen am Stecker ihres Kanals
+    chan, t = {"hauptkanal": "haupt"}.get(chan, chan.removesuffix("kurz")), (cfg or {}).get("stimmen_ziele")      # Shorts und 3D-Videos hängen am Stecker ihres Kanals
     return t is None or chan in t or chan not in ((cfg or {}).get("stimmen_bekannt") or ALTE_STECKER)
 
 

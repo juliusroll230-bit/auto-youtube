@@ -201,13 +201,13 @@ def main():
     with open(a.skript, encoding="utf-8") as f:
         sk = anfang.nehmen(json.load(f), a.anfang)
     import pruefen
-    fehler, _ = pruefen.vergleich(sk)
+    fehler, _ = pruefen.skript(sk)
     if fehler:
         raise SystemExit("Skript nicht in Ordnung:\n- " + "\n- ".join(fehler))
     aus, name = os.path.abspath(a.aus), sk["datei"]
     ordner = basis.bildordner(a, aus, name)
     saetze = [{"text": s.replace("*", ""), "hoehe": 1.0} for s in [sk["haken_satz"]] + [d["satz"] for d in sk["dinge"]]]
-    ton, rate, zeiten = stimme.holen(saetze, "english", sk.get("tempo", 0.9), os.path.join(aus, "stimmen"), "nische")
+    ton, rate, zeiten = stimme.holen(saetze, "klar" if sk.get("sprache") == "de" else "english", sk.get("tempo", 0.9), os.path.join(aus, "stimmen"), basis.kanal(sk, "nische"))
     plan = planen(sk, ton, rate, zeiten, a.fps)
     print(f"{name}: {plan['bilder']} Bilder, {plan['dauer']:.1f} s, {len(sk['dinge'])} Dinge", flush=True)
     b = Bild(a, sk, plan)
@@ -216,7 +216,7 @@ def main():
     if a.bilder:
         return
     st = klang.mischen(ton, rate, plan["bilder"] / a.fps, [x - 0.3 for x in plan["an"]], sum(map(ord, name)), sk.get("musik", "tension"), plan["an"], plan["an"][-1])
-    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "nische", [z[0] for z in zeiten])
+    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], basis.kanal(sk, "nische"), [z[0] for z in zeiten])
 
 
 if __name__ == "__main__":

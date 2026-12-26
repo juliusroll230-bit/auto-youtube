@@ -171,6 +171,14 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   Lange Kanäle werden nach den langen Videos beurteilt, ihre Shorts laufen in derselben Zeile mit. „Schauen weiter“ gibt es nur, wo die Zuschauer-Daten verbunden sind (bisher Hauptkanal). Test: `tests/laeuft_test.py`.
 - **Machine Marrow:** Geräusche kommen von selbst aus `tut` und `stroeme` (`pc/technik/geraeusche.py`: Wasser, Zischen, Brummen, Rumpeln, Klacken). In Szene 1 muss sich nach höchstens 0,2 s etwas bewegen (`pruefen.SOFORT`), sonst fällt das Skript durch.
 
+## Hauptkanal in 3D und frohe Stimme (seit 26.12.2026, Julius' Wunsch, gilt vor der Zahl 5 Shorts am Tag)
+
+- **Test auf „60 Sekunden Wissen“:** deutsche Größenvergleiche (Size Ladder hatte damit 18.449 und 13.536 Aufrufe), Technik-Warum und Erdkunde in 3D vom PC. Kanal `hauptkanal` in `durchblick_inbox.KANAELE`
+  (12, 15, 18 Uhr, mit Freigabe, `auf: haupt`). Skripte in `pc/hauptkanal/skripte/`, Feld `bauart` wählt den Baukasten (`vergleich`, `durchblick`, `technik`), Anleitung `pc/agenten/hauptkanal.md`.
+- Jedes geplante neue Video nimmt dem Tag einen alten Short weg (`store._ohne_neue`), 2 alte bleiben zum Vergleich. Ohne neue Videos sendet der Kanal wie immer 5.
+- Tägliche Aufgabe: bis zu 3 Skripte am Tag, solange weniger als 12 ungebaut sind. Auswertung ca. 9.1.: Ein Format gewinnt, wenn ein Video über 3.000 Aufrufe kommt (alter Schnitt ca. 900).
+- **In this town** spricht mit „In This Town Froh“ (`stimmen.PC`, selbst entworfen, Julius' Wahl). Die ElevenLabs-Musik vom Test bleibt draußen, die Videos behalten unsere eigene Musik. Test: `tests/hauptkanal_test.py`.
+
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 
 Julius sah im Baukasten „Nur noch wenige Skripte, morgen früh kommen neue“ (Hauptkanal, 2 warten). **Ab jetzt gilt für die tägliche Aufgabe, vor allen Zahlen weiter unten:**

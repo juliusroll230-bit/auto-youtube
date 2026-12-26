@@ -8388,6 +8388,7 @@ a.btn#soPack { text-decoration: none; color: #fff; display: inline-flex; align-i
         var when = k.naechstes ? "nächstes " + new Date(k.naechstes * 1000).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : (k.tage || []).map(function (t) { return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][t] + ", "; }).join("") + (k.slots || []).join(", ") + " Uhr";
         var info = !k.verbunden ? "Noch kein YouTube-Kanal verbunden" : k.pause ? "Angehalten" : k.geplant ? k.geplant + " geplant, " + when : (k.zu ? "Kommen aus der nächsten langen Geschichte, sobald sie online ist" : k.server ? "Der Server baut gerade das nächste Video" : "Wartet auf Videos vom PC") + ", Sendezeiten " + when;
         if (k.ersatz) info += " · läuft auf Tiny Town Tales";
+        if (k.auf) info += " · läuft auf deinem Hauptkanal, dafür fallen dort alte Shorts weg";
         var set = function (body) { body.kanal = k.id; api("api/pc/kanal", body).then(renderDurchblick, function (e) { toast(e.message); }); };
         var sw = function (text, on, body) {
           var c = h("input", { type: "checkbox" }); c.checked = on; c.disabled = !S.live;

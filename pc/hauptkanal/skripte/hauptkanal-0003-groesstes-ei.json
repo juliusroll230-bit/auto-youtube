@@ -1,0 +1,930 @@
+{
+ "datei": "hauptkanal-0003-groesstes-ei",
+ "bauart": "vergleich",
+ "sprache": "de",
+ "titel": "Dieses Ei war größer als dein Kopf 🥚",
+ "titel_b": "Wie groß war das größte Vogelei der Welt? 🥚",
+ "anfang_b": {
+  "haken": "Wie groß kann ein Ei werden?",
+  "satz": "Wie groß kann ein Vogelei eigentlich werden?"
+ },
+ "haken": "Das größte Ei der Welt",
+ "haken_satz": "Dieses Ei war größer als dein *Kopf*.",
+ "beschreibung": "Vom Ei des kleinsten Kolibris bis zum Ei des Elefantenvogels, alles im echten Größenverhältnis. Welches Ei würdest du gern mal in der Hand halten? Quellen: Guinness World Records, Horniman Museum, National Geographic. Formen vereinfacht, am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "größenvergleich",
+  "3d animation",
+  "tiere",
+  "vögel",
+  "ei",
+  "elefantenvogel",
+  "rekord",
+  "wusstest du"
+ ],
+ "quellen": [
+  "https://www.guinnessworldrecords.com/world-records/70945-largest-egg-from-a-bird",
+  "https://www.guinnessworldrecords.com/world-records/smallest-bird-egg",
+  "https://www.horniman.ac.uk/story/egg-cellent-eggs",
+  "https://www.nationalgeographic.com/animals/article/elephant-bird-worlds-biggest-egg",
+  "https://en.wikipedia.org/wiki/Ostrich_egg"
+ ],
+ "farbwelt": "sand",
+ "musik": "light",
+ "kategorie": "27",
+ "dinge": [
+  {
+   "name": "Kolibri-Ei",
+   "meter": 0.01,
+   "groesse_text": "etwa 1 cm",
+   "satz": "Das kleinste legt ein Kolibri, kaum *einen* Zentimeter lang.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.76,
+      0.76,
+      1.0
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Golfball",
+   "meter": 0.043,
+   "groesse_text": "4,3 cm",
+   "satz": "Neben einem Golfball sieht es aus wie eine *Bohne*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.283,
+      -0.072,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.225,
+      -0.186,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.125,
+      -0.264,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.292,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.124,
+      -0.264,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.225,
+      -0.186,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.283,
+      -0.073,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.371,
+      -0.179,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.26,
+      -0.321,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.098,
+      -0.401,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.082,
+      -0.404,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.246,
+      -0.331,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.364,
+      -0.195,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.412,
+      -0.021,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.453,
+      -0.116,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.361,
+      -0.298,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2,
+      -0.423,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.468,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.199,
+      -0.423,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.36,
+      -0.298,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.453,
+      -0.116,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.404,
+      -0.195,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.283,
+      -0.349,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.107,
+      -0.436,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.089,
+      -0.44,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.268,
+      -0.36,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.396,
+      -0.212,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.448,
+      -0.023,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.348,
+      -0.089,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.277,
+      -0.229,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.153,
+      -0.325,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.359,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.153,
+      -0.325,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.277,
+      -0.229,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.348,
+      -0.089,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.192,
+      -0.093,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.134,
+      -0.166,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.051,
+      -0.207,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.042,
+      -0.209,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.127,
+      -0.171,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.188,
+      -0.101,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.213,
+      -0.011,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    }
+   ]
+  },
+  {
+   "name": "Hühnerei",
+   "meter": 0.057,
+   "groesse_text": "etwa 6 cm",
+   "satz": "Das hier kennst du vom *Frühstück*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.76,
+      0.76,
+      1.0
+     ],
+     "farbe": "#d9a06b"
+    }
+   ]
+  },
+  {
+   "name": "Straußenei",
+   "meter": 0.15,
+   "groesse_text": "etwa 15 cm",
+   "satz": "Der Strauß legt heute das *größte* Ei von allen Vögeln.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.76,
+      0.76,
+      1.0
+     ],
+     "farbe": "creme"
+    }
+   ]
+  },
+  {
+   "name": "Elefantenvogel-Ei",
+   "meter": 0.3,
+   "groesse_text": "etwa 30 cm",
+   "satz": "Aber dieses hier fasste mehr als *hundert* Hühnereier.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.76,
+      0.76,
+      1.0
+     ],
+     "farbe": "#e6d3ae"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.2,
+      -0.314,
+      0.6
+     ],
+     "groesse": [
+      0.07,
+      0.03,
+      0.07
+     ],
+     "farbe": "#8a6b4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.326,
+      0.72
+     ],
+     "groesse": [
+      0.07,
+      0.03,
+      0.07
+     ],
+     "farbe": "#8a6b4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2,
+      -0.314,
+      0.4
+     ],
+     "groesse": [
+      0.07,
+      0.03,
+      0.07
+     ],
+     "farbe": "#8a6b4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.05,
+      -0.345,
+      0.3
+     ],
+     "groesse": [
+      0.07,
+      0.03,
+      0.07
+     ],
+     "farbe": "#8a6b4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.02,
+      -0.379,
+      0.52
+     ],
+     "groesse": [
+      0.07,
+      0.03,
+      0.07
+     ],
+     "farbe": "#8a6b4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.15,
+      -0.264,
+      0.8
+     ],
+     "groesse": [
+      0.07,
+      0.03,
+      0.07
+     ],
+     "farbe": "#8a6b4a"
+    }
+   ]
+  },
+  {
+   "name": "Du",
+   "meter": 1.7,
+   "groesse_text": "1,70 m",
+   "satz": "So steht es neben *dir*.",
+   "was": "mensch"
+  },
+  {
+   "name": "Elefantenvogel",
+   "meter": 3.0,
+   "groesse_text": "3 m hoch",
+   "satz": "Und das ist die *Mutter*: der Elefantenvogel, längst ausgestorben.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      0,
+      1.45
+     ],
+     "groesse": [
+      1.35,
+      0.85,
+      0.95
+     ],
+     "farbe": "#6b5440"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.35,
+      0,
+      1.55
+     ],
+     "groesse": [
+      1.1,
+      0.7,
+      0.8
+     ],
+     "farbe": "#5a4534"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.78,
+      0,
+      1.5
+     ],
+     "groesse": [
+      0.4,
+      0.4,
+      0.5
+     ],
+     "farbe": "#4a3829"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.5,
+      0,
+      1.75
+     ],
+     "groesse": [
+      0.24,
+      0.24,
+      0.26
+     ],
+     "farbe": "#bb9478",
+     "dreh": [
+      0,
+      -9,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.535,
+      0,
+      1.97
+     ],
+     "groesse": [
+      0.22499999999999998,
+      0.22499999999999998,
+      0.26
+     ],
+     "farbe": "#c9a58a",
+     "dreh": [
+      0,
+      -9,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.57,
+      0,
+      2.19
+     ],
+     "groesse": [
+      0.21,
+      0.21,
+      0.26
+     ],
+     "farbe": "#bb9478",
+     "dreh": [
+      0,
+      -9,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.605,
+      0,
+      2.41
+     ],
+     "groesse": [
+      0.195,
+      0.195,
+      0.26
+     ],
+     "farbe": "#c9a58a",
+     "dreh": [
+      0,
+      -9,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.64,
+      0,
+      2.63
+     ],
+     "groesse": [
+      0.18,
+      0.18,
+      0.26
+     ],
+     "farbe": "#bb9478",
+     "dreh": [
+      0,
+      -9,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.75,
+      0,
+      2.86
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.28
+     ],
+     "farbe": "#c9a58a"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -1.05,
+      0,
+      2.82
+     ],
+     "groesse": [
+      0.17,
+      0.15,
+      0.42
+     ],
+     "farbe": "#e0b24a",
+     "dreh": [
+      0,
+      -92,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.79,
+      -0.14,
+      2.92
+     ],
+     "groesse": [
+      0.08,
+      0.05,
+      0.08
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.2,
+      1.0
+     ],
+     "groesse": [
+      0.36,
+      0.3,
+      0.6
+     ],
+     "farbe": "#5a4534"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      -0.2,
+      0.45
+     ],
+     "groesse": [
+      0.13,
+      0.13,
+      0.85
+     ],
+     "farbe": "#b98a5a"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -0.12,
+      -0.2,
+      0.04
+     ],
+     "groesse": [
+      0.42,
+      0.24,
+      0.08
+     ],
+     "farbe": "#a5774a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2,
+      0.2,
+      1.0
+     ],
+     "groesse": [
+      0.36,
+      0.3,
+      0.6
+     ],
+     "farbe": "#5a4534"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.2,
+      0.2,
+      0.45
+     ],
+     "groesse": [
+      0.13,
+      0.13,
+      0.85
+     ],
+     "farbe": "#b98a5a"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.08,
+      0.2,
+      0.04
+     ],
+     "groesse": [
+      0.42,
+      0.24,
+      0.08
+     ],
+     "farbe": "#a5774a"
+    }
+   ]
+  }
+ ]
+}

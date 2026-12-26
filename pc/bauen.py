@@ -5,7 +5,7 @@
     python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
     python bauen.py --stand               nur nachsehen und stand.json schreiben (Gewinner und Vorrat für die Agenten, ohne Schlüssel)
 Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
-Kugeln brauchen kein Skript. „stadt“, „nische“, „technik“ und „durchblick“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
+Kugeln brauchen kein Skript. „stadt“, „nische“, „technik“, „durchblick“ und „hauptkanal“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
 """
 import argparse
 import glob
@@ -27,7 +27,7 @@ AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", 
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
 SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
-BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik", "durchblick": "durchblick"}
+BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik", "durchblick": "durchblick", "hauptkanal": "hauptkanal"}      # Ordner mit skripte/ und (außer hauptkanal) rendern.py
 TAGE = 2        # so viele Tage Vorrat je Kanal
 MUEHLEN = ("kranz", "sicheln", "duell", "schnitte", "mahlwerk")  # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
@@ -42,9 +42,17 @@ def blender():
     return max(funde, key=lambda x: [int(z) for z in re.findall(r"\d+", x)] or [0])
 
 
+def baukasten(kanal, extra):
+    """Ordner mit dem rendern.py. Der Hauptkanal hat keinen eigenen, sein Skript nennt ihn („bauart“: vergleich, durchblick oder technik)."""
+    if kanal != "hauptkanal":
+        return BAUEN[kanal]
+    with open(extra[extra.index("--skript") + 1], encoding="utf-8") as f:
+        return json.load(f)["bauart"]
+
+
 def rendern(kanal, *extra):
     """Startet Blender. Gibt True, wenn es ohne Fehler durchlief."""
-    skript = os.path.join(HIER, BAUEN[kanal], "rendern.py")
+    skript = os.path.join(HIER, baukasten(kanal, extra), "rendern.py")
     r = subprocess.run([blender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", skript, "--", "--aus", AUSGABE, *extra])
     return r.returncode == 0
 
@@ -134,7 +142,7 @@ def probe(pfad):
     if fehler:
         return 1
     n = len(d.get("szenen") or d.get("dinge") or d.get("schnitte"))
-    je = 100 if kanal == "technik" else 60                                 # Bilder je Szene, damit die Probe bis zum Schluss reicht
+    je = 100 if "technik" in (kanal, d.get("bauart")) else 60                                 # Bilder je Szene, damit die Probe bis zum Schluss reicht
     bilder = ",".join(str(int(10 + je * k * n / 8)) for k in range(8))
     ok = rendern(kanal, "--skript", os.path.abspath(pfad), "--breite", "360", "--proben", "8", "--bilder", bilder)
     print("Probebilder: " + os.path.join(AUSGABE, d["datei"] + "-probe"))

@@ -470,9 +470,20 @@ def hours_for(cfg, day):
     """Sendezeiten (volle Stunden) für diesen Tag: Sa/So eigene Zeiten, sonst die normalen (seit 09.12. auch in der Stadt-Woche 5 am Tag)."""
     if learn.test_look(day.date() if hasattr(day, "date") else day):   # Test neuer Look 13. bis 16.12.: 10 am Tag
         return learn.TEST_LOOK_HOURS
-    if is_weekend(day) and cfg.get("post_hours_weekend"):
-        return cfg["post_hours_weekend"]
-    return cfg["post_hours"]
+    hours = cfg["post_hours_weekend"] if is_weekend(day) and cfg.get("post_hours_weekend") else cfg["post_hours"]
+    return _ohne_neue(hours, day.date() if hasattr(day, "date") else day)
+
+
+def _ohne_neue(hours, day):
+    """Test Hauptkanal in 3D (Julius 26.12.2026): Für jedes neue Video vom PC, das an diesem Tag kommt, fällt das alte mit der nächsten Uhrzeit weg.
+    Kommt keins (PC aus, nichts freigegeben), sendet der Kanal wie immer. Zwei alte bleiben zum Vergleich."""
+    import durchblick_inbox
+    out = list(hours)
+    for h in _safe(lambda: durchblick_inbox.stunden_am("hauptkanal", day), []):
+        if len(out) <= 2:
+            break
+        out.remove(min(out, key=lambda x: (abs(int(x) - h), int(x))))
+    return out
 
 
 def due_slot(at=None, done="done_slots"):
