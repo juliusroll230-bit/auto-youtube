@@ -7,9 +7,9 @@
    "values": [
     {
      "value": "Aussage",
-     "rel": 1.31,
+     "rel": 1.32,
      "videos": 5,
-     "chance": 37
+     "chance": 38
     },
     {
      "value": "In dieser Stadt …",
@@ -18,13 +18,13 @@
      "chance": 47
     },
     {
-     "value": "Zahl",
-     "rel": 1.01,
+     "value": "Warum …",
+     "rel": 1.02,
      "videos": 1,
      "chance": null
     },
     {
-     "value": "Warum …",
+     "value": "Zahl",
      "rel": 1.01,
      "videos": 1,
      "chance": null
@@ -122,7 +122,7 @@
      "familie": "schief-0007-traeume-vor-der-haustuer",
      "einstieg": null,
      "zeit": 1798311668.0,
-     "aufrufe": 693,
+     "aufrufe": 694,
      "reif": null
     }
    }
@@ -177,7 +177,7 @@
      "familie": "nische-0003-to-a-virus",
      "name": "nische-0003-to-a-virus",
      "titel": "This is you, seen by a virus 🦠",
-     "aufrufe": 21696,
+     "aufrufe": 22178,
      "varianten": 0
     },
     {
@@ -192,7 +192,7 @@
     "stand": "laeuft",
     "n": 2,
     "bis": 20,
-    "text": "Läuft: bestes Video 21.696 Aufrufe, die Mitte liegt bei 10.272."
+    "text": "Läuft: bestes Video 22.178 Aufrufe, die Mitte liegt bei 10.272."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -219,7 +219,7 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 21696,
+     "aufrufe": 22178,
      "reif": null
     },
     "WvHv3AusZyM": {
@@ -246,7 +246,7 @@
      "familie": "nische-0006-billion-dollars",
      "einstieg": null,
      "zeit": 1798308037.0,
-     "aufrufe": 887,
+     "aufrufe": 1005,
      "reif": null
     }
    }
