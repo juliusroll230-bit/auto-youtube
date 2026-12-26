@@ -39,10 +39,13 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „server“: das Video baut der Server selbst (serverbau.py), der PC wird dafür nicht gebraucht. „sprache“: Standard Englisch.
 # „lang“: lange Videos im Querformat (Skripte in ps1/lang/). „tage“: nur an diesen Wochentagen senden (0 = Montag), ohne Angabe jeden Tag.
 # „woche“: nur jede zweite Woche (0 oder 1, siehe woche()), so wechseln sich zwei Kanäle ab.
+# „auf“: läuft auf einem Kanal, den die Zentrale schon anders kennt (haupt); „ersatz“ nennt dann dessen Zugang. Kein eigener Auftritt, Banner und Name bleiben.
 # „skripte“: Ordner mit den Skripten, die der PC baut. Der Server zählt sie nur (skripte_offen), damit die Zentrale zeigt, wie viele bereitliegen.
 # „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de", "skripte": "pc/durchblick/skripte"},
+    # 26.12.2026 Julius: Hauptkanal umbauen, drei Formate testen (Größenvergleiche, Technik, Erdkunde). 3 neue am Tag, dafür 3 alte weniger (store.hours_for).
+    "hauptkanal": {"name": "60 Sekunden Wissen in 3D", "freigabe": True, "slots": (12, 15, 18), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/hauptkanal/skripte"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},
@@ -476,6 +479,16 @@ def ersatz_heute(kanal, now=None):
                for v in (store.read(STATE_FILE, {}) or {}).values())
 
 
+def stunden_am(kanal, tag):
+    """Sendestunden, die ein Kanal an diesem Tag (date) schon belegt: geplant oder schon hochgeladen."""
+    out = []
+    for v in (store.read(STATE_FILE, {}) or {}).values():
+        t = {"geplant": v.get("zeit"), "hochgeladen": v.get("hochgeladen")}.get(v.get("status"))
+        if t and v.get("kanal") == kanal and datetime.date.fromtimestamp(t) == tag:
+            out.append(time.localtime(t).tm_hour)
+    return sorted(out)
+
+
 def aufraeumen(now=None):
     """Alte Videodateien löschen (hochgeladen oder abgelehnt, älter als 14 Tage). Die JSON bleibt, damit nichts doppelt kommt."""
     now = now or time.time()
@@ -569,11 +582,11 @@ def overview():
         oben = gewinner.videos(k, states)
         geplant = sorted(v["zeit"] for v in mine if v["status"] == "geplant" and v.get("zeit"))
         eigener = bool(((store.config().get("xk") or {}).get(k) or {}).get("token"))
-        kanaele.append({"id": k, **einstellungen(k), "verbunden": bool(zugang(k)), "ersatz": bool(zugang(k)) and not eigener and not KANAELE[k].get("zu"),
+        kanaele.append({"id": k, **einstellungen(k), "verbunden": bool(zugang(k)), "ersatz": bool(zugang(k)) and not eigener and not KANAELE[k].get("zu") and not KANAELE[k].get("auf"),
                         "wartet": sum(1 for w in waiting if w["kanal"] == k), "geplant": len(geplant),
                         "naechstes": geplant[0] if geplant else None,
                         "hochgeladen": sum(1 for v in mine if v["status"] == "hochgeladen"),
-                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "skripte": skripte_offen(k, namen), "zu": KANAELE[k].get("zu"),
+                        "fehler": sum(1 for v in mine if v["status"] == "fehler"), "server": bool(KANAELE[k].get("server")), "skripte": skripte_offen(k, namen), "zu": KANAELE[k].get("zu"), "auf": KANAELE[k].get("auf"),
                         "gewinner": gewinner.aktiv(oben), "urteil": gewinner.urteil(oben, *gewinner.grenzen(k))})
     return {"wartet": waiting, "verlauf": rest[:30], "kanaele": kanaele, "verlinken": verlinken(states), "lernen": kanal_lernen.tabelle(),
             "slots": store.config().get(SLOTS_KEY) or list(DEFAULT_SLOTS),

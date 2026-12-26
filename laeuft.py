@@ -61,7 +61,7 @@ def sammeln(posted, en_uploads, now, ersatz=()):
           "en": frisch(_alt(u, now) for u in en_uploads)}
     states = store.read(di.STATE_FILE, {}) or {}
     for k, d in di.KANAELE.items():        # Shorts aus langen Geschichten („zu“) laufen auf demselben YouTube-Kanal
-        ziel = "en" if k in ersatz else d.get("zu", k)
+        ziel = d.get("auf") or ("en" if k in ersatz else d.get("zu", k))
         je.setdefault(ziel, []).extend({**v, "weiter": None, "lang": bool(d.get("lang"))} for v in gewinner.videos(k, states))
     zahlen = dranbleiben.zahlen()
     for v in (v for vs in je.values() for v in vs if v["weiter"] is None):

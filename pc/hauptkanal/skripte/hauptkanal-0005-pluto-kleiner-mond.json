@@ -1,0 +1,870 @@
+{
+ "datei": "hauptkanal-0005-pluto-kleiner-mond",
+ "bauart": "vergleich",
+ "sprache": "de",
+ "titel": "Pluto ist kleiner als unser Mond 🌕",
+ "titel_b": "Wie klein ist Pluto wirklich? 🌕",
+ "anfang_b": {
+  "haken": "Wie klein ist Pluto wirklich?",
+  "satz": "Weißt du, wie klein *Pluto* wirklich ist?"
+ },
+ "haken": "Pluto ist kleiner als der Mond",
+ "haken_satz": "Pluto ist *kleiner* als unser Mond.",
+ "beschreibung": "Pluto, Mond, Erde, Jupiter und Sonne im echten Größenverhältnis. Soll Pluto wieder ein Planet sein? Quellen: NASA, Wikipedia. Formen vereinfacht, am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "größenvergleich",
+  "3d animation",
+  "weltall",
+  "pluto",
+  "mond",
+  "planeten",
+  "sonne",
+  "jupiter",
+  "wusstest du"
+ ],
+ "quellen": [
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+  "https://science.nasa.gov/dwarf-planets/pluto/facts",
+  "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+ ],
+ "farbwelt": "nacht",
+ "musik": "tension",
+ "kategorie": "27",
+ "dinge": [
+  {
+   "name": "Ceres",
+   "meter": 940000,
+   "groesse_text": "etwa 940 km",
+   "satz": "Das ist Ceres, ein *Zwergplanet* hinter dem Mars.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#6d6a68"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.197,
+      -0.892,
+      0.387
+     ],
+     "groesse": [
+      0.227,
+      0.08,
+      0.227
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.708,
+      -0.587,
+      0.384
+     ],
+     "groesse": [
+      0.248,
+      0.087,
+      0.248
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.754,
+      -0.648,
+      -0.055
+     ],
+     "groesse": [
+      0.251,
+      0.088,
+      0.251
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.238,
+      -0.722,
+      0.641
+     ],
+     "groesse": [
+      0.118,
+      0.041,
+      0.118
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.049,
+      -0.904,
+      -0.405
+     ],
+     "groesse": [
+      0.187,
+      0.065,
+      0.187
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.118,
+      -0.61,
+      -0.779
+     ],
+     "groesse": [
+      0.135,
+      0.047,
+      0.135
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.353,
+      -0.651,
+      0.666
+     ],
+     "groesse": [
+      0.223,
+      0.078,
+      0.223
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.545,
+      -0.684,
+      0.475
+     ],
+     "groesse": [
+      0.122,
+      0.043,
+      0.122
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.188,
+      -0.772,
+      -0.597
+     ],
+     "groesse": [
+      0.1,
+      0.035,
+      0.1
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.594,
+      -0.65,
+      -0.465
+     ],
+     "groesse": [
+      0.134,
+      0.047,
+      0.134
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.337,
+      -0.578,
+      0.738
+     ],
+     "groesse": [
+      0.186,
+      0.065,
+      0.186
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.285,
+      -0.826,
+      -0.472
+     ],
+     "groesse": [
+      0.251,
+      0.088,
+      0.251
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.305,
+      -0.585,
+      0.747
+     ],
+     "groesse": [
+      0.243,
+      0.085,
+      0.243
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.322,
+      -0.911,
+      -0.222
+     ],
+     "groesse": [
+      0.127,
+      0.044,
+      0.127
+     ],
+     "farbe": "#56534f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.22,
+      -0.955,
+      0.2
+     ],
+     "groesse": [
+      0.09,
+      0.05,
+      0.07
+     ],
+     "farbe": "weiss",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.33,
+      -0.93,
+      0.17
+     ],
+     "groesse": [
+      0.05,
+      0.04,
+      0.04
+     ],
+     "farbe": "weiss",
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Pluto",
+   "meter": 2377000,
+   "groesse_text": "2.377 km",
+   "satz": "Pluto galt lange als *neunter* Planet.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#c9a27c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.2,
+      -0.86,
+      -0.2
+     ],
+     "groesse": [
+      0.62,
+      0.24,
+      0.62
+     ],
+     "farbe": "#f2e6d2"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.18,
+      -0.86,
+      -0.2
+     ],
+     "groesse": [
+      0.62,
+      0.24,
+      0.62
+     ],
+     "farbe": "#f2e6d2"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.84,
+      -0.42
+     ],
+     "groesse": [
+      0.6,
+      0.24,
+      0.5
+     ],
+     "farbe": "#f2e6d2"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.68,
+      -0.58,
+      -0.3
+     ],
+     "groesse": [
+      0.5,
+      0.3,
+      0.36
+     ],
+     "farbe": "#6b3f2a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.2,
+      0.93
+     ],
+     "groesse": [
+      0.8,
+      0.7,
+      0.16
+     ],
+     "farbe": "#a8744f"
+    }
+   ]
+  },
+  {
+   "name": "Mond",
+   "meter": 3475000,
+   "groesse_text": "3.475 km",
+   "satz": "Und unser Mond ist *größer* als er.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#bfc1c4"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.35,
+      -0.834,
+      0.4
+     ],
+     "groesse": [
+      0.5,
+      0.1,
+      0.45
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.847,
+      0.5
+     ],
+     "groesse": [
+      0.38,
+      0.1,
+      0.342
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3,
+      -0.928,
+      0.15
+     ],
+     "groesse": [
+      0.3,
+      0.1,
+      0.27
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.5,
+      -0.852,
+      -0.05
+     ],
+     "groesse": [
+      0.34,
+      0.1,
+      0.30600000000000005
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.15,
+      -0.734,
+      -0.65
+     ],
+     "groesse": [
+      0.16,
+      0.1,
+      0.14400000000000002
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.1,
+      -0.917,
+      -0.35
+     ],
+     "groesse": [
+      0.14,
+      0.1,
+      0.12600000000000003
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.55,
+      -0.768,
+      -0.3
+     ],
+     "groesse": [
+      0.18,
+      0.1,
+      0.162
+     ],
+     "farbe": "#8d9095"
+    }
+   ]
+  },
+  {
+   "name": "Erde",
+   "meter": 12742000,
+   "groesse_text": "12.742 km",
+   "satz": "Hier wohnen *alle*, die du kennst.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#2f7fd0"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.42,
+      -0.748,
+      0.42
+     ],
+     "groesse": [
+      0.62,
+      0.3,
+      0.5
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.25,
+      -0.899,
+      0.05
+     ],
+     "groesse": [
+      0.3,
+      0.3,
+      0.42
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.12,
+      -0.837,
+      -0.42
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.62
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      -0.724,
+      0.38
+     ],
+     "groesse": [
+      0.55,
+      0.3,
+      0.46
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.55,
+      -0.776,
+      -0.02
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.5
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.12,
+      -0.636,
+      0.72
+     ],
+     "groesse": [
+      0.4,
+      0.3,
+      0.2
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.955
+     ],
+     "groesse": [
+      0.56,
+      0.56,
+      0.12
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.93,
+      -0.1
+     ],
+     "groesse": [
+      0.7,
+      0.22,
+      0.1
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.83,
+      0.62
+     ],
+     "groesse": [
+      0.5,
+      0.2,
+      0.08
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Neptun",
+   "meter": 49244000,
+   "groesse_text": "49.244 km",
+   "satz": "Neptun ist fast *viermal* so breit wie die Erde.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#3f6fe0"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.89,
+      -0.25
+     ],
+     "groesse": [
+      0.4,
+      0.14,
+      0.2
+     ],
+     "farbe": "#27479c"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3,
+      -0.9,
+      0.2
+     ],
+     "groesse": [
+      0.4,
+      0.08,
+      0.05
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.1,
+      -0.88,
+      0.42
+     ],
+     "groesse": [
+      0.3,
+      0.08,
+      0.04
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Jupiter",
+   "meter": 139820000,
+   "groesse_text": "139.820 km",
+   "satz": "In den Jupiter passen *elf* Erden nebeneinander.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#d9b38c"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.18
+     ],
+     "groesse": [
+      1.96733322037727,
+      1.96733322037727,
+      0.16
+     ],
+     "farbe": "#a8683f"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      -0.2
+     ],
+     "groesse": [
+      1.9595917942265424,
+      1.9595917942265424,
+      0.14
+     ],
+     "farbe": "#b87b4c"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.7320508075688772,
+      1.7320508075688772,
+      0.1
+     ],
+     "farbe": "#c99467"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      -0.52
+     ],
+     "groesse": [
+      1.70833252032501,
+      1.70833252032501,
+      0.1
+     ],
+     "farbe": "#c08a5e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.35,
+      -0.86,
+      -0.33
+     ],
+     "groesse": [
+      0.38,
+      0.16,
+      0.22
+     ],
+     "farbe": "#c2442c"
+    }
+   ]
+  },
+  {
+   "name": "Sonne",
+   "meter": 1391400000,
+   "groesse_text": "1,39 Mio. km",
+   "satz": "Und in die Sonne? Hundertneun Erden, in *einer* Reihe.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#ffb21e",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.4,
+      -0.853,
+      0.3
+     ],
+     "groesse": [
+      0.2,
+      0.08,
+      0.12
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3,
+      -0.934,
+      0.1
+     ],
+     "groesse": [
+      0.14,
+      0.08,
+      0.084
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.874,
+      -0.45
+     ],
+     "groesse": [
+      0.24,
+      0.08,
+      0.144
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.907,
+      -0.25
+     ],
+     "groesse": [
+      0.12,
+      0.08,
+      0.072
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      -0.697,
+      0.5
+     ],
+     "groesse": [
+      0.12,
+      0.08,
+      0.072
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    }
+   ]
+  }
+ ]
+}

@@ -213,6 +213,11 @@ def wav(pfad, st):
         f.writeframes((st * 32767).astype("<i2").tobytes())
 
 
+def kanal(sk, sonst):
+    """Für welchen Kanal ein Skript ist: steht vorne im Dateinamen. Die Baukästen vergleich, durchblick und technik bauen auch für den Hauptkanal."""
+    return "hauptkanal" if sk["datei"].startswith("hauptkanal-") else sonst
+
+
 def fertig(a, daten, ordner, st, anzahl, aus, dauer, kanal, ab=(), schrift=None):
     """Ton schreiben, MP4 bauen, Daten für abgeben.py danebenlegen, Einzelbilder löschen.
     ab: wann jeder Satz anfängt (Sekunden). Damit sagt die Zentrale später, bei welchem Satz die Leute gehen (dranbleiben.py)."""
