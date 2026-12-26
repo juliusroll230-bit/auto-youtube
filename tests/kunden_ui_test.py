@@ -262,3 +262,12 @@ with sync_playwright() as p:
 FEHLER = [f for f in FEHLER if "400" not in f]      # erwartete Absagen (falsche Datei, falscher Schlüssel)
 assert not FEHLER, FEHLER
 print("Alles ok")
+
+# Die Zentrale malt beim Laden im Hintergrund noch Vorschaubilder mit einem eigenen Browser.
+# Endet Python mittendrin, stürzt es ab (Code 139), obwohl alles geprüft ist. Darum erst fertig werden lassen.
+srv.shutdown()
+for t in threading.enumerate():
+    if "process_request_thread" in t.name:
+        t.join(120)
+assert not [t.name for t in threading.enumerate() if "process_request_thread" in t.name], "Eine Anfrage hängt noch"
+print("kunden_ui_test ok")
