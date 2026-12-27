@@ -288,6 +288,13 @@
    "skript": "seed/0312-erklaert-warum-finger-knacken.json"
   },
   {
+   "slug": "erklaert-block-achterbahn-bauch",
+   "title": "Warum kribbelt es in der Achterbahn? 🎢",
+   "views": 1036,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0495-erklaert-block-achterbahn-bauch.json"
+  },
+  {
    "slug": "erklaert-warum-einschlafzucken",
    "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
    "views": 1025,
@@ -300,15 +307,8 @@
    "views": 1024,
    "typ": "Fakten-Short",
    "skript": "seed/0479-fakten-block-eiffelturm-waechst.json"
-  },
-  {
-   "slug": "erklaert-block-honig-verdirbt-nicht",
-   "title": "Warum wird Honig nie schlecht? 🍯",
-   "views": 1023,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0477-erklaert-block-honig-verdirbt-nicht.json"
   }
  ],
- "updated_at": "2026-12-27T13:27:42+00:00",
+ "updated_at": "2026-12-27T19:50:39+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
