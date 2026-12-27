@@ -71,7 +71,11 @@ def main_lane(d, now):
             f"Reicht für ca. {max(1, len(q) // max(1, len(d.get('slots') or [5])))} Tage." if len(q) >= 5 else
             "Nur noch wenige Skripte, morgen früh kommen neue.")
     if autor.get("error"):
-        info = "Abholen klappt nicht: " + str(autor["error"])[:120]
+        if len(q) >= 5:   # genug Skripte da: gelb statt rot, der nächste Lauf versucht es von selbst wieder
+            st = "warn"
+            info += " Das letzte Abholen hat nicht geklappt, die App versucht es von selbst wieder."
+        else:
+            info = "Abholen klappt nicht: " + str(autor["error"])[:120]
     nodes.append(_node("skript", "Skripte", "doc", st, f"{len(q)} warten", info, "hauptkanal/plan", "autor",
                        fluss=len(q) - ready, was="Skripte"))
 
