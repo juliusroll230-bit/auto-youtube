@@ -157,6 +157,7 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   Grau heißt nur noch: PC hat sich nie gemeldet oder der Kanal ist aus. Die drei Skript-Ordner in `pc/` stehen in `nachschub.PC`, der Server holt sie wie der PC auch vom Zweig `claude/skripte`.
 - **PC-Lauf ohne Fenster** (24.12.): Das schwarze Fenster der Windows-Aufgabe „Videokanaele“ wurde zugemacht und der Lauf brach ab. Die Aufgabe startet `start.bat` jetzt über `conhost.exe --headless`. Beim Neuanlegen wieder so eintragen.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
+  **Sparsam abfragen (27.12.):** GitHub erlaubt ohne Schlüssel 60 API-Abfragen pro Stunde, Server und PC teilen sich die Grenze. Darum eine Abfrage je Zweig für alle Ordner (`nachschub.listen`, git/trees), Dateien von raw.githubusercontent.com. Nie wieder je Ordner oder Datei die API fragen. Hakt das Abholen, ist die Station gelb, solange genug Skripte da sind.
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
   Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.
 - **Alte Kanäle bleiben sichtbar (23.12.2026, Julius: „die alten einfach drin lassen, da wird nichts gepostet, das sollte nur dran stehen“):** `ablauf.ALTE_KANAELE` nennt beendete Kanäle mit Grund und dem, was geblieben ist.

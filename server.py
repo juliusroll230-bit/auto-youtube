@@ -2789,11 +2789,11 @@ def sync_scripts():
     """Holt neue Skripte aus dem GitHub-Repo: seed/ (Hauptkanal), dazu die anderen Kanäle (nachschub.py). Gelesen werden main und der Zweig claude/skripte."""
     if not SCRIPTS_REPO:
         return 0
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "shorts-zentrale"}
-    if GITHUB_TOKEN:
-        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
 
     def get(url):
+        headers = {"User-Agent": "shorts-zentrale"}
+        if GITHUB_TOKEN and url.startswith("https://api.github.com/"):   # raw.githubusercontent.com sagt bei einem abgelaufenen Schlüssel 404
+            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
         # GitHub antwortet manchmal kurz mit 5xx: mehrmals mit Pause versuchen
         for wait in (3, 8, 20, None):
             try:
@@ -2810,13 +2810,12 @@ def sync_scripts():
 
     start_work("autor", task="Holt neue Skripte")
     try:
-        listing = nachschub.listen(get, SCRIPTS_REPO, "seed")
+        listen = nachschub.listen(get, SCRIPTS_REPO)
         known = set(store.state()["known"])
         files = {}
-        for item in listing:
-            if item["name"].endswith(".json") and item["name"] not in known:
-                blob = get(item["url"])
-                files[item["name"]] = base64.b64decode(blob["content"]).decode("utf-8")
+        for item in listen.get("seed", []):
+            if item["name"] not in known:
+                files[item["name"]] = json.dumps(get(item["url"]), ensure_ascii=False, indent=2)
         added = store.add_scripts(files)
         store.agent_done("autor")
         if added:
@@ -2826,7 +2825,7 @@ def sync_scripts():
         try:   # die anderen Kanäle: ein Fehler hier hält den Hauptkanal nicht auf
             import pixelkoerper
             import serverbau
-            for ordner, n in nachschub.sync(get, SCRIPTS_REPO, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR, "ps1/skripte": serverbau.DIR, "ps1/lang": serverbau.DIR_LANG}).items():
+            for ordner, n in nachschub.sync(get, listen, {"seed-en": en.DIR, "pixelkoerper": pixelkoerper.DIR, "ps1/skripte": serverbau.DIR, "ps1/lang": serverbau.DIR_LANG}).items():
                 store.log("ok", f"{n} neue Skripte für {NACHSCHUB_NAMEN[ordner]} geholt.", agent="autor", kind="scripts", source="github")
                 added += n
         except Exception as e:  # noqa: BLE001

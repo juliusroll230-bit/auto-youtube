@@ -1,5 +1,4 @@
 """Skript-Nachschub: seed-en/ und pixelkoerper/ kommen direkt von GitHub, Warnung, wenn ein Kanal fast leer ist (22.12.2026)."""
-import base64
 import json
 import os
 import sys
@@ -42,21 +41,26 @@ anfragen = []
 
 def get(url):
     anfragen.append(url)
-    pfad, _, ref = url.split("/contents/")[1].partition("?ref=")
-    wo = INHALT if not ref else ZWEIG
-    assert ref in ("", "claude/skripte"), ref
-    ordner = next(o for o in INHALT if pfad == o or pfad.startswith(o + "/"))
-    if pfad == ordner:
-        if ref and ordner not in ZWEIG:
+    if url.startswith("https://api.github.com/"):
+        ref = url.split("/git/trees/")[1].removesuffix("?recursive=1")
+        assert ref in ("main", "claude/skripte"), ref
+        if ref != "main" and not ZWEIG:
             raise OSError("404")
-        return [{"name": n, "size": 500, "url": f"{url.partition('?')[0]}/{n}" + ("?ref=" + ref if ref else "")} for n in wo[ordner]]
-    d = wo[ordner][pfad[len(ordner) + 1:]]
-    text = "kein json" if d is None else json.dumps(d)
-    return {"content": base64.b64encode(text.encode()).decode()}
+        return {"tree": [{"path": f"{o}/{n}", "type": "blob", "size": 500} for o, d in (INHALT if ref == "main" else ZWEIG).items() for n in d]
+                + [{"path": "pc", "type": "tree"}]}
+    zweig, wo = ("/refs/heads/main/", INHALT) if "/refs/heads/main/" in url else ("/refs/heads/claude/skripte/", ZWEIG)
+    ordner, _, name = url.split(zweig)[1].rpartition("/")
+    if wo[ordner][name] is None:
+        raise ValueError("kein json")
+    return wo[ordner][name]
+
+
+def lauf():
+    return nachschub.sync(get, nachschub.listen(get, "x/y"), DIRS)
 
 
 vorher_en, vorher_px = len(en.scripts()), len(pixelkoerper.scripts())
-neu = nachschub.sync(get, "x/y", DIRS)
+neu = lauf()
 check("neue Datei je Ordner geholt, kaputte Datei hält den anderen Ordner nicht auf", neu == {"seed-en": 1, "pixelkoerper": 1, "ps1/lang": 1, "pc/technik/skripte": 1})
 import durchblick_inbox  # noqa: E402
 check("Skripte für den PC zählen mit, auch nachgeholte, ohne die schon gebauten",
@@ -65,17 +69,18 @@ check("Kugeln brauchen keine Skripte", durchblick_inbox.skripte_offen("kugeln", 
 check("neues langes Skript ist da", any(s["datei"] == "reich-9001-neu" for s in serverbau.offen("reich")))
 check("kein Pfad aus einem Dateinamen", not any("boese" in f for _, _, fs in os.walk(store.DATA) for f in fs))
 check("Datei, die schon im Image liegt, wird nicht geholt", not any(sorted(os.listdir(en.DIR))[0] in a for a in anfragen))
+check("höchstens 2 Abfragen bei der GitHub-API für alle Ordner", len([a for a in anfragen if "api.github.com" in a]) == 2)
 check("englisches Skript ist im Kanal", len(en.scripts()) == vorher_en + 1 and "9001-en-neu.json" in en.waiting())
 check("Pixel-Skript ist im Kanal", len(pixelkoerper.scripts()) == vorher_px + 1 and any(s["id"] == "9001-neu" for s in pixelkoerper.pending([])))
 
 INHALT["seed-en"].pop("9002-kaputt.json")
-check("zweiter Lauf holt nichts doppelt", nachschub.sync(get, "x/y", DIRS) == {})
+check("zweiter Lauf holt nichts doppelt", lauf() == {})
 
 # Zweig claude/skripte: neue Skripte kommen ohne Merge an, bei gleichem Namen gilt main
 sk = {**serverbau.skripte("schief")[1], "datei": "schief-9001-neu"}
 ZWEIG["ps1/skripte"] = {"schief-9001-neu.json": sk}
 ZWEIG["pixelkoerper"] = {"9001-neu.json": {**pix, "id": "falsch"}}
-check("Skript nur im Zweig wird geholt", nachschub.sync(get, "x/y", DIRS) == {"ps1/skripte": 1})
+check("Skript nur im Zweig wird geholt", lauf() == {"ps1/skripte": 1})
 check("und der Server baut es", any(s["datei"] == "schief-9001-neu" for s in serverbau.offen("schief")))
 
 
@@ -84,7 +89,7 @@ def tot(url):
 
 
 try:
-    nachschub.sync(tot, "x/y", DIRS)
+    nachschub.sync(tot, nachschub.listen(tot, "x/y"), DIRS)
     check("kein Netz meldet einen Fehler", False)
 except OSError:
     check("kein Netz meldet einen Fehler", True)
