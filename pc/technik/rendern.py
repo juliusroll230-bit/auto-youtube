@@ -70,8 +70,8 @@ def main():
             t += d + 0.18
         ton, rate = None, 0
     else:
-        ton, rate, zeiten = stimme.holen([{"text": s.replace("*", ""), "hoehe": 1.0} for s in saetze(sk)], "english", sk.get("tempo", 0.9),
-                                         os.path.join(aus, "stimmen"), "technik")
+        ton, rate, zeiten = stimme.holen([{"text": s.replace("*", ""), "hoehe": 1.0} for s in saetze(sk)], "klar" if sk.get("sprache") == "de" else "english", sk.get("tempo", 0.9),
+                                         os.path.join(aus, "stimmen"), basis.kanal(sk, "technik"))
     plan = planen(sk, zeiten, a.fps)
     print(f"{name}: {plan['bilder']} Bilder, {plan['dauer']:.1f} s, Sätze ab {[round(x, 1) for x in plan['z']]}", flush=True)
     b = Bild(a, sk, plan)
@@ -83,7 +83,7 @@ def main():
     samen, dauer = sum(map(ord, name)), plan["bilder"] / a.fps
     laute = geraeusche.spur(sk["szenen"], plan["z"], [*plan["z"][1:], dauer], int(dauer * basis.SR) + 1, basis.SR, samen) if "szenen" in sk else None
     st = klang.mischen(ton, rate, dauer, plan["z"][1:], samen, sk.get("musik", "tension"), plan["wichtig"], plan["z"][wendung], laute)
-    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], "technik", [z[0] for z in zeiten])
+    basis.fertig(a, sk, ordner, st, plan["bilder"], aus, plan["dauer"], basis.kanal(sk, "technik"), [z[0] for z in zeiten])
 
 
 if __name__ == "__main__":

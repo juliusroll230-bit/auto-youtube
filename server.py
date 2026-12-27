@@ -1625,6 +1625,8 @@ def pc_upload(kanal, spec, path):
         if yt.is_expired(e):
             if cfg["refresh_token"] == store.config().get("en_token"):
                 en_connection_expired()
+            elif cfg["refresh_token"] == store.config().get("refresh_token"):
+                connection_expired()
             else:
                 store.xk_set(kanal, token="", expired=True)
             store.log("error", f"{di.KANAELE[kanal]['name']}: Der Zugang ist abgelaufen. Im Baukasten auf Kanal hinzufügen tippen und neu verbinden.",
@@ -2780,7 +2782,7 @@ def connection_expired():
 
 
 NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt", "ps1/lang": "die langen Videos",
-                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow", "pc/durchblick/skripte": "Durchblick"}
+                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow", "pc/durchblick/skripte": "Durchblick", "pc/hauptkanal/skripte": "Hauptkanal in 3D"}
 
 
 def sync_scripts():

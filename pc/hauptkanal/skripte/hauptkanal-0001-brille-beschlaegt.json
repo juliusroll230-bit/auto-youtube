@@ -1,0 +1,263 @@
+{
+ "datei": "hauptkanal-0001-brille-beschlaegt",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Warum deine Brille drinnen plötzlich blind wird",
+ "titel_b": "Wieso beschlägt die Brille, wenn du reinkommst?",
+ "beschreibung": "Warme Zimmerluft trägt viel mehr Wasser als kalte Luft. Trifft sie auf kalte Brillengläser, wird daraus Nebel aus winzigen Tropfen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "technik",
+  "alltag",
+  "brille",
+  "physik",
+  "winter",
+  "warum"
+ ],
+ "frage": "Trägst du eine Brille, und nervt dich das im Winter auch?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum beschlägt deine Brille, wenn du reinkommst?"
+ },
+ "quellen": [
+  "https://landratsamt-roth.de/uwao-api/faila/files/byid?id=922ede7d-2d6a-4e90-9b3c-f16a6ef1cce8",
+  "https://www.miteinander-buecher.de/verstehen/warum-gibt-es-nebel-auf-der-brille/",
+  "https://www.wetteronline.de/wetterlexikon/taupunkt"
+ ],
+ "schnitte": [
+  {
+   "text": "Deine Brille wird plötzlich *blind*!",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "shirt": "blau",
+    "aktion": "erschrecken",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "wolke",
+     "ort": [
+      0.3,
+      1.5
+     ],
+     "groesse": 0.35,
+     "effekt": "wachsen"
+    }
+   ]
+  },
+  {
+   "text": "Immer wenn du aus der Kälte reinkommst.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "mann",
+    "shirt": "blau",
+    "aktion": "gehen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "haus",
+     "ort": [
+      0.45,
+      0.5
+     ],
+     "groesse": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Draußen werden deine Gläser *eiskalt*.",
+   "vorlage": "riese",
+   "ding": "eiswuerfel",
+   "typ": "mann",
+   "shirt": "blau",
+   "hintergrund": "tuerkis"
+  },
+  {
+   "text": "Drinnen ist die Luft aber warm",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "thermometer",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.9,
+     "effekt": "puls"
+    }
+   ],
+   "zahl": {
+    "text": "20 °C"
+   }
+  },
+  {
+   "text": "und voller unsichtbarem *Wasser*.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "kreis"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "staunen",
+    "aussehen": "glas",
+    "fuellen": {
+     "bis": 60,
+     "stoff": "wasser"
+    }
+   }
+  },
+  {
+   "text": "Warme Luft trägt über *dreimal* so viel Wasser",
+   "vorlage": "vergleich",
+   "ding": "wolke",
+   "ding2": "wolke",
+   "hintergrund": "gelb"
+  },
+  {
+   "text": "wie eiskalte Luft.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "eiswuerfel",
+     "ort": [
+      -0.25,
+      0.9
+     ],
+     "groesse": 0.35
+    },
+    {
+     "name": "tropfen",
+     "ort": [
+      0.25,
+      1.0
+     ],
+     "groesse": 0.12,
+     "anzahl": 3,
+     "muster": "reihe"
+    }
+   ],
+   "zahl": {
+    "text": "17 g : 5 g"
+   }
+  },
+  {
+   "text": "Trifft sie auf das kalte Glas,",
+   "vorlage": "kampf",
+   "ding": "wolke",
+   "ding2": "eiswuerfel",
+   "hintergrund": "dunkel"
+  },
+  {
+   "text": "kühlt sie schlagartig ab.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "runter"
+   },
+   "dinge": [
+    {
+     "name": "thermometer",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.9,
+     "effekt": "schrumpfen"
+    }
+   ]
+  },
+  {
+   "text": "Das Wasser passt nicht mehr hinein",
+   "vorlage": "ueberschuettet",
+   "ding": "tropfen",
+   "typ": "mann",
+   "shirt": "blau",
+   "hintergrund": "orange"
+  },
+  {
+   "text": "und wird zu winzigen *Tropfen*.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "tropfen",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.08,
+     "anzahl": 30,
+     "muster": "schwarm"
+    }
+   ]
+  },
+  {
+   "text": "Millionen davon streuen das Licht.",
+   "vorlage": "explosion",
+   "ding": "stern",
+   "hintergrund": "lila"
+  },
+  {
+   "text": "Darum siehst du nur noch *Nebel*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "kopfhalten",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ],
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "wolke",
+     "ort": [
+      0.35,
+      1.5
+     ],
+     "groesse": 0.4,
+     "effekt": "schweben"
+    }
+   ]
+  },
+  {
+   "text": "Warte kurz, bis das Glas warm ist, dann:",
+   "vorlage": "tanz",
+   "organ": "gehirn",
+   "typ": "mann",
+   "hintergrund": "blau"
+  }
+ ]
+}

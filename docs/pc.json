@@ -6,28 +6,40 @@
    "label": "Titel",
    "values": [
     {
-     "value": "Wie …",
+     "value": "Aussage",
      "rel": 1.32,
+     "videos": 5,
+     "chance": 38
+    },
+    {
+     "value": "In dieser Stadt …",
+     "rel": 1.08,
+     "videos": 2,
+     "chance": 47
+    },
+    {
+     "value": "Warum …",
+     "rel": 1.02,
      "videos": 1,
      "chance": null
     },
     {
-     "value": "Aussage",
-     "rel": 0.96,
-     "videos": 4,
-     "chance": 68
+     "value": "Zahl",
+     "rel": 1.01,
+     "videos": 1,
+     "chance": null
     },
     {
      "value": "Was passiert, wenn …",
-     "rel": 0.78,
+     "rel": 0.94,
      "videos": 4,
-     "chance": 28
+     "chance": 8
     },
     {
-     "value": "In dieser Stadt …",
-     "rel": 0.08,
-     "videos": 2,
-     "chance": 4
+     "value": "Wie …",
+     "rel": 0.85,
+     "videos": 3,
+     "chance": 7
     }
    ]
   },
@@ -45,9 +57,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 1,
+    "n": 3,
     "bis": 20,
-    "text": "1 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "3 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "rQBl-i_xUM8": {
@@ -56,7 +68,7 @@
      "familie": "schief-0001-alles-faellt-nach-oben",
      "einstieg": null,
      "zeit": 1798056098.0,
-     "aufrufe": 1231,
+     "aufrufe": 1232,
      "reif": 1231
     },
     "6i_xtc1QrMg": {
@@ -65,8 +77,8 @@
      "familie": "schief-0002-haus-auf-dem-ruecken",
      "einstieg": null,
      "zeit": 1798124501.0,
-     "aufrufe": 1344,
-     "reif": null
+     "aufrufe": 1387,
+     "reif": 1375
     },
     "zqfYrkrNsqY": {
      "name": "schief-0003-haeuser-tauschen-plaetze",
@@ -74,8 +86,8 @@
      "familie": "schief-0003-haeuser-tauschen-plaetze",
      "einstieg": null,
      "zeit": 1798142457.0,
-     "aufrufe": 1092,
-     "reif": null
+     "aufrufe": 1189,
+     "reif": 1189
     },
     "Hr-KmA1tbtc": {
      "name": "schief-0004-sorge-wiegt-ein-kilo",
@@ -83,7 +95,7 @@
      "familie": "schief-0004-sorge-wiegt-ein-kilo",
      "einstieg": null,
      "zeit": 1798207280.0,
-     "aufrufe": 541,
+     "aufrufe": 598,
      "reif": null
     },
     "UMnBx5xPnwc": {
@@ -92,7 +104,25 @@
      "familie": "schief-0005-niesen-tauscht-koerper",
      "einstieg": null,
      "zeit": 1798225301.0,
-     "aufrufe": 1054,
+     "aufrufe": 1083,
+     "reif": null
+    },
+    "MHedpoC96Jk": {
+     "name": "schief-0006-jedes-ding-erst-fragen",
+     "titel": "Hier musst du jedes Ding erst fragen 🚲",
+     "familie": "schief-0006-jedes-ding-erst-fragen",
+     "einstieg": null,
+     "zeit": 1798293647.0,
+     "aufrufe": 1161,
+     "reif": null
+    },
+    "k68C3cN2CNk": {
+     "name": "schief-0007-traeume-vor-der-haustuer",
+     "titel": "Hier stehen Träume morgens vor der Tür 🌟",
+     "familie": "schief-0007-traeume-vor-der-haustuer",
+     "einstieg": null,
+     "zeit": 1798311668.0,
+     "aufrufe": 694,
      "reif": null
     }
    }
@@ -104,9 +134,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 0,
+    "n": 1,
     "bis": 20,
-    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "1 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "UN9WGBYWUAA": {
@@ -115,8 +145,8 @@
      "familie": "stadt-0001-duck-police",
      "einstieg": null,
      "zeit": 1798135287.0,
-     "aufrufe": 0,
-     "reif": null
+     "aufrufe": 1,
+     "reif": 1
     },
     "koeAvXgkjh0": {
      "name": "stadt-0002-one-hug",
@@ -124,7 +154,16 @@
      "familie": "stadt-0002-one-hug",
      "einstieg": null,
      "zeit": 1798218062.0,
-     "aufrufe": 773,
+     "aufrufe": 1023,
+     "reif": null
+    },
+    "BVT2fYOe9WI": {
+     "name": "stadt-0003-sorry-cakes",
+     "titel": "What if sorry always came with a cake? 🎂",
+     "familie": "stadt-0003-sorry-cakes",
+     "einstieg": null,
+     "zeit": 1798304498.0,
+     "aufrufe": 0,
      "reif": null
     }
    }
@@ -135,18 +174,25 @@
    "gesucht": 1798189165.7136579,
    "gewinner": [
     {
+     "familie": "nische-0003-to-a-virus",
+     "name": "nische-0003-to-a-virus",
+     "titel": "This is you, seen by a virus 🦠",
+     "aufrufe": 22178,
+     "varianten": 0
+    },
+    {
      "familie": "nische-0002-space-rocks",
      "name": "nische-0002-space-rocks",
      "titel": "How big was the rock that ended the dinosaurs? ☄️",
-     "aufrufe": 10090,
+     "aufrufe": 13872,
      "varianten": 0
     }
    ],
    "urteil": {
     "stand": "laeuft",
-    "n": 0,
+    "n": 2,
     "bis": 20,
-    "text": "Läuft: bestes Video 10.090 Aufrufe, die Mitte liegt bei 0."
+    "text": "Läuft: bestes Video 22.178 Aufrufe, die Mitte liegt bei 10.272."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -155,8 +201,8 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 10090,
-     "reif": null
+     "aufrufe": 13872,
+     "reif": 13872
     },
     "FBqKxLLDRQg": {
      "name": "nische-0001-tallest-things",
@@ -164,8 +210,8 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6660,
-     "reif": null
+     "aufrufe": 6796,
+     "reif": 6672
     },
     "Z_zxtw8uuuc": {
      "name": "nische-0003-to-a-virus",
@@ -173,7 +219,7 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
-     "aufrufe": 6100,
+     "aufrufe": 22178,
      "reif": null
     },
     "WvHv3AusZyM": {
@@ -182,7 +228,25 @@
      "familie": "nische-0004-black-holes",
      "einstieg": null,
      "zeit": 1798221679.0,
-     "aufrufe": 1758,
+     "aufrufe": 3400,
+     "reif": null
+    },
+    "o4qXFJbOFgI": {
+     "name": "nische-0005-tiny-tree-giant-tree",
+     "titel": "How big can a tree really get? 🌱",
+     "familie": "nische-0005-tiny-tree-giant-tree",
+     "einstieg": null,
+     "zeit": 1798290035.0,
+     "aufrufe": 1242,
+     "reif": null
+    },
+    "dMjxPzYMO3A": {
+     "name": "nische-0006-billion-dollars",
+     "titel": "A billion dollars reaches space 💵",
+     "familie": "nische-0006-billion-dollars",
+     "einstieg": null,
+     "zeit": 1798308037.0,
+     "aufrufe": 1005,
      "reif": null
     }
    }
@@ -190,7 +254,7 @@
   "technik": {
    "name": "Maschinen von innen",
    "channel_id": null,
-   "gesucht": 1798189165.7136579,
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -202,8 +266,49 @@
   },
   "durchblick": {
    "name": "Durchblick",
+   "channel_id": "UCOuwmH8upOMfAdeFLivSfyg",
+   "gesucht": 1798279822.5709262,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {
+    "ucaHp7HuCSM": {
+     "name": "durchblick-0003-blitz-sonne",
+     "titel": "Wie heiß wird ein Blitz wirklich?",
+     "familie": "durchblick-0003-blitz-sonne",
+     "einstieg": null,
+     "zeit": 1798275688.0,
+     "aufrufe": 947,
+     "reif": null
+    },
+    "nGT4UtloeGY": {
+     "name": "durchblick-0002-herz-badewannen",
+     "titel": "Dein Herz füllt jeden Tag 40 Badewannen",
+     "familie": "durchblick-0002-herz-badewannen",
+     "einstieg": null,
+     "zeit": 1798210842.0,
+     "aufrufe": 1273,
+     "reif": null
+    },
+    "cXTW_euuXQE": {
+     "name": "durchblick-0004-wolke-tonnen",
+     "titel": "Warum fällt eine schwere Wolke nicht runter?",
+     "familie": "durchblick-0004-wolke-tonnen",
+     "einstieg": null,
+     "zeit": 1798297262.0,
+     "aufrufe": 999,
+     "reif": null
+    }
+   }
+  },
+  "hauptkanal": {
+   "name": "60 Sekunden Wissen in 3D",
    "channel_id": null,
-   "gesucht": 1798189165.7136579,
+   "gesucht": 1798320732.0294917,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -216,7 +321,7 @@
   "reich": {
    "name": "Klotz und Kohle",
    "channel_id": null,
-   "gesucht": 1798193043.8962135,
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -229,7 +334,7 @@
   "rich": {
    "name": "Blocky Billions",
    "channel_id": null,
-   "gesucht": 1798193043.8962135,
+   "gesucht": 1798279822.5709262,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",

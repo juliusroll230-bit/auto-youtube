@@ -104,6 +104,14 @@ def main_lane(d, now):
         st, val, info = "ok", f"{len(checked)} von {len(checked)} ok", "Bild, Ton und Lautstärke der letzten Videos stimmen."
     nodes.append(_node("pruefung", "Prüfung", "check", st, val, info, "zuschauer/hook", "studio", fluss=len(checked), was="geprüfte Videos"))
 
+    # Test seit 26.12.2026: 3D-Videos vom PC, die auf diesem Kanal alte Shorts ersetzen
+    neu = next((k for k in d.get("pc") or [] if k.get("id") == "hauptkanal"), None)
+    if neu:
+        w, g, n = (int(neu.get(k) or 0) for k in ("wartet", "geplant", "skripte"))
+        nodes.append(_node("neu3d", "3D vom PC", "film", "warn" if w else "ok" if g or n else "off", f"{w} warten auf dich" if w else f"{g} geplant" if g else f"{n} Skript{'e' if n != 1 else ''}",
+                           "Ansehen und freigeben, dann lädt die App sie von selbst hoch." if w else "Größenvergleiche, Technik und Erdkunde in 3D. Jedes neue Video ersetzt einen alten Short.",
+                           "durchblick", fluss=min(w + g, 4), was="Videos"))
+
     # 4. Upload
     today = now.date().isoformat()
     done = sum(1 for p in posted if str(p.get("posted_at") or "")[:10] == today and not p.get("lang"))
@@ -404,7 +412,7 @@ def videos(d, now):
 PC_BAHNEN = {
     "durchblick": ("Durchblick", "Wissen, das man sehen kann", "Claude", "Schreibt neue Videos und prüft jede Zahl mit zwei Quellen.", "Kevin"),
     "kugeln": ("Kugel-Mühle", "Vier Kugel-Mühlen und ein Schnitt-Video am Tag", None, "", None),
-    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Hope"),
+    "stadt": ("In this town", "Kleine Geschichten mit einer verrückten Regel", "Claude", "Schreibt jeden Morgen neue Geschichten.", "In This Town Froh"),
     "nische": ("3D-Vergleiche", "Größe, Tempo und Tiefe nebeneinander", "Claude", "Sucht jeden Morgen echte Zahlen mit Quellen und schreibt daraus Vergleiche.", "Marcus"),
     "technik": ("Maschinen von innen", "Was in Waschmaschine, Motor und Co. passiert", "Claude", "Baut Maschinen aus Einzelteilen und prüft jede Zahl mit zwei Quellen.", "Marcus"),
     "schief": ("Schiefstadt", "In dieser Stadt, im Look alter Konsolenspiele", "Claude", "Schreibt jeden Morgen neue Geschichten.", "Julian"),
@@ -630,7 +638,7 @@ PLAN_CHANNELS = [
     # (id, Name, Art, Stimme, Themen)
     ("durchblick", "Durchblick", "Zack-D-Stil Deutsch", "Kevin", "Körper, Natur und Technik durchsichtig, Blender-Videos"),
     ("kugeln", "Kugel-Mühle", "Ohne Sprache", "keine", "Kugeln werden gequetscht und verdoppeln sich, bis alles platzt"),
-    ("stadt", "In this town", "Englisch", "Hope", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
+    ("stadt", "In this town", "Englisch", "In This Town Froh", "Kleine Geschichten mit einer verrückten Regel, Blender-Videos"),
     ("nische", "3D-Vergleiche", "Englisch", "Marcus", "Größe, Tempo und Tiefe nebeneinander, Blender-Videos"),
     ("technik", "Maschinen von innen", "Englisch", "Marcus", "Aufgeschnittene Maschinen, die jeder kennt, Blender-Videos"),
     ("schief", "Schiefstadt", "Deutsch", "Julian", "In dieser Stadt: Geschichten mit einer verrückten Regel im Look alter Konsolenspiele"),

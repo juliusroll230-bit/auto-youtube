@@ -1,0 +1,286 @@
+{
+ "datei": "hauptkanal-0002-russland-zeitzonen",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dieses Land hat elf Uhrzeiten gleichzeitig",
+ "titel_b": "Warum ist es in Russland überall anders spät?",
+ "beschreibung": "Russland reicht von Kaliningrad an der Ostsee bis Kamtschatka am Pazifik und hat elf Zeitzonen. Zwischen den beiden Enden liegen zehn Stunden. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "geografie",
+  "erdkunde",
+  "russland",
+  "zeitzonen",
+  "uhrzeit",
+  "länder",
+  "welt"
+ ],
+ "frage": "Wie spät ist es gerade bei dir?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Wie kann ein Land elf Uhrzeiten haben?"
+ },
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Zonenzeiten_in_Russland",
+  "https://www.russlandjournal.de/russland/zeitzonen/",
+  "https://zeitzone.net/glossar/zeitzonen-russland/"
+ ],
+ "schnitte": [
+  {
+   "text": "Ein Land hat *elf* Uhrzeiten gleichzeitig!",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "uhr",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.2,
+     "anzahl": 11,
+     "muster": "kreis",
+     "effekt": "drehen"
+    }
+   ],
+   "zahl": {
+    "text": "11"
+   }
+  },
+  {
+   "text": "Russland ist so riesig,",
+   "vorlage": "riese",
+   "ding": "erde",
+   "typ": "kind",
+   "shirt": "rot",
+   "hintergrund": "blau"
+  },
+  {
+   "text": "dass die Sonne nie überall gleichzeitig aufgeht.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0.15,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "drehen"
+    },
+    {
+     "name": "sonne",
+     "ort": [
+      -0.45,
+      1.4
+     ],
+     "groesse": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Ganz im Westen liegt *Kaliningrad*.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "haus",
+     "ort": [
+      0.1,
+      0.7
+     ],
+     "groesse": 0.7
+    },
+    {
+     "name": "pfeil",
+     "dreh": 90,
+     "ort": [
+      0.1,
+      1.55
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Ganz im Osten Kamtschatka, voller *Vulkane*.",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "vulkan",
+     "ort": [
+      0,
+      0.6
+     ],
+     "groesse": 0.7
+    },
+    {
+     "name": "flamme",
+     "ort": [
+      0,
+      1.25
+     ],
+     "groesse": 0.25,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Frühstückst du in Kaliningrad um acht,",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "shirt": "rot",
+    "aktion": "winken",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "uhr",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.35,
+     "effekt": "drehen"
+    }
+   ],
+   "zahl": {
+    "text": "8 Uhr"
+   }
+  },
+  {
+   "text": "ist in Kamtschatka schon *Feierabend*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "kind",
+    "shirt": "rot",
+    "aktion": "schlafen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "mond",
+     "ort": [
+      0.4,
+      1.4
+     ],
+     "groesse": 0.25,
+     "effekt": "schweben"
+    }
+   ],
+   "zahl": {
+    "text": "18 Uhr"
+   }
+  },
+  {
+   "text": "Zehn Stunden Unterschied in einem Land!",
+   "vorlage": "ueberschuettet",
+   "ding": "uhr",
+   "typ": "kind",
+   "shirt": "rot",
+   "hintergrund": "lila",
+   "zahl": {
+    "von": 0,
+    "bis": 10,
+    "einheit": " Std."
+   }
+  },
+  {
+   "text": "Aber warum gleich so viele?",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "denken",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ],
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.45
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Die Erde dreht sich in vierundzwanzig Stunden einmal.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Jede Stunde ein kleines Stück weiter.",
+   "vorlage": "maschine",
+   "ding": "uhr",
+   "ding2": "erde",
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Und Russland reicht fast um die halbe Erde.",
+   "vorlage": "winzig",
+   "ding": "erde",
+   "typ": "kind",
+   "shirt": "rot",
+   "hintergrund": "orange"
+  },
+  {
+   "text": "Darum zeigt dort jede Uhr etwas anderes:",
+   "vorlage": "tanz",
+   "organ": "gehirn",
+   "typ": "kind",
+   "hintergrund": "tuerkis"
+  }
+ ]
+}

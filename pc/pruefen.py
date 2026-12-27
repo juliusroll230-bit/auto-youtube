@@ -148,9 +148,9 @@ def stadt(d):
     return f, h
 
 
-def vergleich(d):
+def vergleich(d, vorne="nische"):
     f, h = [], []
-    _kopf(d, "nische", f)
+    _kopf(d, vorne, f)
     dinge = d.get("dinge") or []
     if not 6 <= len(dinge) <= 16:
         f.append("dinge: 6 bis 16")
@@ -244,10 +244,10 @@ def _maschinenteil(t, i, ids, f):
             f.append(f"{wo}: folgt „{g['teil']}“, das muss weiter oben in teile stehen")
 
 
-def technik(d):
+def technik(d, vorne="technik"):
     """Maschinen von innen (Kanal Machine Marrow): ein Skript für pc/technik/baukasten.py."""
     f, h = [], []
-    _kopf(d, "technik", f)
+    _kopf(d, vorne, f)
     if d.get("thema"):                          # altes Thema mit eigenem Code in technik/themen/
         return f, h
     teile_, szenen, ids = d.get("teile") or [], d.get("szenen") or [], []
@@ -324,10 +324,10 @@ def technik(d):
     return f, h
 
 
-def durchblick(d):
+def durchblick(d, vorne="durchblick"):
     """Durchblick (Körper, Natur und Weltall von innen): ein Skript für pc/durchblick. Was es alles gibt, steht in durchblick/regeln.py."""
     f, h = [], []
-    _kopf(d, "durchblick", f)
+    _kopf(d, vorne, f)
     regeln.pruefen(d, f, h)
     if d.get("musik", "light") not in MUSIK:
         f.append("musik: " + ", ".join(MUSIK))
@@ -342,7 +342,20 @@ def durchblick(d):
     return f, h
 
 
-PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik, "durchblick": durchblick}
+BAUART = {"vergleich": vergleich, "durchblick": durchblick, "technik": technik}
+
+
+def hauptkanal(d):
+    """60 Sekunden Wissen in 3D: ein deutsches Skript für einen der drei Baukästen, „bauart“ nennt ihn."""
+    if d.get("bauart") not in BAUART:
+        return ["bauart: " + ", ".join(BAUART)], []
+    f, h = BAUART[d["bauart"]](d, "hauptkanal")
+    if d.get("sprache") != "de":
+        f.append("sprache muss „de“ sein, sonst spricht die Stimme englisch")
+    return f, h
+
+
+PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik, "durchblick": durchblick, "hauptkanal": hauptkanal}
 
 
 def skript(d):
