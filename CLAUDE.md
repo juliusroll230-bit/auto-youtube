@@ -179,6 +179,12 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
 - Tägliche Aufgabe: bis zu 3 Skripte am Tag, solange weniger als 12 ungebaut sind. Auswertung ca. 9.1.: Ein Format gewinnt, wenn ein Video über 3.000 Aufrufe kommt (alter Schnitt ca. 900).
 - **In this town** spricht mit „In This Town Froh“ (`stimmen.PC`, selbst entworfen, Julius' Wahl). Die ElevenLabs-Musik vom Test bleibt draußen, die Videos behalten unsere eigene Musik. Test: `tests/hauptkanal_test.py`.
 
+## Weiche Gesichter (seit 27.12.2026, Julius' Vorrats-Liste)
+
+Rundkopf-Figuren (Hauptkanal, eigene Shorts von Tiny Town Tales): jedes Gefühl ist ein Satz Zahlen in `cartoon/web/spiel.js` (`GESICHT`), `SPIEL.gesicht` mischt sie über ca. 0,2 s, darum gleiten Augen, Brauen und Mund ineinander.
+Auch der Mund beim Sprechen (`LAUT`) geht weich über, das Gefühl zieht die Mundwinkel mit. Augen gehen dem Kopf voraus, `haltung` ändert Rücken und Kopf je Gefühl. Zum Szenenanfang wechselt das Gesicht vom Gefühl der Szene davor.
+Nur aus der Zeit gerechnet, nichts gemerkt: gleiches Bild bei jedem Rendern. Neues Gefühl: Zeile in `GESICHT`. In Skripten `gefuehl` von Szene zu Szene wechseln, sonst sieht man es nicht. Test: `tests/gesicht_test.py`.
+
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 
 Julius sah im Baukasten „Nur noch wenige Skripte, morgen früh kommen neue“ (Hauptkanal, 2 warten). **Ab jetzt gilt für die tägliche Aufgabe, vor allen Zahlen weiter unten:**

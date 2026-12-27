@@ -21,7 +21,7 @@ assert out[5] == "F", out          # „f“ von fliegt
 assert out[6] == "X", out          # nach dem Satz
 assert out[7] == "X", out          # anderer Satz: nichts
 
-assert "function mouthShape(g, s)" in src and "visemeAt((sc.start || 0) + lt, sc.i)" in src
+assert "function zeichneGesicht(g, F, lid, b)" in src and "visemeAt((sc.start || 0) + t, sc.i)" in src
 assert "if (ROUND && world.sunDir && !world.indoor && !night)" in src   # Lichtstrahlen nur draußen am Tag
 # Gegenstände als gemalte 3D-Figur statt Sticker (Julius 12.12.: „diese Sticker … wir brauchen da eine Alternative“)
 assert "function cutout(ch, size)" in src and "world.cut = c" in src and "world.held = hold" in src
