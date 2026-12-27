@@ -1,0 +1,256 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "wahr-block-mikrowelle",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was schmolz da in seiner Hosentasche? 🍫",
+ "description": "Wahre Geschichte in der Blockwelt: 1945 hat ein Techniker plötzlich Schokolade in der Tasche, und zwar flüssig. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#geschichte #erfindung #mikrowelle #wissen #shorts",
+ "tags": [
+  "geschichte",
+  "erfindung",
+  "mikrowelle",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "beruf": "erfinder",
+  "brille": true,
+  "farbe": "blau",
+  "haare": "kurz",
+  "haarfarbe": "grau",
+  "kopf": "rund"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was war das Erste, das bei dir in der Mikrowelle explodiert ist?",
+ "thumb_text": [
+  "Schoko in der Tasche | plötzlich flüssig",
+  "Dann explodierte das Ei"
+ ],
+ "format": "wahr",
+ "dauer": 30,
+ "figur_text": "Techniker: großer weißer runder Kopf, Brille, graue kurze Haare, blaue Jacke, dicke schwarze Kontur",
+ "wahr": {
+  "fakten": [
+   "Percy Spencer bemerkte 1945 einen geschmolzenen Schokoriegel in seiner Tasche neben einer Radar-Röhre (Magnetron).",
+   "Danach testete er Popcorn und ein Ei, das platzte.",
+   "Der erste Ofen kam 1947, war fast 1,80 m hoch und wog 750 Pfund (340 kg)."
+  ],
+  "erfunden": [
+   "Gespräche, Gesten und die Reihenfolge im Detail"
+  ]
+ },
+ "quellen": [
+  "https://www.history.com/articles/microwave-oven-invention",
+  "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave",
+  "https://lemelson.mit.edu/resources/percy-spencer",
+  "https://www.livescience.com/57405-who-invented-microwave-oven.html"
+ ],
+ "segments": [
+  {
+   "text": "1945 greift ein Techniker in die Tasche. Plötzlich alles voll *Schokolade*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🍫",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Aber er schimpft nicht. Er holt noch mehr Essen!",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🌽"
+   }
+  },
+  {
+   "text": "Percy, hast du keine Hose zum Wechseln?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "beruf": "arbeiter",
+     "statur": "kraeftig"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Percy Spencer hält Maiskörner vor seine Maschine. Popp! Der ganze Boden liegt voll Popcorn.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🍿",
+    "text": "Popp! Popp!"
+   }
+  },
+  {
+   "text": "Dann legt er ein Ei davor. Ein Kollege beugt sich vor, und es *explodiert*, mitten in sein Gesicht!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "wut",
+     "aktion": "schockiert",
+     "beruf": "arbeiter",
+     "statur": "kraeftig"
+    }
+   }
+  },
+  {
+   "text": "Siehst du, die Röhre war für *Radar* gebaut. Ihre unsichtbaren Wellen machten das Essen von innen heiß.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "📡",
+    "text": "Unsichtbare Wellen",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Daraus wurde 1947 ein Ofen: so groß wie ein Schrank und 340 Kilo schwer.",
+   "szene": {
+    "typ": "modell",
+    "ort": "labor",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        4,
+        0
+       ],
+       "groesse": [
+        3.4,
+        7.6,
+        3
+       ],
+       "farbe": "silber"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        5,
+        1.55
+       ],
+       "groesse": [
+        2.5,
+        2.4,
+        0.2
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        4.8,
+        1.6
+       ],
+       "groesse": [
+        1.1,
+        1.1,
+        0.4
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        2,
+        1.55
+       ],
+       "groesse": [
+        2.5,
+        1.4,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.2,
+        3.4,
+        1.65
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.3
+       ],
+       "farbe": "rot",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.2,
+        3.4,
+        1.65
+       ],
+       "groesse": [
+        0.8,
+        0.3,
+        0.2
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "rolle",
+       "pos": [
+        1.1,
+        8.2,
+        -0.6
+       ],
+       "groesse": [
+        0.5,
+        1.2,
+        0.5
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "schraeg",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "staunen",
+     "aktion": "schockiert",
+     "beruf": "arbeiter",
+     "statur": "kraeftig"
+    },
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Heute steht er klein in deiner Küche. Alles nur wegen einer schmutzigen Hose.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🍫",
+    "licht": "nacht"
+   }
+  }
+ ]
+}

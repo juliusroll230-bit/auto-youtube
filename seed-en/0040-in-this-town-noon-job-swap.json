@@ -1,0 +1,249 @@
+{
+  "stil": "cartoon",
+  "welt": "block",
+  "slug": "en-in-this-town-noon-job-swap",
+  "niche": "Witz",
+  "accent": "#ffe14d",
+  "title": "In this town, everyone swaps jobs at noon 🕛",
+  "description": "In this town, the clock strikes twelve and everyone gets a new job. Today I am the dentist. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #jobs #swap #clock",
+  "tags": [
+    "in this town",
+    "story",
+    "animation",
+    "shorts",
+    "jobs",
+    "swap",
+    "clock"
+  ],
+  "figur": {
+    "farbe": "blau"
+  },
+  "stimmung": "neugierig",
+  "frage": "Which job would you want for one afternoon?",
+  "thumb_text": [
+    "12 o'clock | new job",
+    "I'm the dentist?"
+  ],
+  "ende": "loop",
+  "format": "stadt",
+  "trend": "In this town (rule world)",
+  "quelle": "idee-mittagstausch",
+  "colors": [
+    "#1e2f6b",
+    "#b7c6ff"
+  ],
+  "segments": [
+    {
+      "text": "In this town, everyone swaps *jobs* at noon.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "staunen",
+        "aktion": "zeigt",
+        "objekt": "🕛",
+        "kamera": "nah"
+      }
+    },
+    {
+      "text": "Ding! The baker is now a pilot. She is *terrified*.",
+      "szene": {
+        "typ": "zwei",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "zweite": {
+          "farbe": "gruen",
+          "gefuehl": "angst",
+          "aktion": "schockiert",
+          "beruf": "pilot"
+        }
+      }
+    },
+    {
+      "text": "The pilot is now a hairdresser. Good luck with that *haircut*.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "haus",
+        "objekt": "✂️",
+        "text": "Oh no"
+      }
+    },
+    {
+      "text": "Me? I'm a gardener. I love my forty tomatoes.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "zeigt",
+        "objekt": "🍅"
+      }
+    },
+    {
+      "text": "So at eleven fifty-nine, I always *hide*. I'm scared.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "wald",
+        "objekt": "🌳",
+        "text": "11:59"
+      }
+    },
+    {
+      "text": "Huss. Huss. Huss.",
+      "szene": {
+        "typ": "figur",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "tanzt",
+        "objekt": "🍅"
+      }
+    },
+    {
+      "text": "Until one day, the clock finds me in the bushes.",
+      "szene": {
+        "typ": "raetsel",
+        "ort": "wald",
+        "objekt": "🕛",
+        "text": "Ding!"
+      }
+    },
+    {
+      "text": "My new job: *teacher*.",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "schockiert",
+        "objekt": "📚"
+      }
+    },
+    {
+      "text": "Thirty kids look at me. One. Two. Thirty.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "schule",
+        "anzahl": 5,
+        "gefuehl": "staunen",
+        "aktion": "steht"
+      }
+    },
+    {
+      "text": "What are we learning today?",
+      "szene": {
+        "typ": "zwei",
+        "ort": "schule",
+        "gefuehl": "angst",
+        "aktion": "zittert",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "zeigt",
+          "statur": "kind"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "I know nothing about math. Or maps. Or kings.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "❓",
+        "text": "Uh oh"
+      }
+    },
+    {
+      "text": "But then I find 1 tomato in my pocket.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "schule",
+        "objekt": "🍅",
+        "text": "My last one"
+      }
+    },
+    {
+      "text": "That's when I realized: I do know *one* thing!",
+      "szene": {
+        "typ": "figur",
+        "ort": "schule",
+        "gefuehl": "denken",
+        "aktion": "denkt",
+        "objekt": "💡"
+      }
+    },
+    {
+      "text": "We go outside. We dig. We count 100 seeds.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 4,
+        "gefuehl": "freude",
+        "aktion": "jubelt"
+      }
+    },
+    {
+      "text": "That's math! And mud!",
+      "szene": {
+        "typ": "zwei",
+        "ort": "feld",
+        "gefuehl": "freude",
+        "aktion": "jubelt",
+        "zweite": {
+          "farbe": "rot",
+          "gefuehl": "freude",
+          "aktion": "jubelt",
+          "statur": "kind"
+        }
+      },
+      "sagt": "zweite"
+    },
+    {
+      "text": "At 5, the clock rings, and everybody goes home.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🔔",
+        "text": "Ding!"
+      }
+    },
+    {
+      "text": "*Nobody* from my class does.",
+      "szene": {
+        "typ": "gruppe",
+        "ort": "feld",
+        "anzahl": 5,
+        "gefuehl": "freude",
+        "aktion": "winkt"
+      }
+    },
+    {
+      "text": "Now I don't hide at noon anymore.",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "cool",
+        "aktion": "winkt",
+        "objekt": "🕛"
+      }
+    },
+    {
+      "text": "I just keep a *tomato* in my pocket. For emergencies.",
+      "szene": {
+        "typ": "objekt",
+        "ort": "stadt",
+        "objekt": "🍅",
+        "text": "Just in case"
+      }
+    },
+    {
+      "text": "In this town, everyone swaps jobs at noon, and today I might be",
+      "szene": {
+        "typ": "figur",
+        "ort": "stadt",
+        "gefuehl": "freude",
+        "aktion": "rennt",
+        "objekt": "🕛",
+        "kamera": "nah"
+      }
+    }
+  ]
+}

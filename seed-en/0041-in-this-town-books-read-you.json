@@ -1,0 +1,257 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-books-read-you",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, the books read you 📚",
+ "description": "In this town, a book opens and reads you out loud. Mine has been quiet for years. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #books #library #reading",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "books",
+  "library",
+  "reading"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would a book say about you?",
+ "thumb_text": [
+  "This book | reads YOU",
+  "Mine said nothing"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-buecher",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, you don't read books. They read *you*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "📖",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "You open one, and it tells everyone your day.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "schule",
+    "objekt": "📖",
+    "text": "Out loud!"
+   }
+  },
+  {
+   "text": "He ate 2 cakes for *breakfast*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "schule",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "schockiert"
+    }
+   }
+  },
+  {
+   "text": "That's why the library is the *loudest* place in town!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "schule",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Me? I have one small blue book.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "📘"
+   }
+  },
+  {
+   "text": "In nine years, it has *never* said a word. Is it broken?",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "📘",
+    "text": "..."
+   }
+  },
+  {
+   "text": "But I still take it *everywhere*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "📘"
+   }
+  },
+  {
+   "text": "Until one day, my whole class laughs at us.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "schule",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Your book is empty!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "schule",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I check. Page one. Page two. Page ninety.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "📘"
+   }
+  },
+  {
+   "text": "All white. So nothing about me is worth reading?",
+   "szene": {
+    "typ": "objekt",
+    "ort": "schule",
+    "objekt": "📄",
+    "text": "Nothing"
+   }
+  },
+  {
+   "text": "I sit down in the park and leave it on the bench.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "traurig",
+    "aktion": "schlurft",
+    "objekt": "🌳"
+   }
+  },
+  {
+   "text": "I'm so sad. Then something small coughs.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "wald",
+    "objekt": "📘",
+    "text": "Ahem?"
+   }
+  },
+  {
+   "text": "I wasn't quiet, says the book. I was *listening*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "wald",
+    "objekt": "📘",
+    "text": "Listening"
+   }
+  },
+  {
+   "text": "That's when I realized: it was waiting for *me* to start.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "So I tell it everything. The *frog*. The storm. The big fall.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "freude",
+    "aktion": "haende",
+    "objekt": "🐸"
+   }
+  },
+  {
+   "text": "And with every word, a line appears.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "wald",
+    "objekt": "✏️",
+    "text": "Page one!"
+   }
+  },
+  {
+   "text": "The next day, the class goes very quiet.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "schule",
+    "anzahl": 4,
+    "gefuehl": "staunen",
+    "aktion": "steht"
+   }
+  },
+  {
+   "text": "Read the part with the frog again!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "schule",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Now I write a page every night.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "✏️"
+   }
+  },
+  {
+   "text": "In this town, the books read you, unless you first",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "📘",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

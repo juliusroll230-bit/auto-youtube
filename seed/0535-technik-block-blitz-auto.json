@@ -1,0 +1,1081 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-blitz-auto",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was passiert, wenn ein Blitz dein Auto trifft? ⚡",
+ "description": "Blockwelt-Technik: Alle zeigen auf die Reifen, aber die haben damit nichts zu tun. Szene nachgespielt, die Fakten sind echt. Schutz gibt eine Karosserie aus Metall, bei heftigem Gewitter lieber anhalten.\n\n#technik #auto #blitz #wissen #shorts",
+ "tags": [
+  "technik",
+  "auto",
+  "blitz",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Hattest du schon mal Gewitter auf der Autobahn?",
+ "thumb_text": [
+  "Volltreffer! | und du sitzt drin",
+  "Es sind nicht die Reifen"
+ ],
+ "ende": "loop",
+ "trend": "Was passiert, wenn …?",
+ "format": "technik",
+ "quellen": [
+  "https://www.vde.com/de/blitzschutz/infos/in-fahrzeugen",
+  "https://www.adac.de/verkehr/verkehrssicherheit/wetter/gewitter-blitz-fahren/",
+  "https://www.stuttgarter-zeitung.de/wissen/sicher-bei-gewitter-sicher-bei-gewitter-warum-man-im-auto-vor-blitzen-geschuetzt-ist-79420652.html"
+ ],
+ "segments": [
+  {
+   "text": "Was passiert, wenn ein *Blitz* dein Auto trifft?",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4,
+        1.5,
+        2.9
+       ],
+       "farbe": "#a9d8f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.1,
+        0.2,
+        3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.9,
+        8.6,
+        0
+       ],
+       "groesse": [
+        0.5,
+        2,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.4,
+        7.2,
+        0
+       ],
+       "groesse": [
+        1.5,
+        0.45,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.1,
+        6,
+        0
+       ],
+       "groesse": [
+        0.5,
+        2,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        4.9,
+        0
+       ],
+       "groesse": [
+        1,
+        0.45,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.4,
+        4.2,
+        0
+       ],
+       "groesse": [
+        0.4,
+        1.2,
+        0.4
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.8,
+        8.9,
+        0.2
+       ],
+       "groesse": [
+        3,
+        1.8,
+        2.4
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.9,
+        8.9,
+        0.2
+       ],
+       "groesse": [
+        3,
+        1.8,
+        2.4
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3,
+        8.9,
+        0.2
+       ],
+       "groesse": [
+        3,
+        1.8,
+        2.4
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Keine Angst, uns retten die Reifen!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Falsch! Die Reifen sind ihm egal.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🛞",
+    "text": "Falsche Antwort"
+   }
+  },
+  {
+   "text": "Er springt durch die *Luft*. Was ist da schon ein Reifen?",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4,
+        1.5,
+        2.9
+       ],
+       "farbe": "#a9d8f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.1,
+        0.2,
+        3
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.9,
+        8.6,
+        0
+       ],
+       "groesse": [
+        0.5,
+        2,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.4,
+        7.2,
+        0
+       ],
+       "groesse": [
+        1.5,
+        0.45,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.1,
+        6,
+        0
+       ],
+       "groesse": [
+        0.5,
+        2,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        4.9,
+        0
+       ],
+       "groesse": [
+        1,
+        0.45,
+        0.5
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.4,
+        4.2,
+        0
+       ],
+       "groesse": [
+        0.4,
+        1.2,
+        0.4
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.8,
+        8.9,
+        0.2
+       ],
+       "groesse": [
+        3,
+        1.8,
+        2.4
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.9,
+        8.9,
+        0.2
+       ],
+       "groesse": [
+        3,
+        1.8,
+        2.4
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3,
+        8.9,
+        0.2
+       ],
+       "groesse": [
+        3,
+        1.8,
+        2.4
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Aber dann passiert dir plötzlich gar nichts.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "⚡"
+   }
+  },
+  {
+   "text": "Der Strom rast *außen* über das Blech in den Boden.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.3,
+        3,
+        -1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.3,
+        3,
+        1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3,
+        -1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3,
+        1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7,
+        3,
+        -1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7,
+        3,
+        1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        4,
+        -1.4
+       ],
+       "groesse": [
+        4.3,
+        0.25,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        4,
+        1.4
+       ],
+       "groesse": [
+        4.3,
+        0.25,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.3,
+        4,
+        0
+       ],
+       "groesse": [
+        0.25,
+        0.25,
+        2.9
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7,
+        4,
+        0
+       ],
+       "groesse": [
+        0.25,
+        0.25,
+        2.9
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        2.9,
+        0
+       ],
+       "groesse": [
+        1.3,
+        1.3,
+        1.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        2,
+        0
+       ],
+       "groesse": [
+        1.1,
+        0.9,
+        0.9
+       ],
+       "farbe": "blau"
+      }
+     ]
+    },
+    "bewegung": "dreht",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Und ich in meinem Wohnwagen?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zittert"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Ist der aus Kunststoff, schützt er dich nicht.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🚐",
+    "text": "Kein Metall"
+   }
+  },
+  {
+   "text": "Dich rettet nur der *Käfig* aus Metall um dich herum.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.3,
+        3,
+        -1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.3,
+        3,
+        1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3,
+        -1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3,
+        1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7,
+        3,
+        -1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7,
+        3,
+        1.4
+       ],
+       "groesse": [
+        0.25,
+        2,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        4,
+        -1.4
+       ],
+       "groesse": [
+        4.3,
+        0.25,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        4,
+        1.4
+       ],
+       "groesse": [
+        4.3,
+        0.25,
+        0.25
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.3,
+        4,
+        0
+       ],
+       "groesse": [
+        0.25,
+        0.25,
+        2.9
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.7,
+        4,
+        0
+       ],
+       "groesse": [
+        0.25,
+        0.25,
+        2.9
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        2.9,
+        0
+       ],
+       "groesse": [
+        1.3,
+        1.3,
+        1.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        2,
+        0
+       ],
+       "groesse": [
+        1.1,
+        0.9,
+        0.9
+       ],
+       "farbe": "blau"
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "vorne"
+   }
+  },
+  {
+   "text": "Also, frag heute mal deine Familie:",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "⚡"
+   }
+  }
+ ]
+}

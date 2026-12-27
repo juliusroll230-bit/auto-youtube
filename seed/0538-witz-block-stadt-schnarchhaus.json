@@ -1,0 +1,250 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "witz-block-stadt-schnarchhaus",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In dieser Stadt schnarcht jedes Haus 😴",
+ "description": "In dieser Stadt schnarchen nachts die Häuser. Nur eins bleibt still. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#husshusshuss #indieserstadt #geschichte #schlafen #shorts",
+ "tags": [
+  "husshusshuss",
+  "indieserstadt",
+  "geschichte",
+  "schlafen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Wer schnarcht bei dir zu Hause am lautesten?",
+ "thumb_text": [
+  "Chrrr! | Das ist mein Haus",
+  "Eins bleibt wach"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "segments": [
+  {
+   "text": "In dieser Stadt schnarcht nachts jedes *Haus*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🏠",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Chrrr! Die Bäckerei pustet dabei Mehl aus der Tür.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🥖",
+    "text": "Chrrr!"
+   }
+  },
+  {
+   "text": "Die Schule pfeift durch die Nase.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "schule",
+    "objekt": "🏫",
+    "text": "Pfüüü"
+   }
+  },
+  {
+   "text": "Alle tragen Ohrenschützer. Sogar die Hunde.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "steht",
+    "objekt": "🎧",
+    "tiere": [
+     "hund",
+     "hund"
+    ]
+   }
+  },
+  {
+   "text": "Ich? Ich liebe das! Mein Haus schnurrt wie eine Katze.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🐈",
+    "text": "Schnurr"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🏠"
+   }
+  },
+  {
+   "text": "Bis eines Nachts Haus Nummer *9* ganz still bleibt.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "🏠",
+    "text": "Kein Chrrr?"
+   }
+  },
+  {
+   "text": "Eine Nacht. Zwei Nächte. Drei Nächte.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "Seine Fenster zittern vor Angst. Es ist hellwach!",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🪟"
+   }
+  },
+  {
+   "text": "Reißt es doch ab!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "wut",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "wut",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Niemals! Ich klopfe an und gehe rein.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "rennt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "Drinnen ist alles leer. Kein Bett. Kein Mensch.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "🕸️"
+   }
+  },
+  {
+   "text": "Nur ein altes Kinderbuch liegt auf dem Boden.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "📖",
+    "text": "Seite 1"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Dem Haus liest *niemand* mehr vor!",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Also setze ich mich hin und lese. Ganz leise.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "📖"
+   }
+  },
+  {
+   "text": "Auf Seite 7 gähnt die Tür.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🚪",
+    "text": "Uaaah"
+   }
+  },
+  {
+   "text": "Auf Seite 10 kommt es endlich: *Chrrr*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🏠"
+   }
+  },
+  {
+   "text": "Am nächsten Abend stehen plötzlich alle Kinder da.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 5,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Noch ein Kapitel, bitte!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "statur": "kind"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Heute ist Nummer 9 unsere *Bücherei*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Denn in dieser Stadt schnarcht jedes Haus, wenn ihm jemand",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "📖",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

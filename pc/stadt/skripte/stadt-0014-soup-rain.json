@@ -1,0 +1,1621 @@
+{
+ "datei": "stadt-0014-soup-rain",
+ "titel": "In this town, it rains soup 🍲",
+ "titel_b": "What would you do if it rained soup? 🍲",
+ "anfang_b": {
+  "satz": "Tomorrow's weather here: *tomato* with a little basil."
+ },
+ "beschreibung": "Which soup should it rain in your town?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "soup",
+  "rain",
+  "food",
+  "neighbor"
+ ],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "nachbar": {
+   "jacke": "grau",
+   "haare": "kurz",
+   "haarfarbe": "grau",
+   "bart": true,
+   "hose": "schwarz",
+   "stimme": 0.84
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, it rains *soup*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0.6,
+      0.3,
+      2.2
+     ],
+     "mass": 1.3,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.7,
+      -0.1,
+      0
+     ],
+     "mass": 1.6
+    },
+    {
+     "wo": [
+      0,
+      0,
+      0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0.3,
+        1.9
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.7,
+        0.6,
+        1.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.25,
+        0.5,
+        2.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0.7,
+        1.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.45,
+        0.2,
+        1.95
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.75,
+        0.5,
+        1.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.05,
+        0.3,
+        1.7
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.5,
+        0.8
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0.4,
+        2.4
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.35,
+        0.6,
+        2.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.95,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "Monday is tomato. Tuesday is *noodle*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0.5,
+      0,
+      0
+     ],
+     "mass": 1.6
+    },
+    {
+     "was": "topf",
+     "wo": [
+      1.1,
+      0.1,
+      0
+     ],
+     "mass": 1.6
+    },
+    {
+     "wo": [
+      0,
+      0,
+      0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0.3,
+        1.9
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.7,
+        0.6,
+        1.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.25,
+        0.5,
+        2.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0.7,
+        1.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.45,
+        0.2,
+        1.95
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.75,
+        0.5,
+        1.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.05,
+        0.3,
+        1.7
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.5,
+        0.8
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0.4,
+        2.4
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.35,
+        0.6,
+        2.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.95,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "Umbrellas are used *upside down*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schaut",
+     "gefuehl": "schlau",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.5,
+      -0.1,
+      0.2
+     ],
+     "mass": 1.3,
+     "teile": [
+      {
+       "form": "kegel",
+       "pos": [
+        0,
+        0,
+        1.0
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.4
+       ],
+       "farbe": "rot",
+       "dreh": [
+        180,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.21
+       ],
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        1.0
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "bewegt": "wackelt"
+    },
+    {
+     "wo": [
+      0,
+      0,
+      0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0.3,
+        1.9
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.7,
+        0.6,
+        1.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.25,
+        0.5,
+        2.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0.7,
+        1.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.45,
+        0.2,
+        1.95
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.75,
+        0.5,
+        1.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.05,
+        0.3,
+        1.7
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.5,
+        0.8
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0.4,
+        2.4
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.35,
+        0.6,
+        2.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.95,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "And no one ever asks what's for lunch.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.1,
+      0.2
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      1,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      -0.3,
+      -0.4,
+      0
+     ],
+     "mass": 1.2
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.6,
+      -0.4,
+      0
+     ],
+     "mass": 1.2
+    },
+    {
+     "wo": [
+      0,
+      0,
+      0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0.3,
+        1.9
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.7,
+        0.6,
+        1.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.25,
+        0.5,
+        2.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0.7,
+        1.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.45,
+        0.2,
+        1.95
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.75,
+        0.5,
+        1.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.05,
+        0.3,
+        1.7
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.5,
+        0.8
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0.4,
+        2.4
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.35,
+        0.6,
+        2.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.95,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "Me? I collect it for the old man *next door*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": "hand",
+     "mass": 1.1
+    }
+   ]
+  },
+  {
+   "text": "He never opens. He only takes the pot.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "nachbar",
+     "tut": "schaut",
+     "gefuehl": "wuetend",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      1.0,
+      1.6,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "topf",
+     "wo": [
+      -0.3,
+      -0.1,
+      0
+     ],
+     "mass": 1.6
+    }
+   ]
+  },
+  {
+   "text": "Until one morning, the sky was *blue*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "No soup. One day. Two days. *Nine*.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "traurig",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      -1,
+      0.4,
+      0
+     ],
+     "mass": 1.6
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0,
+      0.8,
+      0
+     ],
+     "mass": 1.6
+    },
+    {
+     "was": "topf",
+     "wo": [
+      1,
+      0.4,
+      0
+     ],
+     "mass": 1.6
+    }
+   ]
+  },
+  {
+   "text": "Nobody in town knew how to *cook*.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "denkt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0.8,
+      0.1,
+      0.2
+     ],
+     "mass": 1.6
+    }
+   ]
+  },
+  {
+   "text": "I boiled a shoe. It did *not* help.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "traegt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0.6,
+      0,
+      0
+     ],
+     "mass": 2
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.6,
+      0,
+      0.7
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Then I knocked on the old man's door.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      1.1,
+      1.4,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Sixty years ago, I was a *cook*.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "nachbar",
+     "tut": "denkt",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "nachbar",
+   "licht": "abend"
+  },
+  {
+   "text": "Then it rained soup, and no one needed me.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "nachbar",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0.8,
+      0.1,
+      0
+     ],
+     "mass": 1.6
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "That's when I realized: he wasn't angry. He was *forgotten*!",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "nachbar",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "I gave him the biggest *pot* in town.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schiebt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0.7,
+      0,
+      0
+     ],
+     "mass": 3.4
+    }
+   ]
+  },
+  {
+   "text": "He cut. He stirred. He *smiled*.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "nachbar",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0.9,
+      -0.1,
+      0
+     ],
+     "mass": 2.4,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "People came with spoons, and stayed until night.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      -1.3,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0.3
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0.3
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "nachbar",
+     "tut": "verbeugt",
+     "gefuehl": "froh",
+     "wo": [
+      1.3,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0,
+      -0.4,
+      0
+     ],
+     "mass": 2.4
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Now the rain is back, and *nobody* goes out to catch it.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "kind",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0,
+      0.6,
+      2.3
+     ],
+     "mass": 1.4,
+     "bewegt": "schwebt"
+    },
+    {
+     "wo": [
+      0,
+      0,
+      0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0.3,
+        1.9
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.7,
+        0.6,
+        1.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.25,
+        0.5,
+        2.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0.7,
+        1.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.45,
+        0.2,
+        1.95
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.75,
+        0.5,
+        1.1
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.05,
+        0.3,
+        1.7
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.5,
+        0.8
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0.4,
+        2.4
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        1.35,
+        0.6,
+        2.2
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.5,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.95,
+        0.4,
+        2.5
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.2
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "regen"
+  },
+  {
+   "text": "Because in this town, it rains soup, but we eat at *his* table",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "nachbar",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    },
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 1.3
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0,
+      0.15,
+      0.95
+     ],
+     "mass": 1.3
+    }
+   ]
+  }
+ ]
+}

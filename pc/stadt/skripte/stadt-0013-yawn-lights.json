@@ -1,0 +1,698 @@
+{
+ "datei": "stadt-0013-yawn-lights",
+ "titel": "In this town, one yawn turns off the lights 🥱",
+ "titel_b": "What happens if a whole town yawns at once? 🥱",
+ "anfang_b": {
+  "satz": "Don't *yawn* here, or the lights go out."
+ },
+ "beschreibung": "Did you yawn while watching? Be honest.\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "yawn",
+  "sleep",
+  "stars",
+  "night"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "baby": {
+   "jacke": "gelb",
+   "haare": "keine",
+   "hose": "weiss",
+   "groesse": "kind",
+   "stimme": 1.3
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, one *yawn* turns off the lights.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.9,
+      0.2,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "One small yawn. One small lamp.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "sitzt",
+     "gefuehl": "neutral",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0.9,
+      0.3,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "One big yawn? The whole *street*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "ruft",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      -1.3,
+      0.3,
+      0
+     ],
+     "mass": 1.1
+    },
+    {
+     "was": "laterne",
+     "wo": [
+      1.3,
+      0.3,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "So everybody drinks coffee. Even the *ducks*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "traegt",
+     "gefuehl": "schlau",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ente",
+     "wo": [
+      0.6,
+      -0.2,
+      0
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "ente",
+     "wo": [
+      1.1,
+      0.1,
+      0
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.2,
+      -0.3,
+      0
+     ],
+     "mass": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Me? I have a baby sister. She *never* sleeps.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "baby",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Until one night, she looked at me and yawned.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "baby",
+     "tut": "ruft",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "One lamp. Two lamps. *Forty*.",
+   "ort": "strasse",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      -1.2,
+      0.6,
+      0
+     ],
+     "mass": 1.1
+    },
+    {
+     "was": "laterne",
+     "wo": [
+      0,
+      1.1,
+      0
+     ],
+     "mass": 1.1
+    },
+    {
+     "was": "laterne",
+     "wo": [
+      1.2,
+      0.6,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "The bakery went dark.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.7,
+      -0.2,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Who yawned? I put salt in the *cake*!",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "koch",
+   "licht": "nacht"
+  },
+  {
+   "text": "Everybody ran out into the street.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "rennt",
+     "gefuehl": "schock",
+     "wo": [
+      -1,
+      0.1
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "frau",
+     "tut": "rennt",
+     "gefuehl": "schock",
+     "wo": [
+      0.2,
+      0.4
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "koch",
+     "tut": "rennt",
+     "gefuehl": "schock",
+     "wo": [
+      1.3,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "They were loud. They were *angry*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "koch",
+     "tut": "ruft",
+     "gefuehl": "wuetend",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "And my sister pointed at the sky.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "baby",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "That's when I realized: nobody here had ever seen the *stars*!",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "hinten"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      -1.3,
+      1.2,
+      2.4
+     ],
+     "mass": 1.3,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "stern",
+     "wo": [
+      -0.4,
+      1.2,
+      2.9
+     ],
+     "mass": 1.3,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "stern",
+     "wo": [
+      0.6,
+      1.2,
+      2.5
+     ],
+     "mass": 1.3,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "stern",
+     "wo": [
+      1.4,
+      1.2,
+      3.0
+     ],
+     "mass": 1.3,
+     "bewegt": "schwebt"
+    }
+   ],
+   "wendung": true,
+   "licht": "nacht"
+  },
+  {
+   "text": "The baker forgot his cake.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "schaut",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.45,
+      0.4,
+      1.75
+     ],
+     "mass": 1.2,
+     "bewegt": "schwebt"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Grandma forgot her coffee.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "schaut",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.8,
+      0.4,
+      2.0
+     ],
+     "mass": 1.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "topf",
+     "wo": [
+      0.7,
+      -0.2,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "And my sister? She was *asleep*. Finally.",
+   "ort": "zimmer",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "baby",
+     "tut": "schlaeft",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      0.8,
+      0.5,
+      0
+     ],
+     "mass": 1.4
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Now, once a week, we all yawn *together*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "ruft",
+     "gefuehl": "froh",
+     "wo": [
+      -1.2,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "ruft",
+     "gefuehl": "froh",
+     "wo": [
+      -0.3,
+      0.4
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "ruft",
+     "gefuehl": "froh",
+     "wo": [
+      0.6,
+      0.1
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "oma",
+     "tut": "ruft",
+     "gefuehl": "froh",
+     "wo": [
+      1.4,
+      0.4
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "laterne",
+     "wo": [
+      0,
+      1.2,
+      0
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Three. Two. One. *Dark*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "koch",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Because in this town, one yawn turns off the lights, and turns on the *sky*",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "blick": "hinten"
+    },
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "hinten"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stern",
+     "wo": [
+      -1.2,
+      1.3,
+      2.5
+     ],
+     "mass": 1.4,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "stern",
+     "wo": [
+      0,
+      1.3,
+      3.0
+     ],
+     "mass": 1.4,
+     "bewegt": "schwebt"
+    },
+    {
+     "was": "stern",
+     "wo": [
+      1.2,
+      1.3,
+      2.4
+     ],
+     "mass": 1.4,
+     "bewegt": "schwebt"
+    }
+   ],
+   "licht": "nacht"
+  }
+ ]
+}

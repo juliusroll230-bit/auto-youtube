@@ -1,0 +1,165 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "geschichte-block-opa-zeitung",
+ "niche": "Erzählung",
+ "accent": "#ffe14d",
+ "title": "Warum liest Opa die Zeitung falsch vor? 📰",
+ "description": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa liest jeden Morgen aus der Zeitung vor, und nichts davon steht drin.\n\n#geschichte #erzählung #opa #familie #shorts",
+ "tags": [
+  "geschichte",
+  "erzählung",
+  "opa",
+  "familie",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "warm",
+ "frage": "Wer hat dir früher vorgelesen?",
+ "thumb_text": [
+  "Der Elefant | regiert jetzt",
+  "Das steht da nicht!"
+ ],
+ "ende": "loop",
+ "nachbau": "geschichte-zwei-brote",
+ "segments": [
+  {
+   "text": "Warum liest Opa mir die Zeitung *falsch* vor?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "📰",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Jeden Morgen, beim Kakao.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haare": "keine",
+     "bart": "vollbart",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Heute ist ein Elefant Bürgermeister geworden!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haare": "keine",
+     "bart": "vollbart",
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Ich lache. Aber da ist nur ein Bild vom Regen.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "📰",
+    "text": "Morgen Regen"
+   }
+  },
+  {
+   "text": "Einmal hält er sie sogar verkehrt herum.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "📰",
+    "text": "Verkehrt herum?"
+   }
+  },
+  {
+   "text": "Aber dann komme ich in die Schule und lerne Buchstaben.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "🔤"
+   }
+  },
+  {
+   "text": "Opa, das steht da gar nicht.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "traurig",
+     "aktion": "steht",
+     "haare": "keine",
+     "bart": "vollbart",
+     "brille": true
+    }
+   },
+   "sagt": "held"
+  },
+  {
+   "text": "Er nimmt die Brille ab und wird ganz leise.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "traurig",
+     "aktion": "haende",
+     "haare": "keine",
+     "bart": "vollbart",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Er durfte nie zur Schule. Er hat *nie* lesen gelernt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "objekt": "📰"
+   }
+  },
+  {
+   "text": "Seitdem sitzen wir jeden Morgen da, und jetzt lese *ich* ihm vor",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haare": "keine",
+     "bart": "vollbart",
+     "brille": true
+    }
+   }
+  }
+ ]
+}

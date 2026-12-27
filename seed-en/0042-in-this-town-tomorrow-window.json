@@ -1,0 +1,282 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-tomorrow-window",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, every window shows tomorrow 🪟",
+ "description": "In this town, you look outside and see tomorrow. Mine showed something I didn't like. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #tomorrow #window #future #grandma",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "tomorrow",
+  "window",
+  "future",
+  "grandma"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you look out of that window?",
+ "thumb_text": [
+  "Look outside | it's tomorrow",
+  "I saw an empty chair"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-fenster",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, every window shows *tomorrow*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🪟",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Sunny outside? Look again. Bring 2 umbrellas.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "☂️",
+    "text": "Trust me"
+   }
+  },
+  {
+   "text": "Nobody ever drops an ice cream. It's almost *boring*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "cool",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Me? I only look for *one* thing.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "denkt",
+    "objekt": "🪟"
+   }
+  },
+  {
+   "text": "Grandma, on the bench, waving at me.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Every day at 4, we feed nine very fat ducks.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "tanzt",
+    "objekt": "🦆",
+    "tiere": [
+     "ente",
+     "ente"
+    ]
+   }
+  },
+  {
+   "text": "Until one morning, the bench is *empty*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🪟",
+    "text": "Where is she?"
+   }
+  },
+  {
+   "text": "I clean the glass. Once. Twice. Ten times. I'm scared.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🧽"
+   }
+  },
+  {
+   "text": "Still *empty*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🪟",
+    "text": "Empty"
+   }
+  },
+  {
+   "text": "Windows are never wrong.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "haende",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "steht"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I run. Past the bus. Past the bakery. Past the ducks.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "👟"
+   }
+  },
+  {
+   "text": "She opens the door in her pink slippers.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "My knee hurts. I'm staying in tomorrow.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "steht",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "That's when I realized: a window only shows the place, not the end.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "So if she can't go to the bench,",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "cool",
+    "aktion": "haende",
+    "objekt": "🪑"
+   }
+  },
+  {
+   "text": "the bench goes to *her*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "jubelt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "Then the *ducks* move in too.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🦆",
+    "tiere": [
+     "ente",
+     "ente",
+     "ente"
+    ]
+   }
+  },
+  {
+   "text": "Now I look out less, and visit *more*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "winkt",
+     "haare": "dutt",
+     "haarfarbe": "grau",
+     "kleid": true,
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "In this town, every window shows tomorrow, but the best view",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🪟",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

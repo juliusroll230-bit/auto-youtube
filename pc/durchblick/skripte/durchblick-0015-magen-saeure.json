@@ -1,0 +1,191 @@
+{
+ "datei": "durchblick-0015-magen-saeure",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dein Magen könnte sich selbst verdauen",
+ "titel_b": "Warum löst sich dein Magen nicht selbst auf?",
+ "beschreibung": "Im Magen ist starke Salzsäure, die beim Verdauen hilft. Eine zähe Schleimschicht schützt die Magenwand davor. Vereinfacht dargestellt. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "körper",
+  "magen",
+  "verdauung",
+  "magensäure",
+  "biologie",
+  "anatomie"
+ ],
+ "frage": "Hat dein Magen heute schon laut geknurrt?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum verdaut dein Magen dich nicht?"
+ },
+ "quellen": [
+  "https://www.lernhelfer.de/schuelerlexikon/chemie/artikel/magensaeure",
+  "https://www.dr-gumpert.de/html/magenschleimhaut.html",
+  "https://flexikon.doccheck.com/de/Magensaft",
+  "https://www.planet-wissen.de/natur/anatomie_des_menschen/magen/magen-funktionsweise-100.html"
+ ],
+ "schnitte": [
+  {
+   "text": "Dein Magen könnte sich selbst *verdauen*!",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "bauch",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "bauchhalten",
+    "aussehen": "glas",
+    "innen": [
+     "magen"
+    ]
+   }
+  },
+  {
+   "text": "Denn in ihm schwappt echte *Salzsäure*.",
+   "vorlage": "fuellen",
+   "hintergrund": "gelb",
+   "prozent": 45,
+   "stoff": "gruen",
+   "typ": "mann"
+  },
+  {
+   "text": "Sie hilft, dein Essen zu zerlegen.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "tropfen",
+     "ort": [
+      -0.28,
+      1.2
+     ],
+     "groesse": 0.4,
+     "effekt": "puls",
+     "farbe": "gruen"
+    },
+    {
+     "name": "burger",
+     "ort": [
+      0.25,
+      0.75
+     ],
+     "groesse": 0.5,
+     "effekt": "schrumpfen"
+    }
+   ]
+  },
+  {
+   "text": "Ein Burger zerfällt darin zu *Brei*.",
+   "vorlage": "explosion",
+   "hintergrund": "orange",
+   "ding": "burger"
+  },
+  {
+   "text": "Aber dein Magen ist selbst aus *Fleisch*!",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "erschrecken",
+    "shirt": "rot"
+   }
+  },
+  {
+   "text": "Warum löst er sich dann nicht auf?",
+   "vorlage": "reise",
+   "hintergrund": "blau",
+   "organ": "magen",
+   "typ": "mann"
+  },
+  {
+   "text": "Er hat einen Trick: *Schleim*.",
+   "hintergrund": "koerper",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "magen",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Zäher Schleim klebt auf der ganzen Wand.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "tuerkis",
+   "ding": "tropfen",
+   "farbe": "gelb",
+   "typ": "mann",
+   "shirt": "rot"
+  },
+  {
+   "text": "Darin sitzt ein Stoff, der Säure *entschärft*.",
+   "vorlage": "kampf",
+   "hintergrund": "gelb",
+   "ding": "tropfen",
+   "ding2": "kugel",
+   "farbe": "gruen",
+   "farbe2": "weiss"
+  },
+  {
+   "text": "Kaputte Zellen baut der Magen ständig neu.",
+   "hintergrund": "koerper",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "zelle",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.3,
+     "effekt": "wachsen",
+     "anzahl": 7,
+     "muster": "kreis"
+    }
+   ]
+  },
+  {
+   "text": "Glibber rettet dir den *Bauch*.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "jubeln",
+    "shirt": "rot"
+   }
+  },
+  {
+   "text": "Denn ohne diesen Schleim:",
+   "vorlage": "tanz",
+   "hintergrund": "lila",
+   "organ": "magen",
+   "typ": "mann"
+  }
+ ]
+}

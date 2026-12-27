@@ -1,0 +1,261 @@
+{
+ "datei": "hauptkanal-0008-frankreich-brasilien",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Frankreich hat eine Grenze mit Brasilien",
+ "titel_b": "Welches Land ist Frankreichs längster Nachbar?",
+ "beschreibung": "Französisch-Guayana liegt in Südamerika und gehört zu Frankreich. Die Grenze zu Brasilien ist etwa 730 Kilometer lang und damit die längste, die Frankreich hat. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "geografie",
+  "erdkunde",
+  "frankreich",
+  "brasilien",
+  "grenze",
+  "südamerika"
+ ],
+ "frage": "Welche Grenze hast du schon mal zu Fuß überquert?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Frankreichs längster Nachbar? Nicht Spanien!"
+ },
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+  "https://en.wikipedia.org/wiki/Borders_of_France",
+  "https://okdiario.com/curiosidades/ni-espana-ni-alemania-jamas-adivinaras-cual-pais-que-tiene-mayor-frontera-terrestre-francia-13746069"
+ ],
+ "schnitte": [
+  {
+   "text": "Frankreich grenzt an *Brasilien*!",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "staunen",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.45,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Dazwischen liegt doch ein ganzer *Ozean*!",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "blau",
+   "ding": "tropfen",
+   "typ": "kind",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Und trotzdem stimmt es.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "jubeln",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "haken",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.4,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Ist Spanien nicht der längste Nachbar?",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "denken",
+    "shirt": "gruen",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.2
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Nein, die Grenze zu Brasilien ist *länger*.",
+   "vorlage": "vergleich",
+   "hintergrund": "rot",
+   "ding": "kugel",
+   "ding2": "kugel",
+   "farbe": "gelb",
+   "farbe2": "gruen"
+  },
+  {
+   "text": "Rund *siebenhundertdreißig* Kilometer!",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "auto",
+     "ort": [
+      -0.35,
+      0.7
+     ],
+     "groesse": 0.5,
+     "nach": [
+      0.35,
+      0.7
+     ]
+    },
+    {
+     "name": "baum",
+     "ort": [
+      0.1,
+      1.2
+     ],
+     "groesse": 0.4,
+     "effekt": "huepfen"
+    }
+   ],
+   "zahl": {
+    "von": 0,
+    "bis": 730,
+    "einheit": " km"
+   }
+  },
+  {
+   "text": "Aber wie kommt Frankreich nach Südamerika?",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "fragen",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ]
+   }
+  },
+  {
+   "text": "Dort liegt *Französisch-Guayana*.",
+   "vorlage": "winzig",
+   "hintergrund": "tuerkis",
+   "ding": "baum",
+   "typ": "kind",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Das Land ist fast nur Regenwald.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "baum",
+     "ort": [
+      0,
+      0.8
+     ],
+     "groesse": 0.45,
+     "anzahl": 9,
+     "muster": "haufen"
+    }
+   ]
+  },
+  {
+   "text": "Und es gehört ganz zu *Frankreich*.",
+   "vorlage": "verschmelzen",
+   "hintergrund": "blau",
+   "ding": "haus",
+   "ding2": "erde"
+  },
+  {
+   "text": "Die Grenze ist zum großen Teil ein Fluss.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "tropfen",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.16,
+     "effekt": "schweben",
+     "anzahl": 12,
+     "muster": "reihe"
+    }
+   ]
+  },
+  {
+   "text": "Darüber führt genau *eine* Brücke.",
+   "vorlage": "maschine",
+   "hintergrund": "orange",
+   "ding": "auto",
+   "ding2": "baum"
+  },
+  {
+   "text": "Du läufst hinüber und bist in Brasilien.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "rennen",
+    "shirt": "gruen"
+   }
+  },
+  {
+   "text": "Also verrate deinem Erdkundelehrer:",
+   "vorlage": "tanz",
+   "hintergrund": "rot",
+   "organ": "gehirn",
+   "typ": "kind"
+  }
+ ]
+}

@@ -1,0 +1,887 @@
+{
+ "datei": "durchblick-0013-honig-erde",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dein Honig ist dreimal um die Erde geflogen",
+ "titel_b": "Wie weit fliegen Bienen für ein Glas Honig?",
+ "beschreibung": "Für ein Glas Honig legen Bienen zusammen rund drei Erdumrundungen zurück und besuchen weit über eine Million Blüten. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "natur",
+  "tiere",
+  "bienen",
+  "honig",
+  "erde",
+  "insekten"
+ ],
+ "frage": "Magst du Honig lieber flüssig oder cremig?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Wie weit ist dein Honig geflogen?"
+ },
+ "quellen": [
+  "https://www.lwg.bayern.de/mam/cms06/bienen/dateien/bienen_im_mathematikunterricht.pdf",
+  "https://epub.sub.uni-hamburg.de/epub/volltexte/2018/78550/pdf/2_Informationssammlung_Wissenswertes_ueber_Bienen.pdf",
+  "https://www.planet-wissen.de/natur/insekten_und_spinnentiere/bienen/pwiehonig100.html"
+ ],
+ "schnitte": [
+  {
+   "text": "Dein Honig flog *dreimal* um die Erde!",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.9
+     ],
+     "groesse": 0.7,
+     "effekt": "drehen"
+    },
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      0.35,
+      1.4
+     ],
+     "groesse": 0.3,
+     "effekt": "schweben"
+    }
+   ],
+   "zahl": {
+    "text": "3 ×"
+   }
+  },
+  {
+   "text": "Ja, dieses *eine* Glas.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "staunen",
+    "shirt": "orange",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "zylinder",
+       "masse": [
+        0.36,
+        0.7,
+        0.36
+       ],
+       "ort": [
+        0,
+        0,
+        0.4
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "zylinder",
+       "masse": [
+        0.38,
+        0.14,
+        0.38
+       ],
+       "ort": [
+        0,
+        0,
+        0.84
+       ],
+       "farbe": "rot"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.4,
+        0.04,
+        0.3
+       ],
+       "ort": [
+        0,
+        -0.36,
+        0.4
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      0.4,
+      1.1
+     ],
+     "groesse": 0.45,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Dahinter stecken unzählige *Flüge*.",
+   "vorlage": "umkreist",
+   "hintergrund": "blau",
+   "ding": "stern",
+   "typ": "mann",
+   "shirt": "orange"
+  },
+  {
+   "text": "Jede Biene sucht nach süßem Saft.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      -0.2,
+      1.1
+     ],
+     "groesse": 0.4,
+     "effekt": "schweben",
+     "nach": [
+      0.2,
+      0.9
+     ]
+    },
+    {
+     "name": "stern",
+     "ort": [
+      0.2,
+      0.6
+     ],
+     "groesse": 0.25,
+     "effekt": "drehen",
+     "farbe": "rosa"
+    }
+   ]
+  },
+  {
+   "text": "Für dein Glas braucht es über eine *Million* Blüten!",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "lila",
+   "ding": "stern",
+   "farbe": "rosa",
+   "typ": "mann",
+   "shirt": "orange"
+  },
+  {
+   "text": "Aber jede trägt nur winzige *Tropfen*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      -0.2,
+      1.1
+     ],
+     "groesse": 0.55,
+     "effekt": "schweben"
+    },
+    {
+     "name": "tropfen",
+     "ort": [
+      0.35,
+      0.8
+     ],
+     "groesse": 0.15,
+     "effekt": "puls",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Der Saft ist noch dünn wie Wasser.",
+   "vorlage": "fuellen",
+   "hintergrund": "tuerkis",
+   "prozent": 70,
+   "stoff": "gelb",
+   "typ": "mann"
+  },
+  {
+   "text": "Im Stock wandert er weiter.",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      -0.3,
+      1.0
+     ],
+     "groesse": 0.42
+    },
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      0.3,
+      1.0
+     ],
+     "groesse": 0.42
+    },
+    {
+     "name": "tropfen",
+     "ort": [
+      0,
+      0.75
+     ],
+     "groesse": 0.14,
+     "effekt": "huepfen",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Von Biene zu Biene wird er *dicker*.",
+   "vorlage": "maschine",
+   "hintergrund": "gelb",
+   "ding": "tropfen",
+   "farbe": "orange",
+   "ding2": "uhr"
+  },
+  {
+   "text": "Flügel fächeln ihn trocken.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.6,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Ein ganzes Volk schuftet für dein *Frühstück*.",
+   "vorlage": "turm",
+   "hintergrund": "gruen",
+   "ding": "kugel",
+   "farbe": "gelb",
+   "typ": "mann",
+   "shirt": "orange"
+  },
+  {
+   "text": "Alleine bräuchte eine Biene viele *Leben*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "traurig",
+    "aussehen": "glas",
+    "innen": [
+     "herz"
+    ],
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.2,
+       "ort": [
+        0.2,
+        0,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.19,
+       "ort": [
+        0.38,
+        0,
+        0.5
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.17,
+       "ort": [
+        -0.3,
+        0,
+        0.54
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.05,
+       "ort": [
+        -0.38,
+        -0.13,
+        0.6
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.22,
+        0.05,
+        0.34
+       ],
+       "ort": [
+        0.02,
+        0.1,
+        0.86
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.18,
+        0.05,
+        0.28
+       ],
+       "ort": [
+        0.24,
+        0.1,
+        0.8
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "ort": [
+      0.3,
+      1.35
+     ],
+     "groesse": 0.28,
+     "effekt": "schweben"
+    }
+   ]
+  },
+  {
+   "text": "Denk also beim nächsten Löffel daran:",
+   "vorlage": "tanz",
+   "hintergrund": "orange",
+   "organ": "magen",
+   "typ": "mann"
+  }
+ ]
+}

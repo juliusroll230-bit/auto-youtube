@@ -1,0 +1,259 @@
+{
+ "datei": "hauptkanal-0007-handy-kaelte",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dein Handy geht aus, obwohl noch Akku da ist",
+ "titel_b": "Warum schaltet sich dein Handy im Winter ab?",
+ "beschreibung": "Bei Kälte fließt der Strom im Akku schlechter, und manche Handys schalten sich zum Schutz selbst ab. Bitte erst laden, wenn das Handy wieder Zimmertemperatur hat. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "technik",
+  "handy",
+  "akku",
+  "winter",
+  "kälte",
+  "batterie"
+ ],
+ "frage": "Ist dein Handy schon mal in der Kälte ausgegangen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum stirbt dein Handy mitten im Schnee?"
+ },
+ "quellen": [
+  "https://www.wissen.de/handy-akku-was-passiert-bei-kaelte",
+  "https://www.techbook.de/mobile-lifestyle/smartphone/smartphone-akku-winter-entladung"
+ ],
+ "schnitte": [
+  {
+   "text": "Akku da, und dein Handy geht *aus*!",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "erschrecken",
+    "shirt": "gelb",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "handy",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.45,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Draußen ist es *eiskalt*.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "tuerkis",
+   "ding": "eiswuerfel",
+   "typ": "frau",
+   "shirt": "gelb"
+  },
+  {
+   "text": "Eben noch dreißig Prozent.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "batterie",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "effekt": "puls"
+    }
+   ],
+   "zahl": {
+    "text": "30 %"
+   }
+  },
+  {
+   "text": "Jetzt ist der Bildschirm *schwarz*.",
+   "vorlage": "riese",
+   "hintergrund": "dunkel",
+   "ding": "handy",
+   "typ": "frau",
+   "shirt": "gelb"
+  },
+  {
+   "text": "Aber der Strom ist noch *drin*!",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "kreis"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "staunen",
+    "shirt": "gelb",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "batterie",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.35,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Im Akku schwimmen winzige geladene *Teilchen*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.12,
+     "effekt": "wirbeln",
+     "anzahl": 16,
+     "muster": "schwarm",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Sie flitzen hin und her.",
+   "vorlage": "maschine",
+   "hintergrund": "gruen",
+   "ding": "blitz",
+   "ding2": "batterie"
+  },
+  {
+   "text": "Bei Kälte wird ihre Flüssigkeit *zäh*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "runter"
+   },
+   "dinge": [
+    {
+     "name": "thermometer",
+     "ort": [
+      -0.25,
+      0.95
+     ],
+     "groesse": 0.8
+    },
+    {
+     "name": "eiswuerfel",
+     "ort": [
+      0.3,
+      0.9
+     ],
+     "groesse": 0.4,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Die Teilchen stecken fest wie im *Honig*.",
+   "vorlage": "verfolgung",
+   "hintergrund": "lila",
+   "ding": "eiswuerfel",
+   "typ": "frau",
+   "shirt": "gelb"
+  },
+  {
+   "text": "Das Handy bekommt zu wenig Strom.",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "handy",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.8,
+     "effekt": "schrumpfen"
+    },
+    {
+     "name": "blitz",
+     "ort": [
+      0.4,
+      1.4
+     ],
+     "groesse": 0.25,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Also schaltet es sich selbst ab.",
+   "vorlage": "explosion",
+   "hintergrund": "dunkel",
+   "ding": "blitz"
+  },
+  {
+   "text": "Das ist *Schutz*, kein Defekt.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "jubeln",
+    "shirt": "gelb",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "haken",
+     "ort": [
+      0.4,
+      1.3
+     ],
+     "groesse": 0.4,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Trag es also nah am Körper.",
+   "vorlage": "umkreist",
+   "hintergrund": "orange",
+   "ding": "handy",
+   "typ": "frau",
+   "shirt": "gelb"
+  },
+  {
+   "text": "Sonst heißt es wieder:",
+   "vorlage": "tanz",
+   "hintergrund": "tuerkis",
+   "organ": "herz",
+   "typ": "frau"
+  }
+ ]
+}

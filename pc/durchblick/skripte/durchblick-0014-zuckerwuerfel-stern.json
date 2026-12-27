@@ -1,0 +1,247 @@
+{
+ "datei": "durchblick-0014-zuckerwuerfel-stern",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dieser Zuckerwürfel wiegt eine Milliarde Tonnen",
+ "titel_b": "Was wiegt ein Stück von einem toten Stern?",
+ "beschreibung": "Neutronensterne sind nur etwa 20 Kilometer groß, aber schwerer als unsere Sonne. Ein Stück so groß wie ein Zuckerwürfel würde auf der Erde etwa eine Milliarde Tonnen wiegen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "weltraum",
+  "astronomie",
+  "neutronenstern",
+  "sterne",
+  "sonne",
+  "physik"
+ ],
+ "frage": "Was ist das Schwerste, was du je getragen hast?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Was wiegt ein Würfel aus Stern?"
+ },
+ "quellen": [
+  "https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/",
+  "https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html",
+  "https://wissenschaft.de/artikel/gut-zu-wissen-neutronensterne",
+  "https://www.jpl.nasa.gov/infographics/neutron-stars"
+ ],
+ "schnitte": [
+  {
+   "text": "Dieser Würfel wiegt eine *Milliarde* Tonnen!",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "staunen",
+    "shirt": "gelb",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "wuerfel",
+     "ort": [
+      0.4,
+      1.15
+     ],
+     "groesse": 0.28,
+     "effekt": "drehen",
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "text": "So klein wie ein Stück *Zucker*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "wuerfel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.35,
+     "effekt": "drehen",
+     "farbe": "weiss"
+    }
+   ],
+   "zahl": {
+    "text": "1 Mrd. t"
+   }
+  },
+  {
+   "text": "Er wäre so schwer wie ein ganzer *Berg*.",
+   "vorlage": "vergleich",
+   "hintergrund": "gruen",
+   "ding": "wuerfel",
+   "ding2": "berg",
+   "farbe": "weiss"
+  },
+  {
+   "text": "Kein Kran der Welt könnte ihn heben.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "zittern",
+    "shirt": "gelb",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "gewicht",
+     "ort": [
+      0.4,
+      0.6
+     ],
+     "groesse": 0.5,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Aber woraus ist er?",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "gesicht",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "fragen",
+    "shirt": "gelb"
+   }
+  },
+  {
+   "text": "Aus einem *toten* Stern.",
+   "vorlage": "riese",
+   "hintergrund": "dunkel",
+   "ding": "stern",
+   "typ": "frau",
+   "shirt": "gelb"
+  },
+  {
+   "text": "Große Sterne brennen irgendwann *aus*.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "sonne",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "effekt": "schrumpfen"
+    }
+   ]
+  },
+  {
+   "text": "Außen fliegt alles weg.",
+   "vorlage": "explosion",
+   "hintergrund": "rot",
+   "ding": "stern"
+  },
+  {
+   "text": "Innen stürzt der Kern *zusammen*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.2,
+     "effekt": "wirbeln",
+     "anzahl": 14,
+     "muster": "schwarm",
+     "farbe": "tuerkis"
+    }
+   ]
+  },
+  {
+   "text": "Übrig bleibt ein Ball, nur *zwanzig* Kilometer groß.",
+   "vorlage": "winzig",
+   "hintergrund": "blau",
+   "ding": "stern",
+   "zahl": {
+    "text": "20 km"
+   },
+   "typ": "frau",
+   "shirt": "gelb"
+  },
+  {
+   "text": "Und der ist schwerer als unsere *Sonne*!",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "sonne",
+     "ort": [
+      -0.25,
+      1.0
+     ],
+     "groesse": 0.6,
+     "effekt": "puls"
+    },
+    {
+     "name": "kugel",
+     "ort": [
+      0.38,
+      0.9
+     ],
+     "groesse": 0.12,
+     "effekt": "puls",
+     "farbe": "tuerkis"
+    }
+   ]
+  },
+  {
+   "text": "So viel Gewicht auf so wenig Platz!",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "kreis"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "kopfhalten",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ]
+   }
+  },
+  {
+   "text": "Darum glaub mir, wenn ich sage:",
+   "vorlage": "tanz",
+   "hintergrund": "orange",
+   "organ": "herz",
+   "typ": "frau"
+  }
+ ]
+}
