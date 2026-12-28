@@ -5,8 +5,8 @@
   {
    "value": "Mitmachen/Wahl",
    "videos": 3,
-   "median": 1025,
-   "faktor": 1.21
+   "median": 1033,
+   "faktor": 1.22
   },
   {
    "value": "Was passiert, wenn …?",
@@ -281,18 +281,18 @@
    "skript": "seed/0390-stadt-block-nicht-nach-oben.json"
   },
   {
+   "slug": "erklaert-block-achterbahn-bauch",
+   "title": "Warum kribbelt es in der Achterbahn? 🎢",
+   "views": 1038,
+   "typ": "Erklärvideo: Warum/Rätsel",
+   "skript": "seed/0495-erklaert-block-achterbahn-bauch.json"
+  },
+  {
    "slug": "erklaert-warum-finger-knacken",
    "title": "Warum knackt es in deinen Fingern? 🤞",
    "views": 1036,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0312-erklaert-warum-finger-knacken.json"
-  },
-  {
-   "slug": "erklaert-block-achterbahn-bauch",
-   "title": "Warum kribbelt es in der Achterbahn? 🎢",
-   "views": 1036,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0495-erklaert-block-achterbahn-bauch.json"
   },
   {
    "slug": "erklaert-warum-einschlafzucken",
@@ -309,6 +309,6 @@
    "skript": "seed/0479-fakten-block-eiffelturm-waechst.json"
   }
  ],
- "updated_at": "2026-12-27T19:50:39+00:00",
+ "updated_at": "2026-12-28T01:15:28+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
