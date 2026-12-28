@@ -681,6 +681,22 @@ def _spalt(pl, d, dreh, kipp=0.0, t=0.0):
         a.rotation_euler = (0, R(s * kipp * 6), R(s * dreh))
 
 
+MOND = (1.30, 2.6, 2.20)
+SPALT, DREH = .74, 36                                                      # so weit gehen die Erdhaelften auseinander und so weit drehen sie sich zur Kamera
+
+
+def _lavafaden():
+    """Halber Lavafaden entlang z, Laenge 1: dick an der Schnittflaeche, duenn in der Mitte."""
+    return X.dreh([(0, -.06)] + [(.30 + .70 * (1 - u) ** 3, u) for u in np.linspace(0, .97, 12)] + [(0, 1.0)], 10)
+
+
+def _zwischen(o, a, b, dick):
+    d = b - a
+    o.location, o.scale = a, (dick, dick, max(1e-4, d.length))
+    o.rotation_mode = "QUATERNION"
+    o.rotation_quaternion = V((0, 0, 1)).rotation_difference(d)
+
+
 def e12():
     weltraum()
     N.sonne((-.75, -.85, .45), "#fff0dc", 4.2, .01)
@@ -689,17 +705,36 @@ def e12():
     li = X.ringlinie(1.012, pl.jag, .013, 96)
     we = X.welle()
     we2 = X.welle(farbe="#ffd9a0", kraft=3)
+    for o, n in ((we, (.16, -.30, .94)), (we2, (.05, -.22, .97))):         # Ring liegt schraeg um die Erde, nicht als Strich im Bild
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = V((1, 0, 0)).rotation_difference(V(n))
     mo = X.Planet(.27, X.mondstoff(.27), X._kernstoff(.27), None, saat=5, zack=.02, nt=26, np_=72)
-    mo.e.location = (1.42, 2.6, 1.55)
+    mo.e.location = MOND
     ker = N.punktlicht((0, -.1, 0), "#ffb050", 0, .15)
     r = N.zufall(3)
     fo = []
-    for i in range(110):
+    for i in range(150):
         w, q = r.uniform(0, 6.283), r.random()
         ge = lambda p, i=i: p * (1 + .5 * N.rausch(p + V((i * 1.7, 0, 0)), 1.4))
         gluht = i % 4 == 0
         o = ding(kugel(1, 9, ge), licht_stoff("#ff9a30", 6, "glutstein") if gluht else stoff(("#8a5a48", "#5a3a3a", "#d8a860", "#3a7a4a")[i % 4], "fels", rau=.9))
-        fo.append((o, w, .55 + .5 * q, r.uniform(-1, 1), r.uniform(.006, .034) * (1.5 if i % 11 == 0 else 1), r.random()))
+        fo.append((o, w, .45 + .6 * q, r.uniform(-1, 1), r.uniform(.05, .085) if i % 9 == 1 else r.uniform(.008, .036), r.random()))
+    # Licht bricht aus dem Spalt
+    st = W.gluehen("#ffd98a", 4, .85, 2.6, "ausbruch")
+    ball = ding(kugel(1, 20), st)
+    ss = X.lichtstrahl()
+    sm = X.dreh([(0, 0)] + [(.02 + .13 * u, u) for u in np.linspace(.02, 1, 10)] + [(0, 1.02)], 18)
+    ra = []
+    for i in range(22):
+        w = 2 * math.pi * (i + r.uniform(-.4, .4)) / 22
+        o = ding(sm, ss)
+        ra.append((o, V((r.uniform(-.42, .42), -math.cos(w), math.sin(w))), r.uniform(1.5, 3.0), r.uniform(.5, 1.9)))
+    # Lavafaeden ziehen sich zwischen den Haelften und reissen
+    fs, fm = licht_stoff("#ff7a1c", 5, "lavafaden"), _lavafaden()
+    fa = []
+    for i in range(17):
+        w, q = r.uniform(0, 6.283), .85 * math.sqrt(r.random())
+        fa.append((ding(fm, fs), ding(fm, fs), V((0, q * math.cos(w), q * math.sin(w))), V((0, q * math.cos(w) + r.uniform(-.1, .1), q * math.sin(w) + r.uniform(-.1, .1))), r.uniform(.022, .055), r.uniform(.35, 1.75)))
     t1 = 1.22
     tm = 2.38
 
@@ -710,31 +745,48 @@ def e12():
             a = min(w, 2 * math.pi - w) / math.pi                       # von oben in beide Richtungen
             o.hide_render = not (a < q and t < t1 + .05)
         x = max(0, t - t1)
-        d = .30 * raus(x / 1.5, 4) + .030 * x + .012 * (1 - math.exp(-60 * x))
-        _spalt(pl, d, 40 * raus(x / 1.3, 3) + 2 * x, 1.0 * raus(x / 1.2))
-        pl.e.rotation_euler = (R(8), R(-7), R(-6 + 5 * t))
-        ker.data.energy = 95 * raus(x / .15) * (x > 0)
+        d = SPALT * raus(x / 1.7, 4) + .045 * x + .012 * (1 - math.exp(-60 * x))
+        _spalt(pl, d, DREH * raus(x / 1.5, 3) + 1.5 * x, 1.7 * raus(x / 1.2))
+        pl.e.rotation_euler = (R(8), R(-7 - 7 * raus(x / 1.6)), R(-6 + 5 * t))
+        bpy.context.view_layer.update()
+        ker.data.energy = 120 * raus(x / .15) * (x > 0)
+        y = x / .50
+        ball.scale = (.05 + 1.0 * d, .35 + .75 * raus(y), .35 + .75 * raus(y))
+        X.sicht(ball, 1.25 * max(0, 1 - y) ** 1.3 if x > 0 else 0)
+        X.sicht(ra[0][0], .95 * max(0, 1 - x / .75) ** 1.2 if x > 0 else 0)
+        for o, n, l, g in ra:
+            o.hide_render = not 0 < x < .75
+            _zwischen(o, V((0, 0, 0)), n * l * (.55 + .9 * raus(x / .5)), g * (.6 + 1.2 * x))
+        for o1, o2, p1, p2, g, weg in fa:
+            a, b = pl.links.matrix_world @ p1, pl.rechts.matrix_world @ p2
+            m = (a + b) * .5
+            k = raus((x - weg) / .55, 3)                                 # nach dem Riss schnurrt jeder Teil zurueck
+            duenn = 1 / (1 + 2.2 * (b - a).length)
+            for o, c in ((o1, a), (o2, b)):
+                o.hide_render = x <= 0
+                _zwischen(o, c, c.lerp(m, max(.05, 1 - .9 * k)), g * (duenn + .5 * k * (1 - duenn)))
         for o, w, rr, vx, g, a in fo:
             o.hide_render = x <= 0
             if x > 0:
-                k = raus((x - .04 * a) / 1.6, 3)
-                rr2 = rr * (.95 + (.75 + .8 * a) * k) + .05 * x
-                o.location = (vx * (.05 + .42 * k), -math.cos(w) * rr2 * .9, math.sin(w) * rr2)
+                k = raus((x - .04 * a) / 1.8, 3)
+                rr2 = rr * (.95 + (.75 + .8 * a) * k) + .07 * x
+                o.location = (vx * (.05 + .75 * k), -math.cos(w) * rr2 * 1.05, math.sin(w) * rr2)
                 o.scale = (g, g * .8, g * .9)
                 o.rotation_euler = (3 * x * vx, 4 * x * a, w)
-        for o, v, st, ab_ in ((we, 3.4, 1.5, 0), (we2, 2.2, .9, .12)):
+        for o, v, stark, ab_ in ((we, 3.6, 1.7, 0), (we2, 2.3, 1.0, .10)):
             y = x - ab_
-            o.scale = (1, 1 + v * max(0, y),) * 1 + (1 + v * max(0, y),)
-            X.sicht(o, st * max(0, 1 - y / 1.0) ** 1.6 if y > 0 else 0)
+            o.scale = (1, .9 + v * max(0, y), .9 + v * max(0, y))
+            X.sicht(o, stark * max(0, 1 - y / .95) ** 1.5 if y > 0 else 0)
         y = max(0, t - tm)
         mo.e.rotation_euler = (0, R(18), R(24))
         for s, a in ((-1, mo.links), (1, mo.rechts)):
-            a.location = (s * (.10 * raus(y / .5) + .04 * y), 0, s * .03 * raus(y / .5))
+            a.location = (s * (.17 * raus(y / .5) + .05 * y), 0, s * .04 * raus(y / .5))
             a.rotation_euler = (0, R(s * 10 * raus(y / .6)), R(s * 34 * raus(y / .6)))
-        s = zitter(t, 1.9 * math.exp(-4 * x) * (x > 0) + .5 * math.exp(-7 * y) * (y > 0)) * .5
+        s = zitter(t, 2.3 * math.exp(-4 * x) * (x > 0) + .5 * math.exp(-7 * y) * (y > 0)) * .5
         u = weich(t / 1.1)
-        z = raus(x / 2.1, 2.2)
-        cam(V(lerp((.25, -3.6, .25), (.55, -6.1, .65), u)).lerp(V((.85, -8.4, .9)), z) + s, V((.05 * z, 0, .06 + .22 * z)) + s * .6, 42, K(t, (0, -7), (1.2, 2), (3.3, 6)))
+        z = raus(x / 1.5, 3)
+        nah = max(0, x - .5)
+        cam(V(lerp((.25, -3.6, .25), (.45, -5.7, .55), u)).lerp(V((.70, -8.35, .85)), z) + V((-.30 * nah, .28 * nah, -.10 * nah)) + s, V((.03 * z, 0, .05 + .22 * z)) + s * .6, 42, K(t, (0, -7), (1.2, 2), (3.3, 7)))
     return f
 
 
@@ -767,13 +819,13 @@ def e13():
         G = START["e13"] + t
         o, z = lippen("bram", G)
         for s, a in ((-1, pl.links), (1, pl.rechts)):
-            a.location = (s * .62, 0, .10 * math.sin(t * 1.5 + s))
-            a.rotation_euler = (0, R(s * (5 + 1.2 * math.sin(t * 1.3 + s))), R(s * 26))
+            a.location = (s * 1.20, 0, .10 * math.sin(t * 1.5 + s))
+            a.rotation_euler = (0, R(s * (4 + 1.2 * math.sin(t * 1.3 + s))), R(s * 21))
         j = math.sin(t * 13)
-        b.pose(ort=(-1.02, .1, 2.66), dreh=20, neig=(5 + 5 * o, K(t, (0, 14), (.8, 8)), 0), kopf=(-8 + 3 * o, 0, K(t, (0, 10), (.9, 24), (3, 28))), l=(-.62, -.50, .80), r=lerp((.62, -.62, .55), (.80, -.62, .78), weich((t - 1.0) / .3)) + V((0, 0, .03 * j)), handr="zeig", handl="krall", polr=(.8, .2, -.5))
+        b.pose(ort=(-.62, .1, 2.80), dreh=20, neig=(5 + 5 * o, K(t, (0, 14), (.8, 8)), 0), kopf=(-8 + 3 * o, 0, K(t, (0, 10), (.9, 24), (3, 28))), l=(-.62, -.50, .80), r=lerp((.62, -.62, .55), (.80, -.62, .78), weich((t - 1.0) / .3)) + V((0, 0, .03 * j)), handr="zeig", handl="krall", polr=(.8, .2, -.5))
         b.g.setzen(**dict(bram_rede(G), lid=(K(t, (0, 60), (1.0, 40)),) * 2, braue=(K(t, (0, 14), (1.1, 10)), K(t, (0, 14), (1.1, 16))), brauez=(.05, .05 + .02 * o), blick=(K(t, (0, 0), (.9, 14)), 0)))
         c = V((0, -.56, .60))
-        h.stell(t, ort=(1.02, .1, 2.68), dreh=-14, neig=(0, -12, 0), links=(-.50, -.10, .02), r=(.26, -.50, .86), handr="halten", polr=(.9, .4, -.5), kopf=(0, 0, K(t, (0, 0), (1.3, 0), (1.7, -14))), gesicht=dict(lid=(-10 - 60 * zwinker(t, [.8, 2.5]),) * 2, blick=(K(t, (1.2, 0), (1.5, -20)), 0), braue=(-6, 6), brauez=(-.02, .01), mund=(.07, 0, .015 + .02 * abs(math.sin(t * 9)))), wind=(.7, (.7, .4), 3))
+        h.stell(t, ort=(.60, .1, 2.81), dreh=-14, neig=(0, -12, 0), links=(-.50, -.10, .02), r=(.26, -.50, .86), handr="halten", polr=(.9, .4, -.5), kopf=(0, 0, K(t, (0, 0), (1.3, 0), (1.7, -14))), gesicht=dict(lid=(-10 - 60 * zwinker(t, [.8, 2.5]),) * 2, blick=(K(t, (1.2, 0), (1.5, -20)), 0), braue=(-6, 6), brauez=(-.02, .01), mund=(.07, 0, .015 + .02 * abs(math.sin(t * 9)))), wind=(.7, (.7, .4), 3))
         bpy.context.view_layer.update()
         m = h.p.haende["r"].w.matrix_world
         kl.location, kl.rotation_euler = m @ V((0, -.05, -.18)), (R(-8), R(12), 0)
@@ -781,7 +833,7 @@ def e13():
         for o_, p, g, a in fo:
             o_.location, o_.scale, o_.rotation_euler = p + V((.1 * math.sin(t + a), 0, .12 * math.sin(t * .9 + a))), (g, g * .8, g), (t * .4 + a, t * .3, a)
         u = weich(t / 2.6)
-        cam(V(lerp((.0, -15.5, 2.6), (.0, -10.7, 4.7), u)) + hand(t), V(lerp((0, 0, 2.05), (.02, 0, 3.95), u)), 40, K(t, (0, 5), (3, -2)), (0, -.3, 4.3), 1.4)
+        cam(V(lerp((.0, -15.5, 2.6), (-.24, -11.7, 4.75), u)) + hand(t), V(lerp((0, 0, 2.05), (-.24, 0, 3.95), u)), 40, K(t, (0, 5), (3, -2)), (0, -.3, 4.3), 1.4)
     return f
 
 
@@ -798,7 +850,7 @@ def e14():
     def f(t):
         G = START["e14"] + t
         for s, a in ((-1, pl.links), (1, pl.rechts)):
-            a.location, a.rotation_euler = (s * .62, 0, 0), (0, R(s * 6), R(s * 26))
+            a.location, a.rotation_euler = (s * 1.20, 0, 0), (0, R(s * 4), R(s * 21))
         ka = math.sin(t * 21) * (1 - weich((t - .20) / .10)) * (t < .32)
         red = h.rede(G, .10, .9)
         h.stell(t + 3, links=(-.50, -.10, .02), r=(.30, -.52, .78), handr="halten", polr=(.9, .4, -.5), kopf=(K(t, (0, 0), (.35, -3)) , 0, K(t, (0, -14), (.25, -3))),
@@ -851,16 +903,18 @@ def e15b():
     pl = _erde()
     li = X.ringlinie(1.012, pl.jag, .013, 96)
     we = X.welle()
+    we.rotation_mode = "QUATERNION"
+    we.rotation_quaternion = V((1, 0, 0)).rotation_difference(V((.16, -.30, .94)))
     mo = X.Planet(.27, X.mondstoff(.27), X._kernstoff(.27), None, saat=5, zack=.02, nt=26, np_=72)
-    mo.e.location, mo.e.rotation_euler = (1.42, 2.6, 1.55), (0, R(18), R(24))
+    mo.e.location, mo.e.rotation_euler = MOND, (0, R(18), R(24))
     ker = N.punktlicht((0, -.1, 0), "#ffb050", 0, .15)
     t1 = .62
 
     def f(t):
         u = rein(t / t1, 3)
         x = max(0, t - t1)
-        _spalt(pl, .36 * (1 - u) if t < t1 else 0, 42 * (1 - weich(t / t1)), 1 - u)
-        pl.e.rotation_euler = (R(8), R(-7), R(2 + 5 * t))
+        _spalt(pl, 1.05 * SPALT * (1 - u) if t < t1 else 0, 1.05 * DREH * (1 - weich(t / t1)), 1.7 * (1 - u))
+        pl.e.rotation_euler = (R(8), R(-14 + 7 * u), R(2 + 5 * t))
         f_ = 1 + .05 * math.exp(-7 * x) * math.sin(30 * x) * (x > 0)
         pl.e.scale = (2 - f_, f_, f_)
         ker.data.energy = 95 * (1 - u)
@@ -871,10 +925,10 @@ def e15b():
         X.sicht(we, 1.5 * max(0, 1 - x / .62) ** 1.6 if x > 0 else 0)
         we.scale = (1, 1 + 4.2 * x, 1 + 4.2 * x)
         for s, a in ((-1, mo.links), (1, mo.rechts)):
-            a.location = (s * (.13 + .02 * t), 0, s * .03)
+            a.location = (s * (.21 + .02 * t), 0, s * .04)
             a.rotation_euler = (0, R(s * 10), R(s * 34))
         s = zitter(t, 2.2 * math.exp(-6 * x) * (x > 0)) * .5
-        cam(V(lerp((.85, -8.0, .9), (.75, -6.9, .75), weich(t / 1.4))) + s, V((.10, 0, .24)) + s * .6, 42, K(t, (0, 5), (1.4, 0)))
+        cam(V(lerp((.60, -8.4, .85), (.70, -6.8, .75), weich(t / 1.4))) + s, V((.10, 0, .24)) + s * .6, 42, K(t, (0, 5), (1.4, 0)))
     return f
 
 

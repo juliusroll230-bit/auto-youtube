@@ -484,6 +484,19 @@ def welle(r=1.0, dick=.10, farbe="#bffff8", kraft=5):
     return ding(N.netz(P, [(0, 1 + i, 1 + (i + 1) % n_) for i in range(n_)], False), m)
 
 
+def lichtstrahl(farbe="#ffc45a", kraft=1.5):
+    """Weicher Lichtstrahl entlang z (0 bis 1): innen hell, zu den Seiten und zur Spitze hin weg."""
+    m, k = _neu("lichtstrahl")
+    z = k("SeparateXYZ", {0: k("TexCoord").outputs["Object"]}).outputs[2]
+    f = k.rechne("POWER", k.rechne("SUBTRACT", 1.0, k("LayerWeight", {0: .5}).outputs["Facing"]), 2.6)
+    l = k.rampe(z, [(0, (0, 0, 0)), (.10, (1, 1, 1)), (.45, (.32,) * 3), (.98, (0, 0, 0))], "EASE")
+    w = k("Value")
+    w.name = "sicht"
+    a = k.rechne("MULTIPLY", k.rechne("MULTIPLY", f, l), w.outputs[0], klemm=True)
+    k.l.new(k("AddShader", {0: k("BsdfTransparent").outputs[0], 1: k("Emission", {0: (*hexf(farbe), 1), 1: k.rechne("MULTIPLY", a, kraft)}).outputs[0]}).outputs[0], k("OutputMaterial").inputs[0])
+    return m
+
+
 def sicht(o, x):
     o.active_material.node_tree.nodes["sicht"].outputs[0].default_value = max(0, x)
     o.hide_render = x <= 0
