@@ -18,7 +18,7 @@ SKRIPTE = "https://api.github.com/repos/juliusroll230-bit/auto-youtube/git/trees
 DATEI = "https://raw.githubusercontent.com/juliusroll230-bit/auto-youtube/refs/heads/claude/skripte/"
 SKRIPT_ORDNER = {"pc/stadt/skripte": "stadt-", "pc/vergleich/skripte": "nische-", "pc/technik/skripte": "technik-", "pc/durchblick/skripte": "durchblick-",
                  "pc/hauptkanal/skripte": "hauptkanal-"}
-MIT = ("pc/", "fonts/InterDisplay-Black.otf", "fonts/LICENSE-Inter.txt", "audio.py")
+MIT = ("pc/", "fonts/InterDisplay-Black.otf", "fonts/LICENSE-Inter.txt", "fonts/DMSerifDisplay-Regular.ttf", "fonts/OFL-DMSerifDisplay.txt", "audio.py")
 
 
 def ziel_von(name):

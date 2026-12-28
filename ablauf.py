@@ -109,11 +109,11 @@ def main_lane(d, now):
     nodes.append(_node("pruefung", "Prüfung", "check", st, val, info, "zuschauer/hook", "studio", fluss=len(checked), was="geprüfte Videos"))
 
     # Test seit 26.12.2026: 3D-Videos vom PC, die auf diesem Kanal alte Shorts ersetzen
-    neu = next((k for k in d.get("pc") or [] if k.get("id") == "hauptkanal"), None)
+    neu = [k for k in d.get("pc") or [] if k.get("id") in ("hauptkanal", "aura")]
     if neu:
-        w, g, n = (int(neu.get(k) or 0) for k in ("wartet", "geplant", "skripte"))
+        w, g, n = (sum(int(x.get(k) or 0) for x in neu) for k in ("wartet", "geplant", "skripte"))
         nodes.append(_node("neu3d", "3D vom PC", "film", "warn" if w else "ok" if g or n else "off", f"{w} warten auf dich" if w else f"{g} geplant" if g else f"{n} Skript{'e' if n != 1 else ''}",
-                           "Ansehen und freigeben, dann lädt die App sie von selbst hoch." if w else "Größenvergleiche, Technik und Erdkunde in 3D. Jedes neue Video ersetzt einen alten Short.",
+                           "Ansehen und freigeben, dann lädt die App sie von selbst hoch." if w else "Der Held mit Superkraft (2 am Tag), dazu Größenvergleiche, Technik und Erdkunde in 3D. Jedes neue Video ersetzt einen alten Short.",
                            "durchblick", fluss=min(w + g, 4), was="Videos"))
 
     # 4. Upload

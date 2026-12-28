@@ -355,7 +355,22 @@ def hauptkanal(d):
     return f, h
 
 
-PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik, "durchblick": durchblick, "hauptkanal": hauptkanal}
+def aura(d):
+    """Superkraft-Videos: Text und Titel stehen im Skript, Bild und Ton im Ordner aura/folgen/<folge>/."""
+    f, folge = [], str(d.get("folge", ""))
+    _kopf(d, "aura", f)
+    da = os.path.join(HIER, "aura", "folgen", folge)
+    if not NAME.match(folge) or not all(os.path.exists(os.path.join(da, x)) for x in ("plan.py", "einstellungen.py", "lippen.json", "mix.ogg")):
+        f.append("folge: in aura/folgen/ fehlt der Ordner oder eine Datei (plan.py, einstellungen.py, lippen.json, mix.ogg)")
+    if d.get("sprache") != "de":
+        f.append("sprache muss „de“ sein")
+    s, ab = d.get("saetze") or [], d.get("ab") or []
+    if not s or len(s) != len(ab) or list(ab) != sorted(ab):
+        f.append("saetze und ab: gleich viele, ab in Sekunden aufsteigend")
+    return f, []
+
+
+PRUEFER = {"stadt": stadt, "nische": vergleich, "technik": technik, "durchblick": durchblick, "hauptkanal": hauptkanal, "aura": aura}
 
 
 def skript(d):
