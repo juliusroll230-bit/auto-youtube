@@ -892,7 +892,7 @@ def e16():
         for o in a.children:
             m = o.data.materials[0]
             m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.15
-    ho = ding(kugel(1, 40), W.gluehen("#cfe0ff", .8, .30, 4.0), None, (0, 66, 27))
+    ho = ding(kugel(1, 40), W.gluehen("#cfe0ff", .8, .42, 2.6), None, (-.12, 75, 32.0))
     ei = X.eis()
 
     def f(t):
@@ -900,7 +900,7 @@ def e16():
         w = K(t, (0, 0), (1.1, 0), (3.4, 1), art=lambda x: x ** 1.5)
         mo.links.location, mo.links.rotation_euler = (-.55 - .3 * w, 0, 0), (0, R(-4), R(6))
         mo.rechts.location, mo.rechts.rotation_euler = (.55 + 13 * w, 0, 3.0 * w), (0, R(4 + 70 * w), R(-6 - 30 * w))
-        ho.scale = (9.0 * (1 - w) + .01, 1, 9.0 * (1 - w) + .01)
+        ho.scale = (12.5 * (1 - .9 * w),) * 3
         o, z = lippen("held", G)
         h.stell(t, ort=(.10, 0, 0), dreh=K(t, (0, 176), (2.0, 176), (2.35, 150)), links=(-.50, -.05, .02), r=(.26, -.50, .84), handr="halten", kopf=(K(t, (0, -16), (2.0, -16), (2.4, -4)), 0, K(t, (0, 0), (1.95, 0), (2.35, 52))), wind=(.75, (.8, .3), 4),
                 gesicht=dict(h.rede(G), lid=(-8 - 60 * zwinker(t, [2.75], .2),) * 2, blick=(K(t, (2.0, 0), (2.3, 18)), 0), braue=(-4, 8), brauez=(-.018, .012)))
