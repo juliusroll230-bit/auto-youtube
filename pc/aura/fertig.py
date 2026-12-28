@@ -8,7 +8,11 @@ import bpy, blf, imbuf
 import numpy as np
 ORT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ORT)
+FOLGE = os.path.join(ORT, "folgen", os.environ["FOLGE"]) if os.environ.get("FOLGE") else ORT
+sys.path.insert(0, FOLGE)
+import plan
 from plan import ENDE, FPS, REISS, SCHLAG, U
+ZAEHLER = getattr(plan, "ZAEHLER", [])
 
 W, H = 1080, 1920
 SCHRIFT = next(p for p in (os.path.join(ORT, *x, "DMSerifDisplay-Regular.ttf") for x in ((), ("..", "..", "fonts"), ("..", "fonts"))) if os.path.exists(p))
@@ -202,9 +206,39 @@ def untertitel(x, t):
     return x
 
 
+def zaehler(x, t):
+    """Kleines Schild oben: wie viel Milch er schon hat. Beim Schaffen springt es kurz."""
+    jetzt = [z for z in ZAEHLER if t >= z[0]]
+    if not jetzt or t > ENDE - .25:
+        return x
+    ab, zahl, ja = jetzt[-1]
+    s_ = f"MILCH *{zahl}*/1"
+    if s_ not in _t:
+        y = text_bild(s_, "gold" if ja else "tuerkis", 62, 500)
+        h, w = y.shape[0] - 64, y.shape[1] - 50
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        r = h / 2
+        d = np.hypot(np.maximum(0, np.abs(xx - w / 2 + .5) - (w / 2 - r)), yy - h / 2 + .5)
+        voll, rand = np.clip(r - d, 0, 1), np.clip(r - d, 0, 1) * np.clip(d - r + 6, 0, 1)
+        c = np.array(FARBE["gold" if ja else "tuerkis"], np.float32) / 255
+        g = np.concatenate([np.array((20, 14, 52), np.float32) / 255 * .72 * np.ones((h, w, 1), np.float32), np.full((h, w, 1), .72, np.float32)], 2) * voll[..., None]
+        g = g * (1 - rand[..., None]) + np.concatenate([np.broadcast_to(c, (h, w, 3)), np.ones((h, w, 1), np.float32)], 2) * rand[..., None]
+        k = y[32:32 + h, 25:25 + w]
+        _t[s_] = g * (1 - k[..., 3:]) + k
+    y = _t[s_]
+    q = t - ab
+    s = 1 + (.55 if ja else -.4) * math.exp(-q / .10) * math.cos(q * 22)
+    s = min(1.6, max(.3, s))
+    y = groesse(y, int(y.shape[0] * s), int(y.shape[1] * s)) * min(1, .2 + q / .10)
+    h, w = y.shape[:2]
+    o, l = 250 - h // 2, (W - w) // 2
+    x[o:o + h, l:l + w] = x[o:o + h, l:l + w] * (1 - y[..., 3:]) + y[..., :3]
+    return x
+
+
 def bild(quelle, i):
     t = i / FPS
-    return untertitel(np.clip(wirkung(stil(laden(f"{quelle}/{i:05d}.jpg"), i), t), 0, 1), t)
+    return zaehler(untertitel(np.clip(wirkung(stil(laden(f"{quelle}/{i:05d}.jpg"), i), t), 0, 1), t), t)
 
 
 def film(ordner, ton, aus, n):
@@ -256,4 +290,4 @@ if __name__ == "__main__":
                 z += 1
         print("Teil", k, z, "Bilder in", round(time.time() - t0), "s", flush=True)
         if len(A) <= 3:
-            film(zwei, os.path.join(ORT, "mix.ogg"), os.path.abspath(A[2]), n)
+            film(zwei, os.path.join(FOLGE, "mix.ogg"), os.path.abspath(A[2]), n)
