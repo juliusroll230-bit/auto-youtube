@@ -1,0 +1,318 @@
+{
+ "datei": "durchblick-0017-gesicht-leuchtet",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dein Gesicht leuchtet im Dunkeln",
+ "titel_b": "Warum sieht niemand, dass du leuchtest?",
+ "beschreibung": "Jeder Mensch gibt ein ganz schwaches Licht ab, das Gesicht am meisten. Es ist etwa tausendmal schwächer, als deine Augen sehen können. Forscher haben es mit einer extrem kalten Kamera fotografiert. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "körper",
+  "licht",
+  "biologie",
+  "gesicht",
+  "zellen",
+  "forschung"
+ ],
+ "frage": "Hast du dich schon mal im Dunkeln im Spiegel gesehen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum sieht *niemand*, dass du leuchtest?"
+ },
+ "quellen": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/",
+  "https://livescience.com/health/090722-body-glow.html",
+  "https://www.nationalgeographic.com/science/article/photographing-the-glow-of-the-human-body"
+ ],
+ "schnitte": [
+  {
+   "text": "Dein Gesicht *leuchtet* gerade!",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "gesicht",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "staunen",
+    "shirt": "lila"
+   },
+   "dinge": [
+    {
+     "name": "stern",
+     "ort": [
+      0,
+      1.5
+     ],
+     "groesse": 0.09,
+     "effekt": "puls",
+     "anzahl": 9,
+     "muster": "kreis",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Deine Arme *auch*.",
+   "vorlage": "verwandlung",
+   "hintergrund": "blau",
+   "organ": "herz",
+   "typ": "frau",
+   "shirt": "lila"
+  },
+  {
+   "text": "Forscher haben es *fotografiert*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kasten",
+       "masse": [
+        0.9,
+        0.4,
+        0.6
+       ],
+       "ort": [
+        0,
+        0,
+        0.42
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.34,
+       "ort": [
+        0,
+        -0.16,
+        0.4
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.24,
+       "ort": [
+        0,
+        -0.26,
+        0.4
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.3,
+        0.3,
+        0.14
+       ],
+       "ort": [
+        -0.2,
+        0,
+        0.78
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.1,
+       "ort": [
+        0.32,
+        -0.2,
+        0.62
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Ihre Kamera war minus *hundertzwanzig* Grad kalt.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "tuerkis",
+   "ding": "eiswuerfel",
+   "zahl": {
+    "text": "-120 °C"
+   },
+   "typ": "frau",
+   "shirt": "lila"
+  },
+  {
+   "text": "Zwanzig Minuten saß jemand im *Stockdunkeln*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "stehen",
+    "shirt": "lila",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "uhr",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.4,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Und plötzlich glimmte ein *Gesicht*!",
+   "vorlage": "riese",
+   "hintergrund": "lila",
+   "ding": "stern",
+   "typ": "frau",
+   "shirt": "lila"
+  },
+  {
+   "text": "Woher kommt das Licht?",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "fragen",
+    "shirt": "lila",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "In deinen Zellen läuft ständig *Chemie*.",
+   "vorlage": "kampf",
+   "hintergrund": "gruen",
+   "ding": "zelle",
+   "ding2": "kugel",
+   "farbe2": "gelb"
+  },
+  {
+   "text": "Dabei blitzt manchmal ein *Fünkchen* auf.",
+   "hintergrund": "koerper",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "zelle",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.26,
+     "anzahl": 6,
+     "muster": "kreis"
+    },
+    {
+     "name": "stern",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.2,
+     "effekt": "puls",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Nachmittags um vier strahlst du am *hellsten*.",
+   "vorlage": "umkreist",
+   "hintergrund": "orange",
+   "ding": "sonne",
+   "zahl": {
+    "text": "16 Uhr"
+   },
+   "typ": "frau",
+   "shirt": "lila"
+  },
+  {
+   "text": "Morgens bist du eine *Funzel*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "sonne",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "schrumpfen"
+    }
+   ]
+  },
+  {
+   "text": "Für deine Augen ist es *tausendmal* zu schwach.",
+   "vorlage": "winzig",
+   "hintergrund": "rot",
+   "ding": "auge",
+   "zahl": {
+    "text": "1000 ×"
+   },
+   "typ": "frau",
+   "shirt": "lila"
+  },
+  {
+   "text": "Darum hast du es nie *bemerkt*.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "kreis"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "denken",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ]
+   }
+  },
+  {
+   "text": "Mach also mal das Licht aus:",
+   "vorlage": "tanz",
+   "hintergrund": "dunkel",
+   "organ": "herz",
+   "typ": "frau"
+  }
+ ]
+}

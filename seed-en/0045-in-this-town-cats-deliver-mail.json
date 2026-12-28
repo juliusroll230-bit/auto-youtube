@@ -1,0 +1,271 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-cats-deliver-mail",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, cats deliver the mail 🐈",
+ "description": "Your letter comes today, never, or at 4 in the morning. Then mine stopped coming, so I followed the cat. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #cats #mail #letters #kittens",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "cats",
+  "mail",
+  "letters",
+  "kittens"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would your cat do with the mail?",
+ "thumb_text": [
+  "The mailman | is a cat",
+  "He ate my letter?"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-katzen-post",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, *cats* deliver the mail.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🐈",
+    "kamera": "nah",
+    "tiere": [
+     "katze"
+    ]
+   }
+  },
+  {
+   "text": "Your letter comes today. Or never. Or at 4 in the morning.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "✉️",
+    "text": "4 a.m."
+   }
+  },
+  {
+   "text": "Packages? They keep the *box*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "📦",
+    "text": "Mine now"
+   }
+  },
+  {
+   "text": "And bills get pushed off the table. On purpose.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "jubelt",
+    "objekt": "🧾",
+    "tiere": [
+     "katze"
+    ]
+   }
+  },
+  {
+   "text": "Nobody complains.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "cool",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Me? I wait for one letter a *week*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "steht",
+    "objekt": "✉️"
+   }
+  },
+  {
+   "text": "From my best friend Ben. He always draws me a dragon.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    }
+   }
+  },
+  {
+   "text": "I have 61 dragons. One wears a hat.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🐉",
+    "text": "Dragon no. 61"
+   }
+  },
+  {
+   "text": "Until one week, no letter came.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "📭"
+   }
+  },
+  {
+   "text": "One week. Two weeks. 6 weeks.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "📭",
+    "text": "6 weeks"
+   }
+  },
+  {
+   "text": "I asked our mail cat, *Mister Pickle*. He looked at the wall.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "denken",
+    "aktion": "denkt",
+    "objekt": "🧱",
+    "tiere": [
+     "katze"
+    ]
+   }
+  },
+  {
+   "text": "Maybe Ben forgot you.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "That night, I followed the cat.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🔦",
+    "tiere": [
+     "katze"
+    ]
+   }
+  },
+  {
+   "text": "Over a wall. Under a truck. Through 3 gardens.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "staunen",
+    "aktion": "faellt",
+    "objekt": "🌷"
+   }
+  },
+  {
+   "text": "To a tiny shed. And there were my letters, all in a *circle*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "✉️",
+    "text": "All six"
+   }
+  },
+  {
+   "text": "In the middle: five tiny kittens. Mister Pickle is a *mom*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🐱",
+    "text": "Five kittens"
+   }
+  },
+  {
+   "text": "That's when I realized: my letters were the *softest* bed in town!",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "I wrote to Ben: please send more paper. A lot.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "✏️"
+   }
+  },
+  {
+   "text": "He sent 40 dragons. The kittens love them.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🐉",
+    "text": "40 dragons"
+   }
+  },
+  {
+   "text": "Now a very small cat brings my mail. Almost to the door.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "✉️",
+    "tiere": [
+     "katze"
+    ]
+   }
+  },
+  {
+   "text": "Because in this town, cats deliver the mail, so if yours is late, remember:",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🐈",
+    "kamera": "nah",
+    "tiere": [
+     "katze"
+    ]
+   }
+  }
+ ]
+}

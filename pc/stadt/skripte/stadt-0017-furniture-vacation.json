@@ -1,0 +1,1774 @@
+{
+ "datei": "stadt-0017-furniture-vacation",
+ "titel": "In this town, the furniture goes on vacation 🪑",
+ "titel_b": "Where does your chair go in summer? 🪑",
+ "anfang_b": {
+  "satz": "Your *chair* just left for the beach."
+ },
+ "beschreibung": "Which piece of furniture would you miss the most?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "furniture",
+  "vacation",
+  "beach",
+  "summer"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, the furniture goes on *vacation*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      0.35,
+      -0.1,
+      0
+     ],
+     "mass": 1.1,
+     "bewegt": "huepft",
+     "dreh": -60
+    },
+    {
+     "was": "tisch",
+     "wo": [
+      1.1,
+      0.3,
+      0
+     ],
+     "mass": 0.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "koffer",
+     "wo": [
+      0.75,
+      -0.4,
+      0
+     ],
+     "mass": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Every July. The chairs. The tables. The *lamps*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "dinge": [
+    {
+     "was": "stuhl",
+     "wo": [
+      -1.4,
+      0,
+      0
+     ],
+     "mass": 1.1,
+     "bewegt": "huepft",
+     "dreh": 60
+    },
+    {
+     "was": "stuhl",
+     "wo": [
+      -0.7,
+      0.3,
+      0
+     ],
+     "mass": 1.1,
+     "bewegt": "huepft",
+     "dreh": 60
+    },
+    {
+     "was": "tisch",
+     "wo": [
+      0.15,
+      0.1,
+      0
+     ],
+     "mass": 0.9,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "laterne",
+     "wo": [
+      1.0,
+      0.3,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      1.6,
+      -0.1,
+      0
+     ],
+     "mass": 1.4,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "For two weeks, we all sit on the *floor*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "sitzt",
+     "gefuehl": "neutral",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "mann",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": [
+      0.6,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "topf",
+     "wo": [
+      0,
+      -0.35,
+      0
+     ],
+     "mass": 1.2
+    }
+   ]
+  },
+  {
+   "text": "And they send us *postcards*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brief",
+     "wo": [
+      0.6,
+      -0.1,
+      0.9
+     ],
+     "mass": 2.6,
+     "bewegt": "schwebt"
+    }
+   ]
+  },
+  {
+   "text": "Me? I love our old red *armchair*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.65,
+      0.05,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It *squeaks* when you tell a bad joke.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.75,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.6,
+      0.0,
+      0
+     ],
+     "mass": 1.05,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Until one summer, it didn't come *home*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "hinten"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "The table came. The lamps came. One. Two. *Nine*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.3,
+      0.3,
+      0
+     ],
+     "mass": 0.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "laterne",
+     "wo": [
+      1.0,
+      0.2,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "stuhl",
+     "wo": [
+      1.5,
+      -0.1,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft",
+     "dreh": -60
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "But no *armchair*.",
+   "ort": "zimmer",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Maybe it likes the *sea* more than you.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "ruft",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "kind"
+  },
+  {
+   "text": "So I walked. For three days. With a *cow*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "neutral",
+     "wo": [
+      -0.6,
+      -0.1
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuh",
+     "wo": [
+      0.75,
+      0.3,
+      0
+     ],
+     "mass": 1.2,
+     "bewegt": "huepft",
+     "dreh": 60
+    }
+   ]
+  },
+  {
+   "text": "And there it was. All alone in the *sand*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": [
+      -1.0,
+      -0.1
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.55,
+      0.2,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I said hello. It didn't *squeak*.",
+   "ort": "strand",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "That's when I realized: it was saving me a *seat*!",
+   "ort": "strand",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.75,
+      0.25,
+      0
+     ],
+     "mass": 0.95,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ]
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "So I sat down, and told my very *worst* joke.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      -0.12
+     ],
+     "blick": "vorne",
+     "z": 0.28
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.12,
+      0
+     ],
+     "mass": 1.15,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Squeak! Squeak! *SQUEAK*!",
+   "ort": "strand",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.4,
+      0.1,
+      0
+     ],
+     "mass": 1.15,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "bewegt": "huepft"
+    },
+    {
+     "was": "ente",
+     "wo": [
+      1.4,
+      -0.2,
+      0
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Now we go every July. *Together*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.75,
+      0.2,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "bewegt": "huepft"
+    },
+    {
+     "was": "koffer",
+     "wo": [
+      0,
+      -0.4,
+      0
+     ],
+     "mass": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, the furniture goes on vacation, and it always packs *me*",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.2,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -1.2,
+      0.2
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.8,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.95,
+        0.8,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.32,
+        0.75
+       ],
+       "groesse": [
+        0.95,
+        0.22,
+        0.85
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.32,
+        1.15
+       ],
+       "groesse": [
+        0.95,
+        0.24,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.5,
+        0,
+        0.46
+       ],
+       "groesse": [
+        0.2,
+        0.82,
+        0.42
+       ],
+       "farbe": "#8f1420"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        -0.06,
+        0.5
+       ],
+       "groesse": [
+        0.76,
+        0.68,
+        0.14
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        -0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.38,
+        0.3,
+        0.07
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.14
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "bewegt": "huepft"
+    },
+    {
+     "was": "stuhl",
+     "wo": [
+      1.6,
+      0.3,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "koffer",
+     "wo": [
+      0.2,
+      -0.4,
+      0
+     ],
+     "mass": 0.9
+    }
+   ]
+  }
+ ]
+}

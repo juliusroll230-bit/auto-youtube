@@ -1,0 +1,723 @@
+{
+ "datei": "schief-0024-spielen-macht-klein",
+ "titel": "Hier wirst du beim Spielen wieder ein Kind 🧸",
+ "titel_b": "Was passiert, wenn Erwachsene wieder spielen? 🧸",
+ "anfang_b": {
+  "satz": "Wann hast du zuletzt so richtig *gespielt*?"
+ },
+ "beschreibung": "Was hast du als Kind am liebsten gespielt?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "spielen",
+  "opa",
+  "kindheit"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "warm",
+ "frage": "Was hast du als Kind am liebsten gespielt?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "chef": {
+   "jacke": "#3b3350",
+   "hose": "#2a2438",
+   "haut": "#efc2a0",
+   "haarfarbe": "grau",
+   "haare": "kurz",
+   "hut": "zylinder",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.86
+  },
+  "chefk": {
+   "jacke": "#3b3350",
+   "hose": "#2a2438",
+   "haut": "#efc2a0",
+   "haarfarbe": "#7a4a2a",
+   "haare": "kurz",
+   "hut": "zylinder",
+   "groesse": "kind",
+   "stimme": 1.2
+  },
+  "opa": {
+   "jacke": "#6b7f5a",
+   "hose": "#4a4038",
+   "haarfarbe": "#d9d9d9",
+   "haare": "kurz",
+   "bart": true,
+   "brille": true,
+   "stimme": 0.8
+  },
+  "opak": {
+   "jacke": "#6b7f5a",
+   "hose": "#4a4038",
+   "haarfarbe": "#7a4a2a",
+   "haare": "locken",
+   "brille": true,
+   "groesse": "kind",
+   "stimme": 1.2
+  },
+  "polizei": {
+   "jacke": "blau",
+   "hose": "#23305a",
+   "hut": "polizei",
+   "haarfarbe": "schwarz",
+   "haare": "kurz",
+   "groesse": "kind"
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt macht *Spielen* dich wieder zum Kind.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chefk",
+     "tut": "springt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "polizei",
+     "tut": "springt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      0.05,
+      -0.3,
+      0.6
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 1,
+   "klang": "puff",
+   "effekt": "konfetti"
+  },
+  {
+   "text": "Eben noch ein Chef mit Bart.",
+   "ort": "amt",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "wuetend"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schreibtisch",
+     "wo": [
+      0.0,
+      0.6
+     ],
+     "mass": 1.0
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Puff! *Sechs* Jahre alt.",
+   "ort": "amt",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chefk",
+     "tut": "jubelt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      0.7,
+      -0.2,
+      0.4
+     ],
+     "mass": 1.7,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 0,
+   "klang": "puff",
+   "effekt": "staub"
+  },
+  {
+   "text": "Die Polizei spielt den ganzen Tag *Fangen*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "polizei",
+     "tut": "rennt",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    },
+    {
+     "wer": "kind",
+     "tut": "rennt",
+     "wo": [
+      0.2,
+      0.3
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    }
+   ],
+   "menge": {
+    "n": 5,
+    "tut": [
+     "rennt"
+    ]
+   }
+  },
+  {
+   "text": "Ich? Ich habe *aufgehört* damit.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "neutral"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Zu viel zu tun. Zu lange *Listen*.",
+   "ort": "buero",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "papierstapel",
+     "wo": [
+      0.5,
+      0
+     ],
+     "mass": 1.5
+    },
+    {
+     "was": "papierstapel",
+     "wo": [
+      1.1,
+      0.2
+     ],
+     "mass": 2.0
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Bis Opa nur noch am *Fenster* saß.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "sitzt",
+     "wo": [
+      -0.2,
+      0
+     ],
+     "gefuehl": "traurig",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "fenster",
+     "wo": [
+      0.95,
+      0.5,
+      0.6
+     ],
+     "mass": 1.2
+    }
+   ],
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Einen Tag. Eine Woche. *Zehn* Wochen.",
+   "ort": "zimmer",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "sitzt",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.95,
+      0.4,
+      1.2
+     ],
+     "mass": 1.3,
+     "bewegt": "dreht"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Kein Kuchen half. Kein Witz.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traegt",
+     "wo": [
+      -0.75,
+      0
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts",
+     "traegt": {
+      "was": "kuchen",
+      "wo": "arm",
+      "mass": 1.0
+     }
+    },
+    {
+     "wer": "opa",
+     "tut": "schuettelt",
+     "wo": [
+      0.65,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "„Zum Spielen bin ich zu *alt*.“",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "traurig",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "opa",
+   "leute": 0
+  },
+  {
+   "text": "Da fiel mir eine *Murmel* aus der Tasche.",
+   "ort": "zimmer",
+   "kamera": "unten",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": [
+      -0.4,
+      0.2
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.24,
+        0.24,
+        0.24
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.05,
+        0.13
+       ],
+       "groesse": [
+        0.14,
+        0.18,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      0.45,
+      -0.5,
+      0
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 0,
+   "klang": "klopf"
+  },
+  {
+   "text": "Sie rollte. Genau vor seinen Fuß.",
+   "ort": "zimmer",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "schaut",
+     "wo": [
+      0,
+      0.1
+     ],
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.24,
+        0.24,
+        0.24
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.05,
+        0.13
+       ],
+       "groesse": [
+        0.14,
+        0.18,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      0.1,
+      -0.6,
+      0
+     ],
+     "mass": 1.5
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Opa sah sie an. Opa *schnippte*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opa",
+     "tut": "kniet",
+     "wo": [
+      -0.35,
+      0
+     ],
+     "gefuehl": "schlau",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.24,
+        0.24,
+        0.24
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.05,
+        0.13
+       ],
+       "groesse": [
+        0.14,
+        0.18,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      0.6,
+      -0.2,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "geht_weg"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Er hat nur auf *jemanden* gewartet!",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "wendung": true,
+   "leute": 0
+  },
+  {
+   "text": "Puff! Da stand ein Junge mit Opas *Brille*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opak",
+     "tut": "jubelt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 0,
+   "klang": "puff",
+   "effekt": "staub"
+  },
+  {
+   "text": "Wir bauten eine Burg, bis es dunkel war.",
+   "ort": "wiese",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "opak",
+     "tut": "klatscht",
+     "wo": [
+      -0.95,
+      -0.1
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      1.0,
+      -0.1
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kiste",
+     "wo": [
+      -0.3,
+      0.2
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "kiste",
+     "wo": [
+      0.3,
+      0.2
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "kiste",
+     "wo": [
+      0,
+      0.2,
+      0.5
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "fahne",
+     "wo": [
+      0,
+      0.2,
+      1.0
+     ],
+     "mass": 0.8
+    }
+   ],
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Heute steht nur noch ein Wort auf meiner Liste.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "wo": [
+      -0.65,
+      0
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schild",
+     "wo": [
+      0.55,
+      0
+     ],
+     "mass": 1.3,
+     "text": "SPIELEN"
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "In dieser Stadt macht Spielen dich wieder zum Kind, und Opa fängt immer *an*",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "opak",
+     "tut": "springt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "springt",
+     "wo": [
+      0.3,
+      0.2
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "chefk",
+     "tut": "springt",
+     "wo": [
+      1.1,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      1.75,
+      0.1,
+      0.2
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    }
+   ],
+   "leute": 2,
+   "effekt": "konfetti"
+  }
+ ]
+}

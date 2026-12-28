@@ -1,0 +1,628 @@
+{
+ "datei": "durchblick-0018-du-bist-radioaktiv",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Du bist ein kleines bisschen radioaktiv",
+ "titel_b": "Warum ist jeder Mensch ein bisschen radioaktiv?",
+ "beschreibung": "Im Körper eines Erwachsenen zerfallen rund 9.000 Atome pro Sekunde, vor allem Kalium aus dem Essen. Das ist ganz normal. Vereinfacht dargestellt. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "körper",
+  "physik",
+  "radioaktivität",
+  "kalium",
+  "banane",
+  "atome"
+ ],
+ "frage": "Welches Obst isst du am liebsten?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum ist *jeder* Mensch radioaktiv?"
+ },
+ "quellen": [
+  "https://www.lfu.bayern.de/buerger/doc/uw_56_radioaktivitaet_strahlung_grundbegriffe.pdf",
+  "https://www.fs-ev.org/fileadmin/user_upload/93_Oeff.-Arbeit/StrahlenschutzKompakt/Kompakte_2026/SK08_Lebensmittel_2026.pdf",
+  "https://utopia.de/ratgeber/radioaktive-bananen-kann-man-bananen-bedenkenlos-essen_487168/"
+ ],
+ "schnitte": [
+  {
+   "text": "Du bist *radioaktiv*!",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "erschrecken",
+    "shirt": "blau",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "ausrufezeichen",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.45,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Ja, genau *du*.",
+   "vorlage": "verwandlung",
+   "hintergrund": "blau",
+   "organ": "herz",
+   "typ": "mann"
+  },
+  {
+   "text": "In dir zerfallen *neuntausend* Atome pro Sekunde!",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.1,
+     "effekt": "wirbeln",
+     "anzahl": 22,
+     "muster": "schwarm",
+     "farbe": "gelb"
+    }
+   ],
+   "zahl": {
+    "von": 0,
+    "bis": 9000
+   }
+  },
+  {
+   "text": "Musst du jetzt zum Arzt?",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "fragen",
+    "shirt": "blau",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Nein, so geht es *jedem* Menschen.",
+   "vorlage": "umkreist",
+   "hintergrund": "lila",
+   "ding": "haken",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Schuld ist dein *Essen*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "apfel",
+     "ort": [
+      -0.35,
+      0.9
+     ],
+     "groesse": 0.35,
+     "effekt": "huepfen"
+    },
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.131,
+       "ort": [
+        -0.205,
+        0,
+        0.909
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.156,
+       "ort": [
+        -0.272,
+        0,
+        0.873
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.178,
+       "ort": [
+        -0.332,
+        0,
+        0.826
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.199,
+       "ort": [
+        -0.382,
+        0,
+        0.769
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.217,
+       "ort": [
+        -0.423,
+        0,
+        0.703
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.232,
+       "ort": [
+        -0.451,
+        0,
+        0.631
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.244,
+       "ort": [
+        -0.467,
+        0,
+        0.554
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.25,
+       "ort": [
+        -0.469,
+        0,
+        0.476
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.244,
+       "ort": [
+        -0.459,
+        0,
+        0.399
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.232,
+       "ort": [
+        -0.435,
+        0,
+        0.324
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.217,
+       "ort": [
+        -0.399,
+        0,
+        0.256
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.199,
+       "ort": [
+        -0.353,
+        0,
+        0.195
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.178,
+       "ort": [
+        -0.296,
+        0,
+        0.144
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.156,
+       "ort": [
+        -0.232,
+        0,
+        0.103
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.131,
+       "ort": [
+        -0.162,
+        0,
+        0.076
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.12,
+       "ort": [
+        -0.12,
+        0,
+        0.98
+       ],
+       "farbe": "braun"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.11,
+       "ort": [
+        -0.1,
+        0,
+        0.06
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "ort": [
+      0,
+      1.1
+     ],
+     "groesse": 0.45,
+     "effekt": "huepfen"
+    },
+    {
+     "name": "pizza",
+     "ort": [
+      0.36,
+      0.9
+     ],
+     "groesse": 0.36,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Darin steckt *Kalium*, und das brauchst du.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "tuerkis",
+   "ding": "apfel",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Ein winziger Teil davon ist nicht *stabil*.",
+   "hintergrund": "koerper",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.9
+     ],
+     "groesse": 0.16,
+     "anzahl": 10,
+     "muster": "kreis",
+     "farbe": "weiss"
+    },
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.92
+     ],
+     "groesse": 0.2,
+     "effekt": "zittern",
+     "farbe": "rot"
+    }
+   ]
+  },
+  {
+   "text": "Irgendwann *zerspringt* so ein Atom.",
+   "vorlage": "explosion",
+   "hintergrund": "rot",
+   "ding": "kugel",
+   "farbe": "gelb"
+  },
+  {
+   "text": "Auch jede Banane strahlt *deshalb*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "zeigen",
+    "shirt": "blau",
+    "x": -0.3
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kugel",
+       "masse": 0.131,
+       "ort": [
+        -0.205,
+        0,
+        0.909
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.156,
+       "ort": [
+        -0.272,
+        0,
+        0.873
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.178,
+       "ort": [
+        -0.332,
+        0,
+        0.826
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.199,
+       "ort": [
+        -0.382,
+        0,
+        0.769
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.217,
+       "ort": [
+        -0.423,
+        0,
+        0.703
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.232,
+       "ort": [
+        -0.451,
+        0,
+        0.631
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.244,
+       "ort": [
+        -0.467,
+        0,
+        0.554
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.25,
+       "ort": [
+        -0.469,
+        0,
+        0.476
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.244,
+       "ort": [
+        -0.459,
+        0,
+        0.399
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.232,
+       "ort": [
+        -0.435,
+        0,
+        0.324
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.217,
+       "ort": [
+        -0.399,
+        0,
+        0.256
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.199,
+       "ort": [
+        -0.353,
+        0,
+        0.195
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.178,
+       "ort": [
+        -0.296,
+        0,
+        0.144
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.156,
+       "ort": [
+        -0.232,
+        0,
+        0.103
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.131,
+       "ort": [
+        -0.162,
+        0,
+        0.076
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.12,
+       "ort": [
+        -0.12,
+        0,
+        0.98
+       ],
+       "farbe": "braun"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.11,
+       "ort": [
+        -0.1,
+        0,
+        0.06
+       ],
+       "farbe": "braun"
+      }
+     ],
+     "ort": [
+      0.4,
+      1.1
+     ],
+     "groesse": 0.55,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Machen dich zehn Bananen jetzt *gefährlich*?",
+   "vorlage": "verfolgung",
+   "hintergrund": "gruen",
+   "ding": "kugel",
+   "farbe": "gelb",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Nein, dein Körper behält nur das *Nötige*.",
+   "vorlage": "fuellen",
+   "hintergrund": "orange",
+   "prozent": 60,
+   "stoff": "gelb",
+   "typ": "mann"
+  },
+  {
+   "text": "Den Rest wirft er raus.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "winken",
+    "shirt": "blau",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.14,
+     "effekt": "wirbeln",
+     "anzahl": 6,
+     "muster": "schwarm",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Also sag es beim nächsten *Obstsalat* weiter:",
+   "vorlage": "tanz",
+   "hintergrund": "dunkel",
+   "organ": "magen",
+   "typ": "mann"
+  }
+ ]
+}

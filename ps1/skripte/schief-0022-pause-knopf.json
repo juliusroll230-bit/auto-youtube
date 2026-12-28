@@ -1,0 +1,1303 @@
+{
+ "datei": "schief-0022-pause-knopf",
+ "titel": "Hier hat jeder einen Pause-Knopf ⏸️",
+ "titel_b": "Was wäre, wenn du alle anhalten könntest? ⏸️",
+ "anfang_b": {
+  "satz": "Was würdest du tun, wenn du alle *anhalten* könntest?"
+ },
+ "beschreibung": "Wann hättest du gern einen Pause-Knopf?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "pause",
+  "knopf",
+  "freundschaft"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "mint",
+ "frage": "Wann hättest du gern einen Pause-Knopf?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "keiner",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92,
+   "haare": "kurz"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt hat jeder einen *Pause-Knopf*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    },
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "menge": {
+    "n": 7,
+    "tut": [
+     "geht",
+     "winkt"
+    ],
+    "traegt": {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.04
+       ],
+       "groesse": [
+        0.28,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.13
+       ],
+       "groesse": [
+        0.2,
+        0.2,
+        0.14
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": "kopf",
+     "mass": 0.55
+    }
+   },
+   "klang": "blop",
+   "kamera2": "ganz"
+  },
+  {
+   "text": "Der Knopf sitzt oben auf dem Kopf.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "Klick. Und du stehst *still*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "gefuehl": "schlau",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    },
+    {
+     "wer": "mann",
+     "tut": "steht",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "neutral",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "effekt": "grau",
+   "klang": "blop",
+   "leute": 0
+  },
+  {
+   "text": "Die Lehrer lieben ihn.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "sitzt",
+     "wo": [
+      -0.8,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "menge": {
+    "n": 5,
+    "tut": [
+     "steht"
+    ],
+    "form": "reihe",
+    "traegt": {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.04
+       ],
+       "groesse": [
+        0.28,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.13
+       ],
+       "groesse": [
+        0.2,
+        0.2,
+        0.14
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": "kopf",
+     "mass": 0.55
+    }
+   }
+  },
+  {
+   "text": "Ich? Ich drücke meinen jeden *Morgen*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schlaeft",
+     "wo": [
+      -0.1,
+      -0.2
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bett",
+     "wo": [
+      0.95,
+      0.7
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      -1.05,
+      0.3,
+      0.9
+     ],
+     "mass": 1.2,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "morgen",
+   "klang": "klingel",
+   "leute": 0
+  },
+  {
+   "text": "Nur fünf Minuten. Dann noch *fünf*.",
+   "ort": "zimmer",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schlaeft",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.85,
+      0.3,
+      0.3
+     ],
+     "mass": 1.4,
+     "bewegt": "dreht"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Bis mein Knopf eines Tages *klemmte*.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    }
+   ],
+   "klang": "dumpf",
+   "leute": 0
+  },
+  {
+   "text": "Ich stand da wie ein Besen.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      -0.3,
+      0
+     ],
+     "gefuehl": "schock",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "besen",
+     "wo": [
+      0.55,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "leute": 2
+  },
+  {
+   "text": "Eine Stunde. Einen Tag. Eine *Woche*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "licht": "nacht",
+   "effekt": "schnee",
+   "leute": 0
+  },
+  {
+   "text": "Bald hingen Hüte und Schirme an mir.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "neutral",
+     "traegt": {
+      "was": "hut",
+      "wo": "kopf",
+      "mass": 1.8
+     }
+    },
+    {
+     "wer": "mann",
+     "tut": "geht",
+     "wo": [
+      1.1,
+      0.2
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      -0.62,
+      -0.1,
+      0.55
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "koffer",
+     "wo": [
+      0.55,
+      -0.35
+     ],
+     "mass": 1.0
+    }
+   ],
+   "leute": 1
+  },
+  {
+   "text": "„Oh, ein neuer *Hutständer*!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "wo": "rechts",
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "links",
+     "gefuehl": "traurig",
+     "traegt": {
+      "was": "hut",
+      "wo": "kopf",
+      "mass": 1.8
+     }
+    }
+   ],
+   "sagt": "oma",
+   "leute": 0
+  },
+  {
+   "text": "Zum ersten Mal sah ich richtig hin.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "neutral",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Den Bäcker, der heimlich *tanzt*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "tanzt",
+     "wo": "mitte",
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "broetchen",
+     "wo": [
+      0.85,
+      -0.1,
+      0.9
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "broetchen",
+     "wo": [
+      -0.85,
+      -0.1,
+      1.2
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    }
+   ],
+   "licht": "morgen",
+   "leute": 0
+  },
+  {
+   "text": "Das Kind, das jeden Tag auf mich *wartet*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": [
+      0.55,
+      -0.1
+     ],
+     "gefuehl": "traurig",
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      -0.45,
+      0.1
+     ],
+     "gefuehl": "schock",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "ball",
+     "wo": [
+      1.15,
+      -0.2
+     ],
+     "mass": 1.5
+    }
+   ],
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Pause ist nur zu *zweit* schön!",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "schock",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    }
+   ],
+   "wendung": true,
+   "licht": "abend",
+   "leute": 0
+  },
+  {
+   "text": "Klick! Das Kind hatte Butter geholt.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "springt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    }
+   ],
+   "klang": "blop",
+   "effekt": "konfetti",
+   "leute": 0
+  },
+  {
+   "text": "Heute drücken wir jeden Sonntag. Alle *zusammen*.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    },
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": [
+      0.4,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      -0.05,
+      -0.45
+     ],
+     "mass": 1.4
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": [
+     "sitzt"
+    ],
+    "form": "kreis",
+    "traegt": {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.04
+       ],
+       "groesse": [
+        0.28,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.13
+       ],
+       "groesse": [
+        0.2,
+        0.2,
+        0.14
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": "kopf",
+     "mass": 0.55
+    }
+   }
+  },
+  {
+   "text": "In dieser Stadt hat jeder einen Pause-Knopf, aber keiner drückt ihn *allein*",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.24000000000000002
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.33
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.5
+     }
+    },
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "wo": [
+      0.5,
+      0
+     ],
+     "gefuehl": "froh",
+     "traegt": {
+      "teile": [
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.04
+        ],
+        "groesse": [
+         0.28,
+         0.28,
+         0.08
+        ],
+        "farbe": "weiss"
+       },
+       {
+        "form": "zylinder",
+        "pos": [
+         0,
+         0,
+         0.13
+        ],
+        "groesse": [
+         0.2,
+         0.2,
+         0.14
+        ],
+        "farbe": "rot"
+       }
+      ],
+      "wo": "kopf",
+      "mass": 0.55
+     }
+    }
+   ],
+   "menge": {
+    "n": 6,
+    "tut": [
+     "winkt"
+    ],
+    "traegt": {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.04
+       ],
+       "groesse": [
+        0.28,
+        0.28,
+        0.08
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.13
+       ],
+       "groesse": [
+        0.2,
+        0.2,
+        0.14
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": "kopf",
+     "mass": 0.55
+    }
+   }
+  }
+ ]
+}

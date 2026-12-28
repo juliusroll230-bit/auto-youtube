@@ -1,0 +1,2521 @@
+{
+ "datei": "nische-0016-megalodon",
+ "titel": "This shark's baby was twice your size 🦈",
+ "titel_b": "How big was the megalodon, really? 🦈",
+ "anfang_b": {
+  "satz": "How *big* was the megalodon, really?",
+  "haken": "How big was the megalodon?"
+ },
+ "haken": "Its baby was twice your size",
+ "haken_satz": "Even its *baby* was twice your size.",
+ "variante_von": "nische-0002-space-rocks",
+ "beschreibung": "From a golf ball to the megalodon, a giant shark that died out about 3.6 million years ago. A 2025 study says it may have reached up to 24.3 meters. All sharks are shown standing up, so you can compare lengths with heights.\n\nWould you still go swimming?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: DePaul University, National Geographic, Natural History Museum, Live Science.",
+ "tags": [
+  "megalodon",
+  "shark",
+  "great white shark",
+  "whale shark",
+  "prehistoric",
+  "size comparison",
+  "3d comparison",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "nacht",
+ "musik": "tension",
+ "tempo": 0.88,
+ "quellen": [
+  "https://www.depaul.edu/news/megalodon-study-2025",
+  "https://www.eurekalert.org/news-releases/1075419",
+  "https://www.nationalgeographic.com/science/article/megalodon-shark-bigger-size-slim-fossil",
+  "https://www.nhm.ac.uk/discover/megalodon--the-truth-about-the-largest-shark-that-ever-lived.html",
+  "https://www.livescience.com/63361-megalodon-facts.html",
+  "https://www.sciencefocus.com/nature/megalodon-shark"
+ ],
+ "dinge": [
+  {
+   "name": "Golf ball",
+   "meter": 0.043,
+   "groesse_text": "4.3 cm",
+   "satz": "A golf ball. Remember this *size*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": 1.0,
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.283,
+      -0.072,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.225,
+      -0.186,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.125,
+      -0.264,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.292,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.124,
+      -0.264,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.225,
+      -0.186,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.283,
+      -0.073,
+      0.132
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.371,
+      -0.179,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.26,
+      -0.321,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.098,
+      -0.401,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.082,
+      -0.404,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.246,
+      -0.331,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.364,
+      -0.195,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.412,
+      -0.021,
+      0.275
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.453,
+      -0.116,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.361,
+      -0.298,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2,
+      -0.423,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.468,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.199,
+      -0.423,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.36,
+      -0.298,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.453,
+      -0.116,
+      0.453
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.404,
+      -0.195,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.283,
+      -0.349,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.107,
+      -0.436,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.089,
+      -0.44,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.268,
+      -0.36,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.396,
+      -0.212,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.448,
+      -0.023,
+      0.639
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.348,
+      -0.089,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.277,
+      -0.229,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.153,
+      -0.325,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.0,
+      -0.359,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.153,
+      -0.325,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.277,
+      -0.229,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.348,
+      -0.089,
+      0.803
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.192,
+      -0.093,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.134,
+      -0.166,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.051,
+      -0.207,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.042,
+      -0.209,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.127,
+      -0.171,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.188,
+      -0.101,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.213,
+      -0.011,
+      0.919
+     ],
+     "groesse": 0.09,
+     "farbe": "hellgrau"
+    }
+   ]
+  },
+  {
+   "name": "Megalodon tooth",
+   "meter": 0.18,
+   "groesse_text": "18 cm",
+   "satz": "Because this is *one* tooth.",
+   "teile": [
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      0,
+      1.35
+     ],
+     "groesse": [
+      1.75,
+      0.55,
+      2.1
+     ],
+     "farbe": "#d9d2bd"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      -0.06,
+      1.32
+     ],
+     "groesse": [
+      1.35,
+      0.5,
+      1.8
+     ],
+     "farbe": "#efe9d6"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.5,
+      0,
+      0.32
+     ],
+     "groesse": [
+      0.95,
+      0.6,
+      0.72
+     ],
+     "farbe": "#7a5a3c",
+     "dreh": [
+      0,
+      18,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      0,
+      0.32
+     ],
+     "groesse": [
+      0.95,
+      0.6,
+      0.72
+     ],
+     "farbe": "#7a5a3c",
+     "dreh": [
+      0,
+      -18,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      1.1,
+      0.58,
+      0.5
+     ],
+     "farbe": "#8a6846"
+    }
+   ]
+  },
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "This is you, next to that *tooth*. Relax.",
+   "was": "mensch"
+  },
+  {
+   "name": "Megalodon baby",
+   "meter": 3.6,
+   "groesse_text": "3.6 m long",
+   "satz": "This one was just *born*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      5.6
+     ],
+     "groesse": [
+      1.9,
+      1.5,
+      8.6
+     ],
+     "farbe": "#6f8396"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.28,
+      -0.16,
+      5.7
+     ],
+     "groesse": [
+      1.5,
+      1.35,
+      7.6
+     ],
+     "farbe": "#dfe7ec"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.1,
+      0,
+      1.9
+     ],
+     "groesse": [
+      1.05,
+      0.8,
+      3.8
+     ],
+     "farbe": "#6f8396",
+     "dreh": [
+      180,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      1.35,
+      0,
+      5.5
+     ],
+     "groesse": [
+      1.5,
+      0.28,
+      1.9
+     ],
+     "farbe": "#6f8396",
+     "dreh": [
+      0,
+      62,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -1.35,
+      -0.25,
+      6.0
+     ],
+     "groesse": [
+      1.0,
+      0.24,
+      2.4
+     ],
+     "farbe": "#6f8396",
+     "dreh": [
+      0,
+      -122,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.62,
+      0,
+      2.6
+     ],
+     "groesse": [
+      0.5,
+      0.18,
+      0.8
+     ],
+     "farbe": "#6f8396",
+     "dreh": [
+      0,
+      70,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.95,
+      0,
+      0.55
+     ],
+     "groesse": [
+      0.75,
+      0.25,
+      2.5
+     ],
+     "farbe": "#6f8396",
+     "dreh": [
+      0,
+      118,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.6,
+      0,
+      0.75
+     ],
+     "groesse": [
+      0.6,
+      0.22,
+      1.7
+     ],
+     "farbe": "#6f8396",
+     "dreh": [
+      0,
+      -112,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.12,
+      -0.62,
+      8.55
+     ],
+     "groesse": [
+      0.3,
+      0.2,
+      0.3
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.16,
+      -0.72,
+      8.6
+     ],
+     "groesse": [
+      0.09,
+      0.06,
+      0.09
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      7.2
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      6.96
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      6.720000000000001
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      6.48
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Great white shark",
+   "meter": 6.0,
+   "groesse_text": "6 m long",
+   "satz": "Today's *great* white. Great? Wait.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      5.6
+     ],
+     "groesse": [
+      1.9,
+      1.5,
+      8.6
+     ],
+     "farbe": "#7f93a6"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.28,
+      -0.16,
+      5.7
+     ],
+     "groesse": [
+      1.5,
+      1.35,
+      7.6
+     ],
+     "farbe": "#eef2f4"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.1,
+      0,
+      1.9
+     ],
+     "groesse": [
+      1.05,
+      0.8,
+      3.8
+     ],
+     "farbe": "#7f93a6",
+     "dreh": [
+      180,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      1.35,
+      0,
+      5.5
+     ],
+     "groesse": [
+      1.5,
+      0.28,
+      1.9
+     ],
+     "farbe": "#7f93a6",
+     "dreh": [
+      0,
+      62,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -1.35,
+      -0.25,
+      6.0
+     ],
+     "groesse": [
+      1.0,
+      0.24,
+      2.4
+     ],
+     "farbe": "#7f93a6",
+     "dreh": [
+      0,
+      -122,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.62,
+      0,
+      2.6
+     ],
+     "groesse": [
+      0.5,
+      0.18,
+      0.8
+     ],
+     "farbe": "#7f93a6",
+     "dreh": [
+      0,
+      70,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.95,
+      0,
+      0.55
+     ],
+     "groesse": [
+      0.75,
+      0.25,
+      2.5
+     ],
+     "farbe": "#7f93a6",
+     "dreh": [
+      0,
+      118,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.6,
+      0,
+      0.75
+     ],
+     "groesse": [
+      0.6,
+      0.22,
+      1.7
+     ],
+     "farbe": "#7f93a6",
+     "dreh": [
+      0,
+      -112,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.12,
+      -0.62,
+      8.55
+     ],
+     "groesse": [
+      0.3,
+      0.2,
+      0.3
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.16,
+      -0.72,
+      8.6
+     ],
+     "groesse": [
+      0.09,
+      0.06,
+      0.09
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      7.2
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      6.96
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      6.720000000000001
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.12,
+      -0.76,
+      6.48
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.42,
+      -0.52,
+      8.15
+     ],
+     "groesse": [
+      0.62,
+      0.7,
+      1.35
+     ],
+     "farbe": "#7a1f27",
+     "dreh": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.62,
+      -0.9,
+      8.68
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.575,
+      -0.9,
+      8.48
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.53,
+      -0.9,
+      8.28
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.485,
+      -0.9,
+      8.08
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.44,
+      -0.9,
+      7.88
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.395,
+      -0.9,
+      7.68
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.12,
+      -0.92,
+      8.6
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.13999999999999999,
+      -0.92,
+      8.4
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.16,
+      -0.92,
+      8.2
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.18,
+      -0.92,
+      8.0
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.2,
+      -0.92,
+      7.8
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Whale shark",
+   "meter": 18.8,
+   "groesse_text": "18.8 m long",
+   "satz": "The biggest fish *alive* today. Totally harmless.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      5.6
+     ],
+     "groesse": [
+      2.1849999999999996,
+      1.7249999999999999,
+      8.6
+     ],
+     "farbe": "#2f5570"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.322,
+      -0.16,
+      5.7
+     ],
+     "groesse": [
+      1.7249999999999999,
+      1.5525,
+      7.6
+     ],
+     "farbe": "#9fb7c4"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.1,
+      0,
+      1.9
+     ],
+     "groesse": [
+      1.2075,
+      0.9199999999999999,
+      3.8
+     ],
+     "farbe": "#2f5570",
+     "dreh": [
+      180,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      1.5525,
+      0,
+      5.5
+     ],
+     "groesse": [
+      1.5,
+      0.28,
+      1.9
+     ],
+     "farbe": "#2f5570",
+     "dreh": [
+      0,
+      62,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -1.5525,
+      -0.25,
+      6.0
+     ],
+     "groesse": [
+      1.0,
+      0.24,
+      2.4
+     ],
+     "farbe": "#2f5570",
+     "dreh": [
+      0,
+      -122,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.713,
+      0,
+      2.6
+     ],
+     "groesse": [
+      0.5,
+      0.18,
+      0.8
+     ],
+     "farbe": "#2f5570",
+     "dreh": [
+      0,
+      70,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.95,
+      0,
+      0.55
+     ],
+     "groesse": [
+      0.75,
+      0.25,
+      2.5
+     ],
+     "farbe": "#2f5570",
+     "dreh": [
+      0,
+      118,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.6,
+      0,
+      0.75
+     ],
+     "groesse": [
+      0.6,
+      0.22,
+      1.7
+     ],
+     "farbe": "#2f5570",
+     "dreh": [
+      0,
+      -112,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.13799999999999998,
+      -0.713,
+      8.55
+     ],
+     "groesse": [
+      0.3,
+      0.2,
+      0.3
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.184,
+      -0.828,
+      8.6
+     ],
+     "groesse": [
+      0.09,
+      0.06,
+      0.09
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.13799999999999998,
+      -0.8739999999999999,
+      7.2
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.13799999999999998,
+      -0.8739999999999999,
+      6.96
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.13799999999999998,
+      -0.8739999999999999,
+      6.720000000000001
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.13799999999999998,
+      -0.8739999999999999,
+      6.48
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.26941380907440254,
+      -0.7804016933974997,
+      3.98019483713297
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3645803745998987,
+      -0.8053939452119079,
+      4.74573996597886
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.05963105160694643,
+      -0.8632762714292541,
+      6.229177763826714
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.24951942842803873,
+      -0.6090187266085791,
+      2.67637435101827
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1294389605643715,
+      -0.8128502147167131,
+      4.1042532831024445
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.154647475845317,
+      -0.6561205014518651,
+      8.374740045960685
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.2214568934312718,
+      -0.7686801151749926,
+      7.451476417391456
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.10898836604013812,
+      -0.85769878029398,
+      6.30659521515614
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5370932495056154,
+      -0.7483510502958182,
+      6.282191818054093
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5307812162749965,
+      -0.763885200210052,
+      5.634451020223148
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.05516709913476012,
+      -0.8537538630961722,
+      6.494186557143637
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3104134148754655,
+      -0.7883503396123503,
+      6.997735428463541
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.03327507192286294,
+      -0.8356687074221909,
+      4.347352425191132
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.20811728632152934,
+      -0.7533743197744037,
+      7.620057974477886
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.48220909204261475,
+      -0.7473859174574262,
+      6.769178759581658
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5081498682342046,
+      -0.7380673191621376,
+      6.7419510049449745
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.4939786998583583,
+      -0.7661114599564203,
+      4.890787743204315
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.6122360625734413,
+      -0.7187862361410141,
+      5.178802125094412
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.05238766072459784,
+      -0.7618239827977404,
+      7.697426629960642
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.09633062001965029,
+      -0.745592663206536,
+      3.3886193891638796
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.15551075274420845,
+      -0.6849593770978794,
+      8.199784805609578
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.20142844944075228,
+      -0.8492783286986892,
+      6.234560087027464
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.28589298342710634,
+      -0.8434612007728555,
+      5.542009306208546
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.34437178173778166,
+      -0.8059329550221701,
+      4.635280834867045
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5966143999174556,
+      -0.727892988176815,
+      5.988660399227154
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.537087805857795,
+      -0.735895291613431,
+      6.555496392482807
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.4287170526592642,
+      -0.6974106796431518,
+      7.567123285101184
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1113210419940685,
+      -0.8502772498553249,
+      6.493386544542606
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.41430142860981095,
+      -0.7001001271788826,
+      7.591697692074357
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.22885602874040356,
+      -0.7223037192767884,
+      7.847236710170973
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1302133766516065,
+      -0.8362542193898148,
+      6.740138717010357
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.26603839380820365,
+      -0.7623867351225833,
+      7.423325995585456
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.04879186980346251,
+      -0.8290756176928353,
+      4.2527532795199905
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.43023463076743595,
+      -0.6984670664756573,
+      7.5528664328515465
+     ],
+     "groesse": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Megalodon",
+   "meter": 24.3,
+   "groesse_text": "up to 24.3 m long",
+   "satz": "And this one probably ate *whales*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      5.6
+     ],
+     "groesse": [
+      2.4699999999999998,
+      1.9500000000000002,
+      8.6
+     ],
+     "farbe": "#8593a3"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.36400000000000005,
+      -0.16,
+      5.7
+     ],
+     "groesse": [
+      1.9500000000000002,
+      1.7550000000000001,
+      7.6
+     ],
+     "farbe": "#eef2f4"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.1,
+      0,
+      1.9
+     ],
+     "groesse": [
+      1.3650000000000002,
+      1.04,
+      3.8
+     ],
+     "farbe": "#8593a3",
+     "dreh": [
+      180,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      1.7550000000000001,
+      0,
+      5.5
+     ],
+     "groesse": [
+      1.5,
+      0.28,
+      1.9
+     ],
+     "farbe": "#8593a3",
+     "dreh": [
+      0,
+      62,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -1.7550000000000001,
+      -0.25,
+      6.0
+     ],
+     "groesse": [
+      1.0,
+      0.24,
+      2.4
+     ],
+     "farbe": "#8593a3",
+     "dreh": [
+      0,
+      -122,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.806,
+      0,
+      2.6
+     ],
+     "groesse": [
+      0.5,
+      0.18,
+      0.8
+     ],
+     "farbe": "#8593a3",
+     "dreh": [
+      0,
+      70,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.95,
+      0,
+      0.55
+     ],
+     "groesse": [
+      0.75,
+      0.25,
+      2.5
+     ],
+     "farbe": "#8593a3",
+     "dreh": [
+      0,
+      118,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.6,
+      0,
+      0.75
+     ],
+     "groesse": [
+      0.6,
+      0.22,
+      1.7
+     ],
+     "farbe": "#8593a3",
+     "dreh": [
+      0,
+      -112,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.156,
+      -0.806,
+      8.55
+     ],
+     "groesse": [
+      0.3,
+      0.2,
+      0.3
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.20800000000000002,
+      -0.9359999999999999,
+      8.6
+     ],
+     "groesse": [
+      0.09,
+      0.06,
+      0.09
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.156,
+      -0.9880000000000001,
+      7.2
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.156,
+      -0.9880000000000001,
+      6.96
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.156,
+      -0.9880000000000001,
+      6.720000000000001
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.156,
+      -0.9880000000000001,
+      6.48
+     ],
+     "groesse": [
+      0.62,
+      0.08,
+      0.07
+     ],
+     "farbe": "#2b3440",
+     "dreh": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.546,
+      -0.676,
+      8.15
+     ],
+     "groesse": [
+      0.62,
+      0.7,
+      1.35
+     ],
+     "farbe": "#7a1f27",
+     "dreh": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.806,
+      -1.1700000000000002,
+      8.68
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.7474999999999999,
+      -1.1700000000000002,
+      8.48
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.6890000000000001,
+      -1.1700000000000002,
+      8.28
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.6305,
+      -1.1700000000000002,
+      8.08
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.5720000000000001,
+      -1.1700000000000002,
+      7.88
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.5135000000000001,
+      -1.1700000000000002,
+      7.68
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.156,
+      -1.1960000000000002,
+      8.6
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.182,
+      -1.1960000000000002,
+      8.4
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.20800000000000002,
+      -1.1960000000000002,
+      8.2
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.23399999999999999,
+      -1.1960000000000002,
+      8.0
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.26,
+      -1.1960000000000002,
+      7.8
+     ],
+     "groesse": [
+      0.2,
+      0.12,
+      0.3
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -82,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

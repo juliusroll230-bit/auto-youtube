@@ -1,0 +1,1171 @@
+{
+ "datei": "stadt-0016-statue-lunch-break",
+ "titel": "In this town, the statue takes a lunch break 🗿",
+ "titel_b": "Who stands there when the statue goes to lunch? 🗿",
+ "anfang_b": {
+  "satz": "Have you ever seen a statue eat a *sandwich*?"
+ },
+ "beschreibung": "Would you stand in for the statue for one hour?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "statue",
+  "lunch break",
+  "funny",
+  "beach"
+ ],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "statue": {
+   "jacke": "hellgrau",
+   "hose": "grau",
+   "haut": "#a9afb8",
+   "haare": "kurz",
+   "haarfarbe": "grau",
+   "hut": "zylinder",
+   "bart": true,
+   "stimme": 0.78
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, the statue takes a *lunch break*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "statue",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.75,
+      0.2,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      0.75,
+      0.2,
+      0.5
+     ],
+     "mass": 1.2
+    }
+   ]
+  },
+  {
+   "text": "At twelve, he climbs down. His knees go *crack*.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "statue",
+     "tut": "geht",
+     "gefuehl": "neutral",
+     "wo": "links",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      -1.0,
+      0.6,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He likes cheese sandwiches. And *gossip*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "statue",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.45,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.5,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.15,
+      0
+     ],
+     "mass": 1.35
+    }
+   ]
+  },
+  {
+   "text": "But the pedestal can *never* be empty.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "gefuehl": "schock",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.3,
+      0.1,
+      0
+     ],
+     "mass": 1.3,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So somebody has to stand there *instead*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "verbeugt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? I got *Tuesdays*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "wo": [
+      0,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One hour. No moving. No *scratching*.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "The chickens *loved* me.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    {
+     "was": "huhn",
+     "wo": [
+      -0.75,
+      -0.2,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "huhn",
+     "wo": [
+      0.8,
+      -0.1,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "huhn",
+     "wo": [
+      0,
+      0.1,
+      2.12
+     ],
+     "mass": 1.1
+    }
+   ]
+  },
+  {
+   "text": "Until one Tuesday, he didn't come *back*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": [
+      0,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      1.2,
+      0.4,
+      1.4
+     ],
+     "mass": 1.8
+    }
+   ]
+  },
+  {
+   "text": "One o'clock. Two o'clock. *Five*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": [
+      -0.2,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      -0.2,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      0.95,
+      0.1,
+      1.2
+     ],
+     "mass": 1.9,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Excuse me, which *king* are you?",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "ruft",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "kind",
+   "licht": "abend"
+  },
+  {
+   "text": "Then Grandma found him. At the *beach*.",
+   "ort": "strand",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "zeigt",
+     "gefuehl": "schock",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "statue",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.7,
+      0.1
+     ],
+     "blick": "hinten"
+    }
+   ]
+  },
+  {
+   "text": "Two hundred years, and I never saw the *sea*.",
+   "ort": "strand",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "statue",
+     "tut": "steht",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "statue"
+  },
+  {
+   "text": "That's when I realized: nobody had ever *asked* him!",
+   "ort": "strand",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "statue",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "hinten"
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "So we moved the pedestal. One. Two. *Push*!",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schiebt",
+     "gefuehl": "wuetend",
+     "wo": [
+      -1.0,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "ich",
+     "tut": "schiebt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.5,
+      0.4
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.75,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ],
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Now he stands by the sea, and he *smiles*.",
+   "ort": "strand",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "statue",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    },
+    {
+     "was": "ente",
+     "wo": [
+      0.95,
+      -0.2,
+      0
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "And on the square, we still take turns. For *fun*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": [
+      0,
+      0.1
+     ],
+     "blick": "vorne",
+     "z": 0.47
+    },
+    {
+     "wer": "kind",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": [
+      -1.0,
+      -0.1
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In this town, the statue takes a lunch break, and comes back with *sandy* shoes",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "statue",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.3,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.6,
+      0.1
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      -1.1,
+      -0.2,
+      0
+     ],
+     "mass": 2.0
+    },
+    {
+     "wo": [
+      1.5,
+      0.5,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.1
+       ],
+       "groesse": [
+        1.15,
+        1.0,
+        0.2
+       ],
+       "farbe": "grau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.9,
+        0.78,
+        0.24
+       ],
+       "farbe": "hellgrau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.44
+       ],
+       "groesse": [
+        1.05,
+        0.9,
+        0.08
+       ],
+       "farbe": "grau"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

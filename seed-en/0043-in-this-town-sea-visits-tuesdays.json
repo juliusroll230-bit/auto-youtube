@@ -1,0 +1,265 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-sea-visits-tuesdays",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, the sea comes to visit on Tuesdays 🌊",
+ "description": "Every Tuesday, the sea knocks on every door. I hid on the roof, until it stopped coming. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #sea #ocean #tuesday #shy",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "sea",
+  "ocean",
+  "tuesday",
+  "shy"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you open the door for the sea?",
+ "thumb_text": [
+  "Every Tuesday | the sea knocks",
+  "It never came back"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-meer-besuch",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, the sea comes to visit on *Tuesdays*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🌊",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "It knocks. Very politely. 3 times.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🚪",
+    "text": "Knock knock knock"
+   }
+  },
+  {
+   "text": "Then your shoes float. Your chairs float. Your grandpa floats.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "cool",
+     "aktion": "winkt",
+     "haare": "kurz",
+     "haarfarbe": "weiss",
+     "bart": "vollbart",
+     "brille": true
+    }
+   }
+  },
+  {
+   "text": "A crab checks the *fridge*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🦀",
+    "text": "Any cheese?"
+   }
+  },
+  {
+   "text": "At six, it goes home, and always forgets 3 fish.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Me? I'm scared of water.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "💧",
+    "text": "No thanks"
+   }
+  },
+  {
+   "text": "So every Tuesday, I sit on the roof. With my *cactus*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "objekt": "🌵"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🌵"
+   }
+  },
+  {
+   "text": "The cactus gets me. We both like it *dry*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🌵",
+    "text": "Best friend"
+   }
+  },
+  {
+   "text": "Until one Tuesday, nobody *knocked*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🚪",
+    "text": "No knock"
+   }
+  },
+  {
+   "text": "One week. Two weeks. 5 weeks.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "📅"
+   }
+  },
+  {
+   "text": "The crabs sat at the bus stop, looking *sad*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🦀",
+    "text": "Bus stop"
+   }
+  },
+  {
+   "text": "Grandpa sat in the bathtub. It wasn't the same.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🛁",
+    "text": "Too small"
+   }
+  },
+  {
+   "text": "Somebody told the sea it was too loud!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strasse",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "traurig",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I ran down to the beach. It was hiding far, far out.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "staunen",
+    "aktion": "rennt",
+    "objekt": "🔭"
+   }
+  },
+  {
+   "text": "That's when I realized: the sea is *shy*, just like me!",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🌊",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "So I knelt down, and knocked on the water. Three times.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strand",
+    "objekt": "✊",
+    "text": "Knock knock knock"
+   }
+  },
+  {
+   "text": "Nothing. Nothing. Then a tiny wave touched my *toe*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strand",
+    "objekt": "🌊",
+    "text": "Hello?"
+   }
+  },
+  {
+   "text": "On Tuesday, there was a knock. I opened the door myself.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🚪"
+   }
+  },
+  {
+   "text": "The shoes floated. Grandpa floated. I floated too.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Now I bring my cactus. He wears a tiny life *jacket*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🌵"
+   }
+  },
+  {
+   "text": "Because in this town, the sea comes to visit on Tuesdays, and I always knock *first*, so",
+   "szene": {
+    "typ": "figur",
+    "ort": "strand",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🌊",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-one-phone",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, everyone shares one phone ☎️",
+ "description": "One phone for the whole town. Whoever stands closest has to answer. I always walked the long way around. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #phone #shy #brave #call",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "phone",
+  "shy",
+  "brave",
+  "call"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you pick up?",
+ "thumb_text": [
+  "RING RING | nobody else is here",
+  "It rang 30 times"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-ein-telefon",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, everyone shares *one* phone.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "☎️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "It stands on the main square. It's red, and very loud.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "☎️",
+    "text": "RING RING"
+   }
+  },
+  {
+   "text": "When it rings, the closest person has 3 seconds to *answer*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 5,
+    "gefuehl": "staunen",
+    "aktion": "rennt"
+   }
+  },
+  {
+   "text": "The baker once took a call for the vet.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🥐",
+    "text": "Hello, vet?"
+   }
+  },
+  {
+   "text": "Now there's a horse with a *dentist* appointment.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "objekt": "🦷",
+    "tiere": [
+     "pferd"
+    ]
+   }
+  },
+  {
+   "text": "Me? I'm too shy to say hello.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "😳",
+    "text": "Not me"
+   }
+  },
+  {
+   "text": "So I walk the long way. Around the square. Around the *lake*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "neutral",
+    "aktion": "rennt",
+    "objekt": "🥾"
+   }
+  },
+  {
+   "text": "40 minutes. To buy one banana.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🍌",
+    "text": "40 minutes"
+   }
+  },
+  {
+   "text": "Until one rainy night, the square was empty.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "objekt": "🌧️"
+   }
+  },
+  {
+   "text": "Only me. And the phone. And then it *rang*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "☎️",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "10 rings. 20 rings. 30 rings.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "☎️",
+    "text": "30 rings"
+   }
+  },
+  {
+   "text": "My hand picked it up. I didn't ask it to.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "haende",
+    "objekt": "☎️"
+   }
+  },
+  {
+   "text": "Hello? Is this the whole town?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "steht"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "She was new here. She didn't know *anyone*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "📦"
+   }
+  },
+  {
+   "text": "I wanted to hang up. My knees said run.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🏃",
+    "text": "Run!"
+   }
+  },
+  {
+   "text": "That's when I realized: she was scared too, and she still *called*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "So I said, wait one minute. And I rang the town bell.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "One window opened. 10 windows. 100 windows.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🪟",
+    "text": "100 windows"
+   }
+  },
+  {
+   "text": "And the whole town yelled into the phone: HELLO!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 6,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Today she lives next door. She laughs like a *goose*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    }
+   }
+  },
+  {
+   "text": "Now I walk straight across the square. In 2 minutes.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🍌"
+   }
+  },
+  {
+   "text": "Because in this town, everyone shares one phone, and when it rings, I *run*, because",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "☎️",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

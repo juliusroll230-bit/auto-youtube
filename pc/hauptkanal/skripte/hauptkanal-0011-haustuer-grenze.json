@@ -1,0 +1,335 @@
+{
+ "datei": "hauptkanal-0011-haustuer-grenze",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Hier entscheidet die Haustür, in welchem Land du wohnst",
+ "titel_b": "Warum läuft hier die Grenze mitten durchs Haus?",
+ "beschreibung": "In Baarle laufen Belgien und die Niederlande kreuz und quer durcheinander, sogar durch Häuser. Es zählt das Land, in dem die Haustür liegt. 22 kleine Stücke Belgien liegen dort mitten in den Niederlanden. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "geografie",
+  "erdkunde",
+  "grenze",
+  "belgien",
+  "niederlande",
+  "baarle"
+ ],
+ "frage": "In welchem Land hättest du gern deine Haustür?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum läuft die Grenze hier durchs *Haus*?"
+ },
+ "quellen": [
+  "https://www.travelbook.de/orte/skurrile-orte/europas-verwirrendster-ort-in-baarle-geht-die-staatsgrenze-mitten-durch-haeuser",
+  "https://web.de/magazine/panorama/baarle-hertog-baarle-nassau-stadt-laendern-33665356",
+  "https://www.dutchgenealogy.nl/the-bizarre-borders-of-baarle/"
+ ],
+ "schnitte": [
+  {
+   "text": "Hier entscheidet die *Haustür*, in welchem Land du wohnst!",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "staunen",
+    "shirt": "blau",
+    "x": -0.28
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kasten",
+       "masse": [
+        0.56,
+        0.08,
+        1.0
+       ],
+       "ort": [
+        0,
+        0.03,
+        0.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.44,
+        0.1,
+        0.9
+       ],
+       "ort": [
+        0,
+        -0.02,
+        0.46
+       ],
+       "farbe": "rot"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.07,
+       "ort": [
+        0.15,
+        -0.1,
+        0.45
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.3,
+        0.12,
+        0.22
+       ],
+       "ort": [
+        0,
+        -0.02,
+        0.72
+       ],
+       "farbe": "tuerkis"
+      }
+     ],
+     "ort": [
+      0.4,
+      0.75
+     ],
+     "groesse": 1.2,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Links Belgien, rechts die *Niederlande*.",
+   "vorlage": "vergleich",
+   "hintergrund": "blau",
+   "ding": "haus",
+   "ding2": "haus",
+   "farbe": "gelb",
+   "farbe2": "orange"
+  },
+  {
+   "text": "Das Dorf heißt *Baarle*.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "haus",
+     "ort": [
+      0,
+      0.75
+     ],
+     "groesse": 0.36,
+     "effekt": "wachsen",
+     "anzahl": 7,
+     "muster": "kreis"
+    }
+   ]
+  },
+  {
+   "text": "Die Grenze läuft mitten durch *Häuser*.",
+   "vorlage": "explosion",
+   "hintergrund": "rot",
+   "ding": "haus"
+  },
+  {
+   "text": "Du gehst durch den Flur ins *Ausland*.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "rechts"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "gehen",
+    "shirt": "blau",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "kasten",
+       "masse": [
+        0.56,
+        0.08,
+        1.0
+       ],
+       "ort": [
+        0,
+        0.03,
+        0.5
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.44,
+        0.1,
+        0.9
+       ],
+       "ort": [
+        0,
+        -0.02,
+        0.46
+       ],
+       "farbe": "rot"
+      },
+      {
+       "art": "kugel",
+       "masse": 0.07,
+       "ort": [
+        0.15,
+        -0.1,
+        0.45
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.3,
+        0.12,
+        0.22
+       ],
+       "ort": [
+        0,
+        -0.02,
+        0.72
+       ],
+       "farbe": "tuerkis"
+      }
+     ],
+     "ort": [
+      0.45,
+      0.75
+     ],
+     "groesse": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Weiße *Kreuze* markieren sie.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "lila",
+   "ding": "kreuz",
+   "farbe": "weiss",
+   "typ": "frau",
+   "shirt": "blau"
+  },
+  {
+   "text": "Und wo wohnst du dann?",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "fragen",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ]
+   }
+  },
+  {
+   "text": "Es zählt, wo deine *Tür* steht.",
+   "vorlage": "riese",
+   "hintergrund": "orange",
+   "ding": "haus",
+   "typ": "frau",
+   "shirt": "blau"
+  },
+  {
+   "text": "*Zweiundzwanzig* Stücke Belgien liegen hier wie Krümel.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "wuerfel",
+     "ort": [
+      0,
+      0.9
+     ],
+     "groesse": 0.14,
+     "effekt": "huepfen",
+     "anzahl": 22,
+     "muster": "haufen",
+     "farbe": "gelb"
+    }
+   ],
+   "zahl": {
+    "von": 0,
+    "bis": 22
+   }
+  },
+  {
+   "text": "Darum gibt es auch *zwei* Rathäuser.",
+   "vorlage": "turm",
+   "hintergrund": "gruen",
+   "ding": "haus",
+   "typ": "frau",
+   "shirt": "blau"
+  },
+  {
+   "text": "Im *Mittelalter* teilten zwei Herrscher das Land.",
+   "vorlage": "kampf",
+   "hintergrund": "rot",
+   "ding": "kugel",
+   "ding2": "kugel",
+   "farbe": "gelb",
+   "farbe2": "orange"
+  },
+  {
+   "text": "Bis heute räumt keiner *auf*.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "kopfhalten",
+    "shirt": "blau",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "haus",
+     "ort": [
+      0.4,
+      1.1
+     ],
+     "groesse": 0.4,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Und darum gilt hier immer:",
+   "vorlage": "tanz",
+   "hintergrund": "tuerkis",
+   "organ": "herz",
+   "typ": "frau"
+  }
+ ]
+}

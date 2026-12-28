@@ -1,0 +1,237 @@
+{
+ "datei": "durchblick-0016-nordpol-waage",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Am Nordpol wiegst du mehr als am Äquator",
+ "titel_b": "Wo auf der Erde wiegst du am wenigsten?",
+ "beschreibung": "Am Nordpol zeigt die Waage etwa ein halbes Prozent mehr als am Äquator. Schuld sind die Drehung der Erde und ihr dicker Bauch. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "erde",
+  "physik",
+  "nordpol",
+  "äquator",
+  "schwerkraft",
+  "gewicht"
+ ],
+ "frage": "Würdest du dich lieber am Nordpol oder am Äquator wiegen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Wo auf der Erde bist du am *leichtesten*?"
+ },
+ "quellen": [
+  "https://sciencefocus.com/planet-earth/why-dont-we-weigh-more-at-the-poles-than-we-do-at-the-equator",
+  "https://www.antwort.net/a/antwort.net/warum-zeigt-eine-personenwaage-am-nordpol-ein-etwas-hoeheres-gewicht-an-als-am-aequator.html"
+ ],
+ "schnitte": [
+  {
+   "text": "Am *Nordpol* wiegst du mehr als am Äquator!",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "erschrecken",
+    "shirt": "rot",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "gewicht",
+     "ort": [
+      0.4,
+      0.7
+     ],
+     "groesse": 0.5,
+     "effekt": "fallen"
+    }
+   ]
+  },
+  {
+   "text": "Und zwar ganz ohne *Burger*.",
+   "vorlage": "riese",
+   "hintergrund": "gelb",
+   "ding": "burger",
+   "typ": "mann",
+   "shirt": "rot"
+  },
+  {
+   "text": "Bei sechzig Kilo sind es *dreihundert* Gramm.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "gewicht",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "effekt": "puls"
+    }
+   ],
+   "zahl": {
+    "text": "+300 g"
+   }
+  },
+  {
+   "text": "Wer drückt da?",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "fragen",
+    "shirt": "rot",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Die Erde dreht sich *rasend* schnell.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.0,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Am Äquator ist das wie *Karussell*.",
+   "vorlage": "umkreist",
+   "hintergrund": "rot",
+   "ding": "stern",
+   "typ": "mann",
+   "shirt": "rot"
+  },
+  {
+   "text": "Dort wirst du ein bisschen *leichter*.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "hoch"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "schweben",
+    "aussehen": "glas",
+    "innen": [
+     "skelett"
+    ]
+   }
+  },
+  {
+   "text": "Und die Erde ist keine perfekte *Kugel*.",
+   "vorlage": "vergleich",
+   "hintergrund": "gruen",
+   "ding": "kugel",
+   "ding2": "erde",
+   "farbe": "weiss"
+  },
+  {
+   "text": "Am Äquator hat sie einen *Bauch*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.75,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Da stehst du *einundzwanzig* Kilometer weiter außen.",
+   "vorlage": "winzig",
+   "hintergrund": "dunkel",
+   "ding": "erde",
+   "zahl": {
+    "text": "21 km"
+   },
+   "typ": "mann",
+   "shirt": "rot"
+  },
+  {
+   "text": "Weiter weg zieht sie *schwächer*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "magnet",
+     "ort": [
+      -0.3,
+      1.0
+     ],
+     "groesse": 0.55,
+     "effekt": "zittern"
+    },
+    {
+     "name": "kugel",
+     "ort": [
+      0.4,
+      1.0
+     ],
+     "groesse": 0.2,
+     "effekt": "schweben",
+     "farbe": "rot"
+    }
+   ]
+  },
+  {
+   "text": "Am Pol packt sie voll *zu*.",
+   "vorlage": "aufprall",
+   "hintergrund": "lila",
+   "ding": "gewicht",
+   "typ": "mann",
+   "shirt": "rot"
+  },
+  {
+   "text": "Also erzähl das deiner Waage:",
+   "vorlage": "tanz",
+   "hintergrund": "orange",
+   "organ": "magen",
+   "typ": "mann"
+  }
+ ]
+}

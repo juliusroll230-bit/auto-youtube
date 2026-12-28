@@ -1,0 +1,2667 @@
+{
+ "datei": "schief-0023-schnecken-bus",
+ "titel": "Hier fahren alle mit der Riesenschnecke 🐌",
+ "titel_b": "Würdest du mit einer Schnecke zur Schule fahren? 🐌",
+ "anfang_b": {
+  "satz": "Würdest du mit einer *Schnecke* zur Schule fahren?"
+ },
+ "beschreibung": "Wie viel früher müsstest du dann aufstehen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "schnecke",
+  "bus",
+  "langsam"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "sand",
+ "frage": "Wie viel früher müsstest du dann aufstehen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt ist der Bus eine *Schnecke*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "wo": [
+      0.35,
+      0.2,
+      1.75
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "wo": [
+      -1.4,
+      -0.5
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 1.15,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 1,
+   "klang": "glocke"
+  },
+  {
+   "text": "Sie heißt Linie drei und ist sehr *nett*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "wo": [
+      1.35,
+      -0.3
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.2,
+      0.2,
+      0
+     ],
+     "mass": 0.85,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Zur Schule braucht sie nur *vier* Stunden.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": [
+      0.35,
+      0.2,
+      1.45
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 0.95,
+     "bewegt": "wackelt"
+    }
+   ],
+   "uhr": 11,
+   "leute": 0,
+   "licht": "morgen"
+  },
+  {
+   "text": "Der Koch brät unterwegs *Eier*.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "jubelt",
+     "wo": [
+      0.35,
+      0.2,
+      1.6
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 1.05,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "topf",
+     "wo": [
+      -1.1,
+      -0.3,
+      0
+     ],
+     "mass": 1.2
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Ich? Ich hab es immer *eilig*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      -0.3,
+      0
+     ],
+     "gefuehl": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "leute": 1,
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Ich renne sogar im Bett.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "wo": [
+      -0.2,
+      -0.2
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bett",
+     "wo": [
+      0.95,
+      0.6
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      -1.05,
+      0.3,
+      1.0
+     ],
+     "mass": 1.3,
+     "bewegt": "dreht"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Bis die Schnecke eines Tages *weg* war.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "menge": {
+    "n": 8,
+    "tut": [
+     "staunt",
+     "schaut"
+    ],
+    "form": "kreis"
+   },
+   "klang": "wind",
+   "licht": "morgen"
+  },
+  {
+   "text": "Nur ihre Spur war da. Sie *glitzerte*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      0.9,
+      0.3
+     ],
+     "gefuehl": "schock",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      -1.8,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      -1.18,
+      -0.08,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      -0.56,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      0.06,
+      -0.08,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      0.68,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      1.3,
+      -0.08,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      1.92,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "leute": 0,
+   "klang": "zauber"
+  },
+  {
+   "text": "Eins. Zwei. *Neunhundert* Meter. Ich rannte los.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      -0.6,
+      0.4
+     ],
+     "gefuehl": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      -1.8,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      -1.18,
+      -0.08,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      -0.56,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      0.06,
+      -0.08,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      0.68,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      1.3,
+      -0.08,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.02
+       ],
+       "groesse": [
+        0.7,
+        0.32,
+        0.05
+       ],
+       "farbe": "#bfe9f2"
+      }
+     ],
+     "wo": [
+      1.92,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Am Strand holte ich sie ein.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -1.35,
+      -0.3
+     ],
+     "gefuehl": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.45,
+      0.3,
+      0
+     ],
+     "mass": 0.85
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "„Du rennst jeden Tag vorbei. Und nie *winkst* du.“",
+   "ort": "strand",
+   "kamera": "halb",
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.9,
+        0.9
+       ],
+       "groesse": [
+        1.9,
+        1.2,
+        1.8
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0.1,
+        0.6
+       ],
+       "groesse": [
+        1.0,
+        0.8,
+        1.25
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -0.24,
+        0.1,
+        1.35
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.55
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -12.0,
+        0
+       ]
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.24,
+        0.1,
+        1.35
+       ],
+       "groesse": [
+        0.09,
+        0.09,
+        0.55
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        12.0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.324,
+        0.02,
+        1.68
+       ],
+       "groesse": [
+        0.32,
+        0.3,
+        0.32
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.324,
+        0.02,
+        1.68
+       ],
+       "groesse": [
+        0.32,
+        0.3,
+        0.32
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.324,
+        -0.12,
+        1.69
+       ],
+       "groesse": [
+        0.15,
+        0.1,
+        0.16
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.324,
+        -0.12,
+        1.69
+       ],
+       "groesse": [
+        0.15,
+        0.1,
+        0.16
+       ],
+       "farbe": "schwarz"
+      }
+     ],
+     "wo": [
+      0,
+      0.1,
+      0
+     ],
+     "mass": 0.95,
+     "name": "schnecke",
+     "gesicht": true,
+     "bewegt": "wackelt"
+    }
+   ],
+   "sagt": "schnecke",
+   "leute": 0
+  },
+  {
+   "text": "Ich wusste nicht, was ich sagen soll.",
+   "ort": "strand",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "traurig",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Da wurde mir klar: Ich kenne meine eigene *Straße* nicht!",
+   "ort": "strand",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "wendung": true,
+   "leute": 0
+  },
+  {
+   "text": "Also stieg ich auf. Ganz *langsam*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      0.35,
+      0.2,
+      1.45
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 0.95,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Da war ein Baum mit roten *Schuhen*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "wo": [
+      -0.9,
+      -0.2
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "baum",
+     "wo": [
+      0.6,
+      0.3
+     ],
+     "mass": 1.2
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.25,
+      -0.75,
+      0.95
+     ],
+     "mass": 2.2
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.95,
+      -0.75,
+      1.0
+     ],
+     "mass": 2.2
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.6,
+      -0.62,
+      1.55
+     ],
+     "mass": 2.2
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Und lauter Leute, die *winken*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "winkt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "menge": {
+    "n": 9,
+    "tut": [
+     "winkt"
+    ]
+   }
+  },
+  {
+   "text": "Heute komme ich überall zu spät. Und kenne *jeden*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    },
+    {
+     "wer": "koch",
+     "tut": "winkt",
+     "wo": [
+      0.5,
+      0
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    },
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": [
+      1.2,
+      0.4
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    }
+   ],
+   "uhr": 2,
+   "leute": 0
+  },
+  {
+   "text": "In dieser Stadt ist der Bus eine Schnecke, und ich sitze ganz *vorne*",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.15,
+      0.1,
+      1.7
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "wo": [
+      0.75,
+      0.3,
+      1.65
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0.1,
+        0,
+        0.2
+       ],
+       "groesse": [
+        2.7,
+        0.85,
+        0.42
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.1,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.6,
+        0.55,
+        0.95
+       ],
+       "farbe": "#e8c58c"
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        1.45,
+        0,
+        0.14
+       ],
+       "groesse": [
+        0.4,
+        0.5,
+        0.6
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.3,
+        0,
+        1.05
+       ],
+       "groesse": [
+        1.7,
+        1.0,
+        1.6
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.3,
+        -0.42,
+        1.05
+       ],
+       "groesse": [
+        1.15,
+        1.15,
+        0.16
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "ring",
+       "pos": [
+        0.36,
+        -0.5,
+        1.0
+       ],
+       "groesse": [
+        0.62,
+        0.62,
+        0.15
+       ],
+       "farbe": "rot",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.38,
+        -0.52,
+        1.0
+       ],
+       "groesse": [
+        0.22,
+        0.12,
+        0.22
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        -0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        -0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        -0.26,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        -1.22,
+        0.16,
+        1.12
+       ],
+       "groesse": [
+        0.07,
+        0.07,
+        0.5
+       ],
+       "farbe": "#e8c58c",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.3,
+        0.16,
+        1.4
+       ],
+       "groesse": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -1.36,
+        0.06,
+        1.41
+       ],
+       "groesse": [
+        0.12,
+        0.1,
+        0.13
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.24,
+        -0.24,
+        0.55
+       ],
+       "groesse": [
+        0.22,
+        0.06,
+        0.05
+       ],
+       "farbe": "#8a4a3a",
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      0.2,
+      0
+     ],
+     "mass": 1.15,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 2
+  }
+ ]
+}
