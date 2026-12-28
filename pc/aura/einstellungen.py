@@ -556,15 +556,15 @@ def e10():
     y = np.concatenate([np.linspace(-14, 24, 120), y_reihe(24.5, 170, 34, 1.6)])
     we = lambda x, yy, t: .16 * np.sin(x * .9 + yy * .5 + t * 3) + .10 * np.sin(yy * 1.3 - x * .4 + t * 4)
     pl = X.Platten(y, ka, weit=120, nx=40, tiefe=9.5, nz=22, oben=X.wasser_oben(), wand=X.wasser_wand(9.5), buckel=.8, lippe=.55, welle=we)
-    sa = stoff("#c99a68", "stein", rau=.7, fleck=.2, stark=1.2)
+    sa = stoff("#f0b878", "stein", rau=.8, fleck=.2, stark=1.2, leucht=.25)
     ding(N.netz([(-20, -20, -9.2), (20, -20, -9.2), (20, 180, -9.2), (-20, 180, -9.2)], [(0, 1, 2, 3)], False), sa)
     X.lichtboden(-20, 175, -9.1, kraft=5, b=.55)
     bo = X.boot()
     p = F.leute(1)
     fi, fl, fm = X.fisch()
     fi2, fl2, fm2 = X.fisch()
-    fi2.scale = (.7,) * 3
-    li = [N.punktlicht((0, yy, -5), "#3ff0e0", 0, 1.5) for yy in (0, 12, 30)]
+    fi.scale, fi2.scale = (1.75,) * 3, (1.15,) * 3
+    li = [N.punktlicht((0, yy, -5), "#ffe0a8", 0, 1.5) for yy in (0, 12, 30)]
     N.flaeche((-2.5, -9, 5), (1, 0, 0), "#ffd2a8", 500, 3)
     r = N.zufall(4)
     tr = [(ding(kugel(.03 + .06 * r.random(), 8), stoff("#c8fff8", rau=.05, glanz=1, fleck=0, leucht=.3)), r.uniform(-12, 20), 1 if i % 2 else -1, r.random(), r.random()) for i in range(90)]
@@ -579,7 +579,7 @@ def e10():
         for l in li:
             l.data.energy = 1500 * raus(t / .5)
         # Boot rutscht an die Kante und kippt vor und zurueck
-        yb = 1.4
+        yb = 4.6
         k = pl.rand(yb, 1)
         w = 26 * raus((t - .25) / .5) + 10 * math.sin(t * 6)
         bo.location = (k + .20, yb, .10)
@@ -588,11 +588,11 @@ def e10():
         q = bo.matrix_world @ V((-.35, 0, .18))
         p.pose(ort=q - V((0, 0, .55)), dreh=-30, neig=(-16 * raus((t - .2) / .3), 0, 0), l=(-.60, -.35, 1.15), r=(.60, -.35, 1.15), handl="flach", handr="flach", fl=(-.12, -.55, .45), fr=(.12, -.55, .45), kopf=(14, 0, 0))
         p.g.setzen(**dict(ANGST, blick=(-14, 14)))
-        for o, yy, z, a, L, v in ((fi, -2.6, -1.0, 0, fl, .0), (fi2, 1.2, -2.5, 1, fl2, .8)):
+        for o, yy, z, a, L, v in ((fi, 1.3, -1.25, 0, fl, .0), (fi2, 5.0, -3.4, 1, fl2, .8)):
             s = -1
             ra = pl.rand(yy, s)
             u = feder((t - .55 - .22 * a) / .8, 9, 5) if t > .55 + .22 * a else 0
-            o.location = (ra - .45 + .62 * u, yy, z + .03 * math.sin(t * 8 + v))
+            o.location = (ra - .80 + 1.35 * u, yy, z + .03 * math.sin(t * 8 + v))
             o.rotation_euler = (0, R(4 * math.sin(t * 6)), R(-42 - 10 * math.sin(3 * t + v)))
             for g_, s2 in zip(L, (-1, 1)):
                 g_.rotation_euler = (R(s2 * 30 * math.sin(t * 24)), R(25), R(s2 * 25))
@@ -725,7 +725,7 @@ def e12():
         for o, v, st, ab_ in ((we, 3.4, 1.5, 0), (we2, 2.2, .9, .12)):
             y = x - ab_
             o.scale = (1, 1 + v * max(0, y),) * 1 + (1 + v * max(0, y),)
-            X.sicht(o, st * max(0, 1 - y / 1.25) if y > 0 else 0)
+            X.sicht(o, st * max(0, 1 - y / 1.0) ** 1.6 if y > 0 else 0)
         y = max(0, t - tm)
         mo.e.rotation_euler = (0, R(18), R(24))
         for s, a in ((-1, mo.links), (1, mo.rechts)):
@@ -770,7 +770,7 @@ def e13():
             a.location = (s * .62, 0, .10 * math.sin(t * 1.5 + s))
             a.rotation_euler = (0, R(s * (5 + 1.2 * math.sin(t * 1.3 + s))), R(s * 26))
         j = math.sin(t * 13)
-        b.pose(ort=(-1.02, .1, 2.66), dreh=20, neig=(5 + 5 * o, K(t, (0, 14), (.8, 8)), 0), kopf=(-8 + 3 * o, 0, K(t, (0, 10), (.9, 24), (3, 28))), l=(-.62, -.50, .80), r=lerp((.40, -.70, .70), (.62, -.78, 1.02), weich((t - 1.0) / .3)) + V((0, 0, .03 * j)), handr="zeig", handl="krall", polr=(.8, .2, -.5))
+        b.pose(ort=(-1.02, .1, 2.66), dreh=20, neig=(5 + 5 * o, K(t, (0, 14), (.8, 8)), 0), kopf=(-8 + 3 * o, 0, K(t, (0, 10), (.9, 24), (3, 28))), l=(-.62, -.50, .80), r=lerp((.62, -.62, .55), (.80, -.62, .78), weich((t - 1.0) / .3)) + V((0, 0, .03 * j)), handr="zeig", handl="krall", polr=(.8, .2, -.5))
         b.g.setzen(**dict(bram_rede(G), lid=(K(t, (0, 60), (1.0, 40)),) * 2, braue=(K(t, (0, 14), (1.1, 10)), K(t, (0, 14), (1.1, 16))), brauez=(.05, .05 + .02 * o), blick=(K(t, (0, 0), (.9, 14)), 0)))
         c = V((0, -.56, .60))
         h.stell(t, ort=(1.02, .1, 2.68), dreh=-14, neig=(0, -12, 0), links=(-.50, -.10, .02), r=(.26, -.50, .86), handr="halten", polr=(.9, .4, -.5), kopf=(0, 0, K(t, (0, 0), (1.3, 0), (1.7, -14))), gesicht=dict(lid=(-10 - 60 * zwinker(t, [.8, 2.5]),) * 2, blick=(K(t, (1.2, 0), (1.5, -20)), 0), braue=(-6, 6), brauez=(-.02, .01), mund=(.07, 0, .015 + .02 * abs(math.sin(t * 9)))), wind=(.7, (.7, .4), 3))
@@ -781,7 +781,7 @@ def e13():
         for o_, p, g, a in fo:
             o_.location, o_.scale, o_.rotation_euler = p + V((.1 * math.sin(t + a), 0, .12 * math.sin(t * .9 + a))), (g, g * .8, g), (t * .4 + a, t * .3, a)
         u = weich(t / 2.6)
-        cam(V(lerp((.0, -15.5, 2.6), (-.12, -8.4, 4.9), u)) + hand(t), V(lerp((0, 0, 2.05), (-.10, 0, 4.15), u)), 40, K(t, (0, 5), (3, -2)), (0, -.3, 4.3), 1.4)
+        cam(V(lerp((.0, -15.5, 2.6), (.0, -9.6, 4.7), u)) + hand(t), V(lerp((0, 0, 2.05), (.02, 0, 3.95), u)), 40, K(t, (0, 5), (3, -2)), (0, -.3, 4.3), 1.4)
     return f
 
 
@@ -868,7 +868,7 @@ def e15b():
             o.hide_render = not (0 < x < .42)
             k = max(1e-3, 1 - x / .42)
             o.scale = (1, 1, 1)
-        X.sicht(we, 1.6 * max(0, 1 - x / .75) if x > 0 else 0)
+        X.sicht(we, 1.5 * max(0, 1 - x / .62) ** 1.6 if x > 0 else 0)
         we.scale = (1, 1 + 4.2 * x, 1 + 4.2 * x)
         for s, a in ((-1, mo.links), (1, mo.rechts)):
             a.location = (s * (.13 + .02 * t), 0, s * .03)
@@ -879,8 +879,8 @@ def e15b():
 
 
 def e16():
-    na = dict(zenit="#0a0f34", mitte="#1c2a6a", rand="#4a5aa8", glut="#8a90d0", wolkenlicht="#7a8ac8", wolkendunkel="#1a2050")
-    hi = N.himmel(sonne=(.1, 1, .30), sterne=1.6, umgebung=1.3, **na)
+    na = dict(zenit="#0a0f34", mitte="#1c2a6a", rand="#4a5aa8", glut="#5a6ab8", wolkenlicht="#7a8ac8", wolkendunkel="#1a2050")
+    hi = N.himmel(sonne=(.3, -1, .25), sterne=1.6, umgebung=1.3, **na)
     N.dunst_setzen(190, "#4a5aa8", .5)
     N.sonne((.25, 1, .75), "#a8c0ff", 1.7)
     W.platz(True, True)
@@ -892,7 +892,7 @@ def e16():
         for o in a.children:
             m = o.data.materials[0]
             m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.15
-    ho = ding(kugel(1, 40), W.gluehen("#cfe0ff", 1.0, .30, 2.2), None, (0, 66, 27))
+    ho = ding(kugel(1, 40), W.gluehen("#cfe0ff", .8, .30, 4.0), None, (0, 66, 27))
     ei = X.eis()
 
     def f(t):
@@ -900,7 +900,7 @@ def e16():
         w = K(t, (0, 0), (1.1, 0), (3.4, 1), art=lambda x: x ** 1.5)
         mo.links.location, mo.links.rotation_euler = (-.55 - .3 * w, 0, 0), (0, R(-4), R(6))
         mo.rechts.location, mo.rechts.rotation_euler = (.55 + 13 * w, 0, 3.0 * w), (0, R(4 + 70 * w), R(-6 - 30 * w))
-        ho.scale = (10.5, 1, 10.5)
+        ho.scale = (9.0 * (1 - w) + .01, 1, 9.0 * (1 - w) + .01)
         o, z = lippen("held", G)
         h.stell(t, ort=(.10, 0, 0), dreh=K(t, (0, 176), (2.0, 176), (2.35, 150)), links=(-.50, -.05, .02), r=(.26, -.50, .84), handr="halten", kopf=(K(t, (0, -16), (2.0, -16), (2.4, -4)), 0, K(t, (0, 0), (1.95, 0), (2.35, 52))), wind=(.75, (.8, .3), 4),
                 gesicht=dict(h.rede(G), lid=(-8 - 60 * zwinker(t, [2.75], .2),) * 2, blick=(K(t, (2.0, 0), (2.3, 18)), 0), braue=(-4, 8), brauez=(-.018, .012)))

@@ -350,8 +350,8 @@ def _kernstoff(r):
     fl = k("CombineXYZ", {0: 0.0, 1: s.outputs[1], 2: s.outputs[2]}).outputs[0]
     n = k("TexNoise", {"Vector": fl, "Scale": 3.4 / r, "Detail": 7.0, "Roughness": .62, "Distortion": .7}).outputs[0]
     u = k.rechne("ADD", rho, k.rechne("MULTIPLY", k.rechne("SUBTRACT", n, .5), .075))
-    c = k.rampe(u, [(.0, hexf("#fff6d0")), (.27, hexf("#ffe27a")), (.300, hexf("#7a1c10")), (.325, hexf("#ffa02e")), (.52, hexf("#ff6a1c")), (.545, hexf("#5a1210")), (.57, hexf("#c93a1c")), (.80, hexf("#8a2420")), (.86, hexf("#4a1c28")), (.905, hexf("#8a5a48")), (.955, hexf("#5a3a3a")), (.975, hexf("#d8a860"))])
-    e = k.rampe(u, [(.0, (1, 1, 1)), (.27, (.82,) * 3), (.300, (.08,) * 3), (.325, (.42,) * 3), (.52, (.27,) * 3), (.545, (.03,) * 3), (.57, (.12,) * 3), (.82, (.05,) * 3), (.88, (0, 0, 0))])
+    c = k.rampe(u, [(.0, hexf("#fff0b8")), (.27, hexf("#ffd24a")), (.300, hexf("#8a2408")), (.325, hexf("#ff9a18")), (.52, hexf("#ff6408")), (.545, hexf("#5a1210")), (.57, hexf("#c93a1c")), (.80, hexf("#8a2420")), (.86, hexf("#4a1c28")), (.905, hexf("#8a5a48")), (.955, hexf("#5a3a3a")), (.975, hexf("#d8a860"))])
+    e = k.rampe(u, [(.0, (.62,) * 3), (.27, (.34,) * 3), (.300, (.06,) * 3), (.325, (.21,) * 3), (.52, (.15,) * 3), (.545, (.02,) * 3), (.57, (.07,) * 3), (.82, (.05,) * 3), (.88, (0, 0, 0))])
     vk = k("VectorMath", {0: fl, 1: k("VectorMath", {0: k("TexNoise", {"Vector": fl, "Scale": 2.6 / r, "Detail": 3.0}).outputs[1], 1: (r * .3,) * 3}, operation="MULTIPLY").outputs[0]}, operation="ADD").outputs[0]
     ad = k.rampe(k("TexVoronoi", {"Vector": vk, "Scale": 6.5 / r}, feature="DISTANCE_TO_EDGE").outputs[0], [(0, (1, 1, 1)), (.03, (.5,) * 3), (.08, (0, 0, 0))])
     im = k.rechne("MULTIPLY", k.rechne("GREATER_THAN", u, .55), k.rechne("LESS_THAN", u, .88))
@@ -360,7 +360,8 @@ def _kernstoff(r):
     w.outputs[0].default_value = 1.0
     st = k.rechne("MULTIPLY", k.rechne("ADD", k.rechne("MULTIPLY", e, 6.5), k.rechne("MULTIPLY", k.rechne("MULTIPLY", ad, im), 2.2)), w.outputs[0])
     ec = k("Mix", {0: k.rechne("MULTIPLY", ad, im), 6: c, 7: (*hexf("#ff9a30"), 1)}, data_type="RGBA").outputs[2]
-    b = k("BsdfPrincipled", {"Base Color": c, "Roughness": .85})
+    gc = k("Mix", {0: k.rechne("MULTIPLY", k.rechne("LESS_THAN", u, .86), .88), 6: c, 7: (0, 0, 0, 1)}, data_type="RGBA").outputs[2]   # Glut leuchtet selbst, Sonne macht sie sonst rosa
+    b = k("BsdfPrincipled", {"Base Color": gc, "Roughness": .85})
     k.l.new(ec, b.inputs["Emission Color"])
     k.l.new(st, b.inputs["Emission Strength"])
     k.l.new(k("Bump", {"Strength": .8, "Distance": .03 * r, "Height": n}).outputs[0], b.inputs["Normal"])
@@ -474,7 +475,7 @@ def welle(r=1.0, dick=.10, farbe="#bffff8", kraft=5):
     s = k("SeparateXYZ", {0: k("TexCoord").outputs["Object"]})
     rho = k.rechne("SQRT", k.rechne("ADD", k.rechne("POWER", s.outputs[1], 2.0), k.rechne("POWER", s.outputs[2], 2.0)))
     n = k("TexNoise", {"Vector": k("TexCoord").outputs["Object"], "Scale": 5.0, "Detail": 5.0}).outputs[0]
-    a = k.rampe(k.rechne("ADD", rho, k.rechne("MULTIPLY", k.rechne("SUBTRACT", n, .5), .05)), [(.45, (0, 0, 0)), (.86, (.16,) * 3), (.955, (.95,) * 3), (.985, (0, 0, 0))])
+    a = k.rampe(k.rechne("ADD", rho, k.rechne("MULTIPLY", k.rechne("SUBTRACT", n, .5), .05)), [(.72, (0, 0, 0)), (.90, (.10,) * 3), (.950, (.75,) * 3), (.975, (.28,) * 3), (.992, (0, 0, 0))])
     w = k("Value")
     w.name = "sicht"
     k.l.new(k("MixShader", {0: k.rechne("MULTIPLY", a, w.outputs[0]), 1: k("BsdfTransparent").outputs[0], 2: k("Emission", {0: (*hexf(farbe), 1), 1: kraft}).outputs[0]}).outputs[0], k("OutputMaterial").inputs[0])
