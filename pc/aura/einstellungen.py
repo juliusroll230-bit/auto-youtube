@@ -781,7 +781,7 @@ def e13():
         for o_, p, g, a in fo:
             o_.location, o_.scale, o_.rotation_euler = p + V((.1 * math.sin(t + a), 0, .12 * math.sin(t * .9 + a))), (g, g * .8, g), (t * .4 + a, t * .3, a)
         u = weich(t / 2.6)
-        cam(V(lerp((.0, -15.5, 2.6), (.0, -9.6, 4.7), u)) + hand(t), V(lerp((0, 0, 2.05), (.02, 0, 3.95), u)), 40, K(t, (0, 5), (3, -2)), (0, -.3, 4.3), 1.4)
+        cam(V(lerp((.0, -15.5, 2.6), (.0, -10.7, 4.7), u)) + hand(t), V(lerp((0, 0, 2.05), (.02, 0, 3.95), u)), 40, K(t, (0, 5), (3, -2)), (0, -.3, 4.3), 1.4)
     return f
 
 
