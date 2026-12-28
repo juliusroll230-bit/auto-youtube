@@ -1,0 +1,40 @@
+{
+ "datei": "aura-0004-eine-sekunde",
+ "titel": "In dieser Stadt kann ich die Zeit anhalten, aber nur 1 Sekunde 🌙",
+ "titel_b": "Der Mond fällt runter und er hat nur 1 Sekunde 🌙",
+ "beschreibung": "In dieser Stadt kann er die Zeit anhalten, aber immer nur eine Sekunde. Das reicht genau für ein Eis. Dann fiel der Mond runter. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+ "tags": [
+  "in dieser stadt",
+  "superkraft",
+  "zeit anhalten",
+  "3d animation",
+  "animation",
+  "kurzfilm",
+  "geschichte",
+  "lustig",
+  "held",
+  "mond"
+ ],
+ "frage": "Was würdest du in einer Sekunde machen?",
+ "folge": "sekunde",
+ "sprache": "de",
+ "kategorie": "24",
+ "saetze": [
+  "In dieser Stadt kann ich die Zeit anhalten.",
+  "Aber nur eine Sekunde.",
+  "Reicht genau für ein Eis.",
+  "Hey! Mein Eis!",
+  "Dann fiel der Mond runter.",
+  "Der Mond! Er fällt!",
+  "Na gut.",
+  "Eine Sekunde.",
+  "Und noch eine.",
+  "Und noch eine.",
+  "Hält.",
+  "Hä? Wo ist der Mond hin?",
+  "Welcher Mond?",
+  "Und warum hast du einen Bart?",
+  "War eine lange Sekunde."
+ ],
+ "ab": [0.08, 2.76, 4.28, 6.62, 8.52, 10.1, 12.72, 14.95, 16.95, 20.95, 23.15, 24.72, 26.75, 27.72, 30.25]
+}
