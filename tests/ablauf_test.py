@@ -41,6 +41,9 @@ assert main["upload"]["status"] == "ok" and main["upload"]["value"] == "2 von 5 
 assert "15:00" in main["upload"]["info"], main["upload"]
 assert main["kanal"]["value"] == "250 Abos", main["kanal"]
 assert main["lernen"]["status"] == "ok", main["lernen"]
+for menge, soll in ((8, "warn"), (2, "err")):   # Abholen hakt: gelb, solange genug Skripte da sind, sonst rot
+    hakt = {**d, "queue": d["queue"][:menge], "agents": [{"id": "autor", "state": "fehler", "error": "HTTP Error 403: rate limit exceeded"}] + agents[1:]}
+    assert ablauf.build(hakt, now)["lanes"][0]["nodes"][0]["status"] == soll, menge
 mia = {n["id"]: n for n in next(l for l in a["lanes"] if l["id"] == "mia")["nodes"]}
 assert mia["pc"]["status"] == "err", mia["pc"]
 assert any(h["lane"] == "Mia" for h in a["haken"]), a["haken"]

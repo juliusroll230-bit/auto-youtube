@@ -14,7 +14,8 @@ import urllib.request
 import zipfile
 
 ZIP = "https://github.com/juliusroll230-bit/auto-youtube/archive/refs/heads/main.zip"
-SKRIPTE = "https://api.github.com/repos/juliusroll230-bit/auto-youtube/contents/{}?ref=claude/skripte"
+SKRIPTE = "https://api.github.com/repos/juliusroll230-bit/auto-youtube/git/trees/claude/skripte?recursive=1"   # eine Abfrage für alle Ordner (GitHub erlaubt 60 pro Stunde)
+DATEI = "https://raw.githubusercontent.com/juliusroll230-bit/auto-youtube/refs/heads/claude/skripte/"
 SKRIPT_ORDNER = {"pc/stadt/skripte": "stadt-", "pc/vergleich/skripte": "nische-", "pc/technik/skripte": "technik-", "pc/durchblick/skripte": "durchblick-",
                  "pc/hauptkanal/skripte": "hauptkanal-"}
 MIT = ("pc/", "fonts/InterDisplay-Black.otf", "fonts/LICENSE-Inter.txt", "audio.py")
@@ -54,22 +55,27 @@ def holen(url):
 def neue_skripte(ziel, holen=holen):
     """Skripte, die auf dem Zweig claude/skripte liegen und hier noch fehlen. Nur JSON mit einfachem Namen, geht etwas schief, bleibt alles, wie es ist."""
     n = 0
-    for ordner, vorn in SKRIPT_ORDNER.items():
+    try:
+        baum = json.loads(holen(SKRIPTE))["tree"]
+    except Exception as e:  # noqa: BLE001  kein Netz oder der Zweig fehlt: dann ohne neue Skripte weiter
+        print(f"Neue Skripte nicht geholt: {str(e)[:100]}")
+        return n
+    for x in baum:
+        ordner, _, name = str(x.get("path", "")).rpartition("/")
+        vorn = SKRIPT_ORDNER.get(ordner)
+        p = os.path.join(ziel, *ordner.split("/"), name)
+        if not vorn or not re.fullmatch(vorn + r"[a-z0-9-]{4,80}\.json", name) or os.path.exists(p) or not 0 < x.get("size", 0) < 200_000:
+            continue
         try:
-            for x in json.loads(holen(SKRIPTE.format(ordner))):
-                name = str(x.get("name", ""))
-                p = os.path.join(ziel, *ordner.split("/"), name)
-                if not re.fullmatch(vorn + r"[a-z0-9-]{4,80}\.json", name) or os.path.exists(p) or not 0 < x.get("size", 0) < 200_000:
-                    continue
-                daten = holen(x["download_url"])
-                if not isinstance(json.loads(daten), dict):
-                    continue
-                os.makedirs(os.path.dirname(p), exist_ok=True)
-                with open(p, "wb") as f:
-                    f.write(daten)
-                n += 1
-        except Exception as e:  # noqa: BLE001  kein Netz oder der Zweig fehlt: dann ohne neue Skripte weiter
-            print(f"Neue Skripte ({ordner}) nicht geholt: {str(e)[:100]}")
+            daten = holen(DATEI + x["path"])
+            if not isinstance(json.loads(daten), dict):
+                continue
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "wb") as f:
+                f.write(daten)
+            n += 1
+        except Exception as e:  # noqa: BLE001  eine kaputte Datei hält die anderen nicht auf
+            print(f"Neues Skript ({name}) nicht geholt: {str(e)[:100]}")
     return n
 
 

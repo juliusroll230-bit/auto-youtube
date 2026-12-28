@@ -305,9 +305,8 @@ const B3 = (() => {
   const FACES = {};
   function faceTex(skin, mood, glow) {
     const k = skin + mood + (glow || ''); if (FACES[k]) return FACES[k];
-    return FACES[k] = canvasTex(128, 128, (g, w, h) => drawFace(g, w, h, skin, mood, glow, 0, 0));
+    return FACES[k] = canvasTex(128, 128, (g, w, h) => drawFace(g, w, h, skin, mood, glow));
   }
-  // blink 1 = Augen zu (Strich), open 0..1 = Mund offen beim Sprechen (nur Rundkopf-Figuren, siehe faceLive)
   // Worauf der Gegenstand draußen steht: Baumstumpf mit Wurzeln, Holzkiste oder flacher Stein. Gibt die Höhe der Oberseite zurück.
   function sockel(scene, art, dark) {
     const put = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); at(o, x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
@@ -327,63 +326,59 @@ const B3 = (() => {
     [[1.08, '#e2c494'], [.78, '#c99f68'], [.68, '#e2c494'], [.38, '#c99f68'], [.28, '#e2c494']].forEach(([r, c], i) => put(new THREE.CylinderGeometry(r, r, .03, 18), mat(dark ? '#8a7458' : c, { roughness: 1 }), 0, H + .015 + i * .012, 0));
     return H + .07;
   }
-  function drawFace(g, w, h, skin, mood, glow, blink, open, blick) {
-    {
-      g.clearRect(0, 0, w, h); g.fillStyle = skin; g.fillRect(0, 0, w, h);
-      const ink = glow || '#141018';
-      g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 7; g.lineCap = 'round';
-      const eye = (x, y, rw, rh) => { g.beginPath(); g.ellipse(x, y, rw, rh, 0, 0, Math.PI * 2); g.fill(); };
-      const wide = mood === 'angst' || mood === 'staunen' || mood === 'ruft';
-      const gx = blick ? blick[0] * 6 : 0, gy = blick ? blick[1] * 5 : 0;   // Blickrichtung: Augen wandern, Brauen und Mund ein Stück mit
-      if (blick && !glow) g.setTransform(w / 128, 0, 0, h / 128, gx * .45, gy * .4);
-      if (glow) { eye(42, 56, 11, 9); eye(86, 56, 11, 9); return; }
-      if (blink && mood !== 'k_o' || mood === 'schlaf' || mood === 'gaehn') { g.lineWidth = 6; [42, 86].forEach(x => { g.beginPath(); g.arc(x, 50, 10, .2 * Math.PI, .8 * Math.PI); g.stroke(); }); g.lineWidth = 7; }
-      else if (mood === 'k_o') { [[42, 54], [86, 54]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }); }
-      else if (wide) { g.fillStyle = '#fff'; eye(42, 54, 14, 17); eye(86, 54, 14, 17); g.fillStyle = ink; eye(42 + gx * .8, 56 + gy * .8, 6, 7); eye(86 + gx * .8, 56 + gy * .8, 6, 7); }
-      else if (mood === 'lachen' || mood === 'geruehrt') [42, 86].forEach(x => { g.beginPath(); g.arc(x, 60, 11, 1.12 * Math.PI, 1.88 * Math.PI); g.stroke(); });   // Augen lachen mit
-      else if (mood === 'muede') [42, 86].forEach(x => { g.beginPath(); g.ellipse(x + gx, 55 + gy, 8, 9, 0, 0, Math.PI); g.fill(); g.lineWidth = 5; g.beginPath(); g.moveTo(x - 12, 54); g.lineTo(x + 12, 54); g.stroke(); g.lineWidth = 7; });
-      else eye(42 + gx, 54 + gy, 7, mood === 'skeptisch' ? 9 : 11), eye(86 + gx, 54 + gy, 7, 11);
-      if (mood === 'eile') { g.lineWidth = 6; g.beginPath(); g.moveTo(32, 37); g.lineTo(54, 41); g.moveTo(96, 37); g.lineTo(74, 41); g.stroke(); g.lineWidth = 7; }
-      if (mood === 'skeptisch') { g.lineWidth = 6; g.beginPath(); g.moveTo(30, 41); g.lineTo(54, 41); g.moveTo(74, 34); g.quadraticCurveTo(86, 24, 98, 32); g.stroke(); g.lineWidth = 7; }
-      if (mood === 'staunen') { g.lineWidth = 6; g.beginPath(); g.arc(42, 44, 16, 1.25 * Math.PI, 1.75 * Math.PI); g.moveTo(97, 33); g.arc(86, 44, 16, 1.75 * Math.PI, 1.25 * Math.PI, true); g.stroke(); g.lineWidth = 7; }
-      if (mood === 'wut') { g.beginPath(); g.moveTo(30, 34); g.lineTo(54, 42); g.moveTo(98, 34); g.lineTo(74, 42); g.stroke(); }
-      if (mood === 'traurig' || mood === 'angst') { g.beginPath(); g.moveTo(30, 40); g.lineTo(52, 34); g.moveTo(98, 40); g.lineTo(76, 34); g.stroke(); }
-      g.beginPath();
-      if (typeof open === 'string') { if (open !== 'X') { mouthShape(g, open); return; } open = 0; }
-      if (open > .05) { g.fillStyle = '#5a1a22'; g.ellipse(64, 90, 10 + open * 5, 3 + open * 13, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(64, 93 + open * 8, 6 + open * 3, 1.5 + open * 4, 0, 0, Math.PI * 2); g.fill(); return; }
-      if (mood === 'lachen' || mood === 'ruft' || mood === 'gaehn') {   // Mund weit offen
-        const [ry, y] = mood === 'gaehn' ? [17, 94] : mood === 'ruft' ? [14, 93] : [13, 86];
-        g.fillStyle = '#5a1a22'; g.beginPath(); if (mood === 'lachen') g.arc(64, y, 20, 0, Math.PI); else g.ellipse(64, y, 12, ry, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(64, y + ry * .62, 8, 4.5, 0, 0, Math.PI * 2); g.fill(); return; }
-      if (mood === 'biss') { g.fillStyle = '#5a1a22'; g.ellipse(64, 91, 13, 11, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#f6f1e6'; g.fillRect(55, 81, 18, 4); return; }
-      if (mood === 'kaut') { const k = open ? 4 : 0; g.moveTo(54, 91); g.quadraticCurveTo(64, 97 - k, 76, 89 + k); g.stroke(); return; }
-      if (mood === 'schlaf') { g.fillStyle = '#5a1a22'; g.ellipse(66, 92, 6, 5, 0, 0, Math.PI * 2); g.fill(); return; }
-      if (mood === 'skeptisch') { g.moveTo(52, 93); g.quadraticCurveTo(66, 92, 78, 86); g.stroke(); return; }
-      if (mood === 'eile') { g.fillStyle = '#5a1a22'; g.ellipse(64, 91, 9, 6, 0, 0, Math.PI * 2); g.fill(); return; }
-      if (mood === 'geruehrt') { g.arc(64, 82, 16, .15 * Math.PI, .85 * Math.PI); g.stroke(); return; }
-      if (mood === 'freude' || mood === 'cool' || mood === 'neutral') { g.arc(64, 80, 22, .15 * Math.PI, .85 * Math.PI); g.stroke(); }
-      else if (mood === 'traurig') { g.arc(64, 104, 18, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
-      else if (mood === 'staunen' || mood === 'k_o') { g.ellipse(64, 92, 9, 12, 0, 0, Math.PI * 2); g.fill(); }
-      else if (mood === 'angst') { g.ellipse(64, 94, 15, 11, 0, 0, Math.PI * 2); g.fill(); }
-      else { g.moveTo(48, 92); g.lineTo(80, 92); g.stroke(); }
+  function drawFace(g, w, h, skin, mood, glow) {   // Würfelkopf, steht still. Rundkopf-Figuren: zeichneGesicht
+    g.clearRect(0, 0, w, h); g.fillStyle = skin; g.fillRect(0, 0, w, h);
+    const ink = glow || '#141018';
+    g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 7; g.lineCap = 'round';
+    const eye = (x, y, rw, rh) => { g.beginPath(); g.ellipse(x, y, rw, rh, 0, 0, Math.PI * 2); g.fill(); };
+    if (glow) { eye(42, 56, 11, 9); eye(86, 56, 11, 9); return; }
+    if (mood === 'k_o') { [[42, 54], [86, 54]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }); }
+    else if (mood === 'angst' || mood === 'staunen') { g.fillStyle = '#fff'; eye(42, 54, 14, 17); eye(86, 54, 14, 17); g.fillStyle = ink; eye(42, 56, 6, 7); eye(86, 56, 6, 7); }
+    else eye(42, 54, 7, 11), eye(86, 54, 7, 11);
+    if (mood === 'staunen') { g.lineWidth = 6; g.beginPath(); g.arc(42, 44, 16, 1.25 * Math.PI, 1.75 * Math.PI); g.moveTo(97, 33); g.arc(86, 44, 16, 1.75 * Math.PI, 1.25 * Math.PI, true); g.stroke(); g.lineWidth = 7; }
+    if (mood === 'wut') { g.beginPath(); g.moveTo(30, 34); g.lineTo(54, 42); g.moveTo(98, 34); g.lineTo(74, 42); g.stroke(); }
+    if (mood === 'traurig' || mood === 'angst') { g.beginPath(); g.moveTo(30, 40); g.lineTo(52, 34); g.moveTo(98, 40); g.lineTo(76, 34); g.stroke(); }
+    g.beginPath();
+    if (mood === 'freude' || mood === 'cool' || mood === 'neutral') { g.arc(64, 80, 22, .15 * Math.PI, .85 * Math.PI); g.stroke(); }
+    else if (mood === 'traurig') { g.arc(64, 104, 18, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
+    else if (mood === 'staunen' || mood === 'k_o') { g.ellipse(64, 92, 9, 12, 0, 0, Math.PI * 2); g.fill(); }
+    else if (mood === 'angst') { g.ellipse(64, 94, 15, 11, 0, 0, Math.PI * 2); g.fill(); }
+    else { g.moveTo(48, 92); g.lineTo(80, 92); g.stroke(); }
+  }
+  // Gesicht der Rundkopf-Figuren aus den Zahlen von SPIEL.gesicht (spiel.js). lid 0..1 = Blinzeln, b = Blickrichtung
+  function zeichneGesicht(g, F, lid, b) {
+    const ink = '#141018', gx = b[0] * 6, gy = b[1] * 5;   // Augen wandern, Brauen und Mund ein Stück mit
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 128, 128); g.setTransform(2, 0, 0, 2, gx * .9, gy * .8);
+    g.lineCap = g.lineJoin = 'round'; g.strokeStyle = ink;
+    const zu = Math.max(F.zu, lid), auf = 1 - zu, wx = 7 * F.sk, wy = 10 * F.sk;
+    [42, 86].forEach((x, i) => {
+      if (F.kx > .3) { const r = 9 * F.kx; g.lineWidth = 7; g.beginPath(); g.moveTo(x - r, 54 - r); g.lineTo(x + r, 54 + r); g.moveTo(x + r, 54 - r); g.lineTo(x - r, 54 + r); g.stroke(); }
+      else if (auf * (F.ph + wy) < 3.2) { const k = 5 * (lid > F.zu ? F.bog - .6 : F.bog); g.lineWidth = 6; g.beginPath(); g.moveTo(x - 11, 55 + k); g.quadraticCurveTo(x, 55 - k * 1.6, x + 11, 55 + k); g.stroke(); }
+      else {
+        const rx = F.pw + wx, ry = (F.ph + wy) * auf, lidY = 54 - ry + 2 * ry * F.lo, ax = x + gx * (1 - F.sk * .7), ay = gy * (1 - F.sk * .6);
+        g.save();
+        if (F.lo > .02) { g.beginPath(); g.rect(0, lidY + ay, 128, 128); g.clip(); }
+        if (F.sk > .05) { g.beginPath(); g.ellipse(ax, 54 + ay, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3.5 * F.sk; g.stroke(); }
+        g.beginPath(); g.ellipse(ax + gx * F.sk * .5, 54 + ay + gy * F.sk * .7, F.pw, Math.min(F.ph, ry), 0, 0, Math.PI * 2); g.fillStyle = ink; g.fill(); g.restore();
+        if (F.lo > .02) { g.lineWidth = 5 * Math.min(1, F.lo * 4); g.beginPath(); g.moveTo(ax - rx - 3, lidY + ay); g.lineTo(ax + rx + 3, lidY + ay); g.stroke(); }
+      }
+      if (F.bw > .4) { const q = i ? F.br : F.bl, s = i ? -1 : 1, y = 2.5 * lid; g.lineWidth = F.bw; g.beginPath(); g.moveTo(x - 12 * s, q[0] + y); g.quadraticCurveTo(x, 2 * q[1] - (q[0] + q[2]) / 2 + y, x + 12 * s, q[2] + y); g.stroke(); }
+    });
+    const L = [F.x - F.w, F.y - F.k / 2], R = [F.x + F.w, F.y + F.k / 2], cx = F.w * (.55 + .45 * F.c), lippe = (v, zur) => { const [A, B, s] = zur ? [R, L, -1] : [L, R, 1]; g.bezierCurveTo(F.x - cx * s, A[1] + v * 4 / 3, F.x + cx * s, B[1] + v * 4 / 3, B[0], B[1]); };
+    const offen = F.l - F.u, form = () => { g.beginPath(); g.moveTo(...L); lippe(F.u); lippe(F.l, true); g.closePath(); };
+    if (offen > 1) {
+      g.save(); form(); g.fillStyle = '#5a1a22'; g.fill(); g.clip();
+      if (F.t > .05) { g.fillStyle = '#d9675f'; g.beginPath(); g.ellipse(F.x, F.y + F.l + 1, F.w * .62, offen * .32 * F.t, 0, 0, Math.PI * 2); g.fill(); }
+      if (F.z > .05) { const h = Math.min(6, offen * .5) * F.z + 1.5; g.strokeStyle = g.fillStyle = '#f6f1e6'; if (F.u < 0) g.fillRect(0, 0, 128, F.y + F.u + h); else { g.lineWidth = 2 * h; g.beginPath(); g.moveTo(...L); lippe(F.u); g.stroke(); } }
+      g.restore();
     }
+    g.lineWidth = 7 - 3.5 * clamp(offen / 8); g.strokeStyle = ink; form(); g.stroke();
   }
   // ---------- Mundformen beim Sprechen (seit 12.12.2026, Julius: „füge die Repos zu den Videos hinzu, die was bringen“) ----------
   // Idee (kein Code) aus Rhubarb Lip Sync (Mundformen A bis F) und lipsync-engine (MIT): der Mund folgt den Lauten des Satzes.
   // Wir haben keine Lautanalyse, darum kommen die Laute aus dem Text: jedes Wort hat seine Zeit (PLAN.words), die Buchstaben teilen sie.
   //   M = Lippen zu (m, b, p) · F = Oberzähne auf der Unterlippe (f, w, v) · C = leicht offen (Konsonanten)
   //   E = breit (e, i) · A = weit offen (a) · O = rund (o, u) · X = Ruhe zwischen den Wörtern
-  function mouthShape(g, s) {
-    const dark = '#5a1a22', ink = '#141018', teeth = '#f6f1e6', tongue = '#d9675f';
-    const ell = (x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
-    g.lineCap = 'round'; g.strokeStyle = ink;
-    if (s === 'M') { g.lineWidth = 8; g.beginPath(); g.moveTo(51, 91); g.lineTo(77, 91); g.stroke(); return; }
-    if (s === 'C') { ell(64, 91, 9, 5, dark); return; }
-    if (s === 'F') { ell(64, 92, 12, 5, dark); g.fillStyle = teeth; g.fillRect(55, 87, 18, 4); return; }
-    if (s === 'E') { ell(64, 91, 15, 6.5, dark); g.fillStyle = teeth; g.fillRect(52, 85.5, 24, 3.5); return; }
-    if (s === 'O') { ell(64, 92, 8.5, 10.5, dark); g.lineWidth = 3.5; g.beginPath(); g.ellipse(64, 92, 9.5, 11.5, 0, 0, Math.PI * 2); g.stroke(); return; }
-    ell(64, 93, 13, 15, dark); ell(64, 102, 8, 5, tongue); g.fillStyle = teeth; g.fillRect(55, 79, 18, 3.5);   // A
-  }
   const VIS_OF = c => /[aä]/.test(c) ? 'A' : /[oöuüy]/.test(c) ? 'O' : /[ei]/.test(c) ? 'E' : /[mbp]/.test(c) ? 'M' : /[fwv]/.test(c) ? 'F' : 'C';
   function visemeAt(t, line) {   // Mundform zur Zeit t (Sekunden im Video) für den Satz line
     const w = PLAN.words.find(x => x.line === line && t >= x.s && t < x.e);
@@ -395,15 +390,12 @@ const B3 = (() => {
     return VIS_OF(L[Math.min(L.length - 1, Math.floor(q * L.length))]);
   }
   function faceLive(mood) {   // eigenes Gesicht je Rundkopf-Figur, damit jede für sich blinzelt und spricht
-    const c = document.createElement('canvas'); c.width = c.height = 128; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
-    drawFace(c.getContext('2d'), 128, 128, 'rgba(0,0,0,0)', mood, null, 0, 0); return { c, t, mood, key: '00' };
+    const c = document.createElement('canvas'); c.width = c.height = 256; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    const F = { c, t, mood, key: '' }; setFace(F, SPIEL.gesicht(0, () => mood), 0, [0, 0]); return F;
   }
-  function setFace(fig, blink, open, mood, blick) {
-    const F = fig.userData.faceL; if (!F) return;
-    const m = typeof open === 'string' ? open : Math.round(open * 4) / 4, md = mood || F.mood, b = blick ? blick.map(v => Math.round(clamp(v, -1, 1) * 4) / 4) : null;
-    const key = (blink ? 1 : 0) + '' + m + md + (b || ''); if (key === F.key) return;
-    F.key = key; const g = F.c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0);
-    drawFace(g, 128, 128, 'rgba(0,0,0,0)', md, null, blink, m, b); g.setTransform(1, 0, 0, 1, 0, 0); F.t.needsUpdate = true;
+  function setFace(F, G, lid, blick) {
+    const key = JSON.stringify([G, lid, blick], (k, v) => typeof v === 'number' ? Math.round(v * 20) / 20 : v); if (key === F.key) return;
+    F.key = key; zeichneGesicht(F.c.getContext('2d'), G, lid, blick); F.t.needsUpdate = true;
   }
 
 
@@ -441,7 +433,7 @@ const B3 = (() => {
     // Bart und Brille vorn auf dem Gesicht (Augen ca. y +0,1, Mund ca. y -0,25)
     const dark = mat('#2b2420');
     if (o.bart === 'vollbart') { const b = add(new THREE.SphereGeometry(.86, 20, 10, Math.PI / 2 - 1, 2, Math.PI / 2 + .42, .9), hm, 0, 0, 0); b.scale.set(1, 1.05, 1); }
-    if (o.bart) [-1, 1].forEach(sx => { const m = add(new THREE.SphereGeometry(.16, 10, 8), hm, sx * .16, -.16, .8); m.scale.set(1.5, .55, .6); m.rotation.z = sx * .25; });
+    if (o.bart) [-1, 1].forEach(sx => { const m = add(new THREE.SphereGeometry(.16, 10, 8), hm, sx * .15, -.09, .82); m.scale.set(1.35, .36, .5); m.rotation.z = sx * .25; });
     if (o.brille) { [-1, 1].forEach(sx => add(new THREE.TorusGeometry(.17, .035, 6, 18), dark, sx * .27, .1, .82)); add(new THREE.BoxGeometry(.2, .04, .04), dark, 0, .12, .86); }
     // Statur und Kleid
     if (o.statur === 'kraeftig') { torso.scale.x = 1.3; torso.scale.z = .86; }
@@ -592,12 +584,6 @@ const B3 = (() => {
   // ---------- Schauspiel der Rundkopf-Figuren (seit 12.12.2026, Julius: „GitHub nach Repos durchsuchen, die die Videos besser machen“) ----------
   // Ideen (kein Code) aus den MIT-Repos fahniazz/claude-shorts-skills (cartoon-3d-short: „nobody is ever frozen“, Ausholen 3 bis 6 Bilder,
   // ca. 28 % Überschwingen, dann halten) und luispablovillasenor-afk/shorts-animados-claude (Kamera: kurze Bewegung, die schnell abbremst, dann ruhig).
-  function popK(t) {   // Ausholen (kurz in die Gegenrichtung), schnell in die Pose, 28 % darüber hinaus, ausschwingen
-    if (t <= 0) return 0;
-    if (t < .1) return -.12 * Math.sin(t / .1 * Math.PI / 2);
-    if (t < .32) { const q = (t - .1) / .22; return -.12 + 1.4 * (1 - Math.pow(1 - q, 3)); }
-    return 1 + .28 * Math.exp(-(t - .32) * 7) * Math.cos((t - .32) * 14);
-  }
   const ROLL = 4.5 * Math.PI / 180;   // Kipp-Winkel bei Stürzen (Vorbilder: 4 bis 5 Grad)
   const BLINK_MIN = .9, BLINK_STEP = .35, BLINK_LEN = 4 / 30;
   // Aufprall-Stoß (Idee aus mromidev/claude-animated-shorts, MIT): Kamera springt jedes Bild auf die andere Seite und beruhigt sich in ca. 7 Bildern
@@ -605,22 +591,20 @@ const B3 = (() => {
     const t = lt - at; if (t < 0 || t > 7 / 30) return 0;
     return amp * (Math.floor(t * 30) % 2 ? -1 : 1) * (1 - t * 30 / 7);
   }
-  function acting(fig, act, lt, d, seed, idx, talks, vis) {
-    const u = fig.userData; if (!u.faceL) return;
-    const ps = u.pose;
-    if (!ps && !['faellt', 'rennt', 'schlurft', 'versteckt'].includes(act)) {   // Pose mit Schwung einnehmen, wer später im Bild steht, reagiert etwas später
-      const k = popK(lt - idx * .06);
-      [u.armL, u.armR].forEach(a => { a.rotation.x *= k; a.rotation.z *= k; });
-    }
-    const b = Math.sin(lt * 2.3 + seed * 1.7);   // atmen: nie ganz still
+  // zeit(t) = Pose der Figur zur Zeit t, vis(t) = Laut (nur wer spricht), vorher = Gefühl der Szene davor (daraus wechselt das Gesicht weich)
+  function acting(fig, lt, d, seed, talks, vis, zeit, vorher) {
+    const u = fig.userData, b = Math.sin(lt * 2.3 + seed * 1.7), grund = u.faceL.mood, ps = zeit(lt);   // atmen: nie ganz still
     u.torso.scale.y = u.torsoSY * (1 + .022 * b); u.head.position.y = u.headY + .04 * b;
     // blinzeln alle 0,9 bis 2,3 s, je Figur anders, ca. 4 Bilder lang (gemessene Werte aus mromidev/claude-animated-shorts, MIT; eigener Code)
     const p = BLINK_MIN + (seed % 5) * BLINK_STEP, ph = (lt + seed * 1.31 + .4) % p;
-    const open = talks && vis ? vis : talks && lt < d * .92 ? clamp(Math.sin(lt * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(lt * 4.3 + seed))) : 0;
-    if (!ps) { setFace(fig, ph < BLINK_LEN, open); return; }
     // Mimik gehört zur Geste. Was im Skript steht (gefuehl), gilt, bis die Figur etwas anderes macht; beim Wechsel blinzelt sie
-    const grund = u.faceL.mood, stark = ['biss', 'kaut', 'gaehn', 'schlaf', 'k_o', 'ruft', 'lachen'].includes(ps.miene), miene = ps.miene && (grund === 'neutral' || ps.schlag > 0 || stark) ? ps.miene : grund;
-    setFace(fig, ph < BLINK_LEN || (ps.schlag > 0 && ps.seit < BLINK_LEN), open, miene, ps.blick);   // blinzelt auch, wenn die Geste wechselt
+    const miene = t => {
+      if (t < 0) return vorher || grund;
+      const q = zeit(t), stark = ['biss', 'kaut', 'gaehn', 'schlaf', 'k_o', 'ruft', 'lachen'].includes(q.miene);
+      return q.miene && (grund === 'neutral' || q.schlag > 0 || stark) ? q.miene : grund;
+    };
+    const mund = !talks ? null : vis || (t => t < d * .92 ? clamp(Math.sin(t * 17 + seed) * .5 + .5) * (.5 + .5 * Math.abs(Math.sin(t * 4.3 + seed))) : null);
+    setFace(u.faceL, SPIEL.gesicht(lt, miene, mund), Math.max(SPIEL.lid(ph / BLINK_LEN), ps.schlag > 0 ? SPIEL.lid(ps.seit / BLINK_LEN) : 0), zeit(lt + .08).blick);   // Augen gehen dem Kopf 0,08 s voraus
   }
   // Staubwolken: unter den Füßen beim Rennen und beim Aufprall nach dem Fallen (nur draußen)
   const PUFF = canvasTex(96, 96, (g, w, h) => {   // gemalte Staubwolke: feste runde Ballen, unten etwas dunkler, weicher Rand
@@ -1060,7 +1044,7 @@ const B3 = (() => {
     // Figuren
     let runZ = 0;
     const tIdx = sc.rede ? (sc.rede.wer === 'zweite' && world.figs[1] ? 1 : 0) : -1;
-    const vis = sc.rede && PLAN.words ? visemeAt((sc.start || 0) + lt, sc.i) : null;   // Mundform nach den Lauten des Satzes
+    const vis = sc.rede && PLAN.words ? t => visemeAt((sc.start || 0) + t, sc.i) : null, davor = (PLAN.scenes[PLAN.scenes.indexOf(sc) - 1] || {}).gefuehl;   // Mundform nach den Lauten des Satzes
     world.figs.forEach((f, k) => {
       const o = f.obj;
       if (f.seat) {   // sitzt im Fahrzeug: fester Platz im Modell, Beine nach vorn (radelt: treten, rudert: Arme ziehen)
@@ -1068,14 +1052,13 @@ const B3 = (() => {
         if (u.foreL) {
           const frei = k === tIdx || ['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert', 'ruft', 'lacht', 'aha'].includes(f.act);
           f.plan = f.plan || SPIEL.ablauf(k === tIdx ? 'redet' : frei || pose === 'steht' ? f.act : 'steht', d, k + (sc.i || 0), null, null);
-          const p = SPIEL.pose(f.plan, lt, f.seed, k * .06); stelle(o, pose === 'steht' ? p : Object.assign(SPIEL.sitz(p, pose, lt, frei), { schlag: p.schlag, akt: p.akt }));
-          o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0; acting(o, 'sitzt', lt, d, f.seed + k, k, k === tIdx, vis); return;
+          const zeit = t => SPIEL.pose(f.plan, t, f.seed, k * .06), p = zeit(lt); stelle(o, pose === 'steht' ? SPIEL.haltung(p, u.faceL.mood, lt) : SPIEL.sitz(p, pose, lt, frei));
+          o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0; acting(o, lt, d, f.seed + k, k === tIdx, vis, zeit, k ? null : davor); return;
         }
         o.position.set(...pl.p); animate(o, k === tIdx ? 'redet' : pose === 'steht' ? f.act : ['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act) ? f.act : 'steht', lt, f.seed);
         o.position.set(...pl.p); o.rotation.y = Math.PI / 2 * (pl.ry || 1); o.rotation.z = 0;
         if (pose === 'sitzt') { u.legL.rotation.x = u.legR.rotation.x = -1.45; if (k !== tIdx && !['winkt', 'zeigt', 'jubelt', 'denkt', 'schockiert'].includes(f.act)) u.armL.rotation.x = u.armR.rotation.x = -1.05; }
         if (pose === 'radelt') { const c = lt * 7; u.legL.rotation.x = -1 + Math.sin(c) * .45; u.legR.rotation.x = -1 - Math.sin(c) * .45; if (k !== tIdx) u.armL.rotation.x = u.armR.rotation.x = -1.15; o.rotation.x = 0; }
-        acting(o, 'sitzt', lt, d, f.seed + k, k, k === tIdx, vis);
         if (pose === 'rudert') { const c = Math.sin(lt * 3.2); u.legL.rotation.x = u.legR.rotation.x = -1.45; u.armL.rotation.x = u.armR.rotation.x = -1.2 + c * .55; u.torso.rotation.x = c * .12; }
         return;
       }
@@ -1085,18 +1068,18 @@ const B3 = (() => {
         const a = spricht && (egal || ['denkt', 'versteckt', 'haende'].includes(f.act)) ? 'redet' : tIdx >= 0 && !spricht && !f.extra && egal ? 'hoert' : f.act;
         const auf = PLAN.aufloesung != null && !f.extra && !sc.rede && k === 0 ? PLAN.aufloesung - (sc.start || 0) : null;
         if (!f.plan) { f.plan = SPIEL.ablauf(a, d, k + (sc.i || 0), auf, PLAN.sticker); o.updateMatrixWorld(true); f.oben = clamp(new THREE.Box3().setFromObject(o.userData.head).max.y - o.position.y + .15, 5.2, 7.6); if (sc.typ === 'figur' && k === 0 && f.act === 'geht') world.geht = true; }
-        const p = SPIEL.pose(f.plan, lt, f.seed, (f.extra ? 2 : k) * .09, f.ding);
-        if (tIdx >= 0 && !f.extra && world.figs[1]) p.blick = [clamp((world.figs[k ? 0 : tIdx || 1].x - f.x) * .3, -.8, .8) || p.blick[0], p.blick[1]];   // sehen sich an
+        const an = tIdx >= 0 && !f.extra && world.figs[1] ? clamp((world.figs[k ? 0 : tIdx || 1].x - f.x) * .3, -.8, .8) : 0;   // sehen sich an
+        const zeit = t => { const q = SPIEL.pose(f.plan, t, f.seed, (f.extra ? 2 : k) * .09, f.ding); if (an) q.blick = [an, q.blick[1]]; return q; }, p = SPIEL.haltung(zeit(lt), o.userData.faceL.mood, lt);
         if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
         if (f.act === 'geht' && world.geht) { runZ = lt * 2.7; o.position.z = f.z + runZ; }
-        o.position.y = stelle(o, p); acting(o, a, lt, d, f.seed + k, f.extra ? 2 : k, spricht, vis);
+        o.position.y = stelle(o, p); acting(o, lt, d, f.seed + k, spricht, vis, zeit, k ? null : davor);
         o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 && f.act !== 'rennt' ? Math.PI : 0);
         return;
       }
       if (f.act === 'rennt') { runZ = lt * 7; o.position.z = f.z + runZ; }
       // wer spricht, hält die Hände nicht vors Gesicht: denkt/versteckt/haende wird beim Sprechen zur erklärenden Geste
       const act = k === tIdx && ['denkt', 'versteckt', 'haende'].concat(COMIC ? ['zeigt'] : []).includes(f.act) ? 'redet' : f.act;
-      const y = animate(o, act, lt, f.seed); o.position.y = y; acting(o, act, lt, d, f.seed + k, f.extra ? 2 : k, k === tIdx, vis);
+      const y = animate(o, act, lt, f.seed); o.position.y = y;
       o.rotation.y = (f.ry || 0) + (world.camKind === 'schulter' && k === 0 ? Math.PI : 0);
       if (f.act === 'rennt' && world.camKind === 'schulter') o.rotation.y = 0;
     });

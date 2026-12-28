@@ -296,6 +296,49 @@ const SPIEL = (() => {
     const e = n.map((v, i) => v * a + q[i] / ql * h), w = n.map((v, i) => v * l - e[i]);
     return { oben: e.map(v => v / L[0]), unten: w.map(v => v / L[1]), knick: e.map((v, i) => v + s[i]), ende: w.map((v, i) => v + e[i] + s[i]) };
   }
-  return { AKT, DANACH, LAUF, ablauf, pose, haelt, sitz, glied, spiegel, schwung, ruhe, ARM, BEIN, SCHULTER, HUEFTE };
+  // ---------- Weiche Gesichter (seit 27.12.2026): jedes Gefühl ist ein Satz Zahlen, darum geht eins ins andere über statt zu springen ----------
+  // Maße im Gesichtsbild 128x128. Augen: pw/ph Pupille, sk Augenweiß 0..1, zu Lid 0..1, bog Bogen des geschlossenen Auges (1 lacht, -1 schläft), lo Oberlid 0..1, kx Kreuz (k. o.).
+  // Brauen: bl/br = [außen, Mitte, innen] als Höhe, bw Dicke (0 = keine). Mund: x, y Mundwinkel, w halbe Breite, k schief, u/l Mitte der Ober-/Unterlippe, c eckig 0..1, z Zähne, t Zunge.
+  const G0 = { pw: 7, ph: 11, sk: 0, zu: 0, bog: 0, lo: 0, kx: 0, bw: 0, bl: [38, 35, 38], br: [38, 35, 38], x: 64, y: 90, w: 18, k: 0, u: 10, l: 10, c: .5, z: 0, t: 0 };
+  const GESICHT = {
+    neutral: {}, freude: { bw: 4.5, bl: [35, 27, 32], br: [35, 27, 32], w: 21, y: 88, u: 9, l: 15, z: 1 }, denken: { bw: 5, bl: [39, 36, 38], br: [35, 26, 33], w: 11, k: -4, u: 1, l: 1 },
+    cool: { lo: .4, bw: 5, bl: [39, 37, 40], br: [35, 28, 35], w: 16, k: -6, u: 6, l: 6 }, wut: { lo: .22, bw: 7, bl: [32, 36, 43], br: [32, 36, 43], y: 96, w: 17, u: -9, l: 1, z: 1, c: .85 },
+    traurig: { lo: .25, bw: 6, bl: [41, 36, 32], br: [41, 36, 32], y: 95, w: 14, u: -7, l: -7 }, angst: { pw: 5, ph: 6, sk: 1, bw: 6, bl: [36, 30, 26], br: [36, 30, 26], y: 97, w: 16, u: -9, l: 3, z: 1, c: .8 },
+    staunen: { pw: 5.5, ph: 7, sk: 1, bw: 6, bl: [31, 22, 28], br: [31, 22, 28], y: 93, w: 9, u: -12, l: 12, c: 1, t: 1 }, k_o: { zu: 1, kx: 1, y: 92, w: 9, u: -8, l: 9, c: 1, t: 1 },
+    lachen: { zu: 1, bog: 1, bw: 4.5, bl: [36, 28, 33], br: [36, 28, 33], y: 85, w: 20, u: 1, l: 21, c: 1, z: 1, t: 1 }, geruehrt: { zu: 1, bog: 1, bw: 5, bl: [38, 33, 31], br: [38, 33, 31], w: 14, u: 8, l: 8 },
+    muede: { lo: .55, bw: 5, bl: [40, 38, 37], br: [40, 38, 37], y: 93, w: 12, u: -2, l: -2 }, schlaf: { zu: 1, bog: -1, x: 66, y: 92, w: 6, u: -4, l: 5, c: 1 }, gaehn: { zu: 1, bog: -1, bw: 5, bl: [36, 28, 34], br: [36, 28, 34], y: 93, w: 12, u: -16, l: 17, c: 1, t: 1 },
+    skeptisch: { ph: 9, lo: .2, bw: 6, bl: [41, 40, 42], br: [33, 23, 33], x: 65, w: 13, k: -6, u: 2, l: 2 }, eile: { bw: 6, bl: [36, 38, 42], br: [36, 38, 42], y: 91, w: 11, u: -5, l: 6, c: 1, z: 1 },
+    ruft: { pw: 6, ph: 8, sk: .8, bw: 5, bl: [33, 27, 31], br: [33, 27, 31], y: 93, w: 12, u: -13, l: 14, c: 1, z: 1, t: 1 }, biss: { y: 91, w: 13, u: -10, l: 11, c: 1, z: 1 }, kaut: { x: 65, y: 91, w: 11, k: -2, u: 4, l: 4 },
+  };
+  const LAUT = { M: { w: 12, u: 0, l: 0 }, C: { w: 9, u: -4, l: 5 }, F: { w: 12, u: -3, l: 4, z: 1 }, E: { w: 15, u: -5, l: 7, z: 1 }, O: { w: 8, u: -9, l: 10 }, A: { w: 13, u: -11, l: 15, z: 1, t: 1 } };
+  const laut = (v, m) => {   // Mund für einen Laut, das Gefühl zieht die Mundwinkel mit (m = Gesicht des Gefühls). Zahl = nur Öffnung 0..1
+    const o = typeof v === 'number' ? { w: 10 + v * 4, u: -1 - v * 10, l: 1 + v * 13, z: 0, t: v } : LAUT[v], h = max(-4, min(4, (m.u + m.l) * .2));
+    return { x: 64, k: m.k * .5, z: 0, t: 0, c: .9, ...o, y: 92 - h, u: o.u + h, l: o.l + h };
+  };
+  // Mittel aus mehreren Gesichtern mit Gewicht: [[gewicht, gesicht], ...]
+  function misch(l) {
+    const n = l.reduce((a, q) => a + q[0], 0), o = {};
+    for (const k in G0) o[k] = Array.isArray(G0[k]) ? G0[k].map((_, i) => l.reduce((a, q) => a + q[0] * q[1][k][i], 0) / n) : l.reduce((a, q) => a + q[0] * q[1][k], 0) / n;
+    return o;
+  }
+  const FENSTER = [[0, 1], [.035, 2], [.07, 3], [.105, 3], [.14, 2], [.175, 1]], MUND = [[-.03, 1], [0, 2], [.03, 2], [.06, 1]];
+  // Gesicht zur Zeit t. miene(t) nennt das Gefühl, vis(t) den Laut (X oder null = Ruhe). Rechnet nur mit der Zeit und merkt sich nichts: gleiches Bild bei jedem Rendern.
+  function gesicht(t, miene, vis) {
+    const g = m => ({ ...G0, ...GESICHT[m] }), o = misch(FENSTER.map(([v, w]) => [w, g(miene(t - v))]));
+    if (!vis) return o;
+    const m = misch(MUND.map(([v, w]) => { const a = vis(t - v), stumm = a == null || a === 'X'; return [a === 'M' ? w * 2.5 : w, stumm ? o : { ...o, ...laut(a, o) }]; }));
+    return m;
+  }
+  const lid = q => q < 0 || q >= 1 ? 0 : min(1, 1.35 * sin((q * .8 + .1) * PI));   // Blinzeln: Lid geht zu und wieder auf (q 0..1)
+
+  // Körperhaltung nach Gefühl, nur wenn die Figur ruhig steht, redet oder zuhört (eine große Geste hat ihre eigene Haltung)
+  const HALTUNG = { traurig: { body: .13, head: .2, hip: -.07 }, angst: { body: -.09, head: .04, hip: -.12, bebt: 1 }, wut: { body: .11, head: .06, hip: -.04 }, freude: { body: -.05, head: -.05, hip: .02, wippt: 1 }, staunen: { body: -.09, head: -.07, hip: 0 }, cool: { body: -.08, head: -.04, hip: -.03 }, muede: { body: .1, head: .15, hip: -.08 } };
+  const RUHIG = new Set(['steht', 'redet', 'hoert', 'huefte', 'verschraenkt', 'zeigt']);
+  function haltung(p, gefuehl, t) {
+    const H = HALTUNG[gefuehl]; if (!H || !RUHIG.has(p.akt)) return p;
+    const b = H.bebt ? sin(t * 47) * .008 : 0, w = H.wippt ? .035 * abs(sin(t * 3.4)) : 0;
+    return { ...p, body: [p.body[0] + H.body, p.body[1], p.body[2] + b], head: [p.head[0] + H.head, p.head[1], p.head[2] + b], hip: [p.hip[0] + b, p.hip[1] + H.hip + w * (H.hip > 0 ? -1 : 1), p.hip[2]] };
+  }
+  return { GESICHT, gesicht, lid, haltung, AKT, DANACH, LAUF, ablauf, pose, haelt, sitz, glied, spiegel, schwung, ruhe, ARM, BEIN, SCHULTER, HUEFTE };
 })();
 if (typeof module !== 'undefined') module.exports = SPIEL;

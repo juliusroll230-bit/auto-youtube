@@ -224,14 +224,19 @@ print("auffrischen ok")
 # 5b. Neue Skripte vom Zweig claude/skripte: nur saubere Namen und lesbares JSON, Vorhandenes bleibt, ohne Netz passiert nichts
 def netz(url):
     if url.startswith("https://api.github.com/"):
-        assert url.endswith("?ref=claude/skripte"), url
-        if "vergleich" in url:
-            raise OSError("kein Netz")
-        return json.dumps([{"name": n, "size": g, "download_url": "dl:" + n} for n, g in (
-            ("stadt-0099-neu.json", 500), ("stadt-0001-x.json", 0), ("../stadt-0098-boese.json", 500), ("boese.py", 500), ("stadt-0097-gross.json", 900_000), ("stadt-0096-liste.json", 20))]).encode()
+        assert url.endswith("/git/trees/claude/skripte?recursive=1"), url
+        return json.dumps({"tree": [{"path": "pc/stadt/skripte/" + n, "size": g} for n, g in (
+            ("stadt-0095-kaputt.json", 500), ("stadt-0099-neu.json", 500), ("stadt-0001-x.json", 0), ("../stadt-0098-boese.json", 500), ("boese.py", 500), ("stadt-0097-gross.json", 900_000),
+            ("stadt-0096-liste.json", 20))] + [{"path": "seed/stadt-0094-falsch.json", "size": 500}, {"path": "pc"}]}).encode()
+    assert "/refs/heads/claude/skripte/pc/stadt/skripte/" in url, url
+    if "kaputt" in url:
+        raise OSError("kein Netz")
     return b"[]" if "liste" in url else b'{"titel": "Neu"}'
+def ohne_netz(url):
+    raise OSError("kein Netz")
+assert einrichten.neue_skripte(ziel, ohne_netz) == 0
 assert einrichten.neue_skripte(ziel, netz) == 1 and einrichten.neue_skripte(ziel, netz) == 0
-da = [f for f in os.listdir(ziel + "/pc/stadt/skripte") if f[6:10] in ("0096", "0097", "0098", "0099")]
+da = [f for f in os.listdir(ziel + "/pc/stadt/skripte") if f[6:10] in ("0094", "0095", "0096", "0097", "0098", "0099")]
 assert da == ["stadt-0099-neu.json"], da
 
 # 6. Untertitel: Schlüsselwörter erkannt, Sternchen weg, kurze Blöcke, Zeiten lückenlos

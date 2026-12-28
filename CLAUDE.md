@@ -157,6 +157,7 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   Grau heißt nur noch: PC hat sich nie gemeldet oder der Kanal ist aus. Die drei Skript-Ordner in `pc/` stehen in `nachschub.PC`, der Server holt sie wie der PC auch vom Zweig `claude/skripte`.
 - **PC-Lauf ohne Fenster** (24.12.): Das schwarze Fenster der Windows-Aufgabe „Videokanaele“ wurde zugemacht und der Lauf brach ab. Die Aufgabe startet `start.bat` jetzt über `conhost.exe --headless`. Beim Neuanlegen wieder so eintragen.
 - **Skripte gehen nicht mehr aus:** `nachschub.py` holt neue Skripte für `seed-en/` und `pixelkoerper/` direkt von GitHub main (vorher kamen sie erst mit einem Neubau der App an).
+  **Sparsam abfragen (27.12.):** GitHub erlaubt ohne Schlüssel 60 API-Abfragen pro Stunde, Server und PC teilen sich die Grenze. Darum eine Abfrage je Zweig für alle Ordner (`nachschub.listen`, git/trees), Dateien von raw.githubusercontent.com. Nie wieder je Ordner oder Datei die API fragen. Hakt das Abholen, ist die Station gelb, solange genug Skripte da sind.
 - **TikTok** (`tiktok_konten.py`, Karte unter Kanäle): je Buffer-Konto eine Quelle (beste Shorts, Clips, ein PC-Kanal), höchstens 15 Posts am Tag je Konto (Grenze von TikTok über Buffer), neue Konten starten langsam.
   Content-Rewards-Clips nie. 100 Clips am Tag bräuchten etwa 7 Konten.
 - **Alte Kanäle bleiben sichtbar (23.12.2026, Julius: „die alten einfach drin lassen, da wird nichts gepostet, das sollte nur dran stehen“):** `ablauf.ALTE_KANAELE` nennt beendete Kanäle mit Grund und dem, was geblieben ist.
@@ -178,6 +179,12 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
 - Jedes geplante neue Video nimmt dem Tag einen alten Short weg (`store._ohne_neue`), 2 alte bleiben zum Vergleich. Ohne neue Videos sendet der Kanal wie immer 5.
 - Tägliche Aufgabe: bis zu 3 Skripte am Tag, solange weniger als 12 ungebaut sind. Auswertung ca. 9.1.: Ein Format gewinnt, wenn ein Video über 3.000 Aufrufe kommt (alter Schnitt ca. 900).
 - **In this town** spricht mit „In This Town Froh“ (`stimmen.PC`, selbst entworfen, Julius' Wahl). Die ElevenLabs-Musik vom Test bleibt draußen, die Videos behalten unsere eigene Musik. Test: `tests/hauptkanal_test.py`.
+
+## Weiche Gesichter (seit 27.12.2026, Julius' Vorrats-Liste)
+
+Rundkopf-Figuren (Hauptkanal, eigene Shorts von Tiny Town Tales): jedes Gefühl ist ein Satz Zahlen in `cartoon/web/spiel.js` (`GESICHT`), `SPIEL.gesicht` mischt sie über ca. 0,2 s, darum gleiten Augen, Brauen und Mund ineinander.
+Auch der Mund beim Sprechen (`LAUT`) geht weich über, das Gefühl zieht die Mundwinkel mit. Augen gehen dem Kopf voraus, `haltung` ändert Rücken und Kopf je Gefühl. Zum Szenenanfang wechselt das Gesicht vom Gefühl der Szene davor.
+Nur aus der Zeit gerechnet, nichts gemerkt: gleiches Bild bei jedem Rendern. Neues Gefühl: Zeile in `GESICHT`. In Skripten `gefuehl` von Szene zu Szene wechseln, sonst sieht man es nicht. Test: `tests/gesicht_test.py`.
 
 ## Skript-Vorrat: immer genug da (seit 19.12.2026, Julius: „konstant mehr Skripte, damit der Fehler nicht nochmal auftritt“)
 
