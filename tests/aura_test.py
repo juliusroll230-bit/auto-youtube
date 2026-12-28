@@ -76,9 +76,9 @@ assert m["kanal"] == "aura" and m["titel_b"] and m["saetze"][0] == [gut["ab"][0]
 # Der PC bekommt die Schrift mit, der Kanal steht in bauen.py
 assert all(einrichten.ziel_von(x) for x in ("fonts/DMSerifDisplay-Regular.ttf", "pc/aura/folgen/milch/mix.ogg")) and bauen.BAUEN["aura"] == "aura"
 
-# Zentrale: Hauptkanal, zwei Plätze, erst nach Freigabe; dafür fallen alte Shorts weg, zusammen bleiben es 5 am Tag
+# Zentrale: Hauptkanal, zwei Plätze, ohne Freigabe (Julius 28.12.); dafür fallen alte Shorts weg, zusammen bleiben es 5 am Tag
 k = di.KANAELE["aura"]
-assert k["freigabe"] and k["auf"] == "haupt" and len(k["slots"]) == 2 and di.zugang("aura", {**store.config(), "refresh_token": "HAUPT"})["refresh_token"] == "HAUPT"
+assert not k["freigabe"] and k["auf"] == "haupt" and len(k["slots"]) == 2 and di.zugang("aura", {**store.config(), "refresh_token": "HAUPT"})["refresh_token"] == "HAUPT"
 tag = datetime.date(2026, 12, 29)
 wann = lambda h: datetime.datetime(2026, 12, 29, h).timestamp()  # noqa: E731
 v = lambda h, kanal: {"status": "geplant", "kanal": kanal, "zeit": wann(h)}  # noqa: E731
@@ -96,4 +96,31 @@ s = di.stand()["aura"]
 assert gut["titel"] in s["titel"] and s["pro_tag"] == 2 and gut["titel"] not in di.stand()["stadt"]["titel"]
 os.makedirs(bauen.AUSGABE, exist_ok=True)
 assert bauen.naechstes("aura", s["nummer"], schon=s["titel"])[0] == json.load(open(pfade[1], encoding="utf-8"))["datei"]
+
+# Beim Start: Was als „hauptkanal“ ankam, zieht um und bekommt die nächsten Plätze (28.12.). Gepostetes und Abgelehntes bleibt liegen, Kaputtes wartet.
+for x in os.listdir(di.inbox_dir()):
+    os.remove(os.path.join(di.inbox_dir(), x))
+heute = lambda h, tg=28: datetime.datetime(2026, 12, tg, h).timestamp()  # noqa: E731
+for i, kanal in ((1, "hauptkanal"), (2, "hauptkanal"), (3, "hauptkanal"), (4, "aura"), (5, "hauptkanal"), (6, "aura")):
+    json.dump({"datei": f"aura-000{i}-x", "kanal": kanal, "titel": f"T{i}"}, open(os.path.join(di.inbox_dir(), f"aura-000{i}-x.json"), "w", encoding="utf-8"))
+    open(os.path.join(di.inbox_dir(), f"aura-000{i}-x.mp4"), "wb").close()
+json.dump({"datei": "hauptkanal-0001-x", "kanal": "hauptkanal", "titel": "H"}, open(os.path.join(di.inbox_dir(), "hauptkanal-0001-x.json"), "w", encoding="utf-8"))
+open(os.path.join(di.inbox_dir(), "hauptkanal-0001-x.mp4"), "wb").close()
+store.write(di.STATE_FILE, {"aura-0002-x": {"status": "geplant", "kanal": "hauptkanal", "zeit": heute(12, 29)}, "aura-0003-x": {"status": "hochgeladen", "kanal": "hauptkanal", "zeit": 1},
+                            "aura-0005-x": {"status": "abgelehnt", "kanal": "hauptkanal", "zeit": None}})
+echt, di.pruefen = di.pruefen, lambda pfad, lang=False: "kaputt" if "0006" in pfad else ""
+assert di.superkraft_einplanen(heute(17)) == ["aura-0001-x", "aura-0002-x", "aura-0004-x"]
+z = store.read(di.STATE_FILE, {})
+assert [(z[f"aura-000{i}-x"]["kanal"], z[f"aura-000{i}-x"]["zeit"]) for i in (1, 2, 4)] == [("aura", heute(19)), ("aura", heute(16, 29)), ("aura", heute(19, 29))], z
+assert z["aura-0003-x"]["status"] == "hochgeladen" and z["aura-0005-x"]["status"] == "abgelehnt" and "aura-0006-x" not in z and "hauptkanal-0001-x" not in z
+assert di.superkraft_einplanen(heute(17)) == [] and store.read(di.STATE_FILE, {}) == z      # zweiter Start ändert nichts mehr
+raus = []
+di.upload_due(lambda kanal, spec, pfad: raus.append((kanal, spec["title"])) or "id", now=heute(19) + 30, zugang_da=lambda kanal: True)
+assert raus == [("aura", "T1")], raus
+os.remove(os.path.join(di.inbox_dir(), "aura-0006-x.json"))
+store.save_config(pc_kanaele={"aura": {"freigabe": True}})                                     # Schalter „Erst mich fragen“ an: nichts geht von selbst raus
+json.dump({"datei": "aura-0007-x", "kanal": "hauptkanal", "titel": "T7"}, open(os.path.join(di.inbox_dir(), "aura-0007-x.json"), "w", encoding="utf-8"))
+open(os.path.join(di.inbox_dir(), "aura-0007-x.mp4"), "wb").close()
+assert di.superkraft_einplanen(heute(17)) == [] and di.meta_of("aura-0007-x")["kanal"] == "aura"
+di.pruefen = echt
 print("aura ok")
