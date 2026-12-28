@@ -244,7 +244,7 @@ def e01():
         auf = np.clip((t - T) / .55, 0, 1)
         auf = 1 - (1 - auf) ** 3
         weit = np.clip((pl.y - .7) / 3.2, 0, 1) ** .7 * (1.9 + .085 * np.clip(pl.y, 0, None))
-        pl.stell(weit * auf * (1 + .10 * np.clip(t - T, 0, 3)))
+        pl.stell(weit * auf * (1 + .20 * np.clip(t - T, 0, 3)))
         fahr()
         hell = lambda yy: raus((t - ab(yy)) / .25) * (.50 + .5 * math.exp(-3 * max(0, t - ab(yy)))) * .75
         sch.stell(pl, hell, lambda yy: 3.2 + .16 * yy + 5 * math.exp(-4 * max(0, t - ab(yy))))
@@ -268,8 +268,14 @@ def e01():
             a.location = m @ (c + V((s * ab_ / 2 * .9, -.02, .04)))
             a.rotation_euler = (R(-8), R(s * 16 * q), 0)
         s = zitter(t, 3.4 * math.exp(-2.6 * max(0, t - t0)) * (t > t0) + .3)
-        u = raus((t - t0) / 2.6, 2.4)
-        cam(V(lerp((.10, -3.6, 1.95), (.50, -5.1, 5.1), u)) + s, V(lerp((0, 0, 1.98), (.50, 6.2, 2.75), u)) + s * .6, lerp((38, 0, 0), (25, 0, 0), u).x, K(t, (0, 0), (.6, -3), (3.2, 0)), (0, -.3, 2.0), 1.6)
+        u = raus((t - t0) / 2.4, 2.0)
+        o, z = V(lerp((.10, -3.6, 1.95), (.42, -5.2, 5.0), u)), V(lerp((0, 0, 1.98), (.50, 6.2, 2.60), u))
+        e = max(0, t - 2.30) / .90                                         # Kamera stuerzt sich ueber die Schulter in den Spalt, der naechste Schnitt ist schon unten
+        if e > 0:
+            q = min(1, e) ** 2.0
+            o = N.catmull([o, V((.62, -1.7, 4.3)), V((.82, 1.8, 2.3)), V((.92, 4.7, .1))], 200)[min(199, int(q * 199))]
+            z = z.lerp(V((1.15, 15, -9.5)), weich(e * 1.05))
+        cam(o + s * (1 + 1.2 * min(1, e)), z + s * .6, lerp((38, 0, 0), (25, 0, 0), u).x - 3 * min(1, e), K(t, (0, 0), (.6, -3), (2.2, 0), (3.2, 9)), (0, -.3, 2.0), 1.6 if e < .35 else 0)
     return f
 
 
@@ -283,9 +289,9 @@ def e02():
     X.lichtboden(-100, 0, -21, kraft=6)
     st = X.Steine(80, -60, -2.0, (.14, .85), saat=5)
     sch = X.Schein([-2, -4, -7, -11, -17, -26, -40, -60], kraft=.9)
-    N.flaeche((0, -2.0, -.9), (0, 0, 1.6), "#3ff5e4", 46, .9)
-    N.flaeche((-2.8, -3.6, 2.9), (0, 0, 2.0), "#ffd2a8", 230, 1.6), N.flaeche((2.4, 2.2, 3.0), (0, 0, 1.9), "#ff7a4a", 260, 1.2)
-    N.punktlicht((0, -14, -10), "#3ff0e0", 5000, 2), N.punktlicht((0, -40, -10), "#3ff0e0", 9000, 2)
+    N.flaeche((0, -2.0, -.9), (0, 0, 1.6), "#3ff5e4", 13, .9)
+    N.flaeche((-2.8, -3.6, 2.9), (0, 0, 2.0), "#ffd2a8", 420, 1.6), N.flaeche((2.4, 2.2, 3.0), (0, 0, 1.9), "#ff7a4a", 260, 1.2)
+    N.punktlicht((0, -14, -10), "#3ff0e0", 2000, 2), N.punktlicht((0, -40, -10), "#3ff0e0", 9000, 2)
     ri = X.nebenrisse(pl, 14, 4, -9, -1.0)
     ke, kl, kr = X.keks(.17)
 
