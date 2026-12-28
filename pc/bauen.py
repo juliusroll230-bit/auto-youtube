@@ -5,7 +5,7 @@
     python bauen.py --probe datei.json    nur 8 kleine Probebilder eines Skripts (zum Prüfen)
     python bauen.py --stand               nur nachsehen und stand.json schreiben (Gewinner und Vorrat für die Agenten, ohne Schlüssel)
 Umgebungsvariablen: DURCHBLICK_SCHLUESSEL (Pflicht), ZENTRALE, BLENDER (Pfad zu blender.exe), AUSGABE (Ordner für Videos, Standard: videos/ neben pc/).
-Kugeln brauchen kein Skript. „stadt“, „nische“, „technik“, „durchblick“ und „hauptkanal“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
+Kugeln brauchen kein Skript. „stadt“, „nische“, „technik“, „durchblick“, „hauptkanal“ und „aura“ nehmen das nächste Skript aus skripte/ neben pc/ (schreiben die Agenten) oder die Vorbilder aus pc/.
 """
 import argparse
 import glob
@@ -27,7 +27,7 @@ AUSGABE = os.path.abspath(os.environ.get("AUSGABE") or os.path.join(HIER, "..", 
 SKRIPTE = os.path.abspath(os.path.join(HIER, "..", "skripte"))
 SICHERUNG = os.path.abspath(os.path.join(HIER, "..", "sicherung"))
 STAND = os.path.abspath(os.path.join(HIER, "..", "stand.json"))
-BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik", "durchblick": "durchblick", "hauptkanal": "hauptkanal"}      # Ordner mit skripte/ und (außer hauptkanal) rendern.py
+BAUEN = {"kugeln": "kugeln", "stadt": "stadt", "nische": "vergleich", "technik": "technik", "durchblick": "durchblick", "hauptkanal": "hauptkanal", "aura": "aura"}      # Ordner mit skripte/ und (außer hauptkanal) rendern.py
 TAGE = 2        # so viele Tage Vorrat je Kanal
 MUEHLEN = ("kranz", "sicheln", "duell", "schnitte", "mahlwerk")  # wie kugeln/simulation.PLAN (dort braucht es numpy)
 
@@ -52,6 +52,10 @@ def baukasten(kanal, extra):
 
 def rendern(kanal, *extra):
     """Startet Blender. Gibt True, wenn es ohne Fehler durchlief."""
+    if kanal == "aura":                 # eigener Weg: Einzelbilder mit Cycles, danach Kino-Look (aura/bau.py)
+        sys.path.insert(0, os.path.join(HIER, "aura"))
+        import bau
+        return bau.bauen(blender(), extra[extra.index("--skript") + 1], AUSGABE)
     skript = os.path.join(HIER, baukasten(kanal, extra), "rendern.py")
     r = subprocess.run([blender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", skript, "--", "--aus", AUSGABE, *extra])
     return r.returncode == 0
@@ -141,6 +145,8 @@ def probe(pfad):
     print("\n".join(["Fehler: " + x for x in fehler] + ["· " + x for x in hinweise]) or "Skript ok")
     if fehler:
         return 1
+    if kanal == "aura":
+        return 0
     n = len(d.get("szenen") or d.get("dinge") or d.get("schnitte"))
     je = 100 if "technik" in (kanal, d.get("bauart")) else 60                                 # Bilder je Szene, damit die Probe bis zum Schluss reicht
     bilder = ",".join(str(int(10 + je * k * n / 8)) for k in range(8))
@@ -175,12 +181,12 @@ def main():
         abgeben.alle(AUSGABE)
         stand = stimme.fragen("/api/pc/stand", b"{}")[1].get("kanaele") or stand
     while fertig < a.hoechstens:
-        # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst
-        offen = [(s["vorrat"] / max(1, s["pro_tag"]), k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)
+        # der Kanal mit dem kleinsten Vorrat (in Tagen) kommt zuerst, bei Gleichstand die Superkraft-Folgen zuletzt (rechnen etwa 2 Stunden)
+        offen = [(s["vorrat"] / max(1, s["pro_tag"]), k == "aura", k) for k, s in stand.items() if k in BAUEN and k not in aus and not s["pause"] and (not a.nur or k == a.nur)
                  and s["vorrat"] < TAGE * s["pro_tag"]]
         if not offen:
             break
-        kanal = min(offen)[1]
+        kanal = min(offen)[2]
         was = naechstes(kanal, stand[kanal]["nummer"], kaputt, [g["familie"] for g in stand[kanal].get("gewinner") or []], stand[kanal].get("reihe") or [],
                         stand[kanal].get("anfang_b") or [], stand[kanal].get("titel") or [])
         if not was:

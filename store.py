@@ -479,7 +479,8 @@ def _ohne_neue(hours, day):
     Kommt keins (PC aus, nichts freigegeben), sendet der Kanal wie immer. Zwei alte bleiben zum Vergleich."""
     import durchblick_inbox
     out = list(hours)
-    for h in _safe(lambda: durchblick_inbox.stunden_am("hauptkanal", day), []):
+    neu = [k for k, v in durchblick_inbox.KANAELE.items() if v.get("auf") == "haupt"]
+    for h in sorted(h for k in neu for h in _safe(lambda k=k: durchblick_inbox.stunden_am(k, day), [])):
         if len(out) <= 2:
             break
         out.remove(min(out, key=lambda x: (abs(int(x) - h), int(x))))

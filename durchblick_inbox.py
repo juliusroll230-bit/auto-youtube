@@ -44,8 +44,10 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de", "skripte": "pc/durchblick/skripte"},
-    # 26.12.2026 Julius: Hauptkanal umbauen, drei Formate testen (Größenvergleiche, Technik, Erdkunde). 3 neue am Tag, dafür 3 alte weniger (store.hours_for).
-    "hauptkanal": {"name": "60 Sekunden Wissen in 3D", "freigabe": True, "slots": (12, 15, 18), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/hauptkanal/skripte"},
+    # 26.12.2026 Julius: Hauptkanal umbauen, drei Formate testen (Größenvergleiche, Technik, Erdkunde). Jedes neue ersetzt am selben Tag ein altes (store.hours_for).
+    "hauptkanal": {"name": "60 Sekunden Wissen in 3D", "freigabe": True, "slots": (12,), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/hauptkanal/skripte"},
+    # 28.12.2026 Julius: „können wir davon 2 Videos am Tag auf dem Hauptkanal posten“ (Held mit Superkraft im Kino-Look). Dafür ein Größenvergleich am Tag statt drei.
+    "aura": {"name": "Held mit Superkraft", "freigabe": True, "slots": (16, 19), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/aura/skripte"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},
@@ -531,11 +533,12 @@ def stand():
     for k in o["kanaele"]:
         if k["server"]:
             continue
+        gleich = [x for x in KANAELE if x == k["id"] or KANAELE[x].get("auf") and KANAELE[x].get("auf") == KANAELE[k["id"]].get("auf")]      # Plätze auf demselben YouTube-Kanal: kein Video doppelt
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
         reihe = kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else []
         out[k["id"]] = {"name": k["name"], "fehlt": sorted(n for n, kanal in fehlt.items() if kanal == k["id"] and n not in alle), "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
                         "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": reihe, "anfang_b": kanal_lernen.zweite_anfaenge(k["id"], reihe) if reihe else [],
-                        "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
+                        "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") in gleich][:30]}
     return out
 
 
