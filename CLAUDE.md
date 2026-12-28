@@ -176,7 +176,8 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
 
 Julius 28.12.: „ok perfekt können wir davon 2 videos am tag auf dem haupt kanal posten“. „In dieser Stadt …“ mit einer Superkraft, immer derselbe ruhige Held (gelber Mantel, Strähne in Türkis), 28 bis 36 Sekunden, große Bilder wie im Kino.
 
-- **Plätze** (`KANAELE["aura"]`): 16 und 19 Uhr, erst nach Julius' Freigabe. `hauptkanal` (Größenvergleiche) hat dafür nur noch 12 Uhr. Jedes neue Video ersetzt am selben Tag ein altes (`store._ohne_neue`), zusammen 5 am Tag.
+- **Plätze** (`KANAELE["aura"]`): 16 und 19 Uhr, seit 28.12. abends ohne Freigabe (Julius: „das heute schon das erste hochgeladen wird und das das dann jeden tag funktioniert“, Schalter „Erst mich fragen“ im Reiter PC-Videos).
+  `superkraft_einplanen` ordnet beim Start Folgen ein, die noch als `hauptkanal` ankamen oder warten. Größenvergleiche und Durchblick fragen weiter. `hauptkanal` (Größenvergleiche) hat dafür nur noch 12 Uhr. Jedes neue Video ersetzt am selben Tag ein altes (`store._ohne_neue`), zusammen 5 am Tag.
 - **Code** in `pc/aura/`: gemeinsame Teile (`basis3d`, `figuren`, `netz`, `welt`, `reise`, `schlange`, `effekte`), `rendern.py` (Einzelbilder mit Cycles), `fertig.py` (Kino-Look, Untertitel, Ton), `bau.py` (alles nacheinander, ruft `bauen.py` auf).
   Je Folge ein Ordner `folgen/<name>/` mit `plan.py` (Zeiten, Untertitel, Einschläge), `einstellungen.py` (Szenen), `lippen.json`, `mix.ogg` (fertiger Ton) und ein Skript `skripte/aura-NNNN-name.json`.
 - Neue Folgen fangen mit `from kopf import *` an (`kopf.py`: Kamera, Platz am Abend, Held, Bram, Trümmer, Weltraum). `zeit.py` hat eingefrorene Zeit, Bart, Mond mit Gesicht, Taube und die Leute auf dem Platz.

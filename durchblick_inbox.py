@@ -47,7 +47,8 @@ KANAELE = {
     # 26.12.2026 Julius: Hauptkanal umbauen, drei Formate testen (Größenvergleiche, Technik, Erdkunde). Jedes neue ersetzt am selben Tag ein altes (store.hours_for).
     "hauptkanal": {"name": "60 Sekunden Wissen in 3D", "freigabe": True, "slots": (12,), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/hauptkanal/skripte"},
     # 28.12.2026 Julius: „können wir davon 2 Videos am Tag auf dem Hauptkanal posten“ (Held mit Superkraft im Kino-Look). Dafür ein Größenvergleich am Tag statt drei.
-    "aura": {"name": "Held mit Superkraft", "freigabe": True, "slots": (16, 19), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/aura/skripte"},
+    # Ohne Freigabe, sie gehen von selbst raus (Julius 28.12.: „das heute schon das erste hochgeladen wird und das das dann jeden tag funktioniert“).
+    "aura": {"name": "Held mit Superkraft", "freigabe": False, "slots": (16, 19), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/aura/skripte"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},
@@ -327,6 +328,24 @@ def freier_platz(kanal, now, data, ohne=""):
     while t in belegt:
         t = next_slot(t, e["slots"], e["tage"], e["woche"])
     return t
+
+
+def superkraft_einplanen(now=None):
+    """Bei jedem Start (28.12.2026): Die ersten Superkraft-Folgen kamen als „hauptkanal“ an, bevor es den Platz „aura“ gab. Sie ziehen um.
+    Alles, was dort noch auf eine Freigabe wartet und die Prüfung besteht, bekommt den nächsten freien Platz. Abgelehntes und Gepostetes bleibt, wie es ist."""
+    neu = []
+    for name in sorted(f[:-5] for f in os.listdir(inbox_dir()) if re.match(r"aura-\d+.*\.json$", f)):
+        v, meta = state_of(name), meta_of(name)
+        umzug = meta.get("kanal") == "hauptkanal"
+        if not ready(name) or v and not (umzug and v.get("status") == "geplant"):
+            continue
+        if umzug:
+            meta["kanal"] = "aura"
+            store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
+        if v or not (einstellungen("aura")["freigabe"] or meta.get("hinweis") or meta.get("fuer_kinder") or pruefen(video_path(name))):
+            approve(name, now)
+            neu.append(name)
+    return neu
 
 
 def uhr_richten():
