@@ -13,6 +13,7 @@ sys.path.insert(0, FOLGE)
 import plan
 from plan import ENDE, FPS, REISS, SCHLAG, U
 ZAEHLER = getattr(plan, "ZAEHLER", [])
+ZAEHLER_TEXT, AUS = getattr(plan, "ZAEHLER_TEXT", "MILCH *{}*/1"), getattr(plan, "AUS", [])      # Text im Schild, Zeiten ohne Schild
 
 W, H = 1080, 1920
 SCHRIFT = next(p for p in (os.path.join(ORT, *x, "DMSerifDisplay-Regular.ttf") for x in ((), ("..", "..", "fonts"), ("..", "fonts"))) if os.path.exists(p))
@@ -243,12 +244,12 @@ def untertitel(x, t):
 
 
 def zaehler(x, t):
-    """Kleines Schild oben: wie viel Milch er schon hat. Beim Schaffen springt es kurz."""
+    """Kleines Schild oben: wie viel Milch er schon hat, wie viele Sekunden schon vorbei sind. Beim Schaffen springt es kurz."""
     jetzt = [z for z in ZAEHLER if t >= z[0]]
-    if not jetzt or t > ENDE - .25:
+    if not jetzt or t > ENDE - .25 or any(a <= t < b for a, b in AUS):
         return x
     ab, zahl, ja = jetzt[-1]
-    s_ = f"MILCH *{zahl}*/1"
+    s_ = ZAEHLER_TEXT.format(zahl)
     if s_ not in _t:
         y = text_bild(s_, "gold" if ja else "tuerkis", 62, 500)
         h, w = y.shape[0] - 64, y.shape[1] - 50
