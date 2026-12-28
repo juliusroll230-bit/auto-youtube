@@ -8,7 +8,7 @@ from plan import EINSTELLUNGEN, FPS
 
 if "--" in sys.argv:                                                      # blender -b --python rendern.py -- <einstellung> <ziel> ...
     sys.argv = [sys.argv[0]] + sys.argv[sys.argv.index("--") + 1:]
-namen, ziel = sys.argv[1].split(","), sys.argv[2]
+namen, ziel = sys.argv[1].split(","), os.path.abspath(sys.argv[2])      # Blender nimmt relative Pfade sonst vom Laufwerk
 br = int(sys.argv[3]) if len(sys.argv) > 3 else 720
 pr = int(sys.argv[4]) if len(sys.argv) > 4 else 10
 fa = int(sys.argv[5]) if len(sys.argv) > 5 else 4
