@@ -15,7 +15,11 @@
      "value": "Aussage",
      "rel": 1.38,
      "videos": 12,
+<<<<<<< HEAD
      "chance": 14
+=======
+     "chance": 15
+>>>>>>> c13150a (Homepage: neueste Shorts)
     },
     {
      "value": "Warum …",
@@ -113,7 +117,11 @@
      "familie": "schief-0006-jedes-ding-erst-fragen",
      "einstieg": null,
      "zeit": 1798293647.0,
+<<<<<<< HEAD
      "aufrufe": 1847,
+=======
+     "aufrufe": 1866,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": null
     },
     "k68C3cN2CNk": {
@@ -131,7 +139,11 @@
      "familie": "schief-0009-versprechen-werden-faeden",
      "einstieg": null,
      "zeit": 1798398227.0,
+<<<<<<< HEAD
      "aufrufe": 929,
+=======
+     "aufrufe": 937,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": null
     },
     "SEZ3Eq95APc": {
@@ -140,7 +152,11 @@
      "familie": "schief-0008-montags-keine-farben",
      "einstieg": null,
      "zeit": 1798380075.0,
+<<<<<<< HEAD
      "aufrufe": 1151,
+=======
+     "aufrufe": 1159,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": null
     }
    }
@@ -204,14 +220,22 @@
      "familie": "nische-0003-to-a-virus",
      "name": "nische-0003-to-a-virus",
      "titel": "This is you, seen by a virus 🦠",
+<<<<<<< HEAD
      "aufrufe": 26789,
+=======
+     "aufrufe": 26792,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "varianten": 0
     },
     {
      "familie": "nische-0002-space-rocks",
      "name": "nische-0002-space-rocks",
      "titel": "How big was the rock that ended the dinosaurs? ☄️",
+<<<<<<< HEAD
      "aufrufe": 14011,
+=======
+     "aufrufe": 14010,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "varianten": 1
     }
    ],
@@ -219,7 +243,11 @@
     "stand": "laeuft",
     "n": 4,
     "bis": 20,
+<<<<<<< HEAD
     "text": "Läuft: bestes Video 26.789 Aufrufe, die Mitte liegt bei 10.272."
+=======
+    "text": "Läuft: bestes Video 26.792 Aufrufe, die Mitte liegt bei 10.272."
+>>>>>>> c13150a (Homepage: neueste Shorts)
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -228,7 +256,11 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
+<<<<<<< HEAD
      "aufrufe": 14011,
+=======
+     "aufrufe": 14010,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": 13872
     },
     "FBqKxLLDRQg": {
@@ -246,7 +278,11 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798203644.0,
+<<<<<<< HEAD
      "aufrufe": 26789,
+=======
+     "aufrufe": 26792,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": 26001
     },
     "WvHv3AusZyM": {
@@ -255,7 +291,11 @@
      "familie": "nische-0004-black-holes",
      "einstieg": null,
      "zeit": 1798221679.0,
+<<<<<<< HEAD
      "aufrufe": 3473,
+=======
+     "aufrufe": 3475,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": 3463
     },
     "o4qXFJbOFgI": {
@@ -264,7 +304,11 @@
      "familie": "nische-0005-tiny-tree-giant-tree",
      "einstieg": null,
      "zeit": 1798290035.0,
+<<<<<<< HEAD
      "aufrufe": 1382,
+=======
+     "aufrufe": 1384,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": null
     },
     "dMjxPzYMO3A": {
@@ -273,7 +317,11 @@
      "familie": "nische-0006-billion-dollars",
      "einstieg": null,
      "zeit": 1798308037.0,
+<<<<<<< HEAD
      "aufrufe": 3620,
+=======
+     "aufrufe": 3592,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": null
     },
     "52vUnM6QWCc": {
@@ -299,7 +347,11 @@
   "technik": {
    "name": "Maschinen von innen",
    "channel_id": null,
+<<<<<<< HEAD
    "gesucht": 1798458067.5747945,
+=======
+   "gesucht": 1798458104.70487,
+>>>>>>> c13150a (Homepage: neueste Shorts)
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -413,10 +465,27 @@
      "familie": "hauptkanal-0003-groesstes-ei",
      "einstieg": null,
      "zeit": 1798455640.0,
+<<<<<<< HEAD
      "aufrufe": 116,
+=======
+     "aufrufe": 119,
+>>>>>>> c13150a (Homepage: neueste Shorts)
      "reif": null
     }
    }
+  },
+  "aura": {
+   "name": "Held mit Superkraft",
+   "channel_id": null,
+   "gesucht": 1798458104.70487,
+   "gewinner": [],
+   "urteil": {
+    "stand": "sammelt",
+    "n": 0,
+    "bis": 20,
+    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+   },
+   "liste": {}
   },
   "reich": {
    "name": "Klotz und Kohle",
@@ -444,7 +513,11 @@
   "rich": {
    "name": "Blocky Billions",
    "channel_id": "UCQ5r3pZTe4c07JoBHmzSRxA",
+<<<<<<< HEAD
    "gesucht": 1798458067.5747945,
+=======
+   "gesucht": 1798458104.70487,
+>>>>>>> c13150a (Homepage: neueste Shorts)
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",

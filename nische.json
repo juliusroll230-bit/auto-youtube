@@ -5,8 +5,13 @@
   {
    "value": "Mitmachen/Wahl",
    "videos": 3,
+<<<<<<< HEAD
    "median": 1036,
    "faktor": 1.21
+=======
+   "median": 1037,
+   "faktor": 1.22
+>>>>>>> c13150a (Homepage: neueste Shorts)
   },
   {
    "value": "Was passiert, wenn …?",
@@ -216,6 +221,13 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Was passiert, wenn du im Weltall weinst? 😢",
+   "views": 1098,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0498-erklaer-block-weinen-weltall.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "Was passiert, wenn du eiskalt duschst? 🚿",
    "views": 1089,
    "typ": "Erklärvideo: Was passiert, wenn",
@@ -251,6 +263,13 @@
    "views": 1099,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0426-natur-block-oktopus-drei-herzen.json"
+  },
+  {
+   "slug": "erklaer-block-weinen-weltall",
+   "title": "Was passiert, wenn du im Weltall weinst? 😢",
+   "views": 1098,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0498-erklaer-block-weinen-weltall.json"
   },
   {
    "slug": "erklaert-block-kalte-dusche",
@@ -309,6 +328,10 @@
    "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
   }
  ],
+<<<<<<< HEAD
  "updated_at": "2026-12-28T11:41:06+00:00",
+=======
+ "updated_at": "2026-12-28T11:41:43+00:00",
+>>>>>>> c13150a (Homepage: neueste Shorts)
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
