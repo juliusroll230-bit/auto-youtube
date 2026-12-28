@@ -76,13 +76,13 @@ def _weich(x, r):
     return x
 
 
-def zoom(x, z):
-    """Bild um z groesser, die Mitte bleibt."""
+def zoom(x, z, dx=0.0, dy=0.0):
+    """Bild um z groesser, die Mitte bleibt (oder wandert um dx, dy Pixel)."""
     if abs(z) < 1e-3:
         return x
     for achse, n in ((0, H), (1, W)):
         b = n / (1 + z)
-        p = np.clip((n - b) / 2 + (np.arange(n) + .5) * b / n - .5, 0, n - 1)
+        p = np.clip((n - b) / 2 + (dy if achse == 0 else dx) + (np.arange(n) + .5) * b / n - .5, 0, n - 1)
         i = np.minimum(p.astype(int), n - 2)
         f = (p - i).astype(np.float32).reshape((-1, 1, 1) if achse == 0 else (1, -1, 1))[..., :1]
         f = f if x.ndim == 3 else f[..., 0]
@@ -90,23 +90,59 @@ def zoom(x, z):
     return x
 
 
-_auf = [(_linear(H // 6, H) @ _gauss(H // 6, r) * k, (_linear(W // 6, W) @ _gauss(W // 6, r)).T) for r, k in ((3, .20), (10, .22), (26, .18))]
+_kh, _kw = H // 6, W // 6                                                 # kleines Bild fuer alles Weiche
+_hoch, _breit = _linear(_kh, H), _linear(_kw, W).T
+_g = {r: (_gauss(_kh, r), _gauss(_kw, r).T) for r in (3, 11, 28)}
+_streif = _gauss(_kh, .9), _gauss(_kw, 30).T                              # Lichtstreifen wie bei einer Kinolinse: breit und ganz flach
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
-_rand = (1 - .26 * np.clip(((_xx / W - .5) / .5) ** 2 * .55 + ((_yy / H - .5) / .5) ** 2 * .75 - .30, 0, 1))[..., None]
+_rand = (1 - .46 * np.clip(((_xx / W - .5) / .5) ** 2 * .50 + ((_yy / H - .47) / .5) ** 2 * .72 - .22, 0, 1))[..., None]
+_ky, _kx = np.mgrid[0:_kh, 0:_kw].astype(np.float32)
 
 _mitte = (.16 + .84 * np.exp(-(((_xx / W - .5) / .42) ** 2 + ((_yy / H - .44) / .30) ** 2)))[..., None]      # Blitz: in der Mitte hell, der Rand behaelt seine Farbe
 
+def _strahlen(hell):
+    """Weiche Lichtstrahlen: die hellen Stellen laufen vom hellsten Punkt nach aussen."""
+    l = hell.sum(2)
+    m = l.sum()
+    if m < 40:
+        return np.zeros_like(hell)
+    cy, cx = (l * _ky).sum() / m, (l * _kx).sum() / m
+    aus, n = np.zeros_like(hell), 18
+    for j in range(n):
+        k = 1 - .62 * j / n
+        a = np.clip(cy + (np.arange(_kh) - cy) * k, 0, _kh - 1).astype(int)
+        b = np.clip(cx + (np.arange(_kw) - cx) * k, 0, _kw - 1).astype(int)
+        aus += hell[a][:, b] * (1 - j / n)
+    return aus * 2 / n
+
+
 def stil(x, i):
+    """Kino: tiefe Schatten, warmes Licht gegen kuehle Schatten, Glanz um Lichter, Lichtstrahlen, dunkler Rand, feines Korn."""
     x = np.clip(x + .35 * (x - _weich(x, 1.4)), 0, 1)                      # Schaerfe
-    kl = x.reshape(H // 6, 6, W // 6, 6, 3).mean((1, 3))
-    hell = np.clip((kl.max(2, keepdims=True) - .70) / .30, 0, 1) * kl
-    gl = np.stack([sum(a @ hell[..., c] @ b for a, b in _auf) for c in range(3)], 2)
-    x = 1 - (1 - x) * (1 - np.clip(gl, 0, 1))                              # Leuchten
-    g = x.mean(2, keepdims=True)
-    x = np.clip(g + (x - g) * 1.06, 0, 1)
-    x = (x + .10 * (x * x * (3 - 2 * x) - x)) * _rand                      # etwas mehr Kontrast, Rand dunkler
+    kl = x.reshape(_kh, 6, _kw, 6, 3).mean((1, 3))
+    gross = lambda y: np.stack([_hoch @ y[..., c] @ _breit for c in range(3)], 2)
+    weit = np.stack([_g[28][0] @ kl[..., c] @ _g[28][1] for c in range(3)], 2)
+    x = x + .20 * (x - gross(weit))                                        # Figuren loesen sich vom Hintergrund
+    hell = np.clip((kl.max(2, keepdims=True) - .68) / .32, 0, 1) ** 1.3 * kl
+    gl = sum(np.stack([a @ hell[..., c] @ b for c in range(3)], 2) * np.array(f, np.float32) for (a, b), f in ((_g[3], (.20, .18, .17)), (_g[11], (.26, .17, .12)), (_g[28], (.24, .15, .11))))
+    spitze = np.clip((kl.min(2, keepdims=True) - .62) / .30, 0, 1) * kl
+    gl = gl + np.stack([_streif[0] @ spitze[..., c] @ _streif[1] for c in range(3)], 2) * np.array((.30, .46, .55), np.float32)
+    gl = gl + _strahlen(hell) * np.array((.20, .16, .125), np.float32)
+    x = 1 - (1 - np.clip(x, 0, 1)) * (1 - gross(np.clip(gl, 0, .9)))
+    l = (x @ np.array((.30, .59, .11), np.float32))[..., None]
+    k = l + .30 * (l * l * (3 - 2 * l) - l) - .035 * (1 - l) ** 3 * (l > 0)  # Kontrast wie Film
+    x = k + (x - l) * (.94 + .16 * l)                                      # Schatten etwas ruhiger, Lichter satt
+    x = x + (1 - l) ** 2 * np.array((-.030, .008, .030), np.float32) * np.clip(l * 6, 0, 1) + l * l * np.clip((1 - l) * 4, 0, 1) * np.array((.050, .016, -.034), np.float32)
+    x = np.clip(x, 0, 1) * _rand + .008
     r = np.random.default_rng(i).normal(0, .157, (H // 2, W // 2)).astype(np.float32)
-    return x + (np.repeat(np.repeat(r, 2, 0), 2, 1) * .022)[..., None]     # Korn
+    return x + (np.repeat(np.repeat(r, 2, 0), 2, 1) * .026)[..., None]     # Korn
+
+
+def schweben(x, t):
+    """Kamera wie auf der Schulter: faehrt in jeder Einstellung langsam naeher und schwebt leicht."""
+    a, b = next(((a, b) for _, a, b in plan.EINSTELLUNGEN if a <= t < b), (0, ENDE))
+    u = (t - a) / max(.1, b - a)
+    return zoom(x, .018 + .030 * u, 5 * math.sin(t * 1.9) + 2.5 * math.sin(t * 4.3 + 1), 6 * math.sin(t * 1.4 + 2) + 2.5 * math.sin(t * 3.7))
 
 
 def reissen(x, k, n=9):
@@ -238,7 +274,7 @@ def zaehler(x, t):
 
 def bild(quelle, i):
     t = i / FPS
-    return zaehler(untertitel(np.clip(wirkung(stil(laden(f"{quelle}/{i:05d}.jpg"), i), t), 0, 1), t), t)
+    return zaehler(untertitel(np.clip(wirkung(stil(schweben(laden(f"{quelle}/{i:05d}.jpg"), t), i), t), 0, 1), t), t)
 
 
 def film(ordner, ton, aus, n):
