@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "lernen": [
   {
    "key": "titel",
@@ -7,46 +7,65 @@
    "values": [
     {
      "value": "In dieser Stadt …",
-     "rel": 6.43,
-     "videos": 3,
-     "chance": 77
+     "rel": 10.58,
+     "videos": 4,
+     "chance": 90
+    },
+    {
+     "value": "Frage",
+     "rel": 1.71,
+     "videos": 2,
+     "chance": 8
     },
     {
      "value": "Aussage",
-     "rel": 1.26,
-     "videos": 21,
-     "chance": 12
-    },
-    {
-     "value": "Wie …",
-     "rel": 1.13,
-     "videos": 5,
-     "chance": 9
-    },
-    {
-     "value": "Warum …",
-     "rel": 0.81,
-     "videos": 4,
+     "rel": 1.21,
+     "videos": 24,
      "chance": 1
     },
     {
-     "value": "Zahl",
-     "rel": 0.72,
-     "videos": 3,
+     "value": "Wie …",
+     "rel": 1.02,
+     "videos": 5,
+     "chance": 2
+    },
+    {
+     "value": "Warum …",
+     "rel": 0.83,
+     "videos": 4,
      "chance": 0
     },
     {
      "value": "Was passiert, wenn …",
-     "rel": 0.14,
+     "rel": 0.72,
      "videos": 6,
      "chance": 0
+    },
+    {
+     "value": "Zahl",
+     "rel": 0.7,
+     "videos": 3,
+     "chance": 0
+    },
+    {
+     "value": "Wahl",
+     "rel": 0.66,
+     "videos": 1,
+     "chance": null
     }
    ]
   },
   {
    "key": "einstieg",
    "label": "Erster Satz",
-   "values": []
+   "values": [
+    {
+     "value": "Regel der Stadt",
+     "rel": 1.0,
+     "videos": 1,
+     "chance": null
+    }
+   ]
   }
  ],
  "kanaele": {
@@ -57,9 +76,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 8,
+    "n": 9,
     "bis": 20,
-    "text": "8 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "9 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "rQBl-i_xUM8": {
@@ -113,7 +132,7 @@
      "familie": "schief-0006-jedes-ding-erst-fragen",
      "einstieg": null,
      "zeit": 1798293647.0,
-     "aufrufe": 2124,
+     "aufrufe": 2135,
      "reif": 2069
     },
     "k68C3cN2CNk": {
@@ -122,7 +141,7 @@
      "familie": "schief-0007-traeume-vor-der-haustuer",
      "einstieg": null,
      "zeit": 1798311668.0,
-     "aufrufe": 1217,
+     "aufrufe": 1221,
      "reif": 1209
     },
     "-3RSYZ3eUSI": {
@@ -132,7 +151,7 @@
      "einstieg": null,
      "zeit": 1798398227.0,
      "aufrufe": 1218,
-     "reif": null
+     "reif": 1218
     },
     "SEZ3Eq95APc": {
      "name": "schief-0008-montags-keine-farben",
@@ -149,7 +168,7 @@
      "familie": "schief-0011-jeder-hat-einen-vogel",
      "einstieg": null,
      "zeit": 1798484460.0,
-     "aufrufe": 953,
+     "aufrufe": 961,
      "reif": null
     },
     "7GSQ0jeR7bU": {
@@ -167,7 +186,16 @@
      "familie": "schief-0019-geheimnis-ballon",
      "einstieg": null,
      "zeit": 1798552855.0,
-     "aufrufe": 818,
+     "aufrufe": 1093,
+     "reif": null
+    },
+    "c6mGGYNsH7U": {
+     "name": "schief-0020-angeber-schrumpfen",
+     "titel": "Was, wenn Angeben dich kleiner macht? 🐭",
+     "familie": "schief-0020-angeber-schrumpfen",
+     "einstieg": null,
+     "zeit": 1798570892.0,
+     "aufrufe": 841,
      "reif": null
     }
    }
@@ -250,21 +278,21 @@
      "name": "nische-0003-to-a-virus",
      "titel": "This is you, seen by a virus 🦠",
      "aufrufe": 26867,
-     "varianten": 1
+     "varianten": 2
     },
     {
      "familie": "nische-0002-space-rocks",
      "name": "nische-0002-space-rocks",
      "titel": "How big was the rock that ended the dinosaurs? ☄️",
-     "aufrufe": 14042,
+     "aufrufe": 14046,
      "varianten": 1
     }
    ],
    "urteil": {
     "stand": "laeuft",
-    "n": 7,
+    "n": 8,
     "bis": 20,
-    "text": "Läuft: bestes Video 26.867 Aufrufe, die Mitte liegt bei 3.973."
+    "text": "Läuft: bestes Video 26.867 Aufrufe, die Mitte liegt bei 3.718."
    },
    "liste": {
     "W_8GoVZZ1Ds": {
@@ -273,7 +301,7 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798138841.0,
-     "aufrufe": 14042,
+     "aufrufe": 14046,
      "reif": 13872
     },
     "FBqKxLLDRQg": {
@@ -282,7 +310,7 @@
      "familie": "nische-0001-tallest-things",
      "einstieg": null,
      "zeit": 1798120844.0,
-     "aufrufe": 6813,
+     "aufrufe": 6816,
      "reif": 6672
     },
     "Z_zxtw8uuuc": {
@@ -309,7 +337,7 @@
      "familie": "nische-0005-tiny-tree-giant-tree",
      "einstieg": null,
      "zeit": 1798290035.0,
-     "aufrufe": 1401,
+     "aufrufe": 1402,
      "reif": 1389
     },
     "dMjxPzYMO3A": {
@@ -318,7 +346,7 @@
      "familie": "nische-0006-billion-dollars",
      "einstieg": null,
      "zeit": 1798308037.0,
-     "aufrufe": 4045,
+     "aufrufe": 4065,
      "reif": 3973
     },
     "52vUnM6QWCc": {
@@ -327,7 +355,7 @@
      "familie": "nische-0007-biggest-stars",
      "einstieg": null,
      "zeit": 1798376458.0,
-     "aufrufe": 1084,
+     "aufrufe": 1086,
      "reif": 1084
     },
     "17EjG4S0TmQ": {
@@ -336,8 +364,8 @@
      "familie": "nische-0002-space-rocks",
      "einstieg": null,
      "zeit": 1798394443.0,
-     "aufrufe": 1168,
-     "reif": null
+     "aufrufe": 1177,
+     "reif": 1177
     },
     "fbhvq_x_KLE": {
      "name": "nische-0008-trex-giraffe",
@@ -345,7 +373,7 @@
      "familie": "nische-0008-trex-giraffe",
      "einstieg": null,
      "zeit": 1798480884.0,
-     "aufrufe": 1740,
+     "aufrufe": 1846,
      "reif": null
     },
     "XcAU1pEfE7c": {
@@ -354,7 +382,7 @@
      "familie": "nische-0009-smallest-tallest-snowman",
      "einstieg": null,
      "zeit": 1798462843.0,
-     "aufrufe": 3726,
+     "aufrufe": 3748,
      "reif": null
     },
     "y7xsCAYeSi4": {
@@ -363,7 +391,16 @@
      "familie": "nische-0003-to-a-virus",
      "einstieg": null,
      "zeit": 1798549282.0,
-     "aufrufe": 1642,
+     "aufrufe": 2396,
+     "reif": null
+    },
+    "fRmJk0_MZps": {
+     "name": "nische-0014-to-a-blue-whale",
+     "titel": "This is you, seen by a blue whale 🐋",
+     "familie": "nische-0003-to-a-virus",
+     "einstieg": null,
+     "zeit": 1798567230.0,
+     "aufrufe": 1354,
      "reif": null
     }
    }
@@ -375,9 +412,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 0,
+    "n": 1,
     "bis": 20,
-    "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
+    "text": "1 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "eekV4Sjrmjg": {
@@ -395,8 +432,8 @@
      "familie": "technik-0002-engine",
      "einstieg": null,
      "zeit": 1798401652.0,
-     "aufrufe": 1150,
-     "reif": null
+     "aufrufe": 1157,
+     "reif": 1157
     }
    }
   },
@@ -418,7 +455,7 @@
      "familie": "durchblick-0003-blitz-sonne",
      "einstieg": null,
      "zeit": 1798275688.0,
-     "aufrufe": 1146,
+     "aufrufe": 1147,
      "reif": 1131
     },
     "nGT4UtloeGY": {
@@ -436,7 +473,7 @@
      "familie": "durchblick-0004-wolke-tonnen",
      "einstieg": null,
      "zeit": 1798297262.0,
-     "aufrufe": 1177,
+     "aufrufe": 1176,
      "reif": 1177
     },
     "n-CanakKNtg": {
@@ -445,7 +482,7 @@
      "familie": "durchblick-0005-gehirn-energie",
      "einstieg": null,
      "zeit": 1798362104.0,
-     "aufrufe": 1186,
+     "aufrufe": 1183,
      "reif": 1186
     },
     "hGX6AIpOoaU": {
@@ -454,7 +491,7 @@
      "familie": "durchblick-0006-blutzellen-sekunde",
      "einstieg": null,
      "zeit": 1798383643.0,
-     "aufrufe": 649,
+     "aufrufe": 651,
      "reif": 649
     },
     "xgPqmcglpp4": {
@@ -463,7 +500,7 @@
      "familie": "durchblick-0008-spinnenfaden-stahl",
      "einstieg": null,
      "zeit": 1798448477.0,
-     "aufrufe": 1093,
+     "aufrufe": 1095,
      "reif": null
     },
     "jmOzqXXsF_A": {
@@ -472,7 +509,7 @@
      "familie": "durchblick-0007-sonne-vergangenheit",
      "einstieg": null,
      "zeit": 1798470079.0,
-     "aufrufe": 1122,
+     "aufrufe": 1125,
      "reif": null
     },
     "93Qq-KJd1O8": {
@@ -481,7 +518,7 @@
      "familie": "durchblick-0010-mond-weg",
      "einstieg": null,
      "zeit": 1798556477.0,
-     "aufrufe": 755,
+     "aufrufe": 1096,
      "reif": null
     },
     "a5kNshOnERw": {
@@ -490,7 +527,7 @@
      "familie": "durchblick-0009-abends-kleiner",
      "einstieg": null,
      "zeit": 1798534835.0,
-     "aufrufe": 1291,
+     "aufrufe": 1410,
      "reif": null
     }
    }
@@ -513,7 +550,7 @@
      "familie": "hauptkanal-0002-russland-zeitzonen",
      "einstieg": null,
      "zeit": 1798390847.0,
-     "aufrufe": 947,
+     "aufrufe": 949,
      "reif": 947
     },
     "AYMHE6pFSsY": {
@@ -522,7 +559,7 @@
      "familie": "hauptkanal-0001-brille-beschlaegt",
      "einstieg": null,
      "zeit": 1798380087.0,
-     "aufrufe": 978,
+     "aufrufe": 979,
      "reif": 978
     },
     "72P6ecvmQJA": {
@@ -531,7 +568,7 @@
      "familie": "hauptkanal-0003-groesstes-ei",
      "einstieg": null,
      "zeit": 1798455640.0,
-     "aufrufe": 1533,
+     "aufrufe": 1643,
      "reif": null
     },
     "pNkjVUUbmIc": {
@@ -540,7 +577,7 @@
      "familie": "hauptkanal-0005-pluto-kleiner-mond",
      "einstieg": null,
      "zeit": 1798477268.0,
-     "aufrufe": 953,
+     "aufrufe": 973,
      "reif": null
     },
     "rM4tWbx6Vp8": {
@@ -549,7 +586,7 @@
      "familie": "hauptkanal-0004-deutschland-hoch",
      "einstieg": null,
      "zeit": 1798466461.0,
-     "aufrufe": 1160,
+     "aufrufe": 1204,
      "reif": null
     },
     "uk3X0cmAgi8": {
@@ -558,7 +595,7 @@
      "familie": "hauptkanal-0008-frankreich-brasilien",
      "einstieg": null,
      "zeit": 1798563680.0,
-     "aufrufe": 47,
+     "aufrufe": 338,
      "reif": null
     },
     "hrpggKfgaE8": {
@@ -567,7 +604,7 @@
      "familie": "hauptkanal-0007-handy-kaelte",
      "einstieg": null,
      "zeit": 1798552859.0,
-     "aufrufe": 484,
+     "aufrufe": 786,
      "reif": null
     },
     "Jr27I99NuGI": {
@@ -576,15 +613,15 @@
      "familie": "hauptkanal-0006-titanic-klein",
      "einstieg": null,
      "zeit": 1798542057.0,
-     "aufrufe": 1171,
+     "aufrufe": 1817,
      "reif": null
     }
    }
   },
   "aura": {
    "name": "Held mit Superkraft",
-   "channel_id": null,
-   "gesucht": 1798497255.344429,
+   "channel_id": "UCElma5bjX-4XZGpKo9dheag",
+   "gesucht": 1798587825.0979705,
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
@@ -592,7 +629,26 @@
     "bis": 20,
     "text": "0 von 20 Videos gezählt, danach gibt es ein Urteil."
    },
-   "liste": {}
+   "liste": {
+    "j_3AUgthE9c": {
+     "name": "aura-0002-nur-milch",
+     "titel": "In dieser Stadt führt jeder Kühlschrank in eine andere Welt 🥛",
+     "familie": "aura-0002-nur-milch",
+     "einstieg": "Regel der Stadt",
+     "zeit": 1798567269.0,
+     "aufrufe": 896,
+     "reif": null
+    },
+    "wh5gNjU8UCU": {
+     "name": "aura-0001-halbe-halbe",
+     "titel": "Er teilt alles in zwei Hälften, sogar die Erde 🌍",
+     "familie": "aura-0001-halbe-halbe",
+     "einstieg": "Regel der Stadt",
+     "zeit": 1798556501.0,
+     "aufrufe": 999,
+     "reif": null
+    }
+   }
   },
   "reich": {
    "name": "Klotz und Kohle",
@@ -624,9 +680,9 @@
    "gewinner": [],
    "urteil": {
     "stand": "sammelt",
-    "n": 0,
+    "n": 1,
     "bis": 8,
-    "text": "0 von 8 Videos gezählt, danach gibt es ein Urteil."
+    "text": "1 von 8 Videos gezählt, danach gibt es ein Urteil."
    },
    "liste": {
     "e3i8W51OPvQ": {
@@ -636,7 +692,7 @@
      "einstieg": "Regel der Stadt",
      "zeit": 1798398236.0,
      "aufrufe": 0,
-     "reif": null
+     "reif": 0
     }
    }
   }
