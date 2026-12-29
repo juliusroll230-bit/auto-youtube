@@ -79,7 +79,7 @@
    }
   },
   {
-   "text": "So we bring it 12 cookies. Every day.",
+   "text": "So we bring it *12* cookies. Every day.",
    "szene": {
     "typ": "gruppe",
     "ort": "strasse",
@@ -136,7 +136,7 @@
    }
   },
   {
-   "text": "The cars stopped. Ten. Twenty. 100 cars.",
+   "text": "The cars stopped. Ten. Twenty. *100* cars.",
    "szene": {
     "typ": "objekt",
     "ort": "strasse",
@@ -160,7 +160,7 @@
    }
   },
   {
-   "text": "Maybe it just needs a new bulb.",
+   "text": "Maybe it just needs a new *bulb*.",
    "szene": {
     "typ": "zwei",
     "ort": "strasse",
@@ -175,7 +175,7 @@
    "sagt": "zweite"
   },
   {
-   "text": "I sat down next to it. All night.",
+   "text": "So I sat next to it all *night*. And then I saw it!",
    "szene": {
     "typ": "figur",
     "ort": "nacht",
@@ -225,7 +225,7 @@
    }
   },
   {
-   "text": "A second traffic light, from the old train station.",
+   "text": "A second traffic light, from the old *train station*.",
    "szene": {
     "typ": "objekt",
     "ort": "strasse",
@@ -234,7 +234,7 @@
    }
   },
   {
-   "text": "They blinked. Yellow. Yellow. *Green*!",
+   "text": "But then they blinked. Yellow. Yellow. *Green*!",
    "szene": {
     "typ": "objekt",
     "ort": "strasse",
@@ -253,7 +253,7 @@
    }
   },
   {
-   "text": "I still say good morning. Twice.",
+   "text": "I still say good morning. *Twice*.",
    "szene": {
     "typ": "figur",
     "ort": "strasse",
