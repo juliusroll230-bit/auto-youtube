@@ -1,0 +1,42 @@
+{
+ "datei": "aura-0006-laune-wetter",
+ "titel": "In dieser Stadt macht meine LAUNE das Wetter 🌪️",
+ "titel_b": "Sein Keks war weg. Dann kam der Sturm 🍪",
+ "beschreibung": "In dieser Stadt macht das Wetter, was er fühlt. Zum Glück ist er immer entspannt. Dann ist sein Keks weg. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+ "tags": [
+  "in dieser stadt",
+  "superkraft",
+  "wetter",
+  "tornado",
+  "3d animation",
+  "animation",
+  "kurzfilm",
+  "geschichte",
+  "lustig",
+  "held",
+  "keks"
+ ],
+ "frage": "Welches Wetter wäre bei dir gerade?",
+ "folge": "laune",
+ "sprache": "de",
+ "kategorie": "24",
+ "saetze": [
+  "In dieser Stadt macht das Wetter, was ich fühle.",
+  "Zum Glück bin ich immer entspannt.",
+  "Wo ist mein Keks?",
+  "Welcher Keks?",
+  "Kein Problem.",
+  "Ich bin nicht sauer.",
+  "Du bist total sauer!",
+  "Bin ich nicht.",
+  "Ich kauf dir einen neuen!",
+  "Hier.",
+  "Nimm meinen.",
+  "Siehst du?",
+  "Ganz entspannt.",
+  "Und warum schneit es jetzt?",
+  "Rosinen.",
+  "Alles gut."
+ ],
+ "ab": [0.08, 2.95, 5.22, 6.45, 7.98, 9.02, 10.52, 12.82, 15.58, 19.48, 20.18, 24.88, 25.65, 29.8, 31.78, 33.82]
+}
