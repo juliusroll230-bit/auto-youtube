@@ -1,0 +1,809 @@
+{
+ "datei": "nische-0031-great-barrier-reef",
+ "titel": "The Great Barrier Reef is 21,900 football fields long 🐠",
+ "titel_b": "How long is the Great Barrier Reef, really? 🐠",
+ "anfang_b": {
+  "satz": "How *long* is the Great Barrier Reef?",
+  "haken": "How long is the reef?"
+ },
+ "haken": "The reef is 21,900 pitches long",
+ "haken_satz": "The reef is 21,900 *football fields* long.",
+ "beschreibung": "The Great Barrier Reef stretches for about 2,300 km along the coast of Queensland, Australia. A football pitch is 105 m long, so the reef is about 21,900 pitches long. It is the largest structure on Earth made by living organisms. Lengths are simplified and shown side by side.\n\nWould you rather swim over it or fly above it?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: FIFA, FIBA, World Aquatics, UNESCO, National Park Service, Wikipedia.",
+ "tags": [
+  "great barrier reef",
+  "reef",
+  "ocean",
+  "australia",
+  "titanic",
+  "golden gate bridge",
+  "size comparison",
+  "3d comparison",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "sand",
+ "musik": "light",
+ "tempo": 0.88,
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Basketball_court",
+  "https://www.fiba.basketball/documents/official-basketball-rules",
+  "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+  "https://www.worldaquatics.com/rules",
+  "https://en.wikipedia.org/wiki/Football_pitch",
+  "https://www.theifab.com/laws/latest/the-field-of-play/",
+  "https://en.wikipedia.org/wiki/Titanic",
+  "https://titanicbelfast.com/Discover/Ship-Fact-Files/Titanic.aspx",
+  "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+  "https://www.goldengate.org/bridge/history-research/statistics-data/",
+  "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+  "https://www.gbrmpa.gov.au/the-reef",
+  "https://whc.unesco.org/en/list/154/",
+  "https://en.wikipedia.org/wiki/Human_height"
+ ],
+ "dinge": [
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "The Great Barrier Reef is 21,900 *football fields* long.",
+   "was": "mensch"
+  },
+  {
+   "name": "Basketball court",
+   "meter": 28,
+   "groesse_text": "28 m",
+   "satz": "A basketball court is 16.5 of *you*, end to end.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.03
+     ],
+     "groesse": [
+      2.8,
+      1.5,
+      0.06
+     ],
+     "farbe": "#d9a45b"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      -0.73,
+      0.07
+     ],
+     "groesse": [
+      2.8,
+      0.04,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0.73,
+      0.07
+     ],
+     "groesse": [
+      2.8,
+      0.04,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -1.38,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.04,
+      1.5,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      1.38,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.04,
+      1.5,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.04,
+      1.5,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.36,
+      0.36,
+      0.02
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      -1.26,
+      0,
+      0.42
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.02
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      1.26,
+      0,
+      0.42
+     ],
+     "groesse": [
+      0.2,
+      0.2,
+      0.02
+     ],
+     "farbe": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Olympic pool",
+   "meter": 50,
+   "groesse_text": "50 m",
+   "satz": "An Olympic pool is 1.79 *courts* long.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.03
+     ],
+     "groesse": [
+      5.0,
+      2.2,
+      0.06
+     ],
+     "farbe": "#e8e5df"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.07
+     ],
+     "groesse": [
+      4.2,
+      1.5,
+      0.05
+     ],
+     "farbe": "#3aa7d9"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      -0.4,
+      0.11
+     ],
+     "groesse": [
+      4.2,
+      0.05,
+      0.02
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0.4,
+      0.11
+     ],
+     "groesse": [
+      4.2,
+      0.05,
+      0.02
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -2.25,
+      0,
+      0.12
+     ],
+     "groesse": [
+      0.15,
+      0.3,
+      0.12
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      2.25,
+      0,
+      0.12
+     ],
+     "groesse": [
+      0.15,
+      0.3,
+      0.12
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Football pitch",
+   "meter": 105,
+   "groesse_text": "105 m",
+   "satz": "A football pitch is 2.1 *pools* long.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.03
+     ],
+     "groesse": [
+      10.5,
+      6.8,
+      0.06
+     ],
+     "farbe": "#3e9b4f"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      -3.35,
+      0.07
+     ],
+     "groesse": [
+      10.5,
+      0.06,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      3.35,
+      0.07
+     ],
+     "groesse": [
+      10.5,
+      0.06,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -5.2,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.06,
+      6.8,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      5.2,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.06,
+      6.8,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.07
+     ],
+     "groesse": [
+      0.06,
+      6.8,
+      0.01
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.07
+     ],
+     "groesse": [
+      1.8,
+      1.8,
+      0.02
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -5.3,
+      0,
+      0.15
+     ],
+     "groesse": [
+      0.07,
+      0.9,
+      0.26
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      5.3,
+      0,
+      0.15
+     ],
+     "groesse": [
+      0.07,
+      0.9,
+      0.26
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Titanic",
+   "meter": 269,
+   "groesse_text": "269 m",
+   "satz": "Titanic was 2.56 *pitches* long.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      1.0
+     ],
+     "groesse": [
+      26.9,
+      2.8,
+      2.0
+     ],
+     "farbe": "#1c1c1c"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      2.6
+     ],
+     "groesse": [
+      22.0,
+      2.4,
+      1.2
+     ],
+     "farbe": "#f4f1e8"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.5,
+      0,
+      3.55
+     ],
+     "groesse": [
+      16.0,
+      2.0,
+      0.7
+     ],
+     "farbe": "#efece2"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -7.5,
+      0,
+      5.0
+     ],
+     "groesse": [
+      0.75,
+      0.75,
+      1.6
+     ],
+     "farbe": "#d18f3a"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -4.0,
+      0,
+      5.0
+     ],
+     "groesse": [
+      0.75,
+      0.75,
+      1.6
+     ],
+     "farbe": "#d18f3a"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.5,
+      0,
+      5.0
+     ],
+     "groesse": [
+      0.75,
+      0.75,
+      1.6
+     ],
+     "farbe": "#d18f3a"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      3.0,
+      0,
+      5.0
+     ],
+     "groesse": [
+      0.75,
+      0.75,
+      1.6
+     ],
+     "farbe": "#d18f3a"
+    }
+   ]
+  },
+  {
+   "name": "Golden Gate Bridge",
+   "meter": 2737,
+   "groesse_text": "2,737 m",
+   "satz": "The Golden Gate Bridge is 10.2 *Titanics* long.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.9
+     ],
+     "groesse": [
+      27.37,
+      0.3,
+      0.12
+     ],
+     "farbe": "#c0392b"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -6.4,
+      0,
+      1.14
+     ],
+     "groesse": [
+      0.22,
+      0.32,
+      2.28
+     ],
+     "farbe": "#b03a2e"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      6.4,
+      0,
+      1.14
+     ],
+     "groesse": [
+      0.22,
+      0.32,
+      2.28
+     ],
+     "farbe": "#b03a2e"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -3.2,
+      -0.18,
+      1.66
+     ],
+     "groesse": [
+      6.52,
+      0.05,
+      0.05
+     ],
+     "farbe": "#a93226",
+     "dreh": [
+      0,
+      10.8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      3.2,
+      -0.18,
+      1.66
+     ],
+     "groesse": [
+      6.52,
+      0.05,
+      0.05
+     ],
+     "farbe": "#a93226",
+     "dreh": [
+      0,
+      -10.8,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -9.95,
+      -0.18,
+      1.61
+     ],
+     "groesse": [
+      6.55,
+      0.05,
+      0.05
+     ],
+     "farbe": "#a93226",
+     "dreh": [
+      0,
+      -10.6,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      9.95,
+      -0.18,
+      1.61
+     ],
+     "groesse": [
+      6.55,
+      0.05,
+      0.05
+     ],
+     "farbe": "#a93226",
+     "dreh": [
+      0,
+      10.6,
+      0
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      -0.18,
+      1.25
+     ],
+     "groesse": [
+      0.03,
+      0.03,
+      0.34
+     ],
+     "farbe": "#a93226"
+    }
+   ]
+  },
+  {
+   "name": "Great Barrier Reef",
+   "meter": 2300000,
+   "groesse_text": "about 2,300 km",
+   "satz": "The reef is 840 *Golden Gate Bridges* long.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.125
+     ],
+     "groesse": [
+      23.0,
+      5.0,
+      0.25
+     ],
+     "farbe": "#35b3d6"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -9.5,
+      -2.4,
+      0.24
+     ],
+     "groesse": [
+      0.35,
+      0.35,
+      0.21
+     ],
+     "farbe": "#ff7fa8"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -6.35,
+      -1.4,
+      0.32
+     ],
+     "groesse": [
+      0.43,
+      0.43,
+      0.258
+     ],
+     "farbe": "#ff9f4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -3.2,
+      -0.4,
+      0.4
+     ],
+     "groesse": [
+      0.51,
+      0.51,
+      0.306
+     ],
+     "farbe": "#ffd84a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.05,
+      -1.9,
+      0.48
+     ],
+     "groesse": [
+      0.59,
+      0.59,
+      0.354
+     ],
+     "farbe": "#7fe08a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      3.1,
+      -0.9,
+      0.24
+     ],
+     "groesse": [
+      0.67,
+      0.67,
+      0.402
+     ],
+     "farbe": "#b58cff"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      6.25,
+      -2.4,
+      0.32
+     ],
+     "groesse": [
+      0.35,
+      0.35,
+      0.21
+     ],
+     "farbe": "#4fe0d0"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      9.4,
+      -1.4,
+      0.4
+     ],
+     "groesse": [
+      0.43,
+      0.43,
+      0.258
+     ],
+     "farbe": "#ff7fa8"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -6.0,
+      -1.2,
+      0.3
+     ],
+     "groesse": [
+      1.0,
+      0.8,
+      0.35
+     ],
+     "farbe": "#3f8f4a"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      6.0,
+      -0.6,
+      0.3
+     ],
+     "groesse": [
+      1.0,
+      0.8,
+      0.35
+     ],
+     "farbe": "#3f8f4a"
+    }
+   ]
+  }
+ ]
+}
