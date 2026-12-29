@@ -1,0 +1,1067 @@
+{
+ "datei": "nische-0025-solar-system",
+ "titel": "To the solar system, the Sun is a dust mite 🪐",
+ "titel_b": "How big is our solar system, really? 🪐",
+ "anfang_b": {
+  "satz": "How *big* is our solar system, really?",
+  "haken": "How big is our solar system?"
+ },
+ "haken": "The Sun is a dust mite here",
+ "haken_satz": "To our solar system, the Sun is a *dust mite*.",
+ "variante_von": "nische-0003-to-a-virus",
+ "beschreibung": "If the solar system, out to the path of Neptune, were as big as you are tall, the Sun would be about a quarter of a millimeter wide, like a dust mite. Neptune is about 4.5 billion kilometers away from the Sun, so its path is about 9 billion kilometers wide. The path is drawn as a circle seen from above, planets are drawn far too big.\n\nWhich planet would you visit first?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: NASA, Astronomy Notes.",
+ "tags": [
+  "solar system",
+  "sun",
+  "neptune",
+  "jupiter",
+  "betelgeuse",
+  "space",
+  "size comparison",
+  "3d comparison",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "nacht",
+ "musik": "tension",
+ "tempo": 0.88,
+ "quellen": [
+  "https://astronomynotes.com/chapter1/s2.htm",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+  "https://en.wikipedia.org/wiki/Betelgeuse",
+  "https://en.wikipedia.org/wiki/Dust_mites"
+ ],
+ "dinge": [
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "This is you. Say *goodbye*.",
+   "was": "mensch"
+  },
+  {
+   "name": "Mount Everest",
+   "meter": 8849,
+   "groesse_text": "8,849 m",
+   "satz": "Everest. That was *quick*.",
+   "teile": [
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      0,
+      4.42
+     ],
+     "groesse": [
+      13,
+      10,
+      8.849
+     ],
+     "farbe": "#5b6472"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -4.2,
+      0.8,
+      2.9
+     ],
+     "groesse": [
+      9,
+      8,
+      5.8
+     ],
+     "farbe": "#4f5865"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      4.6,
+      0.6,
+      3.2
+     ],
+     "groesse": [
+      9.5,
+      8,
+      6.4
+     ],
+     "farbe": "#667080"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      1.6,
+      -1.4,
+      2.2
+     ],
+     "groesse": [
+      8,
+      6,
+      4.4
+     ],
+     "farbe": "#566070"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      0,
+      7.57
+     ],
+     "groesse": [
+      5.07,
+      3.93,
+      3.5
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      4.6,
+      0.6,
+      5.555
+     ],
+     "groesse": [
+      3.53,
+      3.08,
+      2.4
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -4.2,
+      0.8,
+      5.105
+     ],
+     "groesse": [
+      3.19,
+      2.91,
+      2.1
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "The Moon",
+   "meter": 3474800,
+   "groesse_text": "3,475 km",
+   "satz": "The *Moon*, the farthest place people ever walked.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#bfc1c4"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.35,
+      -0.834,
+      0.4
+     ],
+     "groesse": [
+      0.5,
+      0.1,
+      0.45
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.847,
+      0.5
+     ],
+     "groesse": [
+      0.38,
+      0.1,
+      0.342
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3,
+      -0.928,
+      0.15
+     ],
+     "groesse": [
+      0.3,
+      0.1,
+      0.27
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.5,
+      -0.852,
+      -0.05
+     ],
+     "groesse": [
+      0.34,
+      0.1,
+      0.30600000000000005
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.15,
+      -0.734,
+      -0.65
+     ],
+     "groesse": [
+      0.16,
+      0.1,
+      0.14400000000000002
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.1,
+      -0.917,
+      -0.35
+     ],
+     "groesse": [
+      0.14,
+      0.1,
+      0.12600000000000003
+     ],
+     "farbe": "#8d9095"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.55,
+      -0.768,
+      -0.3
+     ],
+     "groesse": [
+      0.18,
+      0.1,
+      0.162
+     ],
+     "farbe": "#8d9095"
+    }
+   ]
+  },
+  {
+   "name": "Earth",
+   "meter": 12742000,
+   "groesse_text": "12,742 km",
+   "satz": "All of *Earth*, with everyone you know.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#2f7fd0"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.42,
+      -0.748,
+      0.42
+     ],
+     "groesse": [
+      0.62,
+      0.3,
+      0.5
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.25,
+      -0.899,
+      0.05
+     ],
+     "groesse": [
+      0.3,
+      0.3,
+      0.42
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.12,
+      -0.837,
+      -0.42
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.62
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      -0.724,
+      0.38
+     ],
+     "groesse": [
+      0.55,
+      0.3,
+      0.46
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.55,
+      -0.776,
+      -0.02
+     ],
+     "groesse": [
+      0.42,
+      0.3,
+      0.5
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.12,
+      -0.636,
+      0.72
+     ],
+     "groesse": [
+      0.4,
+      0.3,
+      0.2
+     ],
+     "farbe": "#4cab4f"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.955
+     ],
+     "groesse": [
+      0.56,
+      0.56,
+      0.12
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.93,
+      -0.1
+     ],
+     "groesse": [
+      0.7,
+      0.22,
+      0.1
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.83,
+      0.62
+     ],
+     "groesse": [
+      0.5,
+      0.2,
+      0.08
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Jupiter",
+   "meter": 139820000,
+   "groesse_text": "139,820 km",
+   "satz": "Jupiter, the *biggest* planet we have.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#d9b38c"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.18
+     ],
+     "groesse": [
+      1.96733322037727,
+      1.96733322037727,
+      0.16
+     ],
+     "farbe": "#a8683f"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      -0.2
+     ],
+     "groesse": [
+      1.9595917942265424,
+      1.9595917942265424,
+      0.14
+     ],
+     "farbe": "#b87b4c"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.7320508075688772,
+      1.7320508075688772,
+      0.1
+     ],
+     "farbe": "#c99467"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      -0.52
+     ],
+     "groesse": [
+      1.70833252032501,
+      1.70833252032501,
+      0.1
+     ],
+     "farbe": "#c08a5e"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.35,
+      -0.86,
+      -0.33
+     ],
+     "groesse": [
+      0.38,
+      0.16,
+      0.22
+     ],
+     "farbe": "#c2442c"
+    }
+   ]
+  },
+  {
+   "name": "The Sun",
+   "meter": 1391400000,
+   "groesse_text": "1.39 million km",
+   "satz": "The Sun. Looks like the *boss*, right?",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#ffb21e",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.4,
+      -0.853,
+      0.3
+     ],
+     "groesse": [
+      0.2,
+      0.08,
+      0.12
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.3,
+      -0.934,
+      0.1
+     ],
+     "groesse": [
+      0.14,
+      0.08,
+      0.084
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.874,
+      -0.45
+     ],
+     "groesse": [
+      0.24,
+      0.08,
+      0.144
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.3,
+      -0.907,
+      -0.25
+     ],
+     "groesse": [
+      0.12,
+      0.08,
+      0.072
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.5,
+      -0.697,
+      0.5
+     ],
+     "groesse": [
+      0.12,
+      0.08,
+      0.072
+     ],
+     "farbe": "#ff8a00",
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Betelgeuse",
+   "meter": 900000000000,
+   "groesse_text": "about 900 million km",
+   "satz": "But there are much *bigger* stars out there.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": 2,
+     "farbe": "#e8542a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.4,
+      -0.853,
+      0.3
+     ],
+     "groesse": [
+      0.22,
+      0.077,
+      0.154
+     ],
+     "farbe": "#ff9a4a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.35,
+      -0.889,
+      -0.25
+     ],
+     "groesse": [
+      0.28,
+      0.098,
+      0.196
+     ],
+     "farbe": "#ff9a4a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      -0.817,
+      0.55
+     ],
+     "groesse": [
+      0.16,
+      0.055999999999999994,
+      0.11199999999999999
+     ],
+     "farbe": "#ff9a4a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.2,
+      -0.83,
+      -0.5
+     ],
+     "groesse": [
+      0.2,
+      0.06999999999999999,
+      0.13999999999999999
+     ],
+     "farbe": "#ff9a4a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.55,
+      -0.747,
+      0.35
+     ],
+     "groesse": [
+      0.16,
+      0.055999999999999994,
+      0.11199999999999999
+     ],
+     "farbe": "#ff9a4a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.99,
+      0.12,
+      0.0
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.892,
+      0.12,
+      0.421
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.617,
+      0.12,
+      0.758
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.22,
+      0.12,
+      0.946
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.22,
+      0.12,
+      0.946
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.617,
+      0.12,
+      0.758
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.892,
+      0.12,
+      0.421
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.99,
+      0.12,
+      0.0
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.892,
+      0.12,
+      -0.421
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.617,
+      0.12,
+      -0.758
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.22,
+      0.12,
+      -0.946
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.22,
+      0.12,
+      -0.946
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.617,
+      0.12,
+      -0.758
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.892,
+      0.12,
+      -0.421
+     ],
+     "groesse": [
+      0.34,
+      0.2,
+      0.34
+     ],
+     "farbe": "#f0703a",
+     "leuchtet": true
+    }
+   ]
+  },
+  {
+   "name": "Neptune's path",
+   "meter": 8993200000000,
+   "groesse_text": "9 billion km wide",
+   "satz": "And this is our home. Over six *thousand* Suns wide.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "groesse": 1.0,
+     "farbe": "gelb",
+     "leuchtet": true
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "groesse": [
+      2.4,
+      2.4,
+      0.07
+     ],
+     "farbe": "#6f86a8",
+     "dreh": [
+      90,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.919,
+      -0.1,
+      5.771
+     ],
+     "groesse": 0.18,
+     "farbe": "#8fa3b5"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "groesse": [
+      4.2,
+      4.2,
+      0.07
+     ],
+     "farbe": "#6f86a8",
+     "dreh": [
+      90,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -1.973,
+      -0.1,
+      4.282
+     ],
+     "groesse": 0.24,
+     "farbe": "#7ab0ff"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "groesse": [
+      6.4,
+      6.4,
+      0.07
+     ],
+     "farbe": "#6f86a8",
+     "dreh": [
+      90,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      2.057,
+      -0.1,
+      2.549
+     ],
+     "groesse": 0.5,
+     "farbe": "#e0a366"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "groesse": [
+      8.2,
+      8.2,
+      0.07
+     ],
+     "farbe": "#6f86a8",
+     "dreh": [
+      90,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -2.05,
+      -0.1,
+      8.551
+     ],
+     "groesse": 0.42,
+     "farbe": "#e6cf8f"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "groesse": [
+      9.8,
+      9.8,
+      0.07
+     ],
+     "farbe": "#6f86a8",
+     "dreh": [
+      90,
+      0,
+      0
+     ],
+     "leuchtet": true
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      4.604,
+      -0.1,
+      6.676
+     ],
+     "groesse": 0.36,
+     "farbe": "#4d86ff"
+    }
+   ]
+  }
+ ]
+}
