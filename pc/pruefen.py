@@ -165,7 +165,7 @@ def vergleich(d, vorne="nische"):
     if d.get("musik", "tension") not in MUSIK:
         f.append("musik: " + ", ".join(MUSIK))
     for i, x in enumerate(dinge, 1):
-        if not isinstance(x.get("meter"), (int, float)) or not 1e-10 <= x["meter"] <= 1e13:
+        if not isinstance(x.get("meter"), (int, float)) or not 1e-10 <= x["meter"] <= 1e22:
             f.append(f"Ding {i}: meter fehlt oder ist unmöglich")
         if not 1 <= len(str(x.get("name", ""))) <= 22:
             f.append(f"Ding {i}: name 1 bis 22 Zeichen")

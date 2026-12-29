@@ -181,6 +181,7 @@ Julius 28.12.: „ok perfekt können wir davon 2 videos am tag auf dem haupt kan
 - **Code** in `pc/aura/`: gemeinsame Teile (`basis3d`, `figuren`, `netz`, `welt`, `reise`, `schlange`, `effekte`), `rendern.py` (Einzelbilder mit Cycles), `fertig.py` (Kino-Look, Untertitel, Ton), `bau.py` (alles nacheinander, ruft `bauen.py` auf).
   Je Folge ein Ordner `folgen/<name>/` mit `plan.py` (Zeiten, Untertitel, Einschläge), `einstellungen.py` (Szenen), `lippen.json`, `mix.ogg` (fertiger Ton) und ein Skript `skripte/aura-NNNN-name.json`.
 - Neue Folgen fangen mit `from kopf import *` an (`kopf.py`: Kamera, Platz am Abend, Held, Bram, Trümmer, Weltraum). `zeit.py` hat eingefrorene Zeit, Bart, Mond mit Gesicht, Taube und die Leute auf dem Platz.
+  `wetter.py` (Folge 6) hat Sturmhimmel, Wirbelsturm, Blitze, fliegende Häuser, Regenbogen, Schnee auf allen Flächen und Eiszapfen.
   Schild oben: `ZAEHLER`, `ZAEHLER_TEXT` und `AUS` (Zeiten ohne Schild) in `plan.py`.
 - Eine Folge rechnet auf dem PC etwa 2 Stunden. Bricht etwas ab, macht der nächste Lauf bei den fertigen Bildern weiter. **Folgen sind Code und kommen nur über main auf den PC**, nicht über `claude/skripte`.
 - Neue Folge: eigene Idee, eigene Schauplätze und eigene Wendung, nie nur ein neuer Text über alten Bildern. Keine Gewalt, kein Horror, nichts von fremden Figuren. Probebilder ansehen, bevor sie in main kommt.

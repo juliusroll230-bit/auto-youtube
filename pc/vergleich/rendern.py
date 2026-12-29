@@ -55,7 +55,7 @@ class Bild:
         self.kamera.rotation_euler = (math.pi / 2 - neig, 0, 0)
         self.name = Untertitel(self.kamera, LINSE, hoehe=0.345, gross=0.105)
         self.zahl = Untertitel(self.kamera, LINSE, hoehe=0.275, gross=0.088)
-        self.unter = Untertitel(self.kamera, LINSE, hoehe=-0.27, gross=0.066)
+        self.unter = Untertitel(self.kamera, LINSE, hoehe=-0.27, gross=0.098, kontur=0.11)
         self.dinge = [self._ding(d) for d in sk["dinge"]]
         x, self.x, self.sicht = 0.0, [], []
         for i, d in enumerate(self.dinge):
