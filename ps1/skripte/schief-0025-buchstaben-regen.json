@@ -1,0 +1,2625 @@
+{
+ "datei": "schief-0025-buchstaben-regen",
+ "titel": "Hier regnet es Buchstaben 🔤",
+ "titel_b": "Was würdest du aus Regen schreiben? 🔤",
+ "anfang_b": {
+  "satz": "Welches Wort würdest du aus Regen *bauen*?"
+ },
+ "beschreibung": "Welches Wort würdest du zuerst legen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "regen",
+  "buchstaben",
+  "mama"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "himmel",
+ "frage": "Welches Wort würdest du zuerst legen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "mama": {
+   "jacke": "#2c6e7f",
+   "hose": "weiss",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "lang",
+   "hut": "muetze",
+   "stimme": 1.06
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt regnet es *Buchstaben*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "erschrickt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "schock"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "wo": [
+      0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      -1.3,
+      0.3,
+      2.0
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        1.0
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.7,
+        0.2,
+        0.17
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": [
+      -0.5,
+      0.6,
+      2.5
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.72
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.24,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "tuerkis"
+      }
+     ],
+     "wo": [
+      0.4,
+      0.4,
+      2.2
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.15
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "wo": [
+      1.2,
+      0.5,
+      2.6
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.22,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.6,
+        0.2,
+        0.17
+       ],
+       "farbe": "rosa"
+      }
+     ],
+     "wo": [
+      -1.0,
+      -0.3,
+      0.9
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.55,
+        0.2,
+        0.17
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.02,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.46,
+        0.2,
+        0.15
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.55,
+        0.2,
+        0.17
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "wo": [
+      1.35,
+      -0.2,
+      1.0
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    }
+   ],
+   "klang": "blop",
+   "leute": 1
+  },
+  {
+   "text": "Ein T auf den Hut. Ein O um den *Bauch*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "staunt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "ring",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        1.0,
+        1.0,
+        0.28
+       ],
+       "farbe": "orange",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      -0.05,
+      0.62
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        1.0
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.7,
+        0.2,
+        0.17
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": [
+      0.0,
+      0.0,
+      1.95
+     ],
+     "mass": 0.6,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0,
+   "klang": "dumpf"
+  },
+  {
+   "text": "Danach sammeln alle ihre *Wörter* ein.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "kniet",
+     "wo": [
+      -0.6,
+      0.1
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      0.1,
+      -0.4,
+      0
+     ],
+     "mass": 0.8
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.72
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.24,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": [
+      0.9,
+      0.1,
+      0
+     ],
+     "mass": 0.8
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.15
+       ],
+       "farbe": "tuerkis"
+      }
+     ],
+     "wo": [
+      -0.1,
+      0.6,
+      0
+     ],
+     "mass": 0.8
+    }
+   ],
+   "leute": 3
+  },
+  {
+   "text": "Wer „Eis“ legt, bekommt auch *Eis*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "wo": [
+      1.15,
+      0.25
+     ],
+     "gefuehl": "froh",
+     "blick": "links",
+     "traegt": {
+      "was": "eis",
+      "wo": "hand",
+      "mass": 1.6
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.55,
+        0.2,
+        0.17
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.02,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.46,
+        0.2,
+        0.15
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.55,
+        0.2,
+        0.17
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      -1.15,
+      -0.2,
+      0
+     ],
+     "mass": 0.95
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        1.0
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": [
+      -0.43,
+      -0.2,
+      0
+     ],
+     "mass": 0.95
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.72
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.24,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "tuerkis"
+      }
+     ],
+     "wo": [
+      0.29,
+      -0.2,
+      0
+     ],
+     "mass": 0.95
+    }
+   ],
+   "leute": 0,
+   "klang": "zauber"
+  },
+  {
+   "text": "Der Bäcker legt jeden Morgen „Brot“.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "klatscht",
+     "wo": [
+      0,
+      0.75
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.42,
+        0.2,
+        0.16
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.42,
+        0.2,
+        0.16
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.42,
+        0.2,
+        0.16
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.24,
+        0,
+        0.72
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.34
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.26,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      -1.15,
+      -0.2,
+      0
+     ],
+     "mass": 0.9
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.42,
+        0.2,
+        0.16
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.42,
+        0.2,
+        0.16
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.24,
+        0,
+        0.72
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.34
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.14,
+        0,
+        0.24
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.56
+       ],
+       "farbe": "rot",
+       "dreh": [
+        0,
+        -24,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -0.37,
+      -0.2,
+      0
+     ],
+     "mass": 0.9
+    },
+    {
+     "teile": [
+      {
+       "form": "ring",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        1.0,
+        1.0,
+        0.28
+       ],
+       "farbe": "tuerkis",
+       "dreh": [
+        90,
+        0,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.41,
+      -0.2,
+      0
+     ],
+     "mass": 0.9
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        1.0
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.7,
+        0.2,
+        0.17
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "wo": [
+      1.19,
+      -0.2,
+      0
+     ],
+     "mass": 0.9
+    }
+   ],
+   "leute": 0,
+   "licht": "morgen"
+  },
+  {
+   "text": "Ich? Ich suche nur zwei *M*.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      -0.2,
+      0.1
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.22,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.6,
+        0.2,
+        0.17
+       ],
+       "farbe": "rosa"
+      }
+     ],
+     "wo": [
+      0.75,
+      -0.2,
+      0
+     ],
+     "mass": 0.8
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.15
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "wo": [
+      -1.1,
+      0.1,
+      0
+     ],
+     "mass": 0.8
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "Zwei A habe ich schon lange.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      0,
+      0.35
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      -0.75,
+      -0.2,
+      0
+     ],
+     "mass": 0.9
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      0.75,
+      -0.2,
+      0
+     ],
+     "mass": 0.9
+    }
+   ],
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Meine *Mama* fährt nämlich zur See.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.8,
+      -0.2
+     ],
+     "gefuehl": "traurig",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "boot",
+     "wo": [
+      0.7,
+      0.8
+     ],
+     "mass": 1.1,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Bis der Regen eines Tages *aufhörte*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "leute": 2,
+   "klang": "wind"
+  },
+  {
+   "text": "Kein A. Kein B. Einen Tag. *Drei* Wochen.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.9,
+      0.2,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "dreht"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "„Ich hab nur noch zwei *W*, mein Junge.“",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "zeigt",
+     "wo": [
+      -0.95,
+      0.1
+     ],
+     "gefuehl": "traurig",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.16,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        26,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.16,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        -26,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.05,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.16,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        26,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.16,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        -26,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.95,
+      -0.2,
+      0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "sagt": "oma",
+   "leute": 0
+  },
+  {
+   "text": "Ich ließ den Kopf hängen. Ganz *tief*.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "verbeugt",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0,
+   "effekt": "kopfueber",
+   "klang": "knarz"
+  },
+  {
+   "text": "Da wurde mir klar: Umgedreht ist ein W ein *M*!",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "springt",
+     "wo": [
+      -0.75,
+      0.1
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.16,
+        0,
+        0.62
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        -26,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.16,
+        0,
+        0.62
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        26,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.55,
+      -0.1,
+      0
+     ],
+     "mass": 1.25,
+     "bewegt": "wackelt"
+    }
+   ],
+   "wendung": true,
+   "leute": 0
+  },
+  {
+   "text": "M. A. M. *A*.",
+   "ort": "strand",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "kniet",
+     "wo": [
+      0,
+      0.7
+     ],
+     "gefuehl": "schlau"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.16,
+        0,
+        0.62
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        -26,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.16,
+        0,
+        0.62
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        26,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      -1.2,
+      -0.2,
+      0
+     ],
+     "mass": 0.92
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      -0.4,
+      -0.2,
+      0
+     ],
+     "mass": 0.92
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.32,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.16,
+        0,
+        0.62
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        -26,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.16,
+        0,
+        0.62
+       ],
+       "groesse": [
+        0.15,
+        0.2,
+        0.72
+       ],
+       "farbe": "rosa",
+       "dreh": [
+        0,
+        26,
+        0
+       ]
+      }
+     ],
+     "wo": [
+      0.4,
+      -0.2,
+      0
+     ],
+     "mass": 0.92
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      1.2,
+      -0.2,
+      0
+     ],
+     "mass": 0.92
+    }
+   ],
+   "leute": 0,
+   "klang": "zauber"
+  },
+  {
+   "text": "Tuut! Ein Schiff. Eine Mütze. *Mama*!",
+   "ort": "strand",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mama",
+     "tut": "jubelt",
+     "wo": [
+      0.75,
+      -0.1
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      -0.6,
+      -0.1
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "boot",
+     "wo": [
+      1.5,
+      1.0
+     ],
+     "mass": 1.2,
+     "bewegt": "wackelt"
+    }
+   ],
+   "leute": 0,
+   "effekt": "konfetti",
+   "klang": "klingel"
+  },
+  {
+   "text": "Heute drehe ich alles erst mal *um*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "haelt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh",
+     "blick": "rechts"
+    },
+    {
+     "wer": "mama",
+     "tut": "klatscht",
+     "wo": [
+      1.05,
+      0.2
+     ],
+     "gefuehl": "froh",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      0.3,
+      -0.2,
+      0
+     ],
+     "mass": 0.9,
+     "dreh": 180
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "In dieser Stadt regnet es Buchstaben, und keiner davon ist *falsch*",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mama",
+     "tut": "winkt",
+     "wo": [
+      0.4,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        1.05
+       ],
+       "farbe": "gelb",
+       "dreh": [
+        0,
+        -14,
+        0
+       ]
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.38
+       ],
+       "groesse": [
+        0.36,
+        0.2,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "wo": [
+      -1.3,
+      0.3,
+      2.0
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.18,
+        0.2,
+        1.0
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.7,
+        0.2,
+        0.17
+       ],
+       "farbe": "rot"
+      }
+     ],
+     "wo": [
+      -0.5,
+      0.6,
+      2.5
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.16
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.72
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.24,
+        0,
+        0.3
+       ],
+       "groesse": [
+        0.16,
+        0.2,
+        0.36
+       ],
+       "farbe": "tuerkis"
+      }
+     ],
+     "wo": [
+      0.4,
+      0.4,
+      2.2
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.26,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "orange"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.5,
+        0.2,
+        0.15
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "wo": [
+      1.2,
+      0.5,
+      2.6
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.22,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.6,
+        0.2,
+        0.17
+       ],
+       "farbe": "rosa"
+      }
+     ],
+     "wo": [
+      -1.0,
+      -0.3,
+      0.9
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    },
+    {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.24,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.17,
+        0.2,
+        1.0
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.09
+       ],
+       "groesse": [
+        0.55,
+        0.2,
+        0.17
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.02,
+        0,
+        0.5
+       ],
+       "groesse": [
+        0.46,
+        0.2,
+        0.15
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.05,
+        0,
+        0.92
+       ],
+       "groesse": [
+        0.55,
+        0.2,
+        0.17
+       ],
+       "farbe": "weiss"
+      }
+     ],
+     "wo": [
+      1.35,
+      -0.2,
+      1.0
+     ],
+     "mass": 0.6,
+     "bewegt": "schwebt"
+    }
+   ],
+   "leute": 2
+  }
+ ]
+}

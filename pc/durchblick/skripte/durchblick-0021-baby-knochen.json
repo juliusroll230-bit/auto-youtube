@@ -1,0 +1,230 @@
+{
+ "datei": "durchblick-0021-baby-knochen",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dieses Baby hat mehr Knochen als du",
+ "titel_b": "Wohin sind fast 100 deiner Knochen verschwunden?",
+ "beschreibung": "Ein neugeborenes Baby hat etwa 275 bis 300 Knochen, ein Erwachsener meist 206. Viele wachsen beim Großwerden zusammen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "körper",
+  "knochen",
+  "baby",
+  "skelett",
+  "biologie",
+  "wachsen"
+ ],
+ "frage": "Hast du dir schon mal einen Knochen gebrochen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Wohin verschwinden fast *hundert* deiner Knochen?"
+ },
+ "quellen": [
+  "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have",
+  "https://www.healthline.com/health/how-many-bones-does-a-baby-have"
+ ],
+ "schnitte": [
+  {
+   "text": "Dieses Baby hat *mehr* Knochen als du!",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "baby",
+    "aktion": "jubeln",
+    "shirt": "tuerkis",
+    "x": -0.22
+   },
+   "dinge": [
+    {
+     "name": "knochen",
+     "ort": [
+      0.36,
+      1.0
+     ],
+     "groesse": 0.45,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Bis zu *dreihundert* Stück.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "orange",
+   "ding": "knochen",
+   "zahl": {
+    "von": 0,
+    "bis": 300
+   },
+   "typ": "baby",
+   "shirt": "tuerkis"
+  },
+  {
+   "text": "Du hast nur noch *zweihundertsechs*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "knochen",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.34,
+     "effekt": "schrumpfen",
+     "anzahl": 9,
+     "muster": "haufen"
+    }
+   ],
+   "zahl": {
+    "text": "206"
+   }
+  },
+  {
+   "text": "Wer hat dir die *geklaut*?",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "baby",
+    "aktion": "fragen",
+    "shirt": "tuerkis",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.35,
+      1.15
+     ],
+     "groesse": 0.45,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Niemand! Sie sind *zusammengewachsen*.",
+   "vorlage": "verschmelzen",
+   "hintergrund": "gruen",
+   "ding": "knochen",
+   "ding2": "knochen"
+  },
+  {
+   "text": "Am Anfang ist vieles erst *Knorpel*.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "kreis"
+   },
+   "figur": {
+    "typ": "baby",
+    "aktion": "schweben",
+    "aussehen": "glas",
+    "innen": [
+     "skelett"
+    ]
+   }
+  },
+  {
+   "text": "Weich wie die Spitze deiner *Nase*.",
+   "vorlage": "winzig",
+   "hintergrund": "gelb",
+   "ding": "knochen",
+   "typ": "baby",
+   "shirt": "tuerkis"
+  },
+  {
+   "text": "Das hilft, denn bei der Geburt wird es *eng*.",
+   "hintergrund": "koerper",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "herz",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Sogar der Schädel kommt in *Teilen*.",
+   "vorlage": "explosion",
+   "hintergrund": "dunkel",
+   "ding": "schaedel"
+  },
+  {
+   "text": "Dazwischen bleibt oben eine weiche *Lücke*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "gesicht",
+    "bewegung": "hoch"
+   },
+   "figur": {
+    "typ": "baby",
+    "aktion": "staunen",
+    "shirt": "tuerkis"
+   }
+  },
+  {
+   "text": "Nach ein bis zwei Jahren ist sie *zu*.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "schaedel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.0,
+     "effekt": "puls"
+    },
+    {
+     "name": "haken",
+     "ort": [
+      0.36,
+      1.4
+     ],
+     "groesse": 0.3,
+     "effekt": "wachsen"
+    }
+   ]
+  },
+  {
+   "text": "Aus vielen kleinen Teilen wird *ein* großes.",
+   "vorlage": "turm",
+   "hintergrund": "blau",
+   "ding": "knochen",
+   "typ": "baby",
+   "shirt": "tuerkis"
+  },
+  {
+   "text": "Und wer noch gar nicht *fertig* ist?",
+   "vorlage": "tanz",
+   "hintergrund": "rot",
+   "organ": "herz",
+   "typ": "baby"
+  }
+ ]
+}

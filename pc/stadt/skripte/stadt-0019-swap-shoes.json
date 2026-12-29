@@ -1,0 +1,909 @@
+{
+ "datei": "stadt-0019-swap-shoes",
+ "titel": "In this town, you swap shoes with everyone you meet 👟",
+ "titel_b": "Whose shoes would you walk in today? 👟",
+ "anfang_b": {
+  "satz": "Would you swap *shoes* with a stranger?"
+ },
+ "beschreibung": "Whose shoes would you like to walk in for one day?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "shoes",
+  "friendship",
+  "funny",
+  "kindness"
+ ],
+ "sprache": "en",
+ "musik": "light",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau",
+   "schuhe": "rot"
+  },
+  "may": {
+   "jacke": "lila",
+   "haare": "locken",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22,
+   "schuhe": "rot"
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  },
+  "chef": {
+   "jacke": "schwarz",
+   "hut": "zylinder",
+   "bart": true,
+   "haarfarbe": "grau",
+   "haare": "kurz",
+   "hose": "schwarz",
+   "stimme": 0.86,
+   "schuhe": "rosa"
+  },
+  "ichl": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau",
+   "schuhe": "lila"
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, you *swap* shoes with everyone you meet.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "kind",
+     "tut": "zeigt",
+     "gefuehl": "froh",
+     "wo": [
+      0.7,
+      0
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      -0.17,
+      -0.3,
+      0
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.17,
+      -0.3,
+      0
+     ],
+     "mass": 1.8,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Good morning! Here are my boots.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "verbeugt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "rechts"
+    },
+    {
+     "wer": "kind",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      -0.12000000000000001,
+      -0.3,
+      0
+     ],
+     "mass": 2.1
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.22000000000000003,
+      -0.3,
+      0
+     ],
+     "mass": 2.1
+    }
+   ]
+  },
+  {
+   "text": "By lunch, you are walking in *flippers*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "geht",
+     "gefuehl": "schock",
+     "wo": [
+      -0.5,
+      0.1
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.6,
+      -0.3,
+      0
+     ],
+     "mass": 1.4,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        -0.25,
+        0.05
+       ],
+       "groesse": [
+        0.3,
+        0.75,
+        0.07
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.2,
+        0.1,
+        0.12
+       ],
+       "groesse": [
+        0.26,
+        0.3,
+        0.22
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        -0.45,
+        0.1
+       ],
+       "groesse": [
+        0.05,
+        0.4,
+        0.05
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        -0.25,
+        0.05
+       ],
+       "groesse": [
+        0.3,
+        0.75,
+        0.07
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.2,
+        0.1,
+        0.12
+       ],
+       "groesse": [
+        0.26,
+        0.3,
+        0.22
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        -0.45,
+        0.1
+       ],
+       "groesse": [
+        0.05,
+        0.4,
+        0.05
+       ],
+       "farbe": "blau"
+      }
+     ],
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "The mayor? Pink *slippers*.",
+   "ort": "amt",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "chef",
+     "tut": "steht",
+     "gefuehl": "wuetend",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "But every shoe still knows its *way*.",
+   "ort": "park",
+   "kamera": "oben",
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      -0.87,
+      -0.2,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      -0.5299999999999999,
+      -0.2,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      -0.07,
+      0.3,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.27,
+      0.3,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      0.73,
+      -0.1,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      1.07,
+      -0.1,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Me? I love my red sneakers. So I *hide*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.35,
+      0.35
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "baum",
+     "wo": [
+      0.4,
+      -0.05,
+      0
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Behind trees. Behind *cows*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schleicht",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.55,
+      0.5
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kuh",
+     "wo": [
+      0.3,
+      -0.1,
+      0
+     ],
+     "mass": 1.25,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Until one day, I bumped into old *May*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.55,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "may",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.55,
+      0
+     ],
+     "blick": "links"
+    }
+   ]
+  },
+  {
+   "text": "She took my sneakers. And she *ran*!",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "may",
+     "tut": "rennt",
+     "gefuehl": "froh",
+     "wo": [
+      0.7,
+      0
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "ichl",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": [
+      -0.9,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ]
+  },
+  {
+   "text": "And *her* shoes walked off with me.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ichl",
+     "tut": "geht",
+     "gefuehl": "schock",
+     "wo": [
+      -0.2,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "huhn",
+     "wo": [
+      1.0,
+      -0.2,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft"
+    }
+   ]
+  },
+  {
+   "text": "Up the hill. One step. Two steps. *Ninety*.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ichl",
+     "tut": "geht",
+     "gefuehl": "traurig",
+     "wo": [
+      0.3,
+      0.2
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "baum",
+     "wo": [
+      -1.3,
+      0.5,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "baum",
+     "wo": [
+      1.5,
+      0.6,
+      0
+     ],
+     "mass": 1.1
+    }
+   ]
+  },
+  {
+   "text": "They stopped at a *bench*. An empty one.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ichl",
+     "tut": "schaut",
+     "gefuehl": "neutral",
+     "wo": [
+      -0.85,
+      -0.1
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0.45,
+      0.15,
+      0
+     ],
+     "mass": 1.3
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "She sits there every day. All *alone*.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "ruft",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "kind",
+   "licht": "abend"
+  },
+  {
+   "text": "That's when I realized: her shoes wanted me to *stay*!",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ichl",
+     "tut": "denkt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0.8,
+      0.3,
+      0
+     ],
+     "mass": 1.0
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "So I sat down, and I waited for her.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ichl",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.35,
+      0.02
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.15,
+      0
+     ],
+     "mass": 1.35
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "She had been dancing all day. In *my* sneakers!",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "may",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "radio",
+     "wo": [
+      0.9,
+      -0.1,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "We laughed until the cows came home.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ichl",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.45,
+      0.02
+     ],
+     "blick": "rechts"
+    },
+    {
+     "wer": "may",
+     "tut": "sitzt",
+     "gefuehl": "froh",
+     "wo": [
+      0.45,
+      0.02
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "bank",
+     "wo": [
+      0,
+      0.15,
+      0
+     ],
+     "mass": 1.35
+    },
+    {
+     "was": "kuh",
+     "wo": [
+      1.5,
+      0.5,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "wackelt"
+    },
+    {
+     "was": "kuh",
+     "wo": [
+      -1.6,
+      0.7,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "wackelt"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Now I stop for everyone. My poor feet.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "schlau",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.75,
+      0.2
+     ],
+     "blick": "links"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.1,
+      -0.35,
+      0
+     ],
+     "mass": 1.2,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        -0.25,
+        0.05
+       ],
+       "groesse": [
+        0.3,
+        0.75,
+        0.07
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.2,
+        0.1,
+        0.12
+       ],
+       "groesse": [
+        0.26,
+        0.3,
+        0.22
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.2,
+        -0.45,
+        0.1
+       ],
+       "groesse": [
+        0.05,
+        0.4,
+        0.05
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        -0.25,
+        0.05
+       ],
+       "groesse": [
+        0.3,
+        0.75,
+        0.07
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.2,
+        0.1,
+        0.12
+       ],
+       "groesse": [
+        0.26,
+        0.3,
+        0.22
+       ],
+       "farbe": "tuerkis"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.2,
+        -0.45,
+        0.1
+       ],
+       "groesse": [
+        0.05,
+        0.4,
+        0.05
+       ],
+       "farbe": "blau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, you swap shoes with everyone you meet, so bring clean *socks*",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "may",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      0.4,
+      0
+     ],
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      1.1,
+      0.2
+     ],
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      -1.3699999999999999,
+      -0.2,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    },
+    {
+     "was": "schuh",
+     "wo": [
+      -1.03,
+      -0.2,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "huepft"
+    }
+   ]
+  }
+ ]
+}

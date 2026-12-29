@@ -1,0 +1,277 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-moody-traffic-light",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, the traffic light has feelings 🚦",
+ "description": "Red means angry, green means happy. Then one morning, our traffic light turned blue. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #trafficlight #feelings #street #friendship",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "traffic light",
+  "feelings",
+  "street",
+  "friendship"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What color would you be today?",
+ "thumb_text": [
+  "Red | means angry",
+  "It turned blue"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-ampel-gefuehle",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, the traffic light has *feelings*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🚦",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "Green means happy. Then everybody can drive.",
+   "szene": {
+    "typ": "modell",
+    "ort": "strasse",
+    "modell": "auto",
+    "bewegung": "faehrt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Yellow means it needs a *minute*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🚦",
+    "text": "One minute"
+   }
+  },
+  {
+   "text": "Red means it is angry. Somebody honked.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strasse",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   }
+  },
+  {
+   "text": "So we bring it 12 cookies. Every day.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strasse",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Me? I sweep the street. We talk every morning.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🧹"
+   }
+  },
+  {
+   "text": "I say, how are *you*? It blinks. Good.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🚦",
+    "text": "Blink blink"
+   }
+  },
+  {
+   "text": "Then it winks at the *school bus*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🚌",
+    "text": "Go, go, go"
+   }
+  },
+  {
+   "text": "Until one morning, it was *blue*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "strasse",
+    "objekt": "🔵",
+    "text": "Blue?"
+   }
+  },
+  {
+   "text": "I was scared. Nobody knew what blue meant.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strasse",
+    "anzahl": 4,
+    "gefuehl": "denken",
+    "aktion": "denkt"
+   }
+  },
+  {
+   "text": "The cars stopped. Ten. Twenty. 100 cars.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🚗",
+    "text": "100 cars"
+   }
+  },
+  {
+   "text": "The mayor gave it a long speech. No change.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strasse",
+    "gefuehl": "neutral",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "neutral",
+     "aktion": "zeigt",
+     "hut": "zylinder"
+    }
+   }
+  },
+  {
+   "text": "Maybe it just needs a new bulb.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strasse",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "I sat down next to it. All night.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "I counted what it sees. Bye. Bye. Bye.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "👋",
+    "text": "Bye bye bye"
+   }
+  },
+  {
+   "text": "Everybody it meets drives *away*.",
+   "szene": {
+    "typ": "modell",
+    "ort": "strasse",
+    "modell": "auto",
+    "bewegung": "faehrt",
+    "blick": "hinten"
+   }
+  },
+  {
+   "text": "That's when I realized: blue means *lonely*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "So we carried something heavy across the street. Push! Push!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strasse",
+    "anzahl": 3,
+    "gefuehl": "neutral",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "A second traffic light, from the old train station.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🚦",
+    "text": "Hello there"
+   }
+  },
+  {
+   "text": "They blinked. Yellow. Yellow. *Green*!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🟢",
+    "text": "Both of them"
+   }
+  },
+  {
+   "text": "Now they giggle all day, and the traffic dances.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strasse",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "I still say good morning. Twice.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🧹"
+   }
+  },
+  {
+   "text": "Because in this town, the traffic light has feelings, so when you see red, just ask:",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🚦",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "datei": "durchblick-0019-mehr-bakterien",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "In dir leben mehr Bakterien als eigene Zellen",
+ "titel_b": "Bist du mehr Bakterie als Mensch?",
+ "beschreibung": "Forscher schätzen für einen Erwachsenen rund 40 Billionen Bakterien und 30 Billionen eigene Zellen. Die Zahlen schwanken von Mensch zu Mensch. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "körper",
+  "bakterien",
+  "zellen",
+  "darm",
+  "biologie",
+  "mikrobiom"
+ ],
+ "frage": "Wie würdest du deine Bakterien nennen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Bist du mehr *Bakterie* als Mensch?"
+ },
+ "quellen": [
+  "https://www.scientificamerican.com/article/scientists-bust-myth-that-our-bodies-have-more-bacteria-than-human-cells/",
+  "https://www.sciencenews.org/article/bodys-bacteria-dont-outnumber-human-cells-so-much-after-all",
+  "https://wis-wander.weizmann.ac.il/node/7871"
+ ],
+ "schnitte": [
+  {
+   "text": "In dir leben mehr *Bakterien* als eigene Zellen!",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "erschrecken",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "bakterie",
+     "ort": [
+      0.4,
+      1.1
+     ],
+     "groesse": 0.24,
+     "effekt": "huepfen",
+     "anzahl": 7,
+     "muster": "schwarm"
+    }
+   ]
+  },
+  {
+   "text": "Rund *vierzig* Billionen Stück.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "lila",
+   "ding": "bakterie",
+   "typ": "mann",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Eigene Zellen hast du nur *dreißig* Billionen.",
+   "vorlage": "vergleich",
+   "hintergrund": "blau",
+   "ding": "zelle",
+   "ding2": "bakterie"
+  },
+  {
+   "text": "Bist du dann überhaupt noch ein *Mensch*?",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "fragen",
+    "shirt": "gruen",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Aber Bakterien sind *winzig*.",
+   "hintergrund": "koerper",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "weg"
+   },
+   "dinge": [
+    {
+     "name": "zelle",
+     "ort": [
+      -0.05,
+      0.98
+     ],
+     "groesse": 0.52,
+     "effekt": "puls"
+    },
+    {
+     "name": "bakterie",
+     "ort": [
+      0.27,
+      0.72
+     ],
+     "groesse": 0.09,
+     "effekt": "zittern",
+     "anzahl": 3,
+     "muster": "schwarm"
+    }
+   ]
+  },
+  {
+   "text": "Auf der Waage gewinnst *du* haushoch.",
+   "vorlage": "riese",
+   "hintergrund": "gelb",
+   "ding": "gewicht",
+   "typ": "mann",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Fast alle wohnen in deinem *Dickdarm*.",
+   "vorlage": "reise",
+   "hintergrund": "tuerkis",
+   "organ": "darm",
+   "typ": "mann"
+  },
+  {
+   "text": "Voll wie im *Stadion*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "bakterie",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.15,
+     "effekt": "wirbeln",
+     "anzahl": 30,
+     "muster": "schwarm"
+    }
+   ]
+  },
+  {
+   "text": "Früher hieß es sogar: *zehnmal* so viele!",
+   "vorlage": "umkreist",
+   "hintergrund": "rot",
+   "ding": "bakterie",
+   "zahl": {
+    "text": "10 ×"
+   },
+   "typ": "mann",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Das hatte jemand nur kurz *überschlagen*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "denken",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.4,
+      1.3
+     ],
+     "groesse": 0.4,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Und *alle* schrieben es ab.",
+   "vorlage": "verfolgung",
+   "hintergrund": "blau",
+   "ding": "kreuz",
+   "farbe": "weiss",
+   "typ": "mann",
+   "shirt": "gruen"
+  },
+  {
+   "text": "In Wahrheit ist es fast *Gleichstand*.",
+   "vorlage": "kampf",
+   "hintergrund": "orange",
+   "ding": "zelle",
+   "ding2": "bakterie"
+  },
+  {
+   "text": "Also sag deinen Mitbewohnern mal Hallo, denn:",
+   "vorlage": "tanz",
+   "hintergrund": "dunkel",
+   "organ": "darm",
+   "typ": "mann"
+  }
+ ]
+}

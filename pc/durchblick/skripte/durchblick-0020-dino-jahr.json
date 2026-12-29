@@ -1,0 +1,784 @@
+{
+ "datei": "durchblick-0020-dino-jahr",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Die Dinos hatten 372 Tage im Jahr",
+ "titel_b": "Wie lang war ein Tag bei den Dinosauriern?",
+ "beschreibung": "Vor 70 Millionen Jahren dauerte ein Tag nur rund 23,5 Stunden. Das haben Forscher aus einer versteinerten Muschel gelesen. Schuld ist der Mond, der die Erde bremst. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "dinosaurier",
+  "erde",
+  "mond",
+  "zeit",
+  "weltall",
+  "kreidezeit"
+ ],
+ "frage": "Was machst du mit deiner halben Stunde extra?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Wie lang war ein *Tag* bei den Dinosauriern?"
+ },
+ "quellen": [
+  "https://newatlas.com/science/dinosaurs-shorter-days-longer-years-fossil-shells",
+  "https://futurezone.at/science/warum-dinosaurier-um-30-minuten-kuerzere-tage-hatten/400777787",
+  "https://www.vub.be/en/news/days-were-shorter-in-past"
+ ],
+ "schnitte": [
+  {
+   "text": "Die Dinos hatten *dreihundertzweiundsiebzig* Tage im Jahr!",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "staunen",
+    "shirt": "orange",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "knochen",
+     "ort": [
+      0.38,
+      1.0
+     ],
+     "groesse": 0.6,
+     "effekt": "fallen"
+    }
+   ]
+  },
+  {
+   "text": "Eine ganze *Woche* mehr als du.",
+   "vorlage": "turm",
+   "hintergrund": "gelb",
+   "ding": "wuerfel",
+   "farbe": "rot",
+   "typ": "kind",
+   "shirt": "orange"
+  },
+  {
+   "text": "War das Jahr denn *länger*?",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "fragen",
+    "shirt": "orange",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.15
+     ],
+     "groesse": 0.28,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Nein, nur die Tage waren *kürzer*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "uhr",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.05,
+     "effekt": "schrumpfen"
+    }
+   ]
+  },
+  {
+   "text": "Dreiundzwanzigeinhalb Stunden, dann war *Schluss*.",
+   "vorlage": "aufprall",
+   "hintergrund": "orange",
+   "ding": "uhr",
+   "zahl": {
+    "text": "23,5 h"
+   },
+   "typ": "kind",
+   "shirt": "orange"
+  },
+  {
+   "text": "Die Erde drehte sich *schneller*.",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.0,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Aber woher weiß man das?",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "rechts"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "denken",
+    "aussehen": "glas",
+    "innen": [
+     "gehirn"
+    ]
+   }
+  },
+  {
+   "text": "Aus einer uralten *Muschel*!",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.597,
+        0,
+        0.404
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.51,
+        0,
+        0.575
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.373,
+        0,
+        0.708
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.197,
+        0,
+        0.791
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.0,
+        0,
+        0.82
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.197,
+        0,
+        0.791
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.373,
+        0,
+        0.708
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.51,
+        0,
+        0.575
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.597,
+        0,
+        0.404
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.36,
+        0.14,
+        0.12
+       ],
+       "ort": [
+        0,
+        0,
+        0.04
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.0,
+     "effekt": "fallen"
+    }
+   ]
+  },
+  {
+   "text": "*Siebzig* Millionen Jahre alt.",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "jubeln",
+    "shirt": "orange",
+    "x": -0.3
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.597,
+        0,
+        0.404
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.51,
+        0,
+        0.575
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.373,
+        0,
+        0.708
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.197,
+        0,
+        0.791
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.0,
+        0,
+        0.82
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.197,
+        0,
+        0.791
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.373,
+        0,
+        0.708
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.51,
+        0,
+        0.575
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.597,
+        0,
+        0.404
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.36,
+        0.14,
+        0.12
+       ],
+       "ort": [
+        0,
+        0,
+        0.04
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "ort": [
+      0.35,
+      0.9
+     ],
+     "groesse": 0.7,
+     "effekt": "puls"
+    }
+   ]
+  },
+  {
+   "text": "Jeden Tag wuchs ihr eine *Linie*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "hoch"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "teile": [
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.597,
+        0,
+        0.404
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.51,
+        0,
+        0.575
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.373,
+        0,
+        0.708
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        -0.197,
+        0,
+        0.791
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.0,
+        0,
+        0.82
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.197,
+        0,
+        0.791
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.373,
+        0,
+        0.708
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.51,
+        0,
+        0.575
+       ],
+       "farbe": "hautfarben"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.05,
+        0.115
+       ],
+       "ort": [
+        0,
+        0,
+        0.08
+       ],
+       "bis": [
+        0.597,
+        0,
+        0.404
+       ],
+       "farbe": "orange"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.36,
+        0.14,
+        0.12
+       ],
+       "ort": [
+        0,
+        0,
+        0.04
+       ],
+       "farbe": "orange"
+      }
+     ],
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.6,
+     "effekt": "wachsen"
+    }
+   ]
+  },
+  {
+   "text": "Und wer *bremst* die Erde seitdem?",
+   "vorlage": "kampf",
+   "hintergrund": "weltraum",
+   "ding": "mond",
+   "ding2": "erde"
+  },
+  {
+   "text": "Der *Mond*! Er zieht an ihr.",
+   "vorlage": "verfolgung",
+   "hintergrund": "dunkel",
+   "ding": "mond",
+   "typ": "kind",
+   "shirt": "orange"
+  },
+  {
+   "text": "Darum werden deine Tage bis heute *länger*.",
+   "vorlage": "umkreist",
+   "hintergrund": "blau",
+   "ding": "uhr",
+   "typ": "kind",
+   "shirt": "orange"
+  },
+  {
+   "text": "Also genieß es, denn:",
+   "vorlage": "tanz",
+   "hintergrund": "gruen",
+   "organ": "herz",
+   "typ": "kind"
+  }
+ ]
+}
