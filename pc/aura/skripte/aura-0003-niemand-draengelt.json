@@ -1,0 +1,41 @@
+{
+ "datei": "aura-0003-niemand-draengelt",
+ "titel": "In dieser Stadt drängelt niemand vor, nicht mal ein Riese 🥐",
+ "titel_b": "Ritter, Meteor und Riese wollen ein Brötchen 🥐",
+ "beschreibung": "In dieser Stadt drängelt sich niemand vor. Er wollte nur ein Brötchen kaufen. Dann kamen ein Ritter, ein Meteor und ein Riese. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+ "tags": [
+  "in dieser stadt",
+  "superkraft",
+  "3d animation",
+  "animation",
+  "kurzfilm",
+  "geschichte",
+  "lustig",
+  "held",
+  "riese",
+  "bäcker"
+ ],
+ "frage": "Wen hättest du vorgelassen?",
+ "folge": "draengeln",
+ "sprache": "de",
+ "kategorie": "24",
+ "saetze": [
+  "In dieser Stadt drängelt niemand vor.",
+  "Ich?",
+  "Ich wollte nur ein Brötchen.",
+  "Dann kam ein Ritter.",
+  "Platz da! Der Ritter zuerst!",
+  "Hinten anstellen.",
+  "Oh, Verzeihung.",
+  "Dann kam ein Meteor.",
+  "Du auch.",
+  "Und dann wurde es dunkel.",
+  "Ich habe Hunger!",
+  "Hinten.",
+  "Hmm, na gut.",
+  "Endlich. Ich bin dran.",
+  "Oh, das letzte Brötchen ist gerade weg!",
+  "Na gut. Hinten anstellen."
+ ],
+ "ab": [0.08, 2.42, 3.16, 4.62, 6.28, 9.45, 10.9, 12.55, 15.85, 17.3, 19.65, 23.3, 24.2, 26.6, 28.35, 33.65]
+}

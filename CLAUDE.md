@@ -172,12 +172,26 @@ und ein Nischen-Kanal; ein Opus-Agent schreibt nur Code und prüft die anderen. 
   Lange Kanäle werden nach den langen Videos beurteilt, ihre Shorts laufen in derselben Zeile mit. „Schauen weiter“ gibt es nur, wo die Zuschauer-Daten verbunden sind (bisher Hauptkanal). Test: `tests/laeuft_test.py`.
 - **Machine Marrow:** Geräusche kommen von selbst aus `tut` und `stroeme` (`pc/technik/geraeusche.py`: Wasser, Zischen, Brummen, Rumpeln, Klacken). In Szene 1 muss sich nach höchstens 0,2 s etwas bewegen (`pruefen.SOFORT`), sonst fällt das Skript durch.
 
+## Held mit Superkraft: 2 Videos am Tag auf dem Hauptkanal (seit 28.12.2026, Julius' Wunsch, gilt vor dem Abschnitt darunter)
+
+Julius 28.12.: „ok perfekt können wir davon 2 videos am tag auf dem haupt kanal posten“. „In dieser Stadt …“ mit einer Superkraft, immer derselbe ruhige Held (gelber Mantel, Strähne in Türkis), 28 bis 36 Sekunden, große Bilder wie im Kino.
+
+- **Plätze** (`KANAELE["aura"]`): 16 und 19 Uhr, seit 28.12. abends ohne Freigabe (Julius: „das heute schon das erste hochgeladen wird und das das dann jeden tag funktioniert“, Schalter „Erst mich fragen“ im Reiter PC-Videos).
+  `superkraft_einplanen` ordnet beim Start Folgen ein, die noch als `hauptkanal` ankamen oder warten. Größenvergleiche und Durchblick fragen weiter. `hauptkanal` (Größenvergleiche) hat dafür nur noch 12 Uhr. Jedes neue Video ersetzt am selben Tag ein altes (`store._ohne_neue`), zusammen 5 am Tag.
+- **Code** in `pc/aura/`: gemeinsame Teile (`basis3d`, `figuren`, `netz`, `welt`, `reise`, `schlange`, `effekte`), `rendern.py` (Einzelbilder mit Cycles), `fertig.py` (Kino-Look, Untertitel, Ton), `bau.py` (alles nacheinander, ruft `bauen.py` auf).
+  Je Folge ein Ordner `folgen/<name>/` mit `plan.py` (Zeiten, Untertitel, Einschläge), `einstellungen.py` (Szenen), `lippen.json`, `mix.ogg` (fertiger Ton) und ein Skript `skripte/aura-NNNN-name.json`.
+- Neue Folgen fangen mit `from kopf import *` an (`kopf.py`: Kamera, Platz am Abend, Held, Bram, Trümmer, Weltraum). `zeit.py` hat eingefrorene Zeit, Bart, Mond mit Gesicht, Taube und die Leute auf dem Platz.
+  Schild oben: `ZAEHLER`, `ZAEHLER_TEXT` und `AUS` (Zeiten ohne Schild) in `plan.py`.
+- Eine Folge rechnet auf dem PC etwa 2 Stunden. Bricht etwas ab, macht der nächste Lauf bei den fertigen Bildern weiter. **Folgen sind Code und kommen nur über main auf den PC**, nicht über `claude/skripte`.
+- Neue Folge: eigene Idee, eigene Schauplätze und eigene Wendung, nie nur ein neuer Text über alten Bildern. Keine Gewalt, kein Horror, nichts von fremden Figuren. Probebilder ansehen, bevor sie in main kommt.
+- Ca. 9.1. Aufrufe gegen die Größenvergleiche und die alten Shorts ansehen und Julius sagen. Test: `tests/aura_test.py`.
+
 ## Hauptkanal in 3D und frohe Stimme (seit 26.12.2026, Julius' Wunsch, gilt vor der Zahl 5 Shorts am Tag)
 
 - **Test auf „60 Sekunden Wissen“:** deutsche Größenvergleiche (Size Ladder hatte damit 18.449 und 13.536 Aufrufe), Technik-Warum und Erdkunde in 3D vom PC. Kanal `hauptkanal` in `durchblick_inbox.KANAELE`
-  (12, 15, 18 Uhr, mit Freigabe, `auf: haupt`). Skripte in `pc/hauptkanal/skripte/`, Feld `bauart` wählt den Baukasten (`vergleich`, `durchblick`, `technik`), Anleitung `pc/agenten/hauptkanal.md`.
+  (seit 28.12. nur 12 Uhr, mit Freigabe, `auf: haupt`). Skripte in `pc/hauptkanal/skripte/`, Feld `bauart` wählt den Baukasten (`vergleich`, `durchblick`, `technik`), Anleitung `pc/agenten/hauptkanal.md`.
 - Jedes geplante neue Video nimmt dem Tag einen alten Short weg (`store._ohne_neue`), 2 alte bleiben zum Vergleich. Ohne neue Videos sendet der Kanal wie immer 5.
-- Tägliche Aufgabe: bis zu 3 Skripte am Tag, solange weniger als 12 ungebaut sind. Auswertung ca. 9.1.: Ein Format gewinnt, wenn ein Video über 3.000 Aufrufe kommt (alter Schnitt ca. 900).
+- Tägliche Aufgabe: bis zu 1 Skript am Tag (vorher 3), solange weniger als 12 ungebaut sind. Auswertung ca. 9.1.: Ein Format gewinnt, wenn ein Video über 3.000 Aufrufe kommt (alter Schnitt ca. 900).
 - **In this town** spricht mit „In This Town Froh“ (`stimmen.PC`, selbst entworfen, Julius' Wahl). Die ElevenLabs-Musik vom Test bleibt draußen, die Videos behalten unsere eigene Musik. Test: `tests/hauptkanal_test.py`.
 
 ## Weiche Gesichter (seit 27.12.2026, Julius' Vorrats-Liste)

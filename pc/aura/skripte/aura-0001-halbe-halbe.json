@@ -1,0 +1,42 @@
+{
+ "datei": "aura-0001-halbe-halbe",
+ "titel": "In dieser Stadt darf ihn niemand bitten, zu teilen 🌍",
+ "titel_b": "Er teilt alles in zwei Hälften, sogar die Erde 🌍",
+ "beschreibung": "In dieser Stadt hat jeder eine Superkraft. Er kann alles teilen, aber nur genau in zwei gleiche Hälften. Und dann fragt ihn jemand nach einem Stück Keks. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+ "tags": [
+  "in dieser stadt",
+  "superkraft",
+  "3d animation",
+  "animation",
+  "kurzfilm",
+  "geschichte",
+  "lustig",
+  "held",
+  "erde",
+  "blender"
+ ],
+ "frage": "Was würdest du genau in der Mitte teilen?",
+ "folge": "halbe",
+ "sprache": "de",
+ "kategorie": "24",
+ "saetze": [
+  "In dieser Stadt darf mich niemand bitten, zu teilen.",
+  "Ich teile nämlich immer alles.",
+  "Gestern hatte ich einen Keks.",
+  "Halbe-halbe?",
+  "Nein! Nicht fragen!",
+  "Na gut.",
+  "Erst der Tisch.",
+  "Dann die Straße.",
+  "Dann das Meer.",
+  "Dann der Berg.",
+  "Und dann der Rest.",
+  "Äh, kriege ich die größere Hälfte?",
+  "Nein.",
+  "Zum Glück geht das auch rückwärts.",
+  "Nur den Mond hab ich vergessen.",
+  "Darum gibt's Halbmond.",
+  "Und dein Eis? Halbe-halbe?"
+ ],
+ "ab": [0.12, 3.28, 5.48, 7.26, 8.4, 10.46, 12.53, 13.66, 14.92, 16.44, 17.93, 21.36, 24.72, 25.53, 28.33, 29.93, 31.58]
+}

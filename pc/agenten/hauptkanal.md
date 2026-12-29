@@ -1,6 +1,6 @@
 # 60 Sekunden Wissen in 3D: so ist ein Skript gebaut
 
-Test seit 26.12.2026 auf dem Hauptkanal, zwei Wochen, 3 Videos am Tag. Deutsch, 18 bis 30 Sekunden, Julius gibt jedes Video frei. Drei Formate, bunt gemischt:
+Test seit 26.12.2026 auf dem Hauptkanal, zwei Wochen, seit 28.12. ein Video am Tag (die anderen zwei Plätze hat der Held mit Superkraft, `pc/aura/`). Deutsch, 18 bis 30 Sekunden, Julius gibt jedes Video frei. Drei Formate, bunt gemischt:
 
 | Format | `bauart` | Anleitung | Beispiel |
 |---|---|---|---|

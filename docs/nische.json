@@ -1,24 +1,24 @@
 {
- "videos": 186,
+ "videos": 191,
  "median": 847,
  "titel_muster": [
   {
    "value": "Mitmachen/Wahl",
    "videos": 3,
-   "median": 1033,
+   "median": 1036,
    "faktor": 1.22
   },
   {
    "value": "Was passiert, wenn …?",
-   "videos": 21,
+   "videos": 22,
    "median": 899,
    "faktor": 1.06
   },
   {
    "value": "Warum …?",
-   "videos": 73,
-   "median": 885,
-   "faktor": 1.04
+   "videos": 76,
+   "median": 890,
+   "faktor": 1.05
   },
   {
    "value": "Ich-Geschichte",
@@ -40,7 +40,7 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 54,
+   "videos": 55,
    "median": 579,
    "faktor": 0.68
   },
@@ -78,15 +78,15 @@
   },
   {
    "value": "Sonstiges",
-   "videos": 46,
-   "median": 805,
-   "faktor": 0.95
+   "videos": 49,
+   "median": 823,
+   "faktor": 0.97
   },
   {
    "value": "Natur & Erde",
-   "videos": 13,
-   "median": 758,
-   "faktor": 0.89
+   "videos": 14,
+   "median": 801,
+   "faktor": 0.95
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -96,7 +96,7 @@
   },
   {
    "value": "Weltall",
-   "videos": 8,
+   "videos": 9,
    "median": 487,
    "faktor": 0.57
   },
@@ -110,9 +110,9 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 104,
-   "median": 868,
-   "faktor": 1.02
+   "videos": 105,
+   "median": 877,
+   "faktor": 1.04
   },
   {
    "value": "ohne",
@@ -124,9 +124,9 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 87,
-   "median": 890,
-   "faktor": 1.05
+   "videos": 88,
+   "median": 895,
+   "faktor": 1.06
   },
   {
    "value": "Ich-Moment",
@@ -168,7 +168,7 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 152,
+   "videos": 153,
    "median": 868,
    "faktor": 1.02
   },
@@ -185,6 +185,13 @@
    "views": 1212,
    "typ": "Trend-Witz",
    "skript": "seed/0452-witz-block-stadt-lachhaus.json",
+   "welt": "Blockwelt"
+  },
+  {
+   "title": "Was passiert, wenn du im Weltall weinst? 😢",
+   "views": 1210,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0498-erklaer-block-weinen-weltall.json",
    "welt": "Blockwelt"
   },
   {
@@ -228,16 +235,16 @@
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
    "skript": "seed/0439-technik-block-flugzeugfenster-rund.json",
    "welt": "Blockwelt"
-  },
-  {
-   "title": "Was passiert, wenn du nie wieder duschst? 🚿",
-   "views": 1071,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0429-erklaert-block-nie-wieder-duschen.json",
-   "welt": "Blockwelt"
   }
  ],
  "en_quellen": [
+  {
+   "slug": "erklaer-block-weinen-weltall",
+   "title": "Was passiert, wenn du im Weltall weinst? 😢",
+   "views": 1210,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0498-erklaer-block-weinen-weltall.json"
+  },
   {
    "slug": "erklaert-block-fingerknacken",
    "title": "Was knackt da in deinem Finger? 🤞",
@@ -283,7 +290,7 @@
   {
    "slug": "erklaert-block-achterbahn-bauch",
    "title": "Warum kribbelt es in der Achterbahn? 🎢",
-   "views": 1038,
+   "views": 1048,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0495-erklaert-block-achterbahn-bauch.json"
   },
@@ -300,15 +307,8 @@
    "views": 1025,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
-  },
-  {
-   "slug": "fakten-block-eiffelturm-waechst",
-   "title": "Wie wächst der Eiffelturm im Sommer? 🗼",
-   "views": 1024,
-   "typ": "Fakten-Short",
-   "skript": "seed/0479-fakten-block-eiffelturm-waechst.json"
   }
  ],
- "updated_at": "2026-12-28T01:15:28+00:00",
+ "updated_at": "2026-12-28T22:34:14+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }

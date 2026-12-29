@@ -2782,7 +2782,8 @@ def connection_expired():
 
 
 NACHSCHUB_NAMEN = {"seed-en": "Tiny Town Tales", "pixelkoerper": "Pixelkörper und Pixel Body", "ps1/skripte": "Schiefstadt", "ps1/lang": "die langen Videos",
-                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow", "pc/durchblick/skripte": "Durchblick", "pc/hauptkanal/skripte": "Hauptkanal in 3D"}
+                   "pc/stadt/skripte": "In this town", "pc/vergleich/skripte": "Size Ladder", "pc/technik/skripte": "Machine Marrow", "pc/durchblick/skripte": "Durchblick", "pc/hauptkanal/skripte": "Hauptkanal in 3D",
+                   "pc/aura/skripte": "Held mit Superkraft"}
 
 
 def sync_scripts():
@@ -4776,6 +4777,7 @@ def main():
     store.init()
     import durchblick_inbox
     store._safe(durchblick_inbox.uhr_richten, 0)
+    store._safe(durchblick_inbox.superkraft_einplanen, [])
     neu, online = store._safe(durchblick_inbox.verlorene, ([], []))
     if neu or online:
         store.log("warn", f"Sicherung zurückgespielt: {len(neu)} geplante Videos fehlen, Server und PC liefern sie neu. {len(online)} sind wahrscheinlich schon online und kommen nicht noch einmal.")

@@ -44,8 +44,11 @@ AUFHEBEN = 14 * 86400                   # Videodateien nach dem Upload so lange 
 # „alt_privat“: YouTube-Kanal-ID, deren alte Videos einmal auf privat gehen (Julius 23.12.: „Ja, auf privat stellen“), siehe server.alte_videos_privat().
 KANAELE = {
     "durchblick": {"name": "Durchblick", "freigabe": True, "slots": DEFAULT_SLOTS, "auftritt": "Durchblick", "sprache": "de", "skripte": "pc/durchblick/skripte"},
-    # 26.12.2026 Julius: Hauptkanal umbauen, drei Formate testen (Größenvergleiche, Technik, Erdkunde). 3 neue am Tag, dafür 3 alte weniger (store.hours_for).
-    "hauptkanal": {"name": "60 Sekunden Wissen in 3D", "freigabe": True, "slots": (12, 15, 18), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/hauptkanal/skripte"},
+    # 26.12.2026 Julius: Hauptkanal umbauen, drei Formate testen (Größenvergleiche, Technik, Erdkunde). Jedes neue ersetzt am selben Tag ein altes (store.hours_for).
+    "hauptkanal": {"name": "60 Sekunden Wissen in 3D", "freigabe": True, "slots": (12,), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/hauptkanal/skripte"},
+    # 28.12.2026 Julius: „können wir davon 2 Videos am Tag auf dem Hauptkanal posten“ (Held mit Superkraft im Kino-Look). Dafür ein Größenvergleich am Tag statt drei.
+    # Ohne Freigabe, sie gehen von selbst raus (Julius 28.12.: „das heute schon das erste hochgeladen wird und das das dann jeden tag funktioniert“).
+    "aura": {"name": "Held mit Superkraft", "freigabe": False, "slots": (16, 19), "ersatz": "refresh_token", "auf": "haupt", "sprache": "de", "skripte": "pc/aura/skripte"},
     "kugeln": {"name": "Kugel-Mühle", "freigabe": False, "slots": (10, 13, 16, 19, 21), "umbau": "built", "auftritt": "Marble Mill"},
     "stadt": {"name": "In this town", "freigabe": False, "slots": (18,), "ersatz": "en_token", "auftritt": "One Rule Town", "skripte": "pc/stadt/skripte"},
     "nische": {"name": "3D-Vergleiche", "freigabe": False, "slots": (14, 19), "umbau": "pxen", "auftritt": "Size Ladder", "skripte": "pc/vergleich/skripte"},
@@ -327,6 +330,24 @@ def freier_platz(kanal, now, data, ohne=""):
     return t
 
 
+def superkraft_einplanen(now=None):
+    """Bei jedem Start (28.12.2026): Die ersten Superkraft-Folgen kamen als „hauptkanal“ an, bevor es den Platz „aura“ gab. Sie ziehen um.
+    Alles, was dort noch auf eine Freigabe wartet und die Prüfung besteht, bekommt den nächsten freien Platz. Abgelehntes und Gepostetes bleibt, wie es ist."""
+    neu = []
+    for name in sorted(f[:-5] for f in os.listdir(inbox_dir()) if re.match(r"aura-\d+.*\.json$", f)):
+        v, meta = state_of(name), meta_of(name)
+        umzug = meta.get("kanal") == "hauptkanal"
+        if not ready(name) or v and not (umzug and v.get("status") == "geplant"):
+            continue
+        if umzug:
+            meta["kanal"] = "aura"
+            store_file(name, "json", json.dumps(meta, ensure_ascii=False).encode("utf-8"))
+        if v or not (einstellungen("aura")["freigabe"] or meta.get("hinweis") or meta.get("fuer_kinder") or pruefen(video_path(name))):
+            approve(name, now)
+            neu.append(name)
+    return neu
+
+
 def uhr_richten():
     """Einmal beim Start: Bis 24.12.2026 rechnete der Server in Weltzeit. Schon geplante Videos auf die richtige Stunde ziehen, sonst kämen
     die neuen auf die freien Plätze davor und es ginge zwei Tage lang doppelt so viel raus. Danach findet es nichts mehr."""
@@ -531,11 +552,12 @@ def stand():
     for k in o["kanaele"]:
         if k["server"]:
             continue
+        gleich = [x for x in KANAELE if x == k["id"] or KANAELE[x].get("auf") and KANAELE[x].get("auf") == KANAELE[k["id"]].get("auf")]      # Plätze auf demselben YouTube-Kanal: kein Video doppelt
         nummern = [int(m.group(1)) for m in (re.match(rf"{k['id']}-(\d+)", n) for n in alle) if m]
         reihe = kanal_lernen.reihe(k["id"], set(alle)) if KANAELE[k["id"]].get("skripte") else []
         out[k["id"]] = {"name": k["name"], "fehlt": sorted(n for n, kanal in fehlt.items() if kanal == k["id"] and n not in alle), "vorrat": k["wartet"] + k["geplant"], "pro_tag": len(k["slots"]), "pause": k["pause"],
                         "verbunden": k["verbunden"], "nummer": max(nummern, default=0), "gewinner": k["gewinner"], "reihe": reihe, "anfang_b": kanal_lernen.zweite_anfaenge(k["id"], reihe) if reihe else [],
-                        "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") == k["id"]][:30]}
+                        "titel": [v["titel"] for v in o["wartet"] + o["verlauf"] if v.get("kanal") in gleich][:30]}
     return out
 
 
