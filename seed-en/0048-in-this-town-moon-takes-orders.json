@@ -1,0 +1,229 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-moon-takes-orders",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, you can order the moon 🌙",
+ "description": "You can borrow the moon for one night. I needed it for someone who was afraid of the dark. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #moon #night #family #cozy",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "moon",
+  "night",
+  "family",
+  "cozy"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Who would you borrow the moon for?",
+ "thumb_text": [
+  "Order it | like pizza",
+  "One night only"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-moon-delivery",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, you can order the *moon*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🌙",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "It comes on a truck, and you sign for it.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": "auto",
+    "bewegung": "faehrt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "The baker uses it to find his *keys*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "neutral",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "zeigt"
+    }
+   }
+  },
+  {
+   "text": "Two cats ordered it for a party.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🐈",
+    "text": "Party time"
+   }
+  },
+  {
+   "text": "Me? I never order anything. I have a tiny lamp.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "It is for my little brother. He is scared of the *dark*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "angst",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "Until one night, my lamp went pop.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "💡",
+    "text": "Pop"
+   }
+  },
+  {
+   "text": "He shook. The room was black. 1 minute felt like *100*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🛏️"
+   }
+  },
+  {
+   "text": "I ran to the phone. Sorry, the moon is booked.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "📞"
+   }
+  },
+  {
+   "text": "Booked until spring, said the lady!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "But then I saw my grandma's old soup pot.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🍲",
+    "text": "Shiny"
+   }
+  },
+  {
+   "text": "I climbed on the roof with it. Higher. *Higher*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "rennt",
+    "objekt": "🍲"
+   }
+  },
+  {
+   "text": "The moon was on its way to the cats. I held up the pot.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🌙",
+    "text": "So close"
+   }
+  },
+  {
+   "text": "That's when I realized: I don't need the moon, just a little of its *light*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "✨",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "The pot shone right into his window.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🪟",
+    "text": "Glow"
+   }
+  },
+  {
+   "text": "Then the neighbors came out with spoons and lids.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Now nobody orders the moon on Sundays. We share the *shine*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Because in this town, you can order the moon, but first ask yourself",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🌙",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

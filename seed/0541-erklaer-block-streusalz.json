@@ -1,0 +1,319 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-streusalz",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum taut Salz das Eis, obwohl es kalt bleibt? 🧂",
+ "description": "Blockwelt: Salz wärmt nichts auf und taut das Eis trotzdem. Szene nachgespielt, die Fakten sind echt. Streusalz schadet Pflanzen und Tierpfoten, Sand oder Splitt sind sanfter.\n\n#winter #salz #eis #wissen #shorts",
+ "tags": [
+  "winter",
+  "salz",
+  "eis",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Salz oder Sand, was streut ihr?",
+ "thumb_text": [
+  "Salz ist | nicht warm",
+  "Eis ohne Wärme weg"
+ ],
+ "ende": "loop",
+ "trend": "Warum …?",
+ "quellen": [
+  "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/haushalt-wohnen/streumittel-streusalz",
+  "https://www.oekotest.de/freizeit-technik/Streusalz-schadet-der-Umwelt-und-den-Tieren-_600773_1.html"
+ ],
+ "segments": [
+  {
+   "text": "Warum schmilzt *Eis*, wenn du Salz draufwirfst?",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0.4,
+        0
+       ],
+       "groesse": [
+        10,
+        0.8,
+        5
+       ],
+       "farbe": "#cfeaf5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3,
+        1,
+        -1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3,
+        1,
+        0
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -3,
+        1,
+        1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        1,
+        -1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        1,
+        1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        1,
+        -1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        1,
+        1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        1,
+        -1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        1,
+        0
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        3,
+        1,
+        1.5
+       ],
+       "groesse": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "schraeg"
+   }
+  },
+  {
+   "text": "Ganz klar, Salz ist *heiß*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "winkt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Falsch. Salz ist so kalt wie die Straße.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🌡️",
+    "text": "Kalt"
+   }
+  },
+  {
+   "text": "Auf Eis liegt immer etwas *Wasser*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💧"
+   }
+  },
+  {
+   "text": "Dort löst sich das Salz auf.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧂",
+    "text": "Weg"
+   }
+  },
+  {
+   "text": "Und Salzwasser friert erst viel später.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "stadt",
+    "objekt": "❄️",
+    "text": "Unter null"
+   }
+  },
+  {
+   "text": "Aber dann kommt die Nacht, und das Salz versagt. Warum?",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🥶"
+   }
+  },
+  {
+   "text": "Unter minus 10 Grad hilft es kaum noch.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🧂",
+    "text": "Minus 10"
+   }
+  },
+  {
+   "text": "Dann hilft Splitt. Der macht nur *rau*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "🪨"
+   }
+  },
+  {
+   "text": "Und du rutschst und fragst",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🧊"
+   }
+  }
+ ]
+}

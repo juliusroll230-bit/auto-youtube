@@ -1,0 +1,223 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-snowmen-pay-rent",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, snowmen have to pay rent ⛄",
+ "description": "Every snowman pays rent with a carrot. One of them had no nose left to give. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #snowman #winter #neighbors #kindness",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "snowman",
+  "winter",
+  "neighbors",
+  "kindness"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Would you give your nose to a friend?",
+ "thumb_text": [
+  "No carrot | no home",
+  "One nose left"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-snowman-rent",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, snowmen have to pay *rent*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "⛄",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "The price is 1 carrot a week.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "🥕",
+    "text": "Rent day"
+   }
+  },
+  {
+   "text": "No carrot? Then you move to the *shade*. There is no shade. It is winter.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "neutral",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   }
+  },
+  {
+   "text": "Me? I built the smallest snowman on our street. His name is Bo.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "⛄"
+   }
+  },
+  {
+   "text": "His garden is *1* twig. It was 0 yesterday!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🌿",
+    "text": "His garden"
+   }
+  },
+  {
+   "text": "I was so proud. Huss. Huss. *Huss*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🥕"
+   }
+  },
+  {
+   "text": "Until *bang*, the landlord knocked.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 3,
+    "gefuehl": "neutral",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Bo had paid with his *nose*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🥕",
+    "text": "Gone"
+   }
+  },
+  {
+   "text": "But then came week *2*. No nose left. Oh no!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "📅",
+    "text": "1 day"
+   }
+  },
+  {
+   "text": "Pack your sticks, said the landlord!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "dorf",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "But then I looked in his garden.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "dorf",
+    "objekt": "🌿",
+    "text": "What?"
+   }
+  },
+  {
+   "text": "The twig was not a twig. Bo had planted half his *carrot*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "🌱",
+    "text": "Growing"
+   }
+  },
+  {
+   "text": "That's when I realized: he was saving for his *friends*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "But then *9* more snowmen showed up. No noses!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "dorf",
+    "anzahl": 4,
+    "gefuehl": "traurig",
+    "aktion": "steht"
+   }
+  },
+  {
+   "text": "So we planted *100* carrots under lamps. Dig!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "strasse",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "The landlord got so many, he *cried*. Then he made soup.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🍲",
+    "text": "Too hot for Bo"
+   }
+  },
+  {
+   "text": "And Bo? His new nose is *green*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "⛄"
+   }
+  },
+  {
+   "text": "Because in this town, snowmen have to pay rent, so if you see one without a nose, just",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🥕",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

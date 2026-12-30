@@ -1,0 +1,514 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-sterne-funkeln",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum funkeln Sterne, Planeten aber kaum? ✨",
+ "description": "Blockwelt: Der Stern selbst zappelt nicht. Schuld ist etwas direkt über deinem Kopf. Szene nachgespielt, die Fakten sind echt.\n\n#weltall #sterne #wissen #erklaervideo #shorts",
+ "tags": [
+  "weltall",
+  "sterne",
+  "wissen",
+  "erklaervideo",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Schaust du abends manchmal in den Himmel?",
+ "thumb_text": [
+  "Er zappelt | gar nicht",
+  "Stern oder Planet?"
+ ],
+ "ende": "loop",
+ "trend": "Warum …?",
+ "quellen": [
+  "https://earthsky.org/astronomy-essentials/why-dont-planets-twinkle-as-stars-do/",
+  "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
+  "https://www.hko.gov.hk/en/education/earth-science/optical-phenomena/00356-why-do-stars-twinkle.html"
+ ],
+ "segments": [
+  {
+   "text": "Warum *funkelt* ein Stern, als würde er frieren?",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        0.8,
+        0.8,
+        0.8
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        0.2,
+        2.2,
+        0.2
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        2.2,
+        0.2,
+        0.2
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3,
+        9,
+        2
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.5,
+        8,
+        2
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "vorne"
+   }
+  },
+  {
+   "text": "Vielleicht geht er gleich *aus*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Nein. Sein Licht reist seit über *4* Jahren ganz ruhig.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "⭐",
+    "text": "Ganz ruhig"
+   }
+  },
+  {
+   "text": "Dann trifft es auf deine Luft.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        0.8,
+        0.8,
+        0.8
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        0.2,
+        2.2,
+        0.2
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        2.2,
+        0.2,
+        0.2
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3,
+        9,
+        2
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.5,
+        8,
+        2
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        5,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#9fd4e8"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        3.8,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#cfeaf5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.6,
+        2.6,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#9fd4e8"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        1.4,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#cfeaf5"
+      }
+     ]
+    },
+    "bewegung": "schwebt",
+    "blick": "vorne"
+   }
+  },
+  {
+   "text": "Warm und kalt wirbeln dort durcheinander.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        0.8,
+        0.8,
+        0.8
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        0.2,
+        2.2,
+        0.2
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        7,
+        2
+       ],
+       "groesse": [
+        2.2,
+        0.2,
+        0.2
+       ],
+       "farbe": "weiss",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        3,
+        9,
+        2
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -3.5,
+        8,
+        2
+       ],
+       "groesse": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1,
+        5,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#9fd4e8"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1.2,
+        3.8,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#cfeaf5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.6,
+        2.6,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#9fd4e8"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        1,
+        1.4,
+        0
+       ],
+       "groesse": [
+        3,
+        0.35,
+        1
+       ],
+       "farbe": "#cfeaf5"
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Jede Schicht knickt dein Sternenlicht anders.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "↗️",
+    "text": "Knick"
+   }
+  },
+  {
+   "text": "Doch das Seltsamste: Planeten bleiben ruhig. Wieso?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "🪐",
+    "text": "Ruhig?"
+   }
+  },
+  {
+   "text": "Sie sind näher, also kleine *Scheiben* statt Punkte.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        6,
+        2
+       ],
+       "groesse": [
+        3,
+        3,
+        3
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        6,
+        2
+       ],
+       "groesse": [
+        5,
+        0.2,
+        3.6
+       ],
+       "farbe": "creme"
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "vorne"
+   }
+  },
+  {
+   "text": "Das Zittern gleicht sich aus.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🔭"
+   }
+  },
+  {
+   "text": "Such heute deinen Punkt und frag dich",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "steht",
+    "objekt": "🌙"
+   }
+  }
+ ]
+}

@@ -1,0 +1,538 @@
+{
+ "datei": "stadt-0020-clocks-need-naps",
+ "titel": "In this town, the clocks take naps 🕰️",
+ "titel_b": "What if time stopped for a nap? 🕰️",
+ "anfang_b": {
+  "satz": "What happens when every *clock* falls asleep?"
+ },
+ "beschreibung": "What would you do while the clock is asleep?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "clock",
+  "nap",
+  "time",
+  "cozy"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, the clocks take *naps*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.9,
+      -0.1,
+      0.7
+     ],
+     "mass": 2.2,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "They snore at noon. Very loudly.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "schaut",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0,
+      0.3,
+      1.0
+     ],
+     "mass": 2.0,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "When a clock sleeps, nobody is *late*.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "geht",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "So everybody waits, and eats soup.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? I love my little kitchen clock.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.7,
+      -0.1,
+      1.0
+     ],
+     "mass": 1.6
+    }
+   ]
+  },
+  {
+   "text": "She naps on a tiny *pillow*.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.9,
+      0.5,
+      0
+     ],
+     "mass": 1.0,
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.8,
+        0.5,
+        0.14
+       ],
+       "farbe": "rosa"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        -0.22,
+        0,
+        0.24
+       ],
+       "groesse": [
+        0.3,
+        0.34,
+        0.14
+       ],
+       "farbe": "creme"
+      }
+     ]
+    },
+    {
+     "was": "uhr",
+     "wo": [
+      0.9,
+      0.4,
+      0.8
+     ],
+     "mass": 1.1
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Tick. Tick. Tick. Good night.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schlaeft",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "Until one day, she did not wake up.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "No tick. No *tock*.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.6,
+      -0.1,
+      0.9
+     ],
+     "mass": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Breakfast never started. Then lunch never started.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole town was very, very *hungry*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "schuettelt",
+     "gefuehl": "wuetend",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "schaut",
+     "gefuehl": "wuetend",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Just ring a big bell, said the mayor.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "ruft",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "mann"
+  },
+  {
+   "text": "Ding dong! She only pulled up her blanket.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schuettelt",
+     "gefuehl": "schock",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0,
+      -0.3,
+      0.8
+     ],
+     "mass": 1.4
+    }
+   ]
+  },
+  {
+   "text": "So I sat down and *listened*.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "She was not tired. She was *lonely*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.7,
+      -0.2,
+      0.9
+     ],
+     "mass": 1.6
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "That's when I realized: a clock needs *someone* to count for!",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "So I counted with her. One, two, three.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.7,
+      -0.1,
+      1.0
+     ],
+     "mass": 1.8,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Tick! Lunch for *everyone*!",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, the clocks take naps, and every morning you gently say",
+   "ort": "kueche",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,559 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-tankpfeil",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum hat dein Tacho einen kleinen Pfeil? ⛽",
+ "description": "Blockwelt-Technik: Neben der Tanksäule im Cockpit sitzt oft ein kleines Dreieck. Szene nachgespielt, die Fakten sind echt.\n\n#technik #auto #tanken #wissen #shorts",
+ "tags": [
+  "technik",
+  "auto",
+  "tanken",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Auf welcher Seite tankt euer Auto?",
+ "thumb_text": [
+  "Kleiner Pfeil | große Hilfe",
+  "Rate mal die Seite"
+ ],
+ "ende": "loop",
+ "format": "technik",
+ "trend": "Warum …?",
+ "quellen": [
+  "https://at.ford.com/us/en/home/news-media/news/2024/12/video-meet-the-man-gas-cap.html",
+  "https://www.auto-motor-und-sport.de/verkehr/ingenieur-james-moylan-verstorben-seine-erfindung-half-millionen-autofahrern/"
+ ],
+ "segments": [
+  {
+   "text": "Warum steht da ein kleiner *Pfeil* neben der Tanknadel?",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        3,
+        0
+       ],
+       "groesse": [
+        8,
+        6,
+        0.6
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        3.2,
+        -0.4
+       ],
+       "groesse": [
+        4.4,
+        4.4,
+        0.3
+       ],
+       "farbe": "weiss"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        0.7,
+        4.1,
+        -0.6
+       ],
+       "groesse": [
+        0.25,
+        2.2,
+        0.2
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -2.6,
+        1.2,
+        -0.45
+       ],
+       "groesse": [
+        0.8,
+        1.4,
+        0.2
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.9,
+        1.5,
+        -0.45
+       ],
+       "groesse": [
+        0.25,
+        1.1,
+        0.2
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      },
+      {
+       "form": "kegel",
+       "pos": [
+        2.5,
+        1.3,
+        -0.45
+       ],
+       "groesse": [
+        1,
+        1,
+        0.3
+       ],
+       "farbe": "gruen",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "wackelt",
+    "blick": "vorne"
+   }
+  },
+  {
+   "text": "Ist das Deko? Oder ist was *kaputt*?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "strasse",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Nein. Er zeigt auf deinen Tankdeckel.",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4,
+        1.4,
+        2.9
+       ],
+       "farbe": "#a9d8f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.1,
+        0.2,
+        3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.9,
+        1.5,
+        -1.75
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.15
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Pfeil links, Deckel *links*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "⛽",
+    "text": "Links"
+   }
+  },
+  {
+   "text": "Pfeil rechts, Deckel rechts.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "strasse",
+    "objekt": "⛽",
+    "text": "Rechts"
+   }
+  },
+  {
+   "text": "Aber wer hat sich das ausgedacht?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "strasse",
+    "objekt": "💡",
+    "text": "Wer?"
+   }
+  },
+  {
+   "text": "1986 stand ein Ford-Mann im Regen falsch herum.",
+   "szene": {
+    "typ": "modell",
+    "ort": "nacht",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4,
+        1.4,
+        2.9
+       ],
+       "farbe": "#a9d8f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.1,
+        0.2,
+        3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -1.9,
+        1.5,
+        -1.75
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.15
+       ],
+       "farbe": "gelb",
+       "leuchtet": true
+      }
+     ]
+    },
+    "bewegung": "steht",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Klatschnass schrieb er eine *Idee* auf.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "📝"
+   }
+  },
+  {
+   "text": "Drei Jahre später war der Pfeil im Auto.",
+   "szene": {
+    "typ": "modell",
+    "ort": "stadt",
+    "modell": {
+     "teile": [
+      {
+       "form": "kiste",
+       "pos": [
+        0,
+        1.4,
+        0
+       ],
+       "groesse": [
+        7,
+        1.5,
+        3.2
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        2.8,
+        0
+       ],
+       "groesse": [
+        4,
+        1.4,
+        2.9
+       ],
+       "farbe": "#a9d8f5"
+      },
+      {
+       "form": "kiste",
+       "pos": [
+        -0.3,
+        3.6,
+        0
+       ],
+       "groesse": [
+        4.1,
+        0.2,
+        3
+       ],
+       "farbe": "blau"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        -2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        -1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "rad",
+       "pos": [
+        2.2,
+        0.75,
+        1.6
+       ],
+       "groesse": [
+        1.5,
+        1.5,
+        0.5
+       ],
+       "farbe": "schwarz"
+      }
+     ]
+    },
+    "bewegung": "faehrt",
+    "blick": "seite"
+   }
+  },
+  {
+   "text": "Also schau nach und frag dich",
+   "szene": {
+    "typ": "figur",
+    "ort": "strasse",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "⛽"
+   }
+  }
+ ]
+}
