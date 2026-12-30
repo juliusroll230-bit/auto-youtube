@@ -1,24 +1,24 @@
 {
- "videos": 196,
- "median": 862,
+ "videos": 203,
+ "median": 866,
  "titel_muster": [
   {
    "value": "Mitmachen/Wahl",
-   "videos": 3,
+   "videos": 4,
    "median": 1036,
    "faktor": 1.2
   },
   {
    "value": "Was passiert, wenn …?",
-   "videos": 22,
+   "videos": 23,
    "median": 899,
    "faktor": 1.04
   },
   {
    "value": "Warum …?",
-   "videos": 76,
-   "median": 899,
-   "faktor": 1.04
+   "videos": 77,
+   "median": 896,
+   "faktor": 1.03
   },
   {
    "value": "Ich-Geschichte",
@@ -30,13 +30,13 @@
    "value": "Regel/Countdown",
    "videos": 3,
    "median": 782,
-   "faktor": 0.91
+   "faktor": 0.9
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 59,
-   "median": 634,
-   "faktor": 0.74
+   "videos": 63,
+   "median": 677,
+   "faktor": 0.78
   },
   {
    "value": "Frage",
@@ -56,31 +56,31 @@
    "value": "Alltagsgeschichte (ausgedacht)",
    "videos": 20,
    "median": 973,
-   "faktor": 1.13
+   "faktor": 1.12
   },
   {
    "value": "Technik & Alltag",
-   "videos": 6,
+   "videos": 7,
    "median": 909,
    "faktor": 1.05
   },
   {
    "value": "Körper & Sinne",
-   "videos": 66,
-   "median": 896,
-   "faktor": 1.04
+   "videos": 67,
+   "median": 895,
+   "faktor": 1.03
+  },
+  {
+   "value": "Sonstiges",
+   "videos": 55,
+   "median": 879,
+   "faktor": 1.02
   },
   {
    "value": "Weltall",
    "videos": 10,
    "median": 877,
-   "faktor": 1.02
-  },
-  {
-   "value": "Sonstiges",
-   "videos": 51,
-   "median": 847,
-   "faktor": 0.98
+   "faktor": 1.01
   },
   {
    "value": "Tiere",
@@ -90,7 +90,7 @@
   },
   {
    "value": "Natur & Erde",
-   "videos": 15,
+   "videos": 16,
    "median": 828,
    "faktor": 0.96
   },
@@ -110,7 +110,7 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 106,
+   "videos": 107,
    "median": 879,
    "faktor": 1.02
   },
@@ -124,9 +124,9 @@
  "hook_art": [
   {
    "value": "Frage an dich",
-   "videos": 88,
+   "videos": 89,
    "median": 895,
-   "faktor": 1.04
+   "faktor": 1.03
   },
   {
    "value": "Mitten in der Handlung",
@@ -168,9 +168,9 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 154,
+   "videos": 155,
    "median": 877,
-   "faktor": 1.02
+   "faktor": 1.01
   },
   {
    "value": "gut (6,5 bis 7,9)",
@@ -192,6 +192,13 @@
    "views": 1210,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0498-erklaer-block-weinen-weltall.json",
+   "welt": "Blockwelt"
+  },
+  {
+   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
+   "views": 1163,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0500-erklaer-block-ananas.json",
    "welt": "Blockwelt"
   },
   {
@@ -223,13 +230,6 @@
    "welt": "Blockwelt"
   },
   {
-   "title": "Was passiert, wenn du eiskalt duschst? 🚿",
-   "views": 1089,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0490-erklaert-block-kalte-dusche.json",
-   "welt": "Blockwelt"
-  },
-  {
    "title": "Warum sind Flugzeugfenster rund? ✈️",
    "views": 1085,
    "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
@@ -244,6 +244,13 @@
    "views": 1210,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0498-erklaer-block-weinen-weltall.json"
+  },
+  {
+   "slug": "erklaer-block-ananas",
+   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
+   "views": 1163,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0500-erklaer-block-ananas.json"
   },
   {
    "slug": "erklaert-block-fingerknacken",
@@ -300,15 +307,8 @@
    "views": 1036,
    "typ": "Erklärvideo: Warum/Rätsel",
    "skript": "seed/0312-erklaert-warum-finger-knacken.json"
-  },
-  {
-   "slug": "erklaert-warum-einschlafzucken",
-   "title": "Warum zuckst du kurz vorm Einschlafen? 😴",
-   "views": 1025,
-   "typ": "Erklärvideo: Warum/Rätsel",
-   "skript": "seed/0357-erklaert-warum-einschlafzucken.json"
   }
  ],
- "updated_at": "2026-12-29T23:43:43+00:00",
+ "updated_at": "2026-12-30T17:04:25+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
