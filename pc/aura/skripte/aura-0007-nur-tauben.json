@@ -1,0 +1,13 @@
+{
+ "datei": "aura-0007-nur-tauben",
+ "titel": "In dieser Stadt versteht nur EINER Tauben 🐦",
+ "titel_b": "Um zwölf setzt sie sich auf unsere Stadt 🥚",
+ "beschreibung": "Eine riesige Taube will sich um zwölf auf die Stadt setzen. Nur einer versteht, was sie will. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+ "tags": ["in dieser stadt", "superkraft", "taube", "riesentaube", "3d animation", "animation", "kurzfilm", "geschichte", "lustig", "held"],
+ "frage": "Welches Tier würdest du gern verstehen?",
+ "folge": "taube",
+ "sprache": "de",
+ "kategorie": "24",
+ "saetze": ["Um zwölf setzt sie sich auf unsere Stadt!", "In dieser Stadt versteht nur einer Tauben.", "Ich.", "Was will sie denn?!", "Sie will ihr Ei zurück.", "Welches Ei?", "Äh. Dieses hier?", "Gib es ihr. Schnell.", "Nein! Ich wollte ein Haustier!", "Dann wird dein Haus ihr Sofa.", "Okay, okay, okay!", "Siehst du? Ganz ruhig.", "Und warum guckt der mich so an?", "Er hat Hunger. Auf Brot.", "Ich bin Bäcker!", "Eben."],
+ "ab": [0.08, 2.95, 4.85, 6.12, 8.74, 10.32, 11.42, 13.52, 15.12, 17.72, 19.38, 23.22, 26.08, 28.02, 29.72, 31.22]
+}
