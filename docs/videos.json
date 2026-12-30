@@ -6,11 +6,74 @@
  },
  "videos": [
   {
+   "id": "j_3AUgthE9c",
+   "title": "In dieser Stadt führt jeder Kühlschrank in eine andere Welt 🥛",
+   "text": "In dieser Stadt führt jede Kühlschranktür in eine andere Welt. Er wollte nur kurz Milch holen. Dann kamen Eis, Lava und ein Drache. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+   "niche": "Wissen",
+   "views": 909,
+   "published": "2026-12-29T18:01:09+00:00",
+   "thumb": "thumbs/j_3AUgthE9c.jpg"
+  },
+  {
+   "id": "uk3X0cmAgi8",
+   "title": "Welches Land ist Frankreichs längster Nachbar?",
+   "text": "Französisch-Guayana liegt in Südamerika und gehört zu Frankreich. Die Grenze zu Brasilien ist etwa 730 Kilometer lang und damit die längste, die Frankreich hat. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+   "niche": "Wissen",
+   "views": 309,
+   "published": "2026-12-29T17:01:20+00:00",
+   "thumb": "thumbs/uk3X0cmAgi8.jpg"
+  },
+  {
+   "id": "unR7nAzTqTg",
+   "title": "Warum liest Opa die Zeitung falsch vor? 📰",
+   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Opa liest jeden Morgen aus der Zeitung vor, und nichts davon steht drin.",
+   "niche": "Geschichte",
+   "views": 841,
+   "published": "2026-12-29T16:35:55+00:00",
+   "thumb": "thumbs/unR7nAzTqTg.jpg"
+  },
+  {
+   "id": "059LWJ9dZKc",
+   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
+   "text": "Blockwelt-Erklärvideo: Warum frische Ananas auf der Zunge brennt und Ananas aus der Dose nicht. Vereinfacht dargestellt.",
+   "niche": "Wissen",
+   "views": 971,
+   "published": "2026-12-29T15:35:50+00:00",
+   "thumb": "thumbs/059LWJ9dZKc.jpg"
+  },
+  {
+   "id": "wh5gNjU8UCU",
+   "title": "Er teilt alles in zwei Hälften, sogar die Erde 🌍",
+   "text": "In dieser Stadt hat jeder eine Superkraft. Er kann alles teilen, aber nur genau in zwei gleiche Hälften. Und dann fragt ihn jemand nach einem Stück Keks. Eine ausgedachte Geschichte, am Computer animiert, die Stimmen sind mit KI erzeugt.",
+   "niche": "Wissen",
+   "views": 999,
+   "published": "2026-12-29T15:01:41+00:00",
+   "thumb": "thumbs/wh5gNjU8UCU.jpg"
+  },
+  {
+   "id": "hrpggKfgaE8",
+   "title": "Dein Handy geht aus, obwohl noch Akku da ist",
+   "text": "Bei Kälte fließt der Strom im Akku schlechter, und manche Handys schalten sich zum Schutz selbst ab. Bitte erst laden, wenn das Handy wieder Zimmertemperatur hat. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+   "niche": "Wissen",
+   "views": 796,
+   "published": "2026-12-29T14:00:59+00:00",
+   "thumb": "thumbs/hrpggKfgaE8.jpg"
+  },
+  {
+   "id": "Jr27I99NuGI",
+   "title": "Neben diesem Schiff wirkt die Titanic winzig 🚢",
+   "text": "Wir stellen Schiffe senkrecht neben den Kölner Dom: Titanic, das größte Kreuzfahrtschiff von heute und das längste Schiff, das je gefahren ist. Alles im echten Größenverhältnis. Mit welchem Schiff würdest du fahren? Quellen: Cruise Hive, HowStuffWorks, Travelbook. Formen vereinfacht, am Computer animiert, die Stimme ist mit KI erzeugt.",
+   "niche": "Wissen",
+   "views": 1817,
+   "published": "2026-12-29T11:00:57+00:00",
+   "thumb": "thumbs/Jr27I99NuGI.jpg"
+  },
+  {
    "id": "pNkjVUUbmIc",
    "title": "Pluto ist kleiner als unser Mond 🌕",
    "text": "Pluto, Mond, Erde, Jupiter und Sonne im echten Größenverhältnis. Soll Pluto wieder ein Planet sein? Quellen: NASA, Wikipedia. Formen vereinfacht, am Computer animiert, die Stimme ist mit KI erzeugt.",
    "niche": "Wissen",
-   "views": 642,
+   "views": 977,
    "published": "2026-12-28T17:01:08+00:00",
    "thumb": "thumbs/pNkjVUUbmIc.jpg"
   },
@@ -19,7 +82,7 @@
    "title": "Was zuckt da am Musikantenknochen? ⚡",
    "text": "Blockwelt-Erklärvideo: Warum ein Stoß am Ellenbogen bis in den kleinen Finger zuckt. Vereinfacht dargestellt.",
    "niche": "Wissen",
-   "views": 916,
+   "views": 997,
    "published": "2026-12-28T15:35:40+00:00",
    "thumb": "thumbs/qUnfvMyLHWI.jpg"
   },
@@ -28,7 +91,7 @@
    "title": "In dieser Stadt klebt jedes Versprechen am Schuh 👟",
    "text": "In dieser Stadt bleibt jedes gebrochene Versprechen als Kaugummi am Schuh kleben. Eine ausgedachte Geschichte aus der Blockwelt.",
    "niche": "Geschichte",
-   "views": 996,
+   "views": 1604,
    "published": "2026-12-28T14:36:18+00:00",
    "thumb": "thumbs/iHfL94NBgtI.jpg"
   },
@@ -37,7 +100,7 @@
    "title": "Neben diesem Berg ist der Kölner Dom winzig ⛰️",
    "text": "Brandenburger Tor, Kölner Dom, Fernsehturm und Zugspitze im echten Größenverhältnis. Die Zugspitze ist ab dem Meeresspiegel gerechnet. Auf welchem davon warst du schon? Quellen: visitBerlin, Planet Wissen, Stuttgarter Zeitung. Formen vereinfacht, am Computer animiert, die Stimme ist mit KI erzeugt.",
    "niche": "Wissen",
-   "views": 1054,
+   "views": 1191,
    "published": "2026-12-28T14:01:01+00:00",
    "thumb": "thumbs/rM4tWbx6Vp8.jpg"
   },
@@ -46,7 +109,7 @@
    "title": "Dieses Ei war größer als dein Kopf 🥚",
    "text": "Vom Ei des kleinsten Kolibris bis zum Ei des Elefantenvogels, alles im echten Größenverhältnis. Welches Ei würdest du gern mal in der Hand halten? Quellen: Guinness World Records, Horniman Museum, National Geographic. Formen vereinfacht, am Computer animiert, die Stimme ist mit KI erzeugt.",
    "niche": "Wissen",
-   "views": 1351,
+   "views": 1656,
    "published": "2026-12-28T11:00:40+00:00",
    "thumb": "thumbs/72P6ecvmQJA.jpg"
   },
@@ -55,7 +118,7 @@
    "title": "Warum ist es in Russland überall anders spät?",
    "text": "Russland reicht von Kaliningrad an der Ostsee bis Kamtschatka am Pazifik und hat elf Zeitzonen. Zwischen den beiden Enden liegen zehn Stunden. Am Computer animiert, die Stimme ist mit KI erzeugt.",
    "niche": "Wissen",
-   "views": 801,
+   "views": 949,
    "published": "2026-12-27T17:00:47+00:00",
    "thumb": "thumbs/vXEwGbLDB8M.jpg"
   },
@@ -64,7 +127,7 @@
    "title": "Warum Papa immer zwei Schirme mitnimmt ☂️",
    "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Die Sonne scheint, und Papa nimmt trotzdem zwei Regenschirme mit.",
    "niche": "Geschichte",
-   "views": 923,
+   "views": 985,
    "published": "2026-12-27T15:35:48+00:00",
    "thumb": "thumbs/GMGfSZPZfHM.jpg"
   },
@@ -73,72 +136,9 @@
    "title": "Warum deine Brille drinnen plötzlich blind wird",
    "text": "Warme Zimmerluft trägt viel mehr Wasser als kalte Luft. Trifft sie auf kalte Brillengläser, wird daraus Nebel aus winzigen Tropfen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
    "niche": "Wissen",
-   "views": 823,
+   "views": 979,
    "published": "2026-12-27T14:01:27+00:00",
    "thumb": "thumbs/AYMHE6pFSsY.jpg"
-  },
-  {
-   "id": "WONDdkuNHB8",
-   "title": "Oxford ist älter als das Aztekenreich 🏛️",
-   "text": "Fakten in der Blockwelt: An der Universität Oxford wurde schon gelehrt, lange bevor die Azteken ihre Hauptstadt gründeten.",
-   "niche": "Geschichte",
-   "views": 832,
-   "published": "2026-12-27T11:36:06+00:00",
-   "thumb": "thumbs/WONDdkuNHB8.jpg"
-  },
-  {
-   "id": "c3am4LUk6rc",
-   "title": "Was passiert, wenn du im Weltall weinst? 😢",
-   "text": "Blockwelt-Erklärvideo: Ohne spürbare Schwerkraft fallen Tränen nicht. Ein Astronaut hat gezeigt, was sie stattdessen tun. Vereinfacht dargestellt.",
-   "niche": "Wissen",
-   "views": 1210,
-   "published": "2026-12-27T09:35:43+00:00",
-   "thumb": "thumbs/c3am4LUk6rc.jpg"
-  },
-  {
-   "id": "IrmLZ-J2BnY",
-   "title": "Warum hängt eine Riesenkugel im Wolkenkratzer? 🏙️",
-   "text": "Technik in der Blockwelt erklärt: Eine tonnenschwere Kugel bremst das Schwanken eines Hochhauses in Taiwan. Szene nachgespielt, die Fakten sind echt.",
-   "niche": "Wissen",
-   "views": 976,
-   "published": "2026-12-26T16:36:04+00:00",
-   "thumb": "thumbs/IrmLZ-J2BnY.jpg"
-  },
-  {
-   "id": "2vsgcQ9_e_8",
-   "title": "In dieser Stadt stellt dir der Aufzug eine Frage 🛗",
-   "text": "In dieser Stadt fährt der Aufzug nur hoch, wenn du die Wahrheit sagst. Und Oma wohnt im zwanzigsten Stock. Eine ausgedachte Geschichte aus der Blockwelt.",
-   "niche": "Geschichte",
-   "views": 1192,
-   "published": "2026-12-26T15:36:16+00:00",
-   "thumb": "thumbs/2vsgcQ9_e_8.jpg"
-  },
-  {
-   "id": "Q-mBM01lRQA",
-   "title": "Warum deckt Oma immer einen Teller zu viel? 🍽️",
-   "text": "Eine ausgedachte Geschichte, ruhig erzählt, in der Blockwelt: Wir sind fünf, aber auf Omas Tisch stehen sechs Teller.",
-   "niche": "Geschichte",
-   "views": 1023,
-   "published": "2026-12-26T13:35:49+00:00",
-   "thumb": "thumbs/Q-mBM01lRQA.jpg"
-  },
-  {
-   "id": "hRVU1RaErcw",
-   "title": "Welches Land hat ein Einhorn als Nationaltier? 🦄",
-   "text": "Blockwelt-Fakten: Ein Land hat sich ein Tier ausgesucht, das es gar nicht gibt. Und es trägt eine Kette.",
-   "niche": "Wissen",
-   "views": 1102,
-   "published": "2026-12-26T11:36:01+00:00",
-   "thumb": "thumbs/hRVU1RaErcw.jpg"
-  },
-  {
-   "id": "x8LJjLx2kT4",
-   "title": "Warum kribbelt es in der Achterbahn? 🎢",
-   "text": "Blockwelt erklärt: Warum dein Magen beim Sturz nach unten zu fliegen scheint. Vereinfacht dargestellt.",
-   "niche": "Wissen",
-   "views": 1048,
-   "published": "2026-12-26T09:36:08+00:00",
-   "thumb": "thumbs/x8LJjLx2kT4.jpg"
   }
  ]
 }
