@@ -1,5 +1,7 @@
 # 3D-Vergleiche: so ist ein Skript gebaut
 
+**Zuerst `pc/agenten/anfang-regeln.md` lesen.**
+
 Englisch, 7 bis 12 Dinge von klein nach groß, ca. 18 bis 35 Sekunden. Die Kamera fliegt immer weiter hinaus, alles steht im echten Größenverhältnis nebeneinander.
 
 **Themen:** Höhen, Tiere aus Urzeit und heute, Schiffe, Flugzeuge, Raketen, Planeten, Monde, Sterne, Kleines (Sandkorn bis Wal), Rekorde. Je Video ein Thema, das man in 5 Wörtern sagen kann. Keine Waffen, keine Unglücke, keine Marken-Logos.
