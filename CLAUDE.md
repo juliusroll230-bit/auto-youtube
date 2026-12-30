@@ -1,5 +1,22 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## Regeln gegen Wegwischen: jedes neue Short-Skript (seit 30.12.2026, Julius' Wunsch, gilt vor allen älteren Abschnitten)
+
+Die meisten Shorts bleiben bei rund 1.000 Aufrufen. Julius: diese Regeln fest einbauen. Lange Videos sind ausgenommen.
+
+1. Satz 1 ist der stärkste Moment und weckt sofort eine Erwartung. Keine Begrüßung, kein Intro, kein Logo.
+2. Satz 2: Die Erwartung tritt nicht ein.
+3. Die Auflösung („warum?“) kommt erst ganz am Schluss.
+4. Jeder Satz ist kurz und bringt etwas Neues. Kein Füllsatz.
+5. Alle 2 bis 3 Sekunden ein neues Bild. Jeder Satz hat seine eigene Bildbeschreibung (Szene, Kamera oder Aktion).
+6. Ende direkt nach der Auflösung. Kein „Danke“, kein „Abonniert“ (die App hängt auch keinen Abo-Aufruf mehr an, `learn.ABO_AN`).
+7. Der letzte Satz führt wenn möglich zurück zum ersten (Endlosschleife).
+8. Große Untertitel ab der ersten Sekunde.
+9. Erfundenes nie als echtes Erlebnis ausgeben.
+
+Länge 20 bis 35 Sekunden, Sprache des Kanals. Wo ein Format das nicht hergibt (Größenvergleiche), gelten 1, 4, 5, 8 und 9.
+Ehrlich: Das garantiert keine Aufrufe. Nach etwa 10 Videos „Angesehen vs. weggewischt“ und die Zuschauerbindung aus YouTube Studio vergleichen (Julius schickt die Screenshots).
+
 ## Kunden-Service: Videos für andere schneiden und posten (seit 25.12.2026, Julius' Wunsch)
 
 Julius 25.12.: Kunden laden Videos ganz einfach hoch, die App schneidet daraus Kurzvideos, er gibt frei, dann geht alles von selbst online. „Wirklich eine klare Unterteilung“, „das muss perfekt sein“, „die sollen keinen Zugriff auf die Zentrale haben“.

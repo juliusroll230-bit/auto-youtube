@@ -1,5 +1,7 @@
 # „In this town“: so ist ein Skript gebaut
 
+**Zuerst `pc/agenten/anfang-regeln.md` lesen.**
+
 Englisch, 110 bis 170 Wörter, 18 bis 24 Szenen, ca. 35 bis 55 Sekunden. Eine Szene = ein kurzer Satz = ein Bild. Alles ausgedacht, freundlich, für alle Alter.
 
 **Aufbau**

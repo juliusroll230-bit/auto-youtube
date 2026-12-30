@@ -1,5 +1,7 @@
 # Machine Marrow: so ist ein Skript gebaut
 
+**Zuerst `pc/agenten/anfang-regeln.md` lesen.**
+
 Englisch, eine Maschine von innen, 8 bis 12 Szenen, 100 bis 140 Wörter, ca. 40 bis 48 Sekunden. Das Modell kommt ganz aus dem Skript (`pc/technik/baukasten.py`), neuer Code ist nicht nötig.
 Vorbilder: `technik-0001-washing-machine` (Trommel, Wasser, Wäsche), `technik-0002-engine` (Kurbelwelle, Kolben, Nocken, Feuer), `technik-0003-dishwasher` (Klappe, Pumpe, Sprüharme).
 

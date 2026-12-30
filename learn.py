@@ -475,9 +475,14 @@ def abo_ok(spec):
     return spec.get("stil") == "cartoon" and spec.get("laenge") != "lang" and spec.get("format") != "firma"
 
 
+ABO_AN = False          # 30.12.2026: kein „Abonniert“ am Ende, siehe CLAUDE.md „Regeln gegen Wegwischen“
+
+
 def choose_abo(n, fscores, loop=False):
-    """Abo-Aufruf für den n-ten Cartoon-Short: erst reihum (fairer Test), danach 3 von 4 die Variante
-    mit den meisten neuen Abos pro 1.000 Aufrufe, jedes 4. Video testet reihum weiter."""
+    """Abo-Aufruf für den n-ten Cartoon-Short. Seit 30.12. aus (Julius: Short endet direkt nach der Auflösung).
+    Mit ABO_AN = True wieder der Test: erst reihum, danach 3 von 4 die Variante mit den meisten Abos pro 1.000 Aufrufe."""
+    if not ABO_AN:
+        return "ohne"
     opts = ABO_LOOP if loop else ABO_MODES
     vals = fscores.get("abo", {})
     rated = {o: vals[o]["abo_1k"] for o in opts

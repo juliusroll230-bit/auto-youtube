@@ -1,5 +1,7 @@
 # Durchblick: so ist ein Skript gebaut
 
+**Zuerst `pc/agenten/anfang-regeln.md` lesen.**
+
 Deutsch, 3D, eine verrückte Tatsache über Körper, Natur, Weltall oder Alltag, die man sofort sieht. 12 bis 15 Einstellungen, 55 bis 78 Wörter, 26 bis 33 Sekunden.
 Ein Skript ist eine Datei `durchblick-NNNN-kurzer-name.json` (nächste freie Nummer). Figuren, Zeiten, Untertitel, Geräusche und Stimme macht der Baukasten in `pc/durchblick/`, neuer Code ist nicht nötig.
 Vorbilder: `durchblick-0002-herz-badewannen`, `durchblick-0009-abends-kleiner` (Körper), `durchblick-0004-wolke-tonnen` (Natur), `durchblick-0010-mond-weg` (Weltall). Machart übernehmen, nie Thema und Zahlen.
