@@ -196,7 +196,7 @@
   },
   {
    "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
-   "views": 1163,
+   "views": 1190,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0500-erklaer-block-ananas.json",
    "welt": "Blockwelt"
@@ -248,7 +248,7 @@
   {
    "slug": "erklaer-block-ananas",
    "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
-   "views": 1163,
+   "views": 1190,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0500-erklaer-block-ananas.json"
   },
@@ -309,6 +309,6 @@
    "skript": "seed/0312-erklaert-warum-finger-knacken.json"
   }
  ],
- "updated_at": "2026-12-30T17:04:25+00:00",
+ "updated_at": "2026-12-30T23:41:10+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
