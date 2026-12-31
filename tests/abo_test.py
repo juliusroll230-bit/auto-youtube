@@ -9,6 +9,8 @@ import learn
 import make_short
 
 # erst reihum, damit der Vergleich fair ist; beim Loop nie gesprochen
+assert {learn.choose_abo(n, {}) for n in range(6)} == {"ohne"}      # seit 30.12. kein Abo-Aufruf
+learn.ABO_AN = True                                                  # der alte Test bleibt geprüft
 first = [learn.choose_abo(n, {}) for n in range(6)]
 assert first.count("gesprochen") == first.count("eingeblendet") == first.count("ohne") == 2, first
 assert "gesprochen" not in [learn.choose_abo(n, {}, loop=True) for n in range(6)]

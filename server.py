@@ -1210,6 +1210,18 @@ def _binge_pl(**changes):
         binge.save(d)
 
 
+def refresh_xk_channels(cfg):
+    """Name, Abos und Aufrufe der Kanäle aus „Kanal hinzufügen“ neu holen (vorher blieb der Stand vom Verbinden stehen)."""
+    for xid, x in store.xk_state().items():
+        token = (cfg.get("xk") or {}).get(xid, {}).get("token")
+        if not token:
+            continue
+        try:
+            store.write(f"xkchannel_{xid}.json", yt.channel({**cfg, "refresh_token": token}))
+        except Exception as e:  # noqa: BLE001 - ein Kanal darf die anderen nicht aufhalten
+            print(f"Kanalzahlen {xid}: {e}")
+
+
 def refresh_stats():
     cfg = store.config()
     if not cfg["refresh_token"]:
@@ -1252,6 +1264,7 @@ def refresh_stats():
                     relax_refresh_stats(cfg)
             except Exception:  # noqa: BLE001
                 pass
+        refresh_xk_channels(cfg)
         others = {k: store.read(f, None) for k, f, tok in (("wissen", "relaxchannel.json", "relax_token"), ("pxen", "pxenchannel.json", "pxen_token"),
                                                         ("en", "enchannel.json", "en_token")) if cfg.get(tok)}
         store.record_history(sum(v["views"] for k, v in videos.items() if k not in own), ch.get("subscribers", 0), clip=cch, chans=others)
