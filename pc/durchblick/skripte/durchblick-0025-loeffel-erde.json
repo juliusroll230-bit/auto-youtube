@@ -1,0 +1,190 @@
+{
+ "datei": "durchblick-0025-loeffel-erde",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Eine Milliarde Leben auf einem Löffel 🌱",
+ "titel_b": "Was steckt in einem Löffel Erde?",
+ "beschreibung": "In einem Teelöffel guter Erde stecken rund hundert Millionen bis eine Milliarde Bakterien. Sie helfen, dass Pflanzen wachsen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "erde",
+  "boden",
+  "bakterien",
+  "garten",
+  "natur"
+ ],
+ "frage": "Wann hast du zuletzt in Erde gebuddelt?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Was lebt auf deinem *Löffel* Erde?"
+ },
+ "quellen": [
+  "https://nrcs.usda.gov/wps/portal/nrcs/detail/national/soils/health?cid=nrcs142p2_053862",
+  "https://ars.usda.gov/oc/kids/protectourplanet/healthysoil/textonlysoilmicrobes"
+ ],
+ "schnitte": [
+  {
+   "text": "Auf diesem Löffel wimmelt es!",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "bakterie",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.16,
+     "anzahl": 30,
+     "muster": "schwarm",
+     "effekt": "wirbeln"
+    }
+   ]
+  },
+  {
+   "text": "Es ist nur ein bisschen *Erde*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "staunen",
+    "aussehen": "glas"
+   }
+  },
+  {
+   "text": "Darin: bis zu eine *Milliarde* Bakterien!",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "lila",
+   "ding": "bakterie",
+   "typ": "kind",
+   "zahl": {
+    "text": "1 Mrd."
+   }
+  },
+  {
+   "text": "Eine Milliarde? Zählst du die?",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "fragen",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.0
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Jede ist winzig, viel zu *klein*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "bakterie",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.3,
+     "effekt": "zittern"
+    }
+   ]
+  },
+  {
+   "text": "Zusammen wiegen sie erstaunlich viel.",
+   "vorlage": "vergleich",
+   "hintergrund": "tuerkis",
+   "ding": "bakterie",
+   "ding2": "gewicht"
+  },
+  {
+   "text": "Aber was *machen* die da?",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "denken",
+    "aussehen": "glas"
+   }
+  },
+  {
+   "text": "Sie zerlegen alte *Blätter*.",
+   "vorlage": "kampf",
+   "hintergrund": "gruen",
+   "ding": "bakterie",
+   "ding2": "baum"
+  },
+  {
+   "text": "Daraus wird Futter für *Pflanzen*.",
+   "vorlage": "verschmelzen",
+   "hintergrund": "blau",
+   "ding": "tropfen",
+   "ding2": "baum"
+  },
+  {
+   "text": "Ohne sie wüchse fast *nichts*.",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "baum",
+     "ort": [
+      0,
+      0.9
+     ],
+     "groesse": 1.0,
+     "effekt": "schrumpfen"
+    }
+   ]
+  },
+  {
+   "text": "Und jede Handvoll ist *anders*.",
+   "vorlage": "umkreist",
+   "hintergrund": "lila",
+   "ding": "tropfen",
+   "typ": "kind"
+  },
+  {
+   "text": "Also schau genau hin, denn:",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "winken"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1178 @@
+{
+ "datei": "schief-0029-pfeifen-blumen",
+ "titel": "Hier wächst eine Blume, wenn du pfeifst 🌷",
+ "titel_b": "Was wäre, wenn jeder Pfiff blüht? 🌷",
+ "anfang_b": {
+  "satz": "Was würde wachsen, wenn du jetzt *pfeifst*?"
+ },
+ "beschreibung": "Für wen würdest du eine Blume pfeifen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "blumen",
+  "pfeifen"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "beere",
+ "frage": "Für wen würdest du eine Blume pfeifen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt wächst eine *Blume*, sobald jemand pfeift.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 2,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "jubelt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      0.6,
+      0.1,
+      0
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    }
+   ],
+   "klang": "pfiff_hoch"
+  },
+  {
+   "text": "Ein Pfiff, und der Asphalt *platzt*.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "erschrickt",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rosa",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      0.6,
+      0.1,
+      0
+     ],
+     "mass": 2.0,
+     "bewegt": "wackelt"
+    }
+   ],
+   "klang": "blop"
+  },
+  {
+   "text": "Der Busfahrer pfeift den Bus voll.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "leute": 3,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "klatscht",
+     "wo": [
+      0,
+      0.4
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      -1.3,
+      0.1,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      -0.6,
+      0.1,
+      0
+     ],
+     "mass": 1.2
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "lila",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      0.7,
+      0.1,
+      0
+     ],
+     "mass": 1.1
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      1.4,
+      0.1,
+      0
+     ],
+     "mass": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Ich? Ich kann nicht *pfeifen*.",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ]
+  },
+  {
+   "text": "Ich puste nur. Pff. Pff.",
+   "ort": "platz",
+   "kamera": "halb",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "neutral"
+    }
+   ],
+   "klang": "puff"
+  },
+  {
+   "text": "Dabei wollte ich Oma so gern eine schenken.",
+   "ort": "zimmer",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "neutral",
+     "blick": "rechts"
+    }
+   ]
+  },
+  {
+   "text": "Ich übte den ganzen *Montag*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "neutral"
+    }
+   ],
+   "klang": "puff"
+  },
+  {
+   "text": "Bis am Freitag meine Lippen *brannten*.",
+   "ort": "kueche",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "effekt": "wackeln"
+  },
+  {
+   "text": "Eins. Zwei. Hundert Versuche. Nichts.",
+   "ort": "park",
+   "kamera": "oben",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "effekt": "grau"
+  },
+  {
+   "text": "„Du pfeifst ja wie ein Teekessel!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "schlau",
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "mann"
+  },
+  {
+   "text": "Da hatte ich eine *Idee*.",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schlau"
+    }
+   ],
+   "klang": "glocke"
+  },
+  {
+   "text": "Ich holte den echten Teekessel.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zeigt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "schlau"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.35
+       ],
+       "farbe": "grau",
+       "groesse": [
+        0.7,
+        0.7,
+        0.6
+       ]
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0.4,
+        0,
+        0.45
+       ],
+       "farbe": "grau",
+       "groesse": [
+        0.12,
+        0.12,
+        0.4
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.72
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.15,
+        0.15,
+        0.15
+       ]
+      }
+     ],
+     "wo": [
+      0.6,
+      0,
+      0
+     ],
+     "mass": 1.2,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Er kochte. Er zischte. Er *pfiff*!",
+   "ort": "kueche",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      0.5,
+      0.1,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "huepft"
+    }
+   ],
+   "klang": "pfiff_hoch",
+   "effekt": "konfetti"
+  },
+  {
+   "text": "Da wurde mir klar: Die Blume kommt vom Pfiff, nicht vom *Mund*!",
+   "ort": "kueche",
+   "kamera": "halb",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      1.0,
+      0.1,
+      0
+     ],
+     "mass": 1.4
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "Heute steht bei Oma eine ganze *Wiese*.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "wo": [
+      0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      -1.5,
+      0.5,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      -0.9,
+      1.0,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "lila",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      0,
+      0.8,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rosa",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      1.0,
+      1.0,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      1.6,
+      0.4,
+      0
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "In dieser Stadt wächst eine Blume, sobald jemand pfeift, oder sobald",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 2,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.3
+       ],
+       "farbe": "gruen",
+       "groesse": [
+        0.07,
+        0.07,
+        0.6
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.68
+       ],
+       "farbe": "rot",
+       "groesse": [
+        0.32,
+        0.32,
+        0.32
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        -0.16,
+        0.68
+       ],
+       "farbe": "gelb",
+       "groesse": [
+        0.13,
+        0.13,
+        0.13
+       ]
+      }
+     ],
+     "wo": [
+      0.7,
+      0.1,
+      0
+     ],
+     "mass": 1.6,
+     "bewegt": "huepft"
+    }
+   ],
+   "klang": "pfiff_hoch"
+  }
+ ]
+}

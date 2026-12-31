@@ -1,0 +1,178 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "slug": "stadt-teilen-glocke",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "Hier läutet es, wenn jemand teilt 🔔",
+ "description": "Ein halbes Brot, und der ganze Turm bimmelt. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#geschichte #lustig #shorts",
+ "tags": [
+  "glocke",
+  "teilen",
+  "kurzgeschichte",
+  "lustig",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was hast du zuletzt geteilt?",
+ "thumb_text": [
+  "Teilen ist | hier laut",
+  "Mein Keks macht Lärm"
+ ],
+ "ende": "loop",
+ "segments": [
+  {
+   "text": "In dieser Stadt läutet eine *Glocke*, sobald jemand teilt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "Nur 1 halbes Brot? Bimm. Halber Apfel? Bamm.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🔔",
+    "text": "BIMM"
+   }
+  },
+  {
+   "text": "Die Nachbarn teilen nur noch nachts im Keller.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Ich? Ich liebe meinen *Keks*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🍪"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🍪"
+   }
+  },
+  {
+   "text": "Bis ein Mädchen neben mir *weinte*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "traurig",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "Teile ich, hört es die ganze Stadt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "„Du traust dich ja sowieso nicht!“",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Sie war viel zu schüchtern für so einen *Lärm*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "steht"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Lärm ruft alle *her*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🔔"
+   }
+  },
+  {
+   "text": "Ich brach den Keks. BIMM!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🍪",
+    "text": "BIMM",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Zwanzig Leute kamen und setzten sich zu ihr.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "Heute ist sie nie mehr allein.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    }
+   }
+  },
+  {
+   "text": "In dieser Stadt läutet eine Glocke, sobald jemand teilt, außer",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🍪"
+   }
+  }
+ ]
+}

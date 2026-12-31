@@ -1,0 +1,212 @@
+{
+ "datei": "hauptkanal-0015-australien-mond",
+ "sprache": "de",
+ "kategorie": "27",
+ "bauart": "durchblick",
+ "titel": "Australien ist breiter als der Mond 🌕",
+ "titel_b": "Was ist breiter: Australien oder der Mond?",
+ "beschreibung": "Australien misst von Ost nach West rund viertausend Kilometer, der Mond nur etwa dreitausendfünfhundert. Seine Fläche ist trotzdem viel größer. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erdkunde",
+  "australien",
+  "mond",
+  "weltall",
+  "karte"
+ ],
+ "frage": "Hättest du auf den Mond oder auf Australien getippt?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Passt der *Mond* neben Australien?"
+ },
+ "quellen": [
+  "https://esa.int/articles/about-us/directorates/earth-observation-programmes/10-remarkable-facts-about-earth",
+  "https://snopes.com/fact-check/australia-wider-than-earths-moon"
+ ],
+ "schnitte": [
+  {
+   "text": "Ein Land ist breiter als der *Mond*!",
+   "hintergrund": "weltraum",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "mond",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Unmöglich, der Mond ist doch riesig!",
+   "vorlage": "winzig",
+   "hintergrund": "lila",
+   "ding": "mond",
+   "typ": "mann"
+  },
+  {
+   "text": "Er misst etwa *dreitausendfünfhundert* Kilometer.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "mond",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.7,
+     "effekt": "schweben"
+    }
+   ],
+   "zahl": {
+    "text": "3.500 km"
+   }
+  },
+  {
+   "text": "Australien misst rund *viertausend*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.85,
+     "effekt": "drehen"
+    }
+   ],
+   "zahl": {
+    "text": "4.000 km"
+   }
+  },
+  {
+   "text": "Der Mond würde darin *verschwinden*.",
+   "vorlage": "vergleich",
+   "hintergrund": "blau",
+   "ding": "mond",
+   "ding2": "erde"
+  },
+  {
+   "text": "So weit fährt man tagelang.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "gehen",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "auto",
+     "ort": [
+      0.4,
+      0.5
+     ],
+     "groesse": 0.5,
+     "nach": [
+      -0.4,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Aber halt, eine Sache fehlt.",
+   "vorlage": "aufprall",
+   "hintergrund": "gruen",
+   "ding": "mond",
+   "typ": "mann"
+  },
+  {
+   "text": "Der Mond ist eine *Kugel*.",
+   "vorlage": "riese",
+   "hintergrund": "weltraum",
+   "ding": "mond",
+   "typ": "mann"
+  },
+  {
+   "text": "Rundherum hat er viel mehr *Fläche*.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "drehen",
+     "farbe": "grau"
+    }
+   ]
+  },
+  {
+   "text": "Etwa *fünfmal* so viel wie Australien.",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "weit",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "mond",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.22,
+     "anzahl": 5,
+     "muster": "reihe",
+     "effekt": "huepfen"
+    }
+   ],
+   "zahl": {
+    "text": "5x"
+   }
+  },
+  {
+   "text": "Breiter ist trotzdem das Land.",
+   "vorlage": "umkreist",
+   "hintergrund": "lila",
+   "ding": "mond",
+   "typ": "mann"
+  },
+  {
+   "text": "Also schau heute Nacht hoch, denn:",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "zeigen"
+   }
+  }
+ ]
+}

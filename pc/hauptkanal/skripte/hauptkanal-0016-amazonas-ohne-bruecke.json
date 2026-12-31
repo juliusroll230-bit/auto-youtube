@@ -1,0 +1,247 @@
+{
+ "datei": "hauptkanal-0016-amazonas-ohne-bruecke",
+ "sprache": "de",
+ "kategorie": "27",
+ "bauart": "durchblick",
+ "titel": "Über den Amazonas führt keine Brücke 🌉",
+ "titel_b": "Warum hat der Amazonas keine Brücke?",
+ "beschreibung": "Über den Hauptstrom des Amazonas führt keine Brücke. Er schwillt stark an, der Boden ist weich und es gibt dort kaum Straßen. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erdkunde",
+  "amazonas",
+  "brücke",
+  "fluss",
+  "brasilien"
+ ],
+ "frage": "Würdest du mit dem Boot über diesen Fluss fahren?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum baut hier niemand eine *Brücke*?"
+ },
+ "quellen": [
+  "https://livescience.com/why-no-bridges-over-amazon-river",
+  "https://cntraveler.com/story/why-the-amazon-river-cant-be-crossed-by-bridge"
+ ],
+ "schnitte": [
+  {
+   "text": "Dieser Riesenfluss hat *keine* Brücke!",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "tropfen",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.3,
+     "anzahl": 30,
+     "muster": "regen",
+     "effekt": "fallen"
+    }
+   ]
+  },
+  {
+   "text": "Keine einzige? Echt jetzt?",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "orange",
+   "ding": "tropfen",
+   "typ": "frau"
+  },
+  {
+   "text": "Gemeint ist der *Amazonas*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.85,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Wie komme ich dann rüber?",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "fragen",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Mit dem *Boot* oder der Fähre.",
+   "hintergrund": "tuerkis",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "ort": [
+      0,
+      0.8
+     ],
+     "groesse": 0.8,
+     "effekt": "schweben",
+     "teile": [
+      {
+       "art": "kasten",
+       "masse": [
+        0.9,
+        0.4,
+        0.2
+       ],
+       "ort": [
+        0,
+        0,
+        0
+       ],
+       "farbe": "braun"
+      },
+      {
+       "art": "kasten",
+       "masse": [
+        0.3,
+        0.3,
+        0.25
+       ],
+       "ort": [
+        -0.1,
+        0,
+        0.22
+       ],
+       "farbe": "weiss"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Aber warum baut niemand eine?",
+   "vorlage": "reise",
+   "hintergrund": "lila",
+   "organ": "gehirn",
+   "typ": "frau"
+  },
+  {
+   "text": "In der Regenzeit steigt er *meterhoch*.",
+   "vorlage": "fuellen",
+   "hintergrund": "dunkel",
+   "prozent": 90,
+   "stoff": "wasser",
+   "typ": "frau"
+  },
+  {
+   "text": "Dann wird er *kilometerweit* breiter.",
+   "vorlage": "riese",
+   "hintergrund": "blau",
+   "ding": "tropfen",
+   "typ": "frau"
+  },
+  {
+   "text": "Sein Boden ist weich wie *Schlamm*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.6
+     ],
+     "groesse": 0.7,
+     "effekt": "schrumpfen",
+     "farbe": "braun"
+    }
+   ]
+  },
+  {
+   "text": "Und drüben gibt es kaum *Straßen*.",
+   "vorlage": "winzig",
+   "hintergrund": "gruen",
+   "ding": "baum",
+   "typ": "frau"
+  },
+  {
+   "text": "Eine Brücke führte fast ins *Nichts*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "baum",
+     "ort": [
+      -0.3,
+      0.8
+     ],
+     "groesse": 0.5
+    },
+    {
+     "name": "baum",
+     "ort": [
+      0.3,
+      0.8
+     ],
+     "groesse": 0.5
+    },
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0,
+      1.4
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Darum wartet man aufs Boot, denn:",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "winken"
+   }
+  }
+ ]
+}

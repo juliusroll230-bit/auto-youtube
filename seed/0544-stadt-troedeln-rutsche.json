@@ -1,0 +1,159 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "slug": "stadt-troedeln-rutsche",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "Hier wird die Treppe zur Rutsche, wenn du trödelst 🛝",
+ "description": "Wer zu langsam geht, landet ganz unten. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#geschichte #lustig #shorts",
+ "tags": [
+  "treppe",
+  "rutsche",
+  "kurzgeschichte",
+  "lustig",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Wo trödelst du am liebsten?",
+ "thumb_text": [
+  "Zu langsam | und wusch",
+  "Die Treppe ist weg"
+ ],
+ "ende": "loop",
+ "segments": [
+  {
+   "text": "In dieser Stadt wird jede Treppe zur *Rutsche*, wenn jemand trödelt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🛝"
+   }
+  },
+  {
+   "text": "Der Briefträger war nach 2 Sekunden unten. *Wusch*!",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Alle rennen die Stufen nur noch hoch.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt"
+   }
+  },
+  {
+   "text": "Ich? Ich liebe *Schnecken*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🐌"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🐌",
+    "text": "Huss"
+   }
+  },
+  {
+   "text": "Bis ich eine auf der Treppe retten wollte.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "🐌"
+   }
+  },
+  {
+   "text": "Ganz vorsichtig. Ganz langsam. *Wusch*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🛝"
+   }
+  },
+  {
+   "text": "Fünfmal. Zehnmal. Zwanzigmal.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🛝",
+    "text": "20 Mal",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "„Renn halt, du lahme Ente!“",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Da wurde mir klar: Oben bleiben muss ich *gar nicht*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Jetzt trödelte ich mit Absicht und setzte die Schnecke unten ins *Beet*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🐌"
+   }
+  },
+  {
+   "text": "Heute trödelt die ganze Straße, weil Rutschen Spaß macht.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "In dieser Stadt wird jede Treppe zur Rutsche, wenn jemand",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🛝"
+   }
+  }
+ ]
+}

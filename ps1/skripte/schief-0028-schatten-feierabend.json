@@ -1,0 +1,657 @@
+{
+ "datei": "schief-0028-schatten-feierabend",
+ "titel": "Hier macht dein Schatten um fünf Feierabend 🌇",
+ "titel_b": "Was wäre, wenn dein Schatten einfach geht? 🌇",
+ "anfang_b": {
+  "satz": "Was machst du, wenn dein *Schatten* einfach geht?"
+ },
+ "beschreibung": "Wen würdest du gern einmal früher nach Hause schicken?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "schatten",
+  "freunde"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "himmel",
+ "frage": "Wen würdest du gern einmal früher nach Hause schicken?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt macht jeder *Schatten* um fünf Feierabend.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 2,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.55,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        0.55,
+        0.55,
+        0.05
+       ]
+      }
+     ],
+     "wo": [
+      0.8,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft"
+    }
+   ],
+   "uhr": 5,
+   "klang": "glocke"
+  },
+  {
+   "text": "Er packt ein und geht einfach *weg*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "leute": 1,
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "erschrickt",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.55,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        0.55,
+        0.55,
+        0.05
+       ]
+      }
+     ],
+     "wo": [
+      0.9,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "wackelt"
+    }
+   ],
+   "klang": "puff"
+  },
+  {
+   "text": "Die Lehrerin winkt ihrem traurig hinterher.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "winkt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.55,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        0.55,
+        0.55,
+        0.05
+       ]
+      }
+     ],
+     "wo": [
+      0.9,
+      0.1,
+      0
+     ],
+     "mass": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Ich? Ich *liebe* meinen Schatten.",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ]
+  },
+  {
+   "text": "Er ist mein bester *Freund* beim Tanzen.",
+   "ort": "park",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.3,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.55,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        0.55,
+        0.55,
+        0.05
+       ]
+      }
+     ],
+     "wo": [
+      0.8,
+      0.1,
+      0
+     ],
+     "mass": 1.0,
+     "bewegt": "huepft"
+    }
+   ],
+   "klang": "trommel"
+  },
+  {
+   "text": "Bis es heute *fünf* Uhr schlug.",
+   "ort": "platz",
+   "kamera": "unten",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "uhr": 5,
+   "klang": "glocke"
+  },
+  {
+   "text": "Mein Schatten nahm seinen Koffer.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.55,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        0.55,
+        0.55,
+        0.05
+       ]
+      }
+     ],
+     "wo": [
+      0.7,
+      0.1,
+      0
+     ],
+     "mass": 1.0
+    },
+    {
+     "was": "koffer",
+     "wo": [
+      0.7,
+      0,
+      0
+     ],
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "„Morgen um acht bin ich wieder da!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "kind",
+   "licht": "abend"
+  },
+  {
+   "text": "Allein tanzen? Das geht doch *nicht*.",
+   "ort": "park",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "licht": "abend",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Dann sah ich den Mann von nebenan.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "sitzt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "traurig"
+    },
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "neutral",
+     "blick": "rechts"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Er saß jeden Abend ganz allein.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "sitzt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Da wurde mir klar: Ohne Schatten sieht man erst, wer noch *da* ist!",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "wendung": true,
+   "licht": "abend"
+  },
+  {
+   "text": "Also zog ich ihn auf die Wiese.",
+   "ort": "wiese",
+   "kamera": "ganz",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mann",
+     "tut": "rennt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "Wir tanzten, bis die *Laternen* angingen.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "leute": 3,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mann",
+     "tut": "klatscht",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "licht": "nacht",
+   "effekt": "konfetti",
+   "klang": "zauber"
+  },
+  {
+   "text": "Heute kommt um fünf die ganze Straße.",
+   "ort": "platz",
+   "kamera": "oben",
+   "leute": 6,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "licht": "abend",
+   "menge": {
+    "n": 12,
+    "was": "leute",
+    "form": "kreis",
+    "tut": "jubelt"
+   }
+  },
+  {
+   "text": "In dieser Stadt macht jeder Schatten um fünf Feierabend, und dann kommt",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 2,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "teile": [
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        1.0,
+        1.0,
+        0.04
+       ]
+      },
+      {
+       "form": "kugel",
+       "pos": [
+        0.55,
+        0,
+        0.03
+       ],
+       "farbe": "#2a2433",
+       "groesse": [
+        0.55,
+        0.55,
+        0.05
+       ]
+      }
+     ],
+     "wo": [
+      1.3,
+      0.5,
+      0
+     ],
+     "mass": 0.8
+    }
+   ],
+   "licht": "abend"
+  }
+ ]
+}

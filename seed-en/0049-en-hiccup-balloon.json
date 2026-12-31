@@ -1,0 +1,180 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "slug": "en-hiccup-balloon",
+ "niche": "Witz",
+ "quelle": "stadt-hiccup-balloon",
+ "accent": "#ffe14d",
+ "title": "In This Town Every Hiccup Makes a Balloon 🎈",
+ "description": "One hiccup, one balloon. So what happens to a whole day of them?\n\nA made up story from the block world.\n\n#story #funny #shorts",
+ "tags": [
+  "in this town",
+  "balloon",
+  "hiccups",
+  "story",
+  "funny",
+  "animation",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "How do you stop your hiccups?",
+ "thumb_text": [
+  "One hiccup | one balloon",
+  "Too many to hold"
+ ],
+ "ende": "loop",
+ "colors": [
+  "#3fa7ff",
+  "#ffe14d"
+ ],
+ "segments": [
+  {
+   "text": "In this town, every *hiccup* makes a balloon.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🎈"
+   }
+  },
+  {
+   "text": "Suddenly the baker had *20* of them!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🎈",
+    "text": "20"
+   }
+  },
+  {
+   "text": "Me? I love my tiny hamster so *much*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🐹"
+   }
+  },
+  {
+   "text": "Puff. Puff. Puff.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🎈",
+    "text": "Puff",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Until 1 day I got the hiccups and felt *scared*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "schockiert"
+   }
+  },
+  {
+   "text": "One. Ten. *Fifty* balloons.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🎈",
+    "text": "50",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "But then my hamster grabbed a *string*!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🐹",
+    "text": "Oh no",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "“Hold your breath!” my dad yelled.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   }
+  },
+  {
+   "text": "He was *10* metres up and I was terrified.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🎈",
+    "text": "Higher",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "That's when I realized: balloons can carry *me* too!",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "I drank soda, hiccuped like crazy, and lifted off.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🥤"
+   }
+  },
+  {
+   "text": "Suddenly I grabbed him, *100* metres above the clock!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🐹",
+    "text": "Got you"
+   }
+  },
+  {
+   "text": "Now we fly home every Sunday.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "freude",
+     "aktion": "winkt"
+    }
+   }
+  },
+  {
+   "text": "In this town, every *hiccup* makes a balloon, unless",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🎈"
+   }
+  }
+ ]
+}

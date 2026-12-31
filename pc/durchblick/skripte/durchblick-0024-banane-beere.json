@@ -1,0 +1,255 @@
+{
+ "datei": "durchblick-0024-banane-beere",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Die Banane ist eine Beere 🍌",
+ "titel_b": "Warum ist die Erdbeere keine Beere?",
+ "beschreibung": "Für Botaniker zählt, woraus eine Frucht wächst. Die Banane ist eine Beere, die Erdbeere nicht. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "banane",
+  "erdbeere",
+  "obst",
+  "pflanzen",
+  "natur"
+ ],
+ "frage": "Welches Obst hättest du nie für eine Beere gehalten?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Ist eine *Erdbeere* wirklich eine Beere?"
+ },
+ "quellen": [
+  "https://britannica.com/science/Why-are-bananas-classified-as-berries-while-strawberries-are-not",
+  "https://en.wikipedia.org/wiki/Berry_(botany)"
+ ],
+ "schnitte": [
+  {
+   "text": "Deine Banane ist eine *Beere*!",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "erschrecken",
+    "x": -0.25,
+    "aussehen": "glas"
+   },
+   "dinge": [
+    {
+     "name": "eigen",
+     "ort": [
+      0.4,
+      1.1
+     ],
+     "groesse": 0.6,
+     "effekt": "wachsen",
+     "teile": [
+      {
+       "art": "stab",
+       "masse": [
+        0.1,
+        0.14
+       ],
+       "ort": [
+        -0.3,
+        0,
+        0.2
+       ],
+       "bis": [
+        0,
+        0,
+        0
+       ],
+       "farbe": "gelb"
+      },
+      {
+       "art": "stab",
+       "masse": [
+        0.14,
+        0.1
+       ],
+       "ort": [
+        0,
+        0,
+        0
+       ],
+       "bis": [
+        0.3,
+        0,
+        0.2
+       ],
+       "farbe": "gelb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Die *Erdbeere* aber nicht.",
+   "vorlage": "aufprall",
+   "hintergrund": "rot",
+   "ding": "apfel",
+   "farbe": "rot",
+   "typ": "frau"
+  },
+  {
+   "text": "Wie soll das gehen?",
+   "hintergrund": "lila",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "denken",
+    "x": -0.2,
+    "aussehen": "glas"
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Forscher schauen auf die *Blüte*.",
+   "hintergrund": "gruen",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "apfel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "drehen",
+     "farbe": "gruen"
+    }
+   ]
+  },
+  {
+   "text": "Eine Beere wächst aus *einem* Fruchtknoten.",
+   "vorlage": "riese",
+   "hintergrund": "tuerkis",
+   "ding": "apfel",
+   "farbe": "gruen",
+   "typ": "frau"
+  },
+  {
+   "text": "Darin liegen oft viele *Kerne*.",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.12,
+     "anzahl": 12,
+     "muster": "kreis",
+     "effekt": "kreisen",
+     "farbe": "braun"
+    }
+   ]
+  },
+  {
+   "text": "Die Banane schafft das.",
+   "vorlage": "vergleich",
+   "hintergrund": "gelb",
+   "ding": "apfel",
+   "ding2": "apfel",
+   "farbe": "gelb"
+  },
+  {
+   "text": "Aber die Erdbeere schummelt.",
+   "vorlage": "explosion",
+   "hintergrund": "rot",
+   "ding": "apfel",
+   "farbe": "rot",
+   "typ": "frau"
+  },
+  {
+   "text": "Ihr roter Teil ist nur *Blütenboden*.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "herz",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.8,
+     "effekt": "puls",
+     "farbe": "rot"
+    }
+   ]
+  },
+  {
+   "text": "Die wahren Früchte sind die *Körnchen*.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.1,
+     "anzahl": 20,
+     "muster": "haufen",
+     "effekt": "huepfen",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Auch Kiwi und Tomate sind Beeren.",
+   "vorlage": "turm",
+   "hintergrund": "lila",
+   "ding": "apfel",
+   "farbe": "rot",
+   "typ": "frau"
+  },
+  {
+   "text": "Also, was isst du da wirklich? Denn:",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "staunen"
+   }
+  }
+ ]
+}

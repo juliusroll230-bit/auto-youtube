@@ -1,0 +1,168 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "slug": "stadt-alte-sachen-schweben",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "Hier schwebt weg, was keiner braucht 🎈",
+ "description": "Wenn niemand mehr etwas braucht, fliegt es einfach davon. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#geschichte #lustig #shorts",
+ "tags": [
+  "schweben",
+  "teddy",
+  "kurzgeschichte",
+  "lustig",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was dürfte bei dir nie wegfliegen?",
+ "thumb_text": [
+  "Niemand braucht es | dann fliegt es",
+  "Mein Teddy hebt ab"
+ ],
+ "ende": "loop",
+ "segments": [
+  {
+   "text": "In dieser Stadt *schwebt* weg, was keiner mehr braucht.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🧸"
+   }
+  },
+  {
+   "text": "Omas alte Vase? Nach *3* Sekunden weg.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🏺",
+    "text": "Tschüss"
+   }
+  },
+  {
+   "text": "Dann flog Papas Fitnessrad über *12* Dächer!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🚲",
+    "text": "Weg"
+   }
+  },
+  {
+   "text": "Ich? Ich hab meinen Teddy *Bruno*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🧸"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧸",
+    "text": "Huss",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Bis Bruno eines Tages *abhob*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🧸"
+   }
+  },
+  {
+   "text": "Ein Meter. Zwei. Drei.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧸",
+    "text": "3 Meter"
+   }
+  },
+  {
+   "text": "„Du bist doch viel zu groß für den!“",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Stimmt, ich spiele nie mehr mit ihm.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "traurig",
+    "aktion": "steht"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Ich brauche ihn *trotzdem*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Ich brüllte es in den Himmel. Ich *brauche* dich!",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🗣️"
+   }
+  },
+  {
+   "text": "Plötzlich krachte Bruno mir direkt ins *Gesicht*!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🧸",
+    "text": "Plumps",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Heute ruft abends die ganze Straße ihre Sachen zurück.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "In dieser Stadt *schwebt* weg, was keiner mehr braucht, außer",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🧸"
+   }
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "format": "stadt",
+ "slug": "en-lamps-humming",
+ "niche": "Witz",
+ "quelle": "stadt-lamps-humming",
+ "accent": "#ffe14d",
+ "title": "In This Town Lamps Only Shine If You Hum 🎵",
+ "description": "No humming, no light. Good luck walking home at night.\n\nA made up story from the block world.\n\n#story #funny #shorts",
+ "tags": [
+  "in this town",
+  "humming",
+  "night",
+  "story",
+  "funny",
+  "animation",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What song would you hum?",
+ "thumb_text": [
+  "No song | no light",
+  "I cannot hum"
+ ],
+ "ende": "loop",
+ "colors": [
+  "#3fa7ff",
+  "#ffe14d"
+ ],
+ "segments": [
+  {
+   "text": "In this town, street lamps only shine if you *hum*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "The mailman hums. The nurse hums. Even dogs *try*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "jubelt"
+   }
+  },
+  {
+   "text": "Me? I love lamp number *7*, my happy place.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🌙"
+   }
+  },
+  {
+   "text": "Step. Step. Step.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "💡",
+    "text": "7"
+   }
+  },
+  {
+   "text": "Until my throat went silent and I felt *scared*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "🤐"
+   }
+  },
+  {
+   "text": "One lamp off. Two. *Ten*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "💡",
+    "text": "Off",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Under lamp 7, I heard someone crying in the dark.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "traurig",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "“I never learned to hum,” she said.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "traurig",
+     "aktion": "steht"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "That's when I realized: a lamp doesn't care about the *tune*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "So we both made the silliest buzzing noise ever.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    }
+   }
+  },
+  {
+   "text": "Lamp 7 exploded with light, then *50* more.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "💡",
+    "text": "Bright"
+   }
+  },
+  {
+   "text": "Now the whole street buzzes home like *bees*.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "nacht",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🐝"
+   }
+  },
+  {
+   "text": "In this town, street lamps only shine if you",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💡"
+   }
+  }
+ ]
+}
