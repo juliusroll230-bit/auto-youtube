@@ -1,0 +1,557 @@
+{
+ "datei": "nische-0032-to-a-flea",
+ "titel": "This is you, seen by a flea 🔬",
+ "titel_b": "How big are you to a flea? 🔬",
+ "haken": "You are a giant to a flea.",
+ "haken_satz": "To a flea, you are a *giant*.",
+ "anfang_b": {
+  "haken": "How tiny is a flea?",
+  "satz": "This *flea* is only two and a half millimeters tall."
+ },
+ "beschreibung": "From a flea to an African elephant: flea, honey bee, house mouse, chicken, you and the elephant. Every step keeps the real height proportions.\n\nWhich animal size surprised you the most?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: Encyclopaedia Britannica, Smithsonian National Zoo.",
+ "tags": [
+  "size comparison",
+  "3d comparison",
+  "animal size",
+  "flea",
+  "honey bee",
+  "mouse",
+  "elephant",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "wiese",
+ "musik": "light",
+ "tempo": 0.94,
+ "quellen": [
+  "https://www.britannica.com/animal/flea",
+  "https://nationalzoo.si.edu/animals/african-savanna-elephant"
+ ],
+ "dinge": [
+  {
+   "name": "Flea",
+   "meter": 0.0025,
+   "groesse_text": "2.5 mm",
+   "satz": "This is a *flea*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.55
+     ],
+     "groesse": [
+      0.35,
+      0.65,
+      0.48
+     ],
+     "farbe": "braun"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.35,
+      0.62
+     ],
+     "groesse": [
+      0.22,
+      0.25,
+      0.25
+     ],
+     "farbe": "braun"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.18,
+      0.15,
+      0.28
+     ],
+     "groesse": [
+      0.05,
+      0.05,
+      0.55
+     ],
+     "farbe": "holz",
+     "dreh": [
+      25,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.18,
+      0.15,
+      0.28
+     ],
+     "groesse": [
+      0.05,
+      0.05,
+      0.55
+     ],
+     "farbe": "holz",
+     "dreh": [
+      25,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.15,
+      -0.15,
+      0.24
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.42
+     ],
+     "farbe": "holz",
+     "dreh": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.15,
+      -0.15,
+      0.24
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.42
+     ],
+     "farbe": "holz",
+     "dreh": [
+      -15,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Honey bee",
+   "meter": 0.015,
+   "groesse_text": "1.5 cm",
+   "satz": "A honey bee is *six* times bigger.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0.15,
+      0.45
+     ],
+     "groesse": [
+      0.45,
+      0.72,
+      0.42
+     ],
+     "farbe": "gelb"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      0.18,
+      0.45
+     ],
+     "groesse": [
+      0.47,
+      0.44,
+      0.12
+     ],
+     "farbe": "schwarz",
+     "dreh": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      0.0,
+      0.45
+     ],
+     "groesse": [
+      0.47,
+      0.44,
+      0.12
+     ],
+     "farbe": "schwarz",
+     "dreh": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.32,
+      0.48
+     ],
+     "groesse": [
+      0.32,
+      0.3,
+      0.3
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.34,
+      0.08,
+      0.76
+     ],
+     "groesse": [
+      0.46,
+      0.22,
+      0.05
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      28,
+      -20
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.34,
+      0.08,
+      0.76
+     ],
+     "groesse": [
+      0.46,
+      0.22,
+      0.05
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      0,
+      -28,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "name": "House mouse",
+   "meter": 0.04,
+   "groesse_text": "4 cm tall",
+   "satz": "A house mouse stands almost *three* bees tall.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.32
+     ],
+     "groesse": [
+      0.48,
+      0.78,
+      0.44
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.45,
+      0.34
+     ],
+     "groesse": [
+      0.28,
+      0.36,
+      0.26
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.16,
+      -0.3,
+      0.56
+     ],
+     "groesse": [
+      0.22,
+      0.06,
+      0.22
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.16,
+      -0.3,
+      0.56
+     ],
+     "groesse": [
+      0.22,
+      0.06,
+      0.22
+     ],
+     "farbe": "rosa"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      0.55,
+      0.22
+     ],
+     "groesse": [
+      0.05,
+      0.05,
+      0.58
+     ],
+     "farbe": "rosa",
+     "dreh": [
+      75,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.62,
+      0.32
+     ],
+     "groesse": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "farbe": "rosa"
+    }
+   ]
+  },
+  {
+   "name": "Chicken",
+   "meter": 0.4,
+   "groesse_text": "40 cm",
+   "satz": "A chicken is *ten* times taller.",
+   "was": "huhn"
+  },
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "You are nearly seven hundred *fleas* tall.",
+   "was": "mensch"
+  },
+  {
+   "name": "African elephant",
+   "meter": 3.3,
+   "groesse_text": "3.3 m",
+   "satz": "An elephant is over a *thousand* fleas tall.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0.1,
+      1.9
+     ],
+     "groesse": [
+      1.7,
+      2.3,
+      1.5
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.55,
+      -0.65,
+      0.75
+     ],
+     "groesse": [
+      0.42,
+      0.42,
+      1.5
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.55,
+      -0.65,
+      0.75
+     ],
+     "groesse": [
+      0.42,
+      0.42,
+      1.5
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.55,
+      0.85,
+      0.75
+     ],
+     "groesse": [
+      0.42,
+      0.42,
+      1.5
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.55,
+      0.85,
+      0.75
+     ],
+     "groesse": [
+      0.42,
+      0.42,
+      1.5
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -1.1,
+      2.25
+     ],
+     "groesse": [
+      1.15,
+      1.0,
+      1.15
+     ],
+     "farbe": "grau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.95,
+      -0.95,
+      2.35
+     ],
+     "groesse": [
+      0.95,
+      0.18,
+      1.15
+     ],
+     "farbe": "hellgrau",
+     "dreh": [
+      0,
+      0,
+      -25
+     ]
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.95,
+      -0.95,
+      2.35
+     ],
+     "groesse": [
+      0.95,
+      0.18,
+      1.15
+     ],
+     "farbe": "hellgrau",
+     "dreh": [
+      0,
+      0,
+      25
+     ]
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      -1.55,
+      1.35
+     ],
+     "groesse": [
+      0.28,
+      0.28,
+      1.45
+     ],
+     "farbe": "grau",
+     "dreh": [
+      12,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      -0.3,
+      -1.62,
+      1.75
+     ],
+     "groesse": [
+      0.14,
+      0.14,
+      0.95
+     ],
+     "farbe": "creme",
+     "dreh": [
+      72,
+      0,
+      -10
+     ]
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0.3,
+      -1.62,
+      1.75
+     ],
+     "groesse": [
+      0.14,
+      0.14,
+      0.95
+     ],
+     "farbe": "creme",
+     "dreh": [
+      72,
+      0,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

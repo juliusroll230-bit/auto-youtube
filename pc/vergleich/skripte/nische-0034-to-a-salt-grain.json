@@ -1,0 +1,616 @@
+{
+ "datei": "nische-0034-to-a-salt-grain",
+ "titel": "This is you, seen by a salt grain 🧂",
+ "titel_b": "How big is a salt grain really? 🧂",
+ "haken": "You are a mountain to salt.",
+ "haken_satz": "To a salt grain, you are a *mountain*.",
+ "anfang_b": {
+  "haken": "0.3 millimeters wide.",
+  "satz": "This single grain of *salt* is tiny beside you."
+ },
+ "beschreibung": "From a grain of salt to you: salt grain, sugar grain, coarse sand, sesame seed, raindrop, blueberry, golf ball, basketball, and you. Every step keeps the real size proportions.\n\nWhat tiny object looks completely different up close?\n\nShapes simplified. Animated by us in Blender, voice is synthetic. Sources: USGS, Encyclopaedia Britannica, NASA.",
+ "tags": [
+  "size comparison",
+  "3d comparison",
+  "salt grain",
+  "microscopic",
+  "raindrop",
+  "sand",
+  "everyday objects",
+  "3d animation",
+  "blender",
+  "shorts"
+ ],
+ "sprache": "en",
+ "kategorie": "27",
+ "farbwelt": "sand",
+ "musik": "warm",
+ "tempo": 0.94,
+ "quellen": [
+  "https://www.usgs.gov/media/images/how-big-are-raindrops",
+  "https://www.britannica.com/science/salt"
+ ],
+ "dinge": [
+  {
+   "name": "Salt grain",
+   "meter": 0.0003,
+   "groesse_text": "0.3 mm",
+   "satz": "This is one grain of *salt*.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.1,
+      -0.1,
+      0.5
+     ],
+     "groesse": [
+      0.85,
+      0.85,
+      0.85
+     ],
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -0.08,
+      0.08,
+      0.52
+     ],
+     "groesse": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "farbe": "creme"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.95,
+      0.95,
+      0.2
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.2,
+      0.95,
+      0.95
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Sugar grain",
+   "meter": 0.0006,
+   "groesse_text": "0.6 mm",
+   "satz": "A sugar grain is *twice* as tall.",
+   "teile": [
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.9,
+      1.1,
+      0.9
+     ],
+     "farbe": "creme",
+     "dreh": [
+      0,
+      12,
+      18
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0.08,
+      -0.05,
+      0.5
+     ],
+     "groesse": [
+      0.75,
+      0.9,
+      0.8
+     ],
+     "farbe": "weiss",
+     "dreh": [
+      8,
+      0,
+      -10
+     ]
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      -0.05,
+      0.05,
+      0.5
+     ],
+     "groesse": [
+      0.65,
+      0.7,
+      0.7
+     ],
+     "farbe": "hellgrau"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      -0.12,
+      0.5
+     ],
+     "groesse": [
+      0.55,
+      0.55,
+      0.55
+     ],
+     "farbe": "creme"
+    },
+    {
+     "form": "kiste",
+     "pos": [
+      0,
+      0.12,
+      0.5
+     ],
+     "groesse": [
+      0.55,
+      0.55,
+      0.55
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Coarse sand",
+   "meter": 0.001,
+   "groesse_text": "1 mm",
+   "satz": "Coarse sand is over *three* salt grains wide.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      1.1,
+      0.95,
+      0.85
+     ],
+     "farbe": "sand"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.22,
+      -0.18,
+      0.48
+     ],
+     "groesse": [
+      0.65,
+      0.65,
+      0.55
+     ],
+     "farbe": "creme"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.24,
+      0.14,
+      0.42
+     ],
+     "groesse": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "farbe": "braun"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.08,
+      0.22,
+      0.52
+     ],
+     "groesse": [
+      0.45,
+      0.45,
+      0.4
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.15,
+      -0.22,
+      0.38
+     ],
+     "groesse": [
+      0.48,
+      0.45,
+      0.42
+     ],
+     "farbe": "sand"
+    }
+   ]
+  },
+  {
+   "name": "Sesame seed",
+   "meter": 0.003,
+   "groesse_text": "3 mm",
+   "satz": "A sesame seed is *three* times bigger.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.65,
+      0.35,
+      1.0
+     ],
+     "farbe": "creme"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      0,
+      0.85
+     ],
+     "groesse": [
+      0.55,
+      0.3,
+      0.5
+     ],
+     "farbe": "creme"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.05,
+      0.42
+     ],
+     "groesse": [
+      0.55,
+      0.28,
+      0.82
+     ],
+     "farbe": "sand"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.1,
+      0.04,
+      0.38
+     ],
+     "groesse": [
+      0.4,
+      0.2,
+      0.6
+     ],
+     "farbe": "braun"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.1,
+      0.04,
+      0.38
+     ],
+     "groesse": [
+      0.4,
+      0.2,
+      0.6
+     ],
+     "farbe": "sand"
+    }
+   ]
+  },
+  {
+   "name": "Raindrop",
+   "meter": 0.0045,
+   "groesse_text": "4.5 mm",
+   "satz": "A big raindrop is *fifteen* salt grains tall.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.42
+     ],
+     "groesse": [
+      0.95,
+      0.95,
+      0.82
+     ],
+     "farbe": "wasser"
+    },
+    {
+     "form": "kegel",
+     "pos": [
+      0,
+      0,
+      0.88
+     ],
+     "groesse": [
+      0.75,
+      0.75,
+      0.65
+     ],
+     "farbe": "wasser"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.22,
+      -0.32,
+      0.52
+     ],
+     "groesse": [
+      0.22,
+      0.14,
+      0.32
+     ],
+     "farbe": "weiss"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.35
+     ],
+     "groesse": [
+      0.85,
+      0.85,
+      0.65
+     ],
+     "farbe": "hellblau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.15,
+      -0.25,
+      0.42
+     ],
+     "groesse": [
+      0.16,
+      0.12,
+      0.22
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Blueberry",
+   "meter": 0.015,
+   "groesse_text": "1.5 cm",
+   "satz": "You think a blueberry is small? Watch *this*.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.05,
+      1.05,
+      0.92
+     ],
+     "farbe": "blau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      -0.1,
+      0.55
+     ],
+     "groesse": [
+      0.95,
+      0.85,
+      0.8
+     ],
+     "farbe": "lila"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0,
+      0,
+      0.92
+     ],
+     "groesse": [
+      0.35,
+      0.35,
+      0.12
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      -0.12,
+      0,
+      0.96
+     ],
+     "groesse": [
+      0.14,
+      0.14,
+      0.12
+     ],
+     "farbe": "blau"
+    },
+    {
+     "form": "kugel",
+     "pos": [
+      0.12,
+      0,
+      0.96
+     ],
+     "groesse": [
+      0.14,
+      0.14,
+      0.12
+     ],
+     "farbe": "blau"
+    }
+   ]
+  },
+  {
+   "name": "Golf ball",
+   "meter": 0.0427,
+   "groesse_text": "4.3 cm",
+   "satz": "A golf ball is nearly *three* times wider.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1,
+      1,
+      1
+     ],
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "name": "Basketball",
+   "meter": 0.24,
+   "groesse_text": "24 cm",
+   "satz": "A basketball is over *five* golf balls tall.",
+   "teile": [
+    {
+     "form": "kugel",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1,
+      1,
+      1
+     ],
+     "farbe": "orange"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.01,
+      1.01,
+      0.03
+     ],
+     "farbe": "schwarz"
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.01,
+      1.01,
+      0.03
+     ],
+     "farbe": "schwarz",
+     "dreh": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "form": "ring",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "groesse": [
+      1.01,
+      1.01,
+      0.03
+     ],
+     "farbe": "schwarz",
+     "dreh": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "You",
+   "meter": 1.7,
+   "groesse_text": "1.7 m",
+   "satz": "And you are over five *thousand* salt grains tall.",
+   "was": "mensch"
+  }
+ ]
+}
