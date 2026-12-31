@@ -1,12 +1,12 @@
 {
- "videos": 203,
- "median": 866,
+ "videos": 208,
+ "median": 868,
  "titel_muster": [
   {
    "value": "Mitmachen/Wahl",
    "videos": 4,
    "median": 1036,
-   "faktor": 1.2
+   "faktor": 1.19
   },
   {
    "value": "Was passiert, wenn …?",
@@ -16,15 +16,15 @@
   },
   {
    "value": "Warum …?",
-   "videos": 77,
-   "median": 896,
-   "faktor": 1.03
+   "videos": 78,
+   "median": 899,
+   "faktor": 1.04
   },
   {
    "value": "Ich-Geschichte",
    "videos": 7,
    "median": 854,
-   "faktor": 0.99
+   "faktor": 0.98
   },
   {
    "value": "Regel/Countdown",
@@ -34,15 +34,15 @@
   },
   {
    "value": "Aussage/Fakt",
-   "videos": 63,
-   "median": 677,
-   "faktor": 0.78
+   "videos": 67,
+   "median": 718,
+   "faktor": 0.83
   },
   {
    "value": "Frage",
    "videos": 21,
    "median": 628,
-   "faktor": 0.73
+   "faktor": 0.72
   },
   {
    "value": "Das X, das niemand …",
@@ -66,15 +66,15 @@
   },
   {
    "value": "Körper & Sinne",
-   "videos": 67,
+   "videos": 68,
    "median": 895,
    "faktor": 1.03
   },
   {
    "value": "Sonstiges",
-   "videos": 55,
-   "median": 879,
-   "faktor": 1.02
+   "videos": 59,
+   "median": 893,
+   "faktor": 1.03
   },
   {
    "value": "Weltall",
@@ -83,16 +83,16 @@
    "faktor": 1.01
   },
   {
+   "value": "Natur & Erde",
+   "videos": 16,
+   "median": 849,
+   "faktor": 0.98
+  },
+  {
    "value": "Tiere",
    "videos": 4,
    "median": 839,
    "faktor": 0.97
-  },
-  {
-   "value": "Natur & Erde",
-   "videos": 16,
-   "median": 828,
-   "faktor": 0.96
   },
   {
    "value": "Grusel (ausgedacht)",
@@ -110,15 +110,15 @@
  "zwischenhaken": [
   {
    "value": "mit",
-   "videos": 107,
-   "median": 879,
+   "videos": 108,
+   "median": 889,
    "faktor": 1.02
   },
   {
    "value": "ohne",
    "videos": 65,
    "median": 836,
-   "faktor": 0.97
+   "faktor": 0.96
   }
  ],
  "hook_art": [
@@ -130,21 +130,21 @@
   },
   {
    "value": "Mitten in der Handlung",
-   "videos": 10,
+   "videos": 11,
    "median": 854,
-   "faktor": 0.99
+   "faktor": 0.98
   },
   {
    "value": "Ich-Moment",
    "videos": 5,
    "median": 854,
-   "faktor": 0.99
+   "faktor": 0.98
   },
   {
    "value": "Zahl/Rekord",
    "videos": 15,
    "median": 836,
-   "faktor": 0.97
+   "faktor": 0.96
   },
   {
    "value": "Neugier-Lücke",
@@ -168,8 +168,8 @@
  "viral_note": [
   {
    "value": "stark (ab 8)",
-   "videos": 155,
-   "median": 877,
+   "videos": 156,
+   "median": 879,
    "faktor": 1.01
   },
   {
@@ -180,6 +180,13 @@
   }
  ],
  "gewinner": [
+  {
+   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
+   "views": 1238,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0500-erklaer-block-ananas.json",
+   "welt": "Blockwelt"
+  },
   {
    "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
    "views": 1212,
@@ -192,13 +199,6 @@
    "views": 1210,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0498-erklaer-block-weinen-weltall.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
-   "views": 1190,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0500-erklaer-block-ananas.json",
    "welt": "Blockwelt"
   },
   {
@@ -239,18 +239,18 @@
  ],
  "en_quellen": [
   {
+   "slug": "erklaer-block-ananas",
+   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
+   "views": 1238,
+   "typ": "Erklärvideo: Was passiert, wenn",
+   "skript": "seed/0500-erklaer-block-ananas.json"
+  },
+  {
    "slug": "erklaer-block-weinen-weltall",
    "title": "Was passiert, wenn du im Weltall weinst? 😢",
    "views": 1210,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0498-erklaer-block-weinen-weltall.json"
-  },
-  {
-   "slug": "erklaer-block-ananas",
-   "title": "Was passiert, wenn du zu viel Ananas isst? 🍍",
-   "views": 1190,
-   "typ": "Erklärvideo: Was passiert, wenn",
-   "skript": "seed/0500-erklaer-block-ananas.json"
   },
   {
    "slug": "erklaert-block-fingerknacken",
@@ -309,6 +309,6 @@
    "skript": "seed/0312-erklaert-warum-finger-knacken.json"
   }
  ],
- "updated_at": "2026-12-30T23:41:10+00:00",
+ "updated_at": "2026-12-31T17:16:29+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
