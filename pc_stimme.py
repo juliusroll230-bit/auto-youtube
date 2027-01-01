@@ -3,8 +3,8 @@
 So muss auf dem PC nichts installiert werden, und die Stimme kostet nichts. POST /api/pc/stimme mit demselben Schlüssel wie /api/pc/inbox.
 Anfrage: {"stimme": "english" | "klar", "tempo": 1.0, "saetze": [{"text": "…", "hoehe": 1.0}]}
 Mit "kanal": "stadt" | "nische" spricht ElevenLabs (Julius 22.12.), wenn der Schlüssel in der Zentrale steht und der grüne Stecker steckt.
-Klappt das nicht (Guthaben leer, kein Netz), wartet das Video (elevenlabs.Wartet, der PC versucht es beim nächsten Lauf wieder):
-Julius 23.12.2026, nie die Ersatz-Stimme. Piper spricht nur ohne Kanal oder wenn der Stecker gezogen ist.
+Ist das Guthaben leer, spricht Piper (Julius 01.01.2027). Bei anderen Fehlern (kein Netz, Schlüssel) wartet das Video (elevenlabs.Wartet,
+der PC versucht es beim nächsten Lauf wieder). Sonst spricht Piper nur ohne Kanal oder wenn der Stecker gezogen ist.
 Antwort: {"rate": 22050, "wav": base64, "zeiten": [[von, bis], …]} (Sekunden je Satz)
 """
 import base64
@@ -51,7 +51,17 @@ def eleven_stimme(anfrage, cfg):
 def sprechen(anfrage, tts, cfg=None):
     lesen(anfrage)
     el = eleven_stimme(anfrage, cfg or {})
-    return _eleven(anfrage, *el) if el else _piper(anfrage, tts)
+    if not el:
+        return _piper(anfrage, tts)
+    import elevenlabs
+    import stimmen
+    try:
+        return _eleven(anfrage, *el)
+    except elevenlabs.Wartet as e:
+        if str(e) != stimmen.LEER:
+            raise
+        stimmen.ausfall(str(e))      # Guthaben leer: das ganze Video spricht Piper
+        return _piper(anfrage, tts)
 
 
 def _eleven(anfrage, key, vid):

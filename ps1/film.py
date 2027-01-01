@@ -193,8 +193,8 @@ def zeichne(film, bilder, ordner, seite="index.html", seiten=None, groesse=None,
 
 
 def sprecher(tts=None, cfg=None, kanal="schief", sprache="de", erzaehler=None):
-    """Wer spricht: in der App immer ElevenLabs (Julius 23.12.2026: nie die Ersatz-Stimme). Geht das gerade nicht, kommt elevenlabs.Wartet und
-    das Video wird später gebaut. Piper spricht nur ohne cfg (Probe von Hand) oder wenn Julius den grünen Stecker gezogen hat."""
+    """Wer spricht: in der App ElevenLabs. Geht das gerade nicht, kommt elevenlabs.Wartet und das Video wird später gebaut. Piper spricht
+    bei leerem Guthaben (stimmen.leer), ohne cfg (Probe von Hand) oder wenn Julius den grünen Stecker gezogen hat."""
     from ps1 import stimme
     import elevenlabs
     import stimmen
@@ -212,7 +212,15 @@ def _sprich(d, tts, cfg):
     from ps1 import stimme
     import stimmen
     kanal = d["datei"].split("-")[0]
-    return stimme.sprich(d, sprecher(tts, cfg, kanal if kanal in stimmen.PC else "schief", d.get("sprache", "de"), d.get("erzaehler")))
+    import elevenlabs
+    wer = lambda: sprecher(tts, cfg, kanal if kanal in stimmen.PC else "schief", d.get("sprache", "de"), d.get("erzaehler"))
+    try:
+        return stimme.sprich(d, wer())
+    except elevenlabs.Wartet as e:
+        if str(e) != stimmen.LEER:
+            raise
+        stimmen.ausfall(str(e))      # Guthaben leer: das ganze Video spricht Piper
+        return stimme.sprich(d, wer())
 
 
 def _wav(pfad, x, sr=44100):

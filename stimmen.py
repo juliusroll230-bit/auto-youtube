@@ -81,8 +81,9 @@ def plugged(cfg, chan):
 
 
 def nur_eleven(cfg, chan):
-    """Neue Kanäle posten nie mit der Ersatz-Stimme (Julius 23.12.2026). Nur wenn Julius den grünen Stecker selbst zieht, spricht dort Piper."""
-    return chan in PC and plugged(cfg, chan)
+    """Neue Kanäle sprechen mit ElevenLabs und warten, wenn es hakt (Julius 23.12.2026). Ausnahme seit 01.01.2027 (Julius: „die Stimme soll immer
+    sprechen, wenn alle Tokens aufgebraucht sind“): Ist das Guthaben leer, spricht die eingebaute Stimme. Auch beim gezogenen Stecker."""
+    return chan in PC and plugged(cfg, chan) and not leer()
 
 
 # --- Ausfall: ElevenLabs geht gerade nicht, die neuen Kanäle warten ------------------------------
@@ -100,6 +101,14 @@ def ausgefallen(sekunden=NEU_VERSUCHEN):
     """Grund des letzten Ausfalls, wenn er höchstens so lange her ist, sonst ""."""
     a = store.read(AUSFALL, None) or {}
     return a.get("grund", "") if time.time() - a.get("zeit", 0) < sekunden else ""
+
+
+LEER = "ElevenLabs: Guthaben leer"
+LEER_MERKEN = 6 * 3600      # danach wird ElevenLabs noch einmal probiert
+
+
+def leer():
+    return ausgefallen(LEER_MERKEN) == LEER
 
 
 def erzaehler(kanal, bisher=(), werte=None, n=0):
