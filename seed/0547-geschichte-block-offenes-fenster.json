@@ -1,0 +1,142 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "geschichte-block-offenes-fenster",
+ "niche": "Erzählung",
+ "accent": "#ffe14d",
+ "title": "Warum bleibt ein Fenster in der Schule offen? 🪟",
+ "description": "Eine ausgedachte Geschichte aus der Blockwelt, ruhig erzählt.\n\n#geschichte #schule #katze #kurzgeschichte #shorts",
+ "tags": [
+  "geschichte",
+  "schule",
+  "katze",
+  "kurzgeschichte",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "warm",
+ "frage": "Wer in deiner Schule kümmert sich ganz leise um etwas?",
+ "thumb_text": [
+  "Jeden Abend | ein Fenster",
+  "Vergessen? Nein"
+ ],
+ "ende": "loop",
+ "nachbau": "geschichte-zwei-brote",
+ "segments": [
+  {
+   "text": "Niemand weiß, warum Herr Kurt ein *Fenster* offen lässt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "🪟"
+   }
+  },
+  {
+   "text": "Er ist unser Hausmeister und vergisst nie etwas.",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🔑",
+    "figur": {
+     "farbe": "gruen"
+    }
+   }
+  },
+  {
+   "text": "Sogar im Winter steht es einen Spalt offen.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "schule",
+    "objekt": "❄️",
+    "text": "Kalt"
+   }
+  },
+  {
+   "text": "Mach zu, es zieht!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "schule",
+    "gefuehl": "neutral",
+    "aktion": "zittert",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Er lächelte nur und legte ein *Tuch* darunter.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "schule",
+    "objekt": "🧣",
+    "text": "Darunter"
+   }
+  },
+  {
+   "text": "Aber dann blieb ich länger und versteckte mich. Warum bloß?",
+   "szene": {
+    "typ": "figur",
+    "ort": "schule",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "objekt": "🎒"
+   }
+  },
+  {
+   "text": "Dann hörte ich leise *Pfoten*.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "schule",
+    "objekt": "🐾",
+    "text": "Wer?"
+   }
+  },
+  {
+   "text": "Eine alte Katze kletterte auf die warme Heizung.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🐈",
+    "text": "Warm"
+   }
+  },
+  {
+   "text": "Aber dann sah ich ihr Halsband und erschrak.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "objekt": "🐈"
+   }
+  },
+  {
+   "text": "Ihr Kind war weggezogen. Seitdem öffne ich auch ein Fenster.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🪟",
+    "text": "Offen"
+   }
+  },
+  {
+   "text": "Und du fragst jetzt vielleicht",
+   "szene": {
+    "typ": "figur",
+    "ort": "nacht",
+    "gefuehl": "cool",
+    "aktion": "steht",
+    "objekt": "🌙"
+   }
+  }
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "datei": "stadt-0022-goodbye-stamps",
+ "titel": "In this town, every goodbye needs a stamp 📮",
+ "titel_b": "What if you had to stamp your goodbye? 📮",
+ "anfang_b": {
+  "satz": "Did you ever forget to say *goodbye*?"
+ },
+ "beschreibung": "Who would get your stamp today?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "goodbye",
+  "post",
+  "family",
+  "kindness"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, every *goodbye* needs a stamp.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brief",
+     "wo": [
+      0.8,
+      -0.1,
+      0.9
+     ],
+     "mass": 2.0,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "No stamp? Then you can't leave the room.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "schaut",
+     "gefuehl": "wuetend",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "People buy them in packs of *ten*.",
+   "ort": "laden",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "traegt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor once talked for two days, out of stamps.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "ruft",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Me? I hate goodbyes. I keep my stamps in a shoe.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "links",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      0.7,
+      -0.1,
+      0
+     ],
+     "mass": 1.4
+    }
+   ]
+  },
+  {
+   "text": "I just slip out *quietly*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Until one day, my best friend had to move away.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "She held out her hand for a stamp.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "I had *zero* left. Not one.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "schuh",
+     "wo": [
+      0.7,
+      -0.1,
+      0
+     ],
+     "mass": 1.4
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "So she could not leave. She sat there all night.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "nacht"
+  },
+  {
+   "text": "The truck waited. The sun came up. Still *waiting*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schuettelt",
+     "gefuehl": "wuetend",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "auto",
+     "wo": [
+      0.6,
+      0.2,
+      0
+     ],
+     "mass": 2.6
+    }
+   ]
+  },
+  {
+   "text": "You have to let her go, said my grandma.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "zeigt",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "oma"
+  },
+  {
+   "text": "But then I saw the old letter from my *grandpa*.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brief",
+     "wo": [
+      0.6,
+      -0.2,
+      0.6
+     ],
+     "mass": 1.4
+    }
+   ]
+  },
+  {
+   "text": "He had drawn his own stamp, with crayons.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "brief",
+     "wo": [
+      0.6,
+      -0.2,
+      0.6
+     ],
+     "mass": 1.4,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "That's when I realized: a goodbye works if you *make* it yourself!",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "I drew a heart on a piece of paper and gave it to her.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "licht": "abend"
+  },
+  {
+   "text": "She stuck it on, cried, and waved from the truck.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "auto",
+     "wo": [
+      0.8,
+      0.3,
+      0
+     ],
+     "mass": 2.6,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Now everybody in town draws their own.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "frau",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0,
+      0.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, every goodbye needs a stamp, unless you",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  }
+ ]
+}

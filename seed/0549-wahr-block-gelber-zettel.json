@@ -1,0 +1,133 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "wahr-block-gelber-zettel",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum klebte er Zettel, die nicht halten? 🟨",
+ "description": "Wahre Geschichte in der Blockwelt. Szene nachgespielt, Figuren und Sätze ausgedacht, die Fakten sind echt.\n\n#erfindung #geschichte #büro #wissen #shorts",
+ "tags": [
+  "erfindung",
+  "geschichte",
+  "büro",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau",
+  "beruf": "forscher",
+  "brille": true
+ },
+ "stimmung": "neugierig",
+ "frage": "Was klebt gerade an deinem Bildschirm?",
+ "thumb_text": [
+  "Kleber | der nicht klebt",
+  "Ein Fehler? Nein"
+ ],
+ "format": "wahr",
+ "dauer": 30,
+ "figur_text": "Der Chemiker: blaue Figur mit Brille und Kittel.",
+ "wahr": {
+  "fakten": [
+   "Spencer Silver fand 1968 bei 3M einen schwach haftenden Kleber.",
+   "Art Fry nutzte ihn als Lesezeichen im Gesangbuch.",
+   "Ab 1980 überall in den USA im Verkauf."
+  ],
+  "erfunden": [
+   "Figuren und Sätze"
+  ]
+ },
+ "quellen": [
+  "https://lemelson.mit.edu/resources/art-fry-spencer-silver",
+  "https://www.mnhs.org/mnopedia/search/index/thing/post-it-notes"
+ ],
+ "segments": [
+  {
+   "text": "1968 hebt er einen *Kleber* auf, der kaum klebt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "labor",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "🧪"
+   }
+  },
+  {
+   "text": "Du solltest doch einen starken bauen! Was soll der Unsinn?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "labor",
+    "gefuehl": "neutral",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "neutral",
+     "aktion": "zeigt",
+     "beruf": "forscher"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Alles, was er damit klebt, geht ganz leicht wieder ab.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "📄",
+    "text": "Geht ab"
+   }
+  },
+  {
+   "text": "Jahrelang zeigt er ihn seinen Kollegen. Niemand will das Zeug haben.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "buero",
+    "anzahl": 4,
+    "gefuehl": "neutral",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Aber dann ärgert sich ein Kollege beim Singen im Chor. Seine Lesezeichen fallen ihm ständig aus dem Liederbuch. Er ist genervt!",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "traurig",
+    "aktion": "schockiert",
+    "objekt": "🎵"
+   }
+  },
+  {
+   "text": "Siehst du, genau da half plötzlich der schwache Kleber.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "💡",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Das Papier hält fest und lässt die Seite trotzdem heil. Seit 1980 gibt es die gelben Zettel in den Läden.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "buero",
+    "objekt": "🟨",
+    "text": "Hält",
+    "licht": "nacht"
+   }
+  },
+  {
+   "text": "Sein schlechtester Kleber war sein bester.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🟨",
+    "licht": "nacht"
+   }
+  }
+ ]
+}

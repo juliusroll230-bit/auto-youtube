@@ -1,0 +1,162 @@
+{
+ "datei": "durchblick-0027-linke-lunge-kleiner",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Deine linke Lunge ist kleiner",
+ "titel_b": "Warum sind deine Lungen ungleich groß?",
+ "beschreibung": "Die linke Lunge hat nur zwei Lappen, die rechte drei. Links braucht das Herz Platz. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "körper",
+  "lunge",
+  "herz",
+  "atmen",
+  "anatomie"
+ ],
+ "frage": "Wie lange kannst du die Luft anhalten?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Welche deiner Lungen ist wohl *kleiner*?"
+ },
+ "quellen": [
+  "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Human_Anatomy_(OERI)/20%3A_Respiratory_System/20.03%3A_The_Lungs",
+  "https://elsevier.com/resources/anatomy/respiratory-system/lower-respiratory-system/left-lung/18965"
+ ],
+ "schnitte": [
+  {
+   "text": "Deine beiden Lungen sind nicht *gleich* groß!",
+   "hintergrund": "rot",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "erschrecken",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0.4,
+      1.1
+     ],
+     "groesse": 0.6,
+     "effekt": "puls",
+     "farbe": "rot"
+    }
+   ]
+  },
+  {
+   "text": "Die rechte hat *drei* Lappen.",
+   "vorlage": "vergleich",
+   "hintergrund": "blau",
+   "ding": "kugel",
+   "ding2": "kugel",
+   "farbe": "rot"
+  },
+  {
+   "text": "Die linke hat nur *zwei*.",
+   "vorlage": "winzig",
+   "hintergrund": "lila",
+   "ding": "kugel",
+   "farbe": "rot",
+   "typ": "frau",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Wer hat ihr etwas *weggenommen*?",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "fragen",
+    "shirt": "gruen",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Dein *Herz* braucht Platz.",
+   "vorlage": "riese",
+   "hintergrund": "rot",
+   "ding": "kugel",
+   "farbe": "rot",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Es sitzt etwas weiter links.",
+   "hintergrund": "dunkel",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.6,
+     "effekt": "puls",
+     "farbe": "rot"
+    }
+   ]
+  },
+  {
+   "text": "Die linke Lunge macht dafür eine *Delle*.",
+   "vorlage": "verfolgung",
+   "hintergrund": "tuerkis",
+   "ding": "kugel",
+   "farbe": "rot",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Trotzdem atmest du völlig *normal*.",
+   "vorlage": "umkreist",
+   "hintergrund": "gruen",
+   "ding": "kugel",
+   "farbe": "gelb",
+   "typ": "frau",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Aber dann das Beste: Beide teilen sich die Arbeit fair.",
+   "vorlage": "aufprall",
+   "hintergrund": "orange",
+   "ding": "kugel",
+   "farbe": "blau",
+   "typ": "frau",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Hol jetzt tief Luft und frag:",
+   "vorlage": "tanz",
+   "hintergrund": "blau",
+   "organ": "lunge",
+   "typ": "frau"
+  }
+ ]
+}

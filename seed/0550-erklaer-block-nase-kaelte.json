@@ -1,0 +1,134 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-nase-kaelte",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum läuft deine Nase, wenn es kalt ist? 🤧",
+ "description": "Blockwelt: Du bist nicht krank und trotzdem tropft es. Szene nachgespielt, die Fakten sind echt.\n\n#körper #winter #nase #wissen #shorts",
+ "tags": [
+  "körper",
+  "winter",
+  "nase",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Taschentuch oder Ärmel, ganz ehrlich?",
+ "thumb_text": [
+  "Nicht krank | nur kalt",
+  "Es tropft"
+ ],
+ "ende": "loop",
+ "trend": "Warum …?",
+ "quellen": [
+  "https://www.npr.org/2009/01/24/99844567/why-does-cold-weather-cause-runny-noses",
+  "https://theconversation.com/ive-always-wondered-why-your-nose-runs-when-its-cold-83220"
+ ],
+ "segments": [
+  {
+   "text": "Warum *tropft* deine Nase, sobald du rausgehst?",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🤧"
+   }
+  },
+  {
+   "text": "Du wirst bestimmt *krank*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Meistens nicht. Deine Nase arbeitet nur.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "👃"
+   }
+  },
+  {
+   "text": "Kalte Winterluft ist trocken und sticht bei *0* Grad.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "❄️",
+    "text": "Trocken"
+   }
+  },
+  {
+   "text": "Also macht die Nase sie warm und *feucht*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "💧",
+    "text": "Warm"
+   }
+  },
+  {
+   "text": "Dafür schickt sie extra viel Flüssigkeit, fast wie ein kleiner Ofen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zittert",
+    "objekt": "💦"
+   }
+  },
+  {
+   "text": "Aber dann atmest du aus, und es wird schlimmer. Wieso?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "stadt",
+    "objekt": "😮",
+    "text": "Was?"
+   }
+  },
+  {
+   "text": "An der kalten Nasenspitze wird dein Atem zu *Tropfen*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "💨",
+    "text": "Tropfen"
+   }
+  },
+  {
+   "text": "Deine Lunge sagt trotzdem danke.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🫁"
+   }
+  },
+  {
+   "text": "Und du schniefst und fragst",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "steht",
+    "objekt": "🧣"
+   }
+  }
+ ]
+}

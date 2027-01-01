@@ -1,0 +1,178 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "stadt-schwindeln-quakt",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "Hier quakt es, wenn du schwindelst 🦆",
+ "description": "Ein Quak, und alle wissen Bescheid. Eine ausgedachte Geschichte aus der Blockwelt.\n\n#geschichte #lustig #ente #kurzgeschichte #shorts",
+ "tags": [
+  "geschichte",
+  "lustig",
+  "ente",
+  "kurzgeschichte",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Welches Tier würde bei dir rufen?",
+ "thumb_text": [
+  "Quak heißt | erwischt",
+  "Nicht schwindeln"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "segments": [
+  {
+   "text": "In dieser Stadt *quakt* es, sobald jemand schwindelt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🦆"
+   }
+  },
+  {
+   "text": "Ich war es nicht! QUAK. Alle drehen sich um.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "angst",
+     "aktion": "zittert"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Der Bäcker ruft: Frische Brötchen! QUAK. Sie sind von gestern.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "stadt",
+    "objekt": "🥐",
+    "text": "Von gestern"
+   }
+  },
+  {
+   "text": "Ich? Ich liebe meine Oma.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "👵"
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "💐"
+   }
+  },
+  {
+   "text": "Bis Oma mir einen *Pullover* schenkte.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🧶",
+    "text": "Für dich"
+   }
+  },
+  {
+   "text": "Er war grün, kratzig und 3 Meter lang. Mein Pullover hing am Boden.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🧶"
+   }
+  },
+  {
+   "text": "Gefällt er dir?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "lila",
+     "gefuehl": "freude",
+     "aktion": "zeigt",
+     "haare": "dutt",
+     "brille": true
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Alle hielten die *Luft* an.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "haus",
+    "anzahl": 3,
+    "gefuehl": "angst",
+    "aktion": "zittert"
+   }
+  },
+  {
+   "text": "Da wurde mir klar: Es gibt eine *wahre* Antwort auf jede Frage.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "💡",
+    "text": "Was?"
+   }
+  },
+  {
+   "text": "Ich liebe, dass du ihn gemacht hast.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "❤️"
+   }
+  },
+  {
+   "text": "Kein Quak. Oma strahlte, und mein Pullover wärmte plötzlich doch.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "✨"
+   }
+  },
+  {
+   "text": "Jetzt sagt hier jeder ganz ehrlich nette Sachen.",
+   "szene": {
+    "typ": "gruppe",
+    "ort": "stadt",
+    "anzahl": 4,
+    "gefuehl": "freude",
+    "aktion": "winkt"
+   }
+  },
+  {
+   "text": "In dieser Stadt quakt es beim Schwindeln, außer du findest etwas",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "🦆"
+   }
+  }
+ ]
+}

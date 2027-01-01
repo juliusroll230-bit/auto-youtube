@@ -1,0 +1,134 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "erklaer-block-augensand",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Was ist der Sand in deinen Augen am Morgen? 👁️",
+ "description": "Blockwelt: Über Nacht bleibt etwas in deinen Augenwinkeln liegen. Szene nachgespielt, die Fakten sind echt.\n\n#körper #augen #schlaf #wissen #shorts",
+ "tags": [
+  "körper",
+  "augen",
+  "schlaf",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Wer hat morgens die größten Krümel?",
+ "thumb_text": [
+  "Kein Sand | im Auge",
+  "Wer war nachts da?"
+ ],
+ "ende": "loop",
+ "trend": "Warum …?",
+ "nachbau": "erklaer-schlaf",
+ "quellen": [
+  "https://www.aao.org/eye-health/diseases/what-is-sleep-crust",
+  "https://health.clevelandclinic.org/why-your-eyes-are-crusty-in-the-morning/",
+  "https://healthcare.utah.edu/healthfeed/2025/10/morning-eye-gunk-normal"
+ ],
+ "segments": [
+  {
+   "text": "Warum klebt dir morgens *Sand* im Auge?",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "👁️"
+   }
+  },
+  {
+   "text": "War nachts der *Sandmann* da?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "steht"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Nein. Das hast du selbst gemacht.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "neutral",
+    "aktion": "zeigt"
+   }
+  },
+  {
+   "text": "Tagsüber spülst du dein Auge mit jedem Blinzeln, rund *15* Mal pro Minute.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "💧",
+    "text": "Blink"
+   }
+  },
+  {
+   "text": "Dabei wischt das Lid alles zum Abfluss.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "👁️",
+    "text": "Wischen"
+   }
+  },
+  {
+   "text": "Aber nachts blinzelst du nicht. Was dann?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "nacht",
+    "objekt": "👁️",
+    "text": "Und nun?"
+   }
+  },
+  {
+   "text": "Schleim, Öl und alte Zellen bleiben einfach liegen. Igitt!",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "🫧",
+    "text": "Liegt da"
+   }
+  },
+  {
+   "text": "An der Luft trocknet alles zu *Krümeln*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🍞"
+   }
+  },
+  {
+   "text": "Dein Auge hat also nachts sauber gemacht.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "✨",
+    "text": "Sauber"
+   }
+  },
+  {
+   "text": "Und morgens fragst du wieder",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "steht",
+    "objekt": "🌅"
+   }
+  }
+ ]
+}

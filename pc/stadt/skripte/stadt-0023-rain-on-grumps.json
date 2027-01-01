@@ -1,0 +1,420 @@
+{
+ "datei": "stadt-0023-rain-on-grumps",
+ "titel": "In this town, it rains only on grumpy people ☔",
+ "titel_b": "What if rain only found grumpy people? ☔",
+ "anfang_b": {
+  "satz": "Are you *grumpy* today?"
+ },
+ "beschreibung": "What makes you grumpy in the morning?\n\nAn invented story, animated by us in Blender. Voice is synthetic.",
+ "tags": [
+  "in this town",
+  "animation",
+  "3d animation",
+  "funny story",
+  "short story",
+  "blender",
+  "storytime",
+  "shorts",
+  "rain",
+  "grumpy",
+  "kindness",
+  "morning"
+ ],
+ "sprache": "en",
+ "musik": "warm",
+ "tempo": 0.84,
+ "figuren": {
+  "ich": {
+   "jacke": "blau",
+   "haare": "kurz",
+   "haarfarbe": "braun",
+   "hose": "grau"
+  },
+  "oma": {
+   "jacke": "rosa",
+   "haare": "dutt",
+   "haarfarbe": "hellgrau",
+   "brille": true,
+   "hose": "lila",
+   "groesse": "klein",
+   "stimme": 1.22
+  },
+  "mann": {
+   "jacke": "gruen",
+   "haare": "keine",
+   "bart": true,
+   "haarfarbe": "schwarz",
+   "stimme": 0.9
+  },
+  "frau": {
+   "jacke": "orange",
+   "haare": "lang",
+   "haarfarbe": "schwarz",
+   "haut": "#a9714b",
+   "hose": "blau",
+   "stimme": 1.1
+  },
+  "kind": {
+   "jacke": "rot",
+   "haare": "locken",
+   "haarfarbe": "braun",
+   "hose": "blau",
+   "groesse": "kind",
+   "stimme": 1.28
+  }
+ },
+ "szenen": [
+  {
+   "text": "In this town, it rains only on *grumpy* people.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schuettelt",
+     "gefuehl": "wuetend",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0,
+      0,
+      2.2
+     ],
+     "mass": 2.0,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "Smile, and you stay completely dry.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "The bus driver sells *towels*. Business is great.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "You can tell who missed breakfast.",
+   "ort": "kueche",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.2,
+      0
+     ]
+    },
+    {
+     "was": "wolke",
+     "wo": [
+      0,
+      0,
+      2.0
+     ],
+     "mass": 1.4
+    }
+   ]
+  },
+  {
+   "text": "Me? I am never grumpy. I have a yellow umbrella anyway.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      0.7,
+      -0.1,
+      0.8
+     ],
+     "mass": 1.8
+    }
+   ]
+  },
+  {
+   "text": "I keep it just in *case*.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "psst",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Until one morning, my cat knocked over my cocoa.",
+   "ort": "kueche",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "tisch",
+     "wo": [
+      0.75,
+      0.1,
+      0
+     ]
+    },
+    {
+     "was": "katze",
+     "wo": [
+      -0.7,
+      -0.1,
+      0
+     ],
+     "mass": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Then my sock got wet. Then I missed the *bus*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "geht",
+     "gefuehl": "wuetend",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "A tiny cloud found me. Then a bigger one.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "wolke",
+     "wo": [
+      0,
+      0,
+      2.3
+     ],
+     "mass": 2.2,
+     "bewegt": "wackelt"
+    }
+   ]
+  },
+  {
+   "text": "I opened my umbrella. It had *holes*.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "regenschirm",
+     "wo": [
+      0.7,
+      -0.1,
+      0.8
+     ],
+     "mass": 1.8
+    }
+   ]
+  },
+  {
+   "text": "You look like a wet dog, said a little girl.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "wuetend",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ],
+   "sagt": "kind"
+  },
+  {
+   "text": "She was right. I tried not to laugh.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "neutral",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "But then I *barked* like a dog.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "gefuehl": "schlau",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "She laughed so hard, she snorted.",
+   "ort": "park",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "That's when I realized: my cloud can't stand a *giggle*!",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "schock",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ],
+   "wendung": true
+  },
+  {
+   "text": "Poof. Gone. Sun on my head.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Now we bark at every cloud in town.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "links",
+     "blick": "vorne"
+    },
+    {
+     "wer": "mann",
+     "tut": "tanzt",
+     "gefuehl": "froh",
+     "wo": "rechts",
+     "blick": "vorne"
+    }
+   ]
+  },
+  {
+   "text": "Because in this town, it rains only on grumpy people, until somebody",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte",
+     "blick": "vorne"
+    }
+   ]
+  }
+ ]
+}

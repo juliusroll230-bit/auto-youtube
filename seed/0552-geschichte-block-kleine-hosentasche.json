@@ -1,0 +1,135 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "geschichte-block-kleine-hosentasche",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Wofür ist die winzige Tasche in deiner Jeans? 👖",
+ "description": "Blockwelt: Die kleine Tasche war nie für Münzen gedacht. Szene nachgespielt, die Fakten sind echt.\n\n#mode #jeans #geschichte #wissen #shorts",
+ "tags": [
+  "mode",
+  "jeans",
+  "geschichte",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Was steckt gerade in deiner kleinen Tasche?",
+ "thumb_text": [
+  "Zu klein? | Nicht damals",
+  "Für Münzen? Nein"
+ ],
+ "ende": "loop",
+ "trend": "Warum …?",
+ "quellen": [
+  "https://www.artofmanliness.com/style/clothing/jeans-little-pocket/",
+  "https://www.rd.com/?p=255893"
+ ],
+ "segments": [
+  {
+   "text": "Warum hat deine Jeans eine *winzige* Tasche?",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "👖"
+   }
+  },
+  {
+   "text": "Na für *Münzen*, ist doch klar!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "winkt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Falsch. Sie ist viel älter als dein Taschengeld.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "🪙"
+   }
+  },
+  {
+   "text": "Vor über 100 Jahren hing die Uhr der Männer an einer *Kette*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "dorf",
+    "objekt": "⌚",
+    "text": "Taschenuhr"
+   }
+  },
+  {
+   "text": "Beim Arbeiten schlug sie überall an.",
+   "szene": {
+    "typ": "figur",
+    "ort": "feld",
+    "gefuehl": "angst",
+    "aktion": "schockiert",
+    "objekt": "⛏️"
+   }
+  },
+  {
+   "text": "Im Bergwerk war das Glas schnell kaputt.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "nacht",
+    "objekt": "💥",
+    "text": "Knacks"
+   }
+  },
+  {
+   "text": "Doch dann bekam die Hose ein eigenes *Versteck*. Für wen?",
+   "szene": {
+    "typ": "figur",
+    "ort": "dorf",
+    "gefuehl": "freude",
+    "aktion": "zeigt",
+    "objekt": "👖"
+   }
+  },
+  {
+   "text": "Aber dann zog die Uhr ans Handgelenk. Wieso blieb die Tasche?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "stadt",
+    "objekt": "⌚",
+    "text": "Warum?"
+   }
+  },
+  {
+   "text": "Weil eine Jeans einfach so aussehen muss.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "👖"
+   }
+  },
+  {
+   "text": "Greif mal rein und frag dich",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "staunen",
+    "aktion": "steht",
+    "objekt": "🤔"
+   }
+  }
+ ]
+}

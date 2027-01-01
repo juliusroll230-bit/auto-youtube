@@ -1,0 +1,132 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "fakten-block-koala-abdruck",
+ "niche": "Fakten",
+ "accent": "#ffe14d",
+ "title": "Warum hat ein Koala Fingerabdrücke wie du? 🐨",
+ "description": "Blockwelt: Unter der Lupe sehen sie deinen erstaunlich ähnlich. Szene nachgespielt, die Fakten sind echt.\n\n#tiere #koala #fakten #wissen #shorts",
+ "tags": [
+  "tiere",
+  "koala",
+  "fakten",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Welches Tier hat deiner Meinung nach noch Hände wie wir?",
+ "thumb_text": [
+  "Wessen Finger | ist das?",
+  "Fast wie du"
+ ],
+ "ende": "loop",
+ "quellen": [
+  "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+  "https://digital.library.adelaide.edu.au/dspace/handle/2440/5433"
+ ],
+ "segments": [
+  {
+   "text": "Warum hat dein Daumen einen *Doppelgänger* im Baum?",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🐨"
+   }
+  },
+  {
+   "text": "Ein Koala? So was haben doch nur *Menschen*!",
+   "szene": {
+    "typ": "zwei",
+    "ort": "wald",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "cool",
+     "aktion": "steht"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Auch Schimpansen und Gorillas haben welche.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "wald",
+    "objekt": "🦍",
+    "text": "Auch die"
+   }
+  },
+  {
+   "text": "Aber der Koala ist viel weiter entfernt verwandt.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🌳"
+   }
+  },
+  {
+   "text": "Er trägt sein Kind sogar im *Beutel*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "wald",
+    "objekt": "🐨",
+    "text": "Beutel"
+   }
+  },
+  {
+   "text": "Unter dem Mikroskop sehen die Linien verblüffend ähnlich aus.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "labor",
+    "objekt": "🔬",
+    "text": "Linien"
+   }
+  },
+  {
+   "text": "Aber dann wird es seltsam: Wozu braucht ein Koala die?",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "wald",
+    "objekt": "👆",
+    "text": "Wozu?"
+   }
+  },
+  {
+   "text": "Forscher vermuten: zum feinen Greifen und Prüfen von *Blättern*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "wald",
+    "objekt": "🍃",
+    "text": "Greifen"
+   }
+  },
+  {
+   "text": "Die Natur kam zweimal auf dieselbe Idee.",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "💡"
+   }
+  },
+  {
+   "text": "Schau auf deinen Daumen und frag dich",
+   "szene": {
+    "typ": "figur",
+    "ort": "wald",
+    "gefuehl": "cool",
+    "aktion": "zeigt",
+    "objekt": "👍"
+   }
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "datei": "hauptkanal-0017-saudi-ohne-fluss",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dieses Land hat keinen einzigen Fluss",
+ "titel_b": "Welches große Land hat gar keinen Fluss?",
+ "beschreibung": "Saudi-Arabien ist das größte Land ohne dauerhaften Fluss. Wasser kommt aus dem Grund und aus Anlagen, die Meerwasser entsalzen. Manchmal füllen Regen Trockentäler kurz mit Wasser. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "saudiarabien",
+  "wüste",
+  "erdkunde",
+  "wasser",
+  "länder"
+ ],
+ "frage": "Wie viel Wasser trinkst du am Tag?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Welches Land hat keinen einzigen *Fluss*?"
+ },
+ "quellen": [
+  "https://www.worldatlas.com/articles/are-there-any-rivers-in-saudi-arabia.html",
+  "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_without_rivers"
+ ],
+ "schnitte": [
+  {
+   "text": "Dieses riesige Land hat keinen *Fluss*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "wackeln"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.0,
+     "effekt": "drehen"
+    }
+   ]
+  },
+  {
+   "text": "Ist es ein kleines *Inselchen*?",
+   "hintergrund": "orange",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "fragen",
+    "shirt": "blau",
+    "x": -0.2
+   },
+   "dinge": [
+    {
+     "name": "fragezeichen",
+     "ort": [
+      0.3,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "huepfen"
+    }
+   ]
+  },
+  {
+   "text": "Nein, es ist *Saudi-Arabien*.",
+   "hintergrund": "gelb",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "erschrecken",
+    "shirt": "blau",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.35,
+     "effekt": "fallen",
+     "farbe": "gelb"
+    }
+   ]
+  },
+  {
+   "text": "Fast sechsmal so groß wie *Deutschland*.",
+   "vorlage": "vergleich",
+   "hintergrund": "tuerkis",
+   "ding": "kugel",
+   "ding2": "kugel",
+   "farbe": "gelb"
+  },
+  {
+   "text": "Woher trinken die Menschen dann?",
+   "vorlage": "verfolgung",
+   "hintergrund": "lila",
+   "ding": "kugel",
+   "farbe": "blau",
+   "typ": "frau",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Aus dem tiefen *Untergrund*.",
+   "vorlage": "winzig",
+   "hintergrund": "dunkel",
+   "ding": "berg",
+   "farbe": "braun",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Und aus dem *Meer*.",
+   "vorlage": "ueberschuettet",
+   "hintergrund": "blau",
+   "ding": "kugel",
+   "farbe": "blau",
+   "typ": "frau",
+   "shirt": "gruen"
+  },
+  {
+   "text": "Dort wird das Salz herausgeholt.",
+   "hintergrund": "blau",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.5,
+     "effekt": "zittern",
+     "farbe": "weiss"
+    }
+   ]
+  },
+  {
+   "text": "Aber dann regnet es einmal richtig.",
+   "vorlage": "riese",
+   "hintergrund": "tuerkis",
+   "ding": "kugel",
+   "farbe": "blau",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Plötzlich füllen sich trockene *Täler*.",
+   "vorlage": "aufprall",
+   "hintergrund": "gruen",
+   "ding": "berg",
+   "farbe": "braun",
+   "typ": "mann",
+   "shirt": "blau"
+  },
+  {
+   "text": "Und du drehst den Hahn auf und fragst:",
+   "vorlage": "tanz",
+   "hintergrund": "orange",
+   "organ": "gehirn",
+   "typ": "frau"
+  }
+ ]
+}

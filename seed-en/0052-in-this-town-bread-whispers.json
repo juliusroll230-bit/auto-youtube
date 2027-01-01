@@ -1,0 +1,204 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "en-in-this-town-bread-whispers",
+ "niche": "Witz",
+ "accent": "#ffe14d",
+ "title": "In this town, fresh bread whispers 🍞",
+ "description": "Warm bread tells one secret before it cools down. Mine was about my dad. A made-up story from the block world.\n\n#inthistown #story #animation #shorts #bread #bakery #family #cozy",
+ "tags": [
+  "in this town",
+  "story",
+  "animation",
+  "shorts",
+  "bread",
+  "bakery",
+  "family",
+  "cozy"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "What would your bread whisper?",
+ "thumb_text": [
+  "Listen fast | it cools",
+  "A warm secret"
+ ],
+ "ende": "loop",
+ "format": "stadt",
+ "trend": "In this town (rule world)",
+ "quelle": "idee-bread-whispers",
+ "colors": [
+  "#1e2f6b",
+  "#b7c6ff"
+ ],
+ "segments": [
+  {
+   "text": "In this town, fresh bread *whispers*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "🍞",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "You have 1 minute before it cools.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "⏱️",
+    "text": "1 minute"
+   }
+  },
+  {
+   "text": "The baker wears earmuffs all day.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "stadt",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "freude",
+     "aktion": "zeigt"
+    }
+   }
+  },
+  {
+   "text": "Me? I only buy the *end* piece.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "winkt",
+    "objekt": "🥖"
+   }
+  },
+  {
+   "text": "I hold it to my ear. Huss. Huss. *Huss*.",
+   "szene": {
+    "typ": "figur",
+    "ort": "stadt",
+    "gefuehl": "freude",
+    "aktion": "rennt",
+    "objekt": "🥖"
+   }
+  },
+  {
+   "text": "Mine always talks about weather.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "☁️",
+    "text": "Rain again"
+   }
+  },
+  {
+   "text": "Until one morning, it said my dad's name.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "angst",
+    "aktion": "zittert",
+    "objekt": "🍞"
+   }
+  },
+  {
+   "text": "He misses *singing*, it whispered.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "traurig",
+    "aktion": "steht",
+    "zweite": {
+     "farbe": "rot",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "My dad? My dad never sings.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "haus",
+    "objekt": "🎵",
+    "text": "Really?"
+   }
+  },
+  {
+   "text": "I asked him. He turned *red*.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "neutral",
+    "aktion": "denkt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "angst",
+     "aktion": "zittert"
+    }
+   }
+  },
+  {
+   "text": "That's when I realized: bread only says what we *don't*!",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "objekt": "💡",
+    "kamera": "nah"
+   }
+  },
+  {
+   "text": "So I sang first. Very badly.",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "🎤"
+   }
+  },
+  {
+   "text": "He laughed, and then he sang too.",
+   "szene": {
+    "typ": "zwei",
+    "ort": "haus",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "zweite": {
+     "farbe": "gruen",
+     "gefuehl": "freude",
+     "aktion": "jubelt"
+    }
+   }
+  },
+  {
+   "text": "Now our bread has nothing to *tell*.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "haus",
+    "objekt": "🍞",
+    "text": "Quiet"
+   }
+  },
+  {
+   "text": "Because in this town, fresh bread whispers, unless you",
+   "szene": {
+    "typ": "figur",
+    "ort": "haus",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "🍞",
+    "kamera": "nah"
+   }
+  }
+ ]
+}

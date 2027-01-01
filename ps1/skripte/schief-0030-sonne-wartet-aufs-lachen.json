@@ -1,0 +1,416 @@
+{
+ "datei": "schief-0030-sonne-wartet-aufs-lachen",
+ "titel": "Hier geht die Sonne erst auf, wenn jemand lacht 🌅",
+ "titel_b": "Was wäre, wenn die Sonne auf dein Lachen wartet? 🌅",
+ "anfang_b": {
+  "satz": "Wann hast du zuletzt richtig *gelacht*?"
+ },
+ "beschreibung": "Wen würdest du morgens zum Lachen bringen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "sonne",
+  "lachen",
+  "morgen"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "mint",
+ "frage": "Wen würdest du morgens zum Lachen bringen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt geht die *Sonne* erst auf, wenn jemand lacht.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schaut",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "neutral"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "blop"
+  },
+  {
+   "text": "Bis dahin ist es stockdunkel.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "erschrickt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "leute": 1,
+   "licht": "nacht"
+  },
+  {
+   "text": "Der Bäcker erzählt Witze um *fünf* Uhr früh.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "klatscht",
+     "wo": [
+      0,
+      0.5
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Meistens klappt es beim dritten Witz.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "jubelt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 2,
+   "klang": "zauber"
+  },
+  {
+   "text": "Ich? Ich lache nie. Ich schlafe gern lang.",
+   "ort": "schule",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "schlau"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Ich halte mir sogar die *Ohren* zu.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Huss. Huss. *Huss*.",
+   "ort": "park",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "wind"
+  },
+  {
+   "text": "Bis eines Morgens niemand mehr lachte.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Der Bäcker hatte keine Witze mehr.",
+   "ort": "laden",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Eine Stunde. Zwei Stunden. Drei. Alles blieb *schwarz*.",
+   "ort": "platz",
+   "kamera": "oben",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "sitzt",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "dinge": [
+    {
+     "was": "uhr",
+     "wo": [
+      0.9,
+      0.2,
+      0
+     ],
+     "mass": 1.5,
+     "bewegt": "dreht"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "„Nur du kannst uns noch retten!“",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zeigt",
+     "wo": "rechts",
+     "gefuehl": "schock",
+     "blick": "links"
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "links",
+     "gefuehl": "traurig"
+    }
+   ],
+   "sagt": "mann",
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Ich? Ausgerechnet ich?",
+   "ort": "strasse",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Da schlug ich mir den Zeh am *Eimer*.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "effekt": "kopfueber",
+   "klang": "knarz",
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Ich hüpfte, jaulte und fiel in die Brötchen.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "schock"
+    },
+    {
+     "wer": "koch",
+     "tut": "klatscht",
+     "wo": [
+      1.0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Da wurde mir klar: Man muss nicht lustig *reden*, man muss nur stolpern!",
+   "ort": "laden",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "wendung": true,
+   "leute": 0
+  },
+  {
+   "text": "Die ganze Stadt lachte, und die Sonne schoss hoch.",
+   "ort": "platz",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "jubelt",
+     "wo": [
+      -0.7,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "mann",
+     "tut": "jubelt",
+     "wo": [
+      0.7,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 4,
+   "klang": "zauber",
+   "effekt": "konfetti"
+  },
+  {
+   "text": "Jetzt stolpere ich jeden Morgen extra.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "tanzt",
+     "wo": "mitte",
+     "gefuehl": "schlau"
+    }
+   ],
+   "leute": 3
+  },
+  {
+   "text": "In dieser Stadt geht die Sonne erst auf, wenn jemand lacht, also bitte",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 1
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "stil": "cartoon",
+ "welt": "block",
+ "slug": "technik-block-striche-f-j",
+ "niche": "Erklären",
+ "accent": "#ffe14d",
+ "title": "Warum haben F und J einen kleinen Strich? ⌨️",
+ "description": "Blockwelt-Technik: Zwei Tasten fühlen sich anders an als alle anderen. Szene nachgespielt, die Fakten sind echt.\n\n#technik #tastatur #computer #wissen #shorts",
+ "tags": [
+  "technik",
+  "tastatur",
+  "computer",
+  "wissen",
+  "shorts"
+ ],
+ "figur": {
+  "farbe": "blau"
+ },
+ "stimmung": "neugierig",
+ "frage": "Schreibst du mit zwei Fingern oder mit zehn?",
+ "thumb_text": [
+  "Zwei Tasten | mit Knubbel",
+  "Fühl mal F"
+ ],
+ "ende": "loop",
+ "format": "technik",
+ "trend": "Warum …?",
+ "quellen": [
+  "https://www.techbook.de/pc-mac/hardware/f-und-j-auf-der-tastatur-striche-bedeutung",
+  "https://www.mentalfloss.com/article/623391/reason-for-bumps-on-computer-keys"
+ ],
+ "segments": [
+  {
+   "text": "*2* Tasten haben bei dir einen Strich. Warum?",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "staunen",
+    "aktion": "zeigt",
+    "objekt": "⌨️"
+   }
+  },
+  {
+   "text": "Ist die Tastatur *kaputt*?",
+   "szene": {
+    "typ": "zwei",
+    "ort": "buero",
+    "gefuehl": "staunen",
+    "aktion": "schockiert",
+    "zweite": {
+     "farbe": "gelb",
+     "gefuehl": "neutral",
+     "aktion": "zeigt"
+    }
+   },
+   "sagt": "zweite"
+  },
+  {
+   "text": "Nein, der Strich ist für deine Finger.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "☝️"
+   }
+  },
+  {
+   "text": "Leg beide Zeigefinger blind auf diese *2* Tasten.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "neutral",
+    "aktion": "steht",
+    "objekt": "⌨️"
+   }
+  },
+  {
+   "text": "Links spürst du *F*, rechts spürst du J.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "buero",
+    "objekt": "🤚",
+    "text": "F | J"
+   }
+  },
+  {
+   "text": "Aber wozu? Du siehst die Tasten doch.",
+   "szene": {
+    "typ": "raetsel",
+    "ort": "buero",
+    "objekt": "👀",
+    "text": "Wozu?"
+   }
+  },
+  {
+   "text": "Genau das sollst du beim Schreiben nicht.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "neutral",
+    "aktion": "zeigt",
+    "objekt": "🙈"
+   }
+  },
+  {
+   "text": "Von dort finden alle zehn Finger ihre Plätze.",
+   "szene": {
+    "typ": "objekt",
+    "ort": "buero",
+    "objekt": "🖐️",
+    "text": "10 Finger"
+   }
+  },
+  {
+   "text": "So schreibst du, ohne hinzusehen.",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "freude",
+    "aktion": "jubelt",
+    "objekt": "📄"
+   }
+  },
+  {
+   "text": "Und dein Finger sucht und fragt",
+   "szene": {
+    "typ": "figur",
+    "ort": "buero",
+    "gefuehl": "cool",
+    "aktion": "winkt",
+    "objekt": "⌨️"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1174 @@
+{
+ "datei": "schief-0031-danke-leuchtet",
+ "titel": "Hier leuchtet jedes Danke wie eine Laterne 🏮",
+ "titel_b": "Was wäre, wenn dein Danke leuchten würde? 🏮",
+ "anfang_b": {
+  "satz": "Wem hast du heute noch nicht *gedankt*?"
+ },
+ "beschreibung": "Wessen Laterne würde bei dir heute leuchten?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "danke",
+  "licht",
+  "oma"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "mint",
+ "frage": "Wessen Laterne würde bei dir heute leuchten?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "koch": {
+   "jacke": "weiss",
+   "hose": "#6b5a78",
+   "hut": "koch",
+   "bart": true,
+   "haarfarbe": "#6b3a24",
+   "dick": true,
+   "stimme": 0.92
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "frau": {
+   "jacke": "#4f8f5a",
+   "hose": "#4a3b32",
+   "haut": "#c98a5e",
+   "haarfarbe": "schwarz",
+   "haare": "lang",
+   "stimme": 1.08
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt wird jedes *Danke* zu einer Laterne.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "frau",
+     "tut": "klatscht",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      1.26,
+      0.1,
+      0.5
+     ],
+     "bewegt": "huepft",
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.57
+    }
+   ],
+   "leute": 0,
+   "klang": "zauber",
+   "licht": "abend"
+  },
+  {
+   "text": "Nachts schweben sie über den Dächern.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schaut",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.84,
+      0.3,
+      1.8
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.5
+    },
+    {
+     "wo": [
+      -1.68,
+      0.5,
+      2.0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.43
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Höfliche Leute brauchen keine Lampen.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "koch",
+     "tut": "jubelt",
+     "wo": [
+      0,
+      0.5
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      1.26,
+      0,
+      0.9
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.5
+    }
+   ],
+   "leute": 0,
+   "licht": "abend"
+  },
+  {
+   "text": "Herr Grau sagt nie danke. Bei ihm ist es *dunkel*.",
+   "ort": "schule",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "steht",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "dumpf"
+  },
+  {
+   "text": "Ich? Ich brauche keine. Ich habe eine *Taschenlampe*.",
+   "ort": "park",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": "mitte",
+     "gefuehl": "schlau"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Warum soll ich danken? Die Batterie ist neu.",
+   "ort": "park",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": "mitte",
+     "gefuehl": "schlau"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Bis eines Abends meine Batterie leer war.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "knarz"
+  },
+  {
+   "text": "Ich stand allein im *Dunkeln*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      0,
+      0
+     ],
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "wind"
+  },
+  {
+   "text": "Da kam die Oma mit dem Korb vorbei.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "traegt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "neutral",
+     "blick": "rechts"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      1.26,
+      -0.1,
+      1.4
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.43
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Sie leuchtete mir bis vor die Tür.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "zeigt",
+     "wo": [
+      0.6,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "wo": [
+      -0.6,
+      0
+     ],
+     "gefuehl": "neutral"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      1.26,
+      -0.1,
+      1.4
+     ],
+     "bewegt": "wackelt",
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.43
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "„Nichts zu danken“, sagte sie und wollte gehen.",
+   "ort": "platz",
+   "kamera": "halb",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "sagt": "oma",
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Mein Hals wurde ganz *trocken*.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "schock"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Nur ein kleines Wort. Fünf Buchstaben.",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "wo": "mitte",
+     "gefuehl": "traurig"
+    }
+   ],
+   "leute": 0,
+   "licht": "nacht"
+  },
+  {
+   "text": "Da wurde mir klar: Man sagt es nicht fürs Licht, sondern für den *Menschen*!",
+   "ort": "platz",
+   "kamera": "nah",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "wendung": true,
+   "leute": 0
+  },
+  {
+   "text": "Danke, Oma!",
+   "ort": "platz",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "wo": [
+      0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0,
+      0,
+      1.9
+     ],
+     "bewegt": "huepft",
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.72
+    }
+   ],
+   "leute": 0,
+   "klang": "zauber",
+   "effekt": "konfetti",
+   "licht": "nacht"
+  },
+  {
+   "text": "Die Laterne war so groß wie ihr Haus.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "schaut",
+     "wo": [
+      -0.4,
+      0
+     ],
+     "gefuehl": "schock"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      0.56,
+      0.4,
+      2.0
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 1.04
+    }
+   ],
+   "leute": 3,
+   "licht": "nacht"
+  },
+  {
+   "text": "Jetzt danke ich sogar dem Bäcker.",
+   "ort": "laden",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": [
+      -0.5,
+      0
+     ],
+     "gefuehl": "froh"
+    },
+    {
+     "wer": "koch",
+     "tut": "klatscht",
+     "wo": [
+      0.6,
+      0.3
+     ],
+     "gefuehl": "froh"
+    }
+   ],
+   "leute": 0
+  },
+  {
+   "text": "In dieser Stadt wird jedes Danke zu einer Laterne, besonders wenn du",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "wo": "mitte",
+     "gefuehl": "froh"
+    }
+   ],
+   "dinge": [
+    {
+     "wo": [
+      1.26,
+      0.1,
+      0.9
+     ],
+     "teile": [
+      {
+       "form": "kugel",
+       "pos": [
+        0,
+        0,
+        0.55
+       ],
+       "groesse": [
+        0.9,
+        0.9,
+        0.8
+       ],
+       "farbe": "orange",
+       "leuchtet": true
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.99
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0.12
+       ],
+       "groesse": [
+        0.45,
+        0.45,
+        0.12
+       ],
+       "farbe": "rot"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        1.17
+       ],
+       "groesse": [
+        0.05,
+        0.05,
+        0.26
+       ],
+       "farbe": "schwarz"
+      },
+      {
+       "form": "zylinder",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "groesse": [
+        0.08,
+        0.08,
+        0.14
+       ],
+       "farbe": "gelb"
+      }
+     ],
+     "groesse": 0.5
+    }
+   ],
+   "leute": 1,
+   "licht": "abend"
+  }
+ ]
+}
