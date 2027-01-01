@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 
 import push
+import stimmen
 import store
 
 URL = "https://api.elevenlabs.io/v1/user/subscription"
@@ -30,6 +31,28 @@ def _fragen(key):
 
 def faellig(jetzt=None):
     return (jetzt or time.time()) - store.read(DATEI, {}).get("versucht", 0) > ALLE
+
+
+_probe = 0
+
+
+def netz_zurueck(key, jetzt=None):
+    """War ElevenLabs „nicht erreichbar“ (Server ohne Internet), alle 5 Minuten kostenlos nachfragen und die Störung dann wegnehmen.
+    Sonst bleibt die Zentrale bis zu einem Tag rot, obwohl das Netz längst wieder da ist."""
+    global _probe
+    jetzt = jetzt or time.time()
+    if not key or jetzt - _probe < 300 or "nicht erreichbar" not in stimmen.ausgefallen(86400) or stimmen.ausgefallen(300):
+        return False
+    _probe = jetzt
+    try:
+        _fragen(key)
+    except urllib.error.HTTPError as e:
+        if e.code >= 500:          # der Dienst selbst ist gestört
+            return False
+    except (OSError, ValueError):
+        return False
+    stimmen.ausfall("")
+    return True
 
 
 def vergessen():
