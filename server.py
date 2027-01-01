@@ -1825,6 +1825,8 @@ def durchblick_worker():
                 elevenlabs.aufraeumen()
             if guthaben.faellig():
                 guthaben.pruefen()
+            if guthaben.netz_zurueck(store.config().get("eleven_key")):
+                store.log("ok", "ElevenLabs ist wieder erreichbar.", agent="publisher")
             if time.time() - last_stats > 3 * 3600:
                 last_stats = time.time()
                 neues = gewinner.messen(pc_aufrufe)
