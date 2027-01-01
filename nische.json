@@ -188,6 +188,13 @@
    "welt": "Blockwelt"
   },
   {
+   "title": "Warum fliegen Raketen nicht gerade nach oben? 🚀",
+   "views": 1270,
+   "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
+   "skript": "seed/0504-technik-block-rakete-kurve.json",
+   "welt": "Blockwelt"
+  },
+  {
    "title": "In dieser Stadt wächst dein Haus, wenn du lachst 🏠",
    "views": 1212,
    "typ": "Trend-Witz",
@@ -199,13 +206,6 @@
    "views": 1210,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0498-erklaer-block-weinen-weltall.json",
-   "welt": "Blockwelt"
-  },
-  {
-   "title": "Warum fliegen Raketen nicht gerade nach oben? 🚀",
-   "views": 1186,
-   "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
-   "skript": "seed/0504-technik-block-rakete-kurve.json",
    "welt": "Blockwelt"
   },
   {
@@ -246,18 +246,18 @@
    "skript": "seed/0500-erklaer-block-ananas.json"
   },
   {
+   "slug": "technik-block-rakete-kurve",
+   "title": "Warum fliegen Raketen nicht gerade nach oben? 🚀",
+   "views": 1270,
+   "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
+   "skript": "seed/0504-technik-block-rakete-kurve.json"
+  },
+  {
    "slug": "erklaer-block-weinen-weltall",
    "title": "Was passiert, wenn du im Weltall weinst? 😢",
    "views": 1210,
    "typ": "Erklärvideo: Was passiert, wenn",
    "skript": "seed/0498-erklaer-block-weinen-weltall.json"
-  },
-  {
-   "slug": "technik-block-rakete-kurve",
-   "title": "Warum fliegen Raketen nicht gerade nach oben? 🚀",
-   "views": 1186,
-   "typ": "Erklärvideo: Technik-Warum (3D-Modell)",
-   "skript": "seed/0504-technik-block-rakete-kurve.json"
   },
   {
    "slug": "erklaert-block-fingerknacken",
@@ -309,6 +309,6 @@
    "skript": "seed/0495-erklaert-block-achterbahn-bauch.json"
   }
  ],
- "updated_at": "2027-01-01T17:31:02+00:00",
+ "updated_at": "2027-01-01T23:46:41+00:00",
  "hinweis": "Grob: öffentliche Aufrufe nach ca. 1 Tag, Median je Gruppe. Faktor 1,3 = 30 % mehr als der Kanal-Median. Erst ab 3 Videos je Gruppe gelistet. Genauer: Zentrale > Nischen-Kompass."
 }
