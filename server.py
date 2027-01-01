@@ -333,7 +333,7 @@ def render_short(spec):
     if getattr(voice, "error", None):
         store.log("warn", f"{voice.error}. Dieses Video spricht die eingebaute Stimme.", agent="sprecher")
         if getattr(voice, "name", "") == "ElevenLabs":
-            stimme_ausfall(voice.error, "Der Hauptkanal spricht so lange mit der Ersatz-Stimme, die neuen Kanäle warten.")
+            stimme_ausfall(voice.error, "Der Hauptkanal spricht so lange mit der Ersatz-Stimme.")
     if total and total <= videocheck.MAX_SECONDS and spec.get("laenge") != "lang":
         # Video-Prüfung (seit 28.11.2026, Idee aus contentskills): Format, Lautheit, Stille, schwarze/stehende Bilder.
         # Hochgeladen wird trotzdem, das Ergebnis steht am Upload (look["pruefung"]) und in der Zentrale.
@@ -1790,7 +1790,7 @@ def serverbau_worker():
                         store.log("ok", f"{serverbau.name(kanal)}: Video fertig, {sk['titel']}" + (f" (wartet auf dich: {r['hinweis']})" if r.get("hinweis") else ""), agent="studio")
                     elif r.get("wartet"):
                         store.log("warn", f"{serverbau.name(kanal)} wartet: {r['fehler']}. In einer Stunde versucht es die App wieder.", agent="sprecher")
-                        stimme_ausfall(r["fehler"], "Die neuen Kanäle warten, bis die Stimme wieder geht.")
+                        stimme_ausfall(r["fehler"], "Bei leerem Guthaben spricht die eingebaute Stimme, sonst warten die neuen Kanäle.")
                     else:
                         store.log("warn", f"{serverbau.name(kanal)}: {sk['datei']} ging nicht: {r.get('fehler')}", agent="studio")
         except Exception as e:  # noqa: BLE001
@@ -3755,7 +3755,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, antwort)
             except elevenlabs.Wartet as e:
                 stimme_ausfall(str(e), "Die Videos vom PC warten, bis die Stimme wieder geht.")
-                return self.send(503, {"ok": False, "fehler": f"{e}. Das Video wartet, die Ersatz-Stimme spricht hier nie."})
+                return self.send(503, {"ok": False, "fehler": f"{e}. Das Video wartet."})
             except (ValueError, TypeError) as e:
                 return self.send(400, {"ok": False, "fehler": str(e)[:200]})
         if not self.adresse_ok():

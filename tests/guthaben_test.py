@@ -63,7 +63,7 @@ assert s["reicht"] and s["je_tag"] == 2000 and s["text"].endswith("das reicht.")
 s = lies(2.5, 100000)
 assert s["reicht"] is False and guthaben.knapp(s) and "leer" in s["text"] and not meldungen
 s = lies(4, 110000)
-assert len(meldungen) == 1 and meldungen[0][0] == f"guthaben:tempo:{NEU}" and "warten die neuen Kanäle" in meldungen[0][1]
+assert len(meldungen) == 1 and meldungen[0][0] == f"guthaben:tempo:{NEU}" and "spricht die eingebaute Stimme" in meldungen[0][1]
 
 # Unter 15 % eigene Meldung, kurz vor dem neuen Guthaben keine mehr
 lies(5, 120000)

@@ -1,7 +1,7 @@
 """Wie viel Stimme ist noch da? (seit 24.12.2026)
 
-Liest alle 6 Stunden das Guthaben bei ElevenLabs und rechnet aus, ob es bis zum nächsten Monat reicht. Ist es leer, bauen die neuen
-Kanäle keine Videos mehr (stimmen.PC), darum warnt die App vorher aufs Handy. Nur lesen, das kostet kein Guthaben.
+Liest alle 6 Stunden das Guthaben bei ElevenLabs und rechnet aus, ob es bis zum nächsten Monat reicht. Ist es leer, spricht überall die
+eingebaute Stimme (stimmen.leer), darum warnt die App vorher aufs Handy. Nur lesen, das kostet kein Guthaben.
 Der Schlüssel braucht dafür bei „User“ das Recht „Read“. Er steht nie in guthaben.json, in Meldungen oder Logs.
 """
 import datetime as dt
@@ -140,4 +140,4 @@ def pruefen(jetzt=None):
         return
     art = "leer" if s["prozent"] < WENIG else "tempo" if s.get("reicht") is False and s["tage"] >= SICHER else ""
     if art:
-        push.alert(f"guthaben:{art}:{s['neu_am']}", f"Stimmen-Guthaben: {s['text']} Ist es leer, warten die neuen Kanäle auf das nächste.", tag="microphone")
+        push.alert(f"guthaben:{art}:{s['neu_am']}", f"Stimmen-Guthaben: {s['text']} Ist es leer, spricht die eingebaute Stimme, bis das neue kommt.", tag="microphone")
