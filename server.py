@@ -4797,6 +4797,7 @@ def main():
     if neu or online:
         store.log("warn", f"Sicherung zurückgespielt: {len(neu)} geplante Videos fehlen, Server und PC liefern sie neu. {len(online)} sind wahrscheinlich schon online und kommen nicht noch einmal.")
     elevenlabs.MERKEN = store.path("stimmen")
+    elevenlabs.DARF_GEFUEHL = guthaben.gefuehl_drin
     ki.CHANNELS_SOURCE = lambda: (LAST.get("ablauf") or {}).get("kanaele", [])
     ki.EXECUTOR = safe_run
     ki.ASK = ki_ask
