@@ -114,6 +114,16 @@ def stand():
     return {**aus, "leer_am": int(leer), "text": f"{text} Bei {_zahl(aus['je_tag'])} am Tag ist es am {_tag(leer)} leer.{wann}"}
 
 
+def gefuehl_drin(jetzt=None):
+    """Reicht das Guthaben auch für die teurere Stimme mit Gefühl? Nur wenn nach dem Tempo der letzten Tage bis zum neuen Guthaben
+    noch ein Fünftel übrig bliebe. Ohne Messung: nein."""
+    s = stand()
+    if not s.get("je_tag") or not s.get("neu_am"):
+        return False
+    tage = max(0.0, (s["neu_am"] - (jetzt or time.time())) / 86400)
+    return s["prozent"] >= WENIG and s["rest"] > 1.2 * s["je_tag"] * tage
+
+
 def knapp(s):
     """Muss jemand etwas tun? Für die Farbe im Baukasten."""
     return s.get("reicht") is False or s.get("prozent", 100) < WENIG
