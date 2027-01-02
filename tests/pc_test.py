@@ -79,7 +79,7 @@ echt = os.environ["DURCHBLICK_SCHLUESSEL"]
 os.environ["DURCHBLICK_SCHLUESSEL"] = "falsch"
 assert stimme.fragen("/api/pc/stand", b"{}")[0] == 401 and stimme.fragen("/api/pc/stimme", b"{}")[0] == 401
 os.environ["DURCHBLICK_SCHLUESSEL"] = echt
-# ElevenLabs nur mit Schlüssel, passendem Kanal und Stecker; geht es nicht, wartet das Video, die Ersatz-Stimme spricht nie (Julius 23.12.2026)
+# ElevenLabs nur mit Schlüssel, passendem Kanal und Stecker; geht es nicht, wartet das Video, nur bei leerem Guthaben spricht Piper
 import elevenlabs, numpy as np
 rufe, piper = [], []
 el_echt, pi_echt = elevenlabs.speak, pc_stimme._piper
@@ -103,7 +103,9 @@ def leer(*a, **k):
     if len(rufe) == 2: raise elevenlabs.Wartet("ElevenLabs: Guthaben leer")
     return np.full(24000, 0.3, np.float32)
 rufe.clear(); elevenlabs.speak = leer
-assert wartet({"eleven_key": "k"}) == "ElevenLabs: Guthaben leer" and len(rufe) == 2 and len(piper) == 3
+assert pc_stimme.sprechen(frage, None, {"eleven_key": "k"}) == {"piper": True} and len(rufe) == 2 and len(piper) == 4   # Guthaben leer: Piper (01.01.2027)
+import stimmen
+stimmen.ausfall("")
 elevenlabs.speak, pc_stimme._piper = el_echt, pi_echt
 print("stimme und stand ok")
 

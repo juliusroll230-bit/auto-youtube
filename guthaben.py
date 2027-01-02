@@ -1,7 +1,7 @@
 """Wie viel Stimme ist noch da? (seit 24.12.2026)
 
-Liest alle 6 Stunden das Guthaben bei ElevenLabs und rechnet aus, ob es bis zum nächsten Monat reicht. Ist es leer, bauen die neuen
-Kanäle keine Videos mehr (stimmen.PC), darum warnt die App vorher aufs Handy. Nur lesen, das kostet kein Guthaben.
+Liest alle 6 Stunden das Guthaben bei ElevenLabs und rechnet aus, ob es bis zum nächsten Monat reicht. Ist es leer, spricht überall die
+eingebaute Stimme (stimmen.leer), darum warnt die App vorher aufs Handy. Nur lesen, das kostet kein Guthaben.
 Der Schlüssel braucht dafür bei „User“ das Recht „Read“. Er steht nie in guthaben.json, in Meldungen oder Logs.
 """
 import datetime as dt
@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 
 import push
+import stimmen
 import store
 
 URL = "https://api.elevenlabs.io/v1/user/subscription"
@@ -30,6 +31,28 @@ def _fragen(key):
 
 def faellig(jetzt=None):
     return (jetzt or time.time()) - store.read(DATEI, {}).get("versucht", 0) > ALLE
+
+
+_probe = 0
+
+
+def netz_zurueck(key, jetzt=None):
+    """War ElevenLabs „nicht erreichbar“ (Server ohne Internet), alle 5 Minuten kostenlos nachfragen und die Störung dann wegnehmen.
+    Sonst bleibt die Zentrale bis zu einem Tag rot, obwohl das Netz längst wieder da ist."""
+    global _probe
+    jetzt = jetzt or time.time()
+    if not key or jetzt - _probe < 300 or "nicht erreichbar" not in stimmen.ausgefallen(86400) or stimmen.ausgefallen(300):
+        return False
+    _probe = jetzt
+    try:
+        _fragen(key)
+    except urllib.error.HTTPError as e:
+        if e.code >= 500:          # der Dienst selbst ist gestört
+            return False
+    except (OSError, ValueError):
+        return False
+    stimmen.ausfall("")
+    return True
 
 
 def vergessen():
@@ -91,6 +114,16 @@ def stand():
     return {**aus, "leer_am": int(leer), "text": f"{text} Bei {_zahl(aus['je_tag'])} am Tag ist es am {_tag(leer)} leer.{wann}"}
 
 
+def gefuehl_drin(jetzt=None):
+    """Reicht das Guthaben auch für die teurere Stimme mit Gefühl? Nur wenn nach dem Tempo der letzten Tage bis zum neuen Guthaben
+    noch ein Fünftel übrig bliebe. Ohne Messung: nein."""
+    s = stand()
+    if not s.get("je_tag") or not s.get("neu_am"):
+        return False
+    tage = max(0.0, (s["neu_am"] - (jetzt or time.time())) / 86400)
+    return s["prozent"] >= WENIG and s["rest"] > 1.2 * s["je_tag"] * tage
+
+
 def knapp(s):
     """Muss jemand etwas tun? Für die Farbe im Baukasten."""
     return s.get("reicht") is False or s.get("prozent", 100) < WENIG
@@ -107,4 +140,4 @@ def pruefen(jetzt=None):
         return
     art = "leer" if s["prozent"] < WENIG else "tempo" if s.get("reicht") is False and s["tage"] >= SICHER else ""
     if art:
-        push.alert(f"guthaben:{art}:{s['neu_am']}", f"Stimmen-Guthaben: {s['text']} Ist es leer, warten die neuen Kanäle auf das nächste.", tag="microphone")
+        push.alert(f"guthaben:{art}:{s['neu_am']}", f"Stimmen-Guthaben: {s['text']} Ist es leer, spricht die eingebaute Stimme, bis das neue kommt.", tag="microphone")

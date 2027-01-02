@@ -31,6 +31,12 @@ MIT_SPRACHE = ("eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3")   # nur di
 MERKEN, MERKEN_TAGE = None, 21     # Ordner für schon gesprochene Sätze (setzt der Server); die Shorts aus langen Geschichten sprechen sie noch einmal
 LEBHAFT = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True}      # bis 23.12.2026: stability 0.45, style 0.15 (ruhig)
 TEMPO = {"WHaUUVTDq47Yqc9aDbkH": 1.12}      # Enniah spricht von sich aus langsam
+# Stimme mit Gefühl (1.1.2027, Julius hat die Hörprobe „Enniah mit Gefühl“ ausgesucht): Diese Stimmen sprechen mit v3 und einem Gefühls-Wort,
+# solange das Guthaben reicht (DARF_GEFUEHL setzt der Server, guthaben.gefuehl_drin). Geht v3 nicht, spricht Flash wie bisher.
+GEFUEHL_MODELL = "eleven_v3"       # 1 Credit je Zeichen
+GEFUEHL_STIMMEN = {"WHaUUVTDq47Yqc9aDbkH"}      # Enniah
+DARF_GEFUEHL = None
+LUECKE = 0.35                      # v3 macht Pausen bis fast 1 s, länger als das bleibt keine
 SRC_RATE = 24000                   # pcm_24000 gibt es in allen Tarifen
 SPEED_RANGE = (0.7, 1.2)           # mehr erlaubt die API nicht
 PAUSE = 3                          # Sekunden bis zum zweiten Versuch
@@ -53,6 +59,24 @@ def body(text, speed=1.0, language="de"):
     lo, hi = SPEED_RANGE
     return {"text": zahlen.ausgeschrieben(text, language), "model_id": MODEL, **({"language_code": language} if MODEL in MIT_SPRACHE else {}),
             "voice_settings": {**LEBHAFT, "speed": round(min(hi, max(lo, speed)), 2)}}
+
+
+def body_gefuehl(text, language="de"):
+    """Für v3: Frage klingt neugierig, Ausruf begeistert. v3 nimmt nur stability 0, 0.5 oder 1 und kein Tempo."""
+    t = zahlen.ausgeschrieben(text, language)
+    ende = t.rstrip(" \"'“”»«*")[-1:]
+    wort = {"?": "[curious] ", "!": "[excited] "}.get(ende, "")
+    return {"text": wort + t, "model_id": GEFUEHL_MODELL, "language_code": language, "voice_settings": {"stability": 0.5}}
+
+
+def kuerzen(x, rate, hoechstens=LUECKE):
+    """Stille mitten im Satz auf höchstens `hoechstens` Sekunden kürzen."""
+    laut = np.flatnonzero(np.abs(x) > 0.01)
+    n = int(hoechstens * rate)
+    weg = np.ones(len(x), bool)
+    for i in np.flatnonzero(np.diff(laut) > n):
+        weg[laut[i] + n // 2 + 1:laut[i + 1] - (n - n // 2) + 1] = False
+    return x[weg]
 
 
 def decode(data, rate):
@@ -95,13 +119,52 @@ def _holen(b, key, voice, timeout):
             time.sleep(PAUSE)
 
 
-def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
-    """Spricht einen Satz und gibt float32-Samples mit der Abtastrate rate zurück."""
-    b = body(text, speed * TEMPO.get(voice, 1), language)
-    datei = MERKEN and os.path.join(MERKEN, hashlib.sha1(json.dumps([voice, b], sort_keys=True).encode()).hexdigest() + ".pcm")
+def _gemerkt(b, voice):
+    return MERKEN and os.path.join(MERKEN, hashlib.sha1(json.dumps([voice, b], sort_keys=True).encode()).hexdigest() + ".pcm")
+
+
+def _merken(datei, data):
+    if datei:
+        os.makedirs(MERKEN, exist_ok=True)
+        with open(datei + ".neu", "wb") as f:
+            f.write(data)
+        os.replace(datei + ".neu", datei)
+
+
+def _lesen(datei):
     if datei and os.path.exists(datei):
         with open(datei, "rb") as f:
-            return decode(f.read(), rate)
+            return f.read()
+    return None
+
+
+def _mit_gefuehl(text, key, voice, timeout, language):
+    """Der Ton von v3, oder None: dann spricht Flash."""
+    b = body_gefuehl(text, language)
+    datei = _gemerkt(b, voice)
+    data = _lesen(datei)        # schon bezahlt: auch bei knappem Guthaben nehmen
+    if data is None and DARF_GEFUEHL and DARF_GEFUEHL():
+        try:
+            data = _holen(b, key, voice, timeout)
+        except RuntimeError:
+            return None
+        if len(data) < 200:
+            return None
+        _merken(datei, data)
+    return data
+
+
+def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
+    """Spricht einen Satz und gibt float32-Samples mit der Abtastrate rate zurück."""
+    if voice in GEFUEHL_STIMMEN and language == "de":
+        data = _mit_gefuehl(text, key, voice, timeout, language)
+        if data:
+            return kuerzen(decode(data, rate), rate)
+    b = body(text, speed * TEMPO.get(voice, 1), language)
+    datei = _gemerkt(b, voice)
+    data = _lesen(datei)
+    if data is not None:
+        return decode(data, rate)
     data = _holen(b, key, voice, timeout)
     if len(data) < 200:
         raise Wartet("ElevenLabs: kein Ton bekommen")
@@ -111,11 +174,7 @@ def speak(text, key, voice, rate, speed=1.0, timeout=60, language="de"):
             data = neu if len(neu) >= 200 and not stockt(neu, b["text"]) else data
         except RuntimeError:
             pass
-    if datei:
-        os.makedirs(MERKEN, exist_ok=True)
-        with open(datei + ".neu", "wb") as f:
-            f.write(data)
-        os.replace(datei + ".neu", datei)
+    _merken(datei, data)
     return decode(data, rate)
 
 

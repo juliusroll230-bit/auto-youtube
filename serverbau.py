@@ -86,7 +86,7 @@ def naechstes(now=None):
     now = now or time.time()
     dran, cfg, still = [], store.config(), stimmen.ausgefallen()
     for k in kanaele():
-        if still and stimmen.nur_eleven(cfg, k):      # ElevenLabs geht gerade nicht: in einer Stunde wieder, nie mit der Ersatz-Stimme
+        if still and stimmen.nur_eleven(cfg, k):      # ElevenLabs geht gerade nicht: in einer Stunde wieder, (bei leerem Guthaben ist nur_eleven aus)
             continue
         e = di.einstellungen(k)
         v, am_tag = vorrat(k), di.am_tag(k)
@@ -148,7 +148,8 @@ def baue(kanal, sk, tts, cfg):
     sk = {**sk, "erzaehler": wer} if wer else sk
     try:
         mp4 = film.baue(sk, ordner, tts=tts, cfg=cfg)
-        stimmen.ausfall("")
+        if stimmen.nur_eleven(cfg, kanal):      # mit der Ersatz-Stimme gebaut heißt nicht, dass ElevenLabs wieder geht
+            stimmen.ausfall("")
         meta = {k: sk[k] for k in ("datei", "titel", "titel_b", "beschreibung", "tags", "frage", "variante_von", "laenge", "ausschnitt", "anfang", "erzaehler") if sk.get(k)}
         meta.update(_zeiten(mp4))
         if sk.get("laenge") == "lang":

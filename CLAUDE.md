@@ -1546,6 +1546,17 @@ Config `eleven_key`, `eleven_voice`, `eleven_voice_warm`. Geht vor Fish Audio (`
 (`make_short`, `tts.say`). **Den Schlüssel nie ins Repo, in Tests, Logs oder Notizen schreiben**, nur Julius trägt ihn in der Zentrale ein.
 Gratis-Tarif erlaubt keine kommerzielle Nutzung, für den monetarisierten Kanal braucht es einen bezahlten Tarif. Test: `tests/elevenlabs_test.py`.
 
+## Leeres Guthaben: die eingebaute Stimme spricht (seit 01.01.2027, Julius, gilt vor „nie die Ersatz-Stimme“)
+
+Meldet ElevenLabs „Guthaben leer“, sprechen auch die neuen Kanäle (`stimmen.PC`) mit Piper (`stimmen.leer`, alle 6 Stunden wird ElevenLabs neu probiert).
+Bei Netz- oder Schlüsselfehlern warten sie weiter. Test: `tests/stimme_leer_test.py`.
+
+## Stimme mit Gefühl (seit 01.01.2027, Julius hat die Hörprobe „Enniah mit Gefühl“ ausgesucht)
+
+Deutsche Sätze von Enniah spricht `eleven_v3` (`elevenlabs.GEFUEHL_STIMMEN`): Frage = neugierig, Ausruf = begeistert, Pausen höchstens 0,35 s. v3 kostet doppelt so viel wie Flash,
+darum nur, wenn das Guthaben reicht (`guthaben.gefuehl_drin`), sonst und bei jedem Fehler spricht Flash. In Skripte **keine** Wörter in Klammern schreiben (andere Stimmen lesen sie vor).
+Test: `tests/stimme_gefuehl_test.py`.
+
 ## Piper-Stimme verbessert (seit 08.12.2026, Julius: „1 und 3 verbinden“)
 
 Julius mochte von 5 Hörproben die heutige Stimme (1) und „Pausen und Wärme“ (3) am besten. Die App verbindet beides:
