@@ -1,0 +1,205 @@
+{
+ "datei": "durchblick-0030-saturn-schwimmt",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dieser Planet würde schwimmen 🪐",
+ "titel_b": "Kann ein Planet im Wasser schwimmen?",
+ "beschreibung": "Saturn ist im Schnitt weniger dicht als Wasser, obwohl er etwa neunmal so breit wie die Erde ist. Eine so große Wanne gibt es natürlich nicht. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "weltall",
+  "saturn",
+  "planet",
+  "wasser",
+  "dichte"
+ ],
+ "frage": "Welcher Planet gefällt dir am besten?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Welcher riesige Planet würde nicht *untergehen*?"
+ },
+ "quellen": [
+  "https://science.nasa.gov/saturn/facts/",
+  "https://www.skyatnightmagazine.com/space-science/saturn-could-float-on-water"
+ ],
+ "schnitte": [
+  {
+   "text": "Dieser Riese würde im Wasser *schwimmen*!",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "staunen",
+    "shirt": "lila",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.45,
+     "farbe": "gelb",
+     "effekt": "huepfen"
+    }
+   ],
+   "hintergrund": "blau"
+  },
+  {
+   "text": "Saturn ist nämlich gewaltig.",
+   "vorlage": "riese",
+   "ding": "kugel",
+   "farbe": "gelb",
+   "typ": "mann",
+   "shirt": "lila",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Er ist neunmal so breit wie die *Erde*.",
+   "vorlage": "vergleich",
+   "ding": "erde",
+   "ding2": "kugel",
+   "farbe2": "gelb",
+   "zahl": {
+    "text": "9x"
+   },
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "So ein Brocken geht doch unter?",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "fragen",
+    "shirt": "lila"
+   },
+   "hintergrund": "orange"
+  },
+  {
+   "text": "Ein Stein würde sofort versinken.",
+   "vorlage": "aufprall",
+   "ding": "gewicht",
+   "typ": "mann",
+   "shirt": "lila",
+   "hintergrund": "lila"
+  },
+  {
+   "text": "Aber Saturn besteht fast nur aus *Gas*.",
+   "kamera": {
+    "blick": "weit",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 1.6,
+     "farbe": "gelb",
+     "effekt": "drehen"
+    }
+   ],
+   "hintergrund": "weltraum"
+  },
+  {
+   "text": "Vor allem aus Wasserstoff und Helium.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.14,
+     "anzahl": 20,
+     "muster": "schwarm",
+     "farbe": "weiss",
+     "effekt": "wirbeln"
+    }
+   ],
+   "hintergrund": "gelb"
+  },
+  {
+   "text": "Im Schnitt ist er leichter als Wasser.",
+   "vorlage": "fuellen",
+   "prozent": 70,
+   "stoff": "wasser",
+   "typ": "mann",
+   "shirt": "lila",
+   "hintergrund": "dunkel"
+  },
+  {
+   "text": "In einer Riesenwanne bliebe er oben.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "eimer",
+     "ort": [
+      0,
+      0.6
+     ],
+     "groesse": 0.9
+    },
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      1.25
+     ],
+     "groesse": 0.5,
+     "farbe": "gelb",
+     "effekt": "schweben"
+    }
+   ],
+   "hintergrund": "blau"
+  },
+  {
+   "text": "Nur gibt es keine so große *Wanne*.",
+   "vorlage": "winzig",
+   "ding": "eimer",
+   "typ": "mann",
+   "shirt": "lila",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Und in deiner Badewanne wird es eng.",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "weg"
+   },
+   "figur": {
+    "typ": "mann",
+    "aktion": "kopfhalten",
+    "shirt": "lila"
+   },
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Also stell dir vor, wie er:",
+   "vorlage": "tanz",
+   "organ": "gehirn",
+   "typ": "mann",
+   "hintergrund": "orange"
+  }
+ ]
+}

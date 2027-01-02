@@ -1,0 +1,409 @@
+{
+ "datei": "schief-0034-winken-bleibt-haengen",
+ "titel": "Hier bleibt jedes Winken in der Luft hängen 👋",
+ "titel_b": "Was wäre, wenn du dein Winken sehen könntest? 👋",
+ "anfang_b": {
+  "satz": "Wann hast du zuletzt jemandem *gewinkt*?"
+ },
+ "beschreibung": "Wem winkst du heute noch zu?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "winken",
+  "freunde",
+  "fahnen"
+ ],
+ "sprache": "de",
+ "musik": "light",
+ "farben": "himmel",
+ "frage": "Wem winkst du heute noch zu?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt bleibt jedes *Winken* in der Luft hängen.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "fahne",
+     "wo": [
+      0.6,
+      0.2,
+      1.4
+     ],
+     "mass": 0.7,
+     "bewegt": "wackelt"
+    }
+   ],
+   "klang": "blop",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Überall flattern kleine *Fahnen*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "leute": 2,
+   "menge": {
+    "n": 14,
+    "was": "fahne",
+    "form": "himmel",
+    "bewegt": "wackelt"
+   },
+   "figuren": []
+  },
+  {
+   "text": "Die Bürgerin stößt sich ständig den Kopf.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "fahne",
+     "wo": [
+      0.3,
+      0.2,
+      1.5
+     ],
+     "mass": 0.6,
+     "bewegt": "wackelt"
+    }
+   ],
+   "klang": "klopf",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich? Ich winke *niemandem*.",
+   "ort": "park",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Mein Himmel soll schön leer bleiben.",
+   "ort": "park",
+   "kamera": "unten",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. *Huss*.",
+   "ort": "park",
+   "kamera": "weit",
+   "leute": 0,
+   "klang": "wind",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Bis ein neues *Kind* in die Stadt zog.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "koffer",
+     "wo": [
+      0.6,
+      0.2,
+      0.4
+     ],
+     "mass": 1.0
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "steht",
+     "gefuehl": "neutral",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Es winkte, und keiner winkte zurück.",
+   "ort": "platz",
+   "kamera": "oben",
+   "leute": 0,
+   "klang": "pfiff_runter",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Eine Fahne. Zwei. Vierzig. Alle *allein*.",
+   "ort": "platz",
+   "kamera": "weit",
+   "leute": 0,
+   "menge": {
+    "n": 12,
+    "was": "fahne",
+    "form": "kreis",
+    "bewegt": "wackelt"
+   },
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "winkt",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "„Sieht mich hier denn keiner?“",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "sagt": "kind",
+   "klang": "dumpf",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "traurig",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich wollte schnell weitergehen.",
+   "ort": "strasse",
+   "kamera": "halb",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schleicht",
+     "gefuehl": "neutral",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Da hing eine Fahne direkt vor meiner *Nase*.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "fahne",
+     "wo": [
+      0.25,
+      0.2,
+      1.4
+     ],
+     "mass": 0.6,
+     "bewegt": "wackelt"
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "erschrickt",
+     "gefuehl": "schock",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Sie zitterte ganz leise.",
+   "ort": "strasse",
+   "kamera": "nah",
+   "leute": 0,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "schaut",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Da wurde mir klar: Ein Winken wartet auf *Antwort*!",
+   "ort": "strasse",
+   "kamera": "halb",
+   "leute": 0,
+   "wendung": true,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich hob die Hand, und meine Fahne flog hinüber.",
+   "ort": "platz",
+   "kamera": "ganz",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "fahne",
+     "wo": [
+      0.6,
+      0.2,
+      1.7
+     ],
+     "mass": 0.8,
+     "bewegt": "fliegt"
+    }
+   ],
+   "klang": "zauber",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Die ganze Stadt machte mit.",
+   "ort": "platz",
+   "kamera": "weit",
+   "leute": 0,
+   "menge": {
+    "n": 10,
+    "was": "leute",
+    "form": "reihe",
+    "tut": "winkt"
+   },
+   "effekt": "konfetti",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Jetzt hängt mein Himmel voll.",
+   "ort": "park",
+   "kamera": "unten",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "fahne",
+     "wo": [
+      0.5,
+      0.2,
+      1.8
+     ],
+     "mass": 0.7,
+     "bewegt": "wackelt"
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "In dieser Stadt bleibt jedes Winken in der Luft, bis jemand",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 1,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  }
+ ]
+}

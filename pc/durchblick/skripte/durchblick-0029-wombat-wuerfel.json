@@ -1,0 +1,198 @@
+{
+ "datei": "durchblick-0029-wombat-wuerfel",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Dieses Tier macht Würfel 🎲",
+ "titel_b": "Warum ist Wombat-Kot eckig?",
+ "beschreibung": "Wombats machen kleine eckige Häufchen. Die Würfelform entsteht schon im Darm, weil seine Wand verschieden dehnbar ist. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "tiere",
+  "wombat",
+  "würfel",
+  "darm",
+  "australien"
+ ],
+ "frage": "Welches Tier soll ich als Nächstes erklären?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Welches Tier legt wohl kleine *Würfel*?"
+ },
+ "quellen": [
+  "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
+ ],
+ "schnitte": [
+  {
+   "text": "Dieses Tier macht *Würfel*!",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "erschrecken",
+    "shirt": "orange",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "wuerfel",
+     "ort": [
+      0.4,
+      0.9
+     ],
+     "groesse": 0.4,
+     "farbe": "braun",
+     "effekt": "fallen"
+    }
+   ],
+   "hintergrund": "blau"
+  },
+  {
+   "text": "Nicht aus Holz, sondern auf dem *Klo*.",
+   "vorlage": "ueberschuettet",
+   "ding": "wuerfel",
+   "farbe": "braun",
+   "typ": "kind",
+   "shirt": "orange",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Der Wombat lebt in Australien.",
+   "kamera": {
+    "blick": "weit",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "erde",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 1.4,
+     "effekt": "drehen"
+    }
+   ],
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Ist sein Po etwa eckig?",
+   "kamera": {
+    "blick": "gesicht",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "kind",
+    "aktion": "fragen",
+    "shirt": "orange"
+   },
+   "hintergrund": "orange"
+  },
+  {
+   "text": "Nein, der ist ganz rund.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "farbe": "braun",
+     "effekt": "drehen"
+    }
+   ],
+   "hintergrund": "lila"
+  },
+  {
+   "text": "Aber die Form entsteht schon im *Darm*.",
+   "vorlage": "reise",
+   "organ": "darm",
+   "typ": "kind",
+   "hintergrund": "tuerkis"
+  },
+  {
+   "text": "Seine Wand ist nicht überall gleich weich.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "links"
+   },
+   "dinge": [
+    {
+     "name": "darm",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 1.0,
+     "effekt": "puls"
+    }
+   ],
+   "hintergrund": "gelb"
+  },
+  {
+   "text": "Manche Stellen geben nach, andere bleiben fest.",
+   "vorlage": "vergleich",
+   "ding": "kugel",
+   "ding2": "wuerfel",
+   "farbe": "braun",
+   "farbe2": "braun",
+   "hintergrund": "dunkel"
+  },
+  {
+   "text": "Dabei wird der Inhalt trockener.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "tropfen",
+     "ort": [
+      0,
+      1.1
+     ],
+     "groesse": 0.2,
+     "anzahl": 7,
+     "muster": "schwarm",
+     "effekt": "schrumpfen"
+    }
+   ],
+   "hintergrund": "blau"
+  },
+  {
+   "text": "So entstehen Kanten, eine nach der anderen.",
+   "vorlage": "maschine",
+   "ding": "kugel",
+   "ding2": "wuerfel",
+   "farbe": "braun",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Am Ende liegt da ein kleiner Stapel.",
+   "vorlage": "turm",
+   "ding": "wuerfel",
+   "farbe": "braun",
+   "typ": "kind",
+   "shirt": "orange",
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Und jetzt rate, wer würfeln kann:",
+   "vorlage": "tanz",
+   "organ": "darm",
+   "typ": "kind",
+   "hintergrund": "orange"
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "datei": "schief-0033-strasse-wird-eingerollt",
+ "titel": "Hier rollt man abends die Straße ein 🧶",
+ "titel_b": "Was wäre, wenn die Straße nachts verschwindet? 🧶",
+ "anfang_b": {
+  "satz": "Wie kommst du heim, wenn die *Straße* weg ist?"
+ },
+ "beschreibung": "Wen würdest du abends noch schnell besuchen?\nEine ausgedachte Geschichte aus Schiefstadt. Die Stimme ist synthetisch.",
+ "tags": [
+  "in dieser stadt",
+  "kurzgeschichte",
+  "animation",
+  "ps1 grafik",
+  "retro 3d",
+  "lustige geschichte",
+  "schiefstadt",
+  "shorts deutsch",
+  "straße",
+  "abend",
+  "oma"
+ ],
+ "sprache": "de",
+ "musik": "warm",
+ "farben": "sand",
+ "frage": "Wen würdest du abends noch schnell besuchen?",
+ "figuren": {
+  "ich": {
+   "jacke": "gelb",
+   "hose": "#2c6e7f",
+   "haut": "#e7a878",
+   "haarfarbe": "#5a2f22",
+   "haare": "kurz",
+   "hut": "muetze"
+  },
+  "oma": {
+   "jacke": "#c86a9a",
+   "hose": "#8a4a7a",
+   "haarfarbe": "#d9d4de",
+   "haare": "dutt",
+   "brille": true,
+   "rock": true,
+   "stimme": 1.18
+  },
+  "mann": {
+   "jacke": "#5b7fb0",
+   "hose": "#4a3b32",
+   "haut": "#e0a27c",
+   "haarfarbe": "#6b3a24",
+   "haare": "kurz",
+   "bart": true,
+   "dick": true,
+   "stimme": 0.92
+  },
+  "kind": {
+   "jacke": "rot",
+   "hose": "blau",
+   "haare": "locken",
+   "haarfarbe": "#2d1a24",
+   "haut": "#d99a6c",
+   "groesse": "kind",
+   "stimme": 1.24
+  }
+ },
+ "szenen": [
+  {
+   "text": "In dieser Stadt rollt man abends die *Straße* ein.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "licht": "abend",
+   "klang": "knarz",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zieht",
+     "gefuehl": "neutral",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Punkt acht ist alles aufgewickelt.",
+   "ort": "platz",
+   "kamera": "weit",
+   "leute": 0,
+   "licht": "abend",
+   "dinge": [
+    {
+     "was": "wolle",
+     "wo": [
+      0.6,
+      0.2,
+      0.3
+     ],
+     "mass": 2.0,
+     "bewegt": "dreht"
+    }
+   ],
+   "uhr": 8,
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "schiebt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Wer zu spät kommt, steht im *Matsch*.",
+   "ort": "wiese",
+   "kamera": "halb",
+   "leute": 0,
+   "licht": "abend",
+   "figuren": [
+    {
+     "wer": "kind",
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich? Ich besuche abends gern *Oma*.",
+   "ort": "zimmer",
+   "kamera": "nah",
+   "leute": 0,
+   "licht": "abend",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "steht",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Sie wohnt ganz am anderen Ende.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "haus",
+     "wo": [
+      0.9,
+      1.5,
+      0
+     ],
+     "mass": 0.9
+    }
+   ],
+   "licht": "abend",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. *Huss*.",
+   "ort": "strasse",
+   "kamera": "weit",
+   "leute": 0,
+   "licht": "abend",
+   "klang": "wind",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "rennt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Bis der Roller-Mann früher Feierabend machte.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "licht": "abend",
+   "klang": "dumpf",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zieht",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Die Straße rollte mir unter den *Füßen* weg.",
+   "ort": "strasse",
+   "kamera": "unten",
+   "leute": 0,
+   "licht": "abend",
+   "effekt": "wackeln",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "faellt",
+     "gefuehl": "schock",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Eins. Zwei. Drei Mal im Kreis.",
+   "ort": "platz",
+   "kamera": "oben",
+   "leute": 0,
+   "licht": "abend",
+   "dinge": [
+    {
+     "was": "wolle",
+     "wo": [
+      0.6,
+      0.2,
+      0.3
+     ],
+     "mass": 1.8,
+     "bewegt": "dreht"
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "gefuehl": "schock",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "„Morgen früh wickle ich dich wieder aus.“",
+   "ort": "platz",
+   "kamera": "halb",
+   "leute": 0,
+   "sagt": "mann",
+   "licht": "nacht",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "redet",
+     "gefuehl": "neutral",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "So lange? Oma wartet doch mit *Kuchen*.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.5,
+      0.2,
+      0.8
+     ],
+     "mass": 0.8
+    }
+   ],
+   "licht": "nacht",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "sitzt",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich steckte fest wie ein Würstchen.",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "licht": "nacht",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "denkt",
+     "gefuehl": "traurig",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Da wurde mir klar: Eine Rolle kann *rollen*!",
+   "ort": "platz",
+   "kamera": "nah",
+   "leute": 0,
+   "licht": "nacht",
+   "wendung": true,
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "staunt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Ich wackelte, bis die Rolle losfuhr.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "wolle",
+     "wo": [
+      0.6,
+      0.2,
+      0.3
+     ],
+     "mass": 1.8,
+     "bewegt": "dreht"
+    }
+   ],
+   "licht": "nacht",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "zappelt",
+     "gefuehl": "schlau",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Sie rollte die Straße direkt bis zu Oma *aus*.",
+   "ort": "wiese",
+   "kamera": "weit",
+   "leute": 0,
+   "licht": "nacht",
+   "klang": "zauber",
+   "effekt": "konfetti",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "jubelt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Wir aßen Kuchen, mitten in der Nacht.",
+   "ort": "zimmer",
+   "kamera": "halb",
+   "leute": 0,
+   "dinge": [
+    {
+     "was": "kuchen",
+     "wo": [
+      0.5,
+      0.2,
+      0.8
+     ],
+     "mass": 0.8
+    }
+   ],
+   "licht": "nacht",
+   "figuren": [
+    {
+     "wer": "oma",
+     "tut": "klatscht",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "Jetzt fahre ich jeden Abend so.",
+   "ort": "strasse",
+   "kamera": "ganz",
+   "leute": 0,
+   "licht": "abend",
+   "figuren": [
+    {
+     "wer": "ich",
+     "tut": "winkt",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  },
+  {
+   "text": "In dieser Stadt rollt man abends die Straße aus, sobald",
+   "ort": "strasse",
+   "kamera": "weit",
+   "leute": 1,
+   "licht": "abend",
+   "figuren": [
+    {
+     "wer": "mann",
+     "tut": "zieht",
+     "gefuehl": "froh",
+     "wo": "mitte"
+    }
+   ]
+  }
+ ]
+}

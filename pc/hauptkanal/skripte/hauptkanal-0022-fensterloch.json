@@ -1,0 +1,248 @@
+{
+ "datei": "hauptkanal-0022-fensterloch",
+ "bauart": "durchblick",
+ "sprache": "de",
+ "kategorie": "27",
+ "titel": "Das Loch im Flugzeugfenster ist Absicht ✈️",
+ "titel_b": "Warum hat ein Flugzeugfenster ein Loch?",
+ "beschreibung": "Ein Flugzeugfenster hat meist drei Scheiben, und in der mittleren ist ein winziges Loch. Durch das Loch trägt die äußere Scheibe den Luftdruck, außerdem beschlägt das Fenster weniger. Am Computer animiert, die Stimme ist mit KI erzeugt.",
+ "tags": [
+  "wissen",
+  "3d animation",
+  "wusstest du",
+  "erklärvideo",
+  "technik",
+  "flugzeug",
+  "fenster",
+  "fliegen",
+  "luftdruck",
+  "reise"
+ ],
+ "frage": "Hast du das kleine Loch schon einmal gesehen?",
+ "tempo": 1.15,
+ "musik": "light",
+ "anfang_b": {
+  "satz": "Warum ist in deinem Flugzeugfenster ein *Loch*?"
+ },
+ "quellen": [
+  "https://www.mentalfloss.com/article/64158/why-do-airplane-windows-have-tiny-holes",
+  "https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows"
+ ],
+ "schnitte": [
+  {
+   "text": "Dein Flugzeugfenster hat ein *Loch*!",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "wackeln"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "erschrecken",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "kreuz",
+     "ort": [
+      0.4,
+      1.3
+     ],
+     "groesse": 0.3,
+     "effekt": "zittern"
+    }
+   ],
+   "hintergrund": "blau"
+  },
+  {
+   "text": "Und niemand repariert es.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "wuerfel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.9,
+     "farbe": "blau"
+    },
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.7
+     ],
+     "groesse": 0.12,
+     "farbe": "schwarz",
+     "effekt": "puls"
+    }
+   ],
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Das Fenster hat nämlich drei *Scheiben*.",
+   "vorlage": "turm",
+   "ding": "wuerfel",
+   "farbe": "tuerkis",
+   "typ": "frau",
+   "shirt": "gruen",
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Das Loch sitzt in der mittleren.",
+   "kamera": {
+    "blick": "nah",
+    "bewegung": "ran"
+   },
+   "dinge": [
+    {
+     "name": "kugel",
+     "ort": [
+      0,
+      0.95
+     ],
+     "groesse": 0.2,
+     "farbe": "schwarz",
+     "effekt": "puls"
+    }
+   ],
+   "hintergrund": "orange"
+  },
+  {
+   "text": "Draußen ist die Luft sehr dünn.",
+   "kamera": {
+    "blick": "oberkoerper",
+    "bewegung": "links"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "staunen",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "wolke",
+     "ort": [
+      0.3,
+      1.4
+     ],
+     "groesse": 0.4,
+     "effekt": "schweben"
+    }
+   ],
+   "hintergrund": "lila"
+  },
+  {
+   "text": "Drinnen drückt sie kräftig nach außen.",
+   "vorlage": "explosion",
+   "ding": "kugel",
+   "farbe": "blau",
+   "typ": "frau",
+   "shirt": "gruen",
+   "hintergrund": "tuerkis"
+  },
+  {
+   "text": "Wer soll diesen *Druck* halten?",
+   "vorlage": "aufprall",
+   "ding": "gewicht",
+   "typ": "frau",
+   "shirt": "gruen",
+   "hintergrund": "gelb"
+  },
+  {
+   "text": "Dafür ist die äußere Scheibe da.",
+   "kamera": {
+    "blick": "ganz",
+    "bewegung": "ran"
+   },
+   "figur": {
+    "typ": "frau",
+    "aktion": "zeigen",
+    "shirt": "gruen",
+    "x": -0.25
+   },
+   "dinge": [
+    {
+     "name": "haken",
+     "ort": [
+      0.4,
+      1.2
+     ],
+     "groesse": 0.4,
+     "effekt": "puls"
+    }
+   ],
+   "hintergrund": "dunkel"
+  },
+  {
+   "text": "Das Loch lässt die Luft genau bis dorthin.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "rechts"
+   },
+   "dinge": [
+    {
+     "name": "wuerfel",
+     "ort": [
+      0.2,
+      0.95
+     ],
+     "groesse": 0.6,
+     "farbe": "tuerkis"
+    },
+    {
+     "name": "pfeil",
+     "ort": [
+      -0.3,
+      0.95
+     ],
+     "groesse": 0.4,
+     "effekt": "puls"
+    }
+   ],
+   "hintergrund": "blau"
+  },
+  {
+   "text": "Die mittlere bleibt als Reserve *ruhig*.",
+   "vorlage": "vergleich",
+   "ding": "wuerfel",
+   "ding2": "wuerfel",
+   "farbe": "tuerkis",
+   "farbe2": "blau",
+   "hintergrund": "rot"
+  },
+  {
+   "text": "Und das Fenster beschlägt weniger.",
+   "kamera": {
+    "blick": "objekt",
+    "bewegung": "kreis"
+   },
+   "dinge": [
+    {
+     "name": "tropfen",
+     "ort": [
+      0,
+      1.0
+     ],
+     "groesse": 0.16,
+     "anzahl": 7,
+     "muster": "schwarm",
+     "effekt": "schrumpfen"
+    }
+   ],
+   "hintergrund": "gruen"
+  },
+  {
+   "text": "Also sag beim nächsten Flug nicht:",
+   "vorlage": "tanz",
+   "organ": "gehirn",
+   "typ": "frau",
+   "hintergrund": "orange"
+  }
+ ]
+}
